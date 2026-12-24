@@ -46,6 +46,8 @@
   "InfinitaryTests/PhonePagerKeysTests/testPagerChordsTurnOnePageEachAndNeverRepeat",
   "InfinitaryTests/PhonePencilLayoutTests/testOnlyAnIPadsColumnWithThePencilAndTheSwitchOnMovesTheBox",
   "InfinitaryTests/PhonePencilLayoutTests/testPencilPutsTheMessageBoxAtTheTopOfHomesColumn",
+  "InfinitaryTests/PhonePlanDotsTests/testStaggeredLabelsStayClearOfTheDotsAndTheLine",
+  "InfinitaryTests/PhonePlanDotsTests/testTheLabelsStayBetweenTheDotsAndTheLineBelowThem",
   "InfinitaryTests/PhoneReopenTests/testReopenDuringAWaitDialsAtOnce",
   "InfinitaryTests/PhoneReopenTests/testReopenRedialsAKeptConnectionThatWentSilent",
   "InfinitaryTests/PhoneRoutingTests/testPinnedPreflightFallbackRefreshPersistenceAndOlderHome",

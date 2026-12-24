@@ -467,12 +467,15 @@ struct PhoneSlotBadge: View {
 
 /// The plan on the line (PlanDots): one dot per item with its short label under it, the line filled in behind the
 /// finished dots. Past eight dots the labels stagger above and below.
-private struct PhonePlanDots: View {
+struct PhonePlanDots: View {
     let nodes: [PhoneTaskFacts.PlanNode]
+    /// A row of labels grows with their type, `PhoneFont.label`, so they stay clear of the dots and of the footer's line
+    /// at every text size (INF-17262).
+    @ScaledMetric(relativeTo: .caption2) private var labelRow: CGFloat = 15
 
     var body: some View {
         let stagger = nodes.count > 8
-        let markY: CGFloat = stagger ? 15 : 0
+        let markY = stagger ? labelRow : 0
         GeometryReader { geometry in
             let column = geometry.size.width / CGFloat(max(1, nodes.count))
             ZStack(alignment: .topLeading) {
@@ -491,13 +494,13 @@ private struct PhonePlanDots: View {
                     Text(node.short).font(PhoneFont.label).lineLimit(1).truncationMode(.tail)
                         .foregroundStyle(node.state == "current" ? PhoneTheme.text : node.state == "done" ? PhoneTheme.secondary : PhoneTheme.muted)
                         .fontWeight(node.state == "current" ? .medium : .regular)
-                        .frame(width: room, height: 15, alignment: align)
+                        .frame(width: room, height: labelRow, alignment: align)
                         .position(x: align == .leading ? center - column / 2 + room / 2 : align == .trailing ? center + column / 2 - room / 2 : center,
-                                  y: above ? 7.5 : markY + 12 + 7.5)
+                                  y: above ? labelRow / 2 : markY + 12 + labelRow / 2)
                 }
             }
         }
-        .frame(height: markY + 12 + 15)
+        .frame(height: markY + 12 + labelRow)
         .accessibilityElement(children: .ignore).accessibilityIdentifier("crew-summary-plan-dots")
     }
 }

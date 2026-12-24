@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -47,6 +48,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneSession
@@ -265,7 +267,7 @@ private fun Strip(facts: PhoneTaskFacts, now: Double) {
     val checks = facts.delivery?.checks
     val review = facts.delivery?.review
     Column(Modifier.fillMaxWidth().padding(top = 10.dp)) {
-        Box(Modifier.fillMaxWidth().height(1.dp).background(palette.line))
+        Box(Modifier.fillMaxWidth().height(1.dp).background(palette.line).testTag("crew-summary-line"))
         Spacer(Modifier.height(10.dp))
         Column(verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
             if (facts.model != null || change != null || checks != null) {
@@ -412,41 +414,53 @@ internal fun SlotBadge(slot: String) {
 
 /**
  * The plan on the line (PlanDots): one dot per item with its short label under it, the line filled in behind the
- * finished dots. Past eight dots the labels stagger above and below.
+ * finished dots. Past eight dots the labels stagger above and below. A row of labels is as tall as its words, which grow
+ * with the phone's text size, so they stay clear of the dots and of the footer's line (INF-17262).
  */
 @Composable
 private fun PlanDots(nodes: List<PhoneTaskFacts.PlanNode>) {
     val palette = LocalPalette.current
     val stagger = nodes.size > 8
-    val markY = if (stagger) 15.dp else 0.dp
     BoxWithConstraints(
-        Modifier.fillMaxWidth().padding(top = 8.dp, start = 2.dp, end = 2.dp).height(markY + 12.dp + 15.dp)
+        Modifier.fillMaxWidth().padding(top = 8.dp, start = 2.dp, end = 2.dp)
             .testTag("crew-summary-plan-dots").clearAndSetSemantics {},
     ) {
         val column = maxWidth / maxOf(1, nodes.size)
-        Canvas(Modifier.fillMaxWidth().height(markY + 12.dp)) {
-            val step = size.width / maxOf(1, nodes.size)
-            val y = markY.toPx() + 6.dp.toPx()
-            nodes.forEachIndexed { index, node ->
-                val center = step * (index + 0.5f)
-                if (index > 0) {
-                    drawLine(if (nodes[index - 1].state == "done") palette.muted else palette.lineStrong,
-                        Offset(center - step + 6.dp.toPx(), y), Offset(center - 6.dp.toPx(), y), 1.dp.toPx())
-                }
-                val unit = 12.dp.toPx() / 16f
-                when (node.state) {
-                    "skipped" -> drawLine(palette.muted, Offset(center - 4 * unit, y), Offset(center + 4 * unit, y), 1.5f * unit, StrokeCap.Round)
-                    "done" -> drawCircle(palette.secondary, 4 * unit, Offset(center, y))
-                    "current" -> {
-                        drawCircle(palette.accentDim, 5 * unit, Offset(center, y))
-                        drawCircle(palette.accent, 5 * unit, Offset(center, y), style = Stroke(1.8f * unit))
+        Column {
+            if (stagger) PlanLabels(nodes, column, above = true)
+            Canvas(Modifier.fillMaxWidth().height(12.dp)) {
+                val step = size.width / maxOf(1, nodes.size)
+                val y = 6.dp.toPx()
+                nodes.forEachIndexed { index, node ->
+                    val center = step * (index + 0.5f)
+                    if (index > 0) {
+                        drawLine(if (nodes[index - 1].state == "done") palette.muted else palette.lineStrong,
+                            Offset(center - step + 6.dp.toPx(), y), Offset(center - 6.dp.toPx(), y), 1.dp.toPx())
                     }
-                    else -> drawCircle(palette.idle, 4 * unit, Offset(center, y), style = Stroke(1.2f * unit))
+                    val unit = 12.dp.toPx() / 16f
+                    when (node.state) {
+                        "skipped" -> drawLine(palette.muted, Offset(center - 4 * unit, y), Offset(center + 4 * unit, y), 1.5f * unit, StrokeCap.Round)
+                        "done" -> drawCircle(palette.secondary, 4 * unit, Offset(center, y))
+                        "current" -> {
+                            drawCircle(palette.accentDim, 5 * unit, Offset(center, y))
+                            drawCircle(palette.accent, 5 * unit, Offset(center, y), style = Stroke(1.8f * unit))
+                        }
+                        else -> drawCircle(palette.idle, 4 * unit, Offset(center, y), style = Stroke(1.2f * unit))
+                    }
                 }
             }
+            PlanLabels(nodes, column, above = false)
         }
-        nodes.forEachIndexed { index, node ->
-            val above = stagger && index % 2 == 0
+    }
+}
+
+/** One row of the plan's short labels, each in the column of its dot: every label, or past eight dots every other one. */
+@Composable
+private fun PlanLabels(nodes: List<PhoneTaskFacts.PlanNode>, column: Dp, above: Boolean) {
+    val palette = LocalPalette.current
+    val stagger = nodes.size > 8
+    Box(Modifier.fillMaxWidth().heightIn(min = 15.dp)) {
+        for ((index, node) in nodes.withIndex().filter { (index) -> above == (stagger && index % 2 == 0) }) {
             val room = if (stagger) column * 2 - 6.dp else column - 4.dp
             val first = stagger && index == 0
             val last = stagger && index == nodes.size - 1
@@ -460,7 +474,7 @@ private fun PlanDots(nodes: List<PhoneTaskFacts.PlanNode>) {
                 textAlign = if (first) TextAlign.Start else if (last) TextAlign.End else TextAlign.Center,
                 fontWeight = if (node.state == "current") FontWeight.Medium else FontWeight.Normal,
                 color = when (node.state) { "current" -> palette.text; "done" -> palette.secondary; else -> palette.muted },
-                modifier = Modifier.offset(x = left, y = if (above) 0.dp else markY + 12.dp).width(room),
+                modifier = Modifier.offset(x = left).width(room),
             )
         }
     }
