@@ -964,7 +964,7 @@ The address that answered is kept as `at`, dialed first from then on.
 How often a device tries again stays as it was (`HomeLink`'s retry steps).
 A device reached through this Mac's own SSH dials only the route that connection keeps (below, "Through the home's SSH"), and a computer that runs work on this Mac itself dials only loopback: neither keeps other addresses or listens for the announcement.
 
-Another user on this Mac is not stranded so: its command's link names loopback, which no address change moves, and its work dials loopback from its next run whenever its grant names one of this Mac's own addresses, as one kept before that did (`docs/helper.md`, "Finding the home again").
+Another user on this Mac is not stranded so: its command's link names loopback, which no address change moves, and its work dials loopback from its next run whenever its grant names one of this Mac's own addresses and the home has not said the computer runs elsewhere, as one kept before that did (`docs/helper.md`, "Finding the home again").
 When no address answers and nothing announcing Infinitary answers with this Mac's key, as when the device is on another network, a Mac that controls this first mate comes back by Leave and a new link (`docs/view.md`, "Leave").
 A computer that runs work comes back by a new link from this Mac, in a new command, which it uses to find this Mac where it is now, as the same computer (design skill `components/devices/AddAMac`, "Finding this computer again"; `docs/helper.md`, "Finding the home again"):
 
