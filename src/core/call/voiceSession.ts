@@ -47,7 +47,7 @@ export type VoiceEvents = {
   /**
    * The voice pressed a move on the card stack or an act on the card in
    * front (`VoiceSetup.tools`' press): `move` is the command's or act's id
-   * as the voice said it, `card` the title words Go to a card looks for, and
+   * as the voice said it, `card` the handle of the card to go to, and
    * the rest what an act on the card in front names (`VoicePressArgs`).
    * Only a call whose setup offers press hears one.
    */
@@ -176,7 +176,7 @@ export type VoiceSession = {
   /**
    * The card in front, or none; it replaces the one before and asks for no
    * reply. `cards` is the cards list when it changed since the last one
-   * (docs/live-voice.md, "The cards list"), and replaces it too.
+   * (docs/live-voice/cards-list.md), and replaces it too.
    */
   setCard(note: string | undefined, cards?: string): void;
   /** A work request's result; `speak` false adds it without a reply of its own. */
@@ -203,7 +203,7 @@ const PRESS_ARGS = ["card", "question", "value", "words", "button", "version"] a
 /**
  * One tool a voice may call. `work` takes the captain's `request` and the
  * `finishes_last` flag; `press` takes a `move` and, for Go to a card, the
- * `card`'s title words, or an act on the card in front and what it names.
+ * `card`'s handle, or an act on the card in front and what it names.
  * Each argument is a string, or true or false when it is a `flag`; `options`
  * lists the only values it takes.
  */
@@ -279,7 +279,7 @@ export function toolCalled(
     for (const key of PRESS_ARGS) {
       const given = call.args?.[key];
       if (typeof given !== "string") continue;
-      // A title's words are looked for trimmed; a value given as nothing clears a pick.
+      // A card given as nothing names none; a value given as nothing clears a pick.
       if (key === "card") {
         if (given.trim()) args.card = given.trim();
       } else args[key] = given;

@@ -564,7 +564,7 @@ export function silentCardNote(note: string | undefined, opening = false, cards?
     : `[The card in front of the captain changed; this replaces any earlier one. Do not reply to this note.] ${note}${list}`;
 }
 
-/** One card a call's voice can bring up, as the cards list names it (docs/live-voice.md, "The cards list"). */
+/** One card a call's voice can bring up, as the cards list names it (docs/live-voice/cards-list.md). */
 export type CardsListEntry = {
   handle: string;
   title: string;

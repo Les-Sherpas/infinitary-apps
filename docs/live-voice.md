@@ -263,7 +263,7 @@ GPT-Live's marks carry no words or flag, so for it the app sends the words said 
 `press` moves through the cards of the window holding the call at once, with no first mate turn.
 It names one move by its keyboard command's id, from `VOICE_MOVES` (`src/shared/voiceMoves.ts`), which the tool lists with the English words `VOICE_MOVE_WORDS` gives each:
 
-- The next, previous or next new card, and Go to a card, with the card's handle from the cards list in `card` ("The cards list" below).
+- The next, previous or next new card, and Go to a card, with the card's handle from the cards list in `card` (`docs/live-voice/cards-list.md`).
 - Scrolling the card in front up or down.
 - Maximizing or restoring it, showing or hiding its thread, and a task card's tabs.
 - Putting the card in front aside, and bringing back every card put aside.
@@ -283,10 +283,7 @@ The voice never puts every card aside: `cards.minimize-all` from the voice only 
 A press naming anything else moves nothing, and the voice hears that it is not a move and to call `work` for anything else.
 The window runs the move as its key or command search would (`runVoiceMove`, `src/renderer/src/call/voiceMove.ts`), through the same refusals, with `CommandVia` `voice`; scrolling reaches the stage's own scroll, since the scroll keys work only in a message field.
 With Settings open, a move first returns the window to its cards and waits for them to draw, since Settings refuses every stack move and no move of the voice's closes it (`move` in `callController.ts`).
-Go to a card names the card by its handle; `Calls` takes the handle to the card's id, or for a row to the automation card that draws it, and pushes the move with that id (`cardId`) and the card's exact title (`goToCard`, `src/core/call/callCards.ts`).
-A handle the call never gave, or one whose card has closed, moves nothing: the voice hears that no card on the list has it, to pick one from the list, and that a card not on the list is closed, so it calls `work` for it (`GO_TO_REFUSALS`, `liveVoiceCall.ts`).
-The window finds the card by its id, or by its whole title from a home that sends no id, reads its place (`inf:cards:places`) and brings it forward wherever it stands instead of refusing: a card put aside comes back through the minus's own request and one the project focus holds back is let through.
-A card the window does not hold moves nothing, and the voice hears it is not among the cards on this screen.
+Go to a card brings forward the card the voice named by its handle on the cards list, wherever it stands, instead of refusing: a card put aside comes back through the minus's own request, one the project focus holds back is let through, and a row of an automation's card brings that card, which draws the row only inside its body (`docs/live-voice/cards-list.md`).
 A crewmate's card held for its close-out comes forward through bring forward's own request (`inf:cards:show`), as every surface's bring forward does (`docs/card-threads.md`, "Moving a card").
 One waiting on its author's answer, its change's merge or the end of another writer's turn moves nothing, and the voice hears where it waits and when it comes back.
 A crewmate's card the home still keeps waiting after the request moves nothing too, and the voice hears it could not be brought forward.
@@ -295,27 +292,6 @@ A go-to's answer waits for its card to reach the front.
 Putting a card aside, going to one put aside and bringing every card back move only once the home saved them and the window read the cards again, so those answers wait for the card to reach or leave the front, or for the cards brought back to leave the put-aside list, up to two seconds (`ranMove` in `callController.ts`).
 `Calls` then tells the voice the card in front and gives the press its result: what moved, the card in front now and, for a card brought from elsewhere, where it was, or that nothing moved and why, which the voice says.
 A move the window does not answer within `MOVE_WAIT_MS` is answered that the screen did not answer.
-
-### The cards list
-
-The voice picks the card a person asks for; no code matches their words to titles.
-On a call that runs the voice's moves, `Calls` gives the voice the cards it can bring up beside the card note, through each voice's `setCard`, as the call opens and whenever the list changes (`Calls.cardsChanged`); an unchanged list is not told again.
-GPT-Live, which calls no tool and so never presses a handle, gets no cards list: its `setCard` drops it.
-OpenAI's approval screen still names the list, since one approval covers its source and GPT-Realtime gets it.
-The list holds every open card and every row inside an automation card, read from the home's one place reader (`CardService.places`, through `homeCallCards`), each with:
-
-- a handle, `c1`, `c2` and on, which names the same card for the whole call and never another, even once its card closed (`CallCardHandles`);
-- its title, and its task's title when that differs;
-- its task's key;
-- where it stands: on the stack, put aside, off the stack until its change merges, a turn ends or its author answers, or a row inside another card's handle.
-
-An ended card is left out.
-The card note names the handle of the card in front.
-The served words (`PRESS_INSTRUCTIONS`) tell the voice to pick the card the person means from the list by its title, task, key or place, however loosely they word it, and to press `cards.go-to` with its handle, which it never says aloud.
-When the words fit two or more cards about as well, it moves nothing and asks which, naming the two or three closest titles; since titles often share most of their words, the served words have it look down the whole list for a second card that fits as well before it goes to one.
-When none fits, it moves nothing, says so and names the closest; a card not on the list is closed, so it calls `work` for it.
-A window or phone whose connection lists `call-voice-card-ids` gets the card's id with its title; an older one gets the exact title alone and still finds the card by it.
-`voiceGoTo.bounded.test.ts` runs every stack of three cards, each absent, on the stack, put aside, waiting three ways, ended or a row, after an opening list that gave the handles in another order, and checks that a go-to pushes only the card the handle named, or its row's automation card, or pushes nothing and tells the voice why.
 
 ### Answering the card in front
 

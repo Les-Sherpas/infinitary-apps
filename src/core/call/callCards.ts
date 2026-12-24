@@ -3,9 +3,9 @@ import type { Card } from "@shared/cards";
 import { type CardsListEntry, cardsListText } from "../prompts/liveVoiceCall";
 
 /**
- * The cards a call's voice can bring up (docs/live-voice.md, "The cards
- * list"): every open card and every row of an automation card, as the home's
- * one place reader (`inf:cards:places`) places them, with each card's task.
+ * The cards a call's voice can bring up (docs/live-voice/cards-list.md):
+ * every open card and every row of an automation card, as the home's one
+ * place reader (`inf:cards:places`) places them, with each card's task.
  * A closed or ended card is not one of them.
  */
 export type CallCard = {
