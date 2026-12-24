@@ -140,6 +140,11 @@ const VOICES: Record<string, Voice> = {
     key: "GEMINI_API_KEY",
     turnless: true,
   },
+  "gemini-4-live": {
+    pick: { source: "gemini", model: "gemini-4-live" },
+    key: "GEMINI_API_KEY",
+    turnless: true,
+  },
   "gpt-realtime-openrouter": {
     pick: { source: "openai", model: "gpt-realtime-2.1" },
     key: "OPENROUTER_API_KEY",
@@ -249,9 +254,9 @@ const { LiveVoiceModels: Models } = await runner.import<{
 const { Calls: CallService } = await runner.import<{ Calls: typeof Calls }>(
   "/src/core/call/calls.ts",
 );
-const { openSocket } = await runner.import<typeof import("../src/core/call/voiceSession.ts")>(
-  "/src/core/call/voiceSession.ts",
-);
+const { openSocket, GEMINI_REPEATED_CALL } = await runner.import<
+  typeof import("../src/core/call/voiceSession.ts")
+>("/src/core/call/voiceSession.ts");
 const { openOpenAiVoiceSocket } = await runner.import<
   typeof import("../src/core/pi/openAiVoiceSocket.ts")
 >("/src/core/pi/openAiVoiceSocket.ts");
@@ -839,6 +844,11 @@ async function holdCall(
         press: (press) => {
           notePress(press);
           events.press?.(press);
+        },
+        provider: (event) => {
+          if (event.type === GEMINI_REPEATED_CALL)
+            line("  answered again:", "the same call, with nothing said since; it did not run");
+          events.provider?.(event);
         },
       });
       const sendResult = opened.session.sendResult.bind(opened.session);

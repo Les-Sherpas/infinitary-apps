@@ -4,6 +4,7 @@ import {
   earlierResultNote,
   FINISHES_LAST,
   openingCard,
+  REPEATED_CALL_RESULT,
   retoldInstructions,
   silentCardNote,
 } from "../prompts/liveVoiceCall";
@@ -728,6 +729,9 @@ function geminiEvents(message: Record<string, unknown>): string[] {
  */
 export const GEMINI_REFUSED = 1007;
 
+/** The trace type of a call Gemini made again before the captain spoke, which `openGeminiVoice` answers and never runs. */
+export const GEMINI_REPEATED_CALL = "toolCall.repeated";
+
 /**
  * Whether a Gemini Live model's tool calls hold its speech until their
  * result. Google documents gemini-3.1-flash-live-preview as never running a
@@ -830,13 +834,46 @@ export async function openGeminiVoice(input: {
   const send = (message: unknown) => {
     if (!closed && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
   };
+  // Every call since the captain was last heard, by its tool and arguments,
+  // with its id and whether a repeat of it was answered aloud. Google warns
+  // that Gemini Live can make the same call twice, and Gemini 4 Live made it
+  // again about half a second after its result, with nothing said between:
+  // such a call is answered and never runs again. Hearing the captain clears
+  // it, so words asked again run again; Gemini 2.5 sends no voice activity,
+  // and its transcript of the words comes before their call.
+  const sinceHeard = new Map<string, { id: string; aloud: boolean }>();
+  const spokenResults = new Set<string>();
+  const heardAgain = () => {
+    sinceHeard.clear();
+    spokenResults.clear();
+  };
   // Gemini takes a result only under the name of the function that asked for it.
   const named = new Map<string, string>();
+  const respond = (id: string, result: string, speak: boolean) => {
+    if (speak) spokenResults.add(id);
+    send({
+      toolResponse: {
+        functionResponses: [
+          {
+            id,
+            name: named.get(id) ?? input.setup.tools[0]?.name,
+            response: { result },
+            // Google reads scheduling beside the response, never inside it: there
+            // it ignored SILENT, so a result meant to pass unspoken was spoken, and
+            // the model read "scheduling" as part of what its press or work did.
+            scheduling: speak ? "WHEN_IDLE" : "SILENT",
+          },
+        ],
+      },
+    });
+  };
   socket.on("message", (data) => {
     const message = parse(data);
     if (!message) return;
     const content = message.serverContent as Record<string, unknown> | undefined;
     for (const type of geminiEvents(message)) input.events.provider?.({ type });
+    if ((message.voiceActivity as { type?: unknown } | undefined)?.type === "ACTIVITY_START")
+      heardAgain();
     if (content) {
       const turn = content.modelTurn as { parts?: unknown[] } | undefined;
       for (const part of turn?.parts ?? []) {
@@ -848,7 +885,10 @@ export async function openGeminiVoice(input: {
           input.events.audio(Buffer.from(inline.data, "base64"));
       }
       const heard = (content.inputTranscription as { text?: unknown } | undefined)?.text;
-      if (typeof heard === "string" && heard) input.events.heard(heard);
+      if (typeof heard === "string" && heard) {
+        heardAgain();
+        input.events.heard(heard);
+      }
       const said = (content.outputTranscription as { text?: unknown } | undefined)?.text;
       if (typeof said === "string" && said) input.events.said(said);
       if (content.interrupted) input.events.cut();
@@ -858,6 +898,23 @@ export async function openGeminiVoice(input: {
       const typed = call as { id?: unknown; name?: unknown; args?: Record<string, unknown> };
       if (typeof typed.id !== "string") continue;
       if (typeof typed.name === "string") named.set(typed.id, typed.name);
+      const same = JSON.stringify([
+        typed.name,
+        Object.entries(typed.args ?? {}).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
+      ]);
+      const first = sinceHeard.get(same);
+      if (first) {
+        input.events.provider?.({ type: GEMINI_REPEATED_CALL });
+        // Gemini 4 Live made the repeat in place of saying its first result, and
+        // a silent answer left the captain with no word of the move or press it
+        // made, so the first repeat of a spoken result is answered aloud. Only
+        // once, so a voice calling again on that answer cannot loop on it.
+        const aloud = !first.aloud && spokenResults.has(first.id);
+        if (aloud) first.aloud = true;
+        respond(typed.id, REPEATED_CALL_RESULT, aloud);
+        continue;
+      }
+      sinceHeard.set(same, { id: typed.id, aloud: false });
       toolCalled(input.setup, input.events, { id: typed.id, name: typed.name, args: typed.args });
     }
     const resumption = message.sessionResumptionUpdate as
@@ -927,20 +984,9 @@ export async function openGeminiVoice(input: {
         },
       });
     },
-    sendResult(id, result, speak) {
-      send({
-        toolResponse: {
-          functionResponses: [
-            {
-              id,
-              name: named.get(id) ?? input.setup.tools[0]?.name,
-              response: { result, scheduling: speak ? "WHEN_IDLE" : "SILENT" },
-            },
-          ],
-        },
-      });
-    },
+    sendResult: respond,
     sendText(text) {
+      heardAgain();
       send({ clientContent: { turns: [{ role: "user", parts: [{ text }] }], turnComplete: true } });
     },
     tellEarlier(request, result, speak) {
