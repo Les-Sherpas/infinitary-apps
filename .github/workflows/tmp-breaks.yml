@@ -1,0 +1,35 @@
+name: tmp-breaks
+on:
+  push:
+    branches: [tmp/check-review-wait-breaks]
+concurrency:
+  group: tmp-breaks
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  break:
+    name: Break · ${{ matrix.break }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        break: [none, old-behavior, no-lane-hold, no-wait-when-lost, no-turn-hold, no-review-sweep]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/pnpm
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: ./.github/actions/node-headers
+      - uses: ./.github/actions/electron-download
+      - run: pnpm install --frozen-lockfile
+        env:
+          NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
+      - if: matrix.break != 'none'
+        run: python3 -I tests/tmp/break.py src/core/orchestrator ${{ matrix.break }} && git diff
+      - run: pnpm exec vitest run src/core/orchestrator/reviewReads.builderReturn.bounded.test.ts
