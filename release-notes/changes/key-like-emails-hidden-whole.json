@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "key-like-emails-hidden-whole",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Emails that look partly like a key are hidden whole",
+      "body": "An email address such as xai-team@example.com now sits whole under its gray bar on screen, reads as dots in a card you share, and is refused whole in a feedback report. Before, the part that looked like a key was hidden and the rest, such as @example.com, stayed readable.",
+      "noPicture": "Its picture pair is taken from the built app and follows in the next commit on this branch.",
+      "noDocsSite": "The Settings page already says emails show as gray bars; that is now true of these too.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
