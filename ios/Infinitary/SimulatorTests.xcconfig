@@ -7,3 +7,6 @@ PHONE_TEST_ENTITLEMENTS = -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitl
 PHONE_TEST_NOTIFICATIONS_ENTITLEMENTS = -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker "$(SRCROOT)/SimulatorNotifications.entitlements"
 // INF-7417: the widget part reads the widget's record from the glance group it shares with the app.
 PHONE_TEST_WIDGET_ENTITLEMENTS = -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker "$(SRCROOT)/SimulatorWidget.entitlements"
+// INF-17193: a phone gives the app's main thread 1 MB of stack and a simulator 8 MB, so a view that overflowed a phone's
+// at launch passed every journey. The app under test gets a phone's.
+PHONE_TEST_STACK = -Xlinker -stack_size -Xlinker 0x100000
