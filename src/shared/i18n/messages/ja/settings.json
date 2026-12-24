@@ -1569,6 +1569,7 @@
   "settingsLiveVoiceCostGrok": "通話中はずっと、各通話が Grok サブスクリプションの利用枠を使います。",
   "settingsLiveVoiceCostOpenai": "通話中はずっと、OpenAI がキーのアカウントに各通話の料金を請求します。",
   "settingsLiveVoiceCostOpenrouter": "通話中はずっと、各通話が OpenRouter の残高を使います。",
+  "settingsLiveVoiceDecisionsKeyApart": "判断の Gemini キーは別に保管されます。ライブ音声ではここで追加したキーだけを使います。",
   "settingsLiveVoiceGeminiNone": "このキーで使える Gemini のライブ音声は Google の一覧にありません",
   "settingsLiveVoiceGeminiVoices": "Gemini のライブ音声",
   "settingsLiveVoiceHeading": "ライブ音声",

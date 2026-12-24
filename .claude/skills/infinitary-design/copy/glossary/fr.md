@@ -81,6 +81,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | custom API | API personnalisée | Feminine: "une API personnalisée". |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Cartes de décision / Me demander / Proposer les choix par défaut / Décider automatiquement | |
 | decision record | fiche de décision | What Contribution sends, as "fiche" already names a record; "anonymisées" for redacted. |
+| decisions / decision model | décisions / modèle de décision | |
 | default (a card question's option a skip sends) | par défaut | The option a skipped card question sends: "2 par défaut". |
 | delivery | livraison | The record label "Livraison". |
 | demo / recording | démo / enregistrement | Never "vidéo" or "clip". |

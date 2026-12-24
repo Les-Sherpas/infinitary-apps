@@ -1729,6 +1729,7 @@
   "settingsLiveVoiceCostGrok": "تستهلك كل مكالمة رصيد اشتراكك في Grok طوال مدة استمرارها.",
   "settingsLiveVoiceCostOpenai": "تحاسب OpenAI حساب مفتاحك على كل مكالمة طوال مدة استمرارها.",
   "settingsLiveVoiceCostOpenrouter": "تستهلك كل مكالمة رصيدك في OpenRouter طوال مدة استمرارها.",
+  "settingsLiveVoiceDecisionsKeyApart": "مفتاح Gemini المحفوظ للقرارات منفصل؛ يستخدم الصوت المباشر المفتاح المضاف هنا فقط.",
   "settingsLiveVoiceGeminiNone": "لا تعرض Google أي صوت مباشر لهذا المفتاح",
   "settingsLiveVoiceGeminiVoices": "أصوات Gemini المباشرة",
   "settingsLiveVoiceHeading": "الصوت المباشر",

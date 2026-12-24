@@ -134,12 +134,14 @@ export function ModelsSection({
   const dormant = [
     ...new Map((routing?.dormantPins ?? []).map((pin) => [servedModelKey(pin), pin])).values(),
   ];
+  const decisionsGeminiKept =
+    decisions?.natives.some((native) => native.id === "gemini" && native.keyStored) ?? false;
   // Live voice lists every provider even with nothing to place on the board; Decisions is not
   // drawn then, so its error shows beside Live voice.
   if (models.length === 0 && dormant.length === 0)
     return (
       <>
-        <LiveVoiceGroup accountsKey={accountsKey} />
+        <LiveVoiceGroup accountsKey={accountsKey} decisionsGeminiKept={decisionsGeminiKept} />
         <SettingError error={decisionsError ?? null} surface="decisions" />
       </>
     );
@@ -292,7 +294,11 @@ export function ModelsSection({
               onSetDecisionUse={onSetDecisionUse}
             />
           )}
-          <LiveVoiceGroup accountsKey={accountsKey} onGeminiKept={setLiveVoiceGeminiKept} />
+          <LiveVoiceGroup
+            accountsKey={accountsKey}
+            onGeminiKept={setLiveVoiceGeminiKept}
+            decisionsGeminiKept={decisionsGeminiKept}
+          />
           <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
             <Button
               ref={resetButton}

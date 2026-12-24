@@ -1665,6 +1665,7 @@
   "settingsLiveVoiceCostGrok": "Każde połączenie zużywa limit twojej subskrypcji Grok przez cały czas jego trwania.",
   "settingsLiveVoiceCostOpenai": "OpenAI obciąża każdym połączeniem konto twojego klucza przez cały czas jego trwania.",
   "settingsLiveVoiceCostOpenrouter": "Każde połączenie zużywa twoje saldo OpenRouter przez cały czas jego trwania.",
+  "settingsLiveVoiceDecisionsKeyApart": "Klucz Gemini dla decyzji jest przechowywany osobno; głos na żywo używa tylko klucza dodanego tutaj.",
   "settingsLiveVoiceGeminiNone": "Google nie podaje żadnego głosu na żywo dla tego klucza",
   "settingsLiveVoiceGeminiVoices": "Głosy na żywo Gemini",
   "settingsLiveVoiceHeading": "Głos na żywo",

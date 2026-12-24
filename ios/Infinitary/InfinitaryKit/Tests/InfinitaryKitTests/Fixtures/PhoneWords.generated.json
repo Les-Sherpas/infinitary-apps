@@ -5687,6 +5687,7 @@
   {"said":{"m":"settingsLiveVoiceCostGrok"},"words":"Each call uses your Grok subscription's allowance for as long as it is on."},
   {"said":{"m":"settingsLiveVoiceCostOpenai"},"words":"OpenAI bills each call to your key's account for as long as it is on."},
   {"said":{"m":"settingsLiveVoiceCostOpenrouter"},"words":"Each call uses your OpenRouter balance for as long as it is on."},
+  {"said":{"m":"settingsLiveVoiceDecisionsKeyApart"},"words":"Your Decisions Gemini key is kept apart; Live voice spends only a key added here."},
   {"said":{"m":"settingsLiveVoiceGeminiNone"},"words":"Google lists no live voice for this key"},
   {"said":{"m":"settingsLiveVoiceGeminiVoices"},"words":"Gemini live voices"},
   {"said":{"m":"settingsLiveVoiceHeading"},"words":"Live voice"},

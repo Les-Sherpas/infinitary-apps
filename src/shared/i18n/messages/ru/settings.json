@@ -1665,6 +1665,7 @@
   "settingsLiveVoiceCostGrok": "Каждый звонок расходует лимит вашей подписки Grok, пока он идёт.",
   "settingsLiveVoiceCostOpenai": "OpenAI выставляет счёт за каждый звонок аккаунту вашего ключа, пока звонок идёт.",
   "settingsLiveVoiceCostOpenrouter": "Каждый звонок расходует ваш баланс OpenRouter, пока он идёт.",
+  "settingsLiveVoiceDecisionsKeyApart": "Ключ Gemini для решений хранится отдельно; живой голос использует только ключ, добавленный здесь.",
   "settingsLiveVoiceGeminiNone": "Google не предлагает для этого ключа ни одного живого голоса",
   "settingsLiveVoiceGeminiVoices": "Живые голоса Gemini",
   "settingsLiveVoiceHeading": "Живой голос",

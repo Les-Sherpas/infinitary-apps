@@ -1665,6 +1665,7 @@
   "settingsLiveVoiceCostGrok": "Každý hovor po celou dobu svého trvání čerpá limit vašeho předplatného Grok.",
   "settingsLiveVoiceCostOpenai": "OpenAI účtuje každý hovor na účet vašeho klíče po celou dobu jeho trvání.",
   "settingsLiveVoiceCostOpenrouter": "Každý hovor po celou dobu svého trvání čerpá váš zůstatek v OpenRouter.",
+  "settingsLiveVoiceDecisionsKeyApart": "Klíč Gemini pro rozhodnutí je uložený zvlášť; živý hlas používá jen klíč přidaný zde.",
   "settingsLiveVoiceGeminiNone": "Google pro tento klíč nenabízí žádný živý hlas",
   "settingsLiveVoiceGeminiVoices": "Živé hlasy Gemini",
   "settingsLiveVoiceHeading": "Živý hlas",

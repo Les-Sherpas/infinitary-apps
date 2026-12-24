@@ -78,6 +78,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | custom API | API personalizada | Feminine: "uma API personalizada". |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Cartões de decisão / Me perguntar / Recomendar padrões / Decidir automaticamente | |
 | decision record | registro de decisões | What Contribution sends; "anonimizados" for redacted. |
+| decisions / decision model | decisões / modelo de decisão | |
 | default (a card question's option a skip sends) | padrão | The option a skipped card question sends. |
 | delivery | entrega | |
 | demo / recording | demonstração / gravação | Never "vídeo" or "clipe". |

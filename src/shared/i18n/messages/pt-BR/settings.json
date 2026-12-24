@@ -1633,6 +1633,7 @@
   "settingsLiveVoiceCostGrok": "Cada ligação usa a franquia da sua assinatura do Grok enquanto durar.",
   "settingsLiveVoiceCostOpenai": "A OpenAI cobra cada ligação na conta da sua chave enquanto ela durar.",
   "settingsLiveVoiceCostOpenrouter": "Cada ligação usa seu saldo do OpenRouter enquanto durar.",
+  "settingsLiveVoiceDecisionsKeyApart": "Sua chave do Gemini das Decisões fica separada; a voz ao vivo usa só uma chave adicionada aqui.",
   "settingsLiveVoiceGeminiNone": "O Google não oferece nenhuma voz ao vivo para esta chave",
   "settingsLiveVoiceGeminiVoices": "Vozes ao vivo do Gemini",
   "settingsLiveVoiceHeading": "Voz ao vivo",

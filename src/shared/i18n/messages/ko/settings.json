@@ -1569,6 +1569,7 @@
   "settingsLiveVoiceCostGrok": "통화가 이어지는 동안 각 통화가 Grok 구독의 사용 한도를 써요.",
   "settingsLiveVoiceCostOpenai": "통화가 이어지는 동안 OpenAI가 각 통화 요금을 키의 계정에 청구해요.",
   "settingsLiveVoiceCostOpenrouter": "통화가 이어지는 동안 각 통화가 OpenRouter 잔액을 써요.",
+  "settingsLiveVoiceDecisionsKeyApart": "결정의 Gemini 키는 따로 보관돼요. 실시간 음성에는 여기서 추가한 키만 써요.",
   "settingsLiveVoiceGeminiNone": "Google이 이 키로 쓸 수 있는 실시간 음성을 하나도 알려 주지 않아요",
   "settingsLiveVoiceGeminiVoices": "Gemini 실시간 음성",
   "settingsLiveVoiceHeading": "실시간 음성",
