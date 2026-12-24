@@ -510,11 +510,11 @@ public struct PhoneTaskFacts: Sendable {
     public static func planNodes(_ items: [PhoneTask.Plan.Item]) -> [PlanNode] {
         let nodes = items.map { PlanNode(label: $0.label, short: $0.short ?? $0.label, state: $0.state, group: nil) }
         let unclipped = foldPlan(nodes, state: \.state).map { fold in
-            [PlanNode(label: fold.folded.map(\.label).joined(separator: ", "), short: "\(fold.folded.count) done",
+            [PlanNode(label: fold.folded.map(\.label).joined(separator: ", "), short: PhoneMessages.uiTaskFactsFoldedDone(count: fold.folded.count),
                       state: "done", group: fold.folded.count)] + fold.rest
         } ?? nodes
         guard let clip = clipPlanLine(unclipped, state: \.state) else { return unclipped }
-        return clip.shown + [PlanNode(label: clip.later.map(\.label).joined(separator: ", "), short: "\(clip.later.count) more",
+        return clip.shown + [PlanNode(label: clip.later.map(\.label).joined(separator: ", "), short: PhoneMessages.uiTaskFactsFoldedMore(count: clip.later.count),
                                       state: clip.later.allSatisfy { $0.state == "done" } ? "done" : "next", group: clip.later.count)]
     }
 }
