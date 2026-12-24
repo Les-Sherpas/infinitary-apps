@@ -391,13 +391,14 @@ describe("owed-items.mjs, what a round lists", () => {
     );
     expect(refused.status).toBe(2);
     expect(refused.stderr).toContain(
-      "1 GitHub read is not saved, such as permission-maintainer-1: run owed-items.mjs reads",
+      "2 GitHub reads are not saved, such as permission-maintainer-1: run owed-items.mjs reads",
     );
     writeFileSync(
       join(dir, "permission-maintainer-1"),
       "status: 200\nok: true\npermission: admin\n",
     );
-    expect(readSaved(dir).permissions).toEqual({ "maintainer-1": "admin" });
+    writeFileSync(join(dir, "permission-reporter-99"), "status: 200\nok: true\npermission: read\n");
+    expect(readSaved(dir).permissions).toEqual({ "maintainer-1": "admin", "reporter-99": "read" });
     const out = execFileSync(
       process.execPath,
       [OWED_CLI, "batches", "--dir", dir, "--since", "none today"],
