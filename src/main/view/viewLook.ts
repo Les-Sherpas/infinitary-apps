@@ -2,6 +2,7 @@ import { contractChange, listsChange } from "@core/connection/contractChanges";
 import { PANELS_IN_EVERY_WINDOW } from "@core/connection/viewHello";
 import type { JoinedHome, OwnLook } from "@core/devices/joinedHome";
 import type { FoldedInto16 } from "@shared/contractFeatures";
+import { HERE } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import { type CoreInvokeChannel, parseInvokeRequest } from "@shared/ipc";
 import {
