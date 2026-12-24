@@ -2853,11 +2853,14 @@
 "menuSettings" = "Einstellungen …";
 "menuWhatsNew" = "Neu in Infinitary";
 "mergeButtonAfterFixing" = "Nach dem Beheben der Fehler zusammenführen";
+"mergeButtonAnyway" = "Trotzdem zusammenführen";
 "mergeButtonBatch" = "Im nächsten Bündel zusammenführen";
 "mergeButtonBranch" = "Branch zusammenführen";
 "mergeButtonFailedChecks" = "Mit fehlgeschlagenen Überprüfungen zusammenführen";
+"mergeButtonNotNow" = "Nicht jetzt";
 "mergeButtonOnceApproved" = "Zusammenführen, sobald genehmigt";
 "mergeButtonPullRequest" = "Pull Request zusammenführen";
+"mergeButtonReviewCarefully" = "Sorgfältig prüfen";
 "mergeButtonSendForReview" = "Zum Review senden";
 "mergeButtonWhenChecksPass" = "Zusammenführen, sobald die Überprüfungen erfolgreich sind";
 "mergeContinues" = "Die Aufgabe geht nach diesem Zusammenführen weiter.";
@@ -2877,6 +2880,8 @@
 "mergeHeldOther" = "Nachdem diese Karte erschienen ist, wurde ein anderer Pull Request zur aktuellen Änderung dieser Aufgabe. Zusammenführen ist wieder verfügbar, sobald die Karte ihn zeigt.";
 "mergeHeldPushed" = "Nachdem diese Karte erschienen ist, wurde eine neuere Version gepusht. Zusammenführen ist wieder verfügbar, sobald die Karte die neuere Version zeigt.";
 "mergeHeldUnpushed" = "Der Branch dieser Aufgabe hat neuere Commits, die nicht gepusht wurden. Zusammenführen ist wieder verfügbar, sobald das Crewmitglied sie pusht und diese Karte erneut zeigt.";
+"mergeLineCloses" = "Das Zusammenführen schließt diese Aufgabe";
+"mergeLineContinues" = "Die Aufgabe geht nach diesem Zusammenführen weiter";
 "mergeLocalConflict" = "Zusammenführen nicht möglich: Konflikt mit neuerer Arbeit in %1$@ (%2$@). Das Crewmitglied bringt die Änderung auf den neuesten Stand.";
 "mergeReadingAllLow" = "Eine Anweisung führt eine Änderung nur zusammen, wenn jedes Risiko niedrig bewertet ist.";
 "mergeReadingAskAnyHigh" = "Eine Anweisung überlässt dir eine Änderung mit einem hoch bewerteten Risiko.";
@@ -8087,9 +8092,12 @@
 "settleApprovalWaitsOnSomeOwners" = "wartet auf %2$@ (Code-Verantwortliche: %1$@)";
 "settleBranchOpenElsewhere" = "der Branch, in den es zusammengeführt wird, ist in einem anderen Ordner geöffnet – wechsle dort zuerst zu einem anderen Branch";
 "settleCannotMerge" = "Zusammenführen nicht möglich: %1$@";
+"settleCare" = "Sorgfalt: %1$@";
 "settleChangeDraft" = "Entwurf · dein Klick markiert ihn als bereit";
 "settleChangeDraftAgain" = "sein Pull Request ist wieder ein Entwurf";
 "settleChangeDraftUnanswered" = "die Anfrage, ihn als bereit zu markieren, blieb ohne Antwort, und er ist weiter ein Entwurf";
+"settleChecksLabel" = "Überprüfungen";
+"settleChecksNotRead" = "noch nicht gelesen";
 "settleCouldNotDiscard" = "Verwerfen nicht möglich: %1$@";
 "settleDiscardedPullOpen" = "Verworfen. Sein Pull Request ist dort, wo das Projekt liegt, noch offen: %1$@";
 "settleDiscardedPullOpenThen" = "Verworfen. Sein Pull Request ist dort, wo das Projekt liegt, noch offen: %2$@. %1$@";
@@ -8106,6 +8114,12 @@
 "settleMergingChange" = "%1$@ wird zusammengeführt";
 "settleMergingChangeAfterTurn" = "%1$@ wird zusammengeführt, sobald sein Crewmitglied mit seiner aktuellen Arbeit fertig ist";
 "settleProjectAddressChanged" = "Die Projektadresse hat sich geändert. Zeige eine neue Merge-Karte an.";
+"settleVerdictBaselineBlocked" = "Auch auf dem Hauptbranch kaputt";
+"settleVerdictFailsOnMain" = "Schlägt auch auf dem Hauptbranch fehl";
+"settleVerdictMissing" = "Noch nicht diagnostiziert";
+"settleVerdictOwnRegression" = "Durch diese Änderung verursacht";
+"settleVerdictSuspectedFlake" = "Vermutlich ein sporadischer Fehler";
+"settleVerdictUnknown" = "Ursache nicht geklärt";
 "shareAddYourName" = "Deinen Namen hinzufügen";
 "shareAuthorNote" = "%1$@ (hat diese Karte geteilt)";
 "shareCancel" = "Abbrechen";
@@ -8409,6 +8423,7 @@
 "taskCaptainPartActivity" = "Dein erster Offizier hat dir die Frage dieser Aufgabe auf einer Karte gestellt: Nur du kannst sie beantworten.";
 "taskChecksAllowedToFail" = "Fehlschlag erlaubt";
 "taskChecksCancelled" = "abgebrochen";
+"taskChecksCannotReadAll" = "nicht alle Überprüfungen lesbar";
 "taskChecksDidNotStart" = "nicht gestartet";
 "taskChecksError" = "Fehler";
 "taskChecksFailed" = "fehlgeschlagen";

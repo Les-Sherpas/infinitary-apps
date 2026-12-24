@@ -2853,11 +2853,14 @@
 "menuSettings" = "设置…";
 "menuWhatsNew" = "Infinitary 新功能";
 "mergeButtonAfterFixing" = "修复错误后合并";
+"mergeButtonAnyway" = "仍然合并";
 "mergeButtonBatch" = "随下一批改动合并";
 "mergeButtonBranch" = "合并分支";
 "mergeButtonFailedChecks" = "检查未通过仍合并";
+"mergeButtonNotNow" = "暂不";
 "mergeButtonOnceApproved" = "批准后合并";
 "mergeButtonPullRequest" = "合并拉取请求";
+"mergeButtonReviewCarefully" = "仔细审查";
 "mergeButtonSendForReview" = "送去审查";
 "mergeButtonWhenChecksPass" = "检查通过后合并";
 "mergeContinues" = "这次合并之后，任务还会继续。";
@@ -2877,6 +2880,8 @@
 "mergeHeldOther" = "这张卡片出现后，另一个拉取请求成了这个任务的当前更改。卡片显示它之后，合并按钮会回来。";
 "mergeHeldPushed" = "这张卡片出现后，又推送了一个更新的版本。卡片显示新版本后，合并按钮会回来。";
 "mergeHeldUnpushed" = "这个任务的分支有尚未推送的更新提交。船员推送它们并重新显示这张卡片后，合并按钮会回来。";
+"mergeLineCloses" = "合并后此任务即关闭";
+"mergeLineContinues" = "这次合并之后，任务还会继续";
 "mergeLocalConflict" = "无法合并：与 %1$@ 中较新的工作有冲突（%2$@）。船员正在更新这项更改。";
 "mergeReadingAllLow" = "指示仅在每项风险都为低时合并更改。";
 "mergeReadingAskAnyHigh" = "根据指示，任何风险为高的更改由你决定。";
@@ -8087,9 +8092,12 @@
 "settleApprovalWaitsOnSomeOwners" = "等待 %2$@（代码所有者：%1$@）";
 "settleBranchOpenElsewhere" = "要合并进的分支在另一个文件夹中打开着——请先把那个文件夹切换到其他分支";
 "settleCannotMerge" = "无法合并：%1$@";
+"settleCare" = "%1$@把关";
 "settleChangeDraft" = "草稿 · 你点击后会标为就绪";
 "settleChangeDraftAgain" = "它的拉取请求又变回了草稿";
 "settleChangeDraftUnanswered" = "标为就绪的请求没有得到回应，它仍显示为草稿";
+"settleChecksLabel" = "检查";
+"settleChecksNotRead" = "尚未读取";
 "settleCouldNotDiscard" = "无法丢弃：%1$@";
 "settleDiscardedPullOpen" = "已丢弃。它的拉取请求在项目托管处仍处于打开状态：%1$@";
 "settleDiscardedPullOpenThen" = "已丢弃。它的拉取请求在项目托管处仍处于打开状态：%2$@。%1$@";
@@ -8106,6 +8114,12 @@
 "settleMergingChange" = "正在合并 %1$@";
 "settleMergingChangeAfterTurn" = "等它的船员做完手头的事，就合并 %1$@";
 "settleProjectAddressChanged" = "项目地址已更改。请显示一张新的合并卡片。";
+"settleVerdictBaselineBlocked" = "主分支上也已损坏";
+"settleVerdictFailsOnMain" = "主分支上也未通过";
+"settleVerdictMissing" = "尚未诊断";
+"settleVerdictOwnRegression" = "由本次改动导致";
+"settleVerdictSuspectedFlake" = "疑似偶发失败";
+"settleVerdictUnknown" = "原因未确定";
 "shareAddYourName" = "添加你的名字";
 "shareAuthorNote" = "%1$@（分享了这张卡片）";
 "shareCancel" = "取消";
@@ -8409,6 +8423,7 @@
 "taskCaptainPartActivity" = "你的大副已在一张卡片上向你提出这项任务的问题：只有你能回答。";
 "taskChecksAllowedToFail" = "允许失败";
 "taskChecksCancelled" = "已取消";
+"taskChecksCannotReadAll" = "无法读取全部检查";
 "taskChecksDidNotStart" = "未开始";
 "taskChecksError" = "出错";
 "taskChecksFailed" = "未通过";

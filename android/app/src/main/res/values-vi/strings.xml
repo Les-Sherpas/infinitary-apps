@@ -3204,11 +3204,14 @@
     <string name="menuSettings">Cài đặt…</string>
     <string name="menuWhatsNew">Có gì mới trong Infinitary</string>
     <string name="mergeButtonAfterFixing">Gộp sau khi sửa các sự cố</string>
+    <string name="mergeButtonAnyway">Vẫn gộp</string>
     <string name="mergeButtonBatch">Gộp trong lô tiếp theo</string>
     <string name="mergeButtonBranch">Gộp nhánh</string>
     <string name="mergeButtonFailedChecks">Gộp dù có kiểm tra thất bại</string>
+    <string name="mergeButtonNotNow">Để sau</string>
     <string name="mergeButtonOnceApproved">Gộp ngay khi được phê duyệt</string>
     <string name="mergeButtonPullRequest">Gộp pull request</string>
+    <string name="mergeButtonReviewCarefully">Rà soát kỹ</string>
     <string name="mergeButtonSendForReview">Gửi đi rà soát</string>
     <string name="mergeButtonWhenChecksPass">Gộp khi các kiểm tra đạt</string>
     <string name="mergeContinues">Tác vụ sẽ tiếp tục sau lần gộp này.</string>
@@ -3228,6 +3231,8 @@
     <string name="mergeHeldOther">Một pull request khác đã trở thành thay đổi hiện tại của tác vụ này sau khi thẻ này xuất hiện. Nút Gộp sẽ trở lại khi thẻ này hiển thị pull request đó.</string>
     <string name="mergeHeldPushed">Một phiên bản mới hơn đã được đẩy lên sau khi thẻ này xuất hiện. Nút Gộp sẽ trở lại khi thẻ này hiển thị phiên bản mới hơn đó.</string>
     <string name="mergeHeldUnpushed">Nhánh của tác vụ này có các commit mới hơn chưa được đẩy lên. Nút Gộp sẽ trở lại khi thủy thủ đẩy chúng lên và hiển thị lại thẻ này.</string>
+    <string name="mergeLineCloses">Gộp sẽ đóng tác vụ này</string>
+    <string name="mergeLineContinues">Tác vụ sẽ tiếp tục sau lần gộp này</string>
     <string name="mergeLocalConflict">Không thể gộp: xung đột với công việc mới hơn trong %1$s (%2$s). Thủy thủ đang cập nhật thay đổi.</string>
     <string name="mergeReadingAllLow">Chỉ dẫn chỉ hợp nhất thay đổi khi mọi rủi ro đều thấp.</string>
     <string name="mergeReadingAskAnyHigh">Theo chỉ dẫn, bạn quyết định thay đổi có rủi ro cao.</string>
@@ -8951,9 +8956,12 @@
     <string name="settleApprovalWaitsOnSomeOwners">đang chờ %2$s (chủ sở hữu mã: %1$s)</string>
     <string name="settleBranchOpenElsewhere">nhánh đích đang mở ở một thư mục khác - hãy chuyển thư mục đó sang nhánh khác trước</string>
     <string name="settleCannotMerge">Không thể gộp: %1$s</string>
+    <string name="settleCare">Độ kỹ lưỡng %1$s</string>
     <string name="settleChangeDraft">nháp · nhấn sẽ đánh dấu sẵn sàng</string>
     <string name="settleChangeDraftAgain">pull request lại đang ở trạng thái nháp</string>
     <string name="settleChangeDraftUnanswered">yêu cầu đánh dấu sẵn sàng không nhận được phản hồi và pull request vẫn đang ở trạng thái nháp</string>
+    <string name="settleChecksLabel">Các kiểm tra</string>
+    <string name="settleChecksNotRead">chưa đọc</string>
     <string name="settleCouldNotDiscard">Không thể hủy bỏ: %1$s</string>
     <string name="settleDiscardedPullOpen">Đã hủy bỏ. Pull request vẫn đang mở tại nơi lưu trữ dự án: %1$s</string>
     <string name="settleDiscardedPullOpenThen">Đã hủy bỏ. Pull request vẫn đang mở tại nơi lưu trữ dự án: %2$s. %1$s</string>
@@ -8970,6 +8978,12 @@
     <string name="settleMergingChange">Đang gộp %1$s</string>
     <string name="settleMergingChangeAfterTurn">Sẽ gộp %1$s ngay khi thủy thủ hoàn tất việc đang làm</string>
     <string name="settleProjectAddressChanged">Địa chỉ dự án đã thay đổi. Hãy hiển thị một thẻ gộp mới.</string>
+    <string name="settleVerdictBaselineBlocked">Cũng hỏng trên nhánh chính</string>
+    <string name="settleVerdictFailsOnMain">Cũng thất bại trên nhánh chính</string>
+    <string name="settleVerdictMissing">Chưa chẩn đoán</string>
+    <string name="settleVerdictOwnRegression">Do thay đổi này gây ra</string>
+    <string name="settleVerdictSuspectedFlake">Nghi là lỗi không ổn định</string>
+    <string name="settleVerdictUnknown">Chưa xác định nguyên nhân</string>
     <string name="shareAddYourName">Thêm tên của bạn</string>
     <string name="shareAuthorNote">%1$s (người chia sẻ thẻ này)</string>
     <string name="shareCancel">Hủy</string>
@@ -9297,6 +9311,7 @@
     <plurals name="taskChecksCancelledCount">
         <item quantity="other">%1$s đã hủy</item>
     </plurals>
+    <string name="taskChecksCannotReadAll">không thể đọc hết các kiểm tra</string>
     <string name="taskChecksDidNotStart">chưa khởi chạy</string>
     <plurals name="taskChecksDidNotStartCount">
         <item quantity="other">%1$s chưa khởi chạy</item>

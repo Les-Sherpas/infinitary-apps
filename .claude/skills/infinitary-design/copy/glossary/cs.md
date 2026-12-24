@@ -195,6 +195,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | MCP service (one turned on in a Google Cloud project) | služba MCP | Feminine, plural "služby MCP"; off is "vypnutá". |
 | median (Usage, Cost per task) | medián | The middle task of a week's finished tasks; never "průměr". |
 | merge | sloučit, sloučení | "Sloučit pull request", "Sloučeno". |
+| Merge anyway (a merge card's button on failed checks) | Přesto sloučit | |
 | merge queue (the host's own) | fronta sloučení | |
 | merged locally | sloučeno lokálně | The "local merge" pill is "Lokálně sloučeno". |
 | Merges on its own | Slučuje sám | |
@@ -265,6 +266,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | Reset (keys, levels or panels to their defaults) | Obnovit | Infinitary itself keeps "resetovat". |
 | retire (a knowledge entry) | vyřadit | "Vyřazeno". |
 | review | posouzení | Neuter; the reviewer is "posuzovatel", kept apart from "kontroly". |
+| Review carefully (a merge card's button) | Pečlivě posoudit | |
 | reviewer (the one Automatic review uses) | posuzovatel | Masculine, matching "posouzení". |
 | revision (of a knowledge entry) | revize | "Revize 3"; kept apart from "verze". |
 | rigor levels: Quick, Default, Careful | Rychlá, Výchozí, Pečlivá | Agreeing with "důkladnost"; "{care} rigor" is "Důkladnost: {care}". |

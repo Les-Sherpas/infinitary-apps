@@ -2853,11 +2853,14 @@
 "menuSettings" = "Ajustes…";
 "menuWhatsNew" = "Novidades do Infinitary";
 "mergeButtonAfterFixing" = "Mesclar depois de corrigir os erros";
+"mergeButtonAnyway" = "Mesclar mesmo assim";
 "mergeButtonBatch" = "Mesclar no próximo lote";
 "mergeButtonBranch" = "Mesclar o branch";
 "mergeButtonFailedChecks" = "Mesclar com as verificações que falharam";
+"mergeButtonNotNow" = "Agora não";
 "mergeButtonOnceApproved" = "Mesclar quando for aprovada";
 "mergeButtonPullRequest" = "Mesclar a solicitação de pull";
+"mergeButtonReviewCarefully" = "Revisar com cuidado";
 "mergeButtonSendForReview" = "Enviar para revisão";
 "mergeButtonWhenChecksPass" = "Mesclar quando as verificações passarem";
 "mergeContinues" = "A tarefa continua depois desta mesclagem.";
@@ -2877,6 +2880,8 @@
 "mergeHeldOther" = "Outra solicitação de pull virou a mudança atual desta tarefa depois que este cartão apareceu. Mesclar volta quando o cartão mostrá-la.";
 "mergeHeldPushed" = "Uma versão mais recente recebeu push depois que este cartão apareceu. Mesclar volta quando o cartão mostrar a versão mais recente.";
 "mergeHeldUnpushed" = "O branch desta tarefa tem commits mais recentes que não receberam push. Mesclar volta quando o tripulante fizer push deles e mostrar este cartão de novo.";
+"mergeLineCloses" = "Mesclar encerra esta tarefa";
+"mergeLineContinues" = "A tarefa continua depois desta mesclagem";
 "mergeLocalConflict" = "Não é possível mesclar: há um conflito com trabalho mais recente em %1$@ (%2$@). O tripulante está atualizando a alteração.";
 "mergeReadingAllLow" = "Uma diretriz mescla uma mudança só quando todos os riscos são baixos.";
 "mergeReadingAskAnyHigh" = "Uma diretriz deixa a seu critério uma mudança com algum risco alto.";
@@ -8087,9 +8092,12 @@
 "settleApprovalWaitsOnSomeOwners" = "aguarda %2$@ (donos do código: %1$@)";
 "settleBranchOpenElsewhere" = "o branch em que ele é mesclado está aberto em outra pasta - mude essa pasta para outro branch primeiro";
 "settleCannotMerge" = "Não é possível mesclar: %1$@";
+"settleCare" = "Cuidado %1$@";
 "settleChangeDraft" = "rascunho · seu clique o marca como pronto";
 "settleChangeDraftAgain" = "a solicitação de pull dela voltou a ser um rascunho";
 "settleChangeDraftUnanswered" = "o pedido para marcá-lo como pronto ficou sem resposta, e ele ainda aparece como rascunho";
+"settleChecksLabel" = "Verificações";
+"settleChecksNotRead" = "ainda não lidas";
 "settleCouldNotDiscard" = "Não foi possível descartar: %1$@";
 "settleDiscardedPullOpen" = "Descartada. A solicitação de pull dela continua aberta onde o projeto fica: %1$@";
 "settleDiscardedPullOpenThen" = "Descartada. A solicitação de pull dela continua aberta onde o projeto fica: %2$@. %1$@";
@@ -8106,6 +8114,12 @@
 "settleMergingChange" = "Mesclando %1$@";
 "settleMergingChangeAfterTurn" = "Mesclando %1$@ assim que o tripulante terminar o que está fazendo";
 "settleProjectAddressChanged" = "O endereço do projeto mudou. Mostre um novo cartão de mesclagem.";
+"settleVerdictBaselineBlocked" = "Quebrado também no branch principal";
+"settleVerdictFailsOnMain" = "Falha também no branch principal";
+"settleVerdictMissing" = "Ainda sem diagnóstico";
+"settleVerdictOwnRegression" = "Causado por esta alteração";
+"settleVerdictSuspectedFlake" = "Suspeita de falha intermitente";
+"settleVerdictUnknown" = "Causa não determinada";
 "shareAddYourName" = "Adicione seu nome";
 "shareAuthorNote" = "%1$@ (compartilhou este cartão)";
 "shareCancel" = "Cancelar";
@@ -8409,6 +8423,7 @@
 "taskCaptainPartActivity" = "Seu imediato levou a pergunta desta tarefa a você em um cartão: só você pode respondê-la.";
 "taskChecksAllowedToFail" = "pode falhar";
 "taskChecksCancelled" = "cancelada";
+"taskChecksCannotReadAll" = "não é possível ler todas as verificações";
 "taskChecksDidNotStart" = "não iniciou";
 "taskChecksError" = "com erro";
 "taskChecksFailed" = "com falha";

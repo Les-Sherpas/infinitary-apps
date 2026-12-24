@@ -3552,11 +3552,14 @@
     <string name="menuSettings">Nastavení…</string>
     <string name="menuWhatsNew">Novinky v aplikaci Infinitary</string>
     <string name="mergeButtonAfterFixing">Sloučit po opravě chyb</string>
+    <string name="mergeButtonAnyway">Přesto sloučit</string>
     <string name="mergeButtonBatch">Sloučit v další dávce</string>
     <string name="mergeButtonBranch">Sloučit větev</string>
     <string name="mergeButtonFailedChecks">Sloučit i přes selhané kontroly</string>
+    <string name="mergeButtonNotNow">Teď ne</string>
     <string name="mergeButtonOnceApproved">Sloučit po schválení</string>
     <string name="mergeButtonPullRequest">Sloučit pull request</string>
+    <string name="mergeButtonReviewCarefully">Pečlivě posoudit</string>
     <string name="mergeButtonSendForReview">Odeslat k posouzení</string>
     <string name="mergeButtonWhenChecksPass">Sloučit, až kontroly projdou</string>
     <string name="mergeContinues">Úkol po tomto sloučení pokračuje.</string>
@@ -3576,6 +3579,8 @@
     <string name="mergeHeldOther">Po zobrazení této karty se aktuální změnou tohoto úkolu stal jiný pull request. Sloučení bude znovu možné, až ho karta zobrazí.</string>
     <string name="mergeHeldPushed">Po zobrazení této karty byla pushnuta novější verze. Sloučení bude znovu možné, až karta zobrazí novější verzi.</string>
     <string name="mergeHeldUnpushed">Větev tohoto úkolu má novější commity, které nebyly pushnuty. Sloučení bude znovu možné, až je člen posádky pushne a tuto kartu zobrazí znovu.</string>
+    <string name="mergeLineCloses">Sloučení tento úkol uzavře</string>
+    <string name="mergeLineContinues">Úkol po tomto sloučení pokračuje</string>
     <string name="mergeLocalConflict">Nelze sloučit: změna koliduje s novější prací ve větvi %1$s (%2$s). Člen posádky ji aktualizuje.</string>
     <string name="mergeReadingAllLow">Zásada sloučí změnu jen tehdy, když jsou všechna rizika hodnocena jako nízká.</string>
     <string name="mergeReadingAskAnyHigh">Zásada vám ponechá každou změnu, u které je některé riziko hodnoceno jako vysoké.</string>
@@ -9812,9 +9817,12 @@
     <string name="settleApprovalWaitsOnSomeOwners">čeká na %2$s (vlastníci kódu: %1$s)</string>
     <string name="settleBranchOpenElsewhere">větev, do které se slučuje, je otevřená v jiné složce – nejdřív v té složce přepněte na jinou větev</string>
     <string name="settleCannotMerge">Nelze sloučit: %1$s</string>
+    <string name="settleCare">Důkladnost: %1$s</string>
     <string name="settleChangeDraft">koncept · vaše kliknutí ho označí jako připravený</string>
     <string name="settleChangeDraftAgain">jeho pull request je znovu koncept</string>
     <string name="settleChangeDraftUnanswered">žádost o označení jako připravený zůstala bez odpovědi a pull request je stále veden jako koncept</string>
+    <string name="settleChecksLabel">Kontroly</string>
+    <string name="settleChecksNotRead">zatím nenačteny</string>
     <string name="settleCouldNotDiscard">Nepodařilo se zahodit: %1$s</string>
     <string name="settleDiscardedPullOpen">Zahozeno. Jeho pull request je tam, kde projekt sídlí, stále otevřený: %1$s</string>
     <string name="settleDiscardedPullOpenThen">Zahozeno. Jeho pull request je tam, kde projekt sídlí, stále otevřený: %2$s. %1$s</string>
@@ -9831,6 +9839,12 @@
     <string name="settleMergingChange">Slučuje se %1$s</string>
     <string name="settleMergingChangeAfterTurn">%1$s se sloučí, až jeho člen posádky dokončí, co právě dělá</string>
     <string name="settleProjectAddressChanged">Adresa projektu se změnila. Zobrazte novou kartu sloučení.</string>
+    <string name="settleVerdictBaselineBlocked">Rozbité i na hlavní větvi</string>
+    <string name="settleVerdictFailsOnMain">Selhává i na hlavní větvi</string>
+    <string name="settleVerdictMissing">Zatím nediagnostikováno</string>
+    <string name="settleVerdictOwnRegression">Způsobeno touto změnou</string>
+    <string name="settleVerdictSuspectedFlake">Podezření na občasné selhání</string>
+    <string name="settleVerdictUnknown">Příčina nezjištěna</string>
     <string name="shareAddYourName">Přidat své jméno</string>
     <string name="shareAuthorNote">%1$s (sdílí tuto kartu)</string>
     <string name="shareCancel">Zrušit</string>
@@ -10182,6 +10196,7 @@
         <item quantity="many">%1$s zrušeno</item>
         <item quantity="other">%1$s zrušeno</item>
     </plurals>
+    <string name="taskChecksCannotReadAll">nelze načíst všechny kontroly</string>
     <string name="taskChecksDidNotStart">nespustila se</string>
     <plurals name="taskChecksDidNotStartCount">
         <item quantity="one">%1$s se nespustila</item>

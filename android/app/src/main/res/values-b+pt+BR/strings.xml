@@ -3436,11 +3436,14 @@
     <string name="menuSettings">Ajustes…</string>
     <string name="menuWhatsNew">Novidades do Infinitary</string>
     <string name="mergeButtonAfterFixing">Mesclar depois de corrigir os erros</string>
+    <string name="mergeButtonAnyway">Mesclar mesmo assim</string>
     <string name="mergeButtonBatch">Mesclar no próximo lote</string>
     <string name="mergeButtonBranch">Mesclar o branch</string>
     <string name="mergeButtonFailedChecks">Mesclar com as verificações que falharam</string>
+    <string name="mergeButtonNotNow">Agora não</string>
     <string name="mergeButtonOnceApproved">Mesclar quando for aprovada</string>
     <string name="mergeButtonPullRequest">Mesclar a solicitação de pull</string>
+    <string name="mergeButtonReviewCarefully">Revisar com cuidado</string>
     <string name="mergeButtonSendForReview">Enviar para revisão</string>
     <string name="mergeButtonWhenChecksPass">Mesclar quando as verificações passarem</string>
     <string name="mergeContinues">A tarefa continua depois desta mesclagem.</string>
@@ -3460,6 +3463,8 @@
     <string name="mergeHeldOther">Outra solicitação de pull virou a mudança atual desta tarefa depois que este cartão apareceu. Mesclar volta quando o cartão mostrá-la.</string>
     <string name="mergeHeldPushed">Uma versão mais recente recebeu push depois que este cartão apareceu. Mesclar volta quando o cartão mostrar a versão mais recente.</string>
     <string name="mergeHeldUnpushed">O branch desta tarefa tem commits mais recentes que não receberam push. Mesclar volta quando o tripulante fizer push deles e mostrar este cartão de novo.</string>
+    <string name="mergeLineCloses">Mesclar encerra esta tarefa</string>
+    <string name="mergeLineContinues">A tarefa continua depois desta mesclagem</string>
     <string name="mergeLocalConflict">Não é possível mesclar: há um conflito com trabalho mais recente em %1$s (%2$s). O tripulante está atualizando a alteração.</string>
     <string name="mergeReadingAllLow">Uma diretriz mescla uma mudança só quando todos os riscos são baixos.</string>
     <string name="mergeReadingAskAnyHigh">Uma diretriz deixa a seu critério uma mudança com algum risco alto.</string>
@@ -9525,9 +9530,12 @@
     <string name="settleApprovalWaitsOnSomeOwners">aguarda %2$s (donos do código: %1$s)</string>
     <string name="settleBranchOpenElsewhere">o branch em que ele é mesclado está aberto em outra pasta - mude essa pasta para outro branch primeiro</string>
     <string name="settleCannotMerge">Não é possível mesclar: %1$s</string>
+    <string name="settleCare">Cuidado %1$s</string>
     <string name="settleChangeDraft">rascunho · seu clique o marca como pronto</string>
     <string name="settleChangeDraftAgain">a solicitação de pull dela voltou a ser um rascunho</string>
     <string name="settleChangeDraftUnanswered">o pedido para marcá-lo como pronto ficou sem resposta, e ele ainda aparece como rascunho</string>
+    <string name="settleChecksLabel">Verificações</string>
+    <string name="settleChecksNotRead">ainda não lidas</string>
     <string name="settleCouldNotDiscard">Não foi possível descartar: %1$s</string>
     <string name="settleDiscardedPullOpen">Descartada. A solicitação de pull dela continua aberta onde o projeto fica: %1$s</string>
     <string name="settleDiscardedPullOpenThen">Descartada. A solicitação de pull dela continua aberta onde o projeto fica: %2$s. %1$s</string>
@@ -9544,6 +9552,12 @@
     <string name="settleMergingChange">Mesclando %1$s</string>
     <string name="settleMergingChangeAfterTurn">Mesclando %1$s assim que o tripulante terminar o que está fazendo</string>
     <string name="settleProjectAddressChanged">O endereço do projeto mudou. Mostre um novo cartão de mesclagem.</string>
+    <string name="settleVerdictBaselineBlocked">Quebrado também no branch principal</string>
+    <string name="settleVerdictFailsOnMain">Falha também no branch principal</string>
+    <string name="settleVerdictMissing">Ainda sem diagnóstico</string>
+    <string name="settleVerdictOwnRegression">Causado por esta alteração</string>
+    <string name="settleVerdictSuspectedFlake">Suspeita de falha intermitente</string>
+    <string name="settleVerdictUnknown">Causa não determinada</string>
     <string name="shareAddYourName">Adicione seu nome</string>
     <string name="shareAuthorNote">%1$s (compartilhou este cartão)</string>
     <string name="shareCancel">Cancelar</string>
@@ -9887,6 +9901,7 @@
         <item quantity="many">%1$s canceladas</item>
         <item quantity="other">%1$s canceladas</item>
     </plurals>
+    <string name="taskChecksCannotReadAll">não é possível ler todas as verificações</string>
     <string name="taskChecksDidNotStart">não iniciou</string>
     <plurals name="taskChecksDidNotStartCount">
         <item quantity="one">%1$s não iniciou</item>

@@ -2853,11 +2853,14 @@
 "menuSettings" = "Réglages…";
 "menuWhatsNew" = "Nouveautés d’Infinitary";
 "mergeButtonAfterFixing" = "Fusionner après correction des erreurs";
+"mergeButtonAnyway" = "Fusionner quand même";
 "mergeButtonBatch" = "Fusionner dans le prochain lot";
 "mergeButtonBranch" = "Fusionner la branche";
 "mergeButtonFailedChecks" = "Fusionner avec les vérifications en échec";
+"mergeButtonNotNow" = "Pas maintenant";
 "mergeButtonOnceApproved" = "Fusionner une fois approuvée";
 "mergeButtonPullRequest" = "Fusionner la demande de tirage";
+"mergeButtonReviewCarefully" = "Revoir minutieusement";
 "mergeButtonSendForReview" = "Envoyer en revue";
 "mergeButtonWhenChecksPass" = "Fusionner une fois les vérifications réussies";
 "mergeContinues" = "La tâche se poursuit après cette fusion.";
@@ -2877,6 +2880,8 @@
 "mergeHeldOther" = "Une autre demande de tirage est devenue le changement actuel de cette tâche après l’apparition de cette carte. Fusionner revient quand la carte l’affiche.";
 "mergeHeldPushed" = "Une version plus récente a été poussée après l’apparition de cette carte. Fusionner revient quand la carte affiche la version plus récente.";
 "mergeHeldUnpushed" = "La branche de cette tâche a des commits plus récents qui n’ont pas été poussés. Fusionner revient quand l’équipier les pousse et affiche à nouveau cette carte.";
+"mergeLineCloses" = "La fusion ferme cette tâche";
+"mergeLineContinues" = "La tâche se poursuit après cette fusion";
 "mergeLocalConflict" = "Fusion impossible : conflit avec un travail plus récent dans %1$@ (%2$@). L’équipier met la modification à jour.";
 "mergeReadingAllLow" = "Une directive fusionne une modification seulement si chaque risque est faible.";
 "mergeReadingAskAnyHigh" = "Une directive vous réserve une modification dont un risque est élevé.";
@@ -8087,9 +8092,12 @@
 "settleApprovalWaitsOnSomeOwners" = "attend %2$@ (propriétaires du code : %1$@)";
 "settleBranchOpenElsewhere" = "la branche dans laquelle il fusionne est ouverte dans un autre dossier – passez d'abord ce dossier sur une autre branche";
 "settleCannotMerge" = "Fusion impossible : %1$@";
+"settleCare" = "Soin : %1$@";
 "settleChangeDraft" = "brouillon · votre clic la marque comme prête";
 "settleChangeDraftAgain" = "sa demande de tirage est de nouveau un brouillon";
 "settleChangeDraftUnanswered" = "la demande pour la marquer comme prête est restée sans réponse, et elle est toujours en brouillon";
+"settleChecksLabel" = "Vérifications";
+"settleChecksNotRead" = "pas encore lues";
 "settleCouldNotDiscard" = "Abandon impossible : %1$@";
 "settleDiscardedPullOpen" = "Abandonnée. Sa demande de tirage est toujours ouverte là où le projet est hébergé : %1$@";
 "settleDiscardedPullOpenThen" = "Abandonnée. Sa demande de tirage est toujours ouverte là où le projet est hébergé : %2$@. %1$@";
@@ -8106,6 +8114,12 @@
 "settleMergingChange" = "Fusion de %1$@";
 "settleMergingChangeAfterTurn" = "Fusion de %1$@ dès que son équipier aura fini ce qu’il fait";
 "settleProjectAddressChanged" = "L’adresse du projet a changé. Affichez une nouvelle carte de fusion.";
+"settleVerdictBaselineBlocked" = "Cassé aussi sur la branche principale";
+"settleVerdictFailsOnMain" = "Échoue aussi sur la branche principale";
+"settleVerdictMissing" = "Pas encore diagnostiqué";
+"settleVerdictOwnRegression" = "Causé par cette modification";
+"settleVerdictSuspectedFlake" = "Échec intermittent présumé";
+"settleVerdictUnknown" = "Cause non établie";
 "shareAddYourName" = "Ajouter votre nom";
 "shareAuthorNote" = "%1$@ (a partagé cette carte)";
 "shareCancel" = "Annuler";
@@ -8409,6 +8423,7 @@
 "taskCaptainPartActivity" = "Votre second vous a posé la question de cette tâche sur une carte : vous seul pouvez y répondre.";
 "taskChecksAllowedToFail" = "autorisée à échouer";
 "taskChecksCancelled" = "annulée";
+"taskChecksCannotReadAll" = "impossible de lire toutes les vérifications";
 "taskChecksDidNotStart" = "non démarrée";
 "taskChecksError" = "en anomalie";
 "taskChecksFailed" = "échouée";

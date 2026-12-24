@@ -2853,11 +2853,14 @@
 "menuSettings" = "設定…";
 "menuWhatsNew" = "Infinitary 的新功能";
 "mergeButtonAfterFixing" = "修正錯誤後合併";
+"mergeButtonAnyway" = "仍然合併";
 "mergeButtonBatch" = "隨下一個批次合併";
 "mergeButtonBranch" = "合併分支";
 "mergeButtonFailedChecks" = "檢查未通過仍合併";
+"mergeButtonNotNow" = "暫時不要";
 "mergeButtonOnceApproved" = "核准後合併";
 "mergeButtonPullRequest" = "合併 pull request";
+"mergeButtonReviewCarefully" = "仔細審查";
 "mergeButtonSendForReview" = "送交審查";
 "mergeButtonWhenChecksPass" = "檢查通過後合併";
 "mergeContinues" = "這次合併後，任務會繼續進行。";
@@ -2877,6 +2880,8 @@
 "mergeHeldOther" = "這張卡片出現後，另一個 pull request 成了這個任務目前的變更。卡片顯示它之後，合併按鈕會回來。";
 "mergeHeldPushed" = "這張卡片出現後，又推送了一個較新的版本。卡片顯示新版本後，合併按鈕會回來。";
 "mergeHeldUnpushed" = "這個任務的分支有尚未推送的較新提交。船員推送它們並重新顯示這張卡片後，合併按鈕會回來。";
+"mergeLineCloses" = "合併後此任務即關閉";
+"mergeLineContinues" = "這次合併後，任務會繼續進行";
 "mergeLocalConflict" = "無法合併：與 %1$@ 中較新的工作有衝突（%2$@）。船員正在更新這項變更。";
 "mergeReadingAllLow" = "指示僅在每項風險都為低時合併變更。";
 "mergeReadingAskAnyHigh" = "根據指示，任何風險為高的變更由你決定。";
@@ -8087,9 +8092,12 @@
 "settleApprovalWaitsOnSomeOwners" = "等待 %2$@（程式碼擁有者：%1$@）";
 "settleBranchOpenElsewhere" = "要合併進的分支在另一個資料夾中開啟著，請先把那個資料夾切換到其他分支";
 "settleCannotMerge" = "無法合併：%1$@";
+"settleCare" = "謹慎度：%1$@";
 "settleChangeDraft" = "草稿 · 你點擊後會標為就緒";
 "settleChangeDraftAgain" = "它的 pull request 又變回了草稿";
 "settleChangeDraftUnanswered" = "標為就緒的請求沒有得到回應，它仍顯示為草稿";
+"settleChecksLabel" = "檢查";
+"settleChecksNotRead" = "尚未讀取";
 "settleCouldNotDiscard" = "無法捨棄：%1$@";
 "settleDiscardedPullOpen" = "已捨棄。它的 pull request 在專案所在處仍是開啟的：%1$@";
 "settleDiscardedPullOpenThen" = "已捨棄。它的 pull request 在專案所在處仍是開啟的：%2$@。%1$@";
@@ -8106,6 +8114,12 @@
 "settleMergingChange" = "正在合併 %1$@";
 "settleMergingChangeAfterTurn" = "等負責的船員做完手邊的事，就合併 %1$@";
 "settleProjectAddressChanged" = "專案位址已變更。請顯示一張新的合併卡片。";
+"settleVerdictBaselineBlocked" = "主分支上也已損壞";
+"settleVerdictFailsOnMain" = "主分支上也未通過";
+"settleVerdictMissing" = "尚未診斷";
+"settleVerdictOwnRegression" = "由這項變更造成";
+"settleVerdictSuspectedFlake" = "疑似偶發失敗";
+"settleVerdictUnknown" = "原因未確定";
 "shareAddYourName" = "加上你的名字";
 "shareAuthorNote" = "%1$@（分享了這張卡片）";
 "shareCancel" = "取消";
@@ -8409,6 +8423,7 @@
 "taskCaptainPartActivity" = "你的大副已在一張卡片上向你提出這項任務的問題：只有你能回答。";
 "taskChecksAllowedToFail" = "允許失敗";
 "taskChecksCancelled" = "已取消";
+"taskChecksCannotReadAll" = "無法讀取所有檢查";
 "taskChecksDidNotStart" = "未開始";
 "taskChecksError" = "錯誤";
 "taskChecksFailed" = "未通過";

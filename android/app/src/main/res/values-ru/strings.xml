@@ -3552,11 +3552,14 @@
     <string name="menuSettings">Настройки…</string>
     <string name="menuWhatsNew">Что нового в Infinitary</string>
     <string name="mergeButtonAfterFixing">Слить после исправления ошибок</string>
+    <string name="mergeButtonAnyway">Всё равно слить</string>
     <string name="mergeButtonBatch">Слить в следующем пакете</string>
     <string name="mergeButtonBranch">Слить ветку</string>
     <string name="mergeButtonFailedChecks">Слить с непройденными проверками</string>
+    <string name="mergeButtonNotNow">Не сейчас</string>
     <string name="mergeButtonOnceApproved">Слить после одобрения</string>
     <string name="mergeButtonPullRequest">Слить пул-реквест</string>
+    <string name="mergeButtonReviewCarefully">Провести тщательное ревью</string>
     <string name="mergeButtonSendForReview">Отправить на ревью</string>
     <string name="mergeButtonWhenChecksPass">Слить, когда проверки пройдут</string>
     <string name="mergeContinues">После этого слияния задача продолжится.</string>
@@ -3576,6 +3579,8 @@
     <string name="mergeHeldOther">После появления этой карточки текущим изменением задачи стал другой пул-реквест. Слияние снова станет доступно, когда карточка покажет его.</string>
     <string name="mergeHeldPushed">После появления этой карточки была отправлена более новая версия. Слияние снова станет доступно, когда карточка покажет более новую версию.</string>
     <string name="mergeHeldUnpushed">В ветке этой задачи есть более новые коммиты, которые не были отправлены. Слияние снова станет доступно, когда член экипажа отправит их и снова покажет эту карточку.</string>
+    <string name="mergeLineCloses">Слияние закроет эту задачу</string>
+    <string name="mergeLineContinues">После этого слияния задача продолжится</string>
     <string name="mergeLocalConflict">Не удалось слить: конфликт с более новой работой в %1$s (%2$s). Член экипажа обновляет изменение.</string>
     <string name="mergeReadingAllLow">Указание сливает изменение, только когда каждый риск низкий.</string>
     <string name="mergeReadingAskAnyHigh">По указанию решение об изменении с высоким риском принимаете вы.</string>
@@ -9812,9 +9817,12 @@
     <string name="settleApprovalWaitsOnSomeOwners">ждёт: %2$s (владельцы кода: %1$s)</string>
     <string name="settleBranchOpenElsewhere">ветка, в которую выполняется слияние, открыта в другой папке — сначала переключите ту папку на другую ветку</string>
     <string name="settleCannotMerge">Невозможно слить: %1$s</string>
+    <string name="settleCare">Тщательность: %1$s</string>
     <string name="settleChangeDraft">черновик · ваше нажатие отметит его как готовый</string>
     <string name="settleChangeDraftAgain">его пул-реквест снова стал черновиком</string>
     <string name="settleChangeDraftUnanswered">запрос об отметке готовности остался без ответа, и пул-реквест всё ещё значится черновиком</string>
+    <string name="settleChecksLabel">Проверки</string>
+    <string name="settleChecksNotRead">ещё не прочитаны</string>
     <string name="settleCouldNotDiscard">Не удалось отбросить: %1$s</string>
     <string name="settleDiscardedPullOpen">Отброшено. Пул-реквест всё ещё открыт там, где размещён проект: %1$s</string>
     <string name="settleDiscardedPullOpenThen">Отброшено. Пул-реквест всё ещё открыт там, где размещён проект: %2$s. %1$s</string>
@@ -9831,6 +9839,12 @@
     <string name="settleMergingChange">Идёт слияние %1$s</string>
     <string name="settleMergingChangeAfterTurn">Слияние %1$s выполнится, когда член экипажа закончит текущую работу</string>
     <string name="settleProjectAddressChanged">Адрес проекта изменился. Покажите новую карточку слияния.</string>
+    <string name="settleVerdictBaselineBlocked">Сломано и на основной ветке</string>
+    <string name="settleVerdictFailsOnMain">Не проходит и на основной ветке</string>
+    <string name="settleVerdictMissing">Ещё не диагностировано</string>
+    <string name="settleVerdictOwnRegression">Вызвано этим изменением</string>
+    <string name="settleVerdictSuspectedFlake">Похоже на нестабильный сбой</string>
+    <string name="settleVerdictUnknown">Причина не установлена</string>
     <string name="shareAddYourName">Добавить своё имя</string>
     <string name="shareAuthorNote">%1$s (поделился этой карточкой)</string>
     <string name="shareCancel">Отменить</string>
@@ -10182,6 +10196,7 @@
         <item quantity="many">%1$s отменено</item>
         <item quantity="other">%1$s отменены</item>
     </plurals>
+    <string name="taskChecksCannotReadAll">не удаётся прочитать все проверки</string>
     <string name="taskChecksDidNotStart">не запустилась</string>
     <plurals name="taskChecksDidNotStartCount">
         <item quantity="one">%1$s не запустилась</item>

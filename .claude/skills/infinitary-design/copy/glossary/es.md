@@ -165,6 +165,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | MCP service (one turned on in a Google Cloud project) | servicio MCP | "el servicio MCP de Gmail", off is "desactivado", turn on is "activar". |
 | median (Usage, Cost per task) | mediana | The middle task of a week's finished tasks; never "average". |
 | merge | fusionar, fusión | GitHub's Spanish docs say "fusionar una solicitud de incorporación de cambios"; the noun is "fusión" ("Tu fusión queda pendiente"). |
+| Merge anyway (a merge card's button on failed checks) | Fusionar de todos modos | |
 | merge queue (the host's own) | cola de fusión | |
 | Merges on its own / Asks first | Fusiona por su cuenta / Pregunta antes | |
 | message box | cuadro de mensaje | |
@@ -225,6 +226,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | reset (Infinitary on this computer) | restablecer | Settings → General's row that deletes everything the app keeps on this computer; apart from "eliminar", which clears tasks only. |
 | resets (an allowance) | se renueva | "se renueva: 14:32". |
 | review | revisión | "Superó su revisión"; feminine, so its verdict agrees: "superada", "bloqueada". |
+| Review carefully (a merge card's button) | Revisar con cuidado | |
 | reviewer (the one Automatic review uses) | revisor | As Settings' Crew actions description says it. |
 | revision (of a knowledge record) | versión | Kept apart from "revisión", which is review. |
 | rigor levels: Quick, Default, Careful | Rápido, Predeterminado, Cuidadoso | Masculine, agreeing with "cuidado": "Cuidado: Rápido". |

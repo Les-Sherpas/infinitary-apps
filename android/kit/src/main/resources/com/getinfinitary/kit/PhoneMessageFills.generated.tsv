@@ -2968,11 +2968,14 @@ menuSendFeedback
 menuSettings		
 menuWhatsNew		
 mergeButtonAfterFixing		
+mergeButtonAnyway		
 mergeButtonBatch		
 mergeButtonBranch		
 mergeButtonFailedChecks		
+mergeButtonNotNow		
 mergeButtonOnceApproved		
 mergeButtonPullRequest		
+mergeButtonReviewCarefully		
 mergeButtonSendForReview		
 mergeButtonWhenChecksPass		
 mergeContinues		
@@ -2992,6 +2995,8 @@ mergeHeldEarlier
 mergeHeldOther		
 mergeHeldPushed		
 mergeHeldUnpushed		
+mergeLineCloses		
+mergeLineContinues		
 mergeLocalConflict	branch,files	
 mergeReadingAllLow		
 mergeReadingAskAnyHigh		
@@ -8373,9 +8378,12 @@ settleApprovalWaitsOnOwners	who
 settleApprovalWaitsOnSomeOwners	owners,who	
 settleBranchOpenElsewhere		
 settleCannotMerge	problem	
+settleCare	care	
 settleChangeDraft		
 settleChangeDraftAgain		
 settleChangeDraftUnanswered		
+settleChecksLabel		
+settleChecksNotRead		
 settleCouldNotDiscard	problem	
 settleDiscardedPullOpen	problem	
 settleDiscardedPullOpenThen	followup,problem	
@@ -8392,6 +8400,12 @@ settleMergingAfterTurn
 settleMergingChange	change	
 settleMergingChangeAfterTurn	change	
 settleProjectAddressChanged		
+settleVerdictBaselineBlocked		
+settleVerdictFailsOnMain		
+settleVerdictMissing		
+settleVerdictOwnRegression		
+settleVerdictSuspectedFlake		
+settleVerdictUnknown		
 shareAddYourName		
 shareAuthorNote	name	
 shareCancel		
@@ -8703,6 +8717,7 @@ taskChecksAllowedToFail
 taskChecksAllowedToFailCount	count	count
 taskChecksCancelled		
 taskChecksCancelledCount	count	count
+taskChecksCannotReadAll		
 taskChecksDidNotStart		
 taskChecksDidNotStartCount	count	count
 taskChecksError		

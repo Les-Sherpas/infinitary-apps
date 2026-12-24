@@ -3552,11 +3552,14 @@
     <string name="menuSettings">Ustawienia…</string>
     <string name="menuWhatsNew">Co nowego w Infinitary</string>
     <string name="mergeButtonAfterFixing">Scal po naprawieniu błędów</string>
+    <string name="mergeButtonAnyway">Scal mimo to</string>
     <string name="mergeButtonBatch">Scal w następnym pakiecie</string>
     <string name="mergeButtonBranch">Scal gałąź</string>
     <string name="mergeButtonFailedChecks">Scal mimo niezaliczonych kontroli</string>
+    <string name="mergeButtonNotNow">Nie teraz</string>
     <string name="mergeButtonOnceApproved">Scal po zatwierdzeniu</string>
     <string name="mergeButtonPullRequest">Scal pull request</string>
+    <string name="mergeButtonReviewCarefully">Zrecenzuj starannie</string>
     <string name="mergeButtonSendForReview">Wyślij do recenzji</string>
     <string name="mergeButtonWhenChecksPass">Scal, gdy kontrole będą zaliczone</string>
     <string name="mergeContinues">Po tym scaleniu zadanie trwa dalej.</string>
@@ -3576,6 +3579,8 @@
     <string name="mergeHeldOther">Po pojawieniu się tej karty bieżącą zmianą tego zadania stał się inny pull request. Przycisk scalenia wróci, gdy ta karta go pokaże.</string>
     <string name="mergeHeldPushed">Po pojawieniu się tej karty wypchnięto nowszą wersję. Przycisk scalenia wróci, gdy ta karta pokaże nowszą wersję.</string>
     <string name="mergeHeldUnpushed">Gałąź tego zadania ma nowsze commity, których nie wypchnięto. Przycisk scalenia wróci, gdy członek załogi je wypchnie i pokaże tę kartę ponownie.</string>
+    <string name="mergeLineCloses">Scalenie zamyka to zadanie</string>
+    <string name="mergeLineContinues">Po tym scaleniu zadanie trwa dalej</string>
     <string name="mergeLocalConflict">Nie można scalić: konflikt z nowszą pracą w %1$s (%2$s). Członek załogi aktualizuje zmianę.</string>
     <string name="mergeReadingAllLow">Wytyczna scala zmianę tylko wtedy, gdy każde ryzyko jest niskie.</string>
     <string name="mergeReadingAskAnyHigh">Wytyczna zostawia tobie zmianę z jakimkolwiek wysokim ryzykiem.</string>
@@ -9812,9 +9817,12 @@
     <string name="settleApprovalWaitsOnSomeOwners">czeka na: %2$s (właściciele kodu: %1$s)</string>
     <string name="settleBranchOpenElsewhere">gałąź, z którą zmiana ma zostać scalona, jest otwarta w innym folderze – najpierw przełącz ten folder na inną gałąź</string>
     <string name="settleCannotMerge">Nie można scalić: %1$s</string>
+    <string name="settleCare">Staranność: %1$s</string>
     <string name="settleChangeDraft">wersja robocza · twoje kliknięcie oznaczy ją jako gotową</string>
     <string name="settleChangeDraftAgain">jej pull request jest znów wersją roboczą</string>
     <string name="settleChangeDraftUnanswered">prośba o oznaczenie jako gotowy pozostała bez odpowiedzi i pull request nadal jest wersją roboczą</string>
+    <string name="settleChecksLabel">Kontrole</string>
+    <string name="settleChecksNotRead">jeszcze nie odczytano</string>
     <string name="settleCouldNotDiscard">Nie udało się odrzucić: %1$s</string>
     <string name="settleDiscardedPullOpen">Odrzucono. Pull request jest nadal otwarty tam, gdzie znajduje się projekt: %1$s</string>
     <string name="settleDiscardedPullOpenThen">Odrzucono. Pull request jest nadal otwarty tam, gdzie znajduje się projekt: %2$s. %1$s</string>
@@ -9831,6 +9839,12 @@
     <string name="settleMergingChange">Scalanie: %1$s</string>
     <string name="settleMergingChangeAfterTurn">Scalenie (%1$s) nastąpi, gdy członek załogi skończy to, co teraz robi</string>
     <string name="settleProjectAddressChanged">Adres projektu się zmienił. Pokaż nową kartę scalenia.</string>
+    <string name="settleVerdictBaselineBlocked">Zepsute także na gałęzi głównej</string>
+    <string name="settleVerdictFailsOnMain">Nie przechodzi także na gałęzi głównej</string>
+    <string name="settleVerdictMissing">Jeszcze nie zdiagnozowano</string>
+    <string name="settleVerdictOwnRegression">Spowodowane tą zmianą</string>
+    <string name="settleVerdictSuspectedFlake">Podejrzenie sporadycznego błędu</string>
+    <string name="settleVerdictUnknown">Przyczyna nieustalona</string>
     <string name="shareAddYourName">Dodaj swoje imię</string>
     <string name="shareAuthorNote">%1$s (udostępnia tę kartę)</string>
     <string name="shareCancel">Anuluj</string>
@@ -10182,6 +10196,7 @@
         <item quantity="many">%1$s anulowanych</item>
         <item quantity="other">%1$s anulowanej</item>
     </plurals>
+    <string name="taskChecksCannotReadAll">nie można odczytać wszystkich kontroli</string>
     <string name="taskChecksDidNotStart">nie uruchomiła się</string>
     <plurals name="taskChecksDidNotStartCount">
         <item quantity="one">%1$s nie uruchomiła się</item>

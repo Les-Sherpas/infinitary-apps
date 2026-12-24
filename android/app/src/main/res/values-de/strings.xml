@@ -3320,11 +3320,14 @@
     <string name="menuSettings">Einstellungen …</string>
     <string name="menuWhatsNew">Neu in Infinitary</string>
     <string name="mergeButtonAfterFixing">Nach dem Beheben der Fehler zusammenführen</string>
+    <string name="mergeButtonAnyway">Trotzdem zusammenführen</string>
     <string name="mergeButtonBatch">Im nächsten Bündel zusammenführen</string>
     <string name="mergeButtonBranch">Branch zusammenführen</string>
     <string name="mergeButtonFailedChecks">Mit fehlgeschlagenen Überprüfungen zusammenführen</string>
+    <string name="mergeButtonNotNow">Nicht jetzt</string>
     <string name="mergeButtonOnceApproved">Zusammenführen, sobald genehmigt</string>
     <string name="mergeButtonPullRequest">Pull Request zusammenführen</string>
+    <string name="mergeButtonReviewCarefully">Sorgfältig prüfen</string>
     <string name="mergeButtonSendForReview">Zum Review senden</string>
     <string name="mergeButtonWhenChecksPass">Zusammenführen, sobald die Überprüfungen erfolgreich sind</string>
     <string name="mergeContinues">Die Aufgabe geht nach diesem Zusammenführen weiter.</string>
@@ -3344,6 +3347,8 @@
     <string name="mergeHeldOther">Nachdem diese Karte erschienen ist, wurde ein anderer Pull Request zur aktuellen Änderung dieser Aufgabe. Zusammenführen ist wieder verfügbar, sobald die Karte ihn zeigt.</string>
     <string name="mergeHeldPushed">Nachdem diese Karte erschienen ist, wurde eine neuere Version gepusht. Zusammenführen ist wieder verfügbar, sobald die Karte die neuere Version zeigt.</string>
     <string name="mergeHeldUnpushed">Der Branch dieser Aufgabe hat neuere Commits, die nicht gepusht wurden. Zusammenführen ist wieder verfügbar, sobald das Crewmitglied sie pusht und diese Karte erneut zeigt.</string>
+    <string name="mergeLineCloses">Das Zusammenführen schließt diese Aufgabe</string>
+    <string name="mergeLineContinues">Die Aufgabe geht nach diesem Zusammenführen weiter</string>
     <string name="mergeLocalConflict">Zusammenführen nicht möglich: Konflikt mit neuerer Arbeit in %1$s (%2$s). Das Crewmitglied bringt die Änderung auf den neuesten Stand.</string>
     <string name="mergeReadingAllLow">Eine Anweisung führt eine Änderung nur zusammen, wenn jedes Risiko niedrig bewertet ist.</string>
     <string name="mergeReadingAskAnyHigh">Eine Anweisung überlässt dir eine Änderung mit einem hoch bewerteten Risiko.</string>
@@ -9238,9 +9243,12 @@
     <string name="settleApprovalWaitsOnSomeOwners">wartet auf %2$s (Code-Verantwortliche: %1$s)</string>
     <string name="settleBranchOpenElsewhere">der Branch, in den es zusammengeführt wird, ist in einem anderen Ordner geöffnet – wechsle dort zuerst zu einem anderen Branch</string>
     <string name="settleCannotMerge">Zusammenführen nicht möglich: %1$s</string>
+    <string name="settleCare">Sorgfalt: %1$s</string>
     <string name="settleChangeDraft">Entwurf · dein Klick markiert ihn als bereit</string>
     <string name="settleChangeDraftAgain">sein Pull Request ist wieder ein Entwurf</string>
     <string name="settleChangeDraftUnanswered">die Anfrage, ihn als bereit zu markieren, blieb ohne Antwort, und er ist weiter ein Entwurf</string>
+    <string name="settleChecksLabel">Überprüfungen</string>
+    <string name="settleChecksNotRead">noch nicht gelesen</string>
     <string name="settleCouldNotDiscard">Verwerfen nicht möglich: %1$s</string>
     <string name="settleDiscardedPullOpen">Verworfen. Sein Pull Request ist dort, wo das Projekt liegt, noch offen: %1$s</string>
     <string name="settleDiscardedPullOpenThen">Verworfen. Sein Pull Request ist dort, wo das Projekt liegt, noch offen: %2$s. %1$s</string>
@@ -9257,6 +9265,12 @@
     <string name="settleMergingChange">%1$s wird zusammengeführt</string>
     <string name="settleMergingChangeAfterTurn">%1$s wird zusammengeführt, sobald sein Crewmitglied mit seiner aktuellen Arbeit fertig ist</string>
     <string name="settleProjectAddressChanged">Die Projektadresse hat sich geändert. Zeige eine neue Merge-Karte an.</string>
+    <string name="settleVerdictBaselineBlocked">Auch auf dem Hauptbranch kaputt</string>
+    <string name="settleVerdictFailsOnMain">Schlägt auch auf dem Hauptbranch fehl</string>
+    <string name="settleVerdictMissing">Noch nicht diagnostiziert</string>
+    <string name="settleVerdictOwnRegression">Durch diese Änderung verursacht</string>
+    <string name="settleVerdictSuspectedFlake">Vermutlich ein sporadischer Fehler</string>
+    <string name="settleVerdictUnknown">Ursache nicht geklärt</string>
     <string name="shareAddYourName">Deinen Namen hinzufügen</string>
     <string name="shareAuthorNote">%1$s (hat diese Karte geteilt)</string>
     <string name="shareCancel">Abbrechen</string>
@@ -9592,6 +9606,7 @@
         <item quantity="one">%1$s abgebrochen</item>
         <item quantity="other">%1$s abgebrochen</item>
     </plurals>
+    <string name="taskChecksCannotReadAll">nicht alle Überprüfungen lesbar</string>
     <string name="taskChecksDidNotStart">nicht gestartet</string>
     <plurals name="taskChecksDidNotStartCount">
         <item quantity="one">%1$s nicht gestartet</item>
