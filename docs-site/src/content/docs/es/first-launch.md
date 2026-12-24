@@ -4,6 +4,8 @@ source:
     "58f760ea0cb8cda0"
   "#what-the-window-shows":
     "a42188c82c0713ad"
+  "#on-a-computer-your-organization-manages":
+    "09851e4ae9995676"
   "#connect-a-subscription":
     "4bd296e5db7148ca"
   "#set-it-up-on-another-computer":
@@ -58,6 +60,25 @@ Debajo de las opciones, tu primer oficial dice que puedes mudarlo a otra computa
 
 El cuadro de mensaje de abajo todavía no admite escritura y dice «Primero conecta una suscripción».
 Nada más funciona hasta que una suscripción pueda responder a tu primer oficial.
+
+### En una computadora que administra tu organización {#on-a-computer-your-organization-manages}
+
+En una computadora que administra tu organización, el primer inicio puede ofrecer menos de tres opciones.
+
+Si tu organización desactivó el acceso remoto, **Esta computadora** es la única opción.
+Debajo, en lugar de la frase sobre mudar a tu primer oficial más tarde, la línea de tu organización dice:
+
+> Establecido por tu organización · Conexiones desde otros dispositivos: Desactivado.
+> Solo la ventana y la línea de comandos de esta computadora llegan a tu primer oficial.
+
+<img class="picture-dark" src="/pictures/first-launch-remote-off-dark.webp" alt="El primer inicio en una computadora administrada: el primer oficial, sus palabras de bienvenida y la pregunta de dónde debe vivir, sobre una sola opción, Esta computadora, con la línea Establecido por tu organización · Conexiones desde otros dispositivos: Desactivado debajo." width="924" height="497" />
+<img class="picture-light" src="/pictures/first-launch-remote-off-light.webp" alt="El primer inicio en una computadora administrada: el primer oficial, sus palabras de bienvenida y la pregunta de dónde debe vivir, sobre una sola opción, Esta computadora, con la línea Establecido por tu organización · Conexiones desde otros dispositivos: Desactivado debajo." width="924" height="497" />
+
+Si tu organización permite solo algunos tipos de conexión, el primer inicio ofrece las opciones que esos tipos permiten.
+**Esta computadora** se ofrece siempre.
+**Otra computadora** y **Una que ya funciona** se ofrecen solo cuando tu organización permite ventanas de otras computadoras.
+La frase sobre mudar a tu primer oficial más tarde aparece solo cuando permite trabajo en otras computadoras.
+Cuando falta una opción o esa frase, la línea de tu organización nombra los tipos que permite.
 
 ## Conectar una suscripción {#connect-a-subscription}
 

@@ -4,6 +4,8 @@ source:
     "58f760ea0cb8cda0"
   "#what-the-window-shows":
     "a42188c82c0713ad"
+  "#on-a-computer-your-organization-manages":
+    "09851e4ae9995676"
   "#connect-a-subscription":
     "4bd296e5db7148ca"
   "#set-it-up-on-another-computer":
@@ -58,6 +60,25 @@ Unter den Möglichkeiten sagt dein erster Offizier, dass du ihn später unter Ei
 
 Das Nachrichtenfeld unten nimmt noch keine Eingabe an und sagt „Verbinde zuerst ein Abo“.
 Nichts anderes funktioniert, bis ein Abo deinem ersten Offizier antworten kann.
+
+### Auf einem Computer, den deine Organisation verwaltet {#on-a-computer-your-organization-manages}
+
+Auf einem Computer, den deine Organisation verwaltet, bietet der erste Start vielleicht weniger als drei Möglichkeiten an.
+
+Hat deine Organisation den Fernzugriff ausgeschaltet, ist **Dieser Computer** die einzige Möglichkeit.
+Darunter steht statt der Zeile über den späteren Umzug deines ersten Offiziers die Zeile deiner Organisation:
+
+> Von deiner Organisation festgelegt · Verbindungen von anderen Geräten: Aus.
+> Nur das Fenster und die Befehlszeile dieses Computers erreichen deinen ersten Offizier.
+
+<img class="picture-dark" src="/pictures/first-launch-remote-off-dark.webp" alt="Der erste Start auf einem verwalteten Computer: der erste Offizier, seine Willkommensworte und die Frage, wo er wohnen soll, über der einzigen Möglichkeit „Dieser Computer“, darunter die Zeile „Von deiner Organisation festgelegt · Verbindungen von anderen Geräten: Aus“." width="924" height="497" />
+<img class="picture-light" src="/pictures/first-launch-remote-off-light.webp" alt="Der erste Start auf einem verwalteten Computer: der erste Offizier, seine Willkommensworte und die Frage, wo er wohnen soll, über der einzigen Möglichkeit „Dieser Computer“, darunter die Zeile „Von deiner Organisation festgelegt · Verbindungen von anderen Geräten: Aus“." width="924" height="497" />
+
+Erlaubt deine Organisation nur einige Arten von Verbindungen, bietet der erste Start die Möglichkeiten an, die diese Arten zulassen.
+**Dieser Computer** wird immer angeboten.
+**Ein anderer Computer** und **Einer, der schon läuft** werden nur angeboten, wenn deine Organisation Fenster anderer Computer erlaubt.
+Die Zeile über den späteren Umzug deines ersten Offiziers erscheint nur, wenn sie Arbeit auf anderen Computern erlaubt.
+Fehlt eine Möglichkeit oder diese Zeile, nennt die Zeile deiner Organisation die Arten, die sie erlaubt.
 
 ## Ein Abo verbinden {#connect-a-subscription}
 
