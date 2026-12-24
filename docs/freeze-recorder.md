@@ -1,7 +1,7 @@
 # The freeze recorder
 
 The freeze recorder notices when the app's main thread, which handles the captain's clicks and keys and runs the core, stops answering, and records where it was (INF-2061's plan, built as INF-2066).
-Its code is `src/core/freeze/freezeRecorder.ts`, and its watchdog's is `src/core/freeze/watchdog.ts`.
+Its code is `src/core/freeze/freezeRecorder.ts`, its watchdog's is `src/core/freeze/watchdog.ts`, and the native sample's is `src/core/freeze/nativeSample.ts`.
 
 ## When it runs
 
@@ -20,7 +20,12 @@ When no heartbeat has come for 50 ms (`FREEZE_THRESHOLD_MS`, INF-2078's plan: th
 The watchdog asks first and persists an incident start right after, before it handles the answer or another heartbeat: rewriting a record of 500 lines takes milliseconds, and a stall just past the line can end within them (INF-9755, which found a third of call paths read after their stall had ended while two rewrites went ahead of the request).
 When the next heartbeat arrives, it completes the same incident with the processor time the main thread spent during it.
 A stall's length is the gap between the stamps of the heartbeat before it and the one that ended it, so the watchdog's own work after it notices the stall, such as rewriting the record or reading the system's memory, never counts in it (INF-7493, which found stalls just past the line recorded 8 to 16 ms too long with a record an alpha user's size and, whatever its size, many never recorded).
-A gap the watchdog did not see while it lasted, such as one just past the line or one that fell while the watchdog was busy with its own work, is recorded complete when its ending heartbeat arrives, with no start, no call path and no capture times.
+A gap the watchdog did not see while it lasted,
+such as one just past the line or one that fell while the watchdog was busy with its own work,
+is recorded complete when its ending heartbeat arrives,
+with no start,
+no call path and no capture times;
+a long one can still hold a native sample ("The native sample").
 Elapsed times use the monotonic clock; wall time labels the record only.
 A gap through which the watchdog itself did not run for 50 ms past its next look's due time, less the time its own work took, is the whole process or computer pausing, such as for sleep, and is not recorded; the watchdog's own work, such as rewriting a large record, and its sleep until its next look never count as such a pause.
 
@@ -67,7 +72,7 @@ An interrupted line remains interrupted on later starts.
 A completed line holds when the stall began, the time between the heartbeat before it and the one that ended it as the main thread stamped them (`wallMs`), the main thread's own processor time in it (`cpuMs`) and one captured JavaScript location, innermost first, each frame with its function name, file name, line and column.
 `captureRequestedAt` records when the watchdog asked for the call path and `capturedAt` when it received it, independently of the ending heartbeat.
 The same started snapshot is updated as capture facts arrive, so interruption retains observed timing without inventing missing measurements.
-Unfinished snapshots retain no frames, as in the incident lifecycle's original contract.
+Unfinished snapshots retain no JavaScript frames, as in the incident lifecycle's original contract; a native sample stays on them ("The native sample").
 An old record, a stall seen only at its end, or a capture never requested or received leaves the corresponding time absent, never inferred.
 Each line also notes what the main thread's last heartbeat before the stall said about the windows and its speed (INF-3896, which found the app running the same work 2 to 12 times slower than a timing run and could not tell why).
 `window` is `focused` when one of the app's windows had focus, `visible` when one was shown and not minimized, `hidden` when all were hidden or minimized, and `none` with no window; the main thread reads it every tenth heartbeat (`WINDOW_READ_BEATS`), and a process with no windows, such as a computer that runs work, leaves it absent.
@@ -105,6 +110,70 @@ On a computer busy enough to take the processor away from the app, busy code can
 A stall spent inside one long built-in call, such as one JSON parse, is named at its caller, because the main thread answers only when JavaScript runs again, and the innermost name can be the code the caller ran next.
 Every stack is a captured location, not a cause or a duration for any named function, even when processor use is high and capture precedes the ending heartbeat.
 The absence of a `waited` or `late` mark establishes no cause.
+
+## The native sample
+
+A stall that waits outside JavaScript answers for its call path only once the wait is over,
+so its names are what the main thread did next (INF-16226,
+which could not name a 48-second wait from the record).
+So on a Mac,
+when a stall has gone a second (`NATIVE_SAMPLE_AFTER_MS`) with no JavaScript frame read,
+the main thread's native stack is sampled with macOS's own `/usr/bin/sample`,
+a stack every 10 ms for a second (`src/core/freeze/nativeSample.ts`,
+INF-16244).
+Apple signs that program with the right to read another process's stacks, so it reads the signed, hardened app with no entitlement of the app's own and no question to the captain.
+It is a program of its own, started with `hostEnv()` from a thread that does nothing else, the sampler's, so it needs nothing from the stuck thread or from the watchdog.
+The watchdog cannot start it:
+in the two longest waits with no call path that INF-17252 counted,
+its thread was stuck beside the main one for more than 3 seconds,
+at least once in its own write of the record.
+The sampler's thread reads the main thread's newest heartbeat from the memory the threads share, and the watchdog puts what it read on the stall that heartbeat began, once it can.
+It runs one sample at a time,
+so a run of long stalls on a struggling computer never piles samplers on it;
+a stall that reaches its second while another's sample is still being named waits its turn,
+and has none if it ends first.
+
+Each line,
+started or completed,
+then carries `nativeRequestedAt`,
+when the sample was asked for,
+and `native` once it is read:
+`samples`,
+how many stacks were taken,
+and `frames`,
+the most sampled call path,
+innermost first,
+each with its function's `name`,
+its `library`,
+how many of the stacks it was in and `offset`,
+the bytes past the name's start.
+The path ends where fewer than half the stacks agree, so a wait is named to its innermost call and busy native work to the last function most of its stacks share.
+`nativeRequestedAt` with no `native` is a sample that failed,
+was cut off by the app's end,
+or whose stall ended before its last stack,
+which stops the sampler there:
+the stacks are done 1.5 to 3 seconds after the request,
+so a stall of about 3 seconds or more is named,
+and on a very busy computer one of about 4.
+Finding the stacks' names comes after the last stack, so a sample can land after the stall's line was written: it then joins that line, and the tally keeps it without counting the stall again.
+A sample that lands during the stall joins its start, so an app force-quit while stuck leaves its native stack behind, unless the watchdog's own write was stuck until then too.
+
+A library that ships without its functions' names,
+as Electron's own does,
+gives the nearest name it does have,
+so an `offset` of thousands of bytes or more means that name is not the function,
+only its neighbor;
+a function with no name at all reads `???`,
+its `offset` counted from its library's start.
+The library and offset still place the frame for whoever has that version's symbols.
+The frames in the system's libraries, which name what a wait is on, keep their real names.
+Taking the stacks pauses the whole app for a moment each, during a stall that already held it.
+
+Linux and Windows have no such program on every computer:
+Linux ships none,
+and the `ptrace_scope` setting many distributions turn on keeps a child from reading its parent's stacks;
+Windows ships none.
+There a long stall keeps the JavaScript names, the `waited` and `late` marks and the counts of `waits` alone.
 
 ## The minute pass's steps
 
@@ -236,6 +305,14 @@ For each version it holds the runs the recorder started, the time those runs wer
 A location's `gcMs` sums its stalls' `gc` readings and is part of its `stallMs` and `cpuMs`, never added to them; a location kept before it was counted leaves it absent, since its earlier stalls' collections are unknown (INF-14038, which could not tell whether 25.5 s of an alpha's stalls with no captured frames were collections).
 A location is the exact captured call path; a stall with no frames captured has a location of its own.
 It also keeps the longest completed stall whole, or the newest unfinished one when none completed, as the summary's example.
+Beside the locations it keeps the native stacks of the version's sampled stalls ("The native sample"),
+each by its incident with when it began and how long it lasted:
+at most 20 (`SAMPLED_STALLS_MAX`),
+the unfinished ones first,
+then the longest.
+They are kept by stall and never by location,
+since a location's JavaScript names were read after such a wait and one location can hold many different waits,
+and the record's 500 lines can be gone in under two hours.
 Each stall counts toward the version in its own build identity, so an unfinished stall recovered at the next start counts for the version that had it.
 The tally's thread writes it every minute (`TALLY_WRITE_MS`) and when the recorder stops, which waits up to 2 seconds for that last write (`STOP_WAIT_MS`); a run that is force-quit loses the completed stalls of its last minute from the tally, while its unfinished stall is recovered from the record.
 
@@ -245,7 +322,8 @@ Each completed or recovered interrupted incident is handed to the core and count
 When the app first starts on a new version, the watchdog first recovers the previous runs' unfinished stalls and says so (`{ recovered: true }`); the recorder then takes every earlier version out of the tally and hands each that had a stall to the core as that version's summary (`onVersionsEnded`).
 When one of the captain's projects lives at Infinitary's own source on GitHub (`INFINITARY_SOURCE`, matched by where the project lives, not its name), the first mate hears each summary as a `freeze-recorded` wake, at most once per installed app version through the durable inbox's once-identity.
 The wake says how many runs and minutes awake the version had, how many times the main thread stopped and about how many a minute, their time and processor time in all and any that never finished, then every location, most time first, each with its count, time, processor time, longest, first and last seen and uncertain marks, and the longest stall's identity and capture timing.
-A list of locations too long for one message spills whole to a file (`capWithOverflow`), and the wake names it.
+When the version had sampled stalls, their native stacks follow the locations, one line each with the stall's length, start and incident; a version with none says nothing of them.
+A list of locations or of native stacks too long for one message spills whole to a file (`capWithOverflow`), and the wake names it.
 Different call paths, restart, acknowledgement or dismissal do not reset that identity; another installed version has its own allowance.
 A version that ends while no such project is on the list is taken out of the tally and never summarized, and one kept for days sends nothing until the next version starts.
 A wake saved before the tally (one stall, or one run's stalls with its longest) still renders with its old words.
@@ -311,5 +389,6 @@ The journey sees only the work it drives, and only stalls of 50 ms or more, the 
 
 It watches only the app's main thread, not a window's own drawing thread.
 It says nothing of a crash; the crash file does (`docs/crash-file.md`).
+A wait outside JavaScript names its native frames only on a Mac ("The native sample").
 The memory reading reads only the main process, not a window's process, and only where the core runs with its task record; the app running work for another Mac with no window (`docs/helper.md`) takes none.
 The packaged build's fuses turn off the inspector's command-line arguments, not an in-process session; the recorder has not yet been run under them.
