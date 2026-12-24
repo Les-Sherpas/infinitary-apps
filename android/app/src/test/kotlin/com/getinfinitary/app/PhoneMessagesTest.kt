@@ -203,6 +203,29 @@ class PhoneMessagesTest {
     }
 
     /**
+     * INF-17306's goal: the counted labels at the ends of a long plan's line in a crew summary, such as 7 done and 7
+     * more, read in the phone's language in every catalog language, as the desktop's own messages word them. The plan is
+     * the desktop's own recorded one, whose line folds seven finished items and seven later ones.
+     */
+    @Test
+    fun wordsALongPlansEndLabelsWithTheDesktopsMessagesInEveryLanguage() {
+        val row = StandInComputer.recorded("PhoneTaskFacts.generated.json")["cases"].list
+            .single { it["name"].text == "a long plan, folded and clipped" }["row"]!!.jsonObject
+        val items = PhoneTask.read(row).plan!!.items
+        for (tag in catalogTags()) {
+            speak(tag)
+            val rules = PluralRules.forLocale(Locale.forLanguageTag(tag))
+            val messages = catalogMessages(tag)
+            val expected = listOf("uiTaskFactsFoldedDone", "uiTaskFactsFoldedMore").map { name ->
+                val forms = messages.getValue(name) as JSONObject
+                filled(forms.optString(rules.select(7.0), forms.getString("other"))) { "7" }
+            }
+            val ends = PhoneTaskFacts.planNodes(items).filter { it.group != null }
+            assertEquals(tag, expected, ends.map { it.short })
+        }
+    }
+
+    /**
      * INF-11906: the debug build these tests read carries Android's pseudo-language en-XA, so the languages journey
      * finds a word that skipped the catalog by its missing brackets. Every catalog message, each blank filled apart and
      * a plural at each of English's forms, reads bracketed.

@@ -9839,7 +9839,7 @@
     <string name="uiTaskFactsChecks">检查</string>
     <string name="uiTaskFactsDifficulty">难度</string>
     <plurals name="uiTaskFactsFoldedDone">
-        <item quantity="other">已完成 %1$s 项</item>
+        <item quantity="other">完成 %1$s 项</item>
     </plurals>
     <plurals name="uiTaskFactsFoldedMore">
         <item quantity="other">还有 %1$s 项</item>

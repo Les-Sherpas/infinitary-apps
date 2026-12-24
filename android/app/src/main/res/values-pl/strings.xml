@@ -10790,16 +10790,16 @@
     <string name="uiTaskFactsChecks">Kontrole</string>
     <string name="uiTaskFactsDifficulty">Trudność</string>
     <plurals name="uiTaskFactsFoldedDone">
-        <item quantity="one">%1$s ukończony</item>
-        <item quantity="few">%1$s ukończone</item>
-        <item quantity="many">%1$s ukończonych</item>
-        <item quantity="other">%1$s ukończonego</item>
+        <item quantity="one">%1$s ukończ.</item>
+        <item quantity="few">%1$s ukończ.</item>
+        <item quantity="many">%1$s ukończ.</item>
+        <item quantity="other">%1$s ukończ.</item>
     </plurals>
     <plurals name="uiTaskFactsFoldedMore">
-        <item quantity="one">jeszcze %1$s</item>
-        <item quantity="few">jeszcze %1$s</item>
-        <item quantity="many">jeszcze %1$s</item>
-        <item quantity="other">jeszcze %1$s</item>
+        <item quantity="one">%1$s więcej</item>
+        <item quantity="few">%1$s więcej</item>
+        <item quantity="many">%1$s więcej</item>
+        <item quantity="other">%1$s więcej</item>
     </plurals>
     <string name="uiTaskFactsModel">Model</string>
     <string name="uiTaskFactsNow">Teraz</string>

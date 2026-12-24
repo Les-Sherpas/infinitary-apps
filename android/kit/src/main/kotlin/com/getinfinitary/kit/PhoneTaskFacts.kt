@@ -528,10 +528,10 @@ class PhoneTaskFacts(task: PhoneTask, modelName: (String) -> String, unreadable:
         fun planNodes(items: List<PhoneTask.Plan.Item>): List<PlanNode> {
             val nodes = items.map { PlanNode(it.label, it.short ?: it.label, it.state, null) }
             val unclipped = foldPlan(nodes) { it.state }?.let { (folded, rest) ->
-                listOf(PlanNode(folded.joinToString(", ") { it.label }, "${folded.size} done", "done", folded.size)) + rest
+                listOf(PlanNode(folded.joinToString(", ") { it.label }, PhoneMessages.uiTaskFactsFoldedDone(folded.size), "done", folded.size)) + rest
             } ?: nodes
             val (shown, later) = clipPlanLine(unclipped) { it.state } ?: return unclipped
-            return shown + PlanNode(later.joinToString(", ") { it.label }, "${later.size} more",
+            return shown + PlanNode(later.joinToString(", ") { it.label }, PhoneMessages.uiTaskFactsFoldedMore(later.size),
                 if (later.all { it.state == "done" }) "done" else "next", later.size)
         }
     }

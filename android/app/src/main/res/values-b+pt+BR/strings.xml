@@ -10473,9 +10473,9 @@
     <string name="uiTaskFactsChecks">Verificações</string>
     <string name="uiTaskFactsDifficulty">Dificuldade</string>
     <plurals name="uiTaskFactsFoldedDone">
-        <item quantity="one">%1$s concluído</item>
-        <item quantity="many">%1$s concluídos</item>
-        <item quantity="other">%1$s concluídos</item>
+        <item quantity="one">%1$s feito</item>
+        <item quantity="many">%1$s feitos</item>
+        <item quantity="other">%1$s feitos</item>
     </plurals>
     <plurals name="uiTaskFactsFoldedMore">
         <item quantity="one">mais %1$s</item>

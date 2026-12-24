@@ -10156,12 +10156,12 @@
     <string name="uiTaskFactsChecks">Überprüfungen</string>
     <string name="uiTaskFactsDifficulty">Schwierigkeit</string>
     <plurals name="uiTaskFactsFoldedDone">
-        <item quantity="one">%1$s erledigt</item>
-        <item quantity="other">%1$s erledigt</item>
+        <item quantity="one">%1$s fertig</item>
+        <item quantity="other">%1$s fertig</item>
     </plurals>
     <plurals name="uiTaskFactsFoldedMore">
-        <item quantity="one">%1$s weiterer</item>
-        <item quantity="other">%1$s weitere</item>
+        <item quantity="one">noch %1$s</item>
+        <item quantity="other">noch %1$s</item>
     </plurals>
     <string name="uiTaskFactsModel">Modell</string>
     <string name="uiTaskFactsNow">Jetzt</string>

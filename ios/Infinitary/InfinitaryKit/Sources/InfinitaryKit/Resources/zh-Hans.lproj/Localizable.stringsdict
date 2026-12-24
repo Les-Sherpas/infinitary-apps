@@ -4452,7 +4452,7 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>other</key>
-      <string>已完成 %1$ld 项</string>
+      <string>完成 %1$ld 项</string>
     </dict>
   </dict>
   <key>uiTaskFactsFoldedMore</key>
