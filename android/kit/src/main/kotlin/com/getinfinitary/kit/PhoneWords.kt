@@ -63,6 +63,9 @@ data class PhoneSaid(val m: String, val a: Map<String, Fill>? = null) {
 object PhoneWords {
     /** What words a message: the app's string resources, or a test's stand-in. */
     interface Source {
+        /** Whether the app's language reads right to left. */
+        val rightToLeft: Boolean get() = false
+
         /** One message in the app's language, its fills in the order `fills(name)` lists them; `count` picks a plural's form. */
         fun format(name: String, fills: List<Any>, count: Int?): String
 
@@ -75,9 +78,46 @@ object PhoneWords {
 
     private fun words(): Source = source ?: error("PhoneWords.source is set by the app before any words are read")
 
-    fun format(name: String, fills: List<Any>, count: Int? = null): String = words().format(name, fills, count)
+    fun format(name: String, fills: List<Any>, count: Int? = null): String =
+        worded(name, fills.map { if (it is String) apart(it) else it }, count)
 
-    fun list(items: List<String>, or: Boolean = false): String = words().list(items, or)
+    /**
+     * One message as the app's resources word it. An Arabic line whose own first letter is not Arabic, one that opens
+     * with Infinitary's name or holds only words set apart, is led by a right-to-left mark (U+200F), so it keeps its
+     * order in a text that takes its direction from its first letter.
+     */
+    private fun worded(name: String, fills: List<Any>, count: Int?): String {
+        val line = words().format(name, fills, count)
+        return if (words().rightToLeft && line.any { readsRightToLeft(it.code) } && !opensRightToLeft(line)) "\u200F$line" else line
+    }
+
+    /** Whether the first letter outside anything set apart is a right-to-left one. */
+    private fun opensRightToLeft(line: String): Boolean {
+        var depth = 0
+        for (point in line.codePoints().toArray()) when {
+            point == 0x2068 -> depth++
+            point == 0x2069 -> depth--
+            depth == 0 && readsRightToLeft(point) -> return true
+            depth == 0 && Character.getDirectionality(point) == Character.DIRECTIONALITY_LEFT_TO_RIGHT -> return false
+        }
+        return false
+    }
+
+    private fun readsRightToLeft(point: Int) = when (Character.getDirectionality(point)) {
+        Character.DIRECTIONALITY_RIGHT_TO_LEFT, Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC -> true
+        else -> false
+    }
+
+    fun list(items: List<String>, or: Boolean = false): String = words().list(items.map(::apart), or)
+
+    /**
+     * Words going inside a line of the app's own, set apart in their own direction (U+2068 to U+2069) in a right-to-left
+     * language, as the iPhone's `String(format:)` sets every name it fills in: an English title keeps its full stop, and
+     * an Arabic line that opens with a name still reads as Arabic. What opens with a digit and holds no letter is a
+     * number, a time or a range, whose signs and order are the language's own.
+     */
+    fun apart(words: String): String =
+        if (!words().rightToLeft || words.isEmpty() || (words[0].isDigit() && words.none(Char::isLetter))) words else "\u2068$words\u2069"
 
     /**
      * Words led by a capital, as a heading reads the Mac's lowercase name of a group: its first letter in upper case,
@@ -123,10 +163,11 @@ object PhoneWords {
                 continue
             }
             filled += when (fill) {
-                is PhoneSaid.Fill.words -> fill.words
+                is PhoneSaid.Fill.words -> apart(fill.words)
                 // A number in a blank that is not a count shows as the Mac's template writes it.
                 is PhoneSaid.Fill.count -> if (fill.count % 1.0 == 0.0) fill.count.toLong().toString() else fill.count.toString()
                 is PhoneSaid.Fill.time -> PhoneFormats.time(fill.time)
+                // The app's own wording stays bare: a part such as "INF-12: " would otherwise take its colon with the key.
                 is PhoneSaid.Fill.part -> when (fill.part.m) {
                     PhoneContract.saidList -> list(fill.part)
                     PhoneContract.saidTally -> tally(fill.part)
@@ -134,7 +175,7 @@ object PhoneWords {
                 } ?: return null
             }
         }
-        return format(said.m, filled, counted)
+        return worded(said.m, filled, counted)
     }
 
     /**

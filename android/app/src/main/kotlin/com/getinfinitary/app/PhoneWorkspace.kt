@@ -705,7 +705,7 @@ fun PhoneWorkspace(
                     .floating(haze, RoundedCornerShape(22.dp), palette, frosted, over("notice", 22.dp)).padding(horizontal = PhoneTheme.space4, vertical = PhoneTheme.space3)
                     .testTag("change-notice"),
             ) {
-                Text(change.words, style = PhoneFonts.callout, color = palette.text)
+                Text(change.words, style = PhoneFonts.callout.ownDirectionFromLeading(), color = palette.text)
             }
         }
         // As on the iPhone, the change notice comes first, since it is about what the captain just did. Home counts a new
@@ -783,7 +783,7 @@ internal fun NewCardNotice(notice: PhoneNotice, haze: HazeState, frosted: Boolea
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text((if (notice.reply) PhoneMessages.`phoneNoticeReply`() else PhoneMessages.`phoneNoticeNewCard`()).uppercase(), style = PhoneFonts.micro, color = palette.accent, maxLines = 1, softWrap = false)
-        Text(notice.title, style = PhoneFonts.callout, color = palette.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(notice.title, style = PhoneFonts.callout.ownDirectionFromLeading(), color = palette.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

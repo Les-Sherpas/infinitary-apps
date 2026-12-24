@@ -330,7 +330,7 @@ internal fun PhoneCallCaptionLines(caption: PhoneCallCaption, working: Boolean) 
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     PhoneSpokenMark()
-                    Text(caption.you, style = PhoneFonts.subheadline, color = palette.text, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    Text(caption.you, style = PhoneFonts.subheadline.ownDirectionFromLeading(), color = palette.text, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.testTag("call-caption-you"))
                 }
             }
@@ -339,7 +339,7 @@ internal fun PhoneCallCaptionLines(caption: PhoneCallCaption, working: Boolean) 
             Box(Modifier.size(10.dp).background(if (working) palette.hot else palette.accent, CircleShape))
             Spacer(Modifier.width(PhoneTheme.space2))
             // The newest words stay in sight as the reply grows past the line.
-            Text(caption.mate.ifEmpty { if (working) PhoneMessages.`phoneComposerWorking`() else "" }, style = PhoneFonts.subheadline,
+            Text(caption.mate.ifEmpty { if (working) PhoneMessages.`phoneComposerWorking`() else "" }, style = PhoneFonts.subheadline.ownDirectionFromLeading(),
                 color = if (caption.mate.isEmpty()) palette.muted else palette.secondary, maxLines = 1, overflow = TextOverflow.StartEllipsis,
                 modifier = Modifier.testTag("call-caption-mate"))
         }

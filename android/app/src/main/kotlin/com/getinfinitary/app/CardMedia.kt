@@ -141,15 +141,17 @@ internal fun escapeOrBackCloses(onClose: () -> Unit): Modifier {
 }
 
 /**
- * Words a card's author or a log wrote take their direction from their own first letter, as the iPhone's text does,
- * rather than from the app's language: in Arabic an English caption keeps its full stop at its end, and a log reads left
- * to right with its line numbers first.
+ * Words a person, the first mate or the crew wrote, and the names they gave things, take their direction from their own
+ * first letter, as all the iPhone's text does, rather than from the app's language: in Arabic an English sentence keeps
+ * its full stop at its end, and a log reads left to right with its line numbers first. Words with no letter, such as a
+ * merge request's `!612`, read left to right there too, which `TextDirection.Content` would leave to the app's language.
  */
-internal fun TextStyle.ownDirection() = copy(textDirection = TextDirection.Content)
+internal fun TextStyle.ownDirection() = copy(textDirection = TextDirection.ContentOrLtr)
 
 /**
- * [ownDirection] for words set among the app's own, such as a crewmate's line beside its label: every line still begins
- * at the app's leading side, as the iPhone's does.
+ * [ownDirection] for words that are not centered: every line still begins at the app's leading side, as the iPhone's
+ * does. The app's own wording takes neither: joined from parts, an Arabic line that opens with a Latin name would turn
+ * around.
  */
 @Composable
 internal fun TextStyle.ownDirectionFromLeading() = ownDirection().copy(textAlign = leadingSide())
@@ -176,7 +178,7 @@ internal fun ViewerHead(title: String, onDone: () -> Unit, done: String = PhoneM
     Layout(
         content = {
             Text(
-                title, style = PhoneFonts.headline, color = palette.text, maxLines = 3, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
+                title, style = PhoneFonts.headline.ownDirection(), color = palette.text, maxLines = 3, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
                 modifier = Modifier.testTag("viewer-title"),
             )
             Box(

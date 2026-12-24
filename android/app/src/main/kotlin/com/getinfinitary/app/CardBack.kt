@@ -78,6 +78,7 @@ import com.getinfinitary.kit.PhoneSentFile
 import com.getinfinitary.kit.PhoneSentLine
 import com.getinfinitary.kit.PhoneSentPictures
 import com.getinfinitary.kit.PhoneSession
+import com.getinfinitary.kit.PhoneWords
 import com.getinfinitary.kit.flag
 import com.getinfinitary.kit.get
 import com.getinfinitary.kit.list
@@ -150,7 +151,7 @@ internal fun ThreadCue(messages: List<JsonElement>, working: Boolean, unread: In
     ) {
         Text(PhoneCardWords.threadWho[who] ?: who, style = PhoneFonts.mono, color = whoColor(who))
         Text(
-            PhoneSentLine.cue(last), style = PhoneFonts.caption, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            PhoneSentLine.cue(last), style = PhoneFonts.caption.ownDirectionFromLeading(), maxLines = 1, overflow = TextOverflow.Ellipsis,
             color = if (who == "host") palette.muted else palette.secondary, modifier = Modifier.weight(1f),
         )
         Text(state, style = PhoneFonts.mono, color = if (unread > 0 && !working) palette.accent else palette.muted)
@@ -234,7 +235,7 @@ internal fun CardBack(
                     Icon(PhoneIcons.minus, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(18.dp))
                 }
             }
-            Text(title, style = PhoneFonts.caption, color = palette.muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            Text(title, style = PhoneFonts.caption.ownDirectionFromLeading(), color = palette.muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(start = PhoneTheme.space4, end = PhoneTheme.space4, bottom = PhoneTheme.space2).testTag("thread-title"))
         }
     }
@@ -408,7 +409,7 @@ private fun ThreadLine(session: PhoneSession, message: JsonElement, onNote: (sus
             }
         }
         if (text.isNotEmpty() || (notes.isEmpty() && sent == null && files.isEmpty())) {
-            Text(linkedWords(text, palette.accent), style = PhoneFonts.callout, color = if (who == "host") palette.secondary else palette.text,
+            Text(linkedWords(text, palette.accent), style = PhoneFonts.callout.ownDirectionFromLeading(), color = if (who == "host") palette.secondary else palette.text,
                 modifier = Modifier.testTag("thread-words"))
         }
         if (notes.isNotEmpty()) ThreadNotes(notes, onNote)
@@ -418,7 +419,7 @@ private fun ThreadLine(session: PhoneSession, message: JsonElement, onNote: (sus
             host = who == "host", label = message["contributor"]["label"].text, clarification = message["clarification"].flag,
         )
         if (contributor.isNotEmpty()) {
-            Text(contributor, style = PhoneFonts.micro, color = palette.muted, modifier = Modifier.testTag("thread-contributor"))
+            Text(contributor, style = PhoneFonts.micro.ownDirectionFromLeading(), color = palette.muted, modifier = Modifier.testTag("thread-contributor"))
         }
         val rows = if (who == "captain") PhoneThreadSettings.rows(message["answers"].list) else emptyList()
         if (rows.isNotEmpty()) ThreadSettings(rows)
@@ -457,11 +458,12 @@ private fun ThreadSettings(rows: List<PhoneThreadSettings.Row>) {
         }
         if (open) Column(Modifier.fillMaxWidth().testTag("thread-settings-rows"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             for (row in rows) {
+                // The setting's name is set apart, so its value's own first letter gives the row its direction.
                 Text(buildAnnotatedString {
-                    withStyle(SpanStyle(color = palette.secondary)) { append(row.key) }
+                    withStyle(SpanStyle(color = palette.secondary)) { append(PhoneWords.apart(row.key)) }
                     append("  ")
                     append(row.value)
-                }, style = PhoneFonts.mono, color = palette.text)
+                }, style = PhoneFonts.mono.ownDirectionFromLeading(), color = palette.text)
             }
         }
     }
