@@ -1393,8 +1393,9 @@ export type BatchHoldFacts = {
   /** The checks its repair's rerun declaration names at its version (`OpenBatch.passed`), or null. */
   passed: readonly string[] | null;
   /**
-   * A check still runs at its version or its declared fix's early run's
-   * commit, the one the app reads (`checksReading`), or the app has not read
+   * A check still runs at the commit the app reads (`checksReading`): its
+   * version, its declared fix's early run's commit, or, while it waits for
+   * its fix, whatever its pull request carries; or the app has not read
    * them yet, as after a restart, when it cannot say none runs.
    */
   checksRun: boolean;
