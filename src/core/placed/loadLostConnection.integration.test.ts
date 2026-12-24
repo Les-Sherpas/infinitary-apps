@@ -225,8 +225,12 @@ describe("a waiting run's claims, in every order of answers", () => {
     const orders = [""];
     for (const order of orders)
       if (order.length < 4) orders.push(...["W", "L", "T"].map((answer) => order + answer));
-    const cases = orders.flatMap((order) => [`W${order}R`, `W${order}K`]);
-    expect(cases).toHaveLength(2 * (1 + 3 + 9 + 27 + 81));
+    // The first claim is answered, or times out while the app may still finish it: either way
+    // the run can hold a place.
+    const cases = ["W", "T"].flatMap((first) =>
+      orders.flatMap((order) => [`${first}${order}R`, `${first}${order}K`]),
+    );
+    expect(cases).toHaveLength(2 * 2 * (1 + 3 + 9 + 27 + 81));
     const wrong: unknown[] = [];
     let next = 0;
     await Promise.all(
@@ -253,7 +257,7 @@ describe("a waiting run's claims, in every order of answers", () => {
     for (const run of [back, answered, timed]) expect(run).toMatchObject({ code: 0, ran: "ran\n" });
     expect(gone).toMatchObject({ code: 1, ran: "", unasked: "R" });
     expect(gone?.errors).toContain("its program never started");
-    // A run the app never answered holds no place, so it says so at once.
+    // A run that loses its very first claim has waited for nothing yet, so it says so at once.
     expect(never).toMatchObject({ code: 1, ran: "", unasked: "R" });
   });
 });
