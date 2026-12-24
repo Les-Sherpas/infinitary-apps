@@ -39,7 +39,7 @@ function home() {
     modelLabel: () => undefined,
   });
   const ran: string[] = [];
-  const { taskProtocol, taskTime } = startHomeTaskProtocol({
+  const { taskProtocol, taskReads } = startHomeTaskProtocol({
     tasks,
     paths,
     repos,
@@ -47,7 +47,7 @@ function home() {
     crewRecords,
     ledger: new DecisionStore(db),
     settings: { getRoutingSettings: () => ({ pins: [] }) } as never,
-    searchClosed: undefined,
+    recordReader: undefined,
     modelLabel: () => undefined,
     step: (name, run) => {
       // The task the test adds sets off a board update, whose steps come due on their own timers.
@@ -71,7 +71,7 @@ function home() {
   const working = () => {
     const record = tasks.get("harbour");
     if (!record) throw new Error("the task is gone");
-    return taskTime(record).lanes.find((lane) => lane.lane === "working")?.totalMs;
+    return taskReads.taskTime(record).lanes.find((lane) => lane.lane === "working")?.totalMs;
   };
   return { tasks, ran, session, working, stop: () => taskProtocol.dispose() };
 }
