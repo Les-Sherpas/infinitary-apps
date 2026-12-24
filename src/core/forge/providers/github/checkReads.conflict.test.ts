@@ -15,7 +15,12 @@ import { afterEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../../../tests/helpers/taskDelivery";
 import { createChangeDelivery } from "../../../orchestrator/changeDelivery";
-import { armWatch, CheckWatcher } from "../../../orchestrator/checkWatch";
+import {
+  armWatch,
+  CHECK_WATCH_FAST_READS,
+  CheckWatcher,
+  checkWatchDelay,
+} from "../../../orchestrator/checkWatch";
 import { type CardChecksDeps, pendingCiGate } from "../../../orchestrator/crewmateCardChecks";
 import type { TypedWake } from "../../../orchestrator/wakes";
 import { openInMemoryDatabase } from "../../../storage/db";
@@ -275,8 +280,11 @@ describe("a pull request GitHub reads as conflicting with its base (#544, #1757)
         if (wake.once) inbox.enqueueSteerOnce(taskId, { ...wake, once: wake.once });
       },
     });
-    advance(60_000);
-    await watcher.poll(clock());
+    // The pull request is read on the watch's slow reads, past its fast ones.
+    for (let read = 0; read <= CHECK_WATCH_FAST_READS && steers.length === 0; read += 1) {
+      advance(checkWatchDelay(read));
+      await watcher.poll(clock());
+    }
     expect(steers).toHaveLength(1);
     expect(steers[0]?.facts).toMatchObject({
       kind: "checks-settled",

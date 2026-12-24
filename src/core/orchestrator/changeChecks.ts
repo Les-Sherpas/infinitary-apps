@@ -265,15 +265,16 @@ export class ChangeChecks {
           (refresh && !handoff.attempt)) &&
         !!origin &&
         atPublishedHead(this.context, record, change, origin);
-      // A reading where no check started reads the pull request too: a
-      // conflict there is why none will start (#1757), so the watch wakes
-      // for it rather than waiting out its bound.
+      // A reading where no check started reads the pull request too on the
+      // same paced reads as the draft: a conflict there is why none will
+      // start (#1757), so the watch wakes for it rather than waiting out its
+      // bound, without a full pull request read on every fast tick.
       const reviewed =
         !checks.problem &&
         change.number !== undefined &&
         forge.pull &&
         (readDraft ||
-          noneStarted(checks) ||
+          (refresh && noneStarted(checks)) ||
           !this.checksPending(record, { change, forge, ...project }, checks))
           ? await inTurn(forge.pull(change.number).catch(() => undefined))
           : undefined;
