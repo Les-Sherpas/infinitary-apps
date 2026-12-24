@@ -105,7 +105,7 @@ class CardsTopBarJourney : CardLayoutJourney() {
         // Beside "1 new" a 320 dp phone leaves the box less than its least width, so the pager stays under the card
         // (`BOX_LEAST`); showing the new card once clears it, then the long card is brought back if it is not the one shown.
         device.findObject(By.res("card-new"))?.let { new ->
-            new.click()
+            new.tapWhenStill()
             device.wait(Until.gone(By.res("card-new")), 5_000)
         }
         if (!restsOn(card.title, 2_000)) {

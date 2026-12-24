@@ -321,7 +321,7 @@ abstract class Journey {
      */
     protected fun chromeBack() {
         val count = device.findObject(By.res("card-head-count")) ?: return
-        count.click()
+        count.tapWhenStill()
         if (waitFor(By.res("settings-button"), 5_000) == null) fail("A tap on the card's bar left the top bar aside\n${dump()}")
     }
 
@@ -333,31 +333,15 @@ abstract class Journey {
      */
     protected fun focusMessageBox() {
         chromeBack()
-        // The box narrows as a card arriving beside it brings the pager's pill, so the tap waits for two readings of its
-        // place to agree; a tap aimed at the wider box landed on the pill.
-        var last: Rect? = null
-        val deadline = SystemClock.uptimeMillis() + WAIT_MS
-        while (SystemClock.uptimeMillis() < deadline) {
-            val now = runCatching { waitFor(By.res("message-input"), 2_000)?.visibleBounds }.getOrNull()
-            if (now != null && now == last) break
-            last = now
-            SystemClock.sleep(300)
-        }
+        // The box narrows as a card arriving beside it brings the pager's pill, which also takes Photos out of it, so
+        // whether it draws Photos is read once the box stands still.
+        withLatest("the message box", find = { requireVisible(By.res("message-input"), "the message box") }) { it.whenStill() }
         // A box that already draws Photos is open, as beside no card or on a wide window, where it draws its last turn too.
         if (device.hasObject(By.res("photos-button"))) return
         tap(By.res("message-input"))
         assertTrue("The message box never took focus\n${dump()}", device.wait(Until.hasObject(By.res("message-input").focused(true)), WAIT_MS))
-        // Focus brings the keyboard up under the row and Photos back into it, so the row rises while Photos appears; a
-        // press sent before both settled reached the button's earlier place, and the Photo Picker never opened.
         if (!CardNodes.waitUntil(WAIT_MS) { imeUp() }) fail("The keyboard never came up for the focused box\n${dump()}")
-        var place: Rect? = null
-        val settled = SystemClock.uptimeMillis() + WAIT_MS
-        while (SystemClock.uptimeMillis() < settled) {
-            val now = runCatching { device.findObject(By.res("photos-button"))?.visibleBounds }.getOrNull() ?: break
-            if (now == place) break
-            place = now
-            SystemClock.sleep(300)
-        }
+        CardNodes.awaitSettled()
     }
 
     /**

@@ -173,7 +173,7 @@ class TalkComposeJourney : TalkJourney() {
                 for (step in 0 until 3) {
                     if (waitFor(By.res("message-box"), 1_000) != null) break
                     cardScroller()?.fling(Direction.DOWN)
-                    device.waitForIdle()
+                    CardNodes.awaitSettled()
                 }
                 val action = reveal(By.res(Pattern.compile("card-action-.*")), "a choice of the card on its side")
                 val box = requireVisible(By.res("message-box"), "the box on its side").visibleBounds
