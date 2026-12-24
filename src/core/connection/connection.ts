@@ -149,7 +149,7 @@ const SECRETS_PAGE: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeChannel>(
 /** The name on the local door's own certificate. */
 const LOCAL_DOOR_NAME = "Infinitary local door";
 
-import { type FrameAbout, Outbox, PHONE_PART_BYTES } from "./outbox";
+import { encodedOnce, type FrameAbout, Outbox, PHONE_PART_BYTES } from "./outbox";
 import { holdStaged } from "./stagedText";
 import { actionReadsFor } from "./taskAllow";
 import {
@@ -569,13 +569,18 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       perMessageDeflate: false,
       maxPayload: CONNECTION_MAX_FRAME_BYTES,
     });
-    const send = (client: Client, frame: string, about?: FrameAbout) => {
+    const send = (
+      client: Client,
+      frame: string,
+      about?: FrameAbout,
+      encoded?: (text: string) => Buffer,
+    ) => {
       if (client.closing || client.ws.readyState !== WebSocket.OPEN) return;
       if (behind(client)) {
         cut(client, CONNECTION_CLOSE.behind, "behind");
         return;
       }
-      client.out.send(frame, undefined, about);
+      client.out.send(encoded ? encoded(frame) : frame, undefined, about);
     };
     /** A frame of a phone's catch-up, counted toward it; then, once all is written, its answer. */
     const sendCatchUp = (client: Client, frame: string, about?: FrameAbout) => {
@@ -640,8 +645,9 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         );
         // A whole list pushed is what a reload would read of it now.
         const read = WHOLE_LIST_READS[channel];
-        if (read) reloadWeights.set(read, Buffer.byteLength(entry.frame));
+        if (read) reloadWeights.set(read, entry.bytes);
         const terminalSteps = terminalStepFrames(entry, { payload });
+        const encoded = encodedOnce();
         for (const client of clients)
           if (client.welcomed && client.role === "view")
             send(
@@ -664,6 +670,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
                 homeName(),
               ),
               { seq: entry.seq, channel, spelling: client.spelling },
+              encoded,
             );
       } catch (error) {
         onProblem(`could not send ${channel}: ${(error as Error).message}`);
