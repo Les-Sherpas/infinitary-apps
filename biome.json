@@ -903,6 +903,7 @@
         "!tests/phone-reading-note.test.ts",
         "!tests/phone-card-readiness.test.ts",
         "!tests/phone-background-waits.test.ts",
+        "!tests/phone-control-answer.test.ts",
         "!tests/phone-disk-isolation.test.ts",
         "!tests/phone-settings-pages.test.ts",
         "!tests/virtual-mac-phone.test.ts",
