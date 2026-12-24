@@ -573,7 +573,7 @@ export class Batches {
    * repair's declaration of the held batch's fix is marked so, whichever came first.
    */
   async enqueue(repoId: string, change: BatchChange): Promise<void> {
-    const joined = (record: BatchRecord): BatchRecord => {
+    const add = (record: BatchRecord): BatchRecord => {
       // Still a fix after its batch was closed and put back in line, until a batch merges or ends.
       const fix = declarationsOf(record, change).length > 0;
       const repo = this.options.repos.get(repoId);
@@ -597,7 +597,12 @@ export class Batches {
       };
       return enqueue(record, candidate);
     };
-    await this.presence.joins(repoId, change.taskId, () => this.write(repoId, "write", joined));
+    const settled = this.presence.joins(repoId, change.taskId);
+    try {
+      await this.write(repoId, "write", add);
+    } finally {
+      settled();
+    }
     void this.pass(repoId);
   }
 
@@ -965,15 +970,13 @@ export class Batches {
    */
   pass(repoId: string): Promise<void> {
     return this.turns.pass(repoId, () =>
-      this.presence
-        .turn(repoId, () => this.step(repoId))
-        .catch((caught: unknown) => {
-          // A sign-in, the network or a busy host: the next pass reads again.
-          if (!isSignInForgeFailure(caught) && !isTransientForgeFailure(caught))
-            console.warn(
-              `[batches] ${repoId}: ${caught instanceof ForgeError ? caught.message : gitFailure(caught)}`,
-            );
-        }),
+      this.step(repoId).catch((caught: unknown) => {
+        // A sign-in, the network or a busy host: the next pass reads again.
+        if (!isSignInForgeFailure(caught) && !isTransientForgeFailure(caught))
+          console.warn(
+            `[batches] ${repoId}: ${caught instanceof ForgeError ? caught.message : gitFailure(caught)}`,
+          );
+      }),
     );
   }
 
@@ -1001,10 +1004,14 @@ export class Batches {
     kind: Exclude<TurnKind, "pass">,
     run: () => Promise<T>,
   ): Promise<T> {
-    return this.turns.take(repoId, kind, () => this.presence.turn(repoId, run));
+    return this.turns.take(repoId, kind, () => {
+      this.presence.begins(repoId);
+      return run();
+    });
   }
 
   private async step(repoId: string): Promise<void> {
+    this.presence.begins(repoId);
     const repo = this.options.repos.get(repoId);
     if (!repo) return;
     const phases = passPhases(repoId, () => this.options.now());
