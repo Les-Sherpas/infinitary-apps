@@ -78,6 +78,30 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/placed/placedRestartRecovery.test.ts",
     ],
   },
+  // The tests that import crewTurns.ts reach what the owners split out of it import,
+  // which sits one import further from them.
+  {
+    owns: (path) =>
+      path === "src/core/orchestrator/crewSupervisorOptions.ts" ||
+      path === "src/core/orchestrator/reportSort.ts",
+    readers: [
+      "src/core/orchestrator/crewSteer.test.ts",
+      "src/core/orchestrator/crewTurns.failures.test.ts",
+      "src/core/orchestrator/crewWatch.quiet.test.ts",
+      "src/core/placed/placedReach.test.ts",
+    ],
+  },
+  {
+    owns: (path) => path === "src/core/workspace/git.ts",
+    readers: [
+      "src/core/orchestrator/crewSteer.test.ts",
+      "src/core/orchestrator/crewToolHooks.test.ts",
+      "src/core/orchestrator/crewTurns.failures.test.ts",
+      "src/core/orchestrator/crewWatch.quiet.test.ts",
+      "src/core/orchestrator/idleLadder.served.test.ts",
+      "src/core/placed/placedReach.test.ts",
+    ],
+  },
   // The tests that reach the completion card's checks gate through CrewmateCards, a hub over
   // TWO_HOP_IMPORTER_CAP, keep reaching it from its own file.
   {

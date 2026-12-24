@@ -823,6 +823,34 @@ describe("local direct unit reach", () => {
     expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
   });
 
+  // Splitting crewTurns.ts loses no test: what the split owners import still selects the tests
+  // that reached it through crewTurns.ts (INF-17533's goal, "with no test or behavior lost").
+  it("keeps the crew turns' readers selected for what the owners split out of it import", () => {
+    const sorting = [
+      "src/core/orchestrator/crewSteer.test.ts",
+      "src/core/orchestrator/crewTurns.failures.test.ts",
+      "src/core/orchestrator/crewWatch.quiet.test.ts",
+      "src/core/placed/placedReach.test.ts",
+    ];
+    const commits = [
+      "src/core/orchestrator/crewSteer.test.ts",
+      "src/core/orchestrator/crewToolHooks.test.ts",
+      "src/core/orchestrator/crewTurns.failures.test.ts",
+      "src/core/orchestrator/crewWatch.quiet.test.ts",
+      "src/core/orchestrator/idleLadder.served.test.ts",
+      "src/core/placed/placedReach.test.ts",
+    ];
+    for (const [imported, readers] of [
+      ["src/core/orchestrator/crewSupervisorOptions.ts", sorting],
+      ["src/core/orchestrator/reportSort.ts", sorting],
+      ["src/core/workspace/git.ts", commits],
+    ] as const) {
+      expect(directUnitReach([imported], readers, root)).toEqual(readers);
+      expect(selectLinuxReach([imported], root).run).toEqual(expect.arrayContaining([...readers]));
+    }
+    expect(directUnitReach(["src/shared/voice.ts"], commits, root)).toEqual([]);
+  });
+
   // docs/testing.md, "What a task branch requests": the completion card's checks gate was one
   // method of CrewmateCards, a hub, so every test that reached the hub reaches the gate's file.
   it("selects the tests that reach CrewmateCards when the completion card's checks gate changes", () => {
