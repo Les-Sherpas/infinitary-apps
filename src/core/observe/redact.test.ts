@@ -1,3 +1,4 @@
+import { generateKeyPairSync } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { redactDeep, redactObserveText } from "./redact";
 
@@ -23,6 +24,16 @@ describe("redactObserveText", () => {
     expect(redactObserveText(`secret ${clientSecret} and key ${apiKey} done`)).toBe(
       "secret [redacted api key] and key [redacted api key] done",
     );
+  });
+
+  it("redacts a whole private key whose header names no type", () => {
+    // Made here, so no file holds a key; the header is the one cloud consoles and openssl genpkey write.
+    const key = generateKeyPairSync("ed25519")
+      .privateKey.export({ format: "pem", type: "pkcs8" })
+      .toString()
+      .trimEnd();
+    expect(key).toMatch(/^-----BEGIN PRIVATE KEY-----/);
+    expect(redactObserveText(`before ${key} after`)).toBe("before [redacted key] after");
   });
 
   it("redacts complete RFC 6750 bearer tokens through both paths", () => {
