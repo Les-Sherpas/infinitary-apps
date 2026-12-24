@@ -375,7 +375,8 @@ It writes before answering admission and refuses admissions when its saved state
 
 ### When the holds cannot be kept
 
-Only a failed save of the holds stops the line; any other error in a pass, such as the home's task record failing after a save, is logged and the next pass goes on admitting (#1536).
+Only a background pass's failed save of the holds stops the line; a claim whose own save fails is refused alone, naming the cause.
+Any other error in a pass, such as the home's task record failing after a save, is logged and the next pass goes on admitting (#1536).
 While a save fails, every claim is refused with words naming the cause: no space left on the disk, the load folder cannot be written, or saving them failed.
 Each background pass then saves the holds again, and the first save that lands ends the stop, so runs start with no restart once the disk has space or the folder is writable again.
 A saved file that cannot be read at startup stops the line until a restart that reads it, with the cause "the saved holds file cannot be read"; the line never rewrites that file.
