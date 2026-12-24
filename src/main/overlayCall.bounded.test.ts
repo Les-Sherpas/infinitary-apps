@@ -17,8 +17,8 @@ import { onPageLeft, pageLeft } from "./pageLeft";
 // click on another app, a lock or Command+W through `leave`, the switch
 // turned off, its page dying, quitting), the window in front or behind, Mute
 // from the window, the panel and the mute key, End from the window and the
-// panel, and a voice move on the cards - run on the real CardOverlayController, CallShare, CallsOverLink,
-// CallChipController and pageLeft. The pages and the first mate are stand-ins
+// panel, a voice move on the cards and a browser hand-off the voice pressed - run on the real
+// CardOverlayController, CallShare, CallsOverLink, CallChipController and pageLeft. The pages and the first mate are stand-ins
 // that do what the renderer and the core do with a call; the stand-in pages
 // never end their own call as the overlay hides, so the main process's path
 // alone must keep the rule.
@@ -35,7 +35,9 @@ import { onPageLeft, pageLeft } from "./pageLeft";
 //    call's row or its chip is on screen.
 // 5. A voice move runs on the cards whose front the voice was told, and
 //    nowhere else (review finding overlay-voice-moves-target, on INF-15533's
-//    ask "Put aside this current card and show me the next one").
+//    ask "Put aside this current card and show me the next one"). A browser
+//    hand-off the voice pressed opens there too, and nowhere else (INF-15618's
+//    handoff: "Send both to the page naming its card, as voice moves do").
 
 const DEPTH = 4;
 const ON: SavedCardOverlay = { on: true, key: { key: "o", ctrl: true, shift: true } };
@@ -55,7 +57,7 @@ type Page = {
   front: string;
   /** As the renderer's `namedElsewhere`: the card another page named to this holder. */
   named: string | null;
-  /** The voice moves this page ran on its own cards. */
+  /** The voice moves this page ran on its own cards, and the hand-offs it opened. */
   ran: string[];
 };
 
@@ -78,7 +80,8 @@ type Step =
   | "mute-key"
   | "end-window"
   | "end-panel"
-  | "voice-move";
+  | "voice-move"
+  | "voice-hand-off";
 
 const STEPS: readonly Step[] = [
   "window-call",
@@ -100,6 +103,7 @@ const STEPS: readonly Step[] = [
   "end-window",
   "end-panel",
   "voice-move",
+  "voice-hand-off",
 ];
 
 class Broken extends Error {}
@@ -146,12 +150,15 @@ function world() {
     heldOpen: false,
     working: 0,
     caption: null,
+    armed: null,
   });
-  // As the renderer's `move` and `ranMove`: a page runs a move on its own cards while it draws the call.
-  const runs = (page: Page, ask: Extract<CallAsk, { kind: "move" }>) => {
+  const idOf = (ask: Extract<CallAsk, { kind: "move" | "browser" }>) =>
+    ask.kind === "move" ? ask.moveId : ask.browser.session;
+  // As the renderer's `asked`: a page runs a move on its own cards, or opens a hand-off, while it draws the call.
+  const runs = (page: Page, ask: Extract<CallAsk, { kind: "move" | "browser" }>) => {
     if (!page.alive) return;
     const draws = page.holds ?? share.shownTo(page)?.callId ?? null;
-    if (draws === ask.callId) page.ran.push(ask.moveId);
+    if (draws === ask.callId) page.ran.push(idOf(ask));
   };
   // As ../renderer/src/overlay/overlayCall.ts's `nameCardToHolder`: a panel shown a call names its card.
   const names = (page: Page) => {
@@ -164,7 +171,7 @@ function world() {
       if (call !== null) names(page);
     },
     ask: (page, ask: CallAsk) => {
-      if (ask.kind === "move") return runs(page, ask);
+      if (ask.kind === "move" || ask.kind === "browser") return runs(page, ask);
       const holder = page;
       if (!holder.alive || holder.holds === null) return;
       if (ask.kind === "card") holder.named = ask.cardId;
@@ -402,23 +409,28 @@ function world() {
         if (panel.page === before) endHere(panel.page);
         else share.ask(panel.page, { kind: "end" });
         break;
-      case "voice-move": {
+      case "voice-move":
+      case "voice-hand-off": {
         // As the renderer's `heard` and `cardInFront`: the voice was told the card another page
-        // named to the holder, or else the holder's own; the holder passes a move on while named.
+        // named to the holder, or else the holder's own; the holder passes either on while named.
         if (before === null || before.holds === null) break;
         const told = before.named ?? before.front;
-        const move = {
-          kind: "move",
-          callId: before.holds,
-          moveId: `move-${++moves}`,
-          move: "cards.minimize",
-        } as const;
-        if (before.named !== null) share.ask(before, move);
-        else runs(before, move);
+        const id = `voice-${++moves}`;
+        const callId = before.holds;
+        const ask: Extract<CallAsk, { kind: "move" | "browser" }> =
+          s === "voice-move"
+            ? { kind: "move", callId, moveId: id, move: "cards.minimize" }
+            : {
+                kind: "browser",
+                callId,
+                browser: { taskId: "task-1", cardId: told, session: id, generation: 1 },
+              };
+        if (before.named !== null) share.ask(before, ask);
+        else runs(before, ask);
         // Rule 5.
-        const ranOn = pages.filter((page) => page.ran.includes(move.moveId));
+        const ranOn = pages.filter((page) => page.ran.includes(id));
         if (ranOn.length !== 1 || ranOn[0]?.front !== told)
-          fail("5: a voice move ran on cards other than the ones the voice was told");
+          fail(`5: a ${s} ran on cards other than the ones the voice was told`);
         break;
       }
     }
@@ -482,8 +494,8 @@ describe("a call in the card overlay, over every order of up to four steps", () 
         for (const problem of await run(order))
           if (!failures.has(problem)) failures.set(problem, order.join(" > "));
       }
-    // Every order of 1 to DEPTH steps over the 19 steps.
-    expect(cases).toBe(19 + 19 ** 2 + 19 ** 3 + 19 ** 4);
+    // Every order of 1 to DEPTH steps over the 20 steps.
+    expect(cases).toBe(20 + 20 ** 2 + 20 ** 3 + 20 ** 4);
     expect(Object.fromEntries(failures)).toEqual({});
   }, 120_000);
 

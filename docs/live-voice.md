@@ -321,7 +321,7 @@ Each refusal is served to the voice in English (`CARD_ACT_REFUSALS`, `liveVoiceC
 ### Buttons held for the click
 
 A press of a button held for the click runs nothing at first: `voiceCardAct` answers that it is armed, and `Calls` keeps the card, its version, the button and where on the call's own order of events the press came (`Calls.arm`).
-The window holding the call lights that button with an accent ring and says it waits for the person's yes (`armed` on `inf:call:live`, `useCallStore.armed`, `StackedCard`), and the voice hears to read the button back in one sentence and ask whether they are sure.
+Every page of the program that draws that card, the card overlay's panel included, lights that button with an accent ring and says it waits for the person's yes (`armed` on `inf:call:live` to the page holding the call, which shares it with the others; `useArmedAction`, `StackedCard`), and the voice hears to read the button back in one sentence and ask whether they are sure.
 `PRESS_INSTRUCTIONS` and the press tool's words for `card.confirm` tell the voice to press a held button with `card.press` before it says anything about it, since a yes presses only a button that press got ready: a voice that reads the button back first, as Grok Voice did when told only that the first press presses nothing, has its confirm on the person's yes refused and asks again.
 The press runs when the voice then calls `card.confirm` with the same button and version, and only when, since the arm, the voice said its read-back and the provider then heard the person speak; it goes through `CardActions.act` with source `voice`, as the person's choice through voice.
 Words of a turn the provider took at or before the read-back never count, even written out later (`taken`, the realtime protocol's commit of a turn, which the quiet-call wrapper passes on with each heard turn's id).
@@ -331,7 +331,7 @@ A window whose connection does not list `call-voice-held-presses` cannot light t
 
 Some buttons stay the person's own click even after a spoken yes, and the voice's press is refused at once (`clickOnlyForVoice`, `src/core/orchestrator/voiceClickOnly.ts`): Always allow, on an integration's ask or a Secrets use, Yes, make it standing, and a press with a reader row's From now on ticked, which grant beyond this card; a merge past the branch rules; a Run in Terminal step; Keep and Bring into Secrets, which take typed values; and any open other than a task's browser, since no window would receive it.
 `CardActions.act` refuses the same list for source `voice`, whatever path the press took.
-A browser hand-off the voice pressed opens in the window holding the call (`browser` on `inf:call:live`); a phone hears none, since its voice leaves the hand-off to the computer.
+A browser hand-off the voice pressed opens in the window holding the call, or in the card overlay's panel while that names its card (`browser` on `inf:call:live`; "One call in every page"); a phone hears none, since its voice leaves the hand-off to the computer.
 A Secrets Allow still asks for the computer's own confirmation (Touch ID or the password) after the spoken yes, as after a click.
 
 ### The card in front
@@ -443,7 +443,7 @@ A call the window holds goes on when the overlay leaves.
 
 Nothing the overlay does opens Infinitary's window or a question of macOS, which would take the keys over the game: with no live voice model picked the line under the box says a model is picked in the window, and on a Mac whose microphone macOS has not asked about, that the first call is made from the window.
 During a call the call's two lines take the round's place above the box, and a tap of the dictation key mutes, although the overlay has no dictation.
-While the panel holds a call, a stack left with no cards keeps the panel open as the box alone until the person leaves it, since closing a card never hangs up; a call held in the window goes on as the panel leaves.
+During a call, held in the panel or in the window, a stack left with no cards keeps the panel open as the box alone until the person leaves it: closing a card never hangs up, and a page the voice's press opens there is not lost.
 
 ### One call in every page
 
@@ -452,9 +452,12 @@ The page whose microphone and speaker carry the call tells the main process how 
 Such a page draws the call's row from that, its time counted from the holder's own start, and what it asks - mute, hold the microphone open, end, the card it shows - goes to the holder alone (`inf:call:ask`, then `inf:call:asked`).
 The panel names the card it shows while it is open; as it goes, the main process tells the holder the card is no longer named (`card-back`), and the window names its own card in front again.
 While the panel names its card, the voice was told that card is in front, so the holder passes each voice move on (`inf:call:ask` of kind `move`) and `CallShare` sends it to the panel, which runs it on its own stack and answers `inf:call:moved` itself; a move that reaches the main process after the panel stopped naming goes back to the holder's own cards.
+A browser hand-off the voice pressed goes the same way (kind `browser`) and opens the task's page over the panel's cards, although a click on that button in the overlay is refused as one that opens Infinitary's window.
+The asks carry the call's own push of each, by one schema (`callMoveSchema` and `callBrowserSchema`, `src/shared/liveVoice.ts`).
+The button the voice got ready travels in the call's shared state (`armed`), so its light shows wherever its card is drawn.
 A call the panel holds moves the panel's cards, as the window's own call moves the window's.
 A holder that goes leaves no call drawn anywhere.
-`src/main/overlayCall.bounded.test.ts` runs every order of up to four of nineteen steps - a call from the window or the panel, each way the overlay hides, the panel's page dying, the switch off, quitting, another app in front, each mute, each end and a voice move - through the real controllers, and checks that a call held by the panel is over once the panel hides, that a mute reaches the holder, that no call is drawn with no holder, that with the switch on an open microphone is always on screen in a row or the chip, and that a voice move runs on the cards whose front the voice was told.
+`src/main/overlayCall.bounded.test.ts` runs every order of up to four of twenty steps - a call from the window or the panel, each way the overlay hides, the panel's page dying, the switch off, quitting, another app in front, each mute, each end, a voice move and a browser hand-off the voice pressed - through the real controllers, and checks that a call held by the panel is over once the panel hides, that a mute reaches the holder, that no call is drawn with no holder, that with the switch on an open microphone is always on screen in a row or the chip, and that a voice move runs, and a hand-off opens, on the cards whose front the voice was told.
 
 ### The mute key
 

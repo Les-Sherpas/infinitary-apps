@@ -423,3 +423,52 @@ it("passes a voice move on while the overlay names its card, and runs it on its 
     giveBack();
   }
 });
+
+// INF-15546's approved part voice-held-presses, and INF-15618's handoff for the overlay: "Send both
+// to the page naming its card, as voice moves do."
+it("tells the other pages the button the voice got ready, and that its light went out", async () => {
+  await onACall();
+  const told = () => stage.computer.shared.at(-1)?.armed;
+  expect(told()).toBeNull();
+  stage.computer.push({ kind: "armed", callId: "call-1", cardId: "card-a", actionId: "go" });
+  expect(told()).toEqual({ cardId: "card-a", actionId: "go" });
+  stage.computer.push({ kind: "armed", callId: "call-1", cardId: null });
+  expect(told()).toBeNull();
+});
+
+it("passes a hand-off and a view switch on while the overlay names its card, and opens the hand-off itself after", async () => {
+  const opened: unknown[] = [];
+  useShellStore.setState({ openBrowserView: (...asked) => void opened.push(asked) });
+  const unfollowShared = followSharedCall();
+  try {
+    await onACall();
+    stage.computer.pass({ kind: "card", cardId: "overlay-card" });
+    const handOff = {
+      kind: "browser",
+      callId: "call-1",
+      browser: { taskId: "task-1", cardId: "overlay-card", session: "browser-1", generation: 2 },
+    } as const;
+    const view = {
+      kind: "move",
+      callId: "call-1",
+      moveId: "move-1",
+      move: "cards.view",
+      value: "list",
+    } as const;
+    stage.computer.push(handOff);
+    stage.computer.push(view);
+    await settled();
+    expect(stage.computer.passed).toEqual([handOff, view]);
+    expect(opened).toEqual([]);
+
+    stage.computer.pass({ kind: "card-back" });
+    stage.computer.push(handOff);
+    await settled();
+    expect(stage.computer.passed).toHaveLength(2);
+    expect(opened).toEqual([
+      ["task-1", { cardId: "overlay-card", session: "browser-1", generation: 2 }],
+    ]);
+  } finally {
+    unfollowShared();
+  }
+});

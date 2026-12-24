@@ -12,7 +12,7 @@ import { shownEntry, stackOf } from "../app/stack";
 import { CardLayer, HOLD_LIMIT_MS } from "../app/stage/CardLayer";
 import { cardMaximized, followCardMaximized } from "../app/stage/cardMaximized";
 import { useShellStore } from "../app/store";
-import { callOn, endOwnCall, useCallStore } from "../call/callController";
+import { anyCallOn, endOwnCall } from "../call/callController";
 import { closeCardFind, useCardFind } from "../cards/cardFind";
 import { thisDesktop } from "../design/core/desktop";
 import { focusWithRing } from "../design/focus";
@@ -178,8 +178,9 @@ export function CardOverlay() {
       useShellStore.subscribe((state, before) => {
         if (phase !== "cards" || !state.cardsSnapshotLoaded) return;
         const emptied = stackOf(state).length === 0 && stackOf(before).length > 0;
-        // A call this page holds keeps the box up, since leaving would end it.
-        if (emptied && !holdsWords(mainDraftOf(state)) && !callOn(useCallStore.getState())) leave();
+        // During a call the overlay stays until the person leaves it: leaving would end a call
+        // held here, and drop the page a hand-off opens here when another page holds it.
+        if (emptied && !holdsWords(mainDraftOf(state)) && !anyCallOn()) leave();
       }),
     [phase, leave],
   );
