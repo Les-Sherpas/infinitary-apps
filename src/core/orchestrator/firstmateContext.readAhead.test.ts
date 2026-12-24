@@ -1,7 +1,7 @@
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import type { Card } from "@shared/cards";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { decodeContext, fakeClockEachTest, setup } from "../../../tests/helpers/firstmateHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { outsideCensus } from "../../../tests/helpers/statementCheck";
@@ -296,6 +296,16 @@ function readingsOf(f: ReturnType<typeof setup>) {
   };
 }
 
+/**
+ * Holds the clock a reading is sliced and aged by: on a busy computer a real
+ * one spreads a reading over more turns, or ages its rows out before the turn.
+ */
+function holdReadingClock() {
+  const at = performance.now();
+  const clock = vi.spyOn(performance, "now").mockReturnValue(at);
+  onTestFinished(() => clock.mockRestore());
+}
+
 describe("the crew rows, read before the turn that serves them (INF-17270)", () => {
   it.each([
     ["a message", (f: ReturnType<typeof setup>) => f.agent.converse("What is running?")],
@@ -307,6 +317,7 @@ describe("the crew rows, read before the turn that serves them (INF-17270)", () 
       },
     ],
   ])("serves %s the same text, with no crew row read in its own turn", async (_what, send) => {
+    holdReadingClock();
     let turn = 0;
     const f = realShaped({
       mainThreadTurn: async () => {
@@ -341,6 +352,7 @@ describe("the crew rows, read before the turn that serves them (INF-17270)", () 
   });
 
   it("reads them again when something is written before they are served", async () => {
+    holdReadingClock();
     const turns = heldTurns();
     const f = realShaped(turns);
     const context = contextOf(f);
