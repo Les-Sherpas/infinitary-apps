@@ -11,6 +11,7 @@ import type { LoadJournalEntry, LoadLine } from "./loadLine";
 import { round, shown } from "./loadOrder";
 import type { Held } from "./loadRunCalls";
 import type { ProcessReading } from "./processResources";
+import { WaitAnswers } from "./waitAnswers";
 
 /** The operating system's first process adopts a wrapper whose caller ended. */
 const ADOPTER_PID = 1;
@@ -27,8 +28,9 @@ const MIB = 1024 ** 2;
  * unchanged (INF-8835). Waiting runs asked every two seconds, and each answer
  * cost a command process and a process listing: 34 waiting runs spent about
  * four processors, which the measured room then lacked. A held claim answers
- * as soon as its run starts, leaves, or moves in the line. It stays under the
- * channel's one-minute bound and the launcher's two-minute transport bound.
+ * at once when its run starts or leaves the line, and in turn when its run only
+ * moves or this time passes (`WaitAnswers`). Hold and turn together stay under
+ * the channel's one-minute bound and the launcher's two-minute transport bound.
  */
 export const CLAIM_HOLD_MS = 30_000;
 
@@ -113,6 +115,8 @@ export type LoadClaimHost = {
  * it starts, keeping a waiting run's repeated claim until its run changes.
  */
 export class LoadClaims {
+  private readonly waitAnswers = new WaitAnswers(() => this.host.listeners.size);
+
   constructor(private readonly host: LoadClaimHost) {}
 
   async claim(taskId: string, input: LoadClaim, hold?: ClaimHold): Promise<LoadClaimAnswer> {
@@ -148,29 +152,37 @@ export class LoadClaims {
   }
 
   /**
-   * Resolves once the run's state, place or reason differs from `seen`, the run
-   * leaves, the line closes, `signal` ends, or the hold time passes.
+   * Resolves at once when the run starts or leaves, the line closes or `signal`
+   * ends, and in its turn (`WaitAnswers`) while the run's place or reason differs
+   * from `seen` or once the hold time passes.
    */
   private changeOf(id: string, seen: string, signal?: AbortSignal): Promise<void> {
     return new Promise((resolve) => {
-      const look = (read: () => LoadSnapshot): string => {
+      const look = (read: () => LoadSnapshot): LoadRun | undefined => {
         try {
-          const run = read().runs.find((run) => run.id === id);
-          return run ? shown(run) : "gone";
+          return read().runs.find((run) => run.id === id);
         } catch {
-          return "closed";
+          return undefined;
         }
       };
+      let held = true;
       const done = (): void => {
         clearTimeout(timer);
+        this.waitAnswers.delete(done);
         this.host.listeners.delete(listener);
         signal?.removeEventListener("abort", done);
         resolve();
       };
       const listener: LoadListener = (read) => {
-        if (look(read) !== seen) done();
+        const run = look(read);
+        if (run?.state !== "waiting") done();
+        else if (!held || shown(run) !== seen) this.waitAnswers.add(done);
+        else this.waitAnswers.delete(done);
       };
-      const timer = setTimeout(done, this.host.options.claimHoldMs ?? CLAIM_HOLD_MS);
+      const timer = setTimeout(() => {
+        held = false;
+        this.waitAnswers.add(done);
+      }, this.host.options.claimHoldMs ?? CLAIM_HOLD_MS);
       timer.unref?.();
       this.host.listeners.add(listener);
       signal?.addEventListener("abort", done);
