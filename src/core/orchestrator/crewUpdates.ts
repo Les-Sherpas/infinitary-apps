@@ -3,7 +3,7 @@ import { UPDATE_SAVE_LIMIT_MS } from "@shared/workUpdate";
 import type { ComputerBehindError } from "../connection/contractChanges";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { UpdateStops, type UpdateStopsOutcome } from "../session/updateStops";
-import { QUIT_SETTLE_MS, type TaskRuntime } from "./crewRuntime";
+import { isQuietTurn, QUIT_SETTLE_MS, type TaskRuntime } from "./crewRuntime";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import type { TurnPause } from "./crewTurn";
 import type { RestartWatch } from "./restartWatch";
@@ -22,7 +22,7 @@ type PauseOutcome = "saved" | "withdrawn";
 /** One turn this computer's own update stops (`stopForUpdate`). */
 type UpdateTurn = {
   task: TaskRuntime;
-  /** The lane row that carries it on; a quiet look has none (`pauseOfLook`). */
+  /** The lane row that carries it on; a quiet turn has none (`pauseOfLook`). */
   row?: number;
   /** How many calls it runs that the stop waits for. */
   running: number;
@@ -604,7 +604,7 @@ export class CrewUpdates {
    */
   private holdTurn(task: TaskRuntime, update: RemoteUpdate): void {
     if (task.turn.pause || task.turn.closing || !task.session) return;
-    if (task.quietLook !== undefined) {
+    if (isQuietTurn(task)) {
       task.turn.hold(pauseOfLook(update));
       update.turns.set(task.id, { task });
       void this.host.untilTurnOver(task).then(() => update.report());
@@ -688,7 +688,7 @@ export class CrewUpdates {
   private async pauseTurn(task: TaskRuntime, update: RemoteUpdate): Promise<void> {
     if (task.turn.pause || task.turn.closing || !task.session) return;
     const { computer } = update;
-    if (task.quietLook !== undefined) task.turn.hold(pauseOfLook(update));
+    if (isQuietTurn(task)) task.turn.hold(pauseOfLook(update));
     else {
       const row = this.options.inbox.enqueue(task.id, {
         facts: { kind: "turn-resumed", stopped: "update", computer },
@@ -826,13 +826,13 @@ export class CrewUpdates {
     const earlier = update.turns.get(task.id)?.row;
     if (
       (earlier !== undefined && task.turn.pause?.row === earlier) ||
-      (task.quietLook !== undefined && task.turn.pause !== undefined) ||
+      (isQuietTurn(task) && task.turn.pause !== undefined) ||
       task.turn.closing ||
       !session
     )
       return;
     const kept = this.undelivered(earlier);
-    const look = task.quietLook !== undefined;
+    const look = isQuietTurn(task);
     const row = look
       ? undefined
       : (kept ??

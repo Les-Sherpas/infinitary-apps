@@ -274,7 +274,7 @@ The first mate asks the captain only after every remaining viable way needs that
 When the same wait stays stuck after the idle ladder's two wakes, the ladder's last rung raises the host's stall card as for any idle task (F1, "Keep the card for you after the last wake"; "The idle ladder" below).
 The card keeps the question it already asks - a declared captain wait's, or none - and adds what the task still waits on: the newest report's work-wait observation.
 Beside it the card counts the attempts the first mate recorded as verdicts since that report and quotes the latest; an older verdict is not an attempt at it.
-Work that resolved or has an owner gets no card: a new turn ends the episode (a quiet look is no new turn here, "The quiet look" below), and any witness above keeps the ladder from climbing.
+Work that resolved or has an owner gets no card: a new turn ends the episode (a quiet look or a priority notice's turn is no new turn here, "The quiet look" and "The priority notice" below), and any witness above keeps the ladder from climbing.
 
 A crewmate blocked only by its own host record or a merged host fix absent from the running app files a takeover rather than polling for an alpha.
 A takeover's title begins `Take over:`, distinct from a must-merge-first `Continue:` filing (F2).
@@ -304,6 +304,26 @@ A look its provider failed, or that an update or a stop cut, is dropped rather t
 A report in a look, or another row its turn read, makes it an ordinary turn, which moves the task as any turn does.
 `quietLook.test.ts` holds the due rule over every combination of its facts; `quietLook.crew.test.ts` holds the turn under a real supervisor, a work computer's included; `crewActions.test.ts` holds the Now line; `claudeTimedWait.live.test.ts` holds, on this machine's own login, that the wake after a look reads its conversation from the cache.
 
+## The priority notice
+
+A change of a started task's priority reaches its crewmate once, as a `task-priority-changed` row naming the old and the new level (`src/core/orchestrator/priorityNotice.ts`, INF-17214), so it can act on it, such as asking again for a check that still waits its turn.
+`update_task` is the one path that changes it, and `CrewSupervisor.notePriority` queues the notice in that edit's own transaction; an edit that leaves the priority as it was, a task not yet started and a closed one queue none.
+
+- **One notice.**
+  Changes made before the crewmate reads the notice fold into it: it goes from the level the crewmate last read to the latest one, and a change back to that level takes it off the lane.
+  A notice whose turn failed or was cut counts as unread, so it folds with any change made meanwhile before the next delivery (`foldPriorityNotices`).
+- **Between turns.**
+  A running turn is never steered with it, since a steer cannot be taken back or rewritten: a crewmate at work reads it as its turn ends, and an idle one at once.
+  A started task in the backlog reads it with its Start.
+- **The wait stays.**
+  A turn that reads only this notice, or this one beside notices that could not start a turn alone (`isStandingNotice`), leaves the task as it was, as a quiet look does: its idle episode and rungs, its check-back and the gate that times it, and what its last report declared.
+  Its closing words are no report.
+  A report in it, or any other row its turn read, makes it an ordinary turn.
+- **Never dropped.**
+  Unlike a look, a notice its provider failed goes again by the ordinary retry, and one an update paused goes back to the lane and is read in a quiet turn of its own.
+
+`priorityNotice.crew.test.ts` holds it under a real supervisor through `update_task`, `priorityNotice.bounded.test.ts` checks the one-notice rule over every order of up to seven changes, turns, failures and cuts, and `tests/e2e/priority-notice.spec.ts` reads what a waiting crewmate's model is sent in the running app.
+
 ## The idle ladder
 
 Captain-approved 2026-09-26 (the idle crew recovery specification, board answers Q1-Q9; it continues FI3-83, which stranded when a provider outage parked the captain's reply under a decision card and nothing ever read it again).
@@ -312,10 +332,10 @@ The ladder is the same question asked of every idle crewmate on every tick, what
 The only trigger anywhere is the absence of a witness.
 
 **One durable clock per task.**
-`TaskService` (the one writer) keeps `idle_since` on the record: set at every idle boundary (a turn ending clean or failed, a resume that went idle), cleared when a turn other than a quiet look starts.
+`TaskService` (the one writer) keeps `idle_since` on the record: set at every idle boundary (a turn ending clean or failed, a resume that went idle), cleared when a turn other than a quiet look or a priority notice's starts.
 Beside it `recovery_rung` (0 none, 1 nudged, 2 woken, 3 card raised), `recovery_count` (wakes sent) and `recovery_at` (when the ladder last acted).
-A new turn starts a new episode and resets all of it - except the turn the ladder's own nudge started, which is the ladder acting (the steer is recorded as the supervisor's, and `onlyLadderSteers` reads that off the timeline), and a quiet look, which leaves the task as it was ("The quiet look" above).
-That turn stays the ladder's when it also carries a policy, override, allowance or kept-copy notice, which could not have started a turn alone (`isStandingNotice`), so the steps go on climbing behind it.
+A new turn starts a new episode and resets all of it - except the turn the ladder's own nudge started, which is the ladder acting (the steer is recorded as the supervisor's, and `onlyLadderSteers` reads that off the timeline), and a quiet look or a turn that reads only a priority notice, which leave the task as it was ("The quiet look" and "The priority notice" above).
+That turn stays the ladder's when it also carries a priority notice, or a policy, override, allowance or kept-copy notice, which could not have started a turn alone (`leavesTaskAsItWas`), so the steps go on climbing behind it.
 A report, a chat message, a restart or a wall-clock jump does not reset it.
 
 **One reconciler, one order.**
