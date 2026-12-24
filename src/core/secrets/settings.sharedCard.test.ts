@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { SECRET_CARD_ROWS, SECRET_ROWS_WORDS, SECRETS_WORDS } from "@shared/secrets";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { decisionMessage, ROWS_DECISION_FORMAT, ROWS_DECISION_TASK } from "./approvals";
+import { ProtectedSecrets } from "./protected";
 import { SECRET_REQUEST_LIFETIME_MS } from "./requests";
 import {
   ask,
@@ -532,6 +533,30 @@ describe("an approving device answers a shared card with one signature", () => {
     await f.click(SECRETS_WORDS.once, pressed, boxes([a.request, b.request]));
     expect(await w.ran()).toEqual([]);
     await f.click(SECRETS_WORDS.once, drawn, boxes([a.request, b.request]));
+    for (const one of [a, b]) await f.ended(one.request);
+    expect(await w.ran()).toEqual(["--a", "--b"]);
+  });
+
+  // docs/secrets.md, "Trusted controller": a failed confirmation leaves the
+  // request waiting and reopens its card.
+  it("a device's answer whose confirmation breaks off runs nothing, says so and leaves the card to answer again", async () => {
+    const f = fixture();
+    await f.put("release-key");
+    const w = await scriptFolder();
+    const key = await enrolled(f);
+    const a = await ask(f, w, "task-a", "a", ["/bin/sh", w.script, "--a"]);
+    const b = await ask(f, w, "task-b", "b", ["/bin/sh", w.script, "--b"]);
+    const card = cardOfUse(f);
+    const signed = (await signRows(f, key, [a.request, b.request])).input(card, []);
+    const confirming = vi
+      .spyOn(ProtectedSecrets.prototype, "confirmRemoteUses")
+      .mockRejectedValueOnce(new Error("The confirmation broke off."));
+    onTestFinished(() => confirming.mockRestore());
+    expect((await f.settings.decideRemotely(signed)).state).toBe("waiting");
+    expect((await f.settings.view()).message).toBe(SECRETS_WORDS.unavailable);
+    expect(await w.ran()).toEqual([]);
+    const again = (await signRows(f, key, [a.request, b.request])).input(card, []);
+    await f.settings.decideRemotely(again);
     for (const one of [a, b]) await f.ended(one.request);
     expect(await w.ran()).toEqual(["--a", "--b"]);
   });
