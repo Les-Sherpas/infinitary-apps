@@ -1,3 +1,4 @@
+import { spawn } from "node:child_process";
 import { X509Certificate } from "node:crypto";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
@@ -18,6 +19,7 @@ import { interruptedJobNote } from "./bootRecovery";
 import { createKeyIdentity } from "./devices/identity";
 import { DevicePairing } from "./devices/pairing";
 import { ForgeSignInStore } from "./forge/signIns";
+import { hostEnv } from "./hostEnv";
 import { type Core, startCore } from "./index";
 import { TICK_PERIOD_MS } from "./orchestrator/ticker";
 import { catalogRefreshesSettled } from "./pi/modelRuntime";
@@ -42,8 +44,9 @@ vi.mock("./utilityQos", async (importOriginal) =>
  * its owners (INF-2625's plan): the boot notes for background jobs the last
  * run left, the open changes and projects read from every signed-in forge,
  * the names Usage gives what it counts, the first mate's quota line, the
- * board push a minute sweep holds, the ledger its seat's decisions go on, and
- * the core's stop taking the presentation pass with it.
+ * board push a minute sweep holds, the ledger its seat's decisions go on, the
+ * heavy run a task's time counts, and the core's stop taking the presentation
+ * pass with it.
  * Each is read the way the window or the first mate reads it, so the same
  * cases hold whichever module the logic moves to.
  */
@@ -383,6 +386,35 @@ describe("the app wiring's own answers, through the booted core", () => {
       db.close();
     }
   });
+
+  // docs/task-record.md, the lanes' table: a heavy run is read from its computer's line while it runs.
+  it("counts a task's heavy run as checks while it runs", async () => {
+    seedTask(core.services.tasks, {
+      id: "sounding-task",
+      title: "Take the soundings",
+      status: "queued",
+      startPolicy: "on-request",
+    });
+    const checksMs = async () => {
+      const { time } = await core.dispatch("inf:tasks:detail", ["sounding-task"]);
+      return time?.lanes.find((each) => each.lane === "checks")?.totalMs;
+    };
+    expect(await checksMs()).toBe(0);
+    // The line takes a run only from the leader of its own process group.
+    const run = spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"], {
+      detached: true,
+      stdio: "ignore",
+      env: hostEnv(),
+    });
+    try {
+      await core.services.loadLine
+        .forTask("sounding-task")
+        .claim({ pid: run.pid ?? 0, demand: { cpu: 1, memoryBytes: 512 * 1024 ** 2 } });
+      await vi.waitFor(async () => expect(await checksMs()).toBeGreaterThan(0), 5_000);
+    } finally {
+      run.kill();
+    }
+  }, 15_000);
 
   it("tells the first mate each readable account's quota left in one line", async () => {
     const before = mock.requestBodies().length;

@@ -516,7 +516,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/dispatcher.placement.test.ts` | the whole core, real git and a project placement change | 30 s (Mac slowest 3.683 s) |
 | `src/core/dispatcher.purge.test.ts` | the whole core and a purge through dispatch past a task folder the file system refuses to remove | 30 s, including boot |
 | `src/core/core.contract.test.ts` | the whole core, its connection on loopback, the scripted client as its own process | 60 s on its boot |
-| `src/core/core.wiring.test.ts` | the whole core, a loopback GitHub and GitLab stand-in, the e2e mock provider, one minute sweep holding the main thread 240 ms on the real clock | 120 s on its boot and its one first mate turn |
+| `src/core/core.wiring.test.ts` | the whole core, a loopback GitHub and GitLab stand-in, the e2e mock provider, one minute sweep holding the main thread 240 ms on the real clock, one idle Node program as a heavy run | 120 s on its boot and its one first mate turn |
 | `tests/e2e-provider-addresses.bounded.test.ts` | the whole core, booted once per launch case on what the journey launcher prepares, with every request held in the test | 120 s on each boot |
 | `src/core/core.feedback.test.ts` | the whole core and its connection on loopback, the e2e mock provider, a paired phone | 120 s on its boot and on each first mate turn |
 | `tests/replay-gate-catches-lint.test.ts` | the replay CLI, git | 60 s |
