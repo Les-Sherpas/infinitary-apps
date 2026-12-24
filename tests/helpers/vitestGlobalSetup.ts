@@ -10,6 +10,7 @@ import {
   thisRun,
   vitestRunNeeds,
 } from "../../scripts/heavy-run-place";
+import { FOCUSED_RUN_ENV } from "../../scripts/vitest-run";
 import { AXI_PROCESS_RUN_DIR } from "./axiProcessRunBundle";
 import { closeChromiumTemp, openChromiumTemp } from "./browserChromiumTemp";
 import { standInDnsSd } from "./dnsSdStandIn";
@@ -44,7 +45,19 @@ export default async function setup(project: TestProject): Promise<() => Promise
   const previousHold = process.env.INFINITARY_LOAD_HOLD;
   const previousPassed = process.env[PASSED_HOLD_ENV];
   let runPlace: HeavyRunPlace = { close() {} };
-  if (!project.vitest.config.watch && files > 0) {
+  const holdWorkers = (workers: number) => {
+    project.vitest.config.maxWorkers = Math.min(
+      project.vitest.config.maxWorkers ?? workers,
+      workers,
+    );
+    for (const p of project.vitest.projects) {
+      p.config.maxWorkers = Math.min(p.config.maxWorkers ?? workers, workers);
+    }
+  };
+  const besideLine = process.env[FOCUSED_RUN_ENV] !== undefined;
+  delete process.env[FOCUSED_RUN_ENV];
+  if (besideLine) holdWorkers(1);
+  else if (!project.vitest.config.watch && files > 0) {
     const rootMax = project.vitest.config.maxWorkers;
     const projectMax = Math.max(
       1,
@@ -64,14 +77,7 @@ export default async function setup(project: TestProject): Promise<() => Promise
     if (runPlace.needs || runPlace.hold) {
       // `pnpm test` asked its own hold before Vitest counted the files (scripts/vitest-run.ts):
       // the workers stay within what that hold holds.
-      const workers = Math.min(sized.workers, runPlace.needs?.processors ?? sized.workers);
-      project.vitest.config.maxWorkers = Math.min(
-        project.vitest.config.maxWorkers ?? workers,
-        workers,
-      );
-      for (const p of project.vitest.projects) {
-        p.config.maxWorkers = Math.min(p.config.maxWorkers ?? workers, workers);
-      }
+      holdWorkers(Math.min(sized.workers, runPlace.needs?.processors ?? sized.workers));
     }
     if (runPlace.hold) Object.assign(process.env, passHold(runPlace.hold));
   }

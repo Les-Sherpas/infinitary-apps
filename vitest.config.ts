@@ -12,7 +12,7 @@ import {
   jobMemory,
   TEST_PROCESS_MEMORY_BYTES,
 } from "./scripts/job-cores.ts";
-import { FRAME_FOCUS_BLINK_FEATURE } from "./src/shared/plugins/containment.ts";
+import { FRAME_FOCUS_BLINK_FEATURE } from "./src/shared/plugins/frameFocusFeature.ts";
 import { axiProcessRunBundle } from "./tests/helpers/axiProcessRunBundle.ts";
 import { chromiumLaunchOptions } from "./tests/helpers/browserChromiumTemp.ts";
 import { browserCommands } from "./tests/helpers/browserCommands.ts";

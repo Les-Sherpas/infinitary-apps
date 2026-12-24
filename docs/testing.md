@@ -886,13 +886,22 @@ Repo rule: this is how this repository's crewmates work, and no app behavior rea
 Why: the change already passed its code checks before it was approved, and a local heavy run waits in the heavy-run line behind other tasks' runs; in one day four rebuilds waited 30 to 40 minutes there and the batch formed without them.
 Why the gate names the runs it stands in for: crewmates who had read this section still queued the three rounds and a Mac run on top of its focused tests, since the rules that ask for those named no exception.
 Why the base decides: on `main` the branch check runs the typecheck and the tests the change reaches, while on a batch or practice version it runs only its install and `pnpm check` and skips every other step ("A pushed branch").
-The focused tests are `pnpm test` on the test files of the files whose merge clashed, and on the test files that changed on either side of that clash; a clash in a journey, phone or generated file runs the check that owns it ("What a task branch requests") or regenerates the file with its script.
-Run them directly, since a local `pnpm test` takes its own place in the line ("A local heavy run's place").
+The focused tests are only the tests of the clashing files,
+never every test either change edited:
+a test file that clashed,
+and the test files of a source file that clashed;
+a clash in a journey,
+phone or generated file runs the check that owns it ("What a task branch requests") or regenerates the file with its script.
+Run them together as `pnpm test --focused <test files>`,
+which starts them at once beside the heavy-run line on a branch built on a batch's or practice version and says why where it does not (`docs/testing/focused-tests.md`).
 Then push, read the branch checks and declare the repair; the batch's own checks run everything else beside the other changes.
 When the resolution edits anything beyond the clashing files, or the repair carries a fix for the change's own failing check, the code checks prove that too before the repair is declared: the branch check's own on a branch rebuilt on `main`, and on a branch rebuilt on a batch's or practice version, whose branch check runs `pnpm check` but skips the typecheck, a plain `ci.yml` request on the branch (`docs/forge.md`, "Verification workflow requests"), which runs the typecheck and the full lint on GitHub but not the size headroom.
 Make that request only once the branch check has ended: both runs share `ci.yml`'s concurrency group for the branch, so the request cancels a branch check still running, and a push made while the request runs cancels the request.
 The trade: on `main` a break that the resolution brings in shows in the branch check, after the push, and costs one more push; on a batch or practice version one that no focused test covers shows only in the batch, so a hold of the batch becomes more likely than with the full gate.
-A held batch's fix and the send-back of a change take the same gate ("A held batch's repair"): the focused tests run directly on the test files of the files the fix or send-back edits, then the push and the branch checks, and the batch's rebuild runs everything else.
+A held batch's fix and the send-back of a change take the same gate ("A held batch's repair"):
+`pnpm test --focused` on the test files of the files the fix or send-back edits,
+then the push and the branch checks,
+and the batch's rebuild runs everything else.
 Neither runs a heavy run that waits in the line; INF-16147's repair waited 66.0 minutes and INF-16234's 101.3 minutes in it while the batch stayed held.
 
 ## A local heavy run's place
@@ -945,10 +954,25 @@ Local repo checks ask for at most 4 processors (INF-9271 part 1, the captain's `
 - `pnpm test:repeats` (`scripts/unit-repeats.ts --run`) and local `vitest run` size to `min(files, configuredWorkers, 2)` workers, declaring N processors, and bound `--maxWorkers` / project `maxWorkers` to that place.
   A local `vitest run` (`pnpm test`, or a direct `vitest run` through Vitest's global setup) declares memory sized to its files (`vitestRunNeeds`): 5.5 GiB for Vitest's own process and the esbuild service its Vite servers share, and for each worker 1 GiB for one file and 0.5 GiB more for each doubling of the files it runs, at most 3.5 GiB, in whole 256 MiB steps.
   One file asks 6.5 GiB, 32 files on two workers 11.5 GiB, and 64 files or more, or a filter that names no file such as a folder or a test name, 12.5 GiB, within what a 16 GiB computer gives one run.
-  That follows what such runs measured on the Mac mini as the line counts it, leaning to the heavier runs: 4.2 to 8.6 GiB for one file on one worker, most runs 5.2 to 5.8 GiB and one in ten past 6.3, 6.5 and 7.5 GiB for 7 or 8 files on two, 7.2 to 9.3 GiB for 32 or 33 files on two and 7 to 12.6 GiB for 64 to 323 files on two, by which files ran, and browser files less; a fixed 3 GiB once let other runs start beside a run of 7.7 GiB.
+  That follows what such runs measured on the Mac mini as the line counts it,
+  before the test config stopped bundling every language's translations (`docs/testing/test-config-memory.md`),
+  leaning to the heavier runs:
+  4.2 to 8.6 GiB for one file on one worker,
+  most runs 5.2 to 5.8 GiB and one in ten past 6.3,
+  6.5 and 7.5 GiB for 7 or 8 files on two,
+  7.2 to 9.3 GiB for 32 or 33 files on two and 7 to 12.6 GiB for 64 to 323 files on two,
+  by which files ran,
+  and browser files less;
+  a fixed 3 GiB once let other runs start beside a run of 7.7 GiB.
   On a computer whose line gives one run less, such as an 8 GiB one, it asks that most instead (`oneRunMostMib`, below), and `pnpm test` says so.
   `unit-repeats --run` asks once for all rounds, sized to its widest round, and passes its hold to each Vitest round (`unitRepeatsNeeds`): 4 GiB for Vitest's own process and the esbuild service its Vite servers share, and for each worker 1 GiB for one file and 1 GiB more for each doubling of the files it runs, at most 5.5 GiB, in whole 256 MiB steps.
-  That follows what such runs measured on the Mac mini as the line counts it, leaning to the high end: 4.2 to 7.1 GiB for one file on one worker, 7.5 to 9.8 GiB for 7 to 19 files on two and 9.6 to 15.1 GiB for 30 to 323 files on two, one selection of 30 files 9.6 and 14 GiB on two runs; a fixed 3 GiB once let other runs start beside a run five times its declaration.
+  That follows what such runs measured on the Mac mini as the line counts it,
+  before the test config stopped bundling every language's translations (`docs/testing/test-config-memory.md`),
+  leaning to the high end:
+  4.2 to 7.1 GiB for one file on one worker,
+  7.5 to 9.8 GiB for 7 to 19 files on two and 9.6 to 15.1 GiB for 30 to 323 files on two,
+  one selection of 30 files 9.6 and 14 GiB on two runs;
+  a fixed 3 GiB once let other runs start beside a run five times its declaration.
   On a computer whose line gives one run less, such as a 16 GiB one, it asks that most instead and says so (`oneRunMostMib`): installed memory less the line's margin, and on Linux no more than the lowest `memory.max` on the control groups above it, where the crew's memory ceiling holds every task program; the line refuses a larger declaration as one that could never start.
 - In CI, with `BORROWED_PLACE`, or in a shell with no line, lane and worker counts are unchanged.
   The run prints the line's facts while it waits and says when it is admitted.
