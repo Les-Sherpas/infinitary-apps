@@ -188,8 +188,9 @@ struct PhoneSceneRoster {
             let share = id == "home" ? 1 : CharacterCatalog.shared.ring["remoteShare"]!
             // A program keeps room for its rings; no unstarted, finished or remote placeholder dot is added.
             let programReach = roots.flatMap(\.rings).map(\.radius).max() ?? 0
-            // Past 48 crew the galaxy's outer rim is the formation's edge (PhoneLargeFleet).
-            let reach = PhoneLargeFleet.large(members.count) ? PhoneLargeFleet.tuning.outerRadiusPx * Self.ringScale : Self.planeRadius(0, counts: book.counts)
+            // Past 48 crew the galaxy's outer rim is the formation's edge (PhoneLargeFleet), and past 96 the web's (PhoneCrewWeb).
+            let reach = PhoneCrewWeb.massive(members.count) ? PhoneCrewWeb.tuning.web.outerPx * Self.ringScale
+                : PhoneLargeFleet.large(members.count) ? PhoneLargeFleet.tuning.outerRadiusPx * Self.ringScale : Self.planeRadius(0, counts: book.counts)
             let radius = book.isEmpty ? 140 : reach * share + programReach
             let parts = Set(roots.flatMap { $0.parts.map(\.id) }), ids = Set(members.map(\.id))
             let pinned = pinnedOrder.filter { ids.contains($0) && !parts.contains($0) }

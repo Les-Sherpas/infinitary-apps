@@ -99,12 +99,14 @@ On iPhone and iPad the scene draws the same galaxy (`PhoneLargeFleet.swift`): `s
 Past 96 crew a formation takes the crew web in place of the galaxy, the captain's picks on INF-16390's plan: the halo web, with each crewmate a point of light.
 A fixed star keeps its solid and glint at its sky place past 96, as in the galaxy.
 The captain's staged `massive_fleet` settings and answers are preserved in `tests/fixtures/crew-orbits/massive-fleet-settings.json`; `MASSIVE_FLEET` in `orbitalPlanes.ts` owns the numbers, `crewWeb.ts` (`CrewWeb`) the places, links and switch, and `crewWebPaint.ts` the look.
+The halo is wider than the staged 190 px, at the captain's ask that its lights stop overlapping the first mate: "can we increase the radius by a bit to avoid the overlap?"
 The home stage and each other computer's or project's cluster switch on their own count, as for the galaxy; orbits up to 48 and the galaxy from 49 to 96 are unchanged.
 
 | Setting | Value |
 | --- | --- |
 | Threshold | more than 96 crew, none leaving |
-| Halo | 190 px radius, 36 px spread across the ring and 24 px across its plane; 80% of that at 97 crew, whole by 300 |
+| Halo | 230 px radius, 36 px spread across the ring and 24 px across its plane; 80% of that at 97 crew, whole by 300; out to 300 px on its plane |
+| Clearance | at every turn and warp no light's place sits nearer the first mate on screen than 115 px: its body's 104 px reach at its largest and a working light's 11 px glow |
 | Plane | the galaxy's 40° tilt and orientation, turning 4°/s the orbits' way |
 | Places | by project: each project an arc of the ring by its share of the crew, ordered by project id, with the unnamed project last; half of each project gathered in knots of about 16 |
 | Links | each crewmate to its up to 4 nearest same-project neighbours within 46 px, and up to 3 faint bridges between projects next to each other round the ring |
@@ -117,6 +119,7 @@ The home stage and each other computer's or project's cluster switch on their ow
 Each crewmate's place is seeded by its task id, so the web changes only as crew join, leave or change project, and a new place eases in over 0.45 s.
 A crewmate's project is the board's (`setProjectOf`, fed from `HomeMate.tsx`), a task's own change naming it first in a cluster; a crewmate whose project the board does not name sits with the unnamed project.
 The web moves only where each seat is drawn, over the galaxy: sparks, departures, reports, the warps (which open the halo toward face-on) and the black hole's rush ride along.
+The formation's edge is the halo's 300 px rim, so the window fit and the clusters' spacing follow it, as they follow the galaxy's.
 A crewmate circling another, a program's part and a fixed star take no links of their own; waiting and reviewing crewmates circle at 11 px, and a program's parts ride a 16 px ring round its mark with spokes to it.
 Links take both ends' colours, and each fades as the drift stretches it past its reach.
 The token flicker drives the signals past the threshold, so a crewmate's request flash is the web's own.

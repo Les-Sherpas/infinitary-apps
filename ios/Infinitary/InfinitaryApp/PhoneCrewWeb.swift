@@ -69,7 +69,8 @@ enum PhoneCrewWeb {
 
     /// Every member's place on the halo's plane, as the desktop's webPlaces: each project an arc of the ring by its share
     /// of the members, a small gap between arcs; half of its members gather in knots, the rest scatter along the arc; the
-    /// halo opens from `smallShare` of its radius at the threshold to its whole radius by `fullCrew`.
+    /// halo opens from `smallShare` of its radius at the threshold to its whole radius by `fullCrew`, and no light comes
+    /// nearer the first mate on screen than `clearPx`.
     static func places(_ members: [Member]) -> [String: Place] {
         let w = tuning.web, n = members.count, threshold = Double(tuning.threshold)
         var places: [String: Place] = [:]
@@ -77,7 +78,7 @@ enum PhoneCrewWeb {
         let projects = projectOrder(members)
         let gap = projects.count > 1 ? w.gapRad : 0
         let grow = w.smallShare + (1 - w.smallShare) * clamp01((Double(n) - threshold) / max(1, w.fullCrew - threshold))
-        let span = 2 * .pi - Double(projects.count) * gap, ring = w.ringPx * grow
+        let span = 2 * .pi - Double(projects.count) * gap, ring = w.ringPx * grow, tilt = w.tiltDeg * .pi / 180
         var start = w.startRad
         for project in projects {
             let group = members.filter { $0.project == project }.map { (key: $0.key, seed: seedOf($0.key)) }
@@ -101,9 +102,12 @@ enum PhoneCrewWeb {
                         + gauss(m.seed, 17) * 9 / max(40, arc * ring)
                     spread = w.knotSpread; depth = w.knotDepth
                 }
-                let angle = start + clamp01(along) * arc
-                let r = max(w.innerPx, min(w.outerPx, ring + gauss(m.seed, 13) * w.spreadPx * grow * spread))
-                places[m.key] = Place(x: r * cos(angle), y: r * sin(angle), h: gauss(m.seed, 14) * w.depthPx * depth)
+                let angle = start + clamp01(along) * arc, h = gauss(m.seed, 14) * w.depthPx * depth
+                // On the tilted plane a light at r and h is never nearer the first mate on screen than
+                // r·cos(tilt) − |h|·sin(tilt), and a warp only opens the tilt; so this radius keeps it `clearPx` out.
+                let inner = (w.clearPx + abs(h) * sin(tilt)) / cos(tilt)
+                let r = max(inner, min(w.outerPx, ring + gauss(m.seed, 13) * w.spreadPx * grow * spread))
+                places[m.key] = Place(x: r * cos(angle), y: r * sin(angle), h: h)
             }
             start += arc + gap
         }
