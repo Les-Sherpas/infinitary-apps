@@ -158,13 +158,18 @@ class Rule {
   }
 }
 
-/** Runs one sequence and returns how many presses the app let past its own number because the count was lifted. */
-async function check(start: Start, events: readonly Event[], where: string): Promise<number> {
+/** Runs one sequence and counts the presses made past the app's own number, and the ones the app itself refused at it. */
+async function check(
+  start: Start,
+  events: readonly Event[],
+  where: string,
+): Promise<{ past: number; held: number }> {
   db.exec("DELETE FROM card_links; DELETE FROM card_link_fingerprint;");
   let clock = Date.now();
   let answer: Answer = "no-count";
   let sent = 0;
   let past = 0;
+  let held = 0;
   const store = new CardLinkStore(db);
   store.keepFingerprint(base64url(newShareKey()));
   store.firstLinkMade(clock - start.firstLinkAge);
@@ -229,9 +234,11 @@ async function check(start: Start, events: readonly Event[], where: string): Pro
       rule.weekOver = true;
     } else if (event === "end-a-link") {
       const newest = store.open(clock)[0];
-      if (!newest) throw new Error(`${where}: no link to end`);
-      await links.end(newest.id);
-      rule.open -= 1;
+      // The first week's start has two links, which three ends run out of.
+      if (newest) {
+        expect(await links.end(newest.id), where).toMatchObject({ ok: true });
+        rule.open -= 1;
+      }
     } else {
       answer = event;
       const before = sent;
@@ -245,11 +252,12 @@ async function check(start: Start, events: readonly Event[], where: string): Pro
         expected,
       );
       if (atNumber && expected.result === "made") past += 1;
+      if (expected.sent === 0) held += 1;
     }
     const { grows: _grows, ...shown } = links.view().allowance;
     expect(shown, `${where}, after ${event}`).toEqual(rule.allowance());
   }
-  return past;
+  return { past, held };
 }
 
 describe("the app's own count of open links", () => {
@@ -258,14 +266,19 @@ describe("the app's own count of open links", () => {
     async (name, start) => {
       let checked = 0;
       let past = 0;
+      let held = 0;
       for (let length = 0; length <= LONGEST; length++)
         for (const events of sequences(length)) {
-          past += await check(start, events, `${name}: ${events.join(" → ")}`);
+          const seen = await check(start, events, `${name}: ${events.join(" → ")}`);
+          past += seen.past;
+          held += seen.held;
           checked += 1;
         }
-      // 1 + 9 + 9² + 9³ sequences, counted so a narrowed loop fails; and some presses did pass the number.
+      // 1 + 9 + 9² + 9³ sequences, counted so a narrowed loop fails; every start saw the app refuse at its number, and
+      // only the starts after the first week come near enough to ten links to pass it.
       expect(checked).toBe(1 + 9 + 81 + 729);
-      expect(past).toBeGreaterThan(0);
+      expect(held).toBeGreaterThan(0);
+      expect(past > 0).toBe(start.firstLinkAge >= CARD_LINK_FIRST_WEEK.lengthMs);
     },
     240_000,
   );
