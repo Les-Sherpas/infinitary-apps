@@ -174,8 +174,14 @@ export class CardDrafts {
     const draft = this.of(cardId);
     const words = draft.words.trim().length > 0 ? draft.words : undefined;
     const notes = draft.notes.length > 0 ? draft.notes : undefined;
-    if (draft.answers.length === 0 && !words && !notes) return undefined;
-    return { answers: draft.answers, ...(words ? { words } : {}), ...(notes ? { notes } : {}) };
+    const { reviewModel } = draft;
+    if (draft.answers.length === 0 && !words && !notes && !reviewModel) return undefined;
+    return {
+      answers: draft.answers,
+      ...(words ? { words } : {}),
+      ...(notes ? { notes } : {}),
+      ...(reviewModel ? { reviewModel } : {}),
+    };
   }
 
   /**
@@ -198,6 +204,7 @@ export class CardDrafts {
           answers: kept.answers,
           ...(kept.words !== undefined ? { words: kept.words } : {}),
           ...(kept.notes !== undefined ? { notes: kept.notes } : {}),
+          ...(kept.reviewModel ? { reviewModel: kept.reviewModel } : {}),
         },
         true,
       );

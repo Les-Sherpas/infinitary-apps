@@ -783,6 +783,10 @@ export class CardActions {
       ? keepCarried(chrome.carried, this.core.options.captainPlaces?.sourceComputer?.(), card)
       : undefined;
     if (kept) evidence.carried = kept.record;
+    // Read before the resolve, whose write deletes the card's draft.
+    const keptDraft = chosen.until
+      ? keptDraftOfAnswers(answers, this.core.options.keptCardDraft?.(card.id)?.reviewModel)
+      : undefined;
     let closedAnswer: ReturnType<CardService["resolve"]>;
     try {
       closedAnswer = this.core.cards.resolve(
@@ -793,8 +797,7 @@ export class CardActions {
         by,
         evidence,
         () => {
-          if (chosen.until)
-            this.core.cards.putOffs.keep(card, actionId, chosen.until, keptDraftOfAnswers(answers));
+          if (chosen.until) this.core.cards.putOffs.keep(card, actionId, chosen.until, keptDraft);
           // The captain's click on a merge card of the task's own change is
           // their last act there, which a returning merge card names
           // (INF-5035, `sinceSeen.ts`), with or without a sighting before it.
