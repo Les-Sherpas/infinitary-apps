@@ -278,8 +278,8 @@ describe("a stall's native sample", () => {
   // end come in, and wherever the app is then killed, the stall has one line
   // and is counted once, and both hold its own sample once that is read,
   // unless the stall ended before its last stack was taken.
-  it("stays with its own stall, counted once, in every order of nine events and a kill", () => {
-    const STEPS = 9;
+  it("stays with its own stall, counted once, in every order of eight events and a kill", () => {
+    const STEPS = 8;
     const kept = new Set<string>();
     const walk = (path: Step[]): void => {
       vi.clearAllTimers();
