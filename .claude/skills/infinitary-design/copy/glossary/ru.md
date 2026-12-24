@@ -302,7 +302,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | test call (a live voice model's) | тестовый звонок | The one short call that checks a live voice model when it is picked. |
 | Text size; Text Size, Control Center (iOS's own names) | Размер текста; Размер текста, Пункт управления | iOS's own Russian names for the control. |
 | the branch work goes into | ветка, в которую идёт работа | Never «основная ветка». |
-| the checks | проверки | |
+| the checks | проверки | Plural; their state alone agrees with it, a run started by hand under the same label too: "пройдены", "не пройдены", "отменены", "пропущены", "выполняются", "ждут запуска". |
 | the checks are running | проверки выполняются | |
 | the checks failed | проверки не пройдены | |
 | the checks passed | проверки пройдены | |

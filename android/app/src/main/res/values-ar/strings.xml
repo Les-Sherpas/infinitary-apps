@@ -4651,7 +4651,7 @@
     <string name="phoneChecksInDuration">%2$s خلال %1$s</string>
     <string name="phoneChecksPassed">نجحت</string>
     <string name="phoneChecksRunning">قيد التشغيل</string>
-    <string name="phoneChecksSkipped">متخطّى</string>
+    <string name="phoneChecksSkipped">متخطّاة</string>
     <string name="phoneChecksWaitingToStart">بانتظار بدء التشغيل</string>
     <string name="phoneCommonCancel">إلغاء</string>
     <string name="phoneCommonClose">إغلاق</string>

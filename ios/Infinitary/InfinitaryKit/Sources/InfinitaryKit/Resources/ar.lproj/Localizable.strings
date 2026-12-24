@@ -3568,7 +3568,7 @@
 "phoneChecksInDuration" = "%2$@ خلال %1$@";
 "phoneChecksPassed" = "نجحت";
 "phoneChecksRunning" = "قيد التشغيل";
-"phoneChecksSkipped" = "متخطّى";
+"phoneChecksSkipped" = "متخطّاة";
 "phoneChecksWaitingToStart" = "بانتظار بدء التشغيل";
 "phoneCommonCancel" = "إلغاء";
 "phoneCommonClose" = "إغلاق";
