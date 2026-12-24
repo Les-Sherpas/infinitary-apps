@@ -455,7 +455,7 @@ Every emitter sees what is on screen: the first mate's context lists every open 
 On a task whose crewmate already has a card open, the first mate's new `emit_card` is refused with "write on that card instead of a second one beside it": it reads that card with `tasks card` and writes on it under its id, never beside it (`docs/card-threads.md`, "Shared cards").
 The refusal reads every task the card names, its `task_id` and each task in its `related` list, so a first mate note or decision that only names that task is turned away the same way.
 A card declared `answering` in a turn that read a message the captain typed in the main message box is let through, beside the crewmate's card: the captain asked the first mate, and an answer written only in the crewmate's thread went unseen.
-In such a turn the refusal says to send the card again with `answering` true when it answers that message; a message typed under a card is still answered in that card's thread.
+In such a turn the refusal leads with sending the card again with `answering` true when it answers that message, since a line on the crewmate's card does not answer it, and offers writing on that card only after it; a message typed under a card is still answered in that card's thread.
 
 When the captain says a card repeats an earlier one, the first mate's `flag_duplicate` stamps `duplicate_of`, `duplicate_note`, and `duplicate_at` on the card, closes it, and writes one feed line.
 It has no user surface; the label feeds the duplicate metric.
