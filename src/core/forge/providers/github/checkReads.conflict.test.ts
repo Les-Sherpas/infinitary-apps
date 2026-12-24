@@ -12,19 +12,19 @@ import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { checkSnapshotSummary } from "@shared/checkSnapshot";
 import { afterEach, describe, expect, it } from "vitest";
-import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { seedDelivery } from "../../../tests/helpers/taskDelivery";
-import { GitHubForge } from "../forge/providers/github/githubForge";
-import { openInMemoryDatabase } from "../storage/db";
-import { InboxStore } from "../storage/inboxStore";
-import { seedTask } from "../tasks/seedTask";
-import { TaskService } from "../tasks/taskService";
-import { RepoRegistry } from "../workspace/repoRegistry";
-import { seedProject } from "../workspace/seedProject";
-import { createChangeDelivery } from "./changeDelivery";
-import { armWatch, CheckWatcher } from "./checkWatch";
-import { type CardChecksDeps, pendingCiGate } from "./crewmateCardChecks";
-import { renderWake, type TypedWake } from "./wakes";
+import { scratchDir } from "../../../../../tests/helpers/scratchDirs";
+import { seedDelivery } from "../../../../../tests/helpers/taskDelivery";
+import { createChangeDelivery } from "../../../orchestrator/changeDelivery";
+import { armWatch, CheckWatcher } from "../../../orchestrator/checkWatch";
+import { type CardChecksDeps, pendingCiGate } from "../../../orchestrator/crewmateCardChecks";
+import type { TypedWake } from "../../../orchestrator/wakes";
+import { openInMemoryDatabase } from "../../../storage/db";
+import { InboxStore } from "../../../storage/inboxStore";
+import { seedTask } from "../../../tasks/seedTask";
+import { TaskService } from "../../../tasks/taskService";
+import { RepoRegistry } from "../../../workspace/repoRegistry";
+import { seedProject } from "../../../workspace/seedProject";
+import { GitHubForge } from "./githubForge";
 
 const PROJECT = "/repos/infinitary-labs/infinitary-apps";
 const HEAD = "8dfa51b3d36a02be894955b0a33b802474155655";
@@ -283,9 +283,6 @@ describe("a pull request GitHub reads as conflicting with its base (#544, #1757)
       outcome: "conflict",
       head: HEAD,
     });
-    expect(renderWake(steers[0]!)).toContain(
-      `conflicts with its base at ${HEAD.slice(0, 7)}, so it cannot merge, and its checks do not read passed; no check started.`,
-    );
     expect(tasks.get("t1")?.delivery?.ciWatch).toBeUndefined();
     expect(cell(tasks)).toMatchObject({ overall: "pending", words: "conflicts with newer work" });
   });

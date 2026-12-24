@@ -768,9 +768,7 @@ export type CrewSupervisorOptions = {
    * standing CI rule). Absent means the gate is not wired (tests, replay)
    * and a crewmate's completion card publishes unchecked, as before.
    */
-  checkCi?: (
-    taskId: string,
-  ) => Promise<
+  checkCi?: (taskId: string) => Promise<
     | PrCiOverall
     | {
         overall: PrCiOverall;

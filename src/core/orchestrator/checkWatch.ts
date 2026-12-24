@@ -677,7 +677,8 @@ export class CheckWatcher {
           outcome: "conflict",
           change: read.change,
           head: read.head,
-          checks: read.kind === "finished" ? read.checks : [...read.pending, ...(read.failing ?? [])],
+          checks:
+            read.kind === "finished" ? read.checks : [...read.pending, ...(read.failing ?? [])],
         },
         read.observationId,
       );
