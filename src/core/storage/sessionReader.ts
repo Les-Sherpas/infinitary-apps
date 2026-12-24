@@ -291,11 +291,26 @@ export function sessionAssistantLines(
  * rather than a session of its own.
  */
 export function sessionFilesIn(dir: string): string[] {
-  if (!dir || !existsSync(dir)) return [];
-  return readdirSync(dir)
+  return jsonlFilesIn(dir).filter(
+    (file) => statSync(file).isFile() && !isSidecarLine(firstLineAt(file) ?? ""),
+  );
+}
+
+/**
+ * Every `.jsonl` name in a directory, served sidecars included, oldest name first, listed without
+ * opening one; none when the directory is missing.
+ */
+export function jsonlFilesIn(dir: string): string[] {
+  let names: string[];
+  try {
+    names = dir ? readdirSync(dir) : [];
+  } catch (caught) {
+    if ((caught as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw caught;
+  }
+  return names
     .filter((name) => name.endsWith(".jsonl"))
     .map((name) => join(dir, name))
-    .filter((file) => statSync(file).isFile() && !isSidecarLine(firstLineAt(file) ?? ""))
     .sort();
 }
 

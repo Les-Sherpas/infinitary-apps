@@ -171,6 +171,39 @@ describe("which changes one practice of the waiting line holds back", () => {
     ]);
   });
 
+  // Intent: INF-17122's goal, that one pass of the merge question over the approved changes holds
+  // the main thread under 50 ms: on a long line a pass takes most of that, so no turn of the event
+  // loop may ask any change's question a second time.
+  it("asks each change's approval at most once in a turn, while it tells a clash and when it repeats", async () => {
+    const at = host();
+    const title = change(at, {
+      taskId: "task-title",
+      title: "feat(report): title",
+      files: { "src/title.ts": "export const title = 'Report';\n" },
+      approvedAt: 500,
+    });
+    const first = report(at, "task-first", "'date', 'total', 'tax'", 1_000);
+    const second = report(at, "task-second", "'date', 'total', 'fee'", 2_000);
+    const turns: string[][] = [];
+    let turn: string[] | undefined;
+    const home = practiceAt(at, { line: [title, first, second] }, [], undefined, (taskId) => {
+      if (!turn) {
+        turn = [];
+        turns.push(turn);
+        setImmediate(() => {
+          turn = undefined;
+        });
+      }
+      turn.push(taskId);
+      return true;
+    });
+    await home.run();
+    expect(home.told.map(({ taskId }) => taskId)).toEqual(["task-second"]);
+    await home.run();
+    expect(turns.length).toBeGreaterThan(1);
+    expect(turns.filter((asked) => new Set(asked).size < asked.length)).toEqual([]);
+  });
+
   // Intent: INF-17168's ask that an unapproved change skips only itself, for what is stacked on it:
   // an approved change two steps above it waits, rather than being told to recover its branch.
   it("answers wait for a change stacked on one that waits for a change not approved", async () => {

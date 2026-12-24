@@ -677,6 +677,23 @@ export class TaskEventStore {
     return row ? fromRow(row) : undefined;
   }
 
+  /**
+   * Every event of the task of `kind` holding an object under `key`, newest first, for a reader
+   * that takes the newest one whose object it accepts. SQLite tests the data by the task's kind
+   * index, so none of the task's other history is decoded.
+   */
+  newestWithObject(taskId: string, kind: TaskEventKind, key: string): TaskEvent[] {
+    const rows = prepared(
+      this.db,
+      // i18n-exempt: a SQL statement, read by the database and never by a person
+      `SELECT * FROM task_events ${indexedBy(this.db, "task_events_task_kind_at")}
+       WHERE task_id = ? AND kind = ?
+       AND CASE WHEN json_valid(data_json) THEN json_type(data_json, '$.' || ?) END = 'object'
+       ORDER BY at DESC, id DESC`,
+    ).all(taskId, kind, key) as Row[];
+    return rows.map(fromRow);
+  }
+
   latestWithObject(taskId: string, kind: TaskEventKind, key: string): TaskEvent | undefined {
     const row = this.db
       .prepare(
@@ -1082,6 +1099,18 @@ export class TaskEventStore {
   /** The tasks run `run` of rule `ruleId` started, as each one's first run note and program parent say (`runTaskIds`). */
   runTaskIds(ruleId: string, run: number, partsInProgramTable: boolean): string[] {
     return runTaskIds(this.db, ruleId, run, partsInProgramTable);
+  }
+
+  /** A task's events of these kinds, in timeline order, by its kind index: none of its other history is decoded. */
+  listOfKinds(taskId: string, kinds: readonly TaskEventKind[]): TaskEvent[] {
+    if (kinds.length === 0) return [];
+    const rows = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `SELECT * FROM task_events ${indexedBy(this.db, "task_events_task_kind_at")}
+       WHERE task_id = ? AND kind IN (SELECT value FROM json_each(?)) ORDER BY at, id`,
+    ).all(taskId, JSON.stringify(kinds)) as Row[];
+    return rows.map(fromRow);
   }
 
   /** A task's events of `kind` dated inside [since, until], oldest first, by its kind and time index. */
