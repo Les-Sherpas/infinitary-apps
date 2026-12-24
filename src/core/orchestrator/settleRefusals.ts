@@ -2,6 +2,7 @@ import { HERE } from "@shared/deviceNames";
 import { fixedHoldWords, overridePasses, softHoldWords } from "@shared/holds";
 import { inLanguage } from "@shared/i18n/current";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
+import { MERGE_HOLD_REFUSAL } from "@shared/plainProblem";
 import { opensPullRequest } from "@shared/repos";
 import { MERGE_WORDS, mergeWordsFor } from "@shared/vocabulary";
 import { seatTool, seatWords } from "../axi/appToolWords";
@@ -260,7 +261,7 @@ export function mergeGate(
       tasks: [],
       ways: [],
       // i18n-exempt: a merge-tool refusal, served to the caller
-      text: "The current merge offer is being checked. Wait for its decision before merging.",
+      text: `${MERGE_HOLD_REFUSAL.offerChecking} Wait for its decision before merging.`,
     };
   const at =
     scope?.head ??

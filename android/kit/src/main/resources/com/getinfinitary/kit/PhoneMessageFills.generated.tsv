@@ -8562,9 +8562,28 @@ settleDiscardingAfterTurn
 settleFollowupDeferred		
 settleFollowupDeferredSentence		
 settleFollowupFilingVerdict	verdict	
+settleHoldAllowance		
+settleHoldAsksFirst		
+settleHoldChecksFailed		
+settleHoldChecksUnfinished		
+settleHoldChecksUnread	problem	
+settleHoldClosed		
 settleHoldCommitAfterCard		
 settleHoldCrewmateWaiting		
+settleHoldCrewmateWorking		
+settleHoldDecision		
+settleHoldHostBehind		
+settleHoldHostComputing	place	
+settleHoldHostConflict		
+settleHoldHostDraft		
+settleHoldHostRules	place	
+settleHoldNoPull		
+settleHoldNothingToMerge		
+settleHoldOfferChecking		
 settleHoldOpenQuestion		
+settleHoldReviewQuestions		
+settleHoldScheduled		
+settleHoldSettingsChanged		
 settleHoldStoryNotReady		
 settleIntoBranch	branch	
 settleLinesGenerated	lines	

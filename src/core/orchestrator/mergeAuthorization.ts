@@ -1470,7 +1470,7 @@ export function decideMergeRepair(
   };
 }
 
-export const MERGE_CHECKS_HOLD_REASON = "the checks have not all passed";
+export const MERGE_CHECKS_HOLD_REASON = englishOf(saidPart("settleHoldChecksUnfinished"));
 
 /**
  * The feed line for a click whose merge did not happen yet but whose
@@ -1551,8 +1551,8 @@ export function keptFeedSaid(
   }
 }
 
-/** The close rule that holds a kept merge, by the keys of the tasks its refusal names. */
-function openWorkPart(hold: SettleRefusal | undefined) {
+/** The close rule that holds a merge, by the keys of the tasks its refusal names. */
+export function openWorkPart(hold: SettleRefusal | undefined): SaidPart {
   const tasks = hold?.tasks ?? [];
   const keys = tasks.map((task) => task.key).join(", ");
   if (!keys) return saidPart("keptOpenWorkUnnamed");
