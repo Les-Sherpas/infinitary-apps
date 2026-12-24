@@ -375,7 +375,7 @@ That snapshot is historical, never a fresh observation after restart; `docs/help
 `PlacedWorkScores` (`src/core/routing/placedWork.ts`, INF-443 piece 3) adjusts the spend-priority score for work already placed, without changing the allowance reading.
 The router uses it for the home and each computer's pool, and account selection uses it too.
 One evaluation's `PlacedWorkData` shares the work and finished samples, allowance prices, per-reading window charges and per-task usage totals across model ranking and account binding.
-The app prepares these charges in the read-only record process (`src/core/recordReads/`), apart from the window's main thread.
+The app prepares these charges in the record process (`src/core/recordReads/`), apart from the window's main thread.
 Concurrent requests collected in one event-loop batch share one committed work and finished-sample snapshot, including the per-task usage reads used by every account in that batch.
 The process returns only per-reading window charges; task history never crosses back to the window's process.
 A later batch reads committed usage and routes again, with no timed cache, and the local scoring policy uses the same readings that produced its charges.

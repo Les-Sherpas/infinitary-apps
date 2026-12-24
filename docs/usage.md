@@ -179,7 +179,7 @@ Nothing deletes or rewrites ledger rows; a writer that did would have to count t
 
 ## Off the main thread
 
-The summary, the recent tasks, the cost per task and the Wrapped numbers run in the read-only record process (`src/core/recordReads/`), never on the main thread that handles clicks and keys and runs the core (`usageReads`, `src/core/storage/homeUsage.ts`).
+The summary, the recent tasks, the cost per task and the Wrapped numbers run in the record process (`src/core/recordReads/`), never on the main thread that handles clicks and keys and runs the core (`usageReads`, `src/core/storage/homeUsage.ts`).
 While the tab is open each re-runs after every model response and task change, and on a long record each one took 15 to 200 ms (INF-6716).
 The core folds the daily totals first, as their one writer, and then hands the read to the process, which cannot write.
 The process answers the summary's and Wrapped's models by their recorded ids, and the core names them as Settings does (`nameUsageSummary`, `nameUsageWrapped`).

@@ -360,7 +360,7 @@ function addSpend(accounts: Map<string, AccountSpend>, part: AccountSpend): void
 
 export class UsageStore {
   /**
-   * `folds: false` is the read-only record process's store
+   * `folds: false` is the record process's read-only store
    * (`src/core/recordReads/`): it cannot write, so its reads take the daily
    * totals as the core's connection, their one writer, last folded them.
    */

@@ -1,4 +1,6 @@
 import { join } from "node:path";
+import { cardReplyText } from "@shared/cardAnswerLines";
+import type { CardNote } from "@shared/cardNotes";
 import type { Card, CardAnswer } from "@shared/cards";
 import { WINDOW_SEARCH_ORDER } from "@shared/reviewWindow";
 import Database from "better-sqlite3";
@@ -250,6 +252,9 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
     // Rule 3: generated records written through the real writers; every
     // snippet a search answers must be found in what the task's by-key read
     // and its timeline serve, and a data reader's snippet holds reader marks.
+    // A captain's message typed under a reader's card holds them on every
+    // task it reached when the card's words ride in it, and a plain one never
+    // does (docs/agents-reach.md, "An unsafe data reader").
     const SEED = 20261223;
     const rng = mulberry32(SEED);
     const WORDS = [
@@ -266,10 +271,12 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
     const phrase = (length: number) => Array.from({ length }, () => pick(rng, WORDS)).join(" ");
     let snippets = 0;
     let fenced = 0;
+    const replies = { fenced: 0, bare: 0 };
     for (let round = 0; round < 6; round++) {
       const w = world();
       try {
         const ids: string[] = [];
+        const raised: { card: Card; reader: boolean }[] = [];
         for (let index = 0; index < 6; index++) {
           const id = `t${round}-${index}`;
           const reader = rng() < 0.4;
@@ -283,6 +290,7 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
           ids.push(id);
           w.tasks.turns.recordReport(id, { text: phrase(12), summary: "Report" });
           const card = raise(w, id, `ask-${id}-format`, `<p>${phrase(10)}</p>`);
+          raised.push({ card, reader });
           w.cards.addMessage(card.id, "captain", phrase(6));
           if (rng() < 0.6)
             w.cards.resolve(card, "go", "go", [
@@ -297,6 +305,63 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
           const askId = `ask-${id}`;
           w.tasks.capture.openAsk({ id: askId, text: phrase(7) });
           w.tasks.capture.attachAsk(askId, id, "tool:spawn_crewmate");
+        }
+        const typedUnder = new Map<string, { word: string; readerWords: boolean }>();
+        for (const [at, { card, reader }] of raised.entries())
+          for (const carries of ["nothing", "a note", "a setting", "a line now gone"]) {
+            const askId = `typed-${round}-${at}-${carries.replaceAll(" ", "-")}`;
+            // One word no other part holds, so the search finds this message.
+            const word = `quokka${round}x${at}x${carries.replace(/\W/g, "")}`;
+            const own = carries === "nothing" || carries === "a line now gone";
+            const typed = own ? `${phrase(3)} ${word}` : phrase(3);
+            const notes: CardNote[] | undefined =
+              carries === "a note"
+                ? [
+                    {
+                      start: 0,
+                      key: "p",
+                      kind: "text",
+                      excerpt: word,
+                      span: { start: 0, end: word.length },
+                      comment: phrase(2),
+                      line: 1,
+                    },
+                  ]
+                : undefined;
+            const answers: CardAnswer[] | undefined =
+              carries === "a setting"
+                ? [{ name: "pick", values: ["a"], labels: [word], changed: true }]
+                : undefined;
+            const line = w.cards.addMessage(
+              card.id,
+              "captain",
+              typed,
+              undefined,
+              answers,
+              undefined,
+              false,
+              { notes, captainText: typed },
+            ).id;
+            w.tasks.capture.openAsk({
+              id: askId,
+              text: cardReplyText(typed, notes, answers),
+              typedUnder: {
+                cardId: card.id,
+                line: carries === "a line now gone" ? Number.MAX_SAFE_INTEGER : line,
+              },
+            });
+            w.tasks.capture.attachAsk(askId, pick(rng, ids), "tool:steer_crewmate");
+            typedUnder.set(askId, { word, readerWords: reader && carries !== "nothing" });
+          }
+        for (const [askId, { word, readerWords }] of typedUnder) {
+          const found = rowsOf((await w.tool.run({ text: word, limit: 100 })).text).filter(
+            (row) => row.match?.ref === askId,
+          );
+          expect(found, askId).toHaveLength(1);
+          const snippet = found[0]?.match?.snippet ?? "";
+          expect(withoutReaderMarks(snippet), askId).toContain(word);
+          expect(holdsReaderData(snippet), askId).toBe(readerWords);
+          replies[readerWords ? "fenced" : "bare"]++;
         }
         for (let query = 0; query < 6; query++) {
           const rows = rowsOf((await w.tool.run({ text: phrase(1), limit: 100 })).text);
@@ -337,6 +402,8 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
     }
     expect(snippets).toBeGreaterThan(0);
     expect(fenced).toBeGreaterThan(0);
+    expect(replies.fenced).toBeGreaterThan(0);
+    expect(replies.bare).toBeGreaterThan(0);
   });
 
   it("writes the word index in the record process, never on the main process's connection", async () => {

@@ -51,7 +51,7 @@ export type HomeUsageFacts = {
   /** Takes a batch for the administrator's managed setup, kept until its collector accepts it. */
   keepReport?(signal: OtlpSignal, body: unknown): void;
   /**
-   * The read-only record process the cost limit row counts its recent
+   * The record process the cost limit row counts its recent
    * task families in (docs/usage.md, "Off the main thread"); a host
    * without one counts them on this thread.
    */

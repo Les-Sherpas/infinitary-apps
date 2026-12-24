@@ -21,7 +21,7 @@ import type { WindowUsage, WindowUsageInput } from "../storage/windowUsage";
 import type { TagReader } from "../workspace/tagReader";
 import { alreadyAllowed } from "./alreadyAllowed";
 import { crewFilingStateOf, queueWaitOf } from "./queueWait";
-import { servedAskLines } from "./readerAskLines";
+import { askHoldsReaderWords, servedAskLines } from "./readerAskLines";
 import { servedLinkLines } from "./readerLinkLines";
 import type { ReportEntry } from "./reportEntry";
 import { servedHoldWords } from "./servedHold";
@@ -439,18 +439,23 @@ export type ServedTaskMatch = Omit<TaskMatch, "marked">;
  * A match as the list serves it: a snippet of an unsafe data reader's words
  * keeps their fence, marked the same on every read, as the by-key read marks
  * them (docs/agents-reach.md, "An unsafe data reader"). A reader task's words
- * are its own except the captain's messages attached to it.
+ * are its own except the captain's messages attached to it: one is marked by
+ * the timeline's rule on whichever task it reached (`askHoldsReaderWords`).
  */
 function servedMatch(
+  tasks: TaskService,
   record: TaskRecord,
   match: TaskMatch | undefined,
+  timeline: TaskQueryReach["timeline"],
 ): ServedTaskMatch | undefined {
   if (!match) return undefined;
   const { marked, snippet, ...rest } = match;
   if (snippet === undefined) return rest;
   const reader =
     marked === true ||
-    (record.shape?.unsafe_data_reader === true && match.in !== "captain's message");
+    (match.in === "captain's message"
+      ? match.ref !== undefined && askHoldsReaderWords(match.ref, tasks, timeline)
+      : record.shape?.unsafe_data_reader === true);
   return {
     ...rest,
     snippet: reader
@@ -655,7 +660,7 @@ export function queryTasks(
     const rows = wanted.flatMap((id) => {
       const record = found.get(id);
       if (!record) return [];
-      const match = servedMatch(record, matches[id]);
+      const match = servedMatch(tasks, record, matches[id], reach.timeline);
       const row = windowRow(tasks, record, toRow(tasks, record, projectKeys, repoName), input);
       return [{ ...row, ...(match ? { match } : {}) }];
     });
@@ -768,7 +773,9 @@ export function queryTasks(
               : {}),
             ...(one ? (reach.placeOf?.(record) ?? {}) : {}),
             ...(() => {
-              const match = one ? undefined : servedMatch(record, selected?.matches?.[record.id]);
+              const match = one
+                ? undefined
+                : servedMatch(tasks, record, selected?.matches?.[record.id], reach.timeline);
               return match ? { match } : {};
             })(),
           };

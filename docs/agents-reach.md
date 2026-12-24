@@ -181,6 +181,7 @@ What it says reaches the first mate between `reader-data` marks (`src/core/orche
   The record keeps the reply as typed, and the captain's screens show it so.
   A reply typed under any automation run's card is marked the same way (`readerWroteReplyCard`), since a reader's row leaves the run card's body once answered while a reply typed under it keeps that row's words.
   A message that no longer reads as written from its thread line, or whose card or line the record no longer holds, is marked whole, and so is its summary when it names a note rather than the captain's first line; a start cut from such a reply, in the first mate's thread activity or the open-work list, is marked whole after the cut, so no cut splits a mark.
+  A `text` search's snippet of such a message is a cut that no longer tells the card's words from the captain's, so it is marked whole when the timeline would mark any of the message's words, by the same rule (`askHoldsReaderWords`).
 - A card's saved words are marked the same way on every read: the fence is a keyed digest under a secret the process draws once (`readerSavedAnswer`), so the context, which sends only what changed, leaves an unchanged reader card out, and the by-key read still shows a body its newest card and closing choice share once.
 - Its report refuses `recovery_ways`, `work_wait`, `result` and `check_back`, and a reader takes no `result_schema`: each is free text the host would pass on unmarked, so what it would say goes in the report's own words.
 
