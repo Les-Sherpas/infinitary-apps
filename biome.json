@@ -426,6 +426,7 @@
         "!src/core/core.connection.test.ts",
         "!src/core/core.connection.phonePush.test.ts",
         "!src/core/core.computersReadingsName.test.ts",
+        "!src/core/core.crewReportFiles.test.ts",
         "!src/core/core.connection.outputReport.test.ts",
         "!src/main/homeConnection.remoteAccess.test.ts",
         "!src/core/dispatcher.media.test.ts",
