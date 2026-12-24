@@ -29,6 +29,8 @@ export const modelSwitchSchema = z.object({
   from: z.string().min(1).optional(),
   offered: z.string().min(1).optional(),
   keepCrashHold: z.literal(true).optional(),
+  /** A carry-on move (`MoveAsk.carryOn`), which runs at its turn's end by the same rule. */
+  carryOn: z.literal(true).optional(),
 });
 export type ModelSwitch = z.infer<typeof modelSwitchSchema>;
 

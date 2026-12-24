@@ -1,4 +1,4 @@
-import { type SaidPart, said, saidPart } from "@shared/i18n/said";
+import { englishOf, type SaidPart, said, saidPart } from "@shared/i18n/said";
 import type { LeftoversReport } from "@shared/leftoverPrograms";
 import { namesOffering, offeringKey, parseOfferingKey, type Slot } from "@shared/modelSlots";
 import type { ModelSwitch, ModelSwitchView, SwitchOptions } from "@shared/modelSwitch";
@@ -7,7 +7,9 @@ import { moveOutOfReach } from "@shared/recordBar";
 import { levelDefaultReasoning, type WorkShape } from "@shared/routingPolicy";
 import type { MoveOptions, TaskView } from "@shared/tasks";
 import { computerBehind } from "../connection/contractChanges";
+import { formatServedLocalTime } from "../prompts/timeZone";
 import type { RoutePreview } from "../routing/router";
+import { isDowngrade } from "../routing/routingEngine";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
 import { runQueuedTaskAccountSwitch, type SwitchMove, switchTaskAccount } from "./accountSwitch";
@@ -85,6 +87,10 @@ export type TaskMovesHost = {
   beingUpdated(deviceId: string): boolean;
   /** Something holds the task's lane now (`CrewFacts.laneHeld`), so it takes no new turn. */
   laneHeld(taskId: string): boolean;
+  /** When the spent allowance holding the task's account resets (`CrewFacts.allowanceReset`). */
+  allowanceReset(taskId: string): number | undefined;
+  /** The account the started task is bound to on its computer, by `accountKeyOn`. */
+  boundAccount(taskId: string): string | undefined;
   clearSignInCard(taskId: string): void;
   /** The app is quitting: no move starts now. */
   disposed(): boolean;
@@ -239,17 +245,36 @@ export class TaskMoves {
    * reads them (docs/routing.md, "Pictures"). A refusal is text: a task not
    * started or closed, one whose computer is out of reach, none that serves.
    */
-  async planMove(taskId: string, model?: string, level?: Slot) {
+  async planMove(taskId: string, model?: string, level?: Slot, mode?: "carry-on") {
     const source = this.modelMoveSource(taskId);
     if ("refused" in source) return source;
-    const pool = await this.poolWhere(taskId);
-    const images = briefCarriesPictures(
-      this.options.tasks,
+    const prepared = await this.prepareMoveRoute(taskId, source.record);
+    return this.preparedMove(
       taskId,
-      source.record.shape ?? undefined,
+      { model, level, ...(mode ? { carryOn: true as const } : {}) },
+      prepared && { ...prepared, taskId },
     );
-    const prepared = await this.options.router?.prepare({ ...(pool ? { pool } : {}), images });
-    return this.preparedMove(taskId, { model, level }, prepared && { ...prepared, taskId });
+  }
+
+  /**
+   * The route options every move of a started task prepares: the sign-ins
+   * where it runs, pictures its brief carries, and for a review the rule R9
+   * placement away from its builder's provider, as a reopen and an account
+   * switch prepare it (docs/routing.md, "Which model reviews").
+   */
+  private async prepareMoveRoute(taskId: string, record: TaskRecord) {
+    const router = this.options.router;
+    if (!router) return undefined;
+    const pool = await this.poolWhere(taskId);
+    const images = briefCarriesPictures(this.options.tasks, taskId, record.shape ?? undefined);
+    const shape = this.host.queuedShape(record);
+    const builder = shape.kind === "review" ? shape.basis : undefined;
+    const avoidProvider = builder ? router.servedProvider(builder) : undefined;
+    return router.prepare({
+      ...(pool ? { pool } : {}),
+      ...(avoidProvider ? { avoidProvider } : {}),
+      images,
+    });
   }
 
   /** What the record's model menu lists for a started task (`switchOptionsOf`); a refusal is text. */
@@ -258,9 +283,7 @@ export class TaskMoves {
     if ("refused" in source) return { ok: false, text: source.refused };
     const { record } = source;
     const router = this.options.router;
-    const pool = await this.poolWhere(taskId);
-    const images = briefCarriesPictures(this.options.tasks, taskId, record.shape ?? undefined);
-    const prepared = router && (await router.prepare({ ...(pool ? { pool } : {}), images }));
+    const prepared = await this.prepareMoveRoute(taskId, record);
     if (!router || !prepared) return { ok: false, text: AUTO_OFF };
     const options = { ...prepared, taskId };
     const { override_model_id: _named, ...shape } = this.host.queuedShape(record);
@@ -368,8 +391,39 @@ export class TaskMoves {
     return ok;
   }
 
-  async requestMove(taskId: string, ask: MoveAsk) {
-    return this.requestPreparedMove(taskId, ask, await this.planMove(taskId, ask.model, ask.level));
+  async requestMove(taskId: string, ask: MoveAsk): Promise<Answer> {
+    if (ask.carryOn) {
+      const switched = await this.carryOnAccount(taskId);
+      if (switched) return switched;
+    }
+    return this.requestPreparedMove(taskId, ask, await this.planAsked(taskId, ask));
+  }
+
+  private planAsked(taskId: string, ask: MoveAsk) {
+    return this.planMove(taskId, ask.model, ask.level, ask.carryOn ? "carry-on" : undefined);
+  }
+
+  /**
+   * A carry-on move's first way (docs/task-record.md, "Carrying on at the
+   * same level"): another account of the provider the task's newest routing
+   * row chose, serving that model now with room, takes it on the same model
+   * and conversation (`switchAccount`). Undefined when no such account
+   * exists, so the move routes the task's own shape instead.
+   */
+  private async carryOnAccount(taskId: string): Promise<Answer | undefined> {
+    const routed = this.options.router?.servedChoice(taskId);
+    const from = this.host.boundAccount(taskId);
+    if (!routed || !from) return undefined;
+    const to = this.options.accounts?.runOutTarget?.(
+      taskId,
+      routed.model.provider,
+      from,
+      routed.model.id,
+    );
+    if (!to) return undefined;
+    const switched = await this.switchAccount(taskId, to, { queueIfBusy: true });
+    const text = englishOf(switched.said);
+    return switched.ok ? { ok: true, text } : { ok: false, text };
   }
 
   private modelMoveSource(taskId: string): { record: TaskRecord } | { refused: string } {
@@ -389,7 +443,7 @@ export class TaskMoves {
 
   private preparedMove(
     taskId: string,
-    asked: { model?: string | undefined; level?: Slot | undefined },
+    asked: { model?: string | undefined; level?: Slot | undefined; carryOn?: true },
     prepared: import("../routing/router").PreparedRouteOptions | undefined,
   ):
     | { refused: string; already?: true; choice?: { provider: string; id: string } }
@@ -407,8 +461,14 @@ export class TaskMoves {
     const from =
       router?.servedProvider(taskId) ??
       (record.model ? parseOfferingKey(record.model).provider || undefined : undefined);
-    const { model, level } = asked;
-    const routes = model !== undefined || level !== undefined;
+    const { model, level, carryOn } = asked;
+    // A carry-on move routes the task's own shape where it runs, so a spent
+    // allowance is passed over as any start passes over it, and keeps the
+    // level its newest routing row served.
+    const kept = carryOn ? router?.servedChoice(taskId)?.slot : undefined;
+    if (carryOn && router && !kept)
+      return { refused: `${handle} has no level on its record to carry on at.` };
+    const routes = model !== undefined || level !== undefined || carryOn === true;
     if (!routes && !from)
       return { refused: `${handle} has no provider on its record to move off.` };
     const { override_model_id: _named, ...shape } = this.host.queuedShape(record);
@@ -421,6 +481,11 @@ export class TaskMoves {
         : undefined;
     if (!preview) return { refused: AUTO_OFF };
     const choice = preview.result.choice;
+    if (carryOn && kept) {
+      const served = preview.result.servedBucket ?? preview.result.bucket;
+      if (!choice || isDowngrade(kept, served))
+        return { refused: this.carryOnRefused(taskId, handle, kept) };
+    }
     const named = choice && model ? (preview.named?.served ?? namesOffering(model, choice)) : true;
     if (!choice || !named)
       return {
@@ -437,6 +502,16 @@ export class TaskMoves {
         choice,
       };
     return { record, from, preview, choice: { provider: choice.provider, id: choice.id } };
+  }
+
+  /** A carry-on move that found nothing at the task's level: it waits, and the words name the reset. */
+  private carryOnRefused(taskId: string, handle: string, level: Slot): string {
+    const reset = this.host.allowanceReset(taskId);
+    const when =
+      reset !== undefined
+        ? `its allowance resets at ${formatServedLocalTime(reset)}`
+        : "its allowance's reset is not known";
+    return `No model for ${level} work can take ${handle} now, so it stays where it runs and ${when}.`;
   }
 
   /**
@@ -501,6 +576,7 @@ export class TaskMoves {
       ...(ask.from ? { from: ask.from } : {}),
       ...(ask.offered ? { offered: ask.offered } : {}),
       ...(ask.keepCrashHold ? { keepCrashHold: true as const } : {}),
+      ...(ask.carryOn ? { carryOn: true as const } : {}),
     };
     this.options.tasks.placement.setModelSwitch(taskId, next, {
       actor: ask.by,
@@ -679,7 +755,7 @@ export class TaskMoves {
       };
       const move = async () => {
         if (busy()) return;
-        const plan = await this.planMove(taskId, ask.model, ask.level);
+        const plan = await this.planAsked(taskId, ask);
         const refused = "refused" in plan ? plan.refused : this.offerGone(plan, ask);
         if (refused || "refused" in plan) {
           this.options.broadcastEvent({ type: "firstmate_note", text: refused ?? "", taskId });
@@ -698,7 +774,9 @@ export class TaskMoves {
             ? `moved by ${who} to the model named`
             : ask.level
               ? `moved by ${who} to ${ask.level} work`
-              : `moved by ${who} off ${from ?? "its provider"}`,
+              : ask.carryOn
+                ? `moved by ${who} to carry on at its level`
+                : `moved by ${who} off ${from ?? "its provider"}`,
         );
         const { pick, accountId } = await this.accountWhere(taskId, choice);
         if (busy()) return;

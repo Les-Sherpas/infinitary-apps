@@ -13,6 +13,7 @@ export function askOf(waiting: ModelSwitch): MoveAsk {
     ...(waiting.from ? { from: waiting.from } : {}),
     ...(waiting.offered ? { offered: waiting.offered } : {}),
     ...(waiting.keepCrashHold ? { keepCrashHold: true as const } : {}),
+    ...(waiting.carryOn ? { carryOn: true as const } : {}),
   };
 }
 
