@@ -1052,6 +1052,24 @@ describe("local direct unit reach", () => {
   // separate avoids putting this whole suite in the reader round for each audit trigger.
   const inFolder = (folder: string, ...names: string[]) => names.map((name) => `${folder}/${name}`);
 
+  // INF-16917 reworded the refusal of a first mate's card beside a crewmate's card: its branch
+  // check passed, and merge batch #2659 failed the delivery card test. The other two pin the
+  // same refusal.
+  it("routes a card lint change to the first mate tests that pin its refusal", () => {
+    const [lint = ""] = inFolder("src/core/pi", "cardLint.ts");
+    const pins = [
+      "src/core/orchestrator/firstmateAgent.actions.test.ts",
+      "src/core/orchestrator/firstmateAgent.delivery.test.ts",
+      "src/core/orchestrator/firstmateAgent.deliveryCards.test.ts",
+    ];
+    const unrelated = "src/core/storage/cardStore.test.ts";
+    expect(directUnitReach([lint], [...pins, unrelated], root)).toEqual(pins);
+    expect(selectLinuxReach([lint], root).run).toEqual(expect.arrayContaining(pins));
+    expect(directUnitReach(["src/shared/voice.ts"], pins, root)).toEqual([]);
+    // An edited reader keeps its own three rounds.
+    expect(directUnitReach([lint, ...pins], pins, root)).toEqual([]);
+  });
+
   // The Dec 14 audit (INF-13327) uses each missed source path on its own, so another
   // file in the original change cannot hide a missing link.
   it.each(
