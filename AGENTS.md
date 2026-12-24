@@ -30,7 +30,7 @@ Vision and interaction: `.claude/skills/infinitary-design/readme.md`.
 
 - **Signing.** Never package with release `electron-builder.yml`; leave `pnpm dev`, `pnpm codesign:local` and `pnpm package:mac` to the person (`docs/local-code-signing.md`, "In a crewmate's working copy").
 - **Sign-ins.** No real Claude sign-in or home folders in tests or probes; use `tests/e2e/launch.ts` (`docs/e2e-contracts.md`, `docs/claude-client.md`) and follow the [lab-copy safeguards](docs/testing.md#copying-a-real-record-for-a-lab-run).
-- **Tests.** Get the captain’s approval before weakening, skipping or deleting existing tests; never run the full journey suite locally or call an edited test a flake.
+- **Tests.** Get the captain’s approval before weakening, skipping or deleting existing tests; never run the full journey suite locally, call an edited test a flake or crash an app on purpose on a Mac someone uses (`docs/testing.md`, "A crash on purpose").
 - **Pictures.** Photograph changed views before the first edit and after; show old and new rule wording side by side (`docs/testing.md`, "Capturing pictures of a change").
 - **Architecture.** Escalate contradictions with recorded decisions as `needs-decision` (`docs/architecture.md` §14).
 - **Vision.** Align with `STRATEGY.md`; edit it only on the captain’s deliberate ask or approval.

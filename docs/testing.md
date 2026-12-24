@@ -760,6 +760,16 @@ Each journey job logs the dev Electron's signature before the suite, read from t
 Logic-only signing tests use the stand-in `security` and `codesign` commands under `tests/fixtures/local-codesign/`.
 `tests/release-workflows-verify-evidence.test.ts` holds both: no journey route signs, and the signing stages share no job with the journeys and fail their own.
 
+## A crash on purpose
+
+A crewmate never crashes an app on purpose on a Mac someone uses.
+For each crashed app, macOS raises an alert on that Mac's screen and queues them: closing one brings up the next, so a run of planned crashes leaves the person a pile to click through.
+
+- Run the crash on Linux first, through `journeys.yml` with `platforms=linux`.
+- When it needs macOS, use `journeys.yml` with `platforms=mac`, or a virtual Mac on the Mac mini through `borrow-virtual-mac` ("A virtual Mac as a runner").
+  That command runs only on the Mac mini, so a task on another computer asks for the run to move there.
+- Never change a Mac's crash alert setting to quiet them: it covers every app on that Mac.
+
 ## When to request full verification
 
 Full Mac verification is not a routine pre-PR or pre-merge gate.
