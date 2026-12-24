@@ -1,6 +1,6 @@
 import * as m from "@shared/i18n/messages.generated";
 import { choosableLanguages } from "@shared/i18n/start";
-import { expect, test } from "vitest";
+import { expect, onTestFinished, test } from "vitest";
 import { commands, userEvent } from "vitest/browser";
 import { useShellStore } from "../../src/renderer/src/app/store";
 import { fakeBridge } from "./bridge";
@@ -95,6 +95,8 @@ test("every row label shows whole beside its value, in the record and the summar
   answerStack(bridge, home);
   // Each language opens two records, and a layout at rest is the same without their animations.
   await commands.emulateReducedMotion("reduce");
+  // The home's first screen is swept after the test, and its known findings are those with motion on.
+  onTestFinished(() => commands.emulateReducedMotion("no-preference"));
   await openSize();
   await openWindow(bridge);
   await shown("[data-stage]");
