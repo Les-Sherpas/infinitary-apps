@@ -23,7 +23,7 @@ import { OWN_WINDOW_WORDS } from "@shared/ownWindow";
 import { panelSettingsNow } from "@shared/panelSettings";
 import { type PanelRead, panelNamed } from "@shared/panelSignIns";
 import { type AuthPromptView, providerServesRole } from "@shared/providers";
-import { releaseNoteToShow, starAskOf } from "@shared/releaseTracking";
+import { releaseNoteToShow } from "@shared/releaseTracking";
 import type { RemoteLoginRefusedAnswer } from "@shared/remoteLogin";
 import { opensPullRequest, repoRemovalRefusal } from "@shared/repos";
 import { resolveTakingWork } from "@shared/workComputer";
@@ -60,6 +60,7 @@ import { projectHandlers } from "./dispatcher/projectHandlers";
 import { moveRepositories } from "./dispatcher/repositoryMove";
 import { resetHandlers } from "./dispatcher/resetHandlers";
 import { signInActionHandlers } from "./dispatcher/signInActions";
+import { starHandlers } from "./dispatcher/starHandlers";
 import type { CoreEventSink } from "./events";
 import { SignInRequiredError, signInRefusal } from "./forge";
 import {
@@ -78,7 +79,6 @@ import { answerPhoneAsk, isPhoneAsk, phoneOnly } from "./phoneAsks";
 import type { CustomApiFileSource } from "./pi/customApiFileSource";
 import type { AuthInteractionBridge } from "./pi/piAuth";
 import { releaseNotesView } from "./releaseNotes/shown";
-import { recordStarPageOpened } from "./releaseNotes/starAsk";
 import { secretsHandlers } from "./secrets/handlers";
 import { plainSettingsChannels } from "./settingsChannels";
 import type { SignInReturns } from "./signInReturns";
@@ -877,15 +877,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return { ...note, open };
     },
 
-    // The star on the project (docs/release-notes.md "The star ask").
-    "inf:star:get": async () => {
-      await services.readStar();
-      return { starred: starAskOf(services.settings.getReleaseTracking()).star?.starred === true };
-    },
-    "inf:star:opened": () => {
-      recordStarPageOpened(services.settings, Date.now());
-      return { ok: true as const };
-    },
+    ...starHandlers(services),
 
     "inf:cards:seen": (cardId, offerId) => {
       services.supervisor.cards.seen(cardId, offerId);
