@@ -12,6 +12,10 @@ export type ContractDependency = {
   includeTests?: true;
 };
 
+/** The migrations list, the generated order after it, and each step in a file of its own. */
+const isMigrationLedger = (path: string): boolean =>
+  /^src\/core\/storage\/(migrations|migrationOrder\.generated|migration-steps\/[^/]+)\.ts$/.test(path);
+
 /**
  * Explicit indirect contracts that capped two-hop reach does not cover:
  * hub middle modules (> TWO_HOP_IMPORTER_CAP test importers), chains of
@@ -179,7 +183,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
   },
   {
     owns: (path) =>
-      path === "src/core/storage/migrations.ts" || path === "src/core/storage/schemaMigrations.ts",
+      isMigrationLedger(path) || path === "src/core/storage/schemaMigrations.ts",
     readers: [
       "src/core/storage/decisionMigrations.test.ts",
       "src/core/storage/inboxMigrations.test.ts",
@@ -1245,7 +1249,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
   // (a hub over TWO_HOP_IMPORTER_CAP), which runs migrations and builds indexes.
   {
     owns: (path) =>
-      path === "src/core/storage/migrations.ts" ||
+      isMigrationLedger(path) ||
       path === "src/core/storage/schemaMigrations.ts" ||
       path === "src/core/storage/queryIndexes.ts",
     readers: [

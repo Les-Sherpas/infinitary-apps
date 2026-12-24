@@ -19,6 +19,7 @@ android/app/src/main/assets/licenses/tailscale-NOTICE.txt linguist-generated
 src/shared/appParts.generated.json linguist-generated
 docs/contract.json linguist-generated
 src/core/axi/seatTemplates.generated.txt linguist-generated
+src/core/storage/migrationOrder.generated.ts linguist-generated
 resources/runbooks/architecture/skills/advanced-architecture/parts/map.html linguist-generated
 resources/runbooks/architecture/skills/advanced-architecture/parts/map-page.html linguist-generated
 
