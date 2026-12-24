@@ -168,7 +168,8 @@ async function check(start: Start, events: readonly Event[], where: string): Pro
   const store = new CardLinkStore(db);
   store.keepFingerprint(base64url(newShareKey()));
   store.firstLinkMade(clock - start.firstLinkAge);
-  store.countLifted(start.lifted);
+  // Left unset otherwise, as a fingerprint kept before the column is after its migration.
+  if (start.lifted) store.countLifted(true);
   for (let index = 0; index < start.open; index++)
     store.add({
       id: `open${String(index).padStart(18, "0")}`,
