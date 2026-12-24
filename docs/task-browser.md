@@ -997,7 +997,7 @@ The host makes each page (`src/main/host/taskBrowser.ts`, behind `HostTaskBrowse
   Where Chromium draws on Wayland, the compositor gives a window that is never shown no frame at all: no picture, no live view, and no answer to the wheel.
   There, and only there, the host draws its pages offscreen, into memory (`pagePreferences`), and finds the frame under each click itself ("Frames").
   Everywhere else the page stays an ordinary hidden window, whose clicks the browser places.
-  It reads which one Chromium chose from the `ozone-platform` switch Electron sets as it starts, so an app on XWayland counts as X11.
+  The host reads which display system Chromium chose from the `ozone-platform` switch Electron sets as it starts, so an app on XWayland counts as X11.
   A Mac's hidden window answers every screenshot, so a Mac takes it as before.
   A screenshot in either engine fails within its own bound, well inside the command's (`withinCapture`, `src/main/host/pageProtocol.ts`).
   So a picture the browser never answers never holds the page and is never saved late.
