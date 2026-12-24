@@ -847,7 +847,7 @@ test("the Windows installer installs for this person, offers Git, starts the com
       keep("activity.json", JSON.stringify(activityLog ?? null, null, 2));
       const lines = (activityLog ?? []).flatMap((row) => [row, ...(row.folded ?? [])]);
       expect(lines.map((line) => line.text)).toContain(
-        placementReason({ computerName: HERE.This }),
+        placementReason({ computerId: null, computerName: HERE.This }),
       );
       // The PC's own reading, as Automatic compares it: fresh, with a memory
       // figure. Each read renews sampling, so the first may still be stale.

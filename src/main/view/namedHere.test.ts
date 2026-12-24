@@ -1,3 +1,8 @@
+import { openInMemoryDatabase } from "@core/storage/db";
+import { seedTask } from "@core/tasks/seedTask";
+import { TaskProtocol } from "@core/tasks/taskProtocol";
+import { TaskService } from "@core/tasks/taskService";
+import { TaskTimeline } from "@core/tasks/taskTimeline";
 import type { Card, PastCard } from "@shared/cards";
 import { HERE } from "@shared/deviceNames";
 import type { FeedLine } from "@shared/feed";
@@ -5,6 +10,7 @@ import { inLanguage } from "@shared/i18n/current";
 import { englishOf, said, wordedLine } from "@shared/i18n/said";
 import { wordedActivity } from "@shared/i18n/wordedActivity";
 import type { CoreInvokeChannel } from "@shared/ipc";
+import { placementReasonNote } from "@shared/placement";
 import type { TaskDetail } from "@shared/tasks";
 import type { TimelineReading } from "@shared/timeline";
 import { describe, expect, it } from "vitest";
@@ -191,5 +197,44 @@ describe("a card line the first mate's computer recorded, on a computer that con
       ['Card "Your first mate cannot run on MacBook Pro right now"', "Enregistré par l’app"],
       ["Carte «\u00a0Chart the soundings?\u00a0»", "Enregistré par l’app"],
     ]);
+  });
+});
+
+// INF-16993: Automatic's line saying it chose the first mate's own computer saves that computer as
+// a place. In a record's Activity on a computer that controls it, the line and the reading drawn
+// in its place, its summary and its text, name that computer in the window's language, as their
+// English named it before the line saved a fact.
+describe("Automatic's choice of the first mate's computer, in a record on a computer that controls it", () => {
+  it("names that computer in the window's language", () => {
+    const db = openInMemoryDatabase();
+    const tasks = new TaskService({ db, strict: true });
+    seedTask(tasks, { id: "harbour", title: "Chart the harbour", status: "queued" });
+    const note = placementReasonNote({ computerId: null, computerName: HERE.This });
+    tasks.note("harbour", note.text, { news: true, feed: true, data: note.data });
+    const protocol = new TaskProtocol({
+      tasks,
+      repos: { get: () => undefined },
+      cards: { listOpen: () => [], snapshot: () => [] },
+      broadcastEvent: () => {},
+      emit: () => {},
+      timeline: new TaskTimeline({ tasks }),
+    });
+    const record = namedHere(
+      "inf:tasks:detail",
+      protocol.detail("harbour"),
+      () => "MacBook Pro",
+    ) as TaskDetail;
+    db.close();
+    const shown = (language: string) => {
+      const worded = inLanguage(language, () => wordedActivity(record));
+      const line = worded.activityLog.find((row) => row.text.includes("MacBook Pro"));
+      const reading = worded.timeline?.find((one) => one.entry.content.kind === "note");
+      return [line?.text, reading?.entry.summary, reading?.text];
+    };
+    const english = "Automatic chose MacBook Pro: it can run this project and had room to start.";
+    expect(shown("en")).toEqual([english, english, english]);
+    const german =
+      "Automatisch hat die Aufgabe MacBook Pro zugewiesen: Dort läuft dieses Projekt, und es gab Platz zum Starten.";
+    expect(shown("de")).toEqual([german, german, german]);
   });
 });

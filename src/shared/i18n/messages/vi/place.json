@@ -1,5 +1,7 @@
 {
   "placeAs": "dưới tên người dùng {user}",
+  "placeChose": "Tự động đã chọn {computer}: máy có thể chạy dự án này và còn chỗ để bắt đầu.",
+  "placeChoseBeside": "Tự động đã chọn {computer}: máy có thể chạy dự án này và còn chỗ để bắt đầu. Nhờ vậy tác vụ ở cạnh tác vụ gốc {task} mà không đổi ưu tiên mô hình.",
   "placeDirectedAwayWait": "Đang chờ {computer} quay lại, theo chỉ dẫn cố định của bạn: “{direction}”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.",
   "placeDirectedChose": "Tự động đã chọn {computer}, theo chỉ dẫn cố định của bạn “{direction}”.",
   "placeDirectedHoldWait": "Đang chờ đến khi chỉ dẫn cố định của bạn cho phép {computer} nhận việc: “{direction}”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.",
@@ -23,6 +25,8 @@
   "placeOnOther": "trên máy tính kia",
   "placeOther": "Máy tính kia",
   "placePickedAwayWait": "Đang chờ {computer} quay lại: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.",
+  "placePickedChose": "Tự động đã chọn {computer}: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn.",
+  "placePickedChoseBy": "Tự động đã chọn {computer}: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn (trả lời bởi {model}).",
   "placePickedRoomWait": "Đang chờ chỗ trên {computer}: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.",
   "placePickedRoomWaitHere": "Đang chờ chỗ trên máy tính này: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.",
   "placePremiumModelWait": "Đang chờ: {model}, mô hình được chỉ định cho tác vụ này, hiện ở mức Theo yêu cầu, nhưng tác vụ không đề nghị dùng mức này. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.",
