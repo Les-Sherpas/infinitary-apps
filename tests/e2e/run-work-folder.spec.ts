@@ -18,7 +18,16 @@ import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
 import { type HelperRun, startHelper } from "./helperRun";
 import { type LaunchedApp, launchApp } from "./launch";
 import { regionShot } from "./pictures";
-import { endRunWork, homes, ME, pairings, THIS_MAC, user, work } from "./runWork";
+import {
+  endRunWork,
+  homes,
+  ME,
+  pairings,
+  RUN_START_TIMEOUT_MS,
+  THIS_MAC,
+  user,
+  work,
+} from "./runWork";
 
 /**
  * The outside request's ask (INF-15297's approved plan, part folder-elsewhere):
@@ -115,7 +124,9 @@ test("a folder on a computer that runs work is copied into the home's projects f
   expect(await work(["join", link], me.env, "yes\n").exited).toBe(0);
   const deviceId = pairing.list()[0]?.id ?? "";
   const running = work(["run"], me.env);
-  await expect.poll(running.lines).toContain(helperWords.inReach(THIS_MAC, "MacBook Pro")[0]);
+  await expect
+    .poll(running.lines, { timeout: RUN_START_TIMEOUT_MS })
+    .toContain(helperWords.inReach(THIS_MAC, "MacBook Pro")[0]);
   await expect.poll(() => home.devices.inReach(deviceId)).toBe(true);
   // The home's port answers this computer's folders with these orders over the link (`folderComputersOf`).
   const files = home.files;

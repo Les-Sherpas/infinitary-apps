@@ -25,7 +25,7 @@ import { startHelper } from "./helperRun";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
-import { endRunWork, homes, ME, pairings, user, work } from "./runWork";
+import { endRunWork, homes, ME, pairings, RUN_START_TIMEOUT_MS, user, work } from "./runWork";
 import { shownCard } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
@@ -243,7 +243,10 @@ test("a Gemini crewmate resumes on the work computer and its signed-out account 
     status: "queued",
     deviceId,
   });
-  const ready = () => expect.poll(() => home.placed.ready(deviceId, owner)).toBe(true);
+  const ready = () =>
+    expect
+      .poll(() => home.placed.ready(deviceId, owner), { timeout: RUN_START_TIMEOUT_MS })
+      .toBe(true);
   await ready();
   await home.signIns.start(deviceId, ANTIGRAVITY_PROVIDER_ID, "oauth");
   await expect
