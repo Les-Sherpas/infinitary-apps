@@ -1,5 +1,6 @@
 import { generateKeyPairSync, sign } from "node:crypto";
 import * as m from "@shared/i18n/messages.generated";
+import { SECRET_DEVICE_WORDS } from "@shared/secrets";
 import { describe, expect, it } from "vitest";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -193,9 +194,8 @@ it("hands off a new removal when the Mac's previous question expired unread", as
   expect(backend.authority()).toMatchObject({ rules: [rule], devices: [device] });
 });
 
-// docs/secrets.md, "Signed removals": the home holds a removal's question for 300
-// seconds, and a handed-off one was started in the first mate's own window.
-it("shows a handed-off removal only to a window that signs removals, and past its deadline drops it and says so in both windows", async () => {
+/** Stop approvals confirmed in the first mate's own window, which hands its question to the Mac. */
+async function handedOffRemoval() {
   const { backend, device, rule, now, setTime, disableLocalConfirmation } = await setup();
   const settings = new SecretsSettings({
     open: async () => backend,
@@ -213,12 +213,40 @@ it("shows a handed-off removal only to a window that signs removals, and past it
   await settings.action({ kind: "answer", pass: home.confirm.pass });
   const delivered = (await fromMac(() => settings.view())).question;
   if (!delivered?.removal) throw new Error("Expected the handed-off question on the Mac");
+  return {
+    backend,
+    device,
+    rule,
+    setTime,
+    settings,
+    fromMac,
+    delivered,
+    removal: delivered.removal,
+  };
+}
+
+// docs/secrets.md, "Signed removals": the other window receives the question, and
+// the first mate's own window started it, so both hear that nothing was removed.
+it("Keep on a handed-off removal removes nothing and says so in both windows", async () => {
+  const { backend, device, rule, settings, fromMac, delivered } = await handedOffRemoval();
+  const kept = await fromMac(() => settings.action({ kind: "answer", pass: delivered.keep.pass }));
+  expect(kept.question).toBeNull();
+  expect(kept.message).toBe(SECRET_DEVICE_WORDS.unchanged);
+  expect((await settings.view()).message).toBe(SECRET_DEVICE_WORDS.unchanged);
+  expect(backend.authority()).toMatchObject({ rules: [rule], devices: [device] });
+});
+
+// docs/secrets.md, "Signed removals": the home holds a removal's question for 300
+// seconds, and a handed-off one was started in the first mate's own window.
+it("shows a handed-off removal only to a window that signs removals, and past its deadline drops it and says so in both windows", async () => {
+  const { backend, device, rule, setTime, settings, fromMac, delivered, removal } =
+    await handedOffRemoval();
   const older = await asAView(() => settings.view(), { view: device.paired });
   expect(older.question).toBeNull();
 
-  setTime(delivered.removal.expires - 1);
+  setTime(removal.expires - 1);
   expect((await fromMac(() => settings.view())).question).toEqual(delivered);
-  setTime(delivered.removal.expires);
+  setTime(removal.expires);
   const late = await fromMac(() => settings.view());
   expect(late.question).toBeNull();
   expect(late.message).toBe(m.settingsSecretsRemovalExpired());

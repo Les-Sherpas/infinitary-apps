@@ -3,6 +3,7 @@ import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { SECRET_CARD_ROWS, SECRET_ROWS_WORDS, SECRETS_WORDS } from "@shared/secrets";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
+import { deferred } from "../../../tests/helpers/deferred";
 import { decisionMessage, ROWS_DECISION_FORMAT, ROWS_DECISION_TASK } from "./approvals";
 import { ProtectedSecrets } from "./protected";
 import { SECRET_REQUEST_LIFETIME_MS } from "./requests";
@@ -33,11 +34,11 @@ import {
 
 /** Leaves one confirmation open, as a person who has not answered it yet, until `dismiss`. */
 function heldConfirmation(method: "confirmUses" | "confirmRemoteUses") {
-  let dismiss = () => {};
-  const open = new Promise<undefined>((resolve) => {
-    dismiss = () => resolve(undefined);
-  });
-  const asked = vi.spyOn(ProtectedSecrets.prototype, method).mockImplementationOnce(() => open);
+  const answer = deferred<undefined>();
+  const dismiss = () => answer.resolve(undefined);
+  const asked = vi
+    .spyOn(ProtectedSecrets.prototype, method)
+    .mockImplementationOnce(() => answer.promise);
   onTestFinished(() => {
     dismiss();
     asked.mockRestore();
@@ -593,7 +594,10 @@ describe("an approving device answers a shared card with one signature", () => {
       .spyOn(ProtectedSecrets.prototype, "confirmRemoteUses")
       .mockRejectedValueOnce(new Error("The confirmation broke off."));
     onTestFinished(() => confirming.mockRestore());
+    const changes = f.changes();
     expect((await f.settings.decideRemotely(signed)).state).toBe("waiting");
+    // An open Settings page reads that line only once it hears of a change.
+    expect(f.changes()).toBeGreaterThan(changes);
     expect((await f.settings.view()).message).toBe(SECRETS_WORDS.unavailable);
     expect(await w.ran()).toEqual([]);
     const again = (await signRows(f, key, [a.request, b.request])).input(card, []);

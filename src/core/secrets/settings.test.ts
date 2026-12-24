@@ -714,6 +714,44 @@ describe("trusted Secrets settings", () => {
     ).toBe("waiting");
   });
 
+  // docs/secrets.md, "Asking in place": one question is open at a time in each
+  // window, and starting another drops it and its passes. Here the first
+  // question goes up while the second action still reads the list.
+  it("a question another one replaced answers nothing, even when both actions were on their way at once", async () => {
+    const f = fixture();
+    await f.settings.put(INPUT);
+    await f.settings.put({ ...INPUT, ref: "deploy", label: "Deploy key" });
+    const owner = await f.owner();
+    const read = owner.metadata.bind(owner);
+    const listed = deferred<void>();
+    const reading = vi.spyOn(owner, "metadata").mockImplementationOnce(async () => {
+      await listed.promise;
+      return read();
+    });
+    const slower = f.settings.action({ kind: "forget", ref: "deploy" });
+    await vi.waitFor(() => expect(reading).toHaveBeenCalledOnce());
+    const replaced = (await f.settings.action({ kind: "forget", ref: INPUT.ref })).question;
+    expect(replaced?.about).toEqual({ kind: "forget", ref: INPUT.ref });
+    listed.resolve();
+    const open = (await slower).question;
+    expect(open?.about).toEqual({ kind: "forget", ref: "deploy" });
+    const after = await f.answer(SECRET_QUESTION_WORDS.forget, replaced);
+    expect(after.entries.map((entry) => entry.ref).sort()).toEqual([INPUT.ref, "deploy"]);
+    expect(after.question).toEqual(open);
+  });
+
+  // docs/secrets.md, "Asking in place": the controller spends the pass once and
+  // runs that answer; one that breaks off must not read as done.
+  it("an answer that breaks off says its storage could not be opened and leaves the secret", async () => {
+    const f = fixture();
+    await f.settings.put(INPUT);
+    vi.spyOn(await f.owner(), "forgetSecret").mockRejectedValueOnce(new Error("Broke off."));
+    await f.settings.action({ kind: "forget", ref: INPUT.ref });
+    const after = await f.answer(SECRET_QUESTION_WORDS.forget);
+    expect(after.message).toBe(SECRETS_WORDS.unavailable);
+    expect(after.entries.map((entry) => entry.ref)).toEqual([INPUT.ref]);
+  });
+
   it("a Forget offer cannot delete a different entry that reused its displayed version", async () => {
     // INF-1109's trusted deletion must keep the exact entry the person reviewed.
     const f = fixture();
@@ -1247,6 +1285,21 @@ describe("trusted Secrets settings", () => {
     expect(view.uses[0]?.state).toBe("completed");
     expect(view.message).toBeNull();
     expect(view.offeredCard).toBeNull();
+  });
+
+  // docs/secrets.md, "Trusted controller": a failed or unavailable
+  // confirmation's status stays the body's first line.
+  it("a one-use card comes back after a refused confirmation with a line that says so", async () => {
+    const f = fixture();
+    await f.settings.put(INPUT);
+    await f.request("refused-confirmation");
+    const first = f.cards.at(-1);
+    expect(first?.body).not.toContain(SECRET_APPROVAL_CARD_WORDS.unconfirmed);
+    f.confirmation(false);
+    await f.click(SECRETS_WORDS.once);
+    const again = f.cards.at(-1);
+    expect(again?.id).toBe(first?.id);
+    expect(again?.body).toContain(SECRET_APPROVAL_CARD_WORDS.unconfirmed);
   });
 
   // Intent: INF-1690's accepted plan, "Only from the approval card": Settings
