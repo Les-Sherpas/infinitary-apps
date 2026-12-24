@@ -29,11 +29,14 @@ import {
 import { revisionLinks } from "../orchestrator/cardNavigation";
 import { revisionLine } from "../orchestrator/revisionLine";
 import {
+  type CardReads,
   cardPushFor,
   legacyCardSnapshot,
   pastCardFor,
   SENT_FILES,
   SENT_PICTURES,
+  THREAD_CHANNELS,
+  threadAnswerFor,
   threadLinesFor,
   withoutFileKinds,
 } from "./cardCompatibility";
@@ -845,8 +848,8 @@ describe("change link fact compatibility", () => {
   });
   const olderTarget = revisionTargetSchema.omit({ said: true }).strict();
   const olderLine = cardMessageSchema.extend({
-    revision: cardRevisionSchema.extend({ targets: z.array(olderTarget) }),
-    revisionShown: revisionShownSchema.extend({ targets: z.array(olderTarget) }),
+    revision: cardRevisionSchema.extend({ targets: z.array(olderTarget) }).optional(),
+    revisionShown: revisionShownSchema.extend({ targets: z.array(olderTarget) }).optional(),
   });
   const lineReads = {
     sharing: true,
@@ -862,11 +865,86 @@ describe("change link fact compatibility", () => {
     expect(value.messages[0]?.revision?.targets[0]?.said).toBeDefined();
     const older = threadLinesFor(value, { ...lineReads, revisionSaid: false }) as typeof value;
     const line = olderLine.parse(older.messages[0]);
-    expect(line.revision.targets.map((target) => [target.label, target.region])).toEqual([
+    expect(line.revision?.targets.map((target) => [target.label, target.region])).toEqual([
       ["Change 1", "body"],
     ]);
-    expect(line.revisionShown.targets).toEqual(line.revision.targets);
+    expect(line.revisionShown?.targets).toEqual(line.revision?.targets);
     expect(threadLinesFor(value, { ...lineReads, revisionSaid: true })).toEqual(value);
+  });
+
+  // The rule: a window that does not list the change never hears a link's
+  // fact, and reads the rest of the line as saved. One unknown field makes a
+  // strict window refuse the whole thread, so this tries every line holding up
+  // to two links of each kind the core writes, in every answer that carries lines.
+  it("keeps every link's fact, and nothing else, from a window without the change", () => {
+    const kinds = [
+      { plain: { label: "Title", region: "title" } },
+      { plain: { label: "Checks", region: "body", start: 3 } },
+      {
+        plain: { label: "Change", region: "body", start: 0 },
+        fact: { said: { m: "cardRevisionLinkBlankHeading" } },
+      },
+      {
+        plain: { label: "Change 1", region: "body", start: 1 },
+        fact: { said: { m: "cardRevisionLinkChange", a: { number: 1 } } },
+      },
+      {
+        plain: { label: "Checks 2", region: "body", start: 7 },
+        fact: { said: { m: "cardRevisionLinkNumbered", a: { name: "Checks", number: 2 } } },
+      },
+    ];
+    const lists = [
+      undefined,
+      [],
+      ...kinds.map((one) => [one]),
+      ...kinds.flatMap((one) => kinds.map((other) => [one, other])),
+    ];
+    const line = (id: number, links: typeof lists, facts: boolean) => {
+      const [kept, shown] = links.map((list) =>
+        list?.map(({ plain, fact }, at) => ({ id: at, ...plain, ...(facts ? fact : {}) })),
+      );
+      return {
+        id,
+        cardId: "revision-demo",
+        who: "host",
+        text: "Changed the text",
+        at: id,
+        ...(kept ? { revision: { ...revision, released: true, targets: kept } } : {}),
+        ...(shown ? { revisionShown: { offerId: revision.offerId, targets: shown } } : {}),
+      };
+    };
+    const pairs = lists.flatMap((kept) => lists.map((shown) => [kept, shown]));
+    const saved = pairs.map((links, id) => cardMessageSchema.parse(line(id, links, true)));
+    const older = pairs.map((links, id) => olderLine.parse(line(id, links, false)));
+    expect(saved).toHaveLength(1024);
+
+    const reads: CardReads = {
+      updates: true,
+      ended: true,
+      annotations: true,
+      files: true,
+      through: true,
+      throughVoice: true,
+      fileOrigins: true,
+      skipped: true,
+      places: true,
+      liveReads: true,
+      answeredByCrewmate: true,
+      sent: true,
+      sentFiles: true,
+    };
+    for (const channel of THREAD_CHANNELS) {
+      for (const answer of [
+        (messages: unknown[]) => ({ cardId: "revision-demo", messages }),
+        (messages: unknown[]) => ({ cards: [{ cardId: "revision-demo", messages }] }),
+        (messages: unknown[]) => [{ cardId: "revision-demo", messages }],
+      ]) {
+        const heard = (revisionSaid: boolean) =>
+          threadAnswerFor(channel, answer(saved), { ...reads, revisionSaid }, true);
+        expect(heard(false)).toEqual(answer(older));
+        expect(heard(true)).toEqual(answer(saved));
+      }
+    }
   });
 });
 
