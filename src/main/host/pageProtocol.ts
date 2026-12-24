@@ -732,6 +732,9 @@ export async function restream(send: ProtocolSend, state: ProtocolState): Promis
 /** How long a wait for the page to draw lasts before it goes on anyway, since a page Chrome stopped drawing never answers. */
 const FRAME_WAIT_MS = 1_000;
 
+/** How long the pointer is aimed again at a frame the browser does not send it to yet. */
+const AIM_WAIT_MS = 1_000;
+
 /** Two frames: the one in flight, then one drawn with the document as it is now. */
 export function pageDrawn(send: ProtocolSend): Promise<unknown> {
   return Promise.race([
@@ -976,6 +979,63 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
     }
   };
 
+  /**
+   * Moves the pointer to a point, and answers once what is there has it. The
+   * browser sends the pointer to a frame from another site by the layout it
+   * last put together, so for a moment after such a frame appears the pointer
+   * goes to the document around it, and a press there is lost though the
+   * browser answers it. The frame under the point says whether the pointer
+   * is over it, and the move goes again until it is.
+   */
+  const aim = async (point: { x: number; y: number }): Promise<void> => {
+    const move = () => send("Input.dispatchMouseEvent", { type: "mouseMoved", ...point });
+    await move();
+    if (frames.sessions().length === 0) return;
+    // A frame that went away meanwhile has nothing to aim at.
+    const under = await frames.under(point).catch(() => undefined);
+    if (!under) return;
+    const over = () =>
+      sendTo<{ result?: { value?: unknown } }>(
+        "Runtime.evaluate",
+        {
+          expression: "document.querySelector(':hover') !== null", // i18n-exempt: a script the page runs
+          returnByValue: true,
+        },
+        under,
+      ).then(
+        (answer) => answer.result?.value === true,
+        () => true,
+      );
+    const end = Date.now() + AIM_WAIT_MS;
+    while (!(await over()) && Date.now() < end) {
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      await move();
+    }
+  };
+
+  /**
+   * Sends the page an input it acts on. A page may close itself on it, as a
+   * sign-in's or a payment's window does on its last button, and the browser
+   * then fails the input rather than answering it, though it landed. An
+   * input sent to a page already gone never landed, so it fails.
+   */
+  const land = async (sent: () => Promise<unknown>): Promise<void> => {
+    const there = page.alive();
+    try {
+      await sent();
+    } catch (error) {
+      if (!there || page.alive()) throw error;
+    }
+  };
+
+  /** Sends one action's inputs in order; the rest of them have nowhere to go once one closed the page. */
+  const act = async (method: string, inputs: Record<string, unknown>[]): Promise<void> => {
+    for (const [index, input] of inputs.entries()) {
+      if (index > 0 && !page.alive()) return;
+      await land(() => send(method, input));
+    }
+  };
+
   return {
     nodes: async () => {
       if (!page.alive()) return [];
@@ -1002,13 +1062,15 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
       await sendTo("DOM.setFileInputFiles", { backendNodeId: node, files: [...paths] }, sessionId);
     },
     click: async ({ x, y }) => {
-      await send("Input.dispatchMouseEvent", { type: "mouseMoved", x, y });
-      for (const type of ["mousePressed", "mouseReleased"]) {
-        await send("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 });
-      }
+      await aim({ x, y });
+      const at = { x, y, button: "left", clickCount: 1 };
+      await act("Input.dispatchMouseEvent", [
+        { type: "mousePressed", ...at },
+        { type: "mouseReleased", ...at },
+      ]);
     },
     hover: async ({ x, y }) => {
-      await send("Input.dispatchMouseEvent", { type: "mouseMoved", x, y });
+      await aim({ x, y });
     },
     drag: async (source, destination) => {
       // Scroll first, then measure both without moving the viewport again.
@@ -1025,31 +1087,26 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
       if (!from || !to) return false;
       a = { x: from.x + from.width / 2, y: from.y + from.height / 2 };
       const b = { x: to.x + to.width / 2, y: to.y + to.height / 2 };
-      await send("Input.dispatchMouseEvent", { type: "mouseMoved", ...a });
-      await send("Input.dispatchMouseEvent", {
-        type: "mousePressed",
-        ...a,
-        button: "left",
-        buttons: 1,
-        clickCount: 1,
-      });
+      await aim(a);
+      const held = { button: "left", buttons: 1 };
+      const moves = Array.from({ length: 12 }, (_, step) => ({
+        type: "mouseMoved",
+        x: a.x + ((b.x - a.x) * (step + 1)) / 12,
+        y: a.y + ((b.y - a.y) * (step + 1)) / 12,
+        ...held,
+      }));
+      await act("Input.dispatchMouseEvent", [
+        { type: "mousePressed", ...a, ...held, clickCount: 1 },
+      ]);
+      if (!page.alive()) return true;
       try {
-        for (let step = 1; step <= 12; step++) {
-          await send("Input.dispatchMouseEvent", {
-            type: "mouseMoved",
-            x: a.x + ((b.x - a.x) * step) / 12,
-            y: a.y + ((b.y - a.y) * step) / 12,
-            button: "left",
-            buttons: 1,
-          });
-        }
+        await act("Input.dispatchMouseEvent", moves);
       } finally {
-        await send("Input.dispatchMouseEvent", {
-          type: "mouseReleased",
-          ...b,
-          button: "left",
-          clickCount: 1,
-        });
+        if (page.alive()) {
+          await act("Input.dispatchMouseEvent", [
+            { type: "mouseReleased", ...b, button: "left", clickCount: 1 },
+          ]);
+        }
       }
       return true;
     },
@@ -1068,17 +1125,19 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
       }
     },
     insertText: async (text) => {
-      await send("Input.insertText", { text });
+      await act("Input.insertText", [{ text }]);
     },
     press: async (key) => {
       const def = KEYS[key];
       const base = { key: def.key, code: def.code, windowsVirtualKeyCode: def.keyCode };
-      await send("Input.dispatchKeyEvent", {
-        ...base,
-        type: def.text ? "keyDown" : "rawKeyDown",
-        ...(def.text ? { text: def.text } : {}),
-      });
-      await send("Input.dispatchKeyEvent", { ...base, type: "keyUp" });
+      await act("Input.dispatchKeyEvent", [
+        {
+          ...base,
+          type: def.text ? "keyDown" : "rawKeyDown",
+          ...(def.text ? { text: def.text } : {}),
+        },
+        { ...base, type: "keyUp" },
+      ]);
     },
     scroll: async (direction) => {
       if (direction === "top" || direction === "bottom") {
@@ -1209,7 +1268,7 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
           }
         }
         if (carry && watched && !putBack) copying.beforeWrite.add(beforeWrite);
-        ran = dispatchInput(input);
+        ran = land(() => dispatchInput(input));
       });
       state.inputs = turn.catch(() => undefined);
       try {

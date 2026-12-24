@@ -2,7 +2,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { connect } from "node:net";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { afterAll, afterEach, beforeAll } from "vitest";
+import { afterAll, afterEach, beforeAll, vi } from "vitest";
 import {
   type ConnectionGuardHandle,
   startConnectionGuard,
@@ -457,13 +457,13 @@ export async function opening(
 export const secondPages: HostBrowserPage[] = [];
 export const local = (path: string): string => `http://127.0.0.1:${site.port}${path}`;
 
-export async function until<T>(read: () => T | undefined | Promise<T | undefined>): Promise<T> {
-  for (let round = 0; round < 100; round++) {
+/** Reads until the page shows it, for as long as the test's own budget lasts (`waitWindow.ts`). */
+export function until<T>(read: () => T | undefined | Promise<T | undefined>): Promise<T> {
+  return vi.waitFor(async () => {
     const value = await read();
-    if (value !== undefined && value !== false) return value;
-    await new Promise((resolve) => setTimeout(resolve, 50));
-  }
-  throw new Error("the page never showed it");
+    if (value === undefined || value === false) throw new Error("the page never showed it");
+    return value;
+  });
 }
 
 /** The page's own words for one element, read from its accessibility tree. */

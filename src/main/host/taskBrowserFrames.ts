@@ -179,6 +179,44 @@ export class PageFrames {
     return [...this.bySession.keys()];
   }
 
+  /**
+   * The session of the innermost frame from another site under a point of
+   * the page, or none when the page's own document is there. Each document
+   * names its element at the point, so a frame covered by something else, or
+   * one that lets the pointer through, is not under it.
+   */
+  async under(point: { x: number; y: number }): Promise<string | undefined> {
+    let session: string | undefined;
+    let { x, y } = point;
+    for (;;) {
+      const inside = [...this.bySession.values()].filter((frame) => frame.parent === session);
+      if (inside.length === 0) return session;
+      // The browser takes the point in the document, however far it is scrolled.
+      const { cssVisualViewport: view } = await this.send<{
+        cssVisualViewport: { pageX: number; pageY: number };
+      }>("Page.getLayoutMetrics", {}, session);
+      const { backendNodeId: hit } = await this.send<{ backendNodeId: number }>(
+        "DOM.getNodeForLocation",
+        { x: Math.round(x + view.pageX), y: Math.round(y + view.pageY) },
+        session,
+      );
+      let next: FrameTarget | undefined;
+      for (const frame of inside) {
+        const owner = await this.send<{ backendNodeId?: number }>(
+          "DOM.getFrameOwner",
+          { frameId: frame.frameId },
+          session,
+        ).catch(() => undefined);
+        if (owner?.backendNodeId === hit) next = frame;
+      }
+      const at = next && (await this.offset([next], false));
+      if (!next || !at) return session;
+      session = next.sessionId;
+      x -= at.x;
+      y -= at.y;
+    }
+  }
+
   /** The number the core holds for an element of a session, from the browser's own. */
   targetOf(node: number, sessionId: string | undefined): number {
     const frame = sessionId ? this.bySession.get(sessionId) : undefined;
