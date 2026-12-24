@@ -22,7 +22,8 @@ import { openSize, openWindow } from "./window";
  * Data: one program and its finished part, seeded through the core's own task
  * writers, whose records and summary draw nearly every labelled row between them.
  * Completion: the record's goal and the summary's plan are drawn, both of
- * which only the task record's own read fills.
+ * which only the task record's own read fills, and so is the record's Part of
+ * row, which waits on a second read, of the parent, that can answer later.
  * Platform prerequisites: a Chinese, Japanese and Korean font for those
  * languages' real widths. GitHub's Linux machine has none and draws each
  * character as a box narrower than any of them, so a Mac run proves those.
@@ -105,6 +106,7 @@ test("every row label shows whole beside its value, in the record and the summar
     speak(tag);
     useShellStore.getState().openRecord("chart", undefined, "info");
     const goal = await shown(`${SHOWN_ENTRY} [data-task-record="chart"] [data-record-goal]`);
+    await shown(`${SHOWN_ENTRY} [data-task-record="chart"] [data-record-fact="parent"]`);
     await stageAtRest();
     const facts = goal.closest("[data-task-facts]");
     expect(facts && labelsOf(facts)).toEqual(RECORD_LABELS.map((label) => label()));
@@ -115,6 +117,7 @@ test("every row label shows whole beside its value, in the record and the summar
     const pulls = await shown(
       `${SHOWN_ENTRY} [data-task-record="north"] [data-task-fact="pull-requests"]`,
     );
+    await shown(`${SHOWN_ENTRY} [data-task-record="north"] [data-record-fact="parent"]`);
     await stageAtRest();
     const finished = pulls.closest("[data-task-facts]");
     expect(finished?.querySelector('[data-record-row="delivered"]')).not.toBeNull();
