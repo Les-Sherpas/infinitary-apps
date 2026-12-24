@@ -12,6 +12,7 @@ import {
 } from "../scripts/evals/foldContext";
 import { normalizedTurn } from "../scripts/evals/runner";
 import { DELIVERY_COMPACT } from "../src/core/orchestrator/contextDelivery";
+import { readDirections } from "./helpers/contextReader";
 import { decodeContext } from "./helpers/firstmateHarness";
 import { scratchDir } from "./helpers/scratchDirs";
 
@@ -51,7 +52,11 @@ describe("fold context evaluation", () => {
         "Draw the tide chart",
       );
       expect((context.open_card_lines as Row[]).map((row) => row.title)).toEqual([WAITING_CARD]);
-      expect(context.directions).toContain(TITLE_START);
+      expect(
+        readDirections(context.directions)
+          .rows.map((row) => row.text)
+          .join("\n"),
+      ).toContain(TITLE_START);
       expect(host.prompt).toContain(test.line);
     } finally {
       await host.close();

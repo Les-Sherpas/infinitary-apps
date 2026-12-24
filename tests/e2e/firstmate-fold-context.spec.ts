@@ -18,6 +18,8 @@ import {
   CONTEXT_LINES,
   CONTEXT_ROW_IDS,
   CONTEXT_TURN_ONLY,
+  projectRows,
+  readDirections,
 } from "../helpers/contextReader";
 import { scratchDir } from "../helpers/scratchDirs";
 import { askFirstmate } from "./lastTurn";
@@ -244,6 +246,26 @@ test("a fold is followed by one compact context that keeps every instruction, an
       // How far each panel is drawn follows the window, which a relaunch draws anew.
       if (name === "surfaces") {
         expect(folded).toHaveProperty(name);
+        continue;
+      }
+      if (name === "directions") {
+        expect(readDirections(folded[name])).toEqual(readDirections(value));
+        continue;
+      }
+      if (name === "project_scopes") {
+        expect((folded[name] as { note: string }).note).toBe((value as { note: string }).note);
+        expect(projectRows(folded)).toEqual(
+          (value as { projects: Row[] }).projects.map((project) =>
+            expect.objectContaining(project),
+          ),
+        );
+        continue;
+      }
+      if (name === "repos") {
+        const repoIds = (rows: Row[]) => rows.map((row) => String(row.repo_id)).sort();
+        expect(repoIds([...rowsOf(folded, name), ...projectRows(folded)])).toEqual(
+          repoIds(value as Row[]),
+        );
         continue;
       }
       const lines = CONTEXT_LINES[name];

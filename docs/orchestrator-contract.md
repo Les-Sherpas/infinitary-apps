@@ -281,7 +281,7 @@ Each input the first mate is served opens with one context, and a context carrie
   An input sent before the reset and read after that complete context still counts, in read order, so a stale fact it puts back goes again in the next input.
 - **The saved sections.**
   `project_scopes`, `repos` (by repo id), `crew` (by task id), `computers`, `computer_versions`, `secrets_locked`, `backlog_note`, `backlog` (by project), `firstmate_tasks` (by task id), `open_cards_note`, `open_cards` (by card id), `open_asks_note`, `open_asks_unlisted`, `open_asks` (by ask id), `introduction`, `schedules` (by id), `recent_fleet_outcomes` (by outcome, rolling), `directions`, `saved_knowledge`, `surfaces`, `integrations`, `models_by_intelligence_bucket`, `quota`, `project_filter`, `captain_time_zone`, `captain_language` and `self_source`.
-  After a fold, `crew_lines` (by task key), `repo_lines` (by repo id), `open_card_lines` (by card id) and `open_ask_lines` (by ask id) hold rows of `crew`, `repos`, `open_cards` and `open_asks` as lines.
+  After a fold, `crew_lines` (by task key), `open_card_lines` (by card id) and `open_ask_lines` (by ask id) hold rows of `crew`, `open_cards` and `open_asks` as lines.
   `secrets_locked` points the first mate to the unlock card only while Secrets remains locked after a Linux start.
   A row carries the time a fact runs from, never an elapsed time, so it changes when its fact does and never with the clock; `as_of` says when the input was read.
   `directions` is one section: when any direction changes, every current direction goes again whole under its authority line, so the model never holds part of the set.
@@ -305,9 +305,14 @@ Each input the first mate is served opens with one context, and a context carrie
   After a fold, the next context is complete and compact (INF-16820): the same sections as a new conversation's, with most rows as one line each, kept short because it returns after every fold.
   A new or replacement conversation still gets every row whole (`ContextDelivery.reset`, `completeAs`).
   `crew` keeps the whole row of each task that is running or flagged, those rows sharing one set of fields so the encoder names each field once (`oneTable`), and `crew_lines` holds the rest: key, short title and what the task waits on, or that it sits in the backlog.
+  Flagged is a background job running, a stall, an unread steer, a computer out of reach or a restart not carried on from.
+  An idle task whose heavy run waits in the heavy-run line is a line that says so: that run is its crewmate's background job from the moment its command starts, so a job beside a line wait is read as the waiting run, and the row comes whole when the wait ends.
   A line stands until its row changes, so it carries no elapsed time, and a wait on the task's open card ends with that card, which no change to the task's row would say.
-  `open_card_lines` and `open_ask_lines` hold one line per open card and open message, every message included; `repo_lines` holds each project's repository id, delivery, autonomy and set rigor, whose project `project_scopes` names and whose whole settings `app_state` reads with action `project-settings`; a personal workspace's row stays whole.
-  Every other section goes as in a new conversation: directions whole, computers, models, schedules, integrations and the first mate's own tasks among them.
+  `open_card_lines` and `open_ask_lines` hold one line per open card and open message, every message included.
+  `project_scopes` is one table that gives each project's delivery, autonomy and rigor beside its scope, in place of its row in `repos`; its whole settings `app_state` reads with action `project-settings`, and a personal workspace's row stays whole.
+  `directions` is the same rules and directions as a new conversation's, every field and word kept, written as one table (`directionsTable`): `heard` is where it was heard or false, and `heard_card` and `heard_task` name the card or task.
+  Both keep that form until the next whole context.
+  Every other section goes as in a new conversation: computers, models, schedules, integrations and the first mate's own tasks among them.
   The one home of how to read lines is the context's `delivery` words (`DELIVERY_COMPACT`): words in a line are cut short, and a card or message is read whole by `open_work`.
   A task's own rule stands beside its lines (`crew_lines_note`): read it whole by its key before acting on it, and answer what is open from the context's own sections, `crew` and `firstmate_tasks` among them, with no list read but the unstarted tasks `backlog` only counts; said only in `delivery`, a model steered from the line.
   A row held as a line comes whole, once, on its first change after the fold, and takes the line's place; `removed` takes a line away by the same id or by the key it is named by.

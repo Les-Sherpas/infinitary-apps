@@ -23,10 +23,49 @@ export const CONTEXT_ROW_IDS: Readonly<Record<string, string>> = {
 /** The section that holds each row section's lines in the compact context after a fold. */
 export const CONTEXT_LINES: Readonly<Record<string, string>> = {
   crew: "crew_lines",
-  repos: "repo_lines",
   open_cards: "open_card_lines",
   open_asks: "open_ask_lines",
 };
+
+type Row = Record<string, unknown>;
+
+/** The projects a compact context names in `project_scopes` in place of their rows in `repos`. */
+export function projectRows(context: HeldContext): Row[] {
+  return ((context.project_scopes as { projects?: Row[] } | undefined)?.projects ?? []).filter(
+    (row) => "delivery" in row,
+  );
+}
+
+/**
+ * The standing directions as a reader takes them from either form: a new conversation's text,
+ * its rules then one JSON object a line, or the table after a fold, an empty cell being a
+ * field the direction lacks.
+ */
+export function readDirections(section: unknown): { rules: string; rows: Row[] } {
+  if (typeof section === "string") {
+    const lines = section.split("\n");
+    const isRow = (line: string) => line.startsWith("{");
+    return {
+      rules: lines.filter((line) => !isRow(line)).join("\n"),
+      rows: lines.filter(isRow).map((line) => JSON.parse(line) as Row),
+    };
+  }
+  const { note, rows = [] } = section as { note: string; rows?: Row[] };
+  return {
+    rules: note,
+    rows: rows.map((cells) => {
+      const row: Row = {};
+      const heard: Row = {};
+      for (const [name, value] of Object.entries(cells)) {
+        if (value === "") continue;
+        if (name.startsWith("heard_")) heard[name.slice("heard_".length)] = value;
+        else row[name] = value;
+      }
+      if (row.heard !== false) row.heard = { from: row.heard, ...heard };
+      return row;
+    }),
+  };
+}
 
 /** The field a section's lines name their row by, where not by its id. */
 export const CONTEXT_LINE_IDS: Readonly<Record<string, string>> = { crew: "key" };

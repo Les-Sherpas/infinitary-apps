@@ -10,6 +10,8 @@ import {
   CONTEXT_LINES,
   CONTEXT_ROW_IDS,
   CONTEXT_TURN_ONLY,
+  projectRows,
+  readDirections,
 } from "../../../tests/helpers/contextReader";
 import {
   crewCard,
@@ -258,7 +260,13 @@ describe("INF-1117: scope snapshots follow changes and context lifetime", () => 
     expect((await next()).project_scopes).toEqual(snapshot("not set"));
     expect((await next()).project_scopes).toBeUndefined();
     session.emit({ type: "context_compacted" });
-    expect((await next()).project_scopes).toEqual(snapshot("not set"));
+    // After a fold, beside what its row in repos would say of how its work merges.
+    const { delivery, autonomy, rigor = "" } = repos.get(repo.id) ?? {};
+    const [named] = snapshot("not set").projects;
+    expect((await next()).project_scopes).toEqual({
+      note: expect.any(String),
+      projects: [{ ...named, delivery, autonomy, rigor }],
+    });
     expect(events.some((event) => (event as { type: string }).type === "context_compacted")).toBe(
       false,
     );
@@ -608,15 +616,28 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
     expect(folded.recovery).toBe(FOLD_RECOVERY);
     expect(folded.crew.map((row) => row.task_id)).toEqual(["t1"]);
     expect(folded).toMatchObject({
-      repo_lines: [
-        { repo_id: repo.id, delivery: "local-only", autonomy: false, rigor: "reviewed" },
-      ],
+      project_scopes: {
+        projects: [
+          { repo_id: repo.id, delivery: "local-only", autonomy: false, rigor: "reviewed" },
+        ],
+      },
     });
+    expect(folded).not.toHaveProperty("repos");
 
     const next = await turn(fixture, "and then?");
     expect(next).not.toHaveProperty("recovery");
     expect(next).not.toHaveProperty("repos");
-    expect(next).not.toHaveProperty("repo_lines");
+    expect(next).not.toHaveProperty("project_scopes");
+
+    // A setting that changes reaches both places that say it.
+    fixture.repos.configure(repo.id, { delivery: "direct-pr" });
+    const moved = await turn(fixture, "and since?");
+    expect(moved.repos).toEqual({
+      changed: [expect.objectContaining({ repo_id: repo.id, delivery: "direct-pr" })],
+    });
+    expect(projectRows(moved)).toEqual([
+      expect.objectContaining({ repo_id: repo.id, delivery: "direct-pr", rigor: "reviewed" }),
+    ]);
   });
 
   // INF-16813's approved plan, part 2: "Keep the delivery view when the
@@ -705,6 +726,33 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
     const idsOf = (rows: unknown, id: string) =>
       ((rows ?? []) as Record<string, unknown>[]).map((row) => row[id]);
     for (const [name, value] of Object.entries(start)) {
+      if (name === "directions") {
+        expect(typeof after[name], "one table after a fold").toBe("object");
+        expect(readDirections(after[name])).toEqual(readDirections(value));
+        continue;
+      }
+      if (name === "project_scopes") {
+        const { note, projects } = value as { note: string; projects: Record<string, unknown>[] };
+        const joined = after[name] as { note: string };
+        expect(joined.note).toBe(note);
+        // Each project's scope, beside what its row in repos says of how its work merges.
+        expect(projectRows(after)).toEqual(
+          projects.map((project) => {
+            const row = (start.repos as Record<string, unknown>[]).find(
+              ({ repo_id }) => repo_id === project.repo_id,
+            );
+            const { delivery, autonomy, rigor = "" } = row ?? {};
+            return { ...project, delivery, autonomy, rigor };
+          }),
+        );
+        continue;
+      }
+      if (name === "repos") {
+        expect(
+          [...idsOf(after[name], "repo_id"), ...idsOf(projectRows(after), "repo_id")].sort(),
+        ).toEqual(idsOf(value, "repo_id").sort());
+        continue;
+      }
       const lines = CONTEXT_LINES[name];
       // The longer conversation has more open messages, and its note says all of them are listed.
       if (name.startsWith("open_asks")) continue;
@@ -850,6 +898,96 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
     expect(Object.keys(again.crew.changed[0] ?? {}).sort()).toEqual(["task_id", "title"]);
   });
 
+  // INF-16820's approved plan: "one line per unclosed task (key, status, short title, what it
+  // waits on); the full row for tasks that are running or flagged". On the live record 75 idle
+  // tasks whose heavy run waited in a full line went whole, and passed the size limit alone.
+  it("says every idle task whose heavy run waits in a full line as a line, and keeps running and flagged ones whole", async () => {
+    const idle = Array.from({ length: 75 }, (_, n) => `queued-${n}`);
+    const waiting = new Set([...idle, "no-job", "running-in-line", "carded", "stopped"]);
+    const jobs = new Set([...idle, "running-in-line", "carded", "job-alone", "stopped"]);
+    const joined = Date.now();
+    const fixture = setup({
+      seedTasks: [
+        ...[...idle, "no-job", "carded", "job-alone", "stopped", "quiet"].map((id) => ({
+          id,
+          title: `Check ${id}`,
+          status: "idle" as const,
+        })),
+        { id: "running-in-line", title: "Run the suite", status: "running" },
+      ],
+      seedCards: [
+        {
+          ...crewCard("card-carded-1", "carded", "Which suite?", "<p>Two would do.</p>"),
+          actions: [
+            { id: "short", label: "Short one", default: true },
+            { id: "long", label: "Long one" },
+          ],
+        },
+      ],
+      hasRunningJobs: (id) => jobs.has(id),
+      oldestRunningJob: (id) =>
+        jobs.has(id)
+          ? {
+              jobId: `job-${id}`,
+              command: "infinitary-load-axi run -- pnpm test",
+              startedAt: joined,
+            }
+          : undefined,
+      lineRun: (id): LoadRun | undefined =>
+        waiting.has(id)
+          ? {
+              id: `run-${id}`,
+              taskId: id,
+              demand: { cpu: 6, memoryBytes: 8 * 1024 ** 3 },
+              state: "waiting",
+              ahead: 40,
+              reason: "line",
+              ageMs: Date.now() - joined,
+            }
+          : undefined,
+    });
+    const { tasks, session } = fixture;
+    tasks.turns.recordReport("queued-0", {
+      text: "The suite waits in line.",
+      declared: { checkBack: { minutes: 30, waitingFor: "the suite to finish" } },
+    });
+    tasks.note("stopped", "Has not carried on after the app reopened: out of reach.", {
+      news: false,
+      data: { restartOutcome: { outcome: "waiting", reason: "out of reach" } },
+    });
+    await turn(fixture, "hello");
+    session.emit({ type: "context_compacted" });
+    const folded = (await turn(fixture, "after the fold")) as Record<string, unknown>;
+    // A job alone runs; a turn runs, waiting run or not; a restart not carried on is flagged.
+    expect((folded.crew as { task_id: string }[]).map((row) => row.task_id).sort()).toEqual([
+      "job-alone",
+      "running-in-line",
+      "stopped",
+    ]);
+    const key = (id: string) => tasks.get(id)?.key || id;
+    const waits = Object.fromEntries(
+      (folded.crew_lines as { key: string; waits_on: string }[]).map((row) => [
+        row.key,
+        row.waits_on,
+      ]),
+    );
+    expect(waits).toEqual({
+      ...Object.fromEntries([...idle, "no-job"].map((id) => [key(id), "the heavy-run line"])),
+      [key("carded")]: "its open card; the heavy-run line",
+      [key("quiet")]: "",
+    });
+
+    // The run starts: its wait ends, so the row comes whole, its job under way.
+    waiting.delete("queued-3");
+    const started = (await turn(fixture, "anything new?")) as Record<string, unknown>;
+    const { changed } = started.crew as { changed: Record<string, unknown>[] };
+    expect(changed).toEqual([
+      expect.objectContaining({ task_id: "queued-3", title: "Check queued-3", status: "idle" }),
+    ]);
+    expect(changed[0]?.job).toMatch(/^running since /);
+    expect(changed[0]).not.toHaveProperty("line_wait");
+  });
+
   // INF-16820's approved plan: a task's line says what it waits on. The line stands until the
   // row changes, so what it says must stay true until then, or end with something else served.
   it("words a line's wait so it stays true while the line stands", async () => {
@@ -983,7 +1121,10 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
     await tick();
     const recovery = session.steers.at(-1) as string;
     expect(decodeContext(recovery).recovery).toBe(FOLD_RECOVERY);
-    expect(String(decodeContext(recovery).directions)).not.toContain("Rebase before review.");
+    expect(JSON.stringify(decodeContext(recovery).directions)).toContain("Always squash-merge.");
+    expect(JSON.stringify(decodeContext(recovery).directions)).not.toContain(
+      "Rebase before review.",
+    );
     // The recovery is read first, then the captain's older steer.
     session.readSteers();
     session.emitTurnEnd("Read it back.");
@@ -992,8 +1133,9 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
     const next = await turn(fixture, "anything new?");
     expect(next.delivery).toBe(DELIVERY_CHANGES);
     expect(next).not.toHaveProperty("recovery");
-    expect(String(next.directions)).toContain("Always squash-merge.");
-    expect(String(next.directions)).not.toContain("Rebase before review.");
+    expect(readDirections(next.directions).rows.map((row) => row.text)).toEqual([
+      "Always squash-merge.",
+    ]);
     expect(await turn(fixture, "and now?")).not.toHaveProperty("directions");
   });
 

@@ -26,7 +26,7 @@ import { seatTool, seatWords } from "../axi/appToolWords";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
 import { fromWords } from "../integrations/commandWords";
 import { contextSavedKnowledge, savedKnowledge } from "../knowledge/context";
-import { renderDirections } from "../knowledge/directions";
+import { directionsTable, renderDirections } from "../knowledge/directions";
 import {
   type SequencesFallback,
   SequencesSource,
@@ -67,6 +67,7 @@ import {
   DELIVERY_CHANGES,
   DELIVERY_COMPACT,
   DELIVERY_COMPLETE,
+  oneTable,
 } from "./contextDelivery";
 import type { FirstmateAgentOptions } from "./firstmateAgent";
 import { askLines, asksInTurn, cardLine, IN_TURN, lineText, openWorkHost } from "./openWork";
@@ -622,15 +623,21 @@ export class FirstmateContext {
   private projectScopes(
     repos: readonly RepoView[],
     projects: ReadonlyMap<string, ProjectRecord | undefined>,
+    compact: boolean,
   ) {
-    return repos
+    const rows = repos
       .filter((repo) => repo.kind !== "personal")
       .map((repo) => ({
         repo_id: repo.id,
         name: repo.name,
         ...projectFact(repo, projects.get(repo.id)),
         scope: repo.scope || "not set",
+        // What decides how its work merges, which its row in repos gives a new conversation.
+        ...(compact
+          ? { delivery: repo.delivery, autonomy: repo.autonomy, rigor: repo.rigor ?? "" }
+          : {}),
       }));
+    return compact ? oneTable(rows) : rows;
   }
 
   /**
@@ -855,9 +862,6 @@ export class FirstmateContext {
       standing !== undefined &&
       standing.length > 0 &&
       this.options.automaticReadsHours?.() === false;
-    const directions =
-      standing &&
-      [renderDirections(standing), ...(readsNoHours ? [AUTOMATIC_READS_NO_HOURS] : [])].join("\n");
     const surfaces = this.renderSurfaces();
     const integrations = this.options.integrations?.rosterLine();
     const { lines: captainResolutions, told } = this.renderCaptainResolutions(Date.now());
@@ -870,6 +874,13 @@ export class FirstmateContext {
       : undefined;
     const computerVersions = this.options.computerVersions?.();
     const compact = this.delivery.compact;
+    // Each in one form for as long as the conversation builds on a compact context, so a
+    // section that did not change never reads as changed.
+    const readsNote = readsNoHours ? [AUTOMATIC_READS_NO_HOURS] : [];
+    const table = standing && compact ? directionsTable(standing) : undefined;
+    const directions = table
+      ? { ...table, note: [table.note, ...readsNote].join("\n") }
+      : standing && [renderDirections(standing), ...readsNote].join("\n");
     // Lines are read only for the one context that carries them.
     const lines = compact && this.delivery.completeNext;
     const openAsks = this.openAskRows(stage, compact, lines);
@@ -885,7 +896,7 @@ export class FirstmateContext {
     const saved: Record<string, ContextSection> = {
       project_scopes: whole({
         note: "Project scopes: use these to choose where new work goes. Not repeated until a project or scope changes, or this context is lost.",
-        projects: this.projectScopes(repos, projects),
+        projects: this.projectScopes(repos, projects, compact),
       }),
       repos: rows(
         repos.map((repo) => ({
@@ -910,21 +921,10 @@ export class FirstmateContext {
                   ...(repo.rigor ? { rigor: repo.rigor } : {}),
                 }),
           },
-          // What decides how its work merges; project_scopes names every project but a
-          // personal one, whose row goes whole. A rigor the project does not set reads empty,
-          // so every line has the same fields and the encoder writes them as one table.
-          ...(lines && repo.kind !== "personal"
-            ? {
-                line: {
-                  repo_id: repo.id,
-                  delivery: repo.delivery,
-                  autonomy: repo.autonomy,
-                  rigor: repo.rigor ?? "",
-                },
-              }
-            : {}),
+          // project_scopes names every project but a personal one, whose row goes whole.
+          ...(lines && repo.kind !== "personal" ? { line: { repo_id: repo.id } } : {}),
         })),
-        { lines: "repo_lines" },
+        { lines: "project_scopes" },
       ),
       crew: rows(this.rosterRows(lines ? stage : undefined), {
         lines: "crew_lines",
@@ -1390,6 +1390,7 @@ export class FirstmateContext {
   ): Record<string, unknown> {
     const holding = this.options.tasks.graph.waitsHolding(record.id);
     const backlog = entry.status === "backlog";
+    const inLine = entry.times?.line !== undefined;
     // i18n-exempt: served to the first mate model, not shown to a person
     const waitsOn = asking
       ? // The card's own line or row says it is open: no card change moves the task's row, so
@@ -1403,9 +1404,12 @@ export class FirstmateContext {
             // A backlog gate's words lead with how long it stood, which a kept line outdates;
             // the wait in them is what its crew's stop named.
             (backlog ? this.options.tasks.starts.crewStopOf(record)?.until : entry.gate) ??
-            (entry.times?.checkBackUntil !== undefined
-              ? (entry.times.checkBackFor ?? "")
-              : (entry.review ?? "")));
+            // While its run waits in line, a check-back or a review waits on that run.
+            (inLine
+              ? ""
+              : entry.times?.checkBackUntil !== undefined
+                ? (entry.times.checkBackFor ?? "")
+                : (entry.review ?? "")));
     return {
       key: record.key || record.id,
       title: this.taskTitle({
@@ -1413,10 +1417,13 @@ export class FirstmateContext {
         title: lineText(record.shortTitle || record.title, LINE_TITLE),
       }),
       // i18n-exempt: served to the first mate model, not shown to a person
-      waits_on: lineText(
-        backlog ? ["backlog", waitsOn].filter(Boolean).join(": ") : waitsOn,
-        LINE_WAIT,
-      ),
+      waits_on: [
+        lineText(backlog ? ["backlog", waitsOn].filter(Boolean).join(": ") : waitsOn, LINE_WAIT),
+        // Beside any other wait: when the run starts, the row changes and goes whole.
+        inLine ? "the heavy-run line" : "",
+      ]
+        .filter(Boolean)
+        .join("; "),
     };
   }
 
@@ -1629,6 +1636,8 @@ export class FirstmateContext {
  * A task whose whole row a fold's context can leave to a read: idle or back
  * in the backlog, with nothing running, stalled, held up by a restart or out
  * of reach. Any of those is what the first mate acts on next, so it goes whole.
+ * A run waiting in the heavy-run line is nothing to act on, and its line says so:
+ * on a full line, whole rows for those tasks alone passed the context's size limit.
  */
 function nothingUnderWay(entry: CrewStatusEntry): boolean {
   const times = entry.times;
@@ -1640,8 +1649,9 @@ function nothingUnderWay(entry: CrewStatusEntry): boolean {
       (times?.reportedAt ?? 0) > Date.parse(entry.restart.at)) &&
     !entry.away &&
     times?.stalledSince === undefined &&
-    times?.jobSince === undefined &&
-    times?.line === undefined &&
+    // A heavy run is its crewmate's background job from when its command starts, its wait in
+    // line included, so a job beside a line wait is read as that waiting run.
+    (times?.jobSince === undefined || times.line !== undefined) &&
     !times?.calls?.length &&
     !times?.steersUnread
   );

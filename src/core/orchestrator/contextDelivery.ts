@@ -33,7 +33,10 @@ export type ContextSection =
        * its oldest drop off unannounced, as a recent-outcomes list does.
        */
       rolling?: true;
-      /** The section a compact context puts this section's lines in (`ContextRow.line`). */
+      /**
+       * The section a compact context puts this section's lines in (`ContextRow.line`). One
+       * served as a section of its own already says those rows, so no lines are added to it.
+       */
       lines?: string;
       /** The field its lines name their row by, when they leave out the row's id. */
       lineId?: string;
@@ -106,7 +109,7 @@ const DELIVERY_LATER =
   "A later context with delivery changes carries only what changed since the last context you read: a section, row or field not listed there is unchanged. A changed row carries its id fields and only its fields that changed, each replacing that field of the row you hold; a field given as an empty string is now empty; a row you have not read since this complete context comes whole. A time inside a crew row (reported_at, the since-times in line_wait and job, the time in check_back) is as of when that field's words last changed or the row came whole; crew_status reads it now. quota is sent again when an account's state changes, such as running out, coming back, a held reading or a reader offer; its percentages in between are as of when it was sent, and app_state with action refresh-usage reads current usage. removed names row ids no longer current; removed_sections names sections now empty.";
 export const DELIVERY_COMPLETE = `complete: every saved section as it stands now; a section not listed is empty. ${DELIVERY_LATER}`;
 // After a fold (INF-16820, part 4 of the same plan): the sections of lines are named here, once.
-export const DELIVERY_COMPACT = `complete, compact after a fold: every saved section as it stands now; a section not listed is empty. crew_lines, repo_lines, open_card_lines and open_ask_lines hold, one line each, the rows of crew, repos, open_cards and open_asks not listed there. A task in crew_lines is idle, or in the backlog where its waits_on begins so; a wait on its open card lasts only while a decision card listed names that task. project_scopes names each project in repo_lines; an empty rigor there is one the project does not set. An open card waits on the captain unless its state says who else. Words in a line are cut short: read a card or message whole with open_work by card or ask, a project with app_state with action project-settings, and a task as crew_lines_note says. Whole rows beside lines share one set of fields: an empty one is one the row does not have. A row you hold as a line comes whole, once, the first time it changes, and that row takes the line's place; until then the line stands. removed under crew, repos, open_cards or open_asks takes away a line with that id or key too. ${DELIVERY_LATER}`;
+export const DELIVERY_COMPACT = `complete, compact after a fold: every saved section as it stands now; a section not listed is empty. crew_lines, open_card_lines and open_ask_lines hold, one line each, the rows of crew, open_cards and open_asks not listed there. project_scopes gives each project's delivery, autonomy and rigor beside its scope, in place of its row in repos. A task in crew_lines is idle, or in the backlog where its waits_on begins so; a wait on its open card lasts only while a decision card listed names that task, and a wait in the heavy-run line is its own heavy run, not started yet. An open card waits on the captain unless its state says who else. Words in a line are cut short: read a card or message whole with open_work by card or ask, a project with app_state with action project-settings, and a task as crew_lines_note says. Whole rows beside lines, and the rows of project_scopes and directions, share one set of fields: an empty one is one the row does not have. A row you hold as a line comes whole, once, the first time it changes, and that row takes the line's place; until then the line stands. removed under crew, repos, open_cards or open_asks takes away a line with that id or key too. ${DELIVERY_LATER}`;
 export const DELIVERY_CHANGES = "changes";
 
 export class ContextDelivery {
@@ -222,7 +225,8 @@ export class ContextDelivery {
       if (complete) {
         if (changed.length > 0)
           payload[name] = compact && section.lines ? oneTable(changed) : changed;
-        if (section.lines && lines.length > 0) payload[section.lines] = lines;
+        if (section.lines && !(section.lines in sections) && lines.length > 0)
+          payload[section.lines] = lines;
       } else if (changed.length > 0 || removed.length > 0) {
         payload[name] = {
           ...(changed.length > 0 ? { changed } : {}),
@@ -449,7 +453,7 @@ function linesOf(prior: Map<string, RowView>, gone: readonly string[]): Set<stri
  * once, where rows of differing fields each repeat every name: a quarter of what the whole rows
  * after a fold took. A field a row lacks is empty, which is how a changed row says a field left.
  */
-function oneTable(rows: readonly unknown[]): unknown[] {
+export function oneTable(rows: readonly unknown[]): unknown[] {
   if (rows.length < 2 || !rows.every(isRecord)) return [...rows];
   const fields = [...new Set(rows.flatMap((row) => Object.keys(row)))];
   return rows.map((row) =>
