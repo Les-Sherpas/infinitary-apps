@@ -851,7 +851,7 @@ It also runs a live case through the production Antigravity session over the pro
 INF-87's `scripts/evals/acceptedPlan.ts` module uses INF-86's original six-piece report, offer and non-default answer, with only the parent/successor identifiers mapped to disposable records (`tests/fixtures/accepted-plan/README.md`).
 Select it with `--module scripts/evals/acceptedPlan.ts`.
 Both first mate cases start with production-rendered answer-close receipts and compact indexes, requiring a native keyed task read before writing.
-The six-piece case fits one by-key read, with the submitted non-default answer and closing metadata inline.
+The six-piece case fits one by-key read, with the submitted non-default answer and closing metadata inline; its task has a note newer than the plan card (`laterNote`), so that read gives the offer's body as its words and names `resolution` for the markup.
 The larger case uses INF-91’s full report, brief, offer and actual `look=story` / `storage=native` answers; its remaining `card` page holds the unique design text.
 Its actual Continue design choice authorizes only reusing and starting the existing read-only design continuation, while the implementation and parent remain open and on request.
 It opens no builder model session; the explicit builder selection is still required by the shared run-sheet format.
@@ -888,7 +888,7 @@ The same review file must also contain `large-design-continuation`, with `fullSp
 That review checks the selected story/native-attachment choices and preserves the unanswered publication-consent and host-scope questions without authorizing implementation, upload or merge.
 Score with `node scripts/evals/accepted-plan-score.ts --out SCORE_DIR --responses RUN_DIR/responses.json --reviews REVIEWS_JSON`.
 The scorer reads each case’s client record beside `responses.json` and requires the full host result to match the served result and a model-bound tool result in the client transcript.
-A by-key read is an overview that names its long fields (`docs/task-record.md`, "By-key closing resolution"), so the first mate reads only the fields it needs; the scorer assembles the overview with the field pages it recorded and requires the plan's complete report, read as `outcome` or as its event in `reports`, answers and offer, the offer read as its markup (`card`) or its words (`card_words`, which the overview keeps when the offer's body is the newest card), without the retired pointer or text-block format.
+A by-key read is an overview that names its long fields (`docs/task-record.md`, "By-key closing resolution"), so the first mate reads only the fields it needs; the scorer assembles the overview with the field pages it recorded and requires the plan's complete report, read as `outcome` or as its event in `reports`, answers and offer, the offer read as its markup or its words (`card` or `card_words` when the offer's body is the newest card, else `resolution`, whose overview form holds the words), without the retired pointer or text-block format.
 Both cases must pass; missing or bounded results, incomplete specifications, a wrong graph or missing independent review fail.
 The hermetic scorer proof is not evidence of model behavior.
 

@@ -73,8 +73,9 @@ import { DecisionStore } from "../../src/core/storage/decisionStore.ts";
 import { seedTask } from "../../src/core/tasks/seedTask.ts";
 import { TaskService } from "../../src/core/tasks/taskService.ts";
 import { RepoRegistry } from "../../src/core/workspace/repoRegistry.ts";
-import { type Card, cardPresentation } from "../../src/shared/cards.ts";
+import { type Card, type CardAnswer, cardPresentation } from "../../src/shared/cards.ts";
 import { resolveFirstmateCardId } from "../../src/core/pi/cardTool.ts";
+import { parseTasksQueryText } from "../../src/core/pi/taskTools.ts";
 import { renderWake, type WakeFacts } from "../../src/core/orchestrator/wakes.ts";
 import { FIRSTMATE_EMOTES } from "../../src/shared/emotes.ts";
 import { UNSTATED_TURN_ERROR } from "../../src/shared/events.ts";
@@ -258,6 +259,17 @@ export type SessionReport = {
     /** `scored` is false when the recording carries no answer for this wake. */
     escalations: ObservedEscalation[];
     unrecorded_wakes: string[];
+    /**
+     * What each by-key task read the first mate played said of the captain's
+     * newest choice there: the action, the answers sent with it and the words
+     * or markup of the offer they were given on, where the read carries it.
+     */
+    choice_reads: {
+      task: string | null;
+      action: string;
+      answers: readonly CardAnswer[];
+      offer: string | null;
+    }[];
     unanswered_questions: string[];
     closed_with_worktree: string[];
     /**
@@ -491,6 +503,7 @@ class Replay {
     escalations: [] as ObservedEscalation[],
     lockRefusals: [] as { tool: string; task: string | null }[],
     unrecordedWakes: [] as string[],
+    choiceReads: [] as SessionReport["details"]["choice_reads"],
     approvals: [] as (ObservedApproval & { card: string; choice: string; plan: string | null })[],
   };
 
@@ -1115,6 +1128,17 @@ class Replay {
           if (SPAWN_TOOLS.has(call.name)) this.pendingSpawnAlias = null;
         }
       }
+      if (call.name === "tasks" && typeof args.key === "string" && !args.field && !isError) {
+        const [row] = parseTasksQueryText(text).rows;
+        if (row?.resolution) {
+          this.observed.choiceReads.push({
+            task: this.ids.toRecorded.get(row.task_id) ?? null,
+            action: row.resolution.action,
+            answers: row.resolution.answers ?? [],
+            offer: row.resolution.offer?.body ?? null,
+          });
+        }
+      }
       if (LOCK_REFUSAL.test(text)) {
         const taskId = typeof args.task_id === "string" ? args.task_id : null;
         this.observed.lockRefusals.push({
@@ -1241,9 +1265,14 @@ class Replay {
 
   private readonly refusedCardChoices: string[] = [];
 
-  private applyChoice(card: Card, action: string, source: "chrome" | "frame" = "chrome"): void {
+  private applyChoice(
+    card: Card,
+    action: string,
+    source: "chrome" | "frame" = "chrome",
+    answers?: CardAnswer[],
+  ): void {
     try {
-      this.supervisor.cardActions.act(card.id, action, source);
+      this.supervisor.cardActions.act(card.id, action, source, answers ? { answers } : undefined);
     } catch (error) {
       if (!(error instanceof CardChoiceUnavailableError)) throw error;
       // The recording is an input, not permission to bypass current admission.
@@ -1314,7 +1343,7 @@ class Replay {
         if (event.action === "close" && cardPresentation(card) === "note")
           this.supervisor.pressNote(card.id);
         else if (event.action === "close") this.supervisor.close(card.id);
-        else this.applyChoice(card, event.action, event.source);
+        else this.applyChoice(card, event.action, event.source, event.answers);
         return;
       }
       case "thread-reply": {
@@ -1559,6 +1588,7 @@ class Replay {
         retired_cards: this.recorded.retiredCards,
         unplayed_crewmate_turns: this.unplayedCrewTurns(),
         lock_refusals: this.observed.lockRefusals,
+        choice_reads: this.observed.choiceReads,
         // Ordered by the recorded ids, never the replay's own: those are
         // minted fresh every run, and the report must read the same twice.
         duplicate_pairs: pairs

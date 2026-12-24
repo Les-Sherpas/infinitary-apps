@@ -63,6 +63,7 @@ let answerFinding: SessionReport;
 let planNeeds: SessionReport;
 let radarCare: SessionReport;
 let askedForm: SessionReport;
+let closedChoice: SessionReport;
 
 function fixture(name: string) {
   const found = discoverFixtures(FIXTURES).find((sources) => sources.name === name);
@@ -94,6 +95,7 @@ beforeAll(async () => {
   planNeeds = await replaySession(fixture("plan-needs"));
   radarCare = await replaySession(fixture("radar-care"));
   askedForm = await replaySession(fixture("asked-form"));
+  closedChoice = await replaySession(fixture("closed-choice"));
 }, 240_000);
 
 describe("the fixtures replay against the current code", () => {
@@ -228,6 +230,7 @@ describe("the fixtures replay against the current code", () => {
         "plan-needs": planNeeds.metrics,
         "radar-care": radarCare.metrics,
         "asked-form": askedForm.metrics,
+        "closed-choice": closedChoice.metrics,
       },
       readBaseline(BASELINE).sessions,
     );
@@ -381,6 +384,45 @@ describe("a plan's part needs", () => {
       declared.mockRestore();
     }
   }, 60_000);
+});
+
+/**
+ * INF-17284: a by-key read gives a closing card's body as its words, and the
+ * captain's choice and answers must stay beside it (INF-439: a dropped answer
+ * went unnoticed). The authored recording (`tests/fixtures/replay/README.md`,
+ * `closed-choice`) has the captain pick the option the plan did not recommend,
+ * answer its question and add words, on a card that is not the task's newest.
+ */
+describe("a closed task's choice read by key", () => {
+  it("serves the picked action, every answer and the card's words with no markup", () => {
+    expect(closedChoice.fidelity).toMatchObject({
+      recorded_captain_turns: 2,
+      replayed_captain_turns: 2,
+      skipped_card_resolutions: 0,
+      missing_tools: [],
+      settle_timeouts: 0,
+    });
+    expect(closedChoice.details.unplayed_crewmate_turns).toEqual([]);
+    expect(closedChoice.details.choice_reads).toEqual([
+      {
+        task: "c1728401",
+        action: "row",
+        answers: [
+          { name: "start", values: ["spring"], labels: ["In spring"], changed: true },
+          {
+            name: "anything_else",
+            values: [],
+            changed: true,
+            written: "Start with the north field.",
+          },
+        ],
+        offer: expect.stringContaining(
+          "By row is quicker to enter and loses which tree gave what.",
+        ),
+      },
+    ]);
+    expect(closedChoice.details.choice_reads[0]?.offer).not.toMatch(/<|data-inf/);
+  });
 });
 
 /**
@@ -920,6 +962,7 @@ describe("the CLI", () => {
       planNeeds,
       radarCare,
       askedForm,
+      closedChoice,
     ];
     const unchanged = structuredClone(replayed);
     const replay = vi.fn<Engine["replaySession"]>(async (sources) => {
@@ -937,6 +980,7 @@ describe("the CLI", () => {
     expect(report.sessions.map((session) => session.session)).toEqual([
       "answer-finding",
       "asked-form",
+      "closed-choice",
       "fleet-captain-only",
       "fleet-mixed",
       "handoff-approval",

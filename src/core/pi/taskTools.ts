@@ -46,6 +46,15 @@ import {
   PLACEMENT_REQUIREMENTS_PARAM,
   RESULT_SCHEMA_PARAM,
 } from "./crewTools";
+import { closingWords } from "./taskClosingWords";
+import {
+  type EntryRead,
+  isEntryField,
+  listCursor,
+  listNext,
+  parseTaskEntries,
+  taskEntryReads,
+} from "./taskEntryPages";
 import { packWindowPage, renderWindowTasks, windowRowThatFits } from "./windowPages";
 
 /**
@@ -1063,7 +1072,8 @@ export const TASKS_QUERY_TOOL_DESCRIPTION = [
   "Beyond context: a list row is key, status, title, waiting line, hold and closing reason; a key read gives the rest.",
   "Key reads: reports with their whole asks, cards, choices, brief, checks/reviews, sessions, earlier attempt. Timeline and exact sources only with field: timeline.",
   "Resolution is facts; HANDOFF governs authorization.",
-  "A key read is an overview: long fields are named with their length, one field read away; card_words is the newest card's words, card its markup.",
+  "A key read is an overview: long fields are named with their length, one field read away; card_words is the newest card's words, card its markup; a closing body is its words, its markup in field: resolution.",
+  "field: timeline or reports gives entries newest first, limit of them or what fits a short read; its next gives the older ones.",
 ].join(" ");
 
 /**
@@ -1132,23 +1142,31 @@ function renderOversizedRow(
   keeps: ReadonlySet<string>,
   roles: FieldRoles,
 ): string {
+  const closing = closingWords(row.resolution);
   const omitted: OmittedField[] = [];
-  const kept: Record<string, unknown> = { ...row };
+  const kept: Record<string, unknown> = {
+    ...row,
+    ...(closing ? { resolution: closing.resolution } : {}),
+  };
   const render = (): string => {
     const lines = omitted.map(
       (item) =>
         `${item.field} as ${item.as}, ${item.length} characters${roles[item.field] ? `, ${roles[item.field]}` : ""}`,
     );
+    if (closing && Object.hasOwn(kept, "resolution")) {
+      const { as, text } = taskFieldBody(row.resolution);
+      lines.push(`resolution as ${as}, ${text.length} characters, ${closing.role}`);
+    }
     return `${head}${note}\n${lines.join("\n")}${lines.length ? "\n" : ""}${JSON.stringify([kept], null, 2)}`;
   };
   const sizes = Object.keys(row)
     .map((field) => ({
       field,
-      length: taskFieldBody(row[field as keyof TaskQueryRow]).text.length,
+      length: taskFieldBody(kept[field]).text.length,
     }))
     .sort((a, b) => b.length - a.length || a.field.localeCompare(b.field));
   const omit = (field: string) => {
-    const body = taskFieldBody(kept[field]);
+    const body = taskFieldBody(row[field as keyof TaskQueryRow]);
     omitted.push({ field, as: body.as, length: body.text.length });
     delete kept[field];
   };
@@ -1193,7 +1211,7 @@ export function renderTaskOverview(result: { rows: TaskQueryRow[]; total: number
       taskFieldBody(value).text.length > TASK_OVERVIEW_FIELD_CHARACTERS,
   );
   const whole = head + JSON.stringify([row], null, 2);
-  if (!long && fitsPage(whole)) return whole;
+  if (!long && !closingWords(row.resolution) && fitsPage(whole)) return whole;
   return renderOversizedRow(
     head,
     row,
@@ -1320,7 +1338,7 @@ export function parseTasksQueryText(text: string): ParsedTasksQuery {
 
 /** The index read plus every field page, in any order, as the complete rows. */
 export function assembleTasksReads(reads: string[]): TaskQueryRow[] {
-  const index = reads.find((read) => parseTasksFieldPage(read) === undefined);
+  const index = reads.find((read) => !parseTasksFieldPage(read) && !parseTaskEntries(read));
   if (!index) throw new Error("A paged task read needs its row");
   const parsed = parseTasksQueryText(index);
   const pages = new Map<string, TasksFieldPage[]>();
@@ -1371,7 +1389,8 @@ const TASKS_QUERY_PARAMETERS = {
   offset: Type.Optional(
     Type.Integer({
       minimum: 1,
-      description: "1-based character offset in that field; requires field. nextOffset continues.",
+      description:
+        "1-based character offset in that field, oldest first; requires field. nextOffset continues.",
     }),
   ),
   text: Type.Optional(Type.String({ description: "Substring over title and goal" })),
@@ -1394,7 +1413,7 @@ const TASKS_QUERY_PARAMETERS = {
     Type.Integer({
       minimum: 1,
       maximum: TASK_QUERY_MAX_LIMIT,
-      description: `Task-list rows per page: 1 to ${TASK_QUERY_MAX_LIMIT}, default ${TASK_QUERY_DEFAULT_LIMIT}`,
+      description: `1-${TASK_QUERY_MAX_LIMIT} list rows (default ${TASK_QUERY_DEFAULT_LIMIT}) or history entries`,
     }),
   ),
   card: Type.Optional(Type.String()),
@@ -1420,30 +1439,6 @@ export const TIMELINE_PAGING_RESTART =
   "This timeline read is no longer retained. Read field timeline from offset 1.";
 export const LIST_PAGING_RESTART =
   "This list's earlier read is no longer retained. Read it again from its first page, without next.";
-
-/**
- * A list's `next`: which kept cut it continues and where. A cut's id is
- * random, so a `next` kept in a resumed conversation never matches a cut a
- * rebuilt tool took later.
- */
-function listNext(cut: string, skip: number): string {
-  return Buffer.from(JSON.stringify({ cut, skip })).toString("base64url");
-}
-
-function listCursor(next: string): { cut: string; skip: number } | undefined {
-  try {
-    const at = JSON.parse(Buffer.from(next, "base64url").toString()) as unknown;
-    if (
-      typeof at === "object" &&
-      at !== null &&
-      typeof (at as { cut?: unknown }).cut === "string" &&
-      Number.isInteger((at as { skip?: unknown }).skip) &&
-      (at as { skip: number }).skip >= 0
-    )
-      return at as { cut: string; skip: number };
-  } catch {}
-  return undefined;
-}
 
 /** The window `since` and `until` name, refused where they do not read a task list. */
 function windowParams(params: {
@@ -1520,6 +1515,16 @@ function tasksQueryRun(
     string,
     { id: string; filters: Omit<TaskQueryInput, "ids">; order: string[]; size: number }
   >();
+  const entryReads = taskEntryReads();
+  // A cut entry, on the first page or an older one, names the character offset that reads it
+  // whole, and a later timeline offset reads only the copy kept here.
+  const entryPage = (read: EntryRead | { text: string }) => {
+    if ("cut" in read && read.cut && read.field === "timeline") {
+      timelines.clear();
+      timelines.set(read.row.task_id, read.row);
+    }
+    return { text: read.text };
+  };
   return async (
     params: Static<typeof TASKS_QUERY_OBJECT> & {
       projects?: boolean;
@@ -1536,11 +1541,21 @@ function tasksQueryRun(
       if (!onReadCard) return { text: "Card reads are not available here." };
       return { text: await callWithSignal(onReadCard, [card], signal) };
     }
+    const older = params.next !== undefined ? entryReads.next(params.next, params) : undefined;
+    if (older) return entryPage(older);
     if ((params.field !== undefined || params.offset !== undefined) && !params.key) {
       return { text: "field and offset apply only with a key." };
     }
     if (params.offset !== undefined && !params.field) {
       return { text: "offset applies only with a field." };
+    }
+    if (params.offset !== undefined && params.limit !== undefined && isEntryField(params.field)) {
+      // Readers fill offset 1 in beside a limit, meaning from the start: the limit is what they ask for.
+      if (params.offset > 1)
+        return {
+          text: "limit counts entries from the newest and offset pages characters from the oldest; give one of them.",
+        };
+      params = { ...params, offset: undefined };
     }
     if (params.tag !== undefined) {
       if (!params.key) return { text: "tag applies only with a key." };
@@ -1550,8 +1565,10 @@ function tasksQueryRun(
         return { text: `tag is not a regular expression: ${(caught as Error).message}` };
       }
     }
-    if ((params.skip !== undefined || params.next !== undefined) && (params.key || params.field))
-      return { text: "skip and next apply only to task lists." };
+    if (params.skip !== undefined && (params.key || params.field))
+      return { text: "skip applies only to task lists." };
+    if (params.next !== undefined && (params.key || params.field))
+      return { text: LIST_PAGING_RESTART };
     const window = params.next === undefined ? windowParams(params) : undefined;
     if (window && "refused" in window) return { text: window.refused };
     if (params.next !== undefined && params.skip !== undefined)
@@ -1672,6 +1689,9 @@ function tasksQueryRun(
     if (params.field) {
       const row = result.rows[0];
       if (!row) return { text: "No tasks match." };
+      const newest =
+        params.offset === undefined ? entryReads.first(row, params.field, params.limit) : undefined;
+      if (newest) return entryPage(newest);
       const text = renderTasksFieldPage(row, params.field, params.offset ?? 1);
       if (params.field === "timeline" && params.key) {
         const page = parseTasksFieldPage(text);
