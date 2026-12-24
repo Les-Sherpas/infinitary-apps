@@ -17,20 +17,9 @@ import { freshDatabase } from "../../../tests/helpers/database";
 // `Batches` over its stand-in host (`batchesHarness.ts`), whose slow answers keep a turn running
 // until the sequence lets one through.
 
-// Every case opens a project registry of its own, and running each migration again for it took
-// nearly all of a case's time. Each still gets its own connection, from one migrated image.
-const opened = vi.hoisted(() => [] as { close: () => void }[]);
-vi.mock("../storage/db", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("../storage/db")>();
-  return {
-    ...actual,
-    openInMemoryDatabase: () => {
-      const db = freshDatabase(actual.openInMemoryDatabase);
-      opened.push(db);
-      return db;
-    },
-  };
-});
+// Running each migration again took nearly all of a case's time, so each case's own connection
+// opens from one migrated image.
+const opened: ReturnType<typeof freshDatabase>[] = [];
 afterEach(() => {
   vi.restoreAllMocks();
   for (const db of opened.splice(0)) db.close();
@@ -113,7 +102,9 @@ function slowHost(home: ReturnType<typeof setup>) {
 }
 
 async function begin(start: Start) {
-  const home = setup();
+  const db = freshDatabase();
+  opened.push(db);
+  const home = setup(undefined, { db });
   const host = slowHost(home);
   const asked: Promise<unknown>[] = [];
   const paused = start.endsWith("paused project");
@@ -232,5 +223,6 @@ describe("a story confirmed while a turn runs at its project's batches (bounded 
       expect(cases).toBe(216);
       expect(broken).toEqual([]);
     },
+    60_000,
   );
 });

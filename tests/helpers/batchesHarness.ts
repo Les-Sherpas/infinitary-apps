@@ -479,9 +479,11 @@ export function setup(
     request?: BatchesOptions["request"];
     /** The timer a crewmate's write waits its turn under, which the test moves. */
     schedule?: BatchesOptions["schedule"];
+    /** A migrated database the test opened and closes itself, for one that sets up many homes. */
+    db?: ReturnType<typeof openInMemoryDatabase>;
   } = {},
 ) {
-  const db = openInMemoryDatabase();
+  const db = opts.db ?? openInMemoryDatabase();
   const repos = new RepoRegistry(db, "/fleet");
   seedProject(db, {
     id: REPO,
