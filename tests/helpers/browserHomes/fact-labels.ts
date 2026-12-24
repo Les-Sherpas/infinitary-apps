@@ -8,16 +8,10 @@ import { seedProject } from "../../../src/core/workspace/seedProject";
 import type { HomeRead } from "../browserFreshHome";
 import { seedDelivery } from "../taskDelivery";
 
-/**
- * The program's record and summary, its finished part's record, the record of
- * the task that waits on it, and its parent's, which names the Part of key.
- */
-export const asked: HomeRead[] = [
-  ["inf:tasks:detail", ["atlas"]],
-  ["inf:tasks:detail", ["chart"]],
-  ["inf:tasks:detail", ["north"]],
-  ["inf:tasks:detail", ["print"]],
-];
+/** Every task the home holds: the window reads the record of each one it opens, names or draws. */
+export const asked = ["atlas", "survey", "chart", "print", "north", "south"].map(
+  (id): HomeRead => ["inf:tasks:detail", [id]],
+);
 
 /**
  * One program whose record and summary draw nearly every labelled row at
