@@ -4,7 +4,9 @@ import { ACTION_NAMES, ACTIONS } from "@shared/actions";
 import { SCHEDULE_DETAILS } from "@shared/automation";
 import type { FmEvent } from "@shared/events";
 import { feedLineFrom } from "@shared/feed";
-import { englishOf, said } from "@shared/i18n/said";
+import { inLanguage } from "@shared/i18n/current";
+import * as m from "@shared/i18n/messages.generated";
+import { englishOf, said, wordedLine } from "@shared/i18n/said";
 import { type KeymapSnapshot, keymapSnapshot } from "@shared/keymap";
 import { PANEL_SETTING_NAMES } from "@shared/panelSettingNames";
 import { signInPlace } from "@shared/signIns";
@@ -339,6 +341,49 @@ describe("the core, driven with no Electron in the process", () => {
     } finally {
       batched.mockRestore();
       core.services.repos.unregister(repoId);
+    }
+  });
+
+  // Intent: INF-16926, a bug being fixed: Activity's line for the captain's press in the
+  // Batches panel named the panel in English in every language ("Kapitän, im Panel Batches ·").
+  // The line keeps the panel's title as a fact, so the window and the phone that read the saved
+  // line name the panel in their own language, and its English stays as it was.
+  it("saves a Batches panel press as a line naming the panel in its reader's language", async () => {
+    const created = await core.services.repos.setup({ kind: "init", name: "batched-words" });
+    const repoId = created.repo.id;
+    await core.dispatch("inf:settings:runbooks:set", ["batches", true]);
+    try {
+      // Batched as the captain batches a project on GitHub: its address there, then the delivery.
+      core.services.repos.configure(repoId, {
+        origin: "https://github.com/harbor-labs/batched-words.git",
+        delivery: "queue-pr",
+      });
+      expect(
+        await core.dispatch("inf:plugins:settings:change", [
+          "batches-panel",
+          "project-batch-control",
+          { repoId, control: "pause" },
+        ]),
+      ).toEqual({ ok: true });
+      const english = "Captain, in the Batches panel · paused new batches of batched-words";
+      const line = (await core.dispatch("inf:feed:recent", [])).find(
+        (each) => each.text === english,
+      );
+      if (!line) throw new Error("Activity has no line for the Batches panel's Pause");
+      // The German the fixture reads in names the panel otherwise than English does.
+      expect(inLanguage("de", m.panelTitleBatches)).not.toBe("Batches");
+      expect(inLanguage("de", () => wordedLine(line))).toBe(
+        inLanguage("de", () =>
+          m.feedCaptainSetInPanel({
+            panel: m.panelTitleBatches(),
+            text: "paused new batches of batched-words",
+          }),
+        ),
+      );
+    } finally {
+      // The runbook stays on while a project still batches, so the project goes first.
+      core.services.repos.unregister(repoId);
+      await core.dispatch("inf:settings:runbooks:set", ["batches", false]);
     }
   });
 
