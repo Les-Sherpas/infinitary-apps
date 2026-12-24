@@ -234,7 +234,7 @@ Draw the card with the shared card stylesheet, in this order:
    Show the number, kind and ask, why it waits (with `<span aria-hidden="true" style="color: var(--warn)">●</span>` beside the reason when odd), and the recommendation.
    Draw no other figure.
 2. Give each place one `<section class="inf-panel" style="margin-bottom: var(--space-3)">`.
-   Use the inline margin, never a `<style>` sheet, which makes the card a preview.
+   Use the inline margin, never a `<style>` sheet, which lays the card out as a preview.
    Start the panel with a heading that links the item number to GitHub and gives its plain title.
    Then give the paragraphs `The outside request (#N): …` from the ask's brief or the digest, in the crew's own words ("The outside request first"); `What is odd: …` when the ask says what is odd; and the recommendation with its reason.
 3. Ask one required question per panel.

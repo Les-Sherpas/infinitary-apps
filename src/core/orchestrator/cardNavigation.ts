@@ -7,7 +7,7 @@ import {
 import {
   type Card,
   type CardRevisionLinks,
-  isPreviewBody,
+  isPlayableBody,
   REVISION_TARGETS_MAX,
   type RevisionTarget,
 } from "@shared/cards";
@@ -64,7 +64,7 @@ export function revisionPlaces(
   const bodyChanged =
     normalizedCardMarkup(previous.body, mediaOf(previous, identities)) !==
     normalizedCardMarkup(next.body, mediaOf(next, identities));
-  if (bodyChanged && isPreviewBody(next.body)) places.push({ kind: "preview" });
+  if (bodyChanged && isPlayableBody(next.body)) places.push({ kind: "preview" });
   else if (
     (added.length > 0 || changedHeadings.length > 0) &&
     (before.length > REVISION_TARGETS_MAX ||
@@ -182,7 +182,7 @@ export function resolveRevisionTargets(
   const parsed = versions.map((v) => parts(v, identities));
   return targets.flatMap((target) => {
     if (target.region !== "body") {
-      if (target.region === "preview" && !isPreviewBody(versions.at(-1)?.body ?? "")) return [];
+      if (target.region === "preview" && !isPlayableBody(versions.at(-1)?.body ?? "")) return [];
       return target.region === "buttons" && !versions.at(-1)?.actions.length ? [] : [target];
     }
     const original = parsed[0]?.find((p) => p.start === target.start);
