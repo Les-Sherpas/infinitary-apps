@@ -1,10 +1,13 @@
 import { join } from "node:path";
 import type { Card, CardAnswer } from "@shared/cards";
+import { WINDOW_SEARCH_ORDER } from "@shared/reviewWindow";
 import Database from "better-sqlite3";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { mulberry32, pick } from "../../../tests/helpers/generatedCalls";
 import { bundleRecordProcess } from "../../../tests/helpers/recordProcessBundle";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { shapeAppToolAnswer } from "../axi/appToolAnswers";
+import { TASK_AXI_COMMAND } from "../axi/appToolRegistry";
 import { CardService } from "../orchestrator/cardService";
 import { holdsReaderData, withoutReaderMarks } from "../orchestrator/readerData";
 import {
@@ -83,7 +86,7 @@ function world() {
       reach,
     ),
   );
-  return { db, path, tasks, cardStore, cards, tool, reach, timeline, reader };
+  return { db, path, tasks, cardStore, cards, tool, reach, timeline, reader, now };
 }
 
 type World = ReturnType<typeof world>;
@@ -199,6 +202,45 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
         expect(row.match?.ref, row.key).toBeTruthy();
         expect(row.match?.snippet?.toLowerCase(), row.key).toContain("parquet");
       }
+    } finally {
+      w.db.close();
+    }
+  });
+
+  it("keeps a review window's bounds on its word finds, and its heading names the search's order", async () => {
+    // Review INF-16749 at 57a55f21dc: a text search inside a window carries
+    // the window to the ranked word tier, whose failure only falls back to
+    // title and goal finds, so a dropped bound would list work from outside.
+    const w = world();
+    try {
+      const reported = (id: string, title: string) => {
+        seedTask(w.tasks, { id, title, status: "running" });
+        w.tasks.turns.recordReport(id, {
+          text: "Wrote the archive as parquet files",
+          summary: "Done",
+        });
+      };
+      for (let index = 0; index < 3; index++) reported(`before-${index}`, `Archive step ${index}`);
+      const since = w.now();
+      seedTask(w.tasks, { id: "titled", title: "Parquet export", status: "running" });
+      for (let index = 0; index < 3; index++) reported(`inside-${index}`, `Backup step ${index}`);
+      const keyOf = new Map(w.tasks.list().map((record) => [record.id, record.key]));
+
+      const text = (await w.tool.run({ text: "parquet", since: new Date(since).toISOString() }))
+        .text;
+      expect(text.slice(0, text.indexOf("\n"))).toContain(`, ${WINDOW_SEARCH_ORDER}:`);
+      // The command's answer reads the page by that heading, as the shell shows it.
+      const shaped = shapeAppToolAnswer(TASK_AXI_COMMAND, "tasks", "tasks", {}, text).data as {
+        window?: unknown;
+        tasks: ListedRow[];
+      };
+      expect(shaped.window).toBeDefined();
+      const rows = shaped.tasks;
+      expect(rows[0]?.key).toBe(keyOf.get("titled"));
+      expect(new Set(rows.slice(1).map((row) => row.key))).toEqual(
+        new Set(["inside-0", "inside-1", "inside-2"].map((id) => keyOf.get(id))),
+      );
+      for (const row of rows.slice(1)) expect(row.match?.in, row.key).toBe("report");
     } finally {
       w.db.close();
     }

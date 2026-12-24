@@ -1,4 +1,5 @@
 import { type ForgeCheckState, isRedCheckState } from "@shared/checkSnapshot";
+import { WINDOW_SEARCH_ORDER } from "@shared/reviewWindow";
 import { decode, encode } from "@toon-format/toon";
 
 /**
@@ -463,8 +464,9 @@ function shapeTasksAnswer(
 }
 
 // A review window's page (`renderWindowTasks`, `renderConversationWindow`).
-const WINDOW_TASKS_HEADING =
-  /^(\d+) tasks? updated from (\S+) to (\S+)(?:, rows (\d+) to (\d+))?, newest first:\n/;
+const WINDOW_TASKS_HEADING = new RegExp(
+  `^(\\d+) tasks? updated from (\\S+) to (\\S+)(?:, rows (\\d+) to (\\d+))?, (?:newest first|${WINDOW_SEARCH_ORDER}):\\n`,
+);
 const WINDOW_ROUNDS_HEADING =
   /^Your messages, presses and card lines from (\S+) to (\S+), newest first:\n/;
 

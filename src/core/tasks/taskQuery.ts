@@ -100,9 +100,11 @@ export type TaskQueryInput = {
   tag?: string;
   /**
    * A review window (docs/axi-commands.md, "Reading a review window"): only
-   * tasks updated from `since` to `until`, newest first, each row carrying
-   * its decisions, rule and token use inside the window (`taskWindow.ts`),
-   * and a list's first page the window's summary. Milliseconds.
+   * tasks updated from `since` to `until`, newest first (with `text`, a
+   * typed key first, then title and goal finds newest first, then word finds
+   * by rank), each row carrying its decisions, rule and token use inside the
+   * window (`taskWindow.ts`), and a list's first page the window's summary.
+   * Milliseconds.
    */
   since?: number;
   until?: number;

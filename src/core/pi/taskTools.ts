@@ -1475,13 +1475,14 @@ function windowParams(params: {
  * as fit (`packWindowPage`), and a More line naming the rest's `next`.
  */
 async function windowListPage(
-  cut: { id: string; order: string[] },
+  cut: { id: string; order: string[]; filters: { text?: string } },
   skip: number,
   read: number,
   rows: readonly TaskQueryRow[],
   window: ReviewWindow,
   summary?: TaskWindowSummary,
 ): Promise<string> {
+  const searched = Boolean(cut.filters.text?.trim());
   // The next page starts past the cut ids this page consumed, not past as
   // many ids as it shows: a task gone since the cut was taken shows no row,
   // and counting rows would show the row after it twice.
@@ -1493,6 +1494,7 @@ async function windowListPage(
     const after = consumed(count);
     return renderWindowTasks({
       window,
+      ...(searched ? { searched } : {}),
       total: cut.order.length,
       from: skip,
       rows: shown,
