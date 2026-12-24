@@ -27,6 +27,7 @@ import type { BriefPart, SpawnIntent } from "../orchestrator/intentBrief";
 import { isHostRaisedShape } from "../storage/changeStore";
 import type { AppDatabase } from "../storage/db";
 import { withPresentationReads } from "../storage/presentationReads";
+import type { HeldRecords } from "../storage/projectedRecords";
 import type { ProjectRecord, ProjectStore } from "../storage/projectStore";
 import type {
   ConcernedTaskEvent,
@@ -59,7 +60,7 @@ import {
   selectTasks,
   type TaskSelectionInput,
 } from "../storage/taskSelection";
-import { isLean } from "./boardRecords";
+import { isLean, wholeRows } from "./boardRecords";
 import { compactBrief, expandBrief, reportHash } from "./briefReceipt";
 import { admitUnderParent, type ContainerLoop, reopenHeldContainers } from "./containerParents";
 import { CrewFilings, type FileFollowupInput, type FileFollowupResult } from "./crewFilings";
@@ -442,10 +443,10 @@ export class TaskService {
   }
 
   /** One synchronous projection shares task reads, never a conversation or turn's writes. */
-  readProjection<T>(read: () => T, known: readonly TaskRecord[] = []): T {
+  readProjection<T>(read: () => T, known: readonly TaskRecord[] | HeldRecords = []): T {
     // A lean board row reads its left-out words through `get`, so serving it
     // as the record would read it back from itself (`boardRecords.ts`).
-    const whole = known.some(isLean) ? known.filter((record) => !isLean(record)) : known;
+    const whole = "get" in known ? wholeRows(known) : known.filter((record) => !isLean(record));
     const project = () => this.writer.store.readProjection(read, whole);
     const run = () => (this.options.readFacts ? this.options.readFacts(project) : project());
     if (this.writer.projection) return run();

@@ -23,6 +23,7 @@ import { ChangeStore } from "./changeStore";
 import type { AppDatabase } from "./db";
 import { indexedBy } from "./indexReadiness";
 import { KeptTaskRecords } from "./keptTaskRecords";
+import { type HeldRecords, ProjectedRecords } from "./projectedRecords";
 import { retentionHolds } from "./retentionHolds";
 import { prepared } from "./statements";
 import {
@@ -208,7 +209,7 @@ export class TaskStore {
   private readonly keptLists = new Map<string, { stamp: number; ids: string[] }>();
   private projection:
     | {
-        records: Map<string, TaskRecord | undefined>;
+        records: ProjectedRecords;
         lists: Map<string, TaskRecord[]>;
         coverage: Map<string, TaskCoverageFields | undefined>;
         /** `hostRaised` of tasks read ahead (`primeHostRaised`). */
@@ -221,10 +222,10 @@ export class TaskStore {
     | undefined;
 
   /** A synchronous derived view composes each task once, including nested readers. */
-  readProjection<T>(read: () => T, known: readonly TaskRecord[] = []): T {
+  readProjection<T>(read: () => T, known: readonly TaskRecord[] | HeldRecords = []): T {
     const outer = this.projection;
     this.projection ??= {
-      records: new Map(),
+      records: new ProjectedRecords(),
       lists: new Map(),
       coverage: new Map(),
       raised: new Map(),
@@ -233,8 +234,11 @@ export class TaskStore {
     try {
       // The board's row-cache owner already has these current records.
       // Prefer a row this projection read itself when one is present.
-      for (const record of known)
-        if (!this.projection.records.has(record.id)) this.projection.records.set(record.id, record);
+      if ("get" in known) this.projection.records.hold(known);
+      else
+        for (const record of known)
+          if (!this.projection.records.has(record.id))
+            this.projection.records.set(record.id, record);
       return read();
     } finally {
       if (!outer) this.projection = undefined;
