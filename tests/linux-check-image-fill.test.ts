@@ -1,8 +1,17 @@
 import { spawnSync } from "node:child_process";
-import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 import { expect, it } from "vitest";
 import { hostEnv } from "../src/core/hostEnv";
+import { loadYamlFile, workflowValue } from "./helpers/releaseWorkflows";
 import { scratchDir } from "./helpers/scratchDirs";
 
 // INF-16590, the captain's package_checks pick (offline-image): a fill downloads what a check installs into an image,
@@ -120,4 +129,105 @@ it("saves nothing when a download fails, so the last good image stays", () => {
   expect(
     calls.some((call) => call.startsWith("docker commit") || call.startsWith("docker save")),
   ).toBe(false);
+});
+
+// INF-17503: main's fill read alpha.257's packages after the packaging files had begun to recommend the TPM libraries,
+// and kept those images under the new files' key, so alpha run 254's Ubuntu checks, which download nothing, stopped on
+// "Unable to fetch some archives" (exit 100).
+type FillStep = { id?: string; if?: string; uses?: string; run?: string };
+const fillSteps = (
+  loadYamlFile(".github/workflows/check-images.yml") as { jobs: { linux: { steps: FillStep[] } } }
+).jobs.linux.steps;
+
+/** Runs the daily fill's fetch on main, `change` committed since the newest alpha, 0.8.21-alpha.257. */
+function dailyFill(change: { file: string; text: string }) {
+  const root = scratchDir("inf-daily-fill-");
+  const main = join(root, "main");
+  const checkout = join(root, "checkout");
+  const temp = join(root, "temp");
+  const output = join(root, "output");
+  mkdirSync(temp);
+  writeFileSync(output, "");
+  const run = (cwd: string, command: string, args: string[], env: Record<string, string> = {}) => {
+    const result = spawnSync(command, args, {
+      cwd,
+      encoding: "utf8",
+      env: { ...hostEnv(), ...env },
+      timeout: 20_000,
+    });
+    expect(result.status, result.stderr).toBe(0);
+    return result.stdout;
+  };
+  const commit = (message: string) => {
+    run(main, "git", ["add", "-A"]);
+    run(main, "git", [
+      ...["-c", "user.name=main", "-c", "user.email=main@example.com"],
+      ...["commit", "-q", "--no-verify", "-m", message],
+    ]);
+  };
+  for (const folder of ["scripts", "packaging"]) mkdirSync(join(main, folder), { recursive: true });
+  for (const file of [
+    "scripts/fetch-published-linux-packages.sh",
+    "packaging/release-source.json",
+  ]) {
+    copyFileSync(file, join(main, file));
+  }
+  writeFileSync(
+    join(main, "electron-builder.linux.yml"),
+    "deb:\n  recommends:\n    - libappindicator3-1\n",
+  );
+  run(main, "git", ["init", "-q", "-b", "main"]);
+  commit("alpha.257");
+  run(main, "git", ["tag", "v0.8.21-alpha.257"]);
+  writeFileSync(join(main, change.file), change.text);
+  commit("the change since");
+  run(root, "git", ["clone", "-q", "--no-tags", "--depth=1", `file://${main}`, checkout]);
+
+  const bin = stand(root, {
+    // The release source: its builds file, or the package it is asked to write.
+    curl: [
+      'while (($#)); do if [[ "$1" == -o ]]; then echo package > "$2"; exit; fi; shift; done',
+      `echo '{"channels":{"alpha":{"version":"0.8.21-alpha.257"}}}'`,
+    ].join("\n"),
+    // The recipe the script renders from the package.
+    node: "exit 0",
+  });
+  const step = fillSteps.find((each) => each.id === "packages");
+  run(checkout, "bash", ["-e", "-c", step?.run ?? "exit 1"], {
+    PATH: `${bin}:${hostEnv().PATH}`,
+    CHIP: "arm64",
+    RUNNER_TEMP: temp,
+    GITHUB_OUTPUT: output,
+  });
+  const outputs = Object.fromEntries(
+    readFileSync(output, "utf8")
+      .split("\n")
+      .filter(Boolean)
+      .map((line) => line.split("=")),
+  );
+  const fillStep = fillSteps.find((each) => each.uses?.endsWith("/linux-check-image"));
+  const packages = join(temp, "linux-packages");
+  return {
+    fetched: existsSync(packages) ? readdirSync(packages).sort() : [],
+    fills: Boolean(workflowValue(fillStep?.if ?? "true", { steps: { packages: { outputs } } })),
+  };
+}
+
+it("fills from the newest alpha's packages while main's packaging files are the ones it was built from", () => {
+  expect(dailyFill({ file: "README.md", text: "A change no package carries.\n" })).toEqual({
+    fetched: [
+      "infinitary-0.8.21-alpha.257-linux-aarch64.rpm",
+      "infinitary-0.8.21-alpha.257-linux-arm64.deb",
+    ],
+    fills: true,
+  });
+});
+
+it("fills no image from the newest alpha's packages once main's name another dependency", () => {
+  const text =
+    "deb:\n  recommends:\n    - libappindicator3-1\n    - libtss2-rc0t64 | libtss2-rc0\n";
+  expect(dailyFill({ file: "electron-builder.linux.yml", text })).toEqual({
+    fetched: [],
+    fills: false,
+  });
 });
