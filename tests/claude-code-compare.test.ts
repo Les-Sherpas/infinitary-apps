@@ -12,12 +12,15 @@ import type { AddressInfo } from "node:net";
 import { dirname, join } from "node:path";
 import { decode, encode } from "@toon-format/toon";
 import { describe, expect, it } from "vitest";
+import { approvalCases } from "../scripts/evals/approvalHandoff.ts";
 import { comparisonEvaluation } from "../scripts/evals/claudeCodeCompare.ts";
 import {
   plainClaudeQuery,
   plainWords,
   refusePlainAccount,
 } from "../scripts/evals/claudeCodeCompareClient.ts";
+import { readComparisonTrialFiles } from "../scripts/evals/claudeCodeCompareRecords.ts";
+import { comparedSignIn } from "../scripts/evals/claudeCodeCompareRuntime.ts";
 import {
   COMPARE_CLIENT_CHANGED,
   type ComparisonTrial,
@@ -26,6 +29,7 @@ import {
 import { drewNumberLikeId } from "../scripts/evals/firstmateSignOff.ts";
 import { startInputGate } from "../scripts/evals/inputGate.ts";
 import {
+  approvalEvaluation,
   claudeConnection,
   type Deps,
   prepareHost,
@@ -33,7 +37,9 @@ import {
   type WorkspaceHost,
 } from "../scripts/evals/runner.ts";
 import { SEAT_COMMAND_TOOL_NAME } from "../src/core/axi/seatCommands.ts";
+import { CLAUDE_CODING_SETTINGS } from "../src/core/claude/claudeSessionOptions.ts";
 import { hostEnv } from "../src/core/hostEnv.ts";
+import type { AccountCutOff, AccountRecord } from "../src/core/pi/accountRecord.ts";
 import { parseServedInput, withoutWordsMarks } from "../src/shared/servedFrame.ts";
 import { writeMockClaudeClient } from "./e2e/mockClaudeClient.ts";
 import { disposableClaudeFolder, options } from "./helpers/accountEvalRun.ts";
@@ -168,9 +174,9 @@ it("sends the project instructions and exact plain task through the native Claud
 }, 35_000);
 
 /**
- * The entries real Claude account folders hold under Claude Code 2.1.346, the crew's and a person's
- * own `~/.claude`, with account ids and personal names replaced. `refusedAt` is the path a refusal
- * names; the client's own entries have none.
+ * The entries real Claude account folders hold under Claude Code 2.1.346 and 2.1.356, the crew's and
+ * a person's own `~/.claude`, with account ids and personal names replaced. `refusedAt` is the path a
+ * refusal names; the client's own entries and what claude.ai synced have none.
  */
 type AccountEntry = { path: string; kind: "file" | "folder" | "link"; refusedAt?: string };
 const SYNCED = "synced/3f6c1e2a-8d4b-4c7e-9a15-2b7d0e6f4c81_9e2b7c4d-1a3f-4e6b-8c5d-7f0a2e9b3d16";
@@ -192,7 +198,8 @@ const ACCOUNT_ENTRIES: AccountEntry[] = [
   { path: "settings.json", kind: "file", refusedAt: "settings.json" },
   { path: "settings.local.json", kind: "file", refusedAt: "settings.local.json" },
   { path: "agents/reviewer.md", kind: "file", refusedAt: "agents" },
-  { path: `skills/${SYNCED}/release-notes/SKILL.md`, kind: "file", refusedAt: "skills" },
+  { path: `skills/${SYNCED}/release-notes/SKILL.md`, kind: "file" },
+  { path: "skills/release-notes/SKILL.md", kind: "file", refusedAt: "skills/release-notes" },
   { path: "commands/ship.md", kind: "file", refusedAt: "commands" },
   {
     path: "plugins/installed_plugins.json",
@@ -220,7 +227,7 @@ const ACCOUNT_ENTRIES: AccountEntry[] = [
     kind: "folder",
     refusedAt: "plugins/data",
   },
-  { path: `plugins/${SYNCED}/.marketplaces.json`, kind: "file", refusedAt: "plugins/synced" },
+  { path: `plugins/${SYNCED}/.marketplaces.json`, kind: "file" },
   {
     path: "plugins/store/code-review_claude-plugins-official-201e43768f31.json",
     kind: "file",
@@ -233,8 +240,10 @@ const ACCOUNT_ENTRIES: AccountEntry[] = [
   },
 ];
 
+const SYNCED_ENTRIES = ACCOUNT_ENTRIES.filter(({ path }) => path.includes(`/${SYNCED}/`));
+
 function accountFolder(at: string, entries: AccountEntry[]): void {
-  mkdirSync(at);
+  mkdirSync(at, { recursive: true });
   for (const { path, kind } of entries) {
     const full = join(at, path);
     if (kind === "folder") {
@@ -248,10 +257,10 @@ function accountFolder(at: string, entries: AccountEntry[]): void {
 }
 
 // A live comparison runs in the Claude crewmate's own account folder, where the client keeps its plugin
-// catalog and its AGENTS.md loader's record by itself; the plain side still refuses everything the
-// client would load as the person's own. Bounded check: every layout of up to three of these entries,
-// alone and beside every one of the client's own.
-it("passes an account folder holding only the client's own entries and refuses every personal one", () => {
+// catalog, its AGENTS.md loader's record and what claude.ai syncs (INF-17490) by itself; the plain
+// side still refuses everything the client would load as the person's own. Bounded check: every
+// layout of up to three of these entries, alone and beside every one of the client's own.
+it("passes an account folder holding only the client's own and synced entries and refuses every personal one", () => {
   const root = scratchDir("plain-account-");
   const own = ACCOUNT_ENTRIES.filter(({ refusedAt }) => !refusedAt);
   const picks: number[][] = [[]];
@@ -283,7 +292,140 @@ it("passes an account folder holding only the client's own entries and refuses e
       ).toEqual({ refused: refused.length > 0, named: refused.length > 0 });
     }
   }
-  expect(index).toBe(2 * (1 + 25 + 300 + 2300));
+  expect(index).toBe(2 * (1 + 26 + 325 + 2600));
+});
+
+// INF-17490: only what the client itself keeps in these folders passes; a link or a file in a
+// folder's place may lead to the person's own.
+it("refuses a link or a file in place of an account folder the plain side accepts", () => {
+  const root = scratchDir("plain-account-place-");
+  for (const name of ["skills", "skills/synced", "plugins", "plugins/synced", "plugins/store"])
+    for (const kind of ["link", "file"] as const) {
+      const folder = join(root, `${name.replace("/", "-")}-${kind}`);
+      const elsewhere = join(root, "empty");
+      mkdirSync(elsewhere, { recursive: true });
+      const path = join(folder, name);
+      mkdirSync(dirname(path), { recursive: true });
+      if (kind === "link") symlinkSync(elsewhere, path);
+      else writeFileSync(path, "");
+      expect(() => refusePlainAccount(folder), `${name} as a ${kind}`).toThrow(`found ${path},`);
+    }
+});
+
+const NAMED_ROW: AccountRecord = {
+  id: "acct_4d1f09c2",
+  providerId: "anthropic-claude",
+  kind: "subscription_oauth",
+  label: "Work subscription",
+  enabled: true,
+  createdAt: 1797900000000,
+  login: "5b0c9e7712ad43f8",
+};
+const OTHER_ROW: AccountRecord = {
+  ...NAMED_ROW,
+  id: "acct_9a77be31",
+  label: "Spare subscription",
+  createdAt: 1797910000000,
+  login: "c1d2f3e4a5b60718",
+};
+const SPENT: AccountCutOff = {
+  class: "no_headroom",
+  since: 1798000000000,
+  resetsAt: 1798100000000,
+  stamp: { login: "5b0c9e7712ad43f8", client: "2.1.356" },
+};
+/** Another value of each field an account's row can hold, and whether it makes another sign-in. */
+const ROW_CHANGES: {
+  [Field in keyof Required<AccountRecord>]: {
+    to: NonNullable<AccountRecord[Field]>;
+    signIn: boolean;
+  };
+} = {
+  id: { to: "acct_00c4d5e6", signIn: true },
+  providerId: { to: "openai-codex", signIn: true },
+  kind: { to: "api_key", signIn: true },
+  enabled: { to: false, signIn: true },
+  createdAt: { to: 1798050000000, signIn: true },
+  login: { to: "77aa88bb99cc00dd", signIn: true },
+  label: { to: "Renamed subscription", signIn: false },
+  lastConnectedAt: { to: 1798050000000, signIn: false },
+  lastSelectedAt: { to: 1798050000000, signIn: false },
+  cutOff: { to: SPENT, signIn: false },
+  modelHolds: {
+    to: { "claude-opus-5-5": { since: 1798000000000, resetsAt: 1798100000000 } },
+    signIn: false,
+  },
+  keepGoingOnCredits: { to: true, signIn: false },
+  useSavedResets: { to: true, signIn: false },
+  useOn: { to: ["infinitary"], signIn: false },
+  goesByAnswers: { to: true, signIn: false },
+  savedResetAttempt: { to: { key: "b1f7c3d2" }, signIn: false },
+  quotaWait: { to: { until: 1798050000000, login: "5b0c9e7712ad43f8" }, signIn: false },
+  allowanceReader: { to: "usage --percent-left", signIn: false },
+  budget: { to: { usd: 40, period: "week" }, signIn: false },
+};
+
+// INF-17490: a paired run is voided only by a change to its own account's sign-in, never by another
+// account's row or by the marks the running app keeps on either. Bounded check: every combination of
+// up to three of these changes to a registry of two accounts.
+it("reads the same sign-in until the compared account's own sign-in changes", () => {
+  type Draft = { own?: AccountRecord; other?: AccountRecord; added?: AccountRecord; pin?: string };
+  type Change = { name: string; voids: boolean; apply: (draft: Draft) => void };
+  const rowChanges = (which: "own" | "other"): Change[] => [
+    ...Object.entries(ROW_CHANGES).map(([field, { to, signIn }]) => ({
+      name: `${which} ${field}`,
+      voids: which === "own" && signIn,
+      apply: (draft: Draft) => {
+        const row = draft[which];
+        if (row) draft[which] = { ...row, [field]: to };
+      },
+    })),
+    {
+      name: `${which} row removed`,
+      voids: which === "own",
+      apply: (draft) => {
+        delete draft[which];
+      },
+    },
+  ];
+  const changes: Change[] = [
+    ...rowChanges("own"),
+    ...rowChanges("other"),
+    {
+      name: "third account connected",
+      voids: false,
+      apply: (draft) => {
+        draft.added = { ...OTHER_ROW, id: "acct_e5f60718", login: "0011223344556677" };
+      },
+    },
+    {
+      name: "account pinned",
+      voids: false,
+      apply: (draft) => {
+        draft.pin = OTHER_ROW.id;
+      },
+    },
+  ];
+  const reading = (picked: Change[]) => {
+    const draft: Draft = { own: NAMED_ROW, other: OTHER_ROW };
+    for (const { apply } of picked) apply(draft);
+    const accounts = [draft.added, draft.other, draft.own].filter((row) => row !== undefined);
+    const pins = draft.pin ? { "anthropic-claude": draft.pin } : {};
+    return comparedSignIn(JSON.stringify({ version: 1, pins, accounts }, null, 2), NAMED_ROW.id);
+  };
+  const before = reading([]);
+  let combinations = 0;
+  const check = (picked: Change[], from: number) => {
+    combinations++;
+    expect(reading(picked) !== before, picked.map(({ name }) => name).join(", ")).toBe(
+      picked.some(({ voids }) => voids),
+    );
+    if (picked.length < 3)
+      for (let next = from; next < changes.length; next++)
+        check([...picked, changes[next]!], next + 1);
+  };
+  check([], 0);
+  expect(combinations).toBe(1 + 42 + 861 + 11480);
 });
 
 // Claude Code 2.1.346 loads each of these from any folder above the working copy (the AGENTS.md ones
@@ -408,8 +550,8 @@ const NAMED_VERSION = "2.1.356";
 
 /**
  * The client a comparison's manifest names, at `path`: it answers `--version` with `version` itself
- * and, for each session it starts, adds the advisor switch its environment carried to `sessions`
- * before running `client`.
+ * and, for each session it starts, adds the advisor switch its environment carried and the settings
+ * it was handed to `sessions`, a tab between them, before running `client`.
  */
 function writeNamedClient(path: string, version: string, client: string, sessions: string): string {
   const quoted = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
@@ -418,12 +560,23 @@ function writeNamedClient(path: string, version: string, client: string, session
     path,
     `#!/bin/sh
 if [ "$1" = "--version" ]; then printf '%s (Claude Code)\\n' ${quoted(version)}; exit 0; fi
-case " $* " in *" --input-format "*) printf '%s\\n' "\${CLAUDE_CODE_DISABLE_ADVISOR_TOOL-unset}" >> ${quoted(sessions)} ;; esac
+case " $* " in *" --input-format "*)
+  settings=null; before=
+  for each; do [ "$before" = "--settings" ] && settings=$each; before=$each; done
+  printf '%s\\t%s\\n' "\${CLAUDE_CODE_DISABLE_ADVISOR_TOOL-unset}" "$settings" >> ${quoted(sessions)} ;;
+esac
 exec ${quoted(client)} "$@"
 `,
     { mode: 0o755 },
   );
   return path;
+}
+
+/** Rewrite the disposable profile's account registry, as the running app does while a pair runs. */
+function rewriteRegistry(root: string, change: (accounts: AccountRecord[]) => AccountRecord[]) {
+  const path = join(root, "profile", "accounts", "registry.json");
+  const registry = JSON.parse(readFileSync(path, "utf8")) as { accounts: AccountRecord[] };
+  writeFileSync(path, JSON.stringify({ ...registry, accounts: change(registry.accounts) }));
 }
 
 /**
@@ -616,7 +769,6 @@ async function runBoxedPair(
       clientBase: () => ({ HOME: home, PATH: process.env.PATH }),
       crewClient: () => true,
       crewFolder: disposableClaudeFolder(root),
-      registryHash: () => "disposable-registry",
       scratch: () => scratchDir("boxed-pair-seat-"),
       factory: async (
         ...[role, , clock, folder, phase]: Parameters<NonNullable<Deps["factory"]>>
@@ -671,7 +823,13 @@ async function runBoxedPair(
       shell: result.shell?.slice(-1600),
     }));
     const started = existsSync(sessions)
-      ? readFileSync(sessions, "utf8").split("\n").filter(Boolean)
+      ? readFileSync(sessions, "utf8")
+          .split("\n")
+          .filter(Boolean)
+          .map((line) => {
+            const [advisorOff, settings] = line.split("\t");
+            return { advisorOff, settings: JSON.parse(settings ?? "null") };
+          })
       : [];
     const sheet = JSON.parse(readFileSync(join(opts.out, "run-sheet.json"), "utf8"));
     const usage = JSON.parse(readFileSync(join(opts.out, "usage.json"), "utf8"));
@@ -684,8 +842,19 @@ async function runBoxedPair(
 
 // The approved comparison ends with grading committed candidates, not a model's account of its work.
 it("runs one boxed pair through the run sheet, committed grading and the scorer CLI", async () => {
+  const root = scratchDir("boxed-pair-");
+  // INF-17490: the account's folder holds what claude.ai synced there, and while the pair runs the
+  // app marks another account spent and this one last picked. Neither stops nor voids the pair.
+  accountFolder(disposableClaudeFolder(root), SYNCED_ENTRIES);
   const { named, score, seatResults, diagnostics, opened, started, sheet } = await runBoxedPair(
-    scratchDir("boxed-pair-"),
+    root,
+    (seat) => {
+      if (seat === "infinitary")
+        rewriteRegistry(root, (accounts) => [
+          ...accounts.map((row) => ({ ...row, lastSelectedAt: 1798050000000 })),
+          { ...OTHER_ROW, cutOff: SPENT },
+        ]);
+    },
   );
   expect(score, JSON.stringify(diagnostics)).toMatchObject({
     verdict: "inconclusive",
@@ -715,11 +884,55 @@ it("runs one boxed pair through the run sheet, committed grading and the scorer 
     /git commit -qm [^\n]*Clarify journey testing/,
   );
   // INF-16662: every seat runs the manifest's client, with Claude Code's advisor tool off, and the
-  // sheet names that client.
+  // sheet names that client. INF-17490: every seat also runs with claude.ai syncing off, which leaves
+  // an Infinitary seat's own settings standing.
   expect(opened).toEqual(["firstmate", "infinitary", "plain"]);
-  expect(started).toEqual(["1", "1", "1"]);
+  const syncOff = { syncClaudeAiSkills: false, syncClaudeAiPlugins: false };
+  expect(started.map(({ advisorOff }) => advisorOff)).toEqual(["1", "1", "1"]);
+  expect(started.map(({ settings }) => settings)).toEqual([
+    expect.objectContaining(syncOff),
+    expect.objectContaining({ ...syncOff, ...CLAUDE_CODING_SETTINGS }),
+    syncOff,
+  ]);
   expect(sheet.comparison).toMatchObject({ clientExecutable: named, clientVersion: NAMED_VERSION });
 }, 120_000);
+
+// INF-17490: the pair's own account signing in elsewhere while it runs still voids it.
+it("voids a boxed pair whose own account changes its sign-in while it runs", async () => {
+  const root = scratchDir("boxed-pair-sign-in-");
+  await expect(
+    runBoxedPair(root, (seat) => {
+      if (seat === "plain")
+        rewriteRegistry(root, (accounts) =>
+          accounts.map((row) => ({ ...row, login: "77aa88bb99cc00dd" })),
+        );
+    }),
+  ).rejects.toThrow("Account registry changed during evaluation");
+  expect(() => readComparisonTrialFiles(join(root, "out"))).toThrow(
+    "The comparison has no intact budget and account record",
+  );
+}, 120_000);
+
+// INF-17490: only a paired run reads its own account's sign-in alone; every other evaluation is still
+// voided by any change to the registry.
+it("voids an evaluation that is not paired when another account's row changes while it runs", async () => {
+  const root = scratchDir("unpaired-registry-");
+  const opts = options(root, "claude");
+  const deps = {
+    module: { ...approvalEvaluation, cases: approvalCases.slice(0, 1) },
+    scratch: () => scratchDir("unpaired-registry-case-"),
+    crewClient: () => true,
+    crewFolder: disposableClaudeFolder(root),
+    factory: async () => {
+      rewriteRegistry(root, (accounts) => [...accounts, { ...OTHER_ROW, cutOff: SPENT }]);
+      throw new Error("No client opens in this check");
+    },
+  };
+  const { sheetHash } = await runEvaluation(opts, deps);
+  await expect(
+    runEvaluation({ ...opts, live: true, claudeCrewTurn: true, approvedHash: sheetHash }, deps),
+  ).rejects.toThrow("Account registry changed during evaluation");
+});
 
 // INF-16662: the client updates itself during a run, and a seat on another version is not the same client.
 it("opens no seat once the named client reports another version, and the pair reads interrupted", async () => {
