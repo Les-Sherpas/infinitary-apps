@@ -30,10 +30,10 @@ import { declareMergeRepair } from "./mergeAuthorization";
  * the batch it sat on was combined again (INF-17016: a rebuild of a change
  * approved on a held batch's early run was read from the default branch and
  * counted the batch's 703 paths). Any other work under the approved head goes
- * in with it, so its paths count as the approved version's own. While
- * the batch is open, a version that carried the change itself is not that base
- * even once the change left the batch, since its own files are already in it
- * (the independent review of INF-17016).
+ * in with it, so its paths count as the approved version's own. While the batch
+ * is open, a version that carried the change itself is not that base even once
+ * the change left the batch, since its own files are already in it (the
+ * independent review of INF-17016).
  *
  * A bounded check: every approved base below, by every new base, by every
  * repair, by every set of declared paths from the seven a case can touch, runs
