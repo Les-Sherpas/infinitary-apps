@@ -97,10 +97,10 @@ Its bare invocation goes to the native Bash wrapper too, which prints the task's
 Its `run --processors <number> --memory-mib <number> -- <program> [arguments]` path dispatches to the native Bash wrapper before the generic request path, so the program retains the caller's streams and environment.
 The wrapper's `claim` requests carry only its process identity, demand and optional outer hold.
 A claim timeout does not end the wrapper's group or discard its queue position.
-The common launcher also distinguishes a claim's transport timeout (`CLAIM_UNAVAILABLE`) and its lost connection (`CLAIM_UNREACHED`: curl's exits 7, 18, 52, 55 and 56) from a channel refusal; only that idempotent operation may repeat before launch after its answer was lost.
+The common launcher also distinguishes a claim's transport timeout (`CLAIM_UNAVAILABLE`) and its lost connection (`CLAIM_UNREACHED`: curl's exits 7, 18, 52, 55 and 56) from a channel refusal; before launch, only that idempotent operation may repeat after its answer was lost.
 The wrapper bounds how many lost connections in a row it waits through ([Declared heavy runs](heavy-runs.md), "Asking and running").
 The host may still finish a timed-out claim, so recovery always asks with the same identity and requires a fresh admission reply before executing the program.
-A separate `receipt` operation records the exact living payload identity after launch; only that receipt can repeat after launch through `RECEIPT_UNAVAILABLE`.
+A separate `receipt` operation records the exact living payload identity after launch; only that receipt can repeat after launch, through `RECEIPT_UNAVAILABLE` and, after a lost connection, `RECEIPT_UNREACHED`.
 The native supervisor keeps the payload in the same group, preserves its streams and signal behavior, and cancels receipt pursuit when it finishes.
 Once a started run's program ends, the wrapper's `peak --caller <pid>` request names the run by its recorded caller, the outer wrapper itself, and prints the measured peak beside the declaration as its last line ([Declared heavy runs](heavy-runs.md), "Asking and running").
 Claim and receipt polling clear the shell cap and shell ID and use separate stable operation identities, never another operation's kept answer.

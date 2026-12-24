@@ -3,6 +3,13 @@
 # the task channel: the admitted group execs the caller's original argv here.
 # Bash's job-control group works without a terminal on macOS and Linux.
 
+# Requests in a row whose connection was lost, and how many end the asking, a
+# waiting run's claims and a started run's receipt alike: about five minutes at
+# the app's two-second cadence. Counted in requests rather than by the clock, so
+# a computer's sleep never passes for the app staying away.
+lost=0
+lostLimit=150
+
 # The receipt worker never creates the payload. Its supervisor cancels it when
 # that payload finishes, including a pending request or cadence wait.
 if [ "${1:-}" = _receipt ]; then
@@ -52,7 +59,16 @@ if [ "${1:-}" = _receipt ]; then
     while IFS=' ' read -r key value; do
       case $key in code:) failure=$value ;; retrySeconds:) delay=$value ;; esac
     done < "$answerFile"
-    [ "$failure" = RECEIPT_UNAVAILABLE ] || exit 0
+    case $failure in
+      RECEIPT_UNAVAILABLE) lost=0 ;;
+      RECEIPT_UNREACHED)
+        lost=$((lost + 1))
+        [ "$lost" -lt "$lostLimit" ] || exit 0
+        # A lost connection fails at once and brings no cadence; two seconds is the app's own.
+        delay=2
+        ;;
+      *) exit 0 ;;
+    esac
     if [ -n "$delay" ]; then
       case $delay in *[!0-9]*|0) exit 0 ;; esac
       request=starting
@@ -341,11 +357,6 @@ if [ -r "/proc/$$/winpid" ]; then
 fi
 last=
 retryDelay=
-# Claims in a row whose connection was lost, and how many end the run: about
-# five minutes at the app's two-second cadence. Counted in claims rather than
-# by the clock, so a computer's sleep never passes for the app staying away.
-lost=0
-lostLimit=150
 # Set once the app answered that the run waits, or a claim timed out: the
 # crewmate was told, so its start is told too, and a lost connection may ask again.
 queued=

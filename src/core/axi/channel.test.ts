@@ -432,8 +432,9 @@ describe("the task channel and the infinitary-browser-axi launcher", () => {
 
   // INF-17304: a refused, reset or cut connection (curl's exits 7, 18, 52, 55 and 56) got a
   // claim no whole answer, so it may ask again; a key file that went (exit 26) is a refusal,
-  // and no other command may repeat.
-  it("marks a lost connection recoverable only for native load claims", async () => {
+  // and no other command may repeat. INF-17308: a started run's receipt may ask again too, under
+  // its own code.
+  it("marks a lost connection recoverable only for native load claims and receipts", async () => {
     const dir = scratchDir("infinitary-axi-transport-lost-");
     const curl = join(dir, "curl");
     // A reply cut off after its first words, as a claim the app had already admitted.
@@ -451,14 +452,29 @@ describe("the task channel and the infinitary-browser-axi launcher", () => {
     const channel = await openChannel();
     const lost = { ...channel.grant("transport", { browser: standIn("Sign up") }), path: [dir] };
     const claim = ["claim", "--pid", "1", "--processors", "2", "--memory-mib", "2048"];
-    const codes: Record<string, unknown> = {};
-    for (const exit of ["7", "18", "52", "55", "56", "26"]) {
-      const answer = await shell(lost, claim, { LOST: exit }, "infinitary-load-axi");
-      expect(answer.exitCode).toBe(1);
-      expect(answer.stdout).not.toContain("state: running");
-      codes[exit] = (decode(answer.stdout) as { code: unknown }).code;
-    }
-    expect(codes).toEqual({
+    const receipt = ["receipt", "--hold", "saved-hold", "--pid", "1", "--payload", "118"].concat([
+      "--started",
+      "utc:Tue Oct 27 11:03:36 2026",
+    ]);
+    const codesOf = async (operation: string[]) => {
+      const codes: Record<string, unknown> = {};
+      for (const exit of ["7", "18", "52", "55", "56", "26"]) {
+        const answer = await shell(lost, operation, { LOST: exit }, "infinitary-load-axi");
+        expect(answer.exitCode).toBe(1);
+        expect(answer.stdout).not.toContain("state: running");
+        codes[exit] = (decode(answer.stdout) as { code: unknown }).code;
+      }
+      return codes;
+    };
+    expect(await codesOf(receipt)).toEqual({
+      "7": "RECEIPT_UNREACHED",
+      "18": "RECEIPT_UNREACHED",
+      "52": "RECEIPT_UNREACHED",
+      "55": "RECEIPT_UNREACHED",
+      "56": "RECEIPT_UNREACHED",
+      "26": "NO_CHANNEL",
+    });
+    expect(await codesOf(claim)).toEqual({
       "7": "CLAIM_UNREACHED",
       "18": "CLAIM_UNREACHED",
       "52": "CLAIM_UNREACHED",
