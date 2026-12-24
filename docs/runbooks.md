@@ -37,7 +37,27 @@ Enabled first-mate sections are guides the first mate reads when their moment co
 What goes through the appended-instructions door at each idle boundary, with `instructions_sha` over its exact text, is the guide index: one line per enabled runbook with a first-mate section, naming it by its id and name and saying its moment, the manifest's `firstmateWhen`, or its description when it has none.
 The first mate reads a guide whole with `app_state`'s named read `firstmate.guide` by the runbook's id or name (`Runbooks.firstmateGuide`), as it reads its own guides (`docs/orchestrator-contract.md`, "Guides read when their moment comes"); an off runbook's guide is refused, naming the guides that are on.
 A read of a built-in's id answers the on copy that replaces it while the built-in is off, and the copy's index line says so; with both on, the read answers the built-in and the copy's line names only the copy.
-The index lists them in list order - the shared `BUILTIN_RUNBOOK_ORDER` (Common workflows, Delivery judgment, Testing rules, Rigor levels, Commit and PR naming, Programs, Casual projects, Lessons, Batched pull requests, Pull request comments, Outside work items, Heartbeat, Self-improvement, Computer cleanup, Moving secrets in, Moving from kunchenguid/firstmate, Feedback, Advanced architecture, Formal verification), then added and personal ones - and a guide names the runbook that holds a rule it relies on, never a place above or below it.
+The index lists them in list order - the shared `BUILTIN_RUNBOOK_ORDER` (Common workflows,
+Delivery judgment,
+Testing rules,
+Rigor levels,
+Commit and PR naming,
+Programs,
+Casual projects,
+Lessons,
+Batched pull requests,
+Pull request comments,
+Outside work items,
+Heartbeat,
+Self-improvement,
+Computer cleanup,
+Moving secrets in,
+Moving from kunchenguid/firstmate,
+Feedback,
+Advanced architecture,
+Formal verification),
+then added and personal ones - and a guide names the runbook that holds a rule it relies on,
+never a place above or below it.
 Runbooks are outside the first mate's hard fixed-context budget; the model's physical context window still applies.
 A switch affects the first mate's next idle boundary and newly opened crew conversations, not a prompt already running.
 No procedure is refused for exceeding the core budget.
@@ -266,10 +286,28 @@ It brings its heartbeat rule from `rules/heartbeat.json` and `rules/heartbeat.md
 Its first-mate guide holds every judgment about a beat: what to do with each changed or due cause, the one heartbeat card, and the Found line that ends each beat, with no tool call after the guide's read when no cause needs inspection.
 Self-improvement starts off (`startsOff`) and is one switch for the whole app; the app holds no fact about reviews, and every judgment sits in its guide and skills.
 It brings two rules ("Rules a runbook brings"): Plan Self-improvement (`rules/plan.json`, once, at once) and a weekly crew review (`rules/crew-review.json`, Mondays at 6:00 AM).
-Its first-mate guide holds the planning card, which lists each project whose work ships code with a development review (daily for a busy project, otherwise weekly, with the CI workflow audit), an architecture review (weekly) and backlog upkeep, all unticked; Add these saves each pick through `schedule_prompt` with `runbook` naming it, so the rule is tied to the runbook (`docs/automation.md`, "Rules a runbook brings"), and a code project added later gets one offer.
-The guide gives each weekly review its own default weekday - crew Monday, backlog upkeep Tuesday, development Wednesday, architecture Thursday - and spreads several projects' same review across the following weekdays.
-Each run starts one read-only answer task at high intelligence with no pinned model, which reads its window through `tasks` and `conversation` (`docs/axi-commands.md`) and keeps its memory in the rule's notes (`docs/automation.md`, "A rule's notes").
-Its skills `crew-review`, `development-review`, `architecture-review` and `backlog-upkeep` each state one review's outcome and what it reads, including the app's user guide in the Infinitary source; `review-card` holds the shape every review's one decision card shares.
+Its first-mate guide holds the planning card,
+which lists each project whose work ships code with a development review (daily for a busy project,
+otherwise weekly,
+with the CI workflow audit),
+an architecture review (weekly) and backlog upkeep,
+all unticked;
+Add these saves each pick through `schedule_prompt` with `runbook` naming it,
+so the rule is tied to the runbook (`docs/automation.md`,
+"Rules a runbook brings"),
+and a code project added later gets one offer.
+The guide gives each weekly review its own default weekday - crew Monday,
+backlog upkeep Tuesday,
+development Wednesday,
+architecture Thursday - and spreads several projects' same review across the following weekdays.
+Each run starts one read-only answer task at high intelligence with no pinned model,
+which reads its window through `tasks` and `conversation` (`docs/axi-commands.md`) and keeps its memory in the rule's notes (`docs/automation.md`,
+"A rule's notes").
+Its skills `crew-review`,
+`development-review`,
+`architecture-review` and `backlog-upkeep` each state one review's outcome and what it reads,
+including the app's user guide in the Infinitary source;
+`review-card` holds the shape every review's one decision card shares.
 Computer cleanup supplies the first mate’s ask-first procedure and the `computer-cleanup` skill for a look on a computer short on memory or whose heavy-run line a finished task's run blocks, after the captain agrees to use their plan’s allowance.
 It starts off (`startsOff`), so a person setting up a fresh install meets no cleanup offer.
 The update that started it off saved it on for each profile that already existed and had saved no switch for it, so a person who had it keeps it, and one who turned it off keeps it off (`computerCleanupStaysOn`, `src/core/storage/computerCleanupMigration.ts`).
