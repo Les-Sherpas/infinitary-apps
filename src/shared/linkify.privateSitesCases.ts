@@ -30,6 +30,9 @@ export const ENTRIES = [
   "studio",
 ] as const;
 
+/** Hand-edited entries shaped like an address, which must open nothing either. */
+const ADDRESS_SHAPED_ENTRIES = ["192.168.1.20", ".1.20", "10.0.0.5"] as const;
+
 export const HOSTS: readonly Host[] = [
   { host: "localhost", kind: "loopback", coveredBy: [] },
   { host: "127.0.0.1", kind: "loopback", coveredBy: [] },
@@ -99,14 +102,42 @@ export function cardOpenCasesWithExpected(
     const host = pick(HOSTS);
     const sites: string[] = ENTRIES.filter(() => next() < 0.4);
     // One in five lists holds a hand-edited entry shaped like an address, which must open nothing either.
-    if (next() < 0.2) sites.push(pick(["192.168.1.20", ".1.20", "10.0.0.5"]));
+    if (next() < 0.2) sites.push(pick(ADDRESS_SHAPED_ENTRIES));
     const address = `${scheme}://${host.host}${pick(PORTS)}${pick(PATHS)}`;
     cases.push({ address, sites, expected: expectedOpens(scheme, host, sites) });
   }
   return cases;
 }
 
-/** The cases without their answers, for a generator that writes each copy's own answer beside them. */
-export function cardOpenCases(): Array<{ address: string; sites: string[] }> {
-  return cardOpenCasesWithExpected().map(({ address, sites }) => ({ address, sites }));
+/**
+ * Every case the table holds: each scheme and host under every list made of
+ * `ENTRIES` (each subset), alone or with one address-shaped entry. The port
+ * and path never change the answer, so they cycle with the case's index.
+ */
+export function cardOpenAllCases(): CardOpenCase[] {
+  const cases: CardOpenCase[] = [];
+  const extras: ReadonlyArray<string | undefined> = [undefined, ...ADDRESS_SHAPED_ENTRIES];
+  for (const scheme of SCHEMES)
+    for (const host of HOSTS)
+      for (let subset = 0; subset < 1 << ENTRIES.length; subset++)
+        for (const extra of extras) {
+          const sites: string[] = ENTRIES.filter((_, bit) => subset & (1 << bit));
+          if (extra) sites.push(extra);
+          const n = cases.length;
+          const address = `${scheme}://${host.host}${PORTS[n % PORTS.length] ?? ""}${PATHS[n % PATHS.length] ?? ""}`;
+          cases.push({ address, sites, expected: expectedOpens(scheme, host, sites) });
+        }
+  return cases;
+}
+
+/** The size of `cardOpenAllCases`: schemes x hosts x every subset of the entries x (none or one address-shaped entry). */
+export const CARD_OPEN_ALL_CASES =
+  SCHEMES.length * HOSTS.length * (1 << ENTRIES.length) * (1 + ADDRESS_SHAPED_ENTRIES.length);
+
+/**
+ * The seeded sample the phones replay from PhoneCardOpens.generated.json, with
+ * the table's own answer: the whole table would make the fixture megabytes.
+ */
+export function cardOpenCases(): CardOpenCase[] {
+  return cardOpenCasesWithExpected();
 }

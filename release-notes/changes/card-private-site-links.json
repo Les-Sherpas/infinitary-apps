@@ -11,7 +11,7 @@
         "light": "card-private-site-links-light.webp",
         "alt": "A crewmate's card saying the preview is up, with http://macbook:8300/ underlined as a link in its body and in its thread."
       },
-      "docsSite": ["cards-and-decisions", "the-crews-browser"],
+      "docsSite": ["cards-and-decisions", "the-crews-browser", "integrations", "glossary"],
       "provenance": { "origin": "change" }
     }
   ],

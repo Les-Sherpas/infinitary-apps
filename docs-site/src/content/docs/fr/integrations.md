@@ -33,7 +33,7 @@ source:
   "#the-infinitary-command":
     "74fcf724a8802167"
   "#private-sites":
-    "2b9ff9c62d57a5ba"
+    "f5e7cd7c6d65ea6a"
   "#next":
     "505f7c24335e55d4"
 title: Intégrations
@@ -451,7 +451,7 @@ Désactivez-la, et la commande répond par un refus tandis que les notes enregis
 
 ## Sites privés {#private-sites}
 
-Le cadre **Sites privés** liste les sites du réseau de votre bureau, de votre domicile ou de votre VPN que les navigateurs des tâches peuvent ouvrir.
+Le cadre **Sites privés** liste les sites du réseau de votre bureau, de votre domicile ou de votre VPN que les navigateurs des tâches et les liens des cartes peuvent ouvrir.
 La liste s’applique sur tous vos ordinateurs.
 Appuyez sur **Site** pour en ajouter un, ou sur **Retirer** pour en enlever un.
 Votre second n’ajoute jamais un site lui-même : il vous le demande sur une carte, et seul votre **Autoriser** l’ajoute.

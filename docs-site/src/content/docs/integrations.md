@@ -414,7 +414,7 @@ Turn it off, and the command answers with an error while the saved notes stay.
 
 ## Private sites
 
-The **Private sites** box lists sites on your office, home or VPN network that task browsers may open.
+The **Private sites** box lists sites on your office, home or VPN network that task browsers and links on cards may open.
 The list applies on all your computers.
 Press **Site** to add one, or **Remove** to take one away.
 Your first mate never adds a site itself: it asks you on a card, and only your **Allow** adds it.

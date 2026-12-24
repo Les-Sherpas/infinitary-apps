@@ -6,11 +6,7 @@ import {
   OPEN_EXTERNAL_HREF_MAX,
   splitCardBodyUrls,
 } from "@shared/linkify";
-import {
-  CARD_OPEN_CASES,
-  CARD_OPEN_SEED,
-  cardOpenCasesWithExpected,
-} from "@shared/linkify.privateSitesCases";
+import { CARD_OPEN_ALL_CASES, cardOpenAllCases } from "@shared/linkify.privateSitesCases";
 import { FRAME_LINK_SCRIPT } from "@shared/plugins/frameLinkScript";
 import { describe, expect, it } from "vitest";
 import { opensFromCard } from "./openExternal";
@@ -25,10 +21,11 @@ import { opensFromCard } from "./openExternal";
  * window's gate. The phone kits replay the same cases from
  * PhoneCardOpens.generated.json (PhoneLinkedWordsTests, PhoneLinkedWordsTest).
  *
- * A property test over 400 seeded cases: each varies the scheme, the host
- * (loopback, a listed or unlisted name, a written-out address), the port, the
- * path and the list. The expected answer is read from the cases' typed host
- * table, never from the code under check.
+ * A bounded check over every case of the typed table: 4 schemes x 22 hosts
+ * (loopback, a listed or unlisted name, a written-out address) x every list
+ * made of the 6 entries, alone or with one of 3 address-shaped entries. The
+ * expected answer is read from the table, never from the code under check.
+ * The phones replay a seeded 400-case sample of the same table.
  */
 
 /** The bridge's own `opens`, `listed` and `writtenOut`, run from its spliced text with the constants the frame gives them. */
@@ -51,12 +48,12 @@ function bridgeOpens(): (address: string, sites: readonly string[]) => boolean {
     make(FRAME_LINK_HREF_MAX, LOOPBACK_HOSTS, LOCALHOST_SUFFIX, { sites: [...sites] })(address);
 }
 
-const cases = cardOpenCasesWithExpected();
+const cases = cardOpenAllCases();
 
 describe("a card opens plain http exactly to loopback, .localhost and listed names", () => {
-  it("draws the seeded cases it names, covering every kind of answer", () => {
-    expect(cases).toHaveLength(CARD_OPEN_CASES);
-    expect(CARD_OPEN_SEED).toBe(660);
+  it("holds every case of the table, covering every kind of answer", () => {
+    expect(cases).toHaveLength(CARD_OPEN_ALL_CASES);
+    expect(CARD_OPEN_ALL_CASES).toBe(4 * 22 * 64 * 4);
     const httpOpened = cases.filter(
       (c) => c.expected && c.address.toLowerCase().startsWith("http:"),
     );

@@ -33,7 +33,7 @@ source:
   "#the-infinitary-command":
     "74fcf724a8802167"
   "#private-sites":
-    "2b9ff9c62d57a5ba"
+    "f5e7cd7c6d65ea6a"
   "#next":
     "505f7c24335e55d4"
 title: Tích hợp
@@ -451,7 +451,7 @@ Khi tắt, lệnh sẽ trả về lỗi trong khi các ghi chú đã lưu vẫn 
 
 ## Trang riêng tư {#private-sites}
 
-Ô **Trang riêng tư** liệt kê các trang trên mạng văn phòng, mạng gia đình hoặc VPN của bạn mà trình duyệt của tác vụ được phép mở.
+Ô **Trang riêng tư** liệt kê các trang trên mạng văn phòng, mạng gia đình hoặc VPN của bạn mà trình duyệt của tác vụ và liên kết trên thẻ được phép mở.
 Danh sách áp dụng trên tất cả máy tính của bạn.
 Nhấn **Trang web** để thêm một trang, hoặc **Gỡ bỏ** để bỏ một trang.
 Thuyền phó không bao giờ tự thêm trang: nó hỏi bạn trên một thẻ, và chỉ **Cho phép** của bạn mới thêm trang đó.

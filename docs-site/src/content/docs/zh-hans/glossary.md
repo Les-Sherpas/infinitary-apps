@@ -89,7 +89,7 @@ source:
   "#plan":
     "0dc05d8fac256c31"
   "#private-sites":
-    "d242df58a8ef70b9"
+    "9cfac764734fe1f0"
   "#project":
     "7b6ff2df7e14b465"
   "#project-files":
@@ -352,7 +352,7 @@ description: Infinitary 中带有特定含义的词，每个词用一两句话�
 
 ### 私有站点（Private sites） {#private-sites}
 
-你列出的、位于办公室、家庭或 VPN 网络中的站点，任务的浏览器可以打开它们。
+你列出的、位于办公室、家庭或 VPN 网络中的站点，任务的浏览器和卡片上的链接可以打开它们。
 你的大副从不自己添加站点：它会在卡片上询问你。
 请参阅[船员的浏览器](/zh-hans/the-crews-browser/#private-sites)。
 

@@ -33,7 +33,7 @@ source:
   "#the-infinitary-command":
     "74fcf724a8802167"
   "#private-sites":
-    "2b9ff9c62d57a5ba"
+    "f5e7cd7c6d65ea6a"
   "#next":
     "505f7c24335e55d4"
 title: Integraciones
@@ -451,7 +451,7 @@ Desactívalo, y el comando responde con un error mientras las notas guardadas se
 
 ## Sitios privados {#private-sites}
 
-El recuadro **Sitios privados** enumera los sitios de la red de tu oficina, de tu casa o de tu VPN que pueden abrir los navegadores de las tareas.
+El recuadro **Sitios privados** enumera los sitios de la red de tu oficina, de tu casa o de tu VPN que pueden abrir los navegadores de las tareas y los enlaces de las tarjetas.
 La lista se aplica en todas tus computadoras.
 Presiona **Sitio** para agregar uno, o **Quitar** para retirar uno.
 Tu primer oficial nunca agrega un sitio por sí mismo: te pregunta en una tarjeta, y solo tu **Permitir** lo agrega.

@@ -3,18 +3,23 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
+import { PRIVATE_SITES_WORDS } from "../../src/shared/privateSites";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
+import { leaveSettings } from "./handoverCards";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
+import { settingsSection } from "./settings";
 import { cardThread, clickInBody, showCard, shownEntry } from "./stack";
+import { pressKey, runFromSearch, typeInto } from "./windowKeys";
 
 /**
  * Outside request #660: a card opens plain http to a name the captain's
  * Private sites list covers, such as a preview on another of their
  * computers, beside https and loopback; an address written out stays words
- * (docs/card-authoring.md, "Links"). The list lives on the home, so adding
- * or removing a site relinks an open card's body and thread at once, and the
+ * (docs/card-authoring.md, "Links"), and https and loopback links keep
+ * opening whatever the list holds. The list lives on the home, so a site
+ * added in Settings, or removed, relinks the card's body and thread, and the
  * main process reads it again before it opens. The system browser is a
  * recorder here.
  */
@@ -23,6 +28,8 @@ const TITLE = "The preview is up on your MacBook";
 const CARD_ID = "card-private-site-660";
 const LISTED = "http://macbook:8300/";
 const WRITTEN_OUT = "http://192.168.1.20:8300/";
+const LOOPBACK = "http://localhost:5173/";
+const HTTPS = "https://example.com/preview/";
 
 const recordOpens = (launched: LaunchedApp) =>
   launched.app.evaluate(({ shell }) => {
@@ -56,7 +63,8 @@ function seedPreviewCard(userDataDir: string): void {
       title: TITLE,
       body:
         `<p>The preview runs on your MacBook. Open ${LISTED} on any of your devices.</p>` +
-        `<p>Its address on your network is ${WRITTEN_OUT}, and the bare name is macbook:8300.</p>`,
+        `<p>Its address on your network is ${WRITTEN_OUT}, and the bare name is macbook:8300.</p>` +
+        `<p>On the MacBook itself it is ${LOOPBACK}, and the published copy is ${HTTPS}.</p>`,
       status: "ready",
       createdAt: Date.now(),
       actions: [],
@@ -76,7 +84,7 @@ function seedPreviewCard(userDataDir: string): void {
   }
 }
 
-test("a listed private site's plain http link opens from a card's body and thread, and stops when removed", async () => {
+test("a private site listed in Settings opens over plain http from a card's body and thread, and stops when removed", async () => {
   const userDataDir = scratchDir("infinitary-card-private-sites-");
   seedPreviewCard(userDataDir);
   const launched = await launchApp({ userDataDir, withMockProvider: true });
@@ -91,40 +99,67 @@ test("a listed private site's plain http link opens from a card's body and threa
     const thread = cardThread(page, CARD_ID);
     const bodyLink = body.locator(`a[href="${LISTED}"]`);
     const threadLink = thread.locator(`a[href="${LISTED}"]`);
+    const loopbackLink = body.locator(`a[href="${LOOPBACK}"]`);
+    const httpsLink = body.locator(`a[href="${HTTPS}"]`);
 
-    await test.step("an unlisted name stays words in the body and the thread", async () => {
+    await test.step("an unlisted name stays words, while https and loopback links open", async () => {
       await expect(body.getByText(LISTED)).toBeVisible();
       await expect(thread.getByText(`Open ${LISTED} from your phone.`)).toBeVisible();
       await expect(bodyLink).toHaveCount(0);
       await expect(threadLink).toHaveCount(0);
+      await expect(body.locator("a[data-inf-address]")).toHaveCount(2);
       await page.evaluate((url) => window.infinitary.app.openExternal(url), LISTED);
       expect(await opened(launched)).toEqual([]);
+      await clickInBody(loopbackLink);
+      await expect.poll(() => opened(launched)).toEqual([LOOPBACK]);
+      await clickInBody(httpsLink);
+      await expect.poll(() => opened(launched)).toEqual([LOOPBACK, HTTPS]);
     });
 
-    await test.step("listing the name links it at once, and a press opens it", async () => {
-      await page.evaluate(() => window.infinitary.browser.addPrivateSite("macbook"));
+    await test.step("listing the name in Settings links it, and a click or Enter opens it", async () => {
+      await runFromSearch(app, page, "settings.integrations");
+      const section = settingsSection(page, "integrations").locator("[data-private-sites]");
+      const chip = section.getByRole("button", {
+        name: PRIVATE_SITES_WORDS.openLabel,
+        exact: true,
+      });
+      const field = section.getByRole("textbox", { name: PRIVATE_SITES_WORDS.field, exact: true });
+      await pressKey(chip, "Enter");
+      await typeInto(field, "macbook");
+      await pressKey(field, "Enter");
+      await expect(section.locator('[data-private-site="macbook"]')).toBeVisible();
+      await leaveSettings(page);
+      await showCard(page, TITLE);
+      if ((await cue.count()) > 0 && (await threadLink.count()) === 0) await cue.click();
       await expect(bodyLink).toBeVisible();
       await expect(threadLink).toBeVisible();
       await clickInBody(bodyLink);
-      await expect.poll(() => opened(launched)).toEqual([LISTED]);
+      await expect.poll(() => opened(launched)).toEqual([LOOPBACK, HTTPS, LISTED]);
+      await pressKey(bodyLink, "Enter");
+      await expect.poll(() => opened(launched)).toEqual([LOOPBACK, HTTPS, LISTED, LISTED]);
       await threadLink.click();
-      await expect.poll(() => opened(launched)).toEqual([LISTED, LISTED]);
+      await expect.poll(() => opened(launched)).toEqual([LOOPBACK, HTTPS, LISTED, LISTED, LISTED]);
     });
 
     await test.step("an address written out and a bare name:port stay words while the name is listed", async () => {
-      await expect(body.locator("a[data-inf-address]")).toHaveCount(1);
+      await expect(body.locator("a[data-inf-address]")).toHaveCount(3);
       await expect(body.getByText(WRITTEN_OUT, { exact: false })).toBeVisible();
       await page.evaluate((url) => window.infinitary.app.openExternal(url), WRITTEN_OUT);
-      expect(await opened(launched)).toEqual([LISTED, LISTED]);
+      expect(await opened(launched)).toEqual([LOOPBACK, HTTPS, LISTED, LISTED, LISTED]);
     });
 
-    await test.step("removing the name turns the links back into words, and the main gate refuses it", async () => {
+    await test.step("removing the name turns its links back into words, and the main gate refuses it", async () => {
       await page.evaluate(() => window.infinitary.browser.removePrivateSite("macbook"));
       await expect(bodyLink).toHaveCount(0);
       await expect(threadLink).toHaveCount(0);
       await expect(body.getByText(LISTED)).toBeVisible();
+      await expect(body.locator("a[data-inf-address]")).toHaveCount(2);
       await page.evaluate((url) => window.infinitary.app.openExternal(url), LISTED);
-      expect(await opened(launched)).toEqual([LISTED, LISTED]);
+      expect(await opened(launched)).toEqual([LOOPBACK, HTTPS, LISTED, LISTED, LISTED]);
+      await clickInBody(loopbackLink);
+      await expect
+        .poll(() => opened(launched))
+        .toEqual([LOOPBACK, HTTPS, LISTED, LISTED, LISTED, LOOPBACK]);
     });
   } finally {
     await launched.close();

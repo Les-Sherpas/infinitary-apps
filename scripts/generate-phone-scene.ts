@@ -128,7 +128,7 @@ try {
   const { arrangePanels, RAIL_SLOTS } = await runner.import<typeof import("../src/shared/panelArrangement.ts")>(join(REPO_ROOT, "src/shared/panelArrangement.ts"));
   const { offForFocus, panelShowsIn } = await runner.import<typeof import("../src/shared/panelProjects.ts")>(join(REPO_ROOT, "src/shared/panelProjects.ts"));
   const { isPanelHidden } = await runner.import<typeof import("../src/shared/preferences.ts")>(join(REPO_ROOT, "src/shared/preferences.ts"));
-  const { OPEN_EXTERNAL_HREF_MAX, isSafeCardHref, splitCardBodyUrls } = await runner.import<typeof import("../src/shared/linkify.ts")>(join(REPO_ROOT, "src/shared/linkify.ts"));
+  const { OPEN_EXTERNAL_HREF_MAX, splitCardBodyUrls } = await runner.import<typeof import("../src/shared/linkify.ts")>(join(REPO_ROOT, "src/shared/linkify.ts"));
   const { cardOpenCases } = await runner.import<typeof import("../src/shared/linkify.privateSitesCases.ts")>(join(REPO_ROOT, "src/shared/linkify.privateSitesCases.ts"));
   const outputs = {
     "ios/Infinitary/InfinitaryApp/PhoneSceneData.generated.json": {
@@ -207,9 +207,9 @@ try {
     ];
     return [...plain, ...listed.map(({ text, sites }) => ({ text, sites, parts: splitCardBodyUrls(text, undefined, sites) }))];
   }
-  /** #660: the opener's answer on generated addresses and lists, for the phones' twins to replay (linkify.privateSites.test.ts). */
+  /** #660: the rule's own answer on generated addresses and lists, read from the cases' typed table, for the phones' twins to replay (src/core/openExternal.privateSites.test.ts). */
   function cardOpenReadings() {
-    return cardOpenCases().map(({ address, sites }) => ({ address, sites, opens: address.length <= OPEN_EXTERNAL_HREF_MAX && isSafeCardHref(address, sites) }));
+    return cardOpenCases().map(({ address, sites, expected }) => ({ address, sites, opens: expected }));
   }
   /** INF-3830 piece 2: the computer's rails read as one column, left top to right bottom, for the phone's panel order to replay. */
   function panelOrderReadings() {

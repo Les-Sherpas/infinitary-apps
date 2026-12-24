@@ -220,7 +220,7 @@ describe("a crewmate's link to a page its computer serves (#660, the captain's a
   it("reaches a crewmate and not the first mate, and keeps a bare name:port as words", () => {
     const prompt = buildCrewmateSystemPrompt("claude");
     expect(prompt).toContain(
-      "as http://<name those devices resolve>:<port>/, listening where they reach it",
+      "as http://<name those devices resolve>:<port>/, listening only where they reach it",
     );
     expect(prompt).toContain(
       "so name an unlisted one in your report and the first mate offers to allow it.",

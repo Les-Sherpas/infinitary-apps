@@ -89,7 +89,7 @@ source:
   "#plan":
     "0dc05d8fac256c31"
   "#private-sites":
-    "d242df58a8ef70b9"
+    "9cfac764734fe1f0"
   "#project":
     "7b6ff2df7e14b465"
   "#project-files":
@@ -352,7 +352,7 @@ Voir [Ce que vous pouvez demander](/fr/what-you-can-ask-for/#a-plan-before-build
 
 ### Sites privés {#private-sites}
 
-Des sites du réseau de votre bureau, de votre domicile ou de votre VPN que vous avez listés, pour que le navigateur d’une tâche puisse les ouvrir.
+Des sites du réseau de votre bureau, de votre domicile ou de votre VPN que vous avez listés, pour que le navigateur d’une tâche et les liens des cartes puissent les ouvrir.
 Votre second n’en ajoute jamais un lui-même : il vous le demande sur une carte.
 Voir [Le navigateur de l’équipage](/fr/the-crews-browser/#private-sites).
 

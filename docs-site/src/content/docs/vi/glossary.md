@@ -89,7 +89,7 @@ source:
   "#plan":
     "0dc05d8fac256c31"
   "#private-sites":
-    "d242df58a8ef70b9"
+    "9cfac764734fe1f0"
   "#project":
     "7b6ff2df7e14b465"
   "#project-files":
@@ -352,7 +352,7 @@ Xem [Những gì bạn có thể yêu cầu](/vi/what-you-can-ask-for/#a-plan-be
 
 ### Trang riêng tư {#private-sites}
 
-Các trang trên mạng văn phòng, mạng gia đình hoặc mạng VPN mà bạn đã liệt kê, để trình duyệt của một tác vụ có thể mở chúng.
+Các trang trên mạng văn phòng, mạng gia đình hoặc mạng VPN mà bạn đã liệt kê, để trình duyệt của một tác vụ và liên kết trên thẻ có thể mở chúng.
 Thuyền phó không bao giờ tự thêm trang nào: nó hỏi bạn trên một thẻ.
 Xem [Trình duyệt của thủy thủ đoàn](/vi/the-crews-browser/#private-sites).
 

@@ -1,9 +1,11 @@
 import { isSafeCardHref } from "@shared/linkify";
 
 /**
- * Allowlist for renderer-initiated shell.openExternal (card links, auth).
- * Broader than the window-open github host list: any https, plus http
- * loopback. javascript:, file:, and other schemes stay closed.
+ * Allowlist for the opens no card link asks for (sign-in pages, an
+ * integration's pages, the host's own opens): any https, plus http loopback.
+ * Broader than the window-open github host list; javascript:, file:, and
+ * other schemes stay closed. A card's, thread's or record's link goes through
+ * `opensFromCard`, which also takes listed private sites.
  */
 export function isAllowedOpenExternalUrl(value: string): boolean {
   return isSafeCardHref(value);
