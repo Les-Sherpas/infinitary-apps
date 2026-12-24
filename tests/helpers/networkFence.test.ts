@@ -146,7 +146,9 @@ describe("the network fence", () => {
     expect(run.stderr).toMatch(/127\.0\.0\.1 port 9|proxy/i);
   });
 
-  // INF-16183: the task browser's fake airline is served at aurora.localhost.
+  // INF-16183: the task browser's fake airline is served at aurora.localhost. Chromium on
+  // Linux reads the run's dead `all_proxy` and on a Mac does not, so another name fails at
+  // the proxy on one and at the resolver on the other.
   it("lets Chromium open this computer's *.localhost pages and no other name", async () => {
     const server = createHttpServer((_request, response) => response.end("aurora"));
     await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -161,7 +163,9 @@ describe("the network fence", () => {
       const page = await browser.newPage();
       await page.goto(`http://aurora.localhost:${port}/`);
       expect(await page.textContent("body")).toBe("aurora");
-      await expect(page.goto("http://infinitary.app/")).rejects.toThrow(/ERR_NAME_NOT_RESOLVED/);
+      await expect(page.goto("http://infinitary.app/")).rejects.toThrow(
+        /ERR_NAME_NOT_RESOLVED|ERR_PROXY_CONNECTION_FAILED/,
+      );
     } finally {
       await browser.close();
       server.close();
