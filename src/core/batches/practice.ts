@@ -524,14 +524,16 @@ export class BatchPractice {
       const entry = { change, carried: left.stackFrom ?? change.onBatch?.head ?? from };
       const earlier = [...clashing];
       clashing.push(entry);
-      const current = this.host.record(repo.id);
-      if (rebuildTold(current, change) || rebuildStands(current, change)) {
+      const rebuilding = () =>
         snapshotEntries.push({
           taskId: change.taskId,
           head: change.head,
           state: "rebuilding",
           ...(left.ahead ? { ahead: left.ahead } : {}),
         });
+      const current = this.host.record(repo.id);
+      if (rebuildTold(current, change) || rebuildStands(current, change)) {
+        rebuilding();
         continue;
       }
       const mainClash =
@@ -547,12 +549,7 @@ export class BatchPractice {
         : [...result.members, ...coming.filter((entry) => !line.includes(entry))];
       if (practiceTold(current, change, stillWaiting)) {
         if (left.stackFrom) outcomes.set(change.taskId, "rebuild");
-        snapshotEntries.push({
-          taskId: change.taskId,
-          head: change.head,
-          state: "rebuilding",
-          ...(left.ahead ? { ahead: left.ahead } : {}),
-        });
+        rebuilding();
         continue;
       }
       // The version told is a commit of the practice, so it carries the changes up to the first
@@ -608,17 +605,17 @@ export class BatchPractice {
         changesStand([change, ...carriedMembers]) &&
         carriedMembers.every(reads.approved) &&
         stacksStand(carriedMembers);
-      if (!stands()) continue;
+      // It clashes though it cannot be told yet, so it keeps its reading: the next pass, which
+      // follows any such move, tells it on a version without what moved.
+      if (!stands()) {
+        rebuilding();
+        continue;
+      }
       const on = ahead.at(-1)?.commit ?? onto;
       if (open && !open.hold && on === open.head) {
         this.host.tellOpen(repo.id, change, LEFT_OUT_WORDS.clashesBatch);
         if (left.stackFrom) outcomes.set(change.taskId, "rebuild");
-        snapshotEntries.push({
-          taskId: change.taskId,
-          head: change.head,
-          state: "rebuilding",
-          ...(left.ahead ? { ahead: left.ahead } : {}),
-        });
+        rebuilding();
         continue;
       }
       let reason = mainOnly ? LEFT_OUT_WORDS.conflict : left.reason;
@@ -646,7 +643,10 @@ export class BatchPractice {
           }
         }
       }
-      if (!stands()) continue;
+      if (!stands()) {
+        rebuilding();
+        continue;
+      }
       let branch = defaultBranch;
       if (members.length) {
         branch = `${PRACTICE_REF_PREFIX}${randomBytes(4).toString("hex")}`;
@@ -661,7 +661,11 @@ export class BatchPractice {
           () => true,
           () => false,
         );
-        if (!pushed || !stands()) continue;
+        if (!pushed) continue;
+        if (!stands()) {
+          rebuilding();
+          continue;
+        }
       }
       const told = toldPractice(
         this.host.record(repo.id),
@@ -671,12 +675,7 @@ export class BatchPractice {
       );
       this.host.save(repo.id, told.record);
       if (left.stackFrom) outcomes.set(change.taskId, "rebuild");
-      snapshotEntries.push({
-        taskId: change.taskId,
-        head: change.head,
-        state: "rebuilding",
-        ...(left.ahead ? { ahead: left.ahead } : {}),
-      });
+      rebuilding();
       this.host.options.taskNote(
         change.taskId,
         members.length

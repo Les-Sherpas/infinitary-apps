@@ -57,7 +57,7 @@ function panel(record: BatchRecord, practice?: ReturnType<typeof practiceAt>) {
   };
   const [shown] = batchesView({
     repos: [repo],
-    projectOf: () => null,
+    projectOf: () => undefined,
     place: () => "GitHub",
     reading: () => undefined,
     task: () => undefined,

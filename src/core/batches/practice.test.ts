@@ -1415,10 +1415,12 @@ describe("a practice combine of the changes waiting in line", () => {
     });
 
     // First run sees inputs moved before stands(): tells nothing (never the stale second.head)
-    // and does not cache stale state.
+    // and keeps no reading of it, while the change that stood keeps its own (INF-17282's plan).
     await practice.run(repo);
     expect(told).toEqual([]);
-    expect(practice.snapshot(repo.id, record)).toBeUndefined();
+    expect(practice.snapshot(repo.id, record)?.entries).toEqual([
+      { taskId: first.taskId, head: first.head, state: "fits" },
+    ]);
 
     // Next pass runs against the updated line: tells task-second at secondV2Head once, with no duplicate wake.
     await practice.run(repo);

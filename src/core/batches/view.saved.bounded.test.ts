@@ -99,7 +99,7 @@ it("shows a saved reading only for the version it read, with its age, and never 
                 },
               },
             ],
-            projectOf: () => null,
+            projectOf: () => undefined,
             place: () => "GitHub",
             reading: () => undefined,
             task: (taskId) => (taskId === "t-ahead" ? { key: "MTR-9", title: "Ahead" } : undefined),

@@ -277,6 +277,14 @@ it("tells and keeps the reading of every change nothing touched, and only versio
       ).map((id) => `${id} fits`),
       ...untouched(moves.map(({ move }) => move)).map((id) => `${id} rebuilding`),
     ].filter((reading) => !one.kept.includes(reading));
+    // One that would carry a change that moved still has a reading of its own.
+    if (!batchMoved)
+      for (const id of WAITING)
+        if (
+          !moves.some(({ move }) => "taskId" in move && move.taskId === id) &&
+          !one.kept.some((reading) => reading.startsWith(`${id} `))
+        )
+          lost.push(`${id} has no reading`);
     if (
       lost.length ||
       one.stale.length ||
