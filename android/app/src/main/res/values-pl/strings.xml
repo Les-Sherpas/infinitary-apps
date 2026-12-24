@@ -9981,6 +9981,10 @@
     <string name="settleFollowupDeferred">po scaleniu tej zmiany czeka na twoje „Uruchom”</string>
     <string name="settleFollowupDeferredSentence">Czeka na scalenie tej zmiany, a potem na twoje „Uruchom”. Nie blokuje tego scalenia.</string>
     <string name="settleFollowupFilingVerdict">Werdykt twojego pierwszego oficera: %1$s</string>
+    <string name="settleHoldCommitAfterCard">po jej karcie scalenia przyszedł nowszy commit – jej członek załogi musi pokazać kartę ponownie</string>
+    <string name="settleHoldCrewmateWaiting">jej członek załogi czeka na ciebie – odpowiedz mu albo scal ją sam</string>
+    <string name="settleHoldOpenQuestion">pytanie o nią czeka na twoją odpowiedź – odpowiedz na nie albo scal ją sam</string>
+    <string name="settleHoldStoryNotReady">jej opis zmiany nie pasuje jeszcze do wersji do scalenia – jej członek załogi musi go zaktualizować</string>
     <string name="settleIntoBranch">do gałęzi %1$s</string>
     <string name="settleLinesGenerated">wygenerowane: %1$s</string>
     <string name="settleLinesGeneratedRest">w plikach wygenerowanych: %1$s</string>

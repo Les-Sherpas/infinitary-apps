@@ -8250,6 +8250,10 @@
 "settleFollowupDeferred" = "nach dem Zusammenführen wartet sie auf dein Starten";
 "settleFollowupDeferredSentence" = "Sie wartet, bis dies zusammengeführt ist, danach auf dein Starten. Sie hält dieses Zusammenführen nicht auf.";
 "settleFollowupFilingVerdict" = "Urteil deines ersten Offiziers: %1$@";
+"settleHoldCommitAfterCard" = "nach ihrer Karte zum Zusammenführen kam ein neuerer Commit – ihr Crewmitglied muss die Karte erneut zeigen";
+"settleHoldCrewmateWaiting" = "ihr Crewmitglied wartet auf dich – antworte ihm oder führe sie selbst zusammen";
+"settleHoldOpenQuestion" = "eine Frage dazu wartet auf deine Antwort – beantworte sie oder führe sie selbst zusammen";
+"settleHoldStoryNotReady" = "ihre Geschichte passt noch nicht zur Version, die zusammengeführt wird – ihr Crewmitglied muss sie aktualisieren";
 "settleIntoBranch" = "in %1$@";
 "settleLinesGenerated" = "%1$@ generiert";
 "settleLinesGeneratedRest" = "%1$@ in generierten Dateien";

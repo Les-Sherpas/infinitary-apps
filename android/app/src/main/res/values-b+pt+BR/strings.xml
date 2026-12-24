@@ -9693,6 +9693,10 @@
     <string name="settleFollowupDeferred">depois desta mesclagem, aguarda você pressionar Iniciar</string>
     <string name="settleFollowupDeferredSentence">Aguarda esta mesclagem e depois que você pressione Iniciar. Não segura esta mesclagem.</string>
     <string name="settleFollowupFilingVerdict">Parecer do seu imediato: %1$s</string>
+    <string name="settleHoldCommitAfterCard">chegou um commit mais recente depois do cartão de mesclagem dela - o tripulante dela precisa mostrar o cartão de novo</string>
+    <string name="settleHoldCrewmateWaiting">o tripulante dela está esperando você - responda a ele ou mescle você mesmo</string>
+    <string name="settleHoldOpenQuestion">uma pergunta sobre ela espera sua resposta - responda ou mescle você mesmo</string>
+    <string name="settleHoldStoryNotReady">a história dela ainda não corresponde à versão a mesclar - o tripulante dela precisa atualizá-la</string>
     <string name="settleIntoBranch">para %1$s</string>
     <string name="settleLinesGenerated">%1$s geradas</string>
     <string name="settleLinesGeneratedRest">%1$s em arquivos gerados</string>

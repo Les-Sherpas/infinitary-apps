@@ -8537,6 +8537,10 @@ settleDiscardingAfterTurn
 settleFollowupDeferred		
 settleFollowupDeferredSentence		
 settleFollowupFilingVerdict	verdict	
+settleHoldCommitAfterCard		
+settleHoldCrewmateWaiting		
+settleHoldOpenQuestion		
+settleHoldStoryNotReady		
 settleIntoBranch	branch	
 settleLinesGenerated	lines	
 settleLinesGeneratedRest	lines	

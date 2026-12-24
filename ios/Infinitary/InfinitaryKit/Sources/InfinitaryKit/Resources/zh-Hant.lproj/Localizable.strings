@@ -8250,6 +8250,10 @@
 "settleFollowupDeferred" = "合併後，等待你按下開始";
 "settleFollowupDeferredSentence" = "等待這次合併，然後等待你按下開始。它不會拖住這次合併。";
 "settleFollowupFilingVerdict" = "大副的判斷：%1$@";
+"settleHoldCommitAfterCard" = "它的合併卡片之後又來了更新的提交，負責的船員需要重新出示卡片";
+"settleHoldCrewmateWaiting" = "負責的船員在等你，請回覆它，或自己合併";
+"settleHoldOpenQuestion" = "有個關於它的問題在等你回答，請回答，或自己合併";
+"settleHoldStoryNotReady" = "它的變更說明還沒對上要合併的版本，負責的船員需要更新";
 "settleIntoBranch" = "合入 %1$@";
 "settleLinesGenerated" = "產生的檔案 %1$@";
 "settleLinesGeneratedRest" = "產生的檔案中 %1$@";

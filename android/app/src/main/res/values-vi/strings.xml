@@ -9117,6 +9117,10 @@
     <string name="settleFollowupDeferred">sau khi gộp, chờ bạn nhấn Bắt đầu</string>
     <string name="settleFollowupDeferredSentence">Đang chờ thay đổi này được gộp, rồi chờ bạn nhấn Bắt đầu. Không giữ lần gộp này lại.</string>
     <string name="settleFollowupFilingVerdict">Nhận định của thuyền phó: %1$s</string>
+    <string name="settleHoldCommitAfterCard">một commit mới hơn đã đến sau thẻ gộp của nó - thủy thủ của nó cần hiện lại thẻ</string>
+    <string name="settleHoldCrewmateWaiting">thủy thủ của tác vụ đang chờ bạn - hãy trả lời, hoặc tự gộp</string>
+    <string name="settleHoldOpenQuestion">một câu hỏi về tác vụ đang chờ bạn trả lời - hãy trả lời, hoặc tự gộp</string>
+    <string name="settleHoldStoryNotReady">bản mô tả của nó chưa khớp với phiên bản cần gộp - thủy thủ của nó cần cập nhật</string>
     <string name="settleIntoBranch">vào %1$s</string>
     <string name="settleLinesGenerated">%1$s được tạo tự động</string>
     <string name="settleLinesGeneratedRest">%1$s trong tệp được tạo tự động</string>

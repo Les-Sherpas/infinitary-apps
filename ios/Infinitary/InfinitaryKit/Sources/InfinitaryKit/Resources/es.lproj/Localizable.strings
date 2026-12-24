@@ -8250,6 +8250,10 @@
 "settleFollowupDeferred" = "tras esta fusión, espera a que pulses Iniciar";
 "settleFollowupDeferredSentence" = "Espera a que esto se fusione y luego a que pulses Iniciar. No retrasa esta fusión.";
 "settleFollowupFilingVerdict" = "Veredicto de tu primer oficial: %1$@";
+"settleHoldCommitAfterCard" = "llegó una confirmación más reciente después de su tarjeta de fusión: su tripulante tiene que volver a mostrar la tarjeta";
+"settleHoldCrewmateWaiting" = "su tripulante te está esperando: respóndele o fusiónala tú";
+"settleHoldOpenQuestion" = "una pregunta sobre ella espera tu respuesta: respóndela o fusiónala tú";
+"settleHoldStoryNotReady" = "su historia aún no coincide con la versión que se va a fusionar: su tripulante tiene que actualizarla";
 "settleIntoBranch" = "a %1$@";
 "settleLinesGenerated" = "%1$@ generadas";
 "settleLinesGeneratedRest" = "%1$@ en archivos generados";
