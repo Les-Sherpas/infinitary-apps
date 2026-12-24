@@ -585,7 +585,7 @@ Once the record's read answers, the whole projection is that read's, the same on
 The status, the task title, the project, the tags and the first mate's verdict wrap in full.
 The other facts stay one line, the panel is as wide as its longest line up to 360 px, and a longer note ends in an ellipsis while the note's age stays whole at the panel's right edge.
 360 px leaves every state the app can show whole beside its key (`crew-hover.spec.ts` checks that the shown state reads whole).
-The strip's row never wraps: a value the record cannot say leaves no gap, and a long model name gives way first, down to its label's width, then a long branch name, each ending in an ellipsis inside its cell.
+The strip's row never wraps: a value the record cannot say leaves no gap, a pull request's number and the checks' time are never cut, and the rest gives way in the design skill's order (`components/mate/Crewmate`), each part ending in an ellipsis inside its cell.
 The status may wrap, to two lines at most, as may the task title and the project.
 A cut-short line is not expanded in place; the record has the full text.
 The panel sits beside the crewmate on the side away from the character, level with it; where that has no room, under or over it; and only then on the character's side.
