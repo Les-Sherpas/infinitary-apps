@@ -330503,6 +330503,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }),
     object({ kind: literal("word") })
   ]);
+  const keptCardDraftSchema = strictObject({
+    answers: array(cardAnswerSchema).max(CARD_MAX_ANSWERS),
+    words: string().max(CARD_REPLY_MAX_CHARS).optional(),
+    notes: cardNotesSchema.optional()
+  });
   object({
     action: string().min(1),
     until: putOffUntilSchema,
@@ -330521,7 +330526,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * (`PutOffs.noteRowsOut`, outside report #346). A put-off with it no
      * longer holds the task.
      */
-    moved: number().int().nonnegative().optional()
+    moved: number().int().nonnegative().optional(),
+    /** What the captain left on the card, absent when it held nothing (`keptCardDraftSchema`). */
+    draft: keptCardDraftSchema.optional()
   });
   const reasoningSchema = object({
     level: _enum(["off", "minimal", "low", "medium", "high", "xhigh", "max", "default"]),

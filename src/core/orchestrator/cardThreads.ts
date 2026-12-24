@@ -622,6 +622,8 @@ export class CardThreads {
   private putOff(card: Card, until: PutOffUntil, by: "crewmate" | "firstmate"): string {
     const action = { id: PUT_OFF_BY_REPLY_ACTION_ID, label: m.pastEndingPutOffByReply(), until };
     const task = until.kind === "close" ? this.host.tasks.get(until.task)?.key : undefined;
+    // Read before the resolve, whose write deletes the card's draft.
+    const draft = this.host.keptDraft?.(card.id);
     this.stack.resolve(
       { ...card, actions: [action] },
       PUT_OFF_BY_REPLY_ACTION_ID,
@@ -629,7 +631,7 @@ export class CardThreads {
       undefined,
       by,
       undefined,
-      () => this.putOffs.keep(card, PUT_OFF_BY_REPLY_ACTION_ID, until),
+      () => this.putOffs.keep(card, PUT_OFF_BY_REPLY_ACTION_ID, until, draft),
       { by, putOff: putOffLineOf(until, this.host.now(), task) },
     );
     // i18n-exempt: part of a tool answer served only to a model

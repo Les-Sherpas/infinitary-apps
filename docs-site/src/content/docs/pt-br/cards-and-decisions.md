@@ -17,7 +17,7 @@ source:
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
-    "6e2d904686531417"
+    "67b0cfee6769e562"
   "#pointing-at-part-of-a-card":
     "17ae29046cff3be6"
   "#pointing-at-a-picture":
@@ -171,6 +171,7 @@ Suas palavras ficam como a resposta do cartão, então a mesma pergunta não é 
 
 Quando suas palavras na conversa pedem para ver um cartão de novo mais tarde, como daqui a duas horas, amanhã de manhã ou quando outro trabalho terminar, o autor pode adiar o cartão até lá.
 O cartão sai de Aguardando você, e o mesmo cartão volta sozinho nesse momento com as opções dele.
+Suas escolhas e o que você digitou voltam com ele.
 Se você já o tinha visto, ele fica na sua frente marcado como "Adiado pela sua resposta até 16:30", ou o que o traz de volta, com um único **Fechar**.
 
 ## Apontar para uma parte de um cartão {#pointing-at-part-of-a-card}

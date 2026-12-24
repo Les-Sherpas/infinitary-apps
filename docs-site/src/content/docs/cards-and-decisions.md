@@ -126,6 +126,7 @@ Your words are kept as the card's answer, so the same question is not asked agai
 
 When your words in a thread ask to see a card again later, such as in two hours, tomorrow morning or once other work is done, its author can put the card off until then.
 The card leaves Waiting on you, and the same card comes back by itself at that moment with its choices.
+Your picks and anything you typed come back with it.
 If you had seen it, it stays in front of you marked "Put off until 4:30 PM by your reply", or whatever brings it back, with one **Close**.
 
 ## Pointing at part of a card

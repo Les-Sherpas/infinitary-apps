@@ -1062,6 +1062,20 @@ export type CrewSupervisorOptions = {
    * the card's field, through the drafts' one writer (`CardDrafts.replied`).
    */
   emptyCardField?: (cardId: string) => void;
+  /**
+   * What the captain left on an open card's draft, read as its author puts
+   * it off, through the drafts' one writer (`CardDrafts.kept`).
+   */
+  keptCardDraft?: (cardId: string) => import("@shared/putOff").KeptCardDraft | undefined;
+  /**
+   * A put-off card came back: what the captain left on it becomes the new
+   * opening's draft, through the drafts' one writer (`CardDrafts.giveBack`).
+   */
+  giveBackCardDraft?: (
+    cardId: string,
+    lifecycle: string | undefined,
+    draft: import("@shared/putOff").KeptCardDraft,
+  ) => void;
   presentationChanged?: () => void;
   crewSpeed?: (model: { provider: string; id: string }) => import("@shared/crewSpeed").CrewSpeed;
   /** A model by the name Settings → Models gives it (`ModelSlots.nameOf`); its id when absent. */

@@ -1,5 +1,5 @@
 import type { Card } from "@shared/cards";
-import type { KeptPutOff, PutOffUntil } from "@shared/putOff";
+import type { KeptCardDraft, KeptPutOff, PutOffUntil } from "@shared/putOff";
 import { cutText } from "@shared/textCut";
 import { appEventSource } from "../integrations/appEvents";
 import type { CardStore } from "../storage/cardStore";
@@ -45,8 +45,12 @@ type PutOffsHost = {
   now: () => number;
   tasks: TaskService;
   cardStore: CardStore;
-  /** Raise the stored card again under its own id (`CardService.put`, which reopens its row). */
-  raise(card: Card): void;
+  /**
+   * Raise the stored card again under its own id (`CardService.put`, which
+   * reopens its row), giving back what the captain left on it as the new
+   * opening's draft.
+   */
+  raise(card: Card, draft: KeptCardDraft | undefined): void;
 };
 
 /**
@@ -116,9 +120,9 @@ export class PutOffs {
   /**
    * Keep a put-off, from the captain's click or their words, in the
    * transaction that records the choice, with the rule that brings the card
-   * back.
+   * back and what the captain left on the card, which comes back with it.
    */
-  keep(card: Card, action: string, until: PutOffUntil): void {
+  keep(card: Card, action: string, until: PutOffUntil, draft?: KeptCardDraft): void {
     const now = this.host.now();
     const spec = putOffRule(until, now);
     const rule = spec && this.rules ? this.rules.create(spec, ruleWords(card), card.id) : undefined;
@@ -131,6 +135,7 @@ export class PutOffs {
       at: now,
       ...(rule ? { rule: rule.id } : {}),
       ...(task ? { task } : {}),
+      ...(draft ? { draft } : {}),
     };
     this.host.cardStore.keepPutOff(card.id, putOff);
     // The click cannot wait for an event rule's first look, which may cross
@@ -262,7 +267,7 @@ export class PutOffs {
     const card = putOff ? this.host.cardStore.get(cardId) : undefined;
     if (!card) return false;
     this.host.cardStore.keepPutOff(cardId, undefined);
-    this.host.raise(card);
+    this.host.raise(card, putOff?.draft);
     return true;
   }
 
@@ -279,7 +284,7 @@ export class PutOffs {
 
   private raise(card: Card, putOff: KeptPutOff): void {
     this.drop(card, putOff);
-    this.host.raise(card);
+    this.host.raise(card, putOff.draft);
   }
 
   private letGo(taskId: string): void {

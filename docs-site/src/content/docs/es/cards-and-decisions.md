@@ -17,7 +17,7 @@ source:
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
-    "6e2d904686531417"
+    "67b0cfee6769e562"
   "#pointing-at-part-of-a-card":
     "17ae29046cff3be6"
   "#pointing-at-a-picture":
@@ -171,6 +171,7 @@ Tus palabras quedan como la respuesta de la tarjeta, así que no se vuelve a hac
 
 Cuando tus palabras en el hilo piden volver a ver una tarjeta más tarde, por ejemplo dentro de dos horas, mañana por la mañana o cuando termine otro trabajo, su autor puede posponerla hasta entonces.
 La tarjeta sale de Esperándote, y la misma tarjeta vuelve sola en ese momento con sus opciones.
+Lo que elegiste y lo que escribiste vuelven con ella.
 Si ya la habías visto, sigue delante de ti marcada «Pospuesta por tu respuesta hasta las 16:30», o lo que la haga volver, con un solo **Cerrar**.
 
 ## Señalar una parte de una tarjeta {#pointing-at-part-of-a-card}
