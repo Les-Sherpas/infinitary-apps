@@ -49,13 +49,15 @@ class CrewSummaryOwnDirectionTest(language: String, private val direction: Layou
 
     @Test fun whatACrewmateIsDoingNowEndsInItsFullStop() {
         summary(row("waiting for its checks"), "crew-summary-now")
-        DrawnWords(compose.onNodeWithTag("crew-summary-now", useUnmergedTree = true)).assertEndsInItsDot("Drawing the sheet's fact strip.", direction)
+        val now = DrawnWords(compose.onNodeWithTag("crew-summary-now", useUnmergedTree = true))
+        assertEquals("the line's rows", 1, now.lines.size)
+        now.assertEndsInItsDot("Drawing the sheet's fact strip.", direction)
     }
 
     @Test fun aTitleOverTwoLinesEndsInItsQuestionMarkAndBeginsAtTheAppsSide() {
         summary(row("waiting for its checks", "title" to JsonPrimitive(QUESTION)), "crew-summary-now")
         val title = DrawnWords(compose.onNodeWithTag("crew-summary-task", useUnmergedTree = true))
-        assertEquals("the title's lines", 2, title.lines.size)
+        assertEquals("the ends of each of the title's lines with a dot", listOf(emptyList(), listOf("right")), title.lines.map(title::dottedEnds))
         title.assertEndsInItsDot(QUESTION, direction)
         title.assertBeginsAtTheAppsSide(QUESTION)
     }
