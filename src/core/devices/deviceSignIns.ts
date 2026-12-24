@@ -144,12 +144,14 @@ export type DeviceSignInsOptions = {
 };
 
 export class DeviceSignIns {
-  private projection: Map<ComputerSignIns | null, ComputerSignIns | null> | undefined;
+  private projection:
+    | Record<"own" | "narrowed", Map<ComputerSignIns | null, ComputerSignIns | null>>
+    | undefined;
 
   /** A read of many task rows narrows each computer's answer once. */
   readProjection<T>(read: () => T): T {
     if (this.projection) return read();
-    this.projection = new Map();
+    this.projection = { own: new Map(), narrowed: new Map() };
     try {
       return read();
     } finally {
@@ -254,6 +256,15 @@ export class DeviceSignIns {
    */
   lastSaid(deviceId: string): ComputerSignIns | null {
     return this.narrowed(this.said.get(deviceId)?.signIns ?? null);
+  }
+
+  /**
+   * `lastSaid` without what its accounts serve, for a rule that reads the
+   * accounts alone: narrowing the model lists reads the kept models from
+   * settings, and the account rules look after every change to the task record.
+   */
+  lastSaidAccounts(deviceId: string): Omit<ComputerSignIns, "served"> | null {
+    return this.own(this.said.get(deviceId)?.signIns ?? null);
   }
 
   /** When the home heard what `lastSaid` answers; undefined when that is nothing. */
@@ -1287,15 +1298,22 @@ export class DeviceSignIns {
 
   /** What a computer said, its lists narrowed behind this Mac's rules. */
   private narrowed(signIns: ComputerSignIns | null): ComputerSignIns | null {
-    if (this.projection?.has(signIns)) return this.projection.get(signIns) ?? null;
-    const narrowed = narrowServedThere(
-      oneAntigravityRow(
-        withoutComingSoon(this.options.laid ? this.options.laid(signIns) : signIns),
-      ),
-      this.options.protectedIds,
-    );
-    this.projection?.set(signIns, narrowed);
+    const kept = this.projection?.narrowed;
+    if (kept?.has(signIns)) return kept.get(signIns) ?? null;
+    const narrowed = narrowServedThere(this.own(signIns), this.options.protectedIds);
+    kept?.set(signIns, narrowed);
     return narrowed;
+  }
+
+  /** What a computer said as this Mac reads its accounts, its model lists not narrowed yet. */
+  private own(signIns: ComputerSignIns | null): ComputerSignIns | null {
+    const kept = this.projection?.own;
+    if (kept?.has(signIns)) return kept.get(signIns) ?? null;
+    const own = oneAntigravityRow(
+      withoutComingSoon(this.options.laid ? this.options.laid(signIns) : signIns),
+    );
+    kept?.set(signIns, own);
+    return own;
   }
 
   private contact(contact: WorkDeviceContact): void {
@@ -1482,7 +1500,8 @@ export class DeviceSignIns {
   }
 
   private push(): void {
-    this.projection?.clear();
+    this.projection?.own.clear();
+    this.projection?.narrowed.clear();
     this.options.emit("inf:devices:sign-ins", this.view());
   }
 
