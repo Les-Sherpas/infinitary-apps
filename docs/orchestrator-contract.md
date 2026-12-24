@@ -203,6 +203,7 @@ A rule that the core, a tool description and a parameter each stated is said onc
 The first mate's budget is derived: the 65,536-token floor, minus the 12,288 reserve, minus a promised 31,428-token conversation, is 21,820: the 19,772 its situational guides' move behind a read reached, raised by 2,048 until the AXI change brings the prompt back down.
 A crewmate's budget, for each runtime and kind of work, is derived from the same floor and reserve: the conversation is promised at least as much room as the fixed part takes, so the budget is half of what the floor leaves after the reserve, 26,624, and the captain raised that by 4,096 to 30,720 after per-task notes were counted and by a further 3,072 to 33,792 when the next trim stopped short of 90%, which leaves the conversation 19,456.
 The budget measures the typed tools, the larger of the two ways the first mate is served.
+A crewmate's reading counts what its session on tools is served: the typed tools it holds (`servedAsTools`) and, for a command-only tool such as `sql`, the shell note that names it (`commandOnlyNote`), never that tool's schema.
 `tests/helpers/promptBudget.ts` is the one measurement both read.
 Each budget has two lines (`docs/testing.md`, "The prompt budget's two lines").
 `tests/firstmate-fixed-context.test.ts` and `tests/crewmate-fixed-context.test.ts` fail a change only past the hard line: a quarter over the first mate's budget, 24,715, and one and a half times a crewmate's raised budget, 50,688.

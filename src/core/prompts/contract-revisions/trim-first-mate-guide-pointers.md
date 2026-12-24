@@ -2,7 +2,7 @@
 
 The first mate core read 747 tokens over its budget (22,567 against 21,820) after the spawn citations (about 180 tokens), the review-window reads (about 60), the card reads, views and files (about 90), the composition guide with the words around it (about 290) and the put-off by reply with the shorter task and crew reads (about 190) joined it.
 This trim takes 875 tokens out, so the core reads 21,692 and keeps 128 tokens of room for the next growth.
-The crewmate prompt and both budgets are unchanged.
+Both budgets are unchanged; the crewmate's own trim is `trim-crewmate-field-repeats.md`.
 The words cost the fixed context two entries on the core's GUIDES line, five words in `settle_task` and six in `open_work`; what moves joins the delivery, required-actions, schedules and directions guides, which are read only when their moment comes.
 
 What leaves the tool text:
@@ -25,7 +25,7 @@ Each rule taken out of a tool text is still said in one home, which `tests/first
 No rule's home is a refusal, and no protected sentence moves.
 It stops at 128 tokens of room rather than the 90% target (19,638 tokens): the captain left how far to trim to the trimmer's judgment, and the remaining text is either a protected sentence, pinned by a test, shared with the crewmate, or a rule a turn needs where it is.
 
-Served sentences removed or altered (`node scripts/served-sentences.ts`): crewmate 0, first mate 73.
+Served sentences removed or altered (`node scripts/served-sentences.ts`): first mate 73.
 
 1. prompt
    - Before: Same-worded directions kept for several projects: offer once on a card to keep them as one everywhere direction, retiring the copies.

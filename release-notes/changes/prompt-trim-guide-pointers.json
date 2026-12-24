@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "prompt-trim-guide-pointers",
-      "reason": "Drops words in the first mate's tool descriptions that its prompt, a wake or a neighbouring field already says, and moves when to use a schedule, what a standing direction's copies ask and three other sentences into guides it reads at their moment, so its fixed prompt is back under budget; nothing a person sees changes."
+      "reason": "Drops words in the first mate's tool descriptions that its prompt, a wake or a neighbouring field already says, and moves when to use a schedule, what a standing direction's copies ask and three other sentences into guides it reads at their moment, so its fixed prompt is back under budget; drops crewmate field words its tools already say and counts a crewmate's prompt as it is served; nothing a person sees changes."
     }
   ]
 }

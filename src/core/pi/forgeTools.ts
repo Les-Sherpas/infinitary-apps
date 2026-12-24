@@ -467,8 +467,8 @@ export const CHECK_CHANGE_TOOL = crewmateTool({
           newBase: Type.String(),
           impact: stringEnum([...MERGE_REPAIR_IMPACTS]),
           changedPaths: Type.Array(Type.String()),
-          evidence: Type.String({ description: "How you compared the approved behavior" }),
-          validation: Type.String({ description: "The validation you ran at toHead" }),
+          evidence: Type.String(),
+          validation: Type.String(),
         },
         { description: CONFLICT_REPAIR_DESCRIPTION },
       ),
@@ -478,9 +478,7 @@ export const CHECK_CHANGE_TOOL = crewmateTool({
         {
           mark: Type.Integer({ minimum: 1 }),
           impact: stringEnum([...MERGE_GUIDANCE_IMPACTS]),
-          evidence: Type.String({
-            description: "Why the captain's words do or do not change the work",
-          }),
+          evidence: Type.String(),
         },
         { description: CAPTAIN_GUIDANCE_DESCRIPTION },
       ),

@@ -740,7 +740,7 @@ const requiredActionsParam = (role: EmitCardRole) =>
 const sharedCardParams = {
   required_actions: requiredActionsParam("crewmate"),
   title: Type.String({ description: CARD_PARAMS.title }),
-  body: Type.String({ description: CARD_PARAMS.body }),
+  body: Type.String(),
   id: Type.Optional(Type.String({ description: CARD_PARAMS.id })),
   width: Type.Optional(stringEnum(["wide", "full"], { description: CARD_PARAMS.width })),
   holds_place: Type.Optional(Type.Boolean({ description: CARD_PARAMS.holds_place })),
