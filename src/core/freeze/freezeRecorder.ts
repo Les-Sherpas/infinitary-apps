@@ -189,6 +189,33 @@ const frameSchema = z.object({
 });
 
 /**
+ * The main thread's native call path in a stall that went on for seconds with
+ * no JavaScript frame read (`./nativeSample.ts`), innermost first: `samples`
+ * is how many stacks were taken, all inside the stall, and each frame's how
+ * many of them it was in. A library that ships without a function's name gives
+ * the nearest name before it, so `offset`, the bytes past that name's start,
+ * runs far past any real function there; for an unnamed function, `???`, it is
+ * the bytes past the library's start.
+ */
+export const nativeStackSchema = z.object({
+  samples: z.number().int().positive(),
+  frames: z.array(
+    z.object({
+      name: z.string(),
+      library: z.string(),
+      samples: z.number().int().positive(),
+      offset: z.number().int().nonnegative().optional(),
+    }),
+  ),
+});
+
+/** When a native sample was asked for, and its stack once read; asked with no stack is a sample that failed or outlasted the stall. */
+const nativeFacts = {
+  nativeRequestedAt: z.string().optional(),
+  native: nativeStackSchema.optional(),
+};
+
+/**
  * One recorded stall. `frames` is the call path, innermost first. `uncertain`
  * says the names may not be where the time went: `waited`, the main thread
  * spent under half the stall on its own processor, so it was waiting on
@@ -228,10 +255,12 @@ export const freezeLineSchema = z.object({
   scheduling: schedulingSchema.optional(),
   // Optional for old records and recorders without a task-write counter.
   taskWrites: z.number().int().nonnegative().optional(),
+  // Optional for old records, hosts with no sampler, and stalls that were short or named in JavaScript.
+  ...nativeFacts,
 });
 export type FreezeLine = z.infer<typeof freezeLineSchema>;
 
-/** An unfinished stall retains capture timing, but has no measured end, processor time or frames. */
+/** An unfinished stall retains capture timing and a native sample, but has no measured end, processor time or JavaScript frames. */
 export const freezeIncidentSchema = z.union([
   freezeLineSchema,
   z.object({
@@ -248,6 +277,7 @@ export const freezeIncidentSchema = z.union([
     sleep: sleepSchema.optional(),
     system: systemMemorySchema.optional(),
     scheduling: schedulingSchema.optional(),
+    ...nativeFacts,
   }),
 ]);
 export type FreezeIncident = z.infer<typeof freezeIncidentSchema>;
@@ -301,6 +331,8 @@ export type TallyKeeper = {
   startRun(): void;
   ran(ms: number): void;
   add(line: FreezeIncident): void;
+  /** Keeps the native sample that reached a stall already added; it counts nothing again. */
+  sampled(line: FreezeLine): void;
   takeEarlier(): Promise<VersionSummary[]>;
   flush(): void;
   /** Writes what is left; nothing counts after it, and nothing writes the tally once it resolves. */
@@ -420,6 +452,12 @@ export class FreezeRecorder {
         if (system.success) this.system = system.data;
         return;
       }
+      // A native sample named only after its stall's line had been handed over.
+      if (message && typeof message === "object" && "sampled" in message) {
+        const sampled = freezeLineSchema.safeParse(message.sampled);
+        if (sampled.success) tally?.sampled(sampled.data);
+        return;
+      }
       const line = freezeIncidentSchema.safeParse(message);
       if (!line.success) return;
       tally?.add(line.data);
@@ -431,8 +469,9 @@ export class FreezeRecorder {
     // watchdog's own unref.
     worker.unref();
     // The newest heartbeat's stamp, speed probe and fastest probe, which the
-    // watchdog reads without a message (./watchdog.ts, BEAT_SLOT).
-    const beatClock = new BigInt64Array(new SharedArrayBuffer(8 * 3));
+    // watchdog reads without a message, and a slot it writes for its sampler
+    // (./watchdog.ts, BEAT_SLOT).
+    const beatClock = new BigInt64Array(new SharedArrayBuffer(8 * 4));
     worker.postMessage({
       record: {
         path: this.options.recordPath,
