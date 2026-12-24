@@ -518,12 +518,13 @@ export class FirstmateContext {
         const about = card.taskId
           ? `on ${task?.key || card.taskId} (task_id: ${card.taskId})`
           : "no task";
-        const cut = cutText(
-          cardMessageText(last).replace(/\s+/g, " ").trim(),
-          THREAD_EXCERPT_CHARS,
-        );
-        // An unsafe data reader's line is marked after the cut, so no cut splits its marks.
-        const excerpt = cards.threads.fromReader(card, last) ? readerDataLine(cut, last.at) : cut;
+        const text = cardMessageText(last);
+        const cut = cutText(text.replace(/\s+/g, " ").trim(), THREAD_EXCERPT_CHARS);
+        // A line its card read marks any of - an unsafe data reader's, or a
+        // reply whose notes carry a reader card's words - is marked whole
+        // after the cut, so no cut splits its marks.
+        const excerpt =
+          cards.threads.servedLine(card, last) === text ? cut : readerDataLine(cut, last.at);
         return `- card ${card.id} "${this.readerMark(card)(card.title)}" ${about}: ${count} message${
           count === 1 ? "" : "s"
         }, last from ${last.who}${last.through ? ` ${fromWords(last.through)}` : ""} ${ageText(now - last.at)} - "${excerpt}" (${THREAD_OWED_WORDS[owed]})`;

@@ -23,6 +23,7 @@ import type { TimelineEntry } from "@shared/timeline";
 import type { TaskEvent } from "../storage/taskEventStore";
 import type { TimelineRecord } from "../tasks/taskTimeline";
 import type { ReportDeclaration } from "../tasks/taskTurns";
+import { threadLineSummary } from "../tasks/threadLineSummary";
 import { cardEmitter, RUN_CARD_PREFIX } from "./cardIds";
 
 /**
@@ -189,9 +190,11 @@ export function answersWithAuthorWordsMarked(
 /**
  * The captain's notes on a card with its author's words passed through
  * `mark`: each excerpt, the line, question, heading and run card row it sits
- * in, and the page it marks. What the captain wrote on each note and the
- * part's kind, which the app names, stay as written. `mark` must give the
- * same words the same marks, as `answersWithAuthorWordsMarked` asks.
+ * in, the page it marks, and the keys naming its parts, which hold the
+ * parts' markup and reach an agent wherever a read serves the notes as
+ * saved. What the captain wrote on each note and the part's kind, which the
+ * app names, stay as written. `mark` must give the same words the same
+ * marks, as `answersWithAuthorWordsMarked` asks.
  */
 export function notesWithAuthorWordsMarked(
   notes: readonly CardNote[],
@@ -202,6 +205,8 @@ export function notesWithAuthorWordsMarked(
     const { where, page } = note;
     return {
       ...note,
+      key: marked(note.key),
+      ...(note.endKey !== undefined ? { endKey: marked(note.endKey) } : {}),
       excerpt: marked(note.excerpt),
       ...(page
         ? {
@@ -416,7 +421,8 @@ export function readerReport(
  * A reader's task history as an agent reads it (the `tasks` read's
  * `decisions` and `timeline` field): its own cards' words - offers, its
  * thread lines, the labels, names and proposals in the captain's answers,
- * their resolution lines and the summaries naming them - between the same
+ * the excerpts and places in the captain's notes, their resolution lines and
+ * the summaries naming them - between the same
  * saved marks the card read uses, and the captain's own words as written.
  * A card on its task that it did not emit, such as the first mate's, keeps
  * its words.
@@ -440,18 +446,22 @@ export function readerTimeline<T extends { entry: TimelineEntry; record: Timelin
     if (record.source === "card-message") {
       const message = record.message;
       if (crewmateWriterOf({ taskId }, message) !== taskId) {
-        return message.answers
-          ? {
-              ...source,
-              record: {
-                ...record,
-                message: {
-                  ...message,
-                  answers: answersWithAuthorWordsMarked(message.answers, mark),
-                },
-              },
-            }
-          : source;
+        if (!message.answers && !message.notes?.length) return source;
+        const typedOnly = threadLineSummary({ ...message, notes: undefined });
+        return {
+          ...source,
+          entry: entry.summary === typedOnly ? entry : { ...entry, summary: mark(entry.summary) },
+          record: {
+            ...record,
+            message: {
+              ...message,
+              ...(message.notes && { notes: notesWithAuthorWordsMarked(message.notes, mark) }),
+              ...(message.answers && {
+                answers: answersWithAuthorWordsMarked(message.answers, mark),
+              }),
+            },
+          },
+        };
       }
       return {
         ...source,
