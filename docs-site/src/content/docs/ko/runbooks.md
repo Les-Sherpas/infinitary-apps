@@ -37,7 +37,7 @@ Infinitary에는 기본 런북이 있고, 더 만들거나 추가할 수 있어�
 ## 기본 제공 런북 {#the-built-in-runbooks}
 
 대부분의 기본 제공 런북은 켜진 채로 시작해요.
-여섯 가지는 켜기 전까지 꺼져 있어요: **Batched pull requests**, **Pull request comments**, **Heartbeat**, **Computer cleanup**, **Advanced architecture**, **Formal verification**이에요.
+일곱 가지는 켜기 전까지 꺼져 있어요: **Batched pull requests**, **Pull request comments**, **Heartbeat**, **Self-improvement**, **Computer cleanup**, **Advanced architecture**, **Formal verification**이에요.
 **Computer cleanup**은 새로 설치했을 때만 꺼진 채로 시작하고, 전에 Infinitary를 쓰고 있었다면 쓰던 설정 그대로예요.
 
 - **Common workflows**: 일등항해사가 계획, 만들기, 고치기, 조사에 접근하는 방식이에요.
@@ -64,6 +64,9 @@ Infinitary에는 기본 런북이 있고, 더 만들거나 추가할 수 있어�
   [일을 기다리는 단계](/ko/tasks-and-crewmates/#a-step-that-waits-on-work)를 보세요.
 - **Heartbeat**: 알려 줄 것 없이 일이 기다리기 시작하거나 오래 조용하면, 일등항해사가 기다리는 일을 살펴보고 진행하거나 선장님께 한 번 물어요.
   설정 → **자동화**에서 일시 중지할 수 있는 자동화를 가져오고, 런북을 끄면 그 자동화도 사라져요.
+- **Self-improvement**: 일이 어떻게 진행됐는지 돌아보고 설정 변경을 제안하는 검토예요. 검토마다 카드 한 장에서 각 발견을 어떻게 할지 골라요.
+  매주 월요일 아침의 선원 검토와, 일등항해사가 코드 프로젝트마다 개발 검토, 아키텍처 검토, 백로그 정리를 제안하는 계획 카드를 가져오고, 각각 다른 평일에 실행돼요.
+  검토는 읽기만 하고 선장님이 고르기 전에는 아무것도 바꾸지 않아요. 런북을 끄면 그 자동화도 사라져요.
 - **Computer cleanup**: 동의한 뒤 읽기만 하는 살펴보기와, 남은 것 중 무엇을 멈출지 고르는 카드예요.
   [요청할 수 있는 일](/ko/what-you-can-ask-for/#a-look-at-a-computer-under-strain)을 보세요.
   켜져 있는 동안에는 Infinitary가 각 Mac의 macOS 파일 변경 서비스도 지켜보고, 메모리를 너무 많이 쓰면 **재시작하고 자동으로 관리**를 제안하는 카드를 보여줘요. 꺼져 있는 동안에는 이 서비스를 전혀 확인하지 않아요.

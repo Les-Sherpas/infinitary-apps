@@ -7451,6 +7451,8 @@
 "settingsRunbookProgramsName" = "程序";
 "settingsRunbookPullCommentsDescription" = "船员会回复自己拉取请求上的评论，直到合并：明确的修复自己完成，不明确的交给你选择。";
 "settingsRunbookPullCommentsName" = "拉取请求评论";
+"settingsRunbookSelfImprovementDescription" = "带来每周一次的船员回顾，提出对你的设置的改动；还有一张规划卡片，由大副帮你为每个项目选择回顾。";
+"settingsRunbookSelfImprovementName" = "自我改进";
 "settingsRunbookSequencesDescription" = "大副如何着手规划、构建、修复和调研。";
 "settingsRunbookSequencesName" = "常用工作流程";
 "settingsRunbookTestingDescription" = "规划和修改项目代码时的测试指南。";
