@@ -110,6 +110,7 @@
     "other": "Odczyty z {place} nie udają się od {time} – {count} nieudanej próby z rzędu."
   },
   "panelFailingStillShows": "Panel nadal pokazuje to, co odczytał ostatnio.",
+  "panelHeaderSearchTasks": "Szukaj zadań",
   "panelHide": "Ukryj",
   "panelIntegrationAskAgain": "Zapytaj ponownie",
   "panelIntegrationAsking": "Ten panel prosi o zgodę na działanie „{action}” w {place}. Karta z prośbą o zatwierdzenie jest już widoczna.",

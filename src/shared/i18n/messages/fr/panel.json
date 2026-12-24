@@ -108,6 +108,7 @@
     "other": "Les lectures depuis {place} échouent depuis {time}, {count} essais d’affilée."
   },
   "panelFailingStillShows": "Le panneau affiche toujours ce qu’il a lu en dernier.",
+  "panelHeaderSearchTasks": "Rechercher des tâches",
   "panelHide": "Masquer",
   "panelIntegrationAskAgain": "Redemander",
   "panelIntegrationAsking": "Ce panneau demande l’autorisation de {action} sur {place}. Sa carte d’approbation est affichée.",

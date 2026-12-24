@@ -114,6 +114,7 @@
     "other": "القراءة من {place} تفشل منذ {time}، {count} محاولة متتالية."
   },
   "panelFailingStillShows": "لا تزال اللوحة تعرض آخر ما قرأته.",
+  "panelHeaderSearchTasks": "البحث في المهام",
   "panelHide": "إخفاء",
   "panelIntegrationAskAgain": "الطلب مجددًا",
   "panelIntegrationAsking": "تطلب هذه اللوحة الإذن بـ: {action} على {place}. بطاقة الموافقة الخاصة بها معروضة.",

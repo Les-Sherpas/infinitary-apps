@@ -4015,6 +4015,7 @@
         <item quantity="other">Načítání ze služby %2$s selhává od %3$s, %1$s pokusů za sebou.</item>
     </plurals>
     <string name="panelFailingStillShows">Panel dál ukazuje, co naposledy načetl.</string>
+    <string name="panelHeaderSearchTasks">Hledat úkoly</string>
     <string name="panelHide">Skrýt</string>
     <string name="panelIntegrationAskAgain">Zeptat se znovu</string>
     <string name="panelIntegrationAsking">Tento panel žádá o svolení %1$s ve službě %2$s. Jeho karta ke schválení je zobrazená.</string>

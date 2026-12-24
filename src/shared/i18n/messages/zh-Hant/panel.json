@@ -104,6 +104,7 @@
     "other": "從 {place} 讀取自 {time} 起一直失敗，已連續 {count} 次。"
   },
   "panelFailingStillShows": "面板仍顯示它上次讀取的內容。",
+  "panelHeaderSearchTasks": "搜尋任務",
   "panelHide": "隱藏",
   "panelIntegrationAskAgain": "再問一次",
   "panelIntegrationAsking": "這個面板要求在 {place} 上{action}。它的核准卡片已顯示。",
