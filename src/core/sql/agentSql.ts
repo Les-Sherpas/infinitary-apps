@@ -1,8 +1,8 @@
 import type { SqlAnswer } from "@shared/personal/contracts";
-import { SQL_AGENT_VIEWS, sqlQuerySchema, sqlRefusal } from "@shared/sql";
+import { SQL_AGENT_LIMITS, SQL_AGENT_VIEWS, sqlQuerySchema, sqlRefusal } from "@shared/sql";
 import { boundParams } from "./agentSqlAnswers";
 import type { AgentHolds } from "./sqlProtocol";
-import type { SqlService } from "./sqlService";
+import { SqlService } from "./sqlService";
 
 /**
  * The first mate's and crewmates' read-only query over the record's views
@@ -19,6 +19,24 @@ export type AgentSqlInput = {
   /** A value for each `?`, as the command line wrote it (`boundParams`). */
   param?: readonly string[];
 };
+
+/**
+ * The agents' query process: a `SqlService` of its own beside the panels', so
+ * a slow agent query never delays a panel's.
+ */
+export function newAgentSqlService(
+  spawner: ConstructorParameters<typeof SqlService>[0]["spawner"],
+  databasePath: string,
+): SqlService {
+  return new SqlService({
+    spawner,
+    databasePath,
+    form: "agents",
+    timeMs: SQL_AGENT_LIMITS.timeMs,
+    idleMs: SQL_AGENT_LIMITS.idleMs,
+    log: (message) => console.warn(`[infinitary] agent sql: ${message}`),
+  });
+}
 
 export class AgentSql {
   constructor(

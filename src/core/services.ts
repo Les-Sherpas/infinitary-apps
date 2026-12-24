@@ -6,7 +6,6 @@ import { speakChoice } from "@shared/i18n/start";
 import { parseOfferingKey } from "@shared/modelSlots";
 import { runAntigravityMultiAccount, runComingSoonProviders } from "@shared/providers";
 import type { ComputerSignIns } from "@shared/signIns";
-import { SQL_AGENT_LIMITS } from "@shared/sql";
 import { startHomeAccountCards } from "./accounts/homeAccountCards";
 import { startHomeAccountUpkeep } from "./accounts/homeAccountUpkeep";
 import { initAttachmentsDir } from "./attachments";
@@ -118,7 +117,7 @@ import { startHomeSessionFactories } from "./session/homeSessionFactories";
 import { LOCAL_MACHINE_ID, type SessionFactories } from "./session/session";
 import { startHomeSharing } from "./sharing/homeSharing";
 import { newestProvider, OutputReports } from "./sharing/outputReport";
-import { AgentSql } from "./sql/agentSql";
+import { AgentSql, newAgentSqlService } from "./sql/agentSql";
 import { SqlService } from "./sql/sqlService";
 import { SettledBeforeAct } from "./standby/settled";
 import { readStandIns } from "./standIns";
@@ -266,16 +265,7 @@ export async function createServices(
     databasePath: join(paths.userData, "firstmate.db"),
     log: (message) => console.warn(`[infinitary] sql: ${message}`),
   });
-  // Agents' queries run in a process of their own (docs/ui-plugins.md,
-  // "Agents' queries"), so a slow agent query never delays a panel's.
-  const agentSqlService = new SqlService({
-    spawner: host.sqlProcess,
-    databasePath: join(paths.userData, "firstmate.db"),
-    form: "agents",
-    timeMs: SQL_AGENT_LIMITS.timeMs,
-    idleMs: SQL_AGENT_LIMITS.idleMs,
-    log: (message) => console.warn(`[infinitary] agent sql: ${message}`),
-  });
+  const agentSqlService = newAgentSqlService(host.sqlProcess, join(paths.userData, "firstmate.db"));
   // The person's own-server hosts the app knows (GitHub Enterprise), read from the sign-ins below.
   let knownForgeHosts: () => KnownForgeHost[] = () => [];
   const knownHosts = () => knownForgeHosts();
