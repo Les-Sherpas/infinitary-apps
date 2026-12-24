@@ -1,4 +1,5 @@
 import { X509Certificate } from "node:crypto";
+import { mkdirSync } from "node:fs";
 import type { IncomingMessage } from "node:http";
 import type { NetworkInterfaceInfo } from "node:os";
 import { join } from "node:path";
@@ -192,7 +193,10 @@ export function homeAt(
   const lines: DeviceUpdateEvent[] = [];
   const moved: string[] = [];
   const tasks = new TaskService({ db, now: clock.now });
-  const repos = new RepoRegistry(db, join(userData, "fleet"));
+  // Every home has this folder, and a rename links the project's folder in it.
+  const fleet = join(userData, "fleet");
+  mkdirSync(fleet);
+  const repos = new RepoRegistry(db, fleet);
   const computers = new Computers({
     pairing,
     work,
