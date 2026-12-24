@@ -1,5 +1,6 @@
-import { execFileSync } from "node:child_process";
-import { randomBytes } from "node:crypto";
+import { execFileSync, spawn } from "node:child_process";
+import { createHash, randomBytes } from "node:crypto";
+import { once } from "node:events";
 import {
   chmodSync,
   existsSync,
@@ -9,8 +10,9 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { join, posix, sep, win32 } from "node:path";
+import { delimiter, join, posix, sep, win32 } from "node:path";
 import {
+  HOME_MOVE_MANIFEST_LINES,
   HOME_MOVE_ORDERS_IN_FLIGHT,
   HOME_MOVE_STEPS,
   HOME_PACK_ORDER,
@@ -25,7 +27,9 @@ import { REMOTE_ACCESS_DISABLED } from "@shared/managedPolicy";
 import { moveOutOfReach } from "@shared/recordBar";
 import Database from "better-sqlite3";
 import { describe, expect, it, onTestFinished, vi } from "vitest";
+import type { ArriveRun } from "../../../tests/helpers/arriveProcess";
 import { setup as cardServiceSetup } from "../../../tests/helpers/cardServiceHarness";
+import { bundleNodePath } from "../../../tests/helpers/electronBundle";
 import {
   destination,
   filesUnder,
@@ -36,6 +40,7 @@ import {
   sh,
   VERSION,
 } from "../../../tests/helpers/homeMoveHarness";
+import { bundleNodeProcess } from "../../../tests/helpers/recordProcessBundle";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { DeviceOutOfReachError } from "../connection/connection";
 import type { CoreServices } from "../coreServices";
@@ -52,7 +57,7 @@ import { START_HERE_OFFER_MS } from "./outgoing";
 import { OutgoingRecord } from "./outgoingRecord";
 import { PACK_BYTES } from "./packs";
 import { movePending } from "./pendingMove";
-import { MOVED_AWAY_DIR, restoreAside, setAsideRecord } from "./record";
+import { ARRIVING_FILES, MOVED_AWAY_DIR, restoreAside, setAsideRecord } from "./record";
 import {
   askSignInsAgain,
   keepSignInsToAsk,
@@ -84,6 +89,22 @@ function cleanupsIn(trace: string): { folder: string | undefined; ended: boolean
       ? [{ folder: argv[argv.indexOf("-C") + 1], ended: ended.has(sid) }]
       : [],
   );
+}
+
+/** The programs running now whose command line names any of these. */
+function programsWith(...names: string[]): { pid: number; args: string }[] {
+  return execFileSync("ps", ["-axwwo", "pid=,stat=,args="], {
+    encoding: "utf8",
+    // Every program's whole command line: a busy computer's passes the default 1 MB.
+    maxBuffer: 64 * 1024 * 1024,
+  })
+    .split("\n")
+    .flatMap((line) => {
+      const [, pid, state, args] = /^\s*(\d+)\s+(\S+)\s+(.*)$/.exec(line) ?? [];
+      return pid && args && !state?.startsWith("Z") && names.some((name) => args.includes(name))
+        ? [{ pid: Number(pid), args }]
+        : [];
+    });
 }
 
 describe("moving the first mate to a computer that runs work", () => {
@@ -676,6 +697,146 @@ describe("moving the first mate to a computer that runs work", () => {
       expect(cleanups.every(({ ended }) => ended)).toBe(true);
     });
     expect(cleanupsIn(trace).map(({ folder }) => folder)).toEqual([later]);
+  });
+
+  // INF-17512: the app notes the git copying a project, since nothing ends that git with the app.
+  // Each case ends a real destination app while that git runs, then asks its next start.
+  it.each([
+    { git: "clone", takeOver: false },
+    { git: "fetch", takeOver: false },
+    { git: "clone", takeOver: true },
+  ])(
+    "ends the $git a stopped app left copying a project before it removes the folder (takeover: $takeOver)",
+    { timeout: 30_000 },
+    async ({ git: command, takeOver }) => {
+      const old = oldHome();
+      // A project whose files take twenty seconds to write out, as a large one's do.
+      for (let n = 0; n < 400; n++) writeFileSync(join(old.project, `page-${n}.html`), `${n}\n`);
+      writeFileSync(join(old.project, ".gitattributes"), "*.html filter=slow\n");
+      sh(old.project, "add", ".");
+      sh(old.project, "commit", "-q", "-m", "pages");
+      const to = destination();
+      ownRecord(to);
+      const before = filesUnder(to.homeData);
+      let order: { move: string; homeNumber: number; manifestSha256: string } | undefined;
+      const { outgoing } = move(old, to, {
+        ask: async (_id, channel, args) => {
+          if (channel === "inf:home:arrive") {
+            [order] = JSON.parse(JSON.stringify(args));
+            // The test asks its orders itself from here.
+            return new Promise(() => {});
+          }
+          return JSON.parse(
+            JSON.stringify(await to.incoming.answer(channel as HomeMoveOrderChannel, args)),
+          );
+        },
+      });
+      await outgoing.start("mini");
+      await vi.waitFor(() => expect(order).toBeDefined(), { timeout: 5_000 });
+      const arrive = order as NonNullable<typeof order>;
+      const arrivingDir = join(to.homeData, "work", HOME_ARRIVING_DIR);
+      const dir = join(arrivingDir, arrive.move);
+      if (takeOver) {
+        // A takeover's list names no bundle: its projects are cloned from where they live.
+        const list = join(dir, ARRIVING_FILES, HOME_MOVE_MANIFEST_LINES);
+        const [head, ...files] = readFileSync(list, "utf8").split("\n");
+        const manifest = JSON.parse(head as string);
+        for (const project of manifest.projects) {
+          delete project.bundle;
+          project.remotes = [{ name: "origin", url: old.project }];
+        }
+        const text = [JSON.stringify(manifest), ...files].join("\n");
+        writeFileSync(list, text);
+        arrive.manifestSha256 = createHash("sha256").update(text).digest("hex");
+      }
+
+      // `clone` writes each page slowly; for `fetch`, git itself starts late instead.
+      const tools = scratchDir("infinitary-slow-git-");
+      const config = join(tools, "gitconfig");
+      if (command === "clone")
+        writeFileSync(config, '[filter "slow"]\n\tsmudge = "sleep 0.05; cat"\n');
+      else {
+        writeFileSync(config, "");
+        const real = execFileSync("sh", ["-c", "command -v git"], { encoding: "utf8" }).trim();
+        writeFileSync(
+          join(tools, "git"),
+          `#!/bin/sh\ncase " $* " in *" fetch "*) sleep 20 ;; esac\nexec "${real}" "$@"\n`,
+          { mode: 0o755 },
+        );
+      }
+      const app = spawn(
+        process.execPath,
+        [
+          await bundleNodeProcess("tests/helpers/arriveProcess.ts"),
+          JSON.stringify({
+            folders: { homeData: to.homeData, arrivingDir, homeDir: to.homeDir },
+            order: arrive,
+            takeOver,
+          } satisfies ArriveRun),
+        ],
+        {
+          stdio: "ignore",
+          env: {
+            ...process.env,
+            GIT_CONFIG_GLOBAL: config,
+            NODE_PATH: bundleNodePath(),
+            PATH: `${tools}${delimiter}${process.env.PATH}`,
+          },
+        },
+      );
+      const groupOf = () => programsWith(tools, to.homeData).filter((each) => each.pid !== app.pid);
+      onTestFinished(() => {
+        app.kill("SIGKILL");
+        for (const { pid } of groupOf()) process.kill(pid, "SIGKILL");
+      });
+      const clone = join(to.homeData, "fleet", "website");
+      await vi.waitFor(
+        () => {
+          expect(groupOf().some(({ args }) => args.includes(` ${command} `))).toBe(true);
+          if (command === "clone") expect(existsSync(join(clone, "page-0.html"))).toBe(true);
+        },
+        { timeout: 10_000 },
+      );
+      const ended = once(app, "exit");
+      app.kill("SIGKILL");
+      await ended;
+      expect(groupOf()).not.toEqual([]);
+
+      const restarted = to.incomingAt(async () => false);
+      if (takeOver) expect(await restarted.recover(arrive.move)).toBe(null);
+      else
+        await expect(restarted.answer("inf:home:arrive", [arrive])).rejects.toThrow(
+          "The move was cut short here and is undone. Move your first mate again.",
+        );
+      expect(groupOf()).toEqual([]);
+      expect(existsSync(clone)).toBe(false);
+      expect(
+        filesUnder(to.homeData).filter((path) => !path.startsWith(`./work/${HOME_ARRIVING_DIR}/`)),
+      ).toEqual(before);
+    },
+  );
+
+  // INF-17512: a restart can hand the noted number to any program.
+  it("ends no program the system gave a finished git's number to since", async () => {
+    const to = destination();
+    const other = spawn("sleep", ["30"], { stdio: "ignore", detached: true });
+    onTestFinished(() => void other.kill("SIGKILL"));
+    const move = "7c0f4b52-3f0e-4e0f-9d53-1f8f5a4f2f10";
+    const dir = join(to.homeData, "work", HOME_ARRIVING_DIR, move);
+    mkdirSync(dir, { recursive: true });
+    const minuteAgo = Date.now() - 60_000;
+    writeFileSync(
+      join(dir, "arriving.json"),
+      JSON.stringify({
+        aside: false,
+        homeNumber: null,
+        clones: [],
+        copying: { pid: other.pid, at: minuteAgo },
+      }),
+    );
+    expect(await to.incoming.answer("inf:home:abandon", [{ move }])).toEqual({ dropped: true });
+    expect(other.signalCode).toBe(null);
+    expect(programsWith("sleep 30").map(({ pid }) => pid)).toContain(other.pid);
   });
 
   it("keeps a move a restart cut short while the first mate started, since it may run on the placed record, and refuses its abandon", async () => {

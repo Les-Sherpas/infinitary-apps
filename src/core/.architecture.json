@@ -2294,6 +2294,11 @@
       "why": "bundles and clones each project with git"
     },
     {
+      "from": "homeMove",
+      "to": "placed",
+      "why": "finds and ends the git a stopped app left copying a project"
+    },
+    {
       "from": "dispatcher",
       "to": "homeMove",
       "why": "serves the Ready list and the captain's click"

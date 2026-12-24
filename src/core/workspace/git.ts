@@ -80,6 +80,8 @@ export async function git(
      * it started, its remote helpers included (`gitProcess.ts`).
      */
     signal?: AbortSignal;
+    /** Hears git's process number as it starts (`gitProcess.ts`). */
+    onStart?: (pid: number) => void;
   } = {},
 ): Promise<string> {
   if (args[0] === "worktree")
@@ -475,6 +477,7 @@ async function startGit(
     /** Keeps this command from starting git's automatic cleanup (`gitCleanup.ts`). */
     noCleanup?: boolean;
     ownGroup?: boolean;
+    onStart?: (pid: number) => void;
   },
 ): Promise<string> {
   const app = bundledGit();
@@ -496,6 +499,7 @@ async function startGit(
     ...(options.input === undefined ? {} : { input: options.input }),
     ...(options.signal ? { signal: options.signal } : {}),
     ...(options.ownGroup ? { ownGroup: true } : {}),
+    ...(options.onStart ? { onStart: options.onStart } : {}),
     env: {
       // Named here, so `hostEnv` reads none of the route's hosts for settings this replaces.
       ...hostEnv({ GIT_CONFIG_PARAMETERS: parameters }),
