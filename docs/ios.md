@@ -1666,6 +1666,7 @@ XCTest timeouts are enabled in both modes: an ordinary test's default and maximu
 `PhoneWaitsTests` observes a real delayed file across a stalled reader, fails a missing file, expires a stalled clock at its wall cap, checks direct short-window observation and places the cards-share part's dismissing tap inside the card's Share sheet on the iPad (`phoneShareDismissPoint`).
 Its delayed file is written by a thread of its own, never a Swift task, and the reader's stall ends only after that write, so busy shared task threads cannot hold the write past the wall cap (INF-1396).
 Message-box, card-reply and address-sheet typing share `focusForPhoneTyping`: one tap, dismissal of iOS's first-use typing guide if shown, then observation of the field's actual keyboard focus before typing.
+The guide replaces the keys only as the keyboard finishes rising, so the helper looks for it until it shows or the keys hold still (INF-17139).
 The address journey dismisses the iPad number-pad popover on the sheet's title and observes the keyboard leaving before focusing the address; it never retries the field tap or types a priming character.
 A choice after paging waits for the restored native form reading as well as its enabled action.
 The gate starts `simulator-live.log` before XCTest starts, so a failed test that tears down the simulator domain cannot erase the earlier app, WebKit and system log.
