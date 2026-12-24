@@ -709,9 +709,7 @@
           "data-crew-formation horizontal overflow",
           "data-crew-formation vertical overflow",
           "data-crew-scene horizontal overflow",
-          "data-gate-title vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow"
+          "data-gate-title vertical overflow"
         ]
       },
       {
@@ -1464,9 +1462,7 @@
           "data-gate-choices horizontal overflow",
           "data-gate-title vertical overflow",
           "fm-gate-choice-line horizontal overflow",
-          "fm-gate-inner horizontal overflow",
-          "span vertical overflow",
-          "span vertical overflow"
+          "fm-gate-inner horizontal overflow"
         ]
       },
       {
