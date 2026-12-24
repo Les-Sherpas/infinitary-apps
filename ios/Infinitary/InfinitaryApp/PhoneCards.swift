@@ -1408,6 +1408,10 @@ struct PhoneCardPane: View {
                 .onChange(of: revealedNote?.seq) {
                     withAnimation(reduceMotion ? nil : PhoneTheme.surfaceMove) { scroller.scrollTo(Self.noteReveal, anchor: .center) }
                 }
+                // A choice's question is taller than the choices it replaces, so in the scroller it opens with its buttons in view.
+                .onChange(of: discardOffer != nil || carefulOffer != nil ? contentHeight : nil) { _, asks in
+                    if asks != nil, !pinsFrame { scroller.scrollTo(Self.contentEnd, anchor: .bottom) }
+                }
                 .onChange(of: replyGrew) {
                     if !pinsFrame { scroller.scrollTo(restsWithChoices ? Self.contentEnd : Self.replyRest, anchor: .bottom) }
                 }

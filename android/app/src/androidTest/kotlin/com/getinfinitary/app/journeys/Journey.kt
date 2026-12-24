@@ -389,7 +389,7 @@ abstract class Journey {
     }
 
     /** Where what matches stands on the screen, or null while it is not shown or is drawn again. */
-    private fun placeOf(selector: BySelector): Rect? = try {
+    protected fun placeOf(selector: BySelector): Rect? = try {
         device.findObject(selector)?.visibleBounds
     } catch (_: StaleObjectException) {
         null

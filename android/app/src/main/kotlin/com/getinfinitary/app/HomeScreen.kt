@@ -1567,14 +1567,20 @@ private fun DiscardQuestion(enabled: Boolean, answer: (Boolean) -> Unit) =
     ConfirmQuestion(PhoneMessages.`cardMergeDiscardConfirm`(), PhoneMessages.`cardMergeDiscard`(), danger = true,
         tag = "card-discard", enabled = enabled, answer = answer)
 
-/** A choice that asks first, in place of the foot's choices: its question, then Cancel, focused, and the choice itself. */
+/**
+ * A choice that asks first, in place of the foot's choices: its question, then Cancel, focused, and the choice itself.
+ * It stands taller than the choices it replaces, so it scrolls into view as it opens, its buttons last: they win a card
+ * too short for both.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ConfirmQuestion(words: String, yes: String, danger: Boolean, tag: String, enabled: Boolean, answer: (Boolean) -> Unit) {
     val cancel = remember { FocusRequester() }
-    Column(Modifier.fillMaxWidth().padding(horizontal = PhoneTheme.space3, vertical = PhoneTheme.space2)) {
+    val whole = remember { BringIntoViewRequester() }
+    val buttons = remember { BringIntoViewRequester() }
+    Column(Modifier.fillMaxWidth().bringIntoViewRequester(whole).padding(horizontal = PhoneTheme.space3, vertical = PhoneTheme.space2)) {
         Text(words, color = LocalPalette.current.secondary)
-        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2, Alignment.End)) {
+        FlowRow(Modifier.fillMaxWidth().bringIntoViewRequester(buttons), horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2, Alignment.End)) {
             Box(Modifier.focusRequester(cancel)) {
                 PhoneButton(PhoneMessages.`recordDropCancel`(), tag = "$tag-cancel") { answer(false) }
             }
@@ -1583,5 +1589,11 @@ private fun ConfirmQuestion(words: String, yes: String, danger: Boolean, tag: St
             }
         }
     }
-    LaunchedEffect(cancel) { cancel.requestFocus() }
+    LaunchedEffect(cancel) {
+        cancel.requestFocus()
+        // The scroller learns the question's height as the frame that first draws it lays out.
+        withFrameNanos {}
+        whole.bringIntoView()
+        buttons.bringIntoView()
+    }
 }

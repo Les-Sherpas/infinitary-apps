@@ -48,7 +48,8 @@ extension PhoneJourney {
         let question = "@\(handle)'s own Infinitary record says this version already passed a careful review. Review it carefully again anyway?"
         // XCTest refuses a string subscript past 128 characters, which the question is; a predicate has no such limit.
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", question)).firstMatch.exists, app.debugDescription)
-        XCTAssertTrue(app.buttons["card-careful-confirm"].exists, app.debugDescription)
+        waitUntilHittable(cancel)
+        waitUntilHittable(app.buttons["card-careful-confirm"])
         picture("their-pull-request-confirm")
         tapOnPhone(cancel)
         XCTAssertTrue(careful.waitForPresence(timeout: 10), app.debugDescription)

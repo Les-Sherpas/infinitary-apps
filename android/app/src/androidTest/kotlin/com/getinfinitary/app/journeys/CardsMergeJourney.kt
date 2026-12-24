@@ -73,12 +73,17 @@ class CardsMergeJourney : Journey() {
         val minus = requireVisible(inCard(page, "card-aside"), "the card's minus")
         assertTrue("The chip sits under the bar, clear of its controls\n${dump()}", chip.visibleBounds.top >= minus.visibleBounds.bottom)
         picture("their-pull-request-bar")
+        val tall = requireVisible(By.res("card-action-review-carefully"), "Review carefully").visibleBounds.height()
         tap(By.res("card-action-review-carefully"))
         requireVisible(By.res("card-careful-cancel"), "the question's Cancel")
         requireVisible(
             By.text("@$handle's own Infinitary record says this version already passed a careful review. Review it carefully again anyway?"),
             "the question naming the author's record",
         )
+        // Both buttons are one line in the same style as the choice they follow, so a shorter one is cut off by the card.
+        assertTrue("The question opens with both of its buttons whole\n${dump()}", CardNodes.waitUntil(WAIT_MS) {
+            listOf("card-careful-cancel", "card-careful-confirm").all { placeOf(By.res(it))?.let { place -> place.height() >= tall } == true }
+        })
         picture("their-pull-request-confirm")
         tap(By.res("card-careful-cancel"))
         requireVisible(By.res("card-action-review-carefully"), "the choices back after Cancel")
