@@ -10,6 +10,7 @@ import type { RepoView } from "@shared/repos";
 import { Batches, type BatchesOptions } from "../batches/batches";
 import { StalledBatches } from "../batches/stalled";
 import type { WorkflowRun } from "../forge";
+import { currentRequest } from "../session/requestLimit";
 import { answerAsks } from "../storage/decisionStore";
 import type { InboxStore } from "../storage/inboxStore";
 import type { MergeAuthorization, TaskRecord } from "../storage/taskRecords";
@@ -149,6 +150,7 @@ export function createOwnBatches(owners: {
     repos: owners.repos,
     forgeFor,
     now: owners.ticker.now,
+    request: currentRequest,
     approved: (taskId, head, repo) => {
       const kept = approval(taskId, head);
       const record = tasks.get(taskId);

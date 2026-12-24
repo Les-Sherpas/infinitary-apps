@@ -594,6 +594,23 @@ describe("FirstmateAgent", () => {
     expect(card.length).toBeLessThan(400);
   });
 
+  // INF-16816: a context keeps each open card's digest between reads, which
+  // a revision of the card's body must not leave behind.
+  it("reads a revised open card's new body into its line", async () => {
+    const card = crewCard("card-t58-1", "t58", "PR 58 is merged", "<p>Merged into main.</p>");
+    const { agent, supervisor } = setup({
+      seedTasks: [{ id: "t58", title: "Check if PR 58 merged", status: "idle" }],
+      seedCards: [card],
+    });
+    const line = () =>
+      decodeContext(agent.buildContextBlock()).open_cards?.find(
+        (entry) => entry.card_id === card.id,
+      )?.line;
+    expect(line()).toContain('"PR 58 is merged": Merged into main.');
+    supervisor.cards.put({ ...card, body: "<p>Reverted from main.</p>" });
+    expect(line()).toContain('"PR 58 is merged": Reverted from main.');
+  });
+
   // INF-15559: the first mate called a card on the captain's stack that the
   // captain had put aside, since its open cards said nothing of where each was.
   it("names the place of each open card the stack does not draw, and none for one it draws", async () => {

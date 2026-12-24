@@ -24,10 +24,10 @@ On Linux and Windows, it says your crew uses them only with your approval, but a
 Secrets stay on the computer where your first mate lives.
 On a computer that controls your first mate from elsewhere, **Settings**, then **Secrets** shows the same secrets.
 There you can add, replace and forget a secret, end access, review or cancel a waiting request, and export or delete **Use history**.
-**Unlock or check again**, **Backup and restore**, **Start over** and setting up approving devices stay on the computer where your first mate lives.
+KWallet and KeePassXC still need you to unlock them on their own screen.
 Where your first mate's secret store is GNOME Keyring on Linux, you can also unlock it or set it up from there ([When Secrets cannot open](#when-secrets-cannot-open)).
-While that computer cannot confirm it is you, you set up an approving device from a computer that controls it instead ([When your computer cannot confirm you](#when-your-computer-cannot-confirm-you)).
-**Copy value** also works in a linked Mac window set up to approve, after that Mac’s Touch ID.
+You can [set up your first approving device](#when-your-computer-cannot-confirm-you) from any computer that controls your first mate, including Linux.
+An approving Mac or Windows PC also offers **Copy value**, **Backup and restore** and **Start over**.
 A linked Mac or Windows PC window already set up to approve can remove a saved decision or stop a device’s approvals with that computer’s Touch ID, password or Windows Hello.
 Changes to secrets, access and use history from another computer show in **Activity**, naming that computer.
 
@@ -62,7 +62,7 @@ Type a secret only into a field Infinitary draws, never into a card's reply fiel
 
 When you need a value yourself, such as to paste a key into a website, open the secret's row and choose **Copy value**.
 At the first mate’s computer, macOS accepts Touch ID or your password, Linux asks for your password, and Windows accepts Windows Hello or your Windows password.
-In a linked Mac window set up to approve, the Mac you are using requires its own Touch ID; a password does not approve that copy.
+On a linked computer set up to approve, use Touch ID on a Mac or Windows Hello on a PC. A password alone cannot approve that copy.
 
 The value goes only onto the clipboard of the computer where you confirmed the copy.
 On a Mac and on Windows, it does not travel to your other devices.
@@ -72,7 +72,7 @@ The row then says "Copied. It leaves the clipboard at" a time, 90 seconds after 
 Infinitary clears it then, or when you choose **Clear now**, or when you quit Infinitary.
 If you have copied something else since, it leaves your clipboard alone.
 
-At the first mate’s computer, the secret's row and [Use history](#use-history-and-backups) say **Copied by you**. For a linked Mac, the row records when you authorized the copy, and Use history names the Mac that authorized it, not whether the value reached its clipboard.
+At the first mate’s computer, the secret's row and [Use history](#use-history-and-backups) say **Copied by you**. For a linked Mac or Windows PC, the row records when you authorized the copy, and Use history names the computer that authorized it, not whether the value reached its clipboard.
 Where your computer cannot confirm it is you, the button is off and the row says why.
 
 Your first mate never copies a value.
@@ -212,7 +212,8 @@ It stays until you delete it, with **Export history** and **Delete history**.
 
 **Backup and restore** has **Save encrypted backup**, which saves an encrypted copy and a separate recovery key.
 Keep them apart: anyone with both can read the saved values, and there is no key reset.
-**Restore from backup** replaces your stored values, and clears saved decisions, Always allowed, phone approvals and temporary access.
+On an approving Mac or Windows PC, choose both files and confirm on that computer. The backup stays where you save it.
+**Restore from backup** replaces your stored values and clears saved decisions, Always allowed, device approvals and temporary access.
 
 ## When your computer cannot confirm you
 
@@ -229,7 +230,7 @@ On an approving Mac or Windows PC, you can also choose **Always allow** or **All
 If a linked Mac or Windows PC window is already set up to approve, **Remove** and **Stop approvals** are available again in the first mate’s **Secrets** settings.
 After answering the question there, open **Secrets** on the named computer and confirm with its own Touch ID, password or Windows Hello.
 
-To set up an approving device, use a Mac, Windows PC or Linux computer that controls your first mate:
+For your first approving device, use any computer that controls your first mate and can confirm it’s you. For another device, use a controlling Mac or Windows PC already set up to approve. If none is set up and your first mate’s computer cannot confirm it’s you, any controlling Mac or Windows PC can confirm instead.
 
 1. In Settings → **Devices** on that computer, turn on **Approves secret uses** on the row of the phone, Mac or Windows PC that should approve.
 2. When the card appears, check that its code matches the one that device shows.
@@ -238,6 +239,12 @@ To set up an approving device, use a Mac, Windows PC or Linux computer that cont
 **Activity** then names the computer that confirmed it.
 
 ## When Secrets cannot open
+
+If Secrets is still locked when your first mate starts on Linux, a card appears in every window.
+Until you unlock it, the crew can’t use saved secrets, sign-ins from Integrations, or Google and MCP keys.
+With GNOME Keyring, enter the keyring password on the card, even from another computer.
+With KWallet or KeePassXC, unlock the store on the Linux computer itself.
+The card disappears from every window as soon as Secrets opens.
 
 If your computer's secret store is locked, Secrets shows **Storage locked**, with **Unlock or check again**.
 Requests keep waiting until it opens.
@@ -256,8 +263,8 @@ With another secret store, Secrets says that only that computer's own screen ope
 
 If Infinitary can no longer read what it kept, Secrets shows **Recovery needed** and allows no use.
 **Recovery options** opens **Backup and restore**, to restore from a backup.
-**Start over** clears your stored secrets, saved decisions, phone approvals and temporary access, and it cannot be undone.
-On a computer that cannot confirm it is you, **Restore from backup** and **Start over** are off, and the notice says what to change so that computer can confirm you.
+**Start over** clears your stored secrets, saved decisions, device approvals and temporary access, and it cannot be undone.
+You can confirm **Restore from backup** or **Start over** on an approving Mac or Windows PC if your first mate can still verify its approval. Without that record, you need confirmation on the computer where your first mate lives.
 
 ## Signed-in sites
 

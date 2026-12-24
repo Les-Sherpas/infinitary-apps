@@ -17,6 +17,7 @@ import { PLACED_COPY_CHUNK_BYTES, placedCardAnswerSchema, placedSecretsSchema } 
 import { toolTextSchema, WORK_TOOL_REQUESTS, type WorkToolChannel } from "@shared/workTools";
 import { appTool } from "../axi/appToolWords";
 import { contractChange, listsChange } from "../connection/contractChanges";
+import type { ProtectedPlaces } from "../files/fileReach";
 import { filesAskedOfHome, type TaskFiles } from "../files/taskFiles";
 import { PLACED_RELEASE_FILE_REFUSAL } from "../forge";
 import { viewsForOlderHome } from "../forge/storyMap";
@@ -63,7 +64,7 @@ export type TaskAsks = {
 /** What this computer lends a task's tools here (`SessionHostOptions`, where each is described). */
 export type ToolCallbackOptions = {
   tasks: PlacedTasks;
-  protectedPlaces?: readonly string[];
+  protectedPlaces?: ProtectedPlaces;
   mediaProbe?: MediaProbe;
   typefaceProbe?: TypefaceProbe;
   homeVersion?: () => string | null;
@@ -79,6 +80,8 @@ const REPORT_WAITS_ON = contractChange("report-waits-on");
 const CREW_STOP = contractChange("crew-stop");
 /** A tasks query's `tag` filter reaches a home only once it reads it. */
 const TASKS_TAG = contractChange("tasks-tag");
+/** A review window's tasks and conversation reads reach a home only once it answers them. */
+const REVIEW_WINDOW_READS = contractChange("review-window-reads");
 /** A tasks query's `side_effect` filter reaches a home only once it reads it. */
 const TASKS_SIDE_EFFECT = contractChange("tasks-side-effect");
 /** A reword of a waiting write (`github-write-replaces.md`). */
@@ -334,9 +337,29 @@ export function toolCallbacks(
         throw new Error(
           `${HOME.the} runs an older Infinitary that cannot list tasks by side_effect.`,
         );
+      // An older home drops the window and would list tasks outside it.
+      if (
+        (input.since !== undefined || input.until !== undefined) &&
+        !listsChange(options.homeChanges?.() ?? null, REVIEW_WINDOW_READS)
+      )
+        // i18n-exempt: served to the crewmate as a tool error
+        throw new Error(
+          `${HOME.the} runs an older Infinitary that cannot read a review window. Update Infinitary there, or list tasks without since and until.`,
+        );
       return (
         forwarded.onQueryTasks?.(input, signal) ??
         Promise.reject(new Error("tasks is not forwarded."))
+      );
+    },
+    onReadConversation: (input, signal) => {
+      if (!listsChange(options.homeChanges?.() ?? null, REVIEW_WINDOW_READS))
+        // i18n-exempt: served to the crewmate as a tool error
+        throw new Error(
+          `${HOME.the} runs an older Infinitary that cannot read the captain's conversation. Update Infinitary there, or ask the first mate with report --needs-firstmate what the captain said.`,
+        );
+      return (
+        forwarded.onReadConversation?.(input, signal) ??
+        Promise.reject(new Error("conversation is not forwarded."))
       );
     },
     onFollowup: (input, signal) => {

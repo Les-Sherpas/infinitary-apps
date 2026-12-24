@@ -28,21 +28,15 @@ import type { RemoteLoginRefusedAnswer } from "@shared/remoteLogin";
 import { opensPullRequest, repoRemovalRefusal } from "@shared/repos";
 import { resolveTakingWork } from "@shared/workComputer";
 import { WORK_SETUP_ONLY } from "@shared/workSetup";
-import {
-  asAView,
-  askedFromAView,
-  askingView,
-  askingViewActor,
-  askingViewLists,
-} from "./askedFromAView";
+import { asAView, askedFromAView, askingViewLists } from "./askedFromAView";
 import { seatTool } from "./axi/appToolWords";
 import { batchesViewOf } from "./batches/viewSources";
 import { browserPolicyResult, withoutBrowserAttachment } from "./browser/browserPolicy";
 import { type BrowserViewer, BrowserViews } from "./browser/browserViews";
+import { callCapabilities } from "./call/calls";
 import { prepareComposerTurn } from "./composerTurn";
-import { CONTRACT_CHANGES, contractChange, listsChange } from "./connection/contractChanges";
+import { CONTRACT_CHANGES, contractChange } from "./connection/contractChanges";
 import type { CoreServices } from "./coreServices";
-import { setDeviceAbility } from "./devices/abilityChanges";
 import { isCaptainInput } from "./devices/captainPlaces";
 import { RemoteLoginRefusedError } from "./devices/remoteLogin";
 import { accountHandlers } from "./dispatcher/accountHandlers";
@@ -57,9 +51,11 @@ import {
   createCatalogDispatch,
 } from "./dispatcher/catalogDispatch";
 import { crewGroupingHandlers } from "./dispatcher/crewGroupingHandlers";
+import { deviceSwitchHandlers } from "./dispatcher/deviceSwitchHandlers";
 import { integrationHandlers } from "./dispatcher/integrationHandlers";
 import { knowledgeHandlers } from "./dispatcher/knowledgeHandlers";
 import { localYesHandlers } from "./dispatcher/localYesHandlers";
+import { pluginHandlers } from "./dispatcher/pluginHandlers";
 import { projectHandlers } from "./dispatcher/projectHandlers";
 import { moveRepositories } from "./dispatcher/repositoryMove";
 import { resetHandlers } from "./dispatcher/resetHandlers";
@@ -78,19 +74,6 @@ import { isAllowedOpenExternalUrl } from "./openExternal";
 import { CardChoiceUnavailableError } from "./orchestrator/cardActions";
 import { projectFilterOf } from "./orchestrator/projectFilter";
 import type { OwnWindow } from "./ownWindow";
-import {
-  appPanelChangeGrant,
-  appPanelGatesOf,
-  appPanelsFor,
-  appPanelVersion,
-} from "./personal/appPanelsServed";
-import { panelChange, windowOfDevice } from "./personal/panelChange";
-import { readPanelGraph } from "./personal/panelGraph";
-import {
-  type PanelLibraryFile,
-  readAppPanelFiles,
-  readPanelLibrary,
-} from "./personal/panelLibrary";
 import { answerPhoneAsk, isPhoneAsk, phoneOnly } from "./phoneAsks";
 import type { CustomApiFileSource } from "./pi/customApiFileSource";
 import type { AuthInteractionBridge } from "./pi/piAuth";
@@ -120,10 +103,6 @@ export type CoreActor = ActionActor | { kind: "device"; deviceId: string };
 
 /** A Crewmate tab read answered with the lines from the first one that moved (`crewmate-transcript-tails.md`). */
 const CREWMATE_TRANSCRIPT_TAILS = contractChange("crewmate-transcript-tails");
-/** A call's voice moving through its window's cards (`call-voice-moves.md`). */
-const CALL_VOICE_MOVES = contractChange("call-voice-moves");
-/** A call's voice pressing a button held for the click, lit in its window (`call-voice-held-presses.md`). */
-const CALL_VOICE_HELD_PRESSES = contractChange("call-voice-held-presses");
 
 /**
  * Remote Login refusals always carry their typed kind and lines; other failures reject.
@@ -262,8 +241,6 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
   services.devices?.subscribe?.(() => deviceTailscale.devicesChanged());
   services.workDevices?.onViewDevice?.(() => deviceTailscale.devicesChanged());
   services.workDevices?.onWorkDevice?.(() => deviceTailscale.devicesChanged());
-  /** The panel library as this run read it, which its build fixed (`inf:plugins:library`). */
-  let panelLibrary: Promise<PanelLibraryFile[]> | undefined;
   // A command's own entry wins even when a window is beside it. Only a
   // run without a service manager needs that window's native login item.
   const startAtLogin = async (set?: boolean): Promise<boolean> => {
@@ -605,7 +582,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:repos:folder:set": (path) => services.repos.setProjectsFolder(path),
 
-    "inf:computers:resources": () => services.computerResourceFeed.read(),
+    "inf:computers:resources": (...demand) => services.computerResourceFeed.readAs(demand[0]),
     "inf:computers:presence": () => computerPresenceOf(services.computers.list()),
     "inf:computers:directions": () => services.computerDirections(),
 
@@ -614,14 +591,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:devices:list": () => services.computers.list(),
     "inf:devices:invite": (request) => services.inviteDevice(request),
     "inf:devices:remove": (deviceId, when) => services.computers.remove(deviceId, when),
-    "inf:devices:own-name": () => {
-      const names = services.devices.names.ownNames(services.ownComputerName);
-      const awake = services.ownAwakeLine();
-      return awake ? { ...names, awake } : names;
-    },
+    ...deviceSwitchHandlers(services),
     "inf:devices:rename": (...a) => services.devices.rename(...a, services.ownComputerName),
-    "inf:devices:set-ability": (deviceId, ability, on) =>
-      setDeviceAbility(services, deviceId, ability, on, askingView()),
     // Answered in `Computers.foldAsked`, which knows the window that asked.
     "inf:devices:fold": () => Promise.reject(new Error("Only a Mac's own window folds its entry.")),
     "inf:devices:keep": (deviceId) => services.computers.keep(deviceId),
@@ -1023,8 +994,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return { ok: true as const };
     },
 
-    // An Update now from an older view waits as Update does: the checker reads only the yes to
-    // updates with no password, which this computer's own window alone gives.
+    // Only a local install can carry allowPasswordFree. A paired window uses a separate SSH step.
+    "inf:admin-step:home": (request) => services.adminSteps.ask(request),
     "inf:update:install": (options) => services.updateChecker.install(options),
     ...dispatcherHomeUpdates(options),
     "inf:update:later": () =>
@@ -1383,7 +1354,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:forges:changes": () => services.forgeChanges(),
 
-    ...secretsHandlers(services),
+    ...secretsHandlers(services, viewWindows),
     ...homeMoveHandlers(options.homeMove, () => refusalUnless(policyNow(), ["work-computers"])),
     ...standbyHandlers(options.standbys, () => refusalUnless(policyNow(), ["work-computers"])),
     ...integrationHandlers(services, options.signInReturns, say),
@@ -1446,95 +1417,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:plugins:fetch": (call) => services.pluginFetch(call),
     "inf:sql:query": (request) => services.sql.query(request),
-    // Personal extensions (talk-to-personalize Step 2).
-    // A panel being built shows only in a window on this computer
-    // (docs/view.md, "Panels in every window").
-    "inf:plugins:personal:list": () => {
-      const snapshot = services.personal.snapshot();
-      return askedFromAView() ? { extensions: snapshot.extensions } : snapshot;
-    },
-    "inf:plugins:kept-file": (panelId, fileId, offset) =>
-      services.personal.keptFilePiece(panelId, fileId, offset),
-    "inf:plugins:files": async (request) => {
-      if (request.draft && askedFromAView()) return null;
-      const dir = services.personal.framePanelDir(
-        request.source,
-        request.id,
-        request.version,
-        request.draft ? { draft: true } : {},
-      );
-      if (!dir) return null;
-      const files = await readPanelGraph(dir);
-      return {
-        builtFor: host.app.version,
-        files: [...files].map(([path, bytes]) => ({
-          path,
-          data: Buffer.from(bytes).toString("base64"),
-        })),
-      };
-    },
-    // The library a panel's files import, for a phone or a window on another
-    // version (docs/view.md): only at this computer's version, read once a run.
-    "inf:plugins:library": async ({ version }) => {
-      const lib = host.frameLib;
-      if (!lib || version !== host.app.version) return null;
-      panelLibrary ??= readPanelLibrary(lib).catch((error: unknown) => {
-        panelLibrary = undefined;
-        throw error;
-      });
-      return { version, files: await panelLibrary };
-    },
-    // The app's own panels a phone may draw (docs/view.md, "The app's own
-    // panels on the phone"), and one of them's files at the version listed.
-    "inf:plugins:app-panels": () =>
-      appPanelsFor(appPanelGatesOf(services), host.frameLib?.pins, host.app.version),
-    "inf:plugins:app-panel-files": async ({ id, version }) => {
-      const lib = host.frameLib;
-      if (!lib) return null;
-      const shown = appPanelsFor(appPanelGatesOf(services), lib.pins, host.app.version);
-      if (appPanelVersion(shown, id) !== version) return null;
-      return { builtFor: host.app.version, files: await readAppPanelFiles(lib, id) };
-    },
-    // The placement a crewmate waits on is this computer's window's: a
-    // window on another computer places its panels its own way.
-    "inf:plugins:personal:mounts": (mounts) => {
-      if (!askedFromAView()) services.panelMounts.note(mounts);
-      return { ok: true };
-    },
-    "inf:plugins:invoke": (extensionId, action, input, options) =>
-      services.personal.invoke(extensionId, action, input, options),
-    "inf:plugins:db": (request) => services.personal.storeRequest(request),
-    "inf:plugins:retry": (extensionId, options) => services.personal.retry(extensionId, options),
-    "inf:plugins:update": (extensionId) => services.personal.askUpdate(extensionId),
-    // A project panel's Allow puts its add card up: the panel's own, or its runbook's.
-    "inf:plugins:allow": (extensionId) => {
-      const panel = services.projectPanels.itemOf(extensionId);
-      if (panel) return services.projectPanels.allow(panel);
-      const runbook = services.projectRunbooks.itemOf(extensionId);
-      return runbook ? services.projectRunbooks.allow(runbook) : false;
-    },
-    "inf:plugins:ask-firstmate": (extensionId) => services.personal.askFirstmate(extensionId),
-    "inf:plugins:pressed": (extensionId) => services.personal.notePressed(extensionId),
-    "inf:plugins:off-panels": () => services.personal.offPanels(),
-    "inf:plugins:remove": (extensionId, source) => services.removePanel(extensionId, source),
-    "inf:plugins:integrations": (extensionId, request, options) =>
-      services.personal.integrationsRequest(extensionId, request, options),
-    "inf:plugins:ask-again": (extensionId, integration, action) =>
-      services.personal.askAgain(extensionId, integration, action),
-    // A panel's change of a setting it was granted, run as the captain
-    // (`personal/panelChange.ts`), from whichever window or phone asked it.
-    "inf:plugins:settings:change": (extensionId, action, value) =>
-      panelChange(
-        outer,
-        (id, name) =>
-          appPanelChangeGrant(appPanelGatesOf(services), id, name) ??
-          services.personal.changeGrant(id, name),
-        extensionId,
-        action,
-        value,
-        askingViewActor(),
-        windowOfDevice(outer),
-      ),
+    ...pluginHandlers(services, host, () => outer),
   };
 
   const { runOf, trail } = createActionTrail(services, options);
@@ -1634,8 +1517,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return services.calls.start(input, {
         hear,
         onGone: (listener) => viewer.onGone(listener),
-        moves: listsChange(viewer.changes, CALL_VOICE_MOVES),
-        held: listsChange(viewer.changes, CALL_VOICE_HELD_PRESSES),
+        ...callCapabilities(viewer.changes),
         phone: viewer.phone === true,
       });
     }

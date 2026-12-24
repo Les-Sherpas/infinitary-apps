@@ -4203,6 +4203,66 @@
       <string>%1$@ · %2$ld ждут входа</string>
     </dict>
   </dict>
+  <key>settingsAutomationCostDay</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Запускается примерно %1$ld раз в день. Каждый запуск — это ход старпома, даже если ничего не изменилось.</string>
+      <key>few</key>
+      <string>Запускается примерно %1$ld раза в день. Каждый запуск — это ход старпома, даже если ничего не изменилось.</string>
+      <key>many</key>
+      <string>Запускается примерно %1$ld раз в день. Каждый запуск — это ход старпома, даже если ничего не изменилось.</string>
+      <key>other</key>
+      <string>Запускается примерно %1$ld раза в день. Каждый запуск — это ход старпома, даже если ничего не изменилось.</string>
+    </dict>
+  </dict>
+  <key>settingsAutomationCostWatch</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Проверяет раз в %1$ld минуту, не расходуя ваш лимит. Каждое изменение — один ход старпома, не больше %2$@ в час.</string>
+      <key>few</key>
+      <string>Проверяет раз в %1$ld минуты, не расходуя ваш лимит. Каждое изменение — один ход старпома, не больше %2$@ в час.</string>
+      <key>many</key>
+      <string>Проверяет раз в %1$ld минут, не расходуя ваш лимит. Каждое изменение — один ход старпома, не больше %2$@ в час.</string>
+      <key>other</key>
+      <string>Проверяет раз в %1$ld минуты, не расходуя ваш лимит. Каждое изменение — один ход старпома, не больше %2$@ в час.</string>
+    </dict>
+  </dict>
+  <key>settingsAutomationCostWeek</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Запускается примерно %1$ld раз в неделю. Каждый запуск — это ход старпома, даже если ничего не изменилось.</string>
+      <key>few</key>
+      <string>Запускается примерно %1$ld раза в неделю. Каждый запуск — это ход старпома, даже если ничего не изменилось.</string>
+      <key>many</key>
+      <string>Запускается примерно %1$ld раз в неделю. Каждый запуск — это ход старпома, даже если ничего не изменилось.</string>
+      <key>other</key>
+      <string>Запускается примерно %1$ld раза в неделю. Каждый запуск — это ход старпома, даже если ничего не изменилось.</string>
+    </dict>
+  </dict>
   <key>settingsAutomationRunCatchingUpMissed</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -4281,6 +4341,26 @@
       <string>подходят %1$ld меток</string>
       <key>other</key>
       <string>подходят %1$ld метки</string>
+    </dict>
+  </dict>
+  <key>settingsDecisionsModelCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld модель решений</string>
+      <key>few</key>
+      <string>%1$ld модели решений</string>
+      <key>many</key>
+      <string>%1$ld моделей решений</string>
+      <key>other</key>
+      <string>%1$ld модели решений</string>
     </dict>
   </dict>
   <key>settingsDevicesCarryAsk</key>
@@ -4381,6 +4461,26 @@
       <string>Его %1$ld задач (%2$@) остановятся. Затем Infinitary удалит всё, что было там настроено, вместе со входами.</string>
       <key>other</key>
       <string>Его %1$ld задачи (%2$@) остановятся. Затем Infinitary удалит всё, что было там настроено, вместе со входами.</string>
+    </dict>
+  </dict>
+  <key>settingsDevicesSchedulerOffWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld запуск, ожидающий там, начнётся сразу.</string>
+      <key>few</key>
+      <string>%1$ld запуска, ожидающие там, начнутся сразу.</string>
+      <key>many</key>
+      <string>%1$ld запусков, ожидающих там, начнутся сразу.</string>
+      <key>other</key>
+      <string>%1$ld запуска, ожидающих там, начнутся сразу.</string>
     </dict>
   </dict>
   <key>settingsDevicesStandbyCatchingUp</key>
@@ -5534,13 +5634,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld необязательно</string>
+      <string>%1$ld необязательная</string>
       <key>few</key>
-      <string>%1$ld необязательно</string>
+      <string>%1$ld необязательные</string>
       <key>many</key>
-      <string>%1$ld необязательно</string>
+      <string>%1$ld необязательных</string>
       <key>other</key>
-      <string>%1$ld необязательно</string>
+      <string>%1$ld необязательные</string>
     </dict>
   </dict>
   <key>taskChecksCancelledCount</key>
@@ -5554,13 +5654,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld отменено</string>
+      <string>%1$ld отменена</string>
       <key>few</key>
-      <string>%1$ld отменено</string>
+      <string>%1$ld отменены</string>
       <key>many</key>
       <string>%1$ld отменено</string>
       <key>other</key>
-      <string>%1$ld отменено</string>
+      <string>%1$ld отменены</string>
     </dict>
   </dict>
   <key>taskChecksDidNotStartCount</key>
@@ -5574,13 +5674,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld не запустилось</string>
+      <string>%1$ld не запустилась</string>
       <key>few</key>
-      <string>%1$ld не запустилось</string>
+      <string>%1$ld не запустились</string>
       <key>many</key>
-      <string>%1$ld не запустилось</string>
+      <string>%1$ld не запустились</string>
       <key>other</key>
-      <string>%1$ld не запустилось</string>
+      <string>%1$ld не запустились</string>
     </dict>
   </dict>
   <key>taskChecksErrorCount</key>
@@ -5614,13 +5714,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld не пройдено</string>
+      <string>%1$ld не пройдена</string>
       <key>few</key>
-      <string>%1$ld не пройдено</string>
+      <string>%1$ld не пройдены</string>
       <key>many</key>
       <string>%1$ld не пройдено</string>
       <key>other</key>
-      <string>%1$ld не пройдено</string>
+      <string>%1$ld не пройдены</string>
     </dict>
   </dict>
   <key>taskChecksNeedsDecisionCount</key>
@@ -5636,11 +5736,11 @@
       <key>one</key>
       <string>%1$ld ждёт решения</string>
       <key>few</key>
-      <string>%1$ld ждёт решения</string>
+      <string>%1$ld ждут решения</string>
       <key>many</key>
-      <string>%1$ld ждёт решения</string>
+      <string>%1$ld ждут решения</string>
       <key>other</key>
-      <string>%1$ld ждёт решения</string>
+      <string>%1$ld ждут решения</string>
     </dict>
   </dict>
   <key>taskChecksNeutralCount</key>
@@ -5654,13 +5754,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld нейтрально</string>
+      <string>%1$ld нейтральная</string>
       <key>few</key>
-      <string>%1$ld нейтрально</string>
+      <string>%1$ld нейтральные</string>
       <key>many</key>
-      <string>%1$ld нейтрально</string>
+      <string>%1$ld нейтральных</string>
       <key>other</key>
-      <string>%1$ld нейтрально</string>
+      <string>%1$ld нейтральные</string>
     </dict>
   </dict>
   <key>taskChecksOutOfDateCount</key>
@@ -5674,13 +5774,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld устарело</string>
+      <string>%1$ld устарела</string>
       <key>few</key>
-      <string>%1$ld устарело</string>
+      <string>%1$ld устарели</string>
       <key>many</key>
-      <string>%1$ld устарело</string>
+      <string>%1$ld устарели</string>
       <key>other</key>
-      <string>%1$ld устарело</string>
+      <string>%1$ld устарели</string>
     </dict>
   </dict>
   <key>taskChecksPassedCount</key>
@@ -5694,13 +5794,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld пройдено</string>
+      <string>%1$ld пройдена</string>
       <key>few</key>
-      <string>%1$ld пройдено</string>
+      <string>%1$ld пройдены</string>
       <key>many</key>
       <string>%1$ld пройдено</string>
       <key>other</key>
-      <string>%1$ld пройдено</string>
+      <string>%1$ld пройдены</string>
     </dict>
   </dict>
   <key>taskChecksRequiredNotReportedCount</key>
@@ -5716,11 +5816,11 @@
       <key>one</key>
       <string>%1$ld обязательна, не сообщила</string>
       <key>few</key>
-      <string>%1$ld обязательна, не сообщила</string>
+      <string>%1$ld обязательны, не сообщили</string>
       <key>many</key>
-      <string>%1$ld обязательна, не сообщила</string>
+      <string>%1$ld обязательны, не сообщили</string>
       <key>other</key>
-      <string>%1$ld обязательна, не сообщила</string>
+      <string>%1$ld обязательны, не сообщили</string>
     </dict>
   </dict>
   <key>taskChecksRunningCount</key>
@@ -5736,11 +5836,11 @@
       <key>one</key>
       <string>%1$ld выполняется</string>
       <key>few</key>
-      <string>%1$ld выполняется</string>
+      <string>%1$ld выполняются</string>
       <key>many</key>
-      <string>%1$ld выполняется</string>
+      <string>%1$ld выполняются</string>
       <key>other</key>
-      <string>%1$ld выполняется</string>
+      <string>%1$ld выполняются</string>
     </dict>
   </dict>
   <key>taskChecksSkippedCount</key>
@@ -5754,13 +5854,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld пропущено</string>
+      <string>%1$ld пропущена</string>
       <key>few</key>
-      <string>%1$ld пропущено</string>
+      <string>%1$ld пропущены</string>
       <key>many</key>
       <string>%1$ld пропущено</string>
       <key>other</key>
-      <string>%1$ld пропущено</string>
+      <string>%1$ld пропущены</string>
     </dict>
   </dict>
   <key>taskChecksTimedOutCount</key>
@@ -5774,13 +5874,33 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld прервано по времени</string>
+      <string>%1$ld прервана по времени</string>
       <key>few</key>
-      <string>%1$ld прервано по времени</string>
+      <string>%1$ld прерваны по времени</string>
       <key>many</key>
       <string>%1$ld прервано по времени</string>
       <key>other</key>
-      <string>%1$ld прервано по времени</string>
+      <string>%1$ld прерваны по времени</string>
+    </dict>
+  </dict>
+  <key>taskChecksWaitingInQueueCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld ждёт в очереди своей CI</string>
+      <key>few</key>
+      <string>%1$ld ждут в очереди своей CI</string>
+      <key>many</key>
+      <string>%1$ld ждут в очереди своей CI</string>
+      <key>other</key>
+      <string>%1$ld ждут в очереди своей CI</string>
     </dict>
   </dict>
   <key>taskChecksWaitingToStartCount</key>
@@ -5796,11 +5916,11 @@
       <key>one</key>
       <string>%1$ld ждёт запуска</string>
       <key>few</key>
-      <string>%1$ld ждёт запуска</string>
+      <string>%1$ld ждут запуска</string>
       <key>many</key>
-      <string>%1$ld ждёт запуска</string>
+      <string>%1$ld ждут запуска</string>
       <key>other</key>
-      <string>%1$ld ждёт запуска</string>
+      <string>%1$ld ждут запуска</string>
     </dict>
   </dict>
   <key>taskLeftoversEvidenceAnd</key>

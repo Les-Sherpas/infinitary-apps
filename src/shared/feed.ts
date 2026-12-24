@@ -1,7 +1,6 @@
 import { cutText } from "@shared/textCut";
 import { z } from "zod";
-import { deviceJoinedOnlySaid } from "./deviceJoined";
-import { deviceJoinedLine } from "./devices";
+import { deviceJoinedLine, deviceJoinedOnlySaid } from "./deviceJoined";
 import type { FmEvent } from "./events";
 import {
   englishOf,
@@ -106,6 +105,7 @@ export const FEED_EVENT_TYPES = [
   "device_connection",
   "device_left",
   "device_ability",
+  "device_scheduler",
   "device_reset_removal",
   "device_signed_in",
   "device_signed_out",
@@ -305,6 +305,14 @@ export function feedLineFrom(event: FmEvent): Omit<FeedLine, "at"> | null {
       return line("info", said("feedComputerLeft", { name: event.name }));
     case "device_ability":
       return deviceAbilityLine(event);
+    case "device_scheduler":
+      return line(
+        "info",
+        said(event.on ? "feedComputerSchedulerOn" : "feedComputerSchedulerOff", {
+          name: event.name,
+          where: event.changedOn ? saidPart("feedChangedOn", { name: event.changedOn }) : "",
+        }),
+      );
     case "device_reset_removal":
       return event.outcome === "removed"
         ? line("info", said("feedResetRemovalRemoved", { name: event.name }))

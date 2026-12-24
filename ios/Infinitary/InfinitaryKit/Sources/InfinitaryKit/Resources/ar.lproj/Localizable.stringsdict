@@ -5043,6 +5043,78 @@
       <string>%1$@ · %2$ld تحتاج إلى تسجيل الدخول</string>
     </dict>
   </dict>
+  <key>settingsAutomationCostDay</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>يعمل نحو %1$ld مرة في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+      <key>one</key>
+      <string>يعمل نحو مرة واحدة في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+      <key>two</key>
+      <string>يعمل نحو مرتين في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+      <key>few</key>
+      <string>يعمل نحو %1$ld مرات في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+      <key>many</key>
+      <string>يعمل نحو %1$ld مرة في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+      <key>other</key>
+      <string>يعمل نحو %1$ld مرة في اليوم. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+    </dict>
+  </dict>
+  <key>settingsAutomationCostWatch</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>يتحقق كل %1$ld دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى %2$@ في الساعة.</string>
+      <key>one</key>
+      <string>يتحقق كل دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى %2$@ في الساعة.</string>
+      <key>two</key>
+      <string>يتحقق كل دقيقتين دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى %2$@ في الساعة.</string>
+      <key>few</key>
+      <string>يتحقق كل %1$ld دقائق دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى %2$@ في الساعة.</string>
+      <key>many</key>
+      <string>يتحقق كل %1$ld دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى %2$@ في الساعة.</string>
+      <key>other</key>
+      <string>يتحقق كل %1$ld دقيقة دون استهلاك حصتك. كل تغيير جولة واحدة لنائب القبطان، بحد أقصى %2$@ في الساعة.</string>
+    </dict>
+  </dict>
+  <key>settingsAutomationCostWeek</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>يعمل نحو %1$ld مرة في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+      <key>one</key>
+      <string>يعمل نحو مرة واحدة في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+      <key>two</key>
+      <string>يعمل نحو مرتين في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+      <key>few</key>
+      <string>يعمل نحو %1$ld مرات في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+      <key>many</key>
+      <string>يعمل نحو %1$ld مرة في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+      <key>other</key>
+      <string>يعمل نحو %1$ld مرة في الأسبوع. كل تشغيل جولة لنائب القبطان، حتى إن لم يتغير شيء.</string>
+    </dict>
+  </dict>
   <key>settingsAutomationRunCatchingUpMissed</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -5137,6 +5209,30 @@
       <string>%1$ld وسمًا يناسب</string>
       <key>other</key>
       <string>%1$ld وسم يناسب</string>
+    </dict>
+  </dict>
+  <key>settingsDecisionsModelCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld نموذج قرارات</string>
+      <key>one</key>
+      <string>نموذج قرارات واحد</string>
+      <key>two</key>
+      <string>نموذجا قرارات</string>
+      <key>few</key>
+      <string>%1$ld نماذج قرارات</string>
+      <key>many</key>
+      <string>%1$ld نموذجًا للقرارات</string>
+      <key>other</key>
+      <string>%1$ld نموذج قرارات</string>
     </dict>
   </dict>
   <key>settingsDevicesCarryAsk</key>
@@ -5257,6 +5353,30 @@
       <string>تتوقف مهامه الـ%1$ld في %2$@. ثم يزيل Infinitary ما أعدّه هناك، مع تسجيلات الدخول.</string>
       <key>other</key>
       <string>تتوقف مهامه الـ%1$ld في %2$@. ثم يزيل Infinitary ما أعدّه هناك، مع تسجيلات الدخول.</string>
+    </dict>
+  </dict>
+  <key>settingsDevicesSchedulerOffWaiting</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld تشغيل ينتظر هناك يبدأ فورًا.</string>
+      <key>one</key>
+      <string>%1$ld تشغيل ينتظر هناك يبدأ فورًا.</string>
+      <key>two</key>
+      <string>%1$ld تشغيلان ينتظران هناك يبدآن فورًا.</string>
+      <key>few</key>
+      <string>%1$ld تشغيلات تنتظر هناك تبدأ فورًا.</string>
+      <key>many</key>
+      <string>%1$ld تشغيلًا تنتظر هناك تبدأ فورًا.</string>
+      <key>other</key>
+      <string>%1$ld تشغيل ينتظر هناك يبدأ فورًا.</string>
     </dict>
   </dict>
   <key>settingsDevicesStandbyCatchingUp</key>
@@ -6937,6 +7057,30 @@
       <string>انتهت مهلته: %1$ld</string>
       <key>other</key>
       <string>انتهت مهلته: %1$ld</string>
+    </dict>
+  </dict>
+  <key>taskChecksWaitingInQueueCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>بانتظار دورها في طابور CI: %1$ld</string>
+      <key>one</key>
+      <string>بانتظار دورها في طابور CI: %1$ld</string>
+      <key>two</key>
+      <string>بانتظار دورها في طابور CI: %1$ld</string>
+      <key>few</key>
+      <string>بانتظار دورها في طابور CI: %1$ld</string>
+      <key>many</key>
+      <string>بانتظار دورها في طابور CI: %1$ld</string>
+      <key>other</key>
+      <string>بانتظار دورها في طابور CI: %1$ld</string>
     </dict>
   </dict>
   <key>taskChecksWaitingToStartCount</key>

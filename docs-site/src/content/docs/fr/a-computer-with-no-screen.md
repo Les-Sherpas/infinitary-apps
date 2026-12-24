@@ -7,7 +7,7 @@ source:
   "#1-install-infinitary":
     "a8986359157edc55"
   "#2-start-it":
-    "06c78753821318b5"
+    "d6ffbe816713fc8e"
   "#3-let-your-other-computer-in":
     "c72bf6daf023e320"
   "#4-make-a-link":
@@ -19,11 +19,11 @@ source:
   "#if-your-other-computer-already-has-a-first-mate":
     "41015fc5fef7876c"
   "#update-it":
-    "be02f4a860e023fb"
+    "41575f59aa644820"
   "#stop-it":
     "410b23e22dddaa67"
   "#when-something-goes-wrong":
-    "c13851b777e93360"
+    "9db394d22bbb29b6"
 title: Un ordinateur sans écran
 description: Démarrez Infinitary par une commande sur un serveur Linux ou un autre ordinateur devant lequel personne ne s’assoit, pour que votre second y vive, et pilotez-le depuis votre Mac, votre ordinateur Linux ou votre PC Windows.
 ---
@@ -91,7 +91,9 @@ Pour qu’il continue de s’exécuter après votre déconnexion, et qu’il dé
 sudo loginctl enable-linger <your account>
 ```
 
-Exécutez cette ligne si elle apparaît.
+Après la connexion, vous trouverez aussi cette commande dans **Réglages → Appareils** si l’ordinateur a encore besoin d’une autorisation pour démarrer avant votre connexion.
+Choisissez **Exécuter via SSH** pour l’exécuter depuis votre fenêtre avec votre propre clé SSH.
+
 Pour vérifier qu’Infinitary s’exécute, utilisez `infinitary status`.
 
 Si Infinitary indique qu’il a besoin de Xvfb, installez Xvfb avec les logiciels de votre système, puis exécutez de nouveau la commande.
@@ -160,7 +162,9 @@ Vous vous reconnectez là-bas à vos abonnements, et les [Secrets](/fr/secrets/)
 Installez le nouveau paquet de la même façon qu’à l’étape 1.
 Infinitary y remarque la nouvelle version, s’arrête et redémarre dessus de lui-même.
 
-Pour mettre à jour un paquet Ubuntu ou Fedora depuis votre autre ordinateur sans mot de passe, exécutez ceci une fois là-bas :
+Pour autoriser les mises à jour sans mot de passe d’un paquet Ubuntu ou Fedora, choisissez **Exécuter via SSH** à côté de la commande sur la ligne de mise à jour de l’ordinateur de votre second.
+Vérifiez le compte, l’adresse et la commande, puis saisissez le mot de passe administrateur et choisissez **Exécuter la commande**.
+Vous pouvez aussi exécuter cette commande une fois sur cet ordinateur :
 
 ```sh
 sudo /opt/infinitary/resources/updater/infinitary-allow-updates on
@@ -179,6 +183,12 @@ Cela arrête Infinitary là-bas et l’empêche de redémarrer.
 Le travail enregistré de votre second reste sur cet ordinateur.
 
 ## En cas de problème {#when-something-goes-wrong}
+
+Si Secrets reste verrouillé au démarrage de votre second sous Linux, une carte apparaît dans chaque fenêtre.
+Tant que vous ne les déverrouillez pas, l’équipage ne peut pas utiliser les secrets enregistrés, les connexions des Intégrations ni les clés Google et MCP.
+Avec GNOME Keyring, saisissez le mot de passe du trousseau sur la carte, même depuis un autre ordinateur.
+Avec KWallet ou KeePassXC, déverrouillez le stockage sur l’ordinateur Linux lui-même.
+La carte disparaît de toutes les fenêtres dès que Secrets s’ouvre.
 
 - **`infinitary link` indique « Infinitary is not running here, as this user. »**
   Démarrez-le comme à l’étape 2, sous le même compte, puis créez de nouveau le lien.

@@ -16,7 +16,7 @@ import { agyFieldGuide, agyListTokens, agyServedTool } from "../antigravity/tool
 import { APP_TOOL_COMMANDS, appCommandDescription, isBridgedAppTool } from "../axi/appToolRegistry";
 import { appToolCommandsOn } from "../axi/appToolSwitch";
 import { DISTINCTIVE_BRIDGED_APP_TOOLS } from "../axi/appToolWords";
-import { sandboxedCrewSpec } from "../axi/crewCommandTool";
+import { READER_RECORD_REFUSAL, sandboxedCrewSpec } from "../axi/crewCommandTool";
 import { compactionNow } from "../session/compaction";
 import type { SessionBinding } from "../session/session";
 import type { BoundTool } from "../session/tools";
@@ -242,6 +242,26 @@ describe.each<Backend>(["pi", "claude"])("a %s seat with no task channel", (back
       };
       expect(await answer(crewmate), command).toContain("openCards");
       expect(await answer(reader), command).not.toContain("openCards");
+    }
+  });
+
+  // Intent: INF-16678's approved plan, part review-window-reads: "An unsafe data reader is
+  // refused both reads, and the refusal says what passes", at the seat its fence wires.
+  it("refuses a reader's review window reads at its seat, saying what passes", async () => {
+    const reader = await opened(backend, true, true);
+    expect(served(reader.spec.appCommands ?? [])).not.toContain("conversation");
+    const tool = reader.spec.tools.find((each) => each.name === "app_command");
+    if (!tool) throw new Error("no command tool");
+    for (const command of [
+      "infinitary-task-axi conversation --since 7",
+      "infinitary-task-axi tasks --since 7",
+    ]) {
+      const answer = await tool.run({ command }, new AbortController().signal).then(
+        (done) => done.text,
+        (error: unknown) => (error instanceof Error ? error.message : String(error)),
+      );
+      expect(answer, command).toContain(READER_RECORD_REFUSAL);
+      expect(answer, command).toContain("code: REFUSED");
     }
   });
 

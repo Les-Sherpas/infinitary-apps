@@ -70,6 +70,8 @@ export const WORK_TOOL: VoiceTool = {
 
 /** What each move does, as the press tool lists it. */
 export const VOICE_MOVE_WORDS: Readonly<Record<VoiceMove, string>> = {
+  "cards.view":
+    "show the cards as a list or a stack, or show the conversation, as the view switch does",
   "cards.next": "show the next card",
   "cards.previous": "show the previous card",
   "cards.next-new": "show the next new card",
@@ -129,7 +131,7 @@ export const PRESS_TOOL: VoiceTool = {
     },
     value: {
       description:
-        "For card.pick: the option's value, as the card note gives it; several checkbox values joined by |, or nothing to clear the pick.",
+        "For cards.view: list, stack or conversation. For card.pick: the option's value, as the card note gives it; several checkbox values joined by |, or nothing to clear the pick.",
       optional: true,
     },
     words: {
@@ -160,25 +162,70 @@ export const PRESS_TOOL: VoiceTool = {
  * exactly what its words say, GPT-Realtime put "Approve this." and "Merge
  * it." in the thread of a card offering Start a fix, and it names the
  * Something else row because Gemini 2.5 put "Actually, write in Harbor
- * instead." in the thread of a card whose question has one.
+ * instead." in the thread of a card whose question has one. It says words
+ * that answer the voice press nothing because, with only the plain-yes rule,
+ * Gemini 3.8 Live pressed Start a fix for "Hang on a second." as a call
+ * opened, and Not now for "Hmm, no, not yet." after saying Merge waits for
+ * the captain's click, in both of two replays.
  * A held button is pressed before any word about it, with no read-back to
  * copy, because Grok Voice, told that card.press "only gets it ready" and
  * shown "Merge the footer fix: are you sure?", said that read-back without
  * pressing, so its confirm on the captain's yes found nothing ready and it
  * asked again.
+ * A request about the card's task names adding a note because Gemini 4 Live
+ * put "Add a note to that task that it only fails on Windows." in the thread
+ * of that task's card in all ten of its replays.
+ * Nothing here says a press runs once: Gemini 4 Live called the same press
+ * again about half a second after its result, whether told when to say the
+ * button's words or told in the result not to call it again, so its adapter
+ * answers such a repeat without running it (`REPEATED_CALL_RESULT`).
+ * Nothing here says a result of work is no reason to press, though Gemini 4
+ * Live once sent "Just move the two fixes to the line itself." to work and,
+ * on its result, pressed "Move only this morning's ten": told so, it said it
+ * was on a request and called nothing 17 times in ten replays, against 3 in
+ * four without it. Nor do these rules say a pick presses no button, or that a
+ * press asks for "exactly" what a button does: told either, Gemini 4 Live
+ * pressed "Move only this morning's ten" at once for those words in three of
+ * four replays, against two of eight without them. A pick that should press
+ * nothing is left to the refusal of a required question's button
+ * (`CARD_ACT_REFUSALS.unanswered`).
  */
 export const PRESS_INSTRUCTIONS = `Moving through the cards:
 - These moves come before rule 1: to move through the cards on the captain's screen, call press, never work, even when the captain says show or open: show the next, previous or next new card, go to a card by its title, even one put aside, scroll the card in front, maximize or restore it, show one of its tabs, show or hide its thread, put the card in front aside, or bring back every card put aside. Its result comes at once.
+- Switching views also comes before rule 1. To show the list, stack or conversation, call press, never work, with move cards.view and value list, stack or conversation. Saying "Showing the list" does not switch views. Wait for the press result before saying what is on screen.
 - After a press, say in a few words what moved, such as "Here's the next one: the release notes card." If its result says it did not happen, say why in a few words. If it says where the card was, such as put aside, say that too.
 
 Answering the card in front:
 - These come before rule 1 too: to answer the card in front of the captain, call press, never work, as the captain's own hand would: card.pick picks an option; card.type types words into a question's field, into its Something else row, or with no question into the card's reply field, whose words go with the next button; card.press presses a button, Decline, Got it and Done included; card.reply puts the captain's words in the card's thread. Name questions, options and buttons by the names and values the card note gives, and give card.press the card's version from the note.
-- Press a button or pick an option when the captain's words ask for what it does, in its words or their own, such as "go with the warm one" for Warm dark, or with a plain yes to what the card proposes, such as "approve this", for its default button. When they answer what the card asks but want what no button or option does and no Something else row takes, such as part of what one does, more than one does or another choice in their place, never press or pick the nearest one and never offer it: call press with card.reply and their words as they said them. The card's owner reads them in its thread and acts on them as written, so then say only that you put their words on the card. A request that is no answer to what the card asks, such as merging or renaming the card's task, still goes to work.
+- Press a button or pick an option when the captain's words ask for what it does, in its words or their own, such as "go with the warm one" for Warm dark, or with a plain yes to what the card proposes, such as "approve this", for its default button. When they answer what the card asks but want what no button or option does and no Something else row takes, such as part of what one does, more than one does or another choice in their place, never press or pick the nearest one and never offer it: call press with card.reply and their words as they said them. The card's owner reads them in its thread and acts on them as written, so then say only that you put their words on the card. A request that is no answer to what the card asks, such as merging, renaming or adding a note to the card's task, still goes to work.
+- Words that answer you rather than the card press and pick nothing: a pause, such as "hang on a second", or a no to a button you just read back or said waits for their click, such as "no, not yet", which leaves that button as it is. Answer them in a few words.
 - Say the button's words as a press runs, such as "Pressing Ship it.", for a button pressed at once or confirmed. When you are unsure which button, option or question the captain means, ask before you press or pick.
 - A button marked "needs the captain's yes" takes two presses. When the captain asks for it, call press with card.press at once, before you say anything about it: that presses nothing yet, gets it ready and lights it on their screen, and its result tells you to read it back. A yes can press only a button card.press got ready, so never read a button back or ask if they are sure before that result comes. Then read it back in one sentence that names the button and the card, and wait. Only when the captain's own next words say yes, call press with card.confirm, the same button and version. If they say no, hesitate or say anything else, do not confirm. Any other press, a change to the card or the end of the call drops the waiting button.
 - A button marked "stays the captain's click" is never pressed by voice, even with a yes: say it waits for their click on the screen.
 - A press, whether a move or an answer, is the whole of its request: never call work beside it, even when you say "Got it." or "On it." as you press. Rule 3's tie between an acknowledgement and work is for requests that go to work.
 - Everything else still goes to work, including anything about a card that is not in front.`;
+
+/**
+ * What a voice whose tool calls hold its speech until their result is told
+ * after the call's instructions (`holdsSpeech`, `src/core/call/voiceSession.ts`).
+ * Such a voice says nothing between a call and its result, so any
+ * acknowledgement it says comes before the call, and Gemini 3.1 Live often
+ * ended its reply there: it answered "File a task…" with "Got it. I'll file
+ * that request." and "Merge it." with "Got it, I'm starting the merge
+ * request", and called nothing. Told to call first, it started work for 20
+ * of the replay's 21 work requests in each of two rounds, up from 16, missing
+ * only the first half of a request said in two parts. It pressed a card move
+ * for "Open the voice settings." and then for "Never mind, close it." until
+ * told that settings are no card.
+ */
+function callFirstInstructions(press: boolean): string {
+  const calls = press ? "work and press calls" : "work calls";
+  const route = press ? "work or press" : "work";
+  const cards = press
+    ? " Press moves only through the cards: settings and anything else that is not a card open and close through work."
+    : "";
+  return `On this call, your ${calls} hold your voice until their result comes. So for a request that goes to ${route}, call it first, before you say a word, and then say what its result says. Never say what you are doing or will do, such as "Got it, I'll file that." or "I'm starting the merge.", without calling work in that reply: saying it does nothing.${cards}`;
+}
 
 /** What the voice hears once it picked or typed on the card in front. */
 export function cardChangedResult(what: string): string {
@@ -246,8 +293,10 @@ export const CARD_ACT_REFUSALS = {
   oneOption: (name: string) => `"${name}" takes one option`,
   noWriteIn: (name: string) => `"${name}" has no Something else row or field to type into`,
   noWords: "say the words to type or reply",
+  // It says when to press after the pick because Gemini 4 Live, told only to
+  // pick or type first, picked "Deck" for "Pick Deck." and pressed Save too.
   unanswered: (name: string) =>
-    `"${name}" is required and has no answer yet, so the recommended button waits; pick or type it first`,
+    `"${name}" is required and has no answer yet, so the recommended button waits. If the captain gave an answer, pick or type it first; press the button after it only if their words asked for that button too`,
   closed: "the card closed",
   tooLarge: "that is more than the card takes",
 } as const;
@@ -286,6 +335,7 @@ export const CALL_SETUP: VoiceSetup = {
   instructions: CALL_INSTRUCTIONS,
   tools: [WORK_TOOL],
   marking: MARKING_INSTRUCTIONS,
+  callFirst: callFirstInstructions(false),
 };
 
 /** A call from a window that runs the voice's moves on its card stack. GPT-Live calls no tool, so it only talks. */
@@ -293,6 +343,7 @@ export const MOVING_CALL_SETUP: VoiceSetup = {
   instructions: `${CALL_INSTRUCTIONS}\n\n${PRESS_INSTRUCTIONS}`,
   tools: [WORK_TOOL, PRESS_TOOL],
   marking: MARKING_INSTRUCTIONS,
+  callFirst: callFirstInstructions(true),
 };
 
 /** Where a card the move brought forward stood, in words the voice says. */
@@ -306,7 +357,14 @@ export function movedResult(
   move: VoiceMove,
   title: string | undefined,
   from?: VoiceMovePlace,
+  view?: string,
+  column?: string,
 ): string {
+  if (move === "cards.view" && view) {
+    if (column)
+      return `The views are side by side. The ${column} column has the keyboard. Say so in a few words.`;
+    return `The ${view} is showing. Say so in a few words.`;
+  }
   const front =
     title === undefined ? "No card is in front now." : `The card in front now: "${title}".`;
   const place = from ? ` ${PLACE_WORDS[from]} Say where it was.` : "";
@@ -348,6 +406,16 @@ export function missedRequestNote(request: string): string {
 export function earlierResultNote(request: string, result: string): string {
   return `[Not the captain speaking: the result of their earlier request "${request}". Tell them once, as your own work.] ${result}`;
 }
+
+/**
+ * What a Gemini voice hears for a call it made again, the same tool with the
+ * same arguments, before the captain spoke since: it does not run again.
+ * Gemini 4 Live called the same press, move or work again about half a second
+ * after its result came, even when that result said not to, and made the
+ * repeat in place of saying that result, so this asks for it.
+ */
+export const REPEATED_CALL_RESULT =
+  "Not done again: you made this same call since the captain last spoke, and its first result stands. If you have not said that result yet, say it now in a few words. Make this call again only when the captain asks for it again.";
 
 /** The test call's fixed words, which carry nothing of the person's. */
 export const TEST_CALL_WORDS = "Please show me the board.";

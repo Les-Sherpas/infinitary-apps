@@ -108,6 +108,7 @@
     "other": "As leituras do {place} falham desde {time}, {count} tentativas seguidas."
   },
   "panelFailingStillShows": "O painel continua mostrando o que leu por último.",
+  "panelHeaderSearchTasks": "Buscar tarefas",
   "panelHide": "Ocultar",
   "panelIntegrationAskAgain": "Perguntar de novo",
   "panelIntegrationAsking": "Este painel pede para {action} no {place}. O cartão de aprovação está aberto.",
@@ -162,5 +163,10 @@
   "panelSettingsUsage": "Uso",
   "panelStillWorking": "Ainda trabalhando nisso",
   "panelStoppedLine": "Este painel parou de desenhar.",
+  "panelTitleActivity": "Atividade",
+  "panelTitleAutomation": "Automação",
+  "panelTitleBatches": "Lotes",
+  "panelTitleKnowledge": "Conhecimento",
+  "panelTitleTasks": "Tarefas",
   "panelUnresponsiveLine": "Este painel parou de responder."
 }

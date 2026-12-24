@@ -13,7 +13,8 @@ import { fileURLToPath } from "node:url";
 import type { HandoverOffer } from "@shared/actions";
 import type { Card } from "@shared/cards";
 import { CONNECTION_CLOSE, CONNECTION_PORT, REPLACED_PUSH_CHANNEL } from "@shared/connection";
-import { deviceJoinedLine, PAIRING_LINK_PREFIX, parsePairingLink } from "@shared/devices";
+import { deviceJoinedLine } from "@shared/deviceJoined";
+import { PAIRING_LINK_PREFIX, parsePairingLink } from "@shared/devices";
 import type { FmEvent } from "@shared/events";
 import { NOTICE_ACCEPTED } from "@shared/integrations";
 import {
@@ -726,6 +727,8 @@ describe("the connection serves the core to paired devices", () => {
         inReach: false,
         tasks: 0,
         runs: [],
+        // A computer that joins after the update reads off (docs/heavy-runs.md).
+        scheduler: false,
         // Another user on this computer runs work only: it never controls.
         abilities: { control: { on: false, fixed: "another-user" }, work: { on: true } },
       },

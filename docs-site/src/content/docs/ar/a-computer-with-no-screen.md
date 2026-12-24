@@ -7,7 +7,7 @@ source:
   "#1-install-infinitary":
     "a8986359157edc55"
   "#2-start-it":
-    "06c78753821318b5"
+    "d6ffbe816713fc8e"
   "#3-let-your-other-computer-in":
     "c72bf6daf023e320"
   "#4-make-a-link":
@@ -19,11 +19,11 @@ source:
   "#if-your-other-computer-already-has-a-first-mate":
     "41015fc5fef7876c"
   "#update-it":
-    "be02f4a860e023fb"
+    "41575f59aa644820"
   "#stop-it":
     "410b23e22dddaa67"
   "#when-something-goes-wrong":
-    "c13851b777e93360"
+    "9db394d22bbb29b6"
 title: حاسوب بلا شاشة
 description: شغّل Infinitary بأمر على خادم Linux أو حاسوب آخر لا يجلس عنده أحد، ليقيم نائب القبطان هناك، وتحكّم فيه من Mac أو حاسوب Linux أو حاسوب Windows.
 ---
@@ -91,7 +91,9 @@ infinitary start-at-boot
 sudo loginctl enable-linger <your account>
 ```
 
-شغّل ذلك السطر إذا ظهر.
+بعد الاتصال، تجد هذا الأمر أيضًا في **الإعدادات ← الأجهزة** إذا كان الحاسوب ما زال يحتاج إلى إذن لبدء التشغيل قبل تسجيل الدخول.
+اختر **تشغيل عبر SSH** لتشغيله من نافذتك بمفتاح SSH الخاص بك.
+
 للتحقق من أن Infinitary يعمل، استخدم `infinitary status`.
 
 إذا قال Infinitary إنه يحتاج إلى Xvfb، فثبّت Xvfb ببرامج نظامك، ثم شغّل الأمر من جديد.
@@ -160,7 +162,9 @@ infinitary link
 ثبّت الحزمة الجديدة بالطريقة نفسها كما في الخطوة 1.
 يلاحظ Infinitary هناك الإصدار الجديد، فيتوقف، ثم يبدأ من جديد عليه بنفسه.
 
-لتحديث حزمة Ubuntu أو Fedora من حاسوبك الآخر دون كلمة مرور، شغّل هذا مرة واحدة هناك:
+للسماح بتحديث حزمة Ubuntu أو Fedora دون كلمة مرور، اختر **تشغيل عبر SSH** بجانب الأمر في صف تحديث حاسوب نائب القبطان.
+راجع الحساب والعنوان والأمر، ثم أدخل كلمة مرور المسؤول واختر **تشغيل الأمر**.
+يمكنك أيضًا تشغيل هذا الأمر مرة واحدة على ذلك الحاسوب:
 
 ```sh
 sudo /opt/infinitary/resources/updater/infinitary-allow-updates on
@@ -179,6 +183,12 @@ infinitary start-at-boot --off
 يبقى عمل نائب القبطان المحفوظ على ذلك الحاسوب.
 
 ## حين يحدث خطأ ما {#when-something-goes-wrong}
+
+إذا ظلت الأسرار مقفلة عند بدء تشغيل نائب القبطان على Linux، تظهر بطاقة في كل نافذة.
+حتى تفتح القفل، لا يستطيع الطاقم استخدام الأسرار المحفوظة أو تسجيلات الدخول في التكاملات أو مفاتيح Google وMCP.
+مع GNOME Keyring، أدخل كلمة مرور سلسلة المفاتيح في البطاقة، حتى من حاسوب آخر.
+مع KWallet أو KeePassXC، افتح قفل المخزن على حاسوب Linux نفسه.
+تختفي البطاقة من كل النوافذ بمجرد فتح الأسرار.
 
 - **يقول `infinitary link` «Infinitary is not running here, as this user.»**
   شغّله كما في الخطوة 2، باسم الحساب نفسه، ثم أنشئ الرابط من جديد.

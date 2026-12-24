@@ -198,6 +198,8 @@
   "commandPanelNowGroupWords": "sắp xếp, nhãn, thứ tự",
   "commandPanelNowTagFilter": "Lọc tác vụ theo nhãn",
   "commandPanelNowTagFilterWords": "nhãn",
+  "commandPrivateToggle": "Hiện hoặc ẩn thông tin cá nhân",
+  "commandPrivateToggleWords": "quyền riêng tư, email, địa chỉ, khóa, chia sẻ màn hình, phát trực tiếp, ghi màn hình, ẩn",
   "commandProjectFocusClear": "Hiện tất cả dự án",
   "commandProjectFocusClearWords": "lọc, tập trung, dự án, xóa lọc",
   "commandProjectFocusOpen": "Tập trung vào một dự án",

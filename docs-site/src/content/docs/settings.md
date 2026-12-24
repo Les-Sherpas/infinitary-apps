@@ -47,6 +47,11 @@ See [Your other computers](/your-other-computers/).
 - **Show in dock**, on a Mac, hides the dock icon when it is off, while the window stays.
 - **Notify me when my first mate needs me** sends a quiet notification for decisions and reports while the window is in the background.
   It covers only your computers: phones and tablets follow their own notification settings.
+- **Show personal details** is off from the start, so emails, network addresses and keys show as gray bars, and you can share, record or stream your screen without showing them.
+  Point at a bar to see what it hides, and click it, or press Return on it, to show it; Esc hides it again.
+  ⌥⌘S (Ctrl+Alt+S on Linux and Windows) turns the switch on or off.
+  Pictures stay as drawn, and nothing your first mate and crew read changes.
+  Notifications, and the Touch ID, password or Windows Hello prompts, say [hidden email address] and the like in their place.
 - **Hooks** runs your own Claude Code hooks before and after each crewmate call, on Claude, Pi and Antigravity models alike.
   It is off at first; turned on, it lists each hook from your Claude Code user settings, your projects' `.claude` settings and the ones you add there, with its exact command and the files it runs.
   None runs until you press its **Turn on**, and a hook can stop a call or fail its result.

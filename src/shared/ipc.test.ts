@@ -35,7 +35,7 @@ const pairedSecretsChannels = [
   "inf:secrets:bring",
   "inf:secrets:decide",
   "inf:secrets:enroll",
-  // A controlling computer's program confirms an approver's setup on a home that cannot confirm (#372).
+  // Only the controlling computer's program can spend its setup confirmation.
   "inf:secrets:enroll-confirm",
   "inf:secrets:entry",
   "inf:secrets:history",
@@ -330,6 +330,9 @@ describe("ipc contract", () => {
    */
   it("keeps the host surface to the shell's own affordances", () => {
     expect([...HOST_INVOKE_CHANNELS].sort()).toEqual([
+      // The administrator password never crosses the paired channel (docs/required-actions.md).
+      "inf:admin-step:read",
+      "inf:admin-step:run",
       "inf:app:choose-file",
       "inf:app:choose-folder",
       "inf:app:open-external",
@@ -393,6 +396,7 @@ describe("ipc contract", () => {
       "inf:devices:reach",
       // Try it under the Controlling row while out of reach (docs/view.md, "Out of reach: another address").
       "inf:devices:reach-at",
+      "inf:devices:secret-recovery",
       "inf:devices:set-up-here",
       // Try again on a Mac whose work could not be set up (docs/view.md, "A Mac that runs work").
       "inf:devices:set-up-work",
@@ -536,6 +540,7 @@ describe("ipc contract", () => {
       "inf:accounts:use-on",
       "inf:accounts:use-saved-reset",
       "inf:accounts:use-saved-resets",
+      "inf:admin-step:home",
       "inf:app:first-run",
       "inf:app:first-run:crew-word",
       "inf:app:healthcheck",
@@ -557,6 +562,7 @@ describe("ipc contract", () => {
       "inf:automation:preview",
       "inf:automation:save",
       "inf:automation:state",
+      "inf:automation:watch-preview",
       "inf:batches:list",
       "inf:browser:ask",
       "inf:browser:input",
@@ -664,6 +670,7 @@ describe("ipc contract", () => {
       "inf:devices:restart",
       "inf:devices:runs-on",
       "inf:devices:set-ability",
+      "inf:devices:set-scheduler",
       "inf:devices:shown",
       "inf:devices:sign-in",
       "inf:devices:sign-in:answer",
@@ -925,8 +932,9 @@ describe("ipc contract", () => {
    * home, the private sites list and the home's browser engine key it reads,
    * an unsafe data reader's integrations and web reads, which the home answers
    * under the reader's own fences (docs/agents-reach.md, "An unsafe data
-   * reader"), what a bare task command shows of its task (docs/axi-commands.md),
-   * and nothing a view or the window asks.
+   * reader"), what a bare task command shows of its task and the captain's
+   * conversation in a review window (docs/axi-commands.md), and nothing a view
+   * or the window asks.
    */
   it("lets a computer that runs work ask only the work requests", () => {
     expect([...WORK_INVOKE_CHANNELS].sort()).toEqual([
@@ -941,6 +949,7 @@ describe("ipc contract", () => {
       "inf:work:card-refused",
       "inf:work:check-change",
       "inf:work:close-card",
+      "inf:work:conversation",
       "inf:work:copy-file",
       "inf:work:download-artifact",
       "inf:work:events",

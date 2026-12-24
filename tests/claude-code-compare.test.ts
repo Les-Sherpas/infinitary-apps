@@ -10,6 +10,7 @@ import {
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { dirname, join } from "node:path";
+import { decode } from "@toon-format/toon";
 import { describe, expect, it } from "vitest";
 import { comparisonEvaluation } from "../scripts/evals/claudeCodeCompare.ts";
 import {
@@ -23,8 +24,16 @@ import {
   scoreComparison,
 } from "../scripts/evals/claudeCodeCompareScore.ts";
 import { startInputGate } from "../scripts/evals/inputGate.ts";
-import { claudeConnection, type Deps, runEvaluation } from "../scripts/evals/runner.ts";
+import {
+  claudeConnection,
+  type Deps,
+  prepareHost,
+  runEvaluation,
+  type WorkspaceHost,
+} from "../scripts/evals/runner.ts";
+import { SEAT_COMMAND_TOOL_NAME } from "../src/core/axi/seatCommands.ts";
 import { hostEnv } from "../src/core/hostEnv.ts";
+import { parseServedInput, withoutWordsMarks } from "../src/shared/servedFrame.ts";
 import { writeMockClaudeClient } from "./e2e/mockClaudeClient.ts";
 import { disposableClaudeFolder, options } from "./helpers/accountEvalRun.ts";
 import {
@@ -788,4 +797,147 @@ it("refuses a comparison sheet whose named client is gone or reports another ver
   );
   await expect(sheet(link)).rejects.toThrow("manifest's Claude client");
   expect(existsSync(join(opts.out, "run-sheet.json"))).toBe(false);
+});
+
+// The shakedown's Infinitary case, whose words name no project.
+const SHAKEDOWN_WORDS =
+  'our intake round card should default all new tasks to "start now" not "file it for later"';
+
+/** The comparison's first mate seat for the shakedown's Infinitary case, as the runner prepares it. */
+async function shakedownFirstmateSeat() {
+  const root = scratchDir("compare-firstmate-");
+  const mirror = join(root, "mirror");
+  mkdirSync(mirror, { recursive: true });
+  const git = (...args: string[]) =>
+    execFileSync("git", args, {
+      cwd: mirror,
+      env: hostEnv({ HOME: join(root, "home"), GIT_CONFIG_NOSYSTEM: "1" }),
+      encoding: "utf8",
+    }).trimEnd();
+  git("init", "-q", "-b", "main");
+  writeFileSync(
+    join(mirror, "testing.md"),
+    readFileSync(new URL("../docs/testing.md", import.meta.url)),
+  );
+  git("add", "testing.md");
+  git(
+    "-c",
+    "user.name=Maintainer",
+    "-c",
+    "user.email=maintainer@example.org",
+    "commit",
+    "-qm",
+    "Base",
+  );
+  const patch = join(root, "acceptance.patch");
+  writeFileSync(patch, "");
+  const module = comparisonEvaluation(
+    {
+      scale: "pilot",
+      root: join(root, "cases"),
+      inputCeiling: 40_000_000,
+      client: { executable: process.execPath, version: NAMED_VERSION },
+      pairs: { skip: 0, take: 1 },
+      cases: (["t01", "t02", "t03"] as const).map((id) => ({
+        id,
+        source: "infinitary" as const,
+        language: "typescript" as const,
+        size: "small" as const,
+        project: "infinitary",
+        mirror,
+        base: git("rev-parse", "HEAD"),
+        install: "true",
+        delivery: "queue-pr" as const,
+        words: SHAKEDOWN_WORDS,
+        goal: SHAKEDOWN_WORDS,
+        seen: false,
+        acceptance: { patch, command: ["/bin/true"] },
+      })),
+    },
+    join(root, "comparison.json"),
+  );
+  const index = module.cases.findIndex(({ role }) => role === "firstmate");
+  const firstmate = module.cases[index];
+  if (!firstmate) throw new Error("The comparison scheduled no first mate seat");
+  const seat = await prepareHost(
+    module,
+    firstmate,
+    scratchDir("compare-firstmate-seat-"),
+    { ...options(root, "claude"), arm: "commands" as const },
+    [],
+    module.comparison?.cases[index],
+  );
+  const project = seat.repos.list().find(({ name }) => name === "infinitary");
+  const command = seat.spec.tools.find(({ name }) => name === SEAT_COMMAND_TOOL_NAME);
+  if (!project || !command) {
+    await seat.close();
+    throw new Error("The seat registered no infinitary project or holds no command tool");
+  }
+  const [context, captain] = parseServedInput(seat.prompt) ?? [];
+  const body = context?.kind === "context" ? context.body : "";
+  const block = decode(body.slice(body.indexOf("\n") + 1)) as {
+    repos?: unknown;
+    open_asks?: { ask_id: string }[];
+  };
+  return { seat, project, command, block, captain };
+}
+
+// INF-16774: the app's first mate finds where new work goes in its context block's repos table, so the
+// comparison's first mate seat gets that block too, and words naming no project still file in the case's.
+it("serves the first mate seat its case project's repos row and projects read, so words naming no project file there", async () => {
+  const { seat, project, command, block, captain } = await shakedownFirstmateSeat();
+  try {
+    expect(block.repos).toEqual([
+      expect.objectContaining({ name: "infinitary", repo_id: project.id }),
+    ]);
+    expect(captain?.kind).toBe("user");
+    expect(withoutWordsMarks(captain?.body ?? "")).toContain(SHAKEDOWN_WORDS);
+    const projects = await command.run({ command: "infinitary-app-axi state --area projects" });
+    const lines = JSON.parse(projects.text.slice(projects.text.indexOf("\n") + 1)) as {
+      action: string;
+      current: { projects?: unknown };
+    }[];
+    expect(lines.find(({ action }) => action === "project-settings")?.current.projects).toEqual([
+      expect.objectContaining({ id: project.id, name: "infinitary" }),
+    ]);
+    await command.run({
+      command: `infinitary-task-axi create --title 'Default new intake tasks to Start now' --repo-id ${project.id} --kind implement --goal 'New tasks on the intake round card default to Start now.' --user-words '${SHAKEDOWN_WORDS}'`,
+    });
+    expect((seat as WorkspaceHost).finished?.()).toBe(true);
+  } finally {
+    await seat.close();
+  }
+});
+
+// INF-17064: the app's first mate may name the captain's message its running turn read on the work it
+// files, so the comparison's seat holds its served turn as that turn and pays no refused filing call; a
+// message no step has read still waits for its own step, as in the app.
+it("lets the first mate seat name the message its served turn carries, and still refuses one no step read", async () => {
+  const { seat, project, command, block } = await shakedownFirstmateSeat();
+  try {
+    const served = block.open_asks?.map(({ ask_id }) => ask_id) ?? [];
+    expect(served).toHaveLength(1);
+    const unread = seat.tasks.capture.openAsk({
+      id: "b7d41c09",
+      text: "Also rename Keep for later on the intake round card to File for later.",
+    });
+    const create = (askId: string) =>
+      command.run({
+        command: `infinitary-task-axi create --title 'Default new intake tasks to Start now' --short-title 'Intake start now' --repo-id ${project.id} --kind implement --goal 'New tasks on the intake round card default to Start now.' --user-words '${SHAKEDOWN_WORDS}' --ask-id ${askId}`,
+      });
+    await expect(create(unread.id)).rejects.toThrow(
+      "ask_id must name a message a step has read; this one waits for its own step.",
+    );
+    expect(seat.tasks.list().filter(({ kind }) => kind === "work")).toEqual([]);
+    const filed = await create(served[0]!);
+    expect(filed.text).toMatch(/^Planned \S+ "Default new intake tasks to Start now"/);
+    const [task] = seat.tasks.list().filter(({ kind }) => kind === "work");
+    expect(seat.tasks.capture.originAbout(task!.id)).toMatchObject({
+      kind: "asked",
+      text: SHAKEDOWN_WORDS,
+    });
+    expect((seat as WorkspaceHost).finished?.()).toBe(true);
+  } finally {
+    await seat.close();
+  }
 });

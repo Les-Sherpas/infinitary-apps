@@ -13,6 +13,7 @@ import { deliveryForRecord, opensPullRequest, type RepoView, reviewGateOn } from
 import { effectiveTaskPolicies } from "@shared/taskPolicies";
 import { branchWorkGoesInto } from "@shared/workingBranch";
 import { appTool } from "../axi/appToolWords";
+import { BatchTurnDropped } from "../batches/turns";
 import {
   AttachmentUploadError,
   CONTRIBUTION_DELIVERY_WORDS,
@@ -864,6 +865,7 @@ export class ChangePublication {
           : undefined;
       if (batchRoute) {
         if (input.around) return BATCH_OPEN_WORDS.around;
+        const before = this.options.tasks.delivery.changePresentation(taskId, branch)?.completion;
         const confirmed = await presentations.confirmBranch(
           taskId,
           input.presentation as number,
@@ -883,16 +885,23 @@ export class ChangePublication {
         // A story revised under a kept approval: the change keeps its
         // place in line or in its batch, which takes the story's words.
         // A held batch's declared fix also starts the batch's own checks with it.
-        const revised = await this.context.batches?.revise(
-          batched.id,
-          {
-            taskId,
-            branch,
-            head: confirmed.headSha,
-            ...presentations.batchCommit(taskId, branch, confirmed.headSha),
-          },
-          sameFilesOf(this.options.tasks.get(taskId)?.delivery),
-        );
+        const revised = await this.context.batches
+          ?.revise(
+            batched.id,
+            {
+              taskId,
+              branch,
+              head: confirmed.headSha,
+              ...presentations.batchCommit(taskId, branch, confirmed.headSha),
+            },
+            sameFilesOf(this.options.tasks.get(taskId)?.delivery),
+          )
+          .catch(async (caught: unknown) => {
+            // The batch never took the story, so it is not confirmed: the line keeps its words.
+            if (caught instanceof BatchTurnDropped)
+              await presentations.unconfirmBranch(taskId, branch, before);
+            throw caught;
+          });
         return revised?.replacedPassedTrial
           ? `${BATCH_OPEN_WORDS.confirmed(branch)}\n\n${BATCH_OPEN_WORDS.replacesPassedTrial(revised.replacedPassedTrial.head, revised.replacedPassedTrial.cause, revised.replacedPassedTrial.version)}`
           : BATCH_OPEN_WORDS.confirmed(branch);
@@ -1334,6 +1343,9 @@ export class ChangePublication {
     if (caught instanceof AttachmentUploadError && caught.failure !== "permission") return message;
     // INF-497: nothing was sent, or what the host shows; the words carry the current text.
     if (caught instanceof PresentationAroundError) return message;
+    // A batch's write dropped unrun says what was not recorded and to send it again; no pull
+    // request was refused.
+    if (caught instanceof BatchTurnDropped) return message;
     const place = forge.place ?? "the project's host";
     const facts = caught instanceof ForgeWriteError ? caught.facts : undefined;
     // Ahead of the 403 words: a sign-in held at a limit needs no write access to contribute.

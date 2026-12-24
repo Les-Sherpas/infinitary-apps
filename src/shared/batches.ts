@@ -1157,6 +1157,13 @@ export const batchChecksReadingSchema = z.object({
   failed: z.number().int().nonnegative(),
   /** Checks that are queued or running. */
   running: z.number().int().nonnegative(),
+  /**
+   * Of `running`, the checks its CI has not started, waiting in its own
+   * queue (`@shared/checkSnapshot`'s `queued`), and since when the first of
+   * them waited. Absent with none, and from an older home.
+   */
+  queued: z.number().int().nonnegative().optional(),
+  queuedSince: z.number().optional(),
   /** The failed checks' names, as the host reads them. */
   failedNames: z.array(z.string()),
 });
@@ -1386,8 +1393,9 @@ export type BatchHoldFacts = {
   /** The checks its repair's rerun declaration names at its version (`OpenBatch.passed`), or null. */
   passed: readonly string[] | null;
   /**
-   * A check still runs at its version or its declared fix's early run's
-   * commit, the one the app reads (`checksReading`), or the app has not read
+   * A check still runs at the commit the app reads (`checksReading`): its
+   * version, its declared fix's early run's commit, or, while it waits for
+   * its fix, whatever its pull request carries; or the app has not read
    * them yet, as after a restart, when it cannot say none runs.
    */
   checksRun: boolean;

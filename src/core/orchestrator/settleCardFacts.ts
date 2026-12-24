@@ -23,6 +23,7 @@ import type { ChangeReceipt, ChangeRecord } from "@shared/change";
 import {
   CHECKS_ABSENT_WORDS,
   CHECKS_UNREADABLE_WORDS,
+  checkQueuedWords,
   checkSnapshotState,
   currentCheckSummary,
   ownChecks,
@@ -205,6 +206,18 @@ function reviewQuestionsLine(titles: readonly string[]): string {
 
 /** The work-filed rows a merge card carries (`SettleFacts.followupNotice`): each row closes on its last span. */
 const FOLLOWUPS = /<div class="inf-followups" data-followups>[\s\S]*?<\/span><\/div><\/div>/;
+
+/**
+ * A card's body as its author wrote it: without the fact strip, the
+ * follow-up rows, the held line and the review-questions line, which the
+ * host draws on the card and keeps current itself.
+ */
+export function authorWrittenBody(body: string): string {
+  return (splitSettleFacts(body)?.body ?? body)
+    .replace(FOLLOWUPS, "")
+    .replace(HELD_LINE, "")
+    .replace(REVIEW_QUESTIONS_LINE, "");
+}
 
 /**
  * A card with the facts the record holds now: its strip replaced in place,
@@ -596,7 +609,8 @@ export class SettleFacts {
           ? own.checks
           : undefined;
       const word = reading ? checkSnapshotState(reading) : counts;
-      const words = span && word === CHECK_WORDS.pending ? checksSpanWords(word, span, now) : word;
+      const timed = word === CHECK_WORDS.pending || word === checkQueuedWords();
+      const words = span && timed ? checksSpanWords(word, span, now) : word;
       const detail = span ? checksSpanWords(counts, span, now) : counts;
       const age =
         span?.finishedAt != null

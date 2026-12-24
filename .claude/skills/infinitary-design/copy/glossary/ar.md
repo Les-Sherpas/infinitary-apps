@@ -18,6 +18,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | account | حساب | |
 | action (an integration action) | إجراء | Plural "إجراءات". |
 | administrative template (Windows) | قالب إداري | Windows' own Arabic word; the Group Policy editor's folder is «القوالب الإدارية». |
+| administrator password | كلمة مرور المسؤول | The account password for sudo, not a password to sign in over SSH. |
 | agent plugins | إضافات الوكلاء | Only the plugins turned on in the person's coding agent; a panel stays "لوحة". |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | وكيل مدعوم بالذكاء الاصطناعي | "وكلاء الذكاء الاصطناعي" for AI agents in general. |
 | Allow (secrets approval button) | «سماح» |  |
@@ -41,6 +42,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | audit log (sent to an organization's collector) | سجل التدقيق | |
 | Automatic review | مراجعة تلقائية | a Crew actions mode |
 | Automation | الأتمتة | |
+| AWS profile (what an Amazon Bedrock sign-in uses) | ملف تعريف AWS | As AWS's Arabic pages name it. |
 | backlog | قائمة المهام المؤجلة | |
 | batch (your approved changes, combined) | الدفعة | As in "فحص الدفعة"; feminine, so a held batch is "معلّقة". |
 | batch / batch run | دفعة / تشغيل الدفعة | Matches "طلب سحب مجمّع" and "فحص الدفعة". |
@@ -58,6 +60,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Careful | متأنٍّ | Chosen over "حذر", which reads as wary rather than thorough. |
 | certificate | شهادة | "شهادة CA" for an organization certificate. |
 | Chat (card button) | محادثة | The button that sends a card's field as a reply without a choice; pages name it as the button shows. |
+| CI's queue (where a check run waits) | طابور CI | As the app says it: "بانتظار دوره في طابور CI"; "منذ 40 د" for how long. |
 | claim (recorded claim) | ادعاء | "ادعاء مسجّل". |
 | clipboard | الحافظة | Where Copy value puts a secret's value. |
 | clone | استنساخ | "استُنسخ" for "cloned", never "نُسخ" (copied). |
@@ -126,7 +129,9 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | harness (the program the crew runs in, which enforces its rules) | بيئة التشغيل | "Infinitary بيئة تشغيل قائمة بذاتها". |
 | header (a request header) | ترويسة | Plural "ترويسات"; in the custom API form, the usage reporting form, Settings → General's organization rows for the crew's browser and the administrator guide. |
 | heartbeat (the metric a computer sends its collector) | نبضة | "نبضة دورية" where it first appears; plural "نبضات". |
+| heavy run (a build, a test suite or another heavy command a crewmate declares) | تشغيل ثقيل | Plural "التشغيلات الثقيلة", as in طابور التشغيلات الثقيلة, the heavy-run line. |
 | held (a batch that stopped) | معلّقة | "إيقاف مؤقت" stays for what a person pauses. |
+| held button (a card button held for the captain's click) | زر ينتظر نقرتك | A live voice confirms it by voice or leaves it to the click. |
 | hold (on a task) | تعليق | "بعد رفع تعليقها" for once its hold ends. |
 | holds an override passes (named on a task's Activity) | asking first: السؤال أولًا; the open decisions: القرارات المفتوحة; the waits: انتظار العمل الآخر; the open parts: الأجزاء المفتوحة; the checks: الفحوصات; the delivery proof: إثبات التسليم; the saved story: القصة المحفوظة; the heavy-run line: طابور التشغيلات الثقيلة; the cost limit: حد التكلفة; a retired hold: تعليق لم يعد موجودًا | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | خطاف | Plural "الخطافات", as Claude Code's Arabic docs name hooks; the setting is «الخطافات». |
@@ -234,7 +239,10 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | revision (of a knowledge entry) | التعديل | "التعديل {revision}"; "المراجعة" is the review and "نسخة" a version. |
 | rigor | العناية | Written as "العناية: {care}" so the rigor label needs no agreement. |
 | rule set (the host's own) | مجموعة القواعد | |
+| Run command | تشغيل الأمر | The final press in an administrator step names what will run. |
+| Run over SSH | تشغيل عبر SSH | Names the connection in the button that opens the review, unlike Run in Terminal. |
 | Runbooks | أدلة التشغيل | |
+| runner (a CI's machine that runs checks) | مشغّل | Plural "مشغّلات". |
 | save point (never said) | إيداع | |
 | Save secret / Don't save (an ask for a secret) | حفظ السر / عدم الحفظ | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | إعادة تعيين محفوظة | ChatGPT's saved resets for Codex; plural "إعادات تعيين محفوظة"; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
@@ -253,10 +261,12 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | standing reply (your words kept on a task, which pass its holds) | الرد القائم | |
 | start | بدء | "بدأت" in the feed. |
 | starter | عبارة بدء | The ready sentence the person presses to begin. |
+| Startup disk | قرص بدء التشغيل | The system volume, not a user-chosen disk name. |
 | Steer (button) | إرشاد | توجيه is a knowledge direction. |
 | stop | إيقاف | "إيقاف مؤقت" for pause. |
 | story (a change's) | قصة | |
 | subscription | اشتراك | |
+| System resource scheduler (a computer's switch; heavy runs wait their turn) | مجدول موارد النظام | The per-computer switch under "أثناء عمله"; kept apart from the computer's own scheduler of a job (عملية). |
 | tablet | جهاز لوحي | Plural "أجهزة لوحية"; an iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | وسم | GitHub's Arabic word for Git's tag; the sentence names a pattern or the work it holds, which keeps it apart from a task's tag. |
 | tag (a project's name for a kind of task) | وسم | The word the catalog already uses ("الوسوم", "إضافة وسم"); masculine, plural "وسوم". A task carries one ("تحمله"), and tagging a task is "وضع وسم على مهمة". |
@@ -285,6 +295,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | vote (on a shared card's options) | صوت، التصويت | A vote is "صوت" (plural أصوات); voting is "التصويت". |
 | waiting on others (sub-line under Working) | بانتظار الآخرين | |
 | Waiting on you (board lane) | بانتظارك | |
+| watch (on a crewmate's change while its checks run) | المراقبة | "يُراقَب تغيير فرد الطاقم"; "تنتهي المراقبة". |
 | web search (Settings > Intelligence list) | البحث على الويب | Exa Free keeps its own name. |
 | where the project lives | حيث يُستضاف المشروع | "مستضيف المشروع" for "the project's host". |
 | workflow run (GitHub Actions) | تشغيل سير عمل | "يفشل تشغيل سير عمل"; the workflow itself is "سير العمل". |

@@ -677,6 +677,24 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
       github: { event_name: "issue_comment", event: { comment: { user: { login: "someone" } } } },
     },
   },
+  // The intake shadow (intake-shadow.yml, docs/public-ci.md "Intake"): a new
+  // issue, a new comment, its 30-minute timer and a run started by hand, each
+  // with one listed batch so the batch jobs are named too.
+  ...(
+    [
+      ["New issue", "issues"],
+      ["New comment", "issue_comment"],
+      ["Every 30 minutes", "schedule"],
+      ["Manual request", "workflow_dispatch"],
+    ] as const
+  ).map(([trigger, event_name]) => ({
+    file: "intake-shadow.yml",
+    trigger,
+    scenario: {
+      github: { event_name },
+      needs: { list: { ...pass, outputs: { batches: '[{"index":1,"items":"330,350"}]' } } },
+    },
+  })),
   // The waiting-on-author timer (waiting-on-author.yml, docs/public-ci.md
   // "Intake"): its daily run, and a run started by hand.
   {

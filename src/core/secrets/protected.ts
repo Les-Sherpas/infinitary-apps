@@ -20,7 +20,7 @@ import {
 import type { SourceOutput } from "./bringOutput";
 import { BrokeredUses, type BrokerUseDescription } from "./brokeredUses";
 import type { BrokeredUse, SecretBroker } from "./brokers";
-import { type MoveSeal, type StandbyFiles, takeoverStart } from "./carriedApprovers";
+import type { MoveSeal, StandbyFiles } from "./carriedApprovers";
 import { type CustodyRefusal, canonical, RootKeys, type SecretCustody, sha256 } from "./custody";
 import { type HistoryItem, type JournalEntry, UseJournal } from "./journal";
 import type { DecisionEntries } from "./keptDecisions";
@@ -35,21 +35,16 @@ import {
   runsFromPrivateCopy,
   type WorkingCopy,
 } from "./recipient";
-import {
-  clearRecovery,
-  openRecovery,
-  type RecoveryContents,
-  type RecoveryFiles,
-} from "./recoveryArchive";
+import type { RecoveryFiles } from "./recoveryArchive";
 import {
   hasSecretHomeRecords,
-  observeSecretHome,
   openSecretHome,
   type SecretHome,
   secretHistoryFiles,
 } from "./recoveryHome";
+import { type Replacement, replaceSecretHome } from "./recoveryReplacement";
 import { type RecoveryBackup, type RecoverySave, RecoverySealing } from "./recoverySealing";
-import { openRecoveryHistory, type StagedRecovery, stageRecovery } from "./recoveryStage";
+import type { RecoveryWindow } from "./recoveryWindow";
 import {
   type ElsewhereCheck,
   type ElsewhereUse,
@@ -188,13 +183,6 @@ export type SecretsStartOver =
   | "locked"
   | "unavailable"
   | "unknown";
-
-const RESTORE_REASON =
-  "Restore the selected Secrets archive, replace this computer's stored values and reset all saved permissions and approval devices.";
-const STANDBY_REPLACE_REASON =
-  "Use the Secrets kept with your first mate's copy, replace this computer's stored values and reset all saved permissions and approval devices.";
-const START_OVER_REASON =
-  "Start Secrets over with no stored values, leave the values it can no longer read unreadable for good and reset all saved permissions and approval devices.";
 
 /**
  * The protected Secrets backend (docs/secrets.md): native root custody, a
@@ -1272,23 +1260,31 @@ export class ProtectedSecrets implements SecretsBackend {
     };
   }
 
-  /**
-   * Saves one approving device whose setting up a computer that controls this
-   * one confirmed with its own system confirmation (`controller`), only while
-   * this computer cannot confirm the person itself: every rule and every other
-   * device stays as it is (`ProtectedAuthority.enrollment`).
-   */
+  proposeEnrollment(next: AuthorityChange, controller: string, expires: number) {
+    const signed = this.ready?.authority.signedEnrollment(next, controller, expires, this.now);
+    if (!signed) return undefined;
+    return {
+      challenge: signed.challenge,
+      save: async (proof: RemoteDecision | undefined, active: () => boolean) =>
+        (await this.writeAuthority(signed.authority, () => active() && signed.consume(proof))) ===
+        "stored",
+    };
+  }
+
+  /** The unsigned exception can close while the card is open or queued,
+   * even without a new revision (local confirmation or control can return). */
   async saveEnrollmentConfirmedOn(
     next: Pick<Authority, "rules" | "devices">,
     controller: string,
-  ): Promise<"stored" | "refused" | "invalid" | "locked" | "unavailable"> {
-    if (await this.canConfirm()) return "refused";
+    revision: number,
+    allowed: (homeConfirms: boolean) => boolean,
+  ) {
     const proposal = this.ready?.authority.enrollment(next, controller);
     if (!proposal) return "refused";
-    const revision = proposal.authority.revision;
     return this.writeAuthority(
       proposal.authority,
-      ({ authority }) => authority.authority.revision + 1 === revision,
+      async ({ authority }) =>
+        authority.authority.revision === revision && allowed(await this.canConfirm()),
     );
   }
 
@@ -1298,11 +1294,14 @@ export class ProtectedSecrets implements SecretsBackend {
     );
   }
 
-  private async writeAuthority(authority: Authority, authorize: (ready: Ready) => boolean) {
+  private async writeAuthority(
+    authority: Authority,
+    authorize: (ready: Ready) => boolean | Promise<boolean>,
+  ) {
     return this.change(async () => {
       const ready = this.ready;
       if (!ready || !(await this.custodyCurrent())) return "unavailable";
-      if (!authorize(ready)) return "refused";
+      if (!(await authorize(ready))) return "refused";
       try {
         const saved = await ready.authority.save(authority);
         if (saved === "stored") this.endReadAccess();
@@ -1535,7 +1534,9 @@ export class ProtectedSecrets implements SecretsBackend {
     });
   }
 
-  backupRecovery(write: (files: RecoveryFiles) => Promise<RecoverySave>): Promise<RecoveryBackup> {
+  backupRecovery(
+    write: ((files: RecoveryFiles) => Promise<RecoverySave>) | RecoveryWindow,
+  ): Promise<RecoveryBackup> {
     return this.sealing.backupRecovery(write);
   }
 
@@ -1566,8 +1567,12 @@ export class ProtectedSecrets implements SecretsBackend {
     return this.copies.copyValue(ref, shown, reason, write);
   }
 
-  pairedCopy(paired: string, input: PairedCopyInput): Promise<PairedCopyAnswer> {
-    return this.copies.pairedCopy(paired, input);
+  pairedCopy(
+    paired: string,
+    input: PairedCopyInput,
+    active?: () => boolean,
+  ): Promise<PairedCopyAnswer> {
+    return this.copies.pairedCopy(paired, input, active);
   }
 
   sealedState(): Promise<{ home: string; revisions: string[] } | undefined> {
@@ -1614,51 +1619,19 @@ export class ProtectedSecrets implements SecretsBackend {
     pause: () => Promise<(() => void) | undefined>,
     replaceOwn = false,
   ): Promise<RecoveryRestore> {
-    const carried = files.carried;
-    const archive = Buffer.from(files.archive);
-    const key = Buffer.from(files.key);
-    return this.change(async () => {
-      let contents: RecoveryContents | undefined;
-      try {
-        if (this.retired) return "unavailable";
-        if (this.brokered.holdsResults()) return "busy";
-        contents = openRecovery(archive, key);
-        if (!contents) return "invalid";
-        const start = takeoverStart({ archive, key, carried }, replaceOwn, STANDBY_REPLACE_REASON);
-        return await this.replaceHome(start.reason, contents, pause, start.devices);
-      } catch {
-        return "unavailable";
-      } finally {
-        if (contents) clearRecovery(contents);
-        archive.fill(0);
-        key.fill(0);
-      }
-    });
+    return this.replaceHome({ operation: "standby", files, replaceOwn }, pause);
   }
 
-  /** A private native source and a pause capability from this owner's request coordinator. */
   restoreRecovery(
-    files: RecoveryFiles,
+    source: RecoveryFiles | RecoveryWindow,
     pause: () => Promise<(() => void) | undefined>,
   ): Promise<RecoveryRestore> {
-    const archive = Buffer.from(files.archive);
-    const key = Buffer.from(files.key);
-    return this.change(async () => {
-      let contents: RecoveryContents | undefined;
-      try {
-        if (this.retired) return "unavailable";
-        if (this.brokered.holdsResults()) return "busy";
-        contents = openRecovery(archive, key);
-        if (!contents) return "invalid";
-        return await this.replaceHome(RESTORE_REASON, contents, pause);
-      } catch {
-        return "unavailable";
-      } finally {
-        if (contents) clearRecovery(contents);
-        archive.fill(0);
-        key.fill(0);
-      }
-    });
+    return this.replaceHome(
+      "archive" in source
+        ? { operation: "restore-recovery", files: source }
+        : { operation: "restore-recovery", window: source },
+      pause,
+    );
   }
 
   /**
@@ -1669,76 +1642,67 @@ export class ProtectedSecrets implements SecretsBackend {
    * them apart, so only the captain's confirmed choice replaces that custody.
    * Values sealed under the old root are left unreadable and history is kept.
    */
-  startOver(pause: () => Promise<(() => void) | undefined>): Promise<SecretsStartOver> {
+  startOver(
+    pause: () => Promise<(() => void) | undefined>,
+    window?: RecoveryWindow,
+  ): Promise<SecretsStartOver> {
     return this.change(async () => {
-      try {
-        if (this.retired) return "unavailable";
-        const reading = await this.status();
-        if (reading === "available" || reading === "uninitialized") return "unneeded";
-        if (reading === "locked" || reading === "unavailable") return reading;
-        const result = await this.replaceHome(START_OVER_REASON, undefined, pause);
-        return result === "restored" ? "started" : result === "invalid" ? "unavailable" : result;
-      } catch {
-        return "unavailable";
+      if (this.retired) return "unavailable";
+      const reading = await this.status();
+      if (reading === "available" || reading === "uninitialized") return "unneeded";
+      if (reading === "locked" || reading === "unavailable") return reading;
+      const result = await this.replace({ operation: "start-over", window }, pause);
+      return result === "restored" ? "started" : result === "invalid" ? "unavailable" : result;
+    });
+  }
+
+  private replaceHome(input: Replacement, pause: () => Promise<(() => void) | undefined>) {
+    // Take a private copy before joining the writer queue; the picker still owns its buffers.
+    if ("files" in input)
+      input.files = {
+        ...input.files,
+        archive: Buffer.from(input.files.archive),
+        key: Buffer.from(input.files.key),
+      };
+    return this.change(() => this.replace(input, pause)).finally(() => {
+      if ("files" in input) {
+        input.files.archive.fill(0);
+        input.files.key.fill(0);
       }
     });
   }
 
-  /**
-   * Restore's and start-over's shared activation: fresh native confirmation of
-   * `reason` (none, null, for a copy's sealed values where none are kept here), a paused
-   * coordinator, a synced stage, then one native write over the custody
-   * observed before confirmation. The caller serializes it.
-   */
-  private async replaceHome(
-    reason: string | null,
-    contents: RecoveryContents | undefined,
+  private async replace(
+    input: Replacement,
     pause: () => Promise<(() => void) | undefined>,
-    devices?: ReturnType<typeof takeoverStart>["devices"],
   ): Promise<RecoveryRestore> {
-    let stage: StagedRecovery | undefined;
-    let resume: (() => void) | undefined;
+    if (this.retired) return "unavailable";
     try {
-      if (this.brokered.holdsResults()) return "busy";
-      const expected = await observeSecretHome(this.options.custody);
-      if (typeof expected === "string") return expected === "lost" ? "unavailable" : expected;
-      // Only a copy's sealed values where none are kept here come with no confirmation (`adoptStandby`).
-      let confirmed = reason === null;
-      try {
-        if (reason !== null)
-          confirmed = (await this.options.authentication?.confirm(reason)) === true;
-      } catch {
-        /* No fresh confirmation means no replacement. */
-      }
-      if (!confirmed) return "refused";
-      resume = await pause();
-      if (!resume || this.brokered.holdsResults()) return "busy";
-      this.recovering = true;
-      this.materialEpoch += 1;
-      this.endReadAccess();
-      this.taskUses.end();
-      const history = this.ready
-        ? await this.ready.journal.snapshot()
-        : await openRecoveryHistory(this.options.dir, this.options.custody, this.now);
-      if (typeof history === "string") return history;
-      stage = await stageRecovery(this.options.dir, contents, history, this.now(), devices);
-      const result = await stage.commit(this.options.custody, expected);
-      if (result === "committed" || result === "unknown") {
-        this.retired = true;
-        this.ready?.keys.destroy();
-        this.described.clear();
-        this.forTaskRecords.clear();
-        this.brokered.clear();
-      }
-      return result === "committed" ? "restored" : result;
+      return await replaceSecretHome(input, {
+        dir: this.options.dir,
+        custody: this.options.custody,
+        authentication: this.options.authentication,
+        now: this.now,
+        ready: this.ready,
+        current: () => this.custodyCurrent(),
+        pause,
+        busy: () => this.brokered.holdsResults(),
+        begin: () => {
+          this.recovering = true;
+          this.materialEpoch += 1;
+          this.endReadAccess();
+          this.taskUses.end();
+        },
+        retire: () => {
+          this.retired = true;
+          this.ready?.keys.destroy();
+          this.described.clear();
+          this.forTaskRecords.clear();
+          this.brokered.clear();
+        },
+      });
     } finally {
-      try {
-        await stage?.dispose();
-      } catch {
-        /* An unused encrypted stage may remain; never claim erasure. */
-      }
       this.recovering = false;
-      resume?.();
     }
   }
 

@@ -70,8 +70,18 @@ import {
 } from "../session/tools";
 import { parsePlanParts } from "../tasks/planChain";
 import { MAX_CARD_BODY_LENGTH, readCardBodyFile } from "./cardBodyFile";
-import { type CardFileRoot, cardFileRoot, keepCardFiles } from "./cardFiles";
-import { type CardPictureRoot, cardPictureRoot, verifyCardImages } from "./cardImages";
+import {
+  type CardFileRoot,
+  cardFileRoot,
+  keepCardFiles,
+  keepFirstmateCardFiles,
+} from "./cardFiles";
+import {
+  type CardPictureRoot,
+  cardPictureRoot,
+  type FirstmateCardFolders,
+  verifyCardImages,
+} from "./cardImages";
 
 /**
  * The card surface (decision D-9): a custom Pi tool through which an agent
@@ -449,6 +459,24 @@ export const REPLY_ALONE_REFUSAL =
   "Card refused: give title and body. Leave them out only to write reply alone, with id naming the card whose thread it writes on. Nothing was shown.";
 
 /**
+ * The refusal of a first mate reply alone that names reads, sql, files or actions. A write with
+ * no body adds a line to the thread and leaves the card as it is, so whatever it named would be
+ * dropped with no word; a card's reads, views, files and buttons change only with its body.
+ * An empty list names nothing, so it drops nothing and the line is written.
+ */
+function replyAloneReachRefusal(params: EmitCardParams): string | undefined {
+  const named = [
+    params.reads?.length && "reads",
+    params.sql?.length && "sql",
+    params.files?.length && "files",
+    params.actions?.length && "actions",
+  ].filter(Boolean);
+  if (named.length === 0) return undefined;
+  // i18n-exempt: a refusal served only to the first mate's model
+  return `Card refused: a write without body only adds reply to the card's thread, so it would drop the ${named.join(", ")} it names. To change them on your own card, send it again with title and body; leave them out to write reply alone. Nothing was written.`;
+}
+
+/**
  * The refusal of a card with no title. Only the first mate's schema leaves title optional, for
  * its reply alone (INF-15553: a first mate on commands opened every sign-off with a reply alone
  * and no --title, which the command refused before it ran); every crewmate's requires it.
@@ -743,6 +771,12 @@ const firstmateCardParams = {
   task_id: Type.Optional(Type.String()),
   review_task_id: Type.Optional(Type.String({ description: CARD_PARAMS.review_task_id })),
   related: Type.Optional(Type.Array(Type.String(), { description: CARD_PARAMS.related })),
+  // A crewmate card's reach (docs/live-prototype-security.md, "Who may
+  // declare"), described in a few words, since every word counts in the
+  // first mate's fixed context.
+  reads: Type.Optional(Type.Array(Type.String(), { description: CARD_PARAMS.firstmateReads })),
+  sql: Type.Optional(Type.Array(Type.String(), { description: CARD_PARAMS.firstmateSql })),
+  files: Type.Optional(Type.Array(Type.String(), { description: CARD_PARAMS.firstmateFiles })),
   // INF-11899 part G: the captain accepts a task's proof gaps on the first
   // mate's card, recorded on that task as its builder's gap card records them.
   validation_request: Type.Optional(
@@ -852,14 +886,14 @@ export function cardReadsOf(
   const unknownRead = named.find((read) => !(PANEL_READ_NAMES as readonly string[]).includes(read));
   if (unknownRead !== undefined)
     throw cardReadsRefusal(
-      // i18n-exempt: a refusal served only to the crewmate's model
+      // i18n-exempt: a refusal served only to the model that emits the card
       `reads names "${unknownRead}", which is not a read a card may use: name only ${PANEL_READ_NAMES.join(", ")}, and emit it again.`,
     );
   const views = [...new Set((sql ?? []).map((view) => view.trim()).filter(Boolean))];
   const unknownView = views.find((view) => !isPublishedView(view));
   if (unknownView !== undefined)
     throw cardReadsRefusal(
-      // i18n-exempt: a refusal served only to the crewmate's model
+      // i18n-exempt: a refusal served only to the model that emits the card
       `sql names "${unknownView}", which is not a view this version publishes: name only ${SQL_VIEWS.join(", ")}, and emit it again.`,
     );
   return {
@@ -1204,6 +1238,11 @@ async function emitCard(
     pictures?: CardPictureRoot;
     /** Where a crewmate's card files are kept; absent, a card naming files is refused. */
     files?: CardFileRoot;
+    /**
+     * The first mate's: the evidence folders of the tasks a card names, by
+     * the names it gave; absent, a first mate card naming a file is refused.
+     */
+    folders?: (refs: string[]) => FirstmateCardFolders;
     cardBodiesDir?: string;
     /** The schema offered `browser_button`: the crewmate's task has its own browser. */
     browserButton?: boolean;
@@ -1270,6 +1309,8 @@ async function emitCard(
     throw new Error(FIRSTMATE_SIGN_OFF_BODY_REFUSAL);
   }
   if (options.firstmate && params.body === undefined && params.body_file === undefined) {
+    const reach = replyAloneReachRefusal(params);
+    if (reach) throw new Error(reach);
     const text = params.reply?.trim();
     const cardId = params.id?.trim();
     if (!text || !cardId || !options.onReplyAlone) throw new Error(REPLY_ALONE_REFUSAL);
@@ -1345,14 +1386,22 @@ async function emitCard(
       RISK_MISSING_REFUSAL,
     );
   }
-  // Only a crewmate's schema offers live reads; the first mate's cards stay static.
-  const live = firstmate ? {} : cardReadsOf(params.reads, params.sql);
+  const live = cardReadsOf(params.reads, params.sql);
+  // A first mate card names files from the evidence folders of the tasks it
+  // names (docs/live-prototype-security.md, "Who may declare").
+  const folders = firstmate
+    ? (options.folders?.(
+        relatedOf([...(params.task_id ? [params.task_id] : []), ...(params.related ?? [])]),
+      ) ?? { tasks: [] })
+    : undefined;
   // Pictures are markup (card pictures, phase 2): every <img> naming a
   // working-copy path is verified, copied under the task and rewritten
   // before the lint reads the card, so the lint never sees a path.
-  const { body, pictures } = await verifyCardImages(sourceBody, options.pictures);
+  const { body, pictures } = await verifyCardImages(sourceBody, folders ?? options.pictures);
   // Files for the captain are kept where the crewmate runs; the card holds their references.
-  const files = firstmate ? [] : await keepCardFiles(params.files ?? [], options.files);
+  const files = folders
+    ? await keepFirstmateCardFiles(params.files ?? [], folders)
+    : await keepCardFiles(params.files ?? [], options.files);
   const planParts =
     firstmate || params.parts === undefined ? undefined : parsePlanParts(params.parts);
   if (planParts && !Array.isArray(planParts))
@@ -1539,6 +1588,8 @@ export function createEmitCardTool(
   options: {
     role?: EmitCardRole;
     pictures?: CardPictureRoot;
+    /** The first mate's: where a card's files come from (`FirstmateCardFolders`). */
+    folders?: (refs: string[]) => FirstmateCardFolders;
     cardBodiesDir?: string;
     /** The first mate's reply alone, which writes a line and no card, so no lint reads it. */
     onReplyAlone?: OnReplyAlone;
@@ -1568,6 +1619,7 @@ export function createEmitCardTool(
         cardBodiesDir: options.cardBodiesDir,
         ...(firstmate && options.onReplyAlone ? { onReplyAlone: options.onReplyAlone } : {}),
         ...(options.pictures ? { pictures: options.pictures } : {}),
+        ...(firstmate && options.folders ? { folders: options.folders } : {}),
       });
       return { text };
     },

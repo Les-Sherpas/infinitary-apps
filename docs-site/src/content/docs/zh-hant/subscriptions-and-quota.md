@@ -19,9 +19,11 @@ source:
   "#choose-which-account-does-what":
     "1a1ef5874691e74d"
   "#new-models":
-    "90a694ffbd954c35"
+    "95d9ac45c6582d55"
   "#crew-speed":
     "5ecb43eed8fed359"
+  "#decision-models":
+    "f0c02abbf290a3f1"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -234,8 +236,11 @@ Infinitary 會在啟動時、大約每四小時、你的方案變更後不久，
 Amazon Bedrock 與自訂 API 連線不會這樣檢查。
 要立即檢查某個帳號，打開它的 **⋯** 選單並選擇 **檢查新模型**。
 這不佔用額度，之後該列會顯示 **剛剛已檢查**，或說明無法檢查的原因。
+即使你的大副或船員正在使用該帳號工作，也會檢查；只有在該帳號的登入正在更新時才會等待，之後會自動重新檢查。
 對於 Codex 或 Grok 帳號，該列還會顯示 Infinitary 可執行的模型列表的日期。
 對於 Codex 帳號，它會顯示 Infinitary 詢問時使用的 Codex 版本，列出你的帳號提供但 Infinitary 暫時無法執行的模型，以及使用 ChatGPT 帳號時始終無法執行的模型，例如 GPT-5.5。
+對於 Claude 帳號，它會顯示作答的 Claude Code 版本。
+對於任何帳號，它會列出模型面板上每個新模型及其所在位置，沒有時則說明沒有新模型。
 
 ## 船員速度 {#crew-speed}
 
@@ -249,6 +254,14 @@ Codex 和 Grok 模型可以讓船員以較高的花費更快地工作。
 
 Grok 的每則回覆都會說明處理時使用的速度，模型面板會顯示過去一天內 Grok 最近一次處理的速度。
 所選速度無法使用時，任務會在同一模型和帳號上使用 **Standard**，並在活動中說明原因。
+
+## 決定模型 {#decision-models}
+
+在設定 → **智慧** → **模型** → **決定** 中，你可以選擇回答 Infinitary 決定問題的模型，例如一個任務屬於哪類工作。
+那裡會列出每個選項：**自動**，也就是你放置的最便宜的模型；從你放置的模型中挑選的**指定模型**；各用你自己的金鑰的 TypeSafe 的 **Jev** 和 Google 的 **Gemini Decision 1**；以及 **OpenRouter** 和 **OpenCode Go** 的決定模型，並標出各自提供的數量。
+還不能使用的選項會說明它需要什麼，例如一把金鑰或一次登入，它的按鈕會開始這一步。
+當你儲存的選擇還不能回答時，該組頂部的那一行會說明這一點，以及在那之前由哪個模型回答。
+你開啟的模型會收到什麼，請參閱[哪些東西會離開你的電腦](/zh-hant/what-leaves-your-computer/#decision-models-you-turn-on)。
 
 ## 額度用完時 {#when-an-allowance-runs-out}
 

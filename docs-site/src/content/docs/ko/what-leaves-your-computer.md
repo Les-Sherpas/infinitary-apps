@@ -31,7 +31,7 @@ source:
   "#calls-with-your-first-mate":
     "7148202abd3cf1c4"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "d43c69e1be589710"
+    "9862e3f1b1330650"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#a-report-you-send-from-your-phone":
@@ -208,6 +208,7 @@ Gemini 키는 컴퓨터의 [비밀 정보](/ko/secrets/)에 남고, Infinitary�
 - 앱이 열림,
 - 일등항해사가 차례를 마치거나 실패함, 실패의 종류만 포함,
 - 처음 설정이 어디까지 진행됐는지,
+- **링크 만들기**로 카드를 공유함, 카드나 링크의 내용은 담지 않음,
 - 그리고 추가한 iPhone, iPad 또는 Android 휴대폰에서는 앱이 열림, 설정됨, 메시지를 보냄, 카드에 답함.
 
 Android 휴대폰은 선원들 장면이 자리 잡은 품질 수준(최고, 가벼움, 절약)도 보내요.

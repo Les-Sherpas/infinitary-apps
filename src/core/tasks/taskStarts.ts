@@ -4,7 +4,7 @@ import type { TASK_CARD_VIA } from "@shared/provenance";
 import type { Reasoning } from "@shared/reasoning";
 import {
   DROP_BEFORE_START,
-  DROP_REVIEW_STALE,
+  DROP_WORDS,
   dropIneligibleRefusal,
   dropMissingRefusal,
   dropReviewKeys,
@@ -28,7 +28,13 @@ import {
   startedOnActivity,
   UNQUEUED_ACTIVITY,
 } from "@shared/taskQueue";
-import { type CrewStop, crewStopSchema, isUnstartedWork } from "@shared/tasks";
+import {
+  CAPTAIN_PART_REF,
+  type CaptainPart,
+  type CrewStop,
+  crewStopSchema,
+  isUnstartedWork,
+} from "@shared/tasks";
 import { START_GO_REF, type TaskEventActor } from "../storage/taskEventStore";
 import type { TaskGate, TaskRecord } from "../storage/taskRecords";
 import {
@@ -217,7 +223,7 @@ export class TaskStarts {
       }
       const effects = this.tasks.dropEffects(id);
       if (!sameDropReview(dropReviewKeys(effects), input.review)) {
-        return { ok: false, text: DROP_REVIEW_STALE };
+        return { ok: false, text: DROP_WORDS.stale };
       }
       this.tasks.close(id, {
         status: "dropped",
@@ -527,6 +533,39 @@ export class TaskStarts {
         feed: false,
       });
       return { stopAt: stop.at, behind };
+    });
+    return run();
+  }
+
+  /**
+   * The first mate's captain outcome on standing work (INF-15889's plan,
+   * part owner-first, `update_task` `captain_part`): what only the captain
+   * gives - a choice, consent, a sign-in, money or a device - and the card
+   * that asks it, the first mate's own or the task's crewmate card. One line
+   * on its timeline; the card itself holds the part for the captain while
+   * it is up, and its close restarts the next-move check's count. The caller
+   * has read that the card is a decision, up, and about this task.
+   */
+  declareCaptainPart(
+    id: string,
+    part: CaptainPart,
+    actor: TaskEventActor,
+  ): { ok: true } | { ok: false; text: string } {
+    const run = this.writer.write((): { ok: true } | { ok: false; text: string } => {
+      const record = this.writer.store.get(id);
+      if (!record) return { ok: false, text: queueMissingRefusal(id) };
+      const line = saidLine(said("taskCaptainPartActivity"));
+      this.writer.addEvent({
+        taskId: id,
+        at: this.writer.now(),
+        actor,
+        kind: "note",
+        text: line.text,
+        ref: CAPTAIN_PART_REF,
+        data: { captainPart: part, said: line.said },
+        feed: false,
+      });
+      return { ok: true };
     });
     return run();
   }
@@ -951,6 +990,27 @@ export class TaskStarts {
     return run();
   }
 
+  /**
+   * Begins the task's stay on `deviceId` (null for this computer) when it
+   * is not already there: a task's first start on a computer begins its
+   * stay there, and a start again on the same one, such as a reopen, is the
+   * same stay. A start calls it once its computer is fixed, before any
+   * order of the start reaches that computer, so every order and the
+   * home's place in its events carry the stay from the first
+   * (docs/helper.md, "A task's stay"); `dispatch` calls it again, which
+   * changes nothing then.
+   */
+  beginStay(id: string, deviceId: string | null): void {
+    this.writer.write(() => this.stayOn(id, deviceId))();
+  }
+
+  private stayOn(id: string, on: string | null): void {
+    const execution = this.writer.store.execution;
+    if (!execution.exists()) return;
+    const { stay, stayOn } = execution.get(id);
+    if (stay === 0 || stayOn !== on) execution.advanceStay(id, on);
+  }
+
   dispatch(id: string, input: DispatchInput): void {
     const at = this.writer.now();
     const run = this.writer.write(() => {
@@ -973,6 +1033,7 @@ export class TaskStarts {
         startedAt: record.startedAt ?? at,
         updatedAt: at,
       });
+      this.stayOn(id, record.deviceId ?? null);
       this.writer.addEvent({
         taskId: id,
         at,

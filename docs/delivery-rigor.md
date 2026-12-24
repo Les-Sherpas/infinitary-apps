@@ -258,6 +258,9 @@ The first mate applies the standing directions that bear on a task, merging incl
 While the decision model's merge use is on, the first mate may set a task to merge by itself before it starts, from a standing direction heard from the captain whose item names the task's kind, such as a fix for a broken main or a held batch, a file split or a backlog sweep fix (INF-15301's plan, the captain's choice "Set at start; only a named exception or risk rule holds it").
 It cites the direction with `update_task`'s `direction` and `direction_item` on a task that has not started, or with `spawn_crewmate`'s `direction` and `direction_item` beside `autonomy_ask: true`, which the batch-held wake names for a held batch's repair; the host checks only closed facts (`CaptainOverrides.startDirection`): the direction is current, its current revision was heard from the captain and the task's crew reads it.
 A task already started is refused, since only the captain's own words for that task set its merging then, and a kind known only from the finished change, such as tests only, is left to the merge question at the offer.
+A spawn starts its work in the same call, so it settles merging there (the captain's choice for a held batch's repair, "spawn takes every citation upfront, no extra turn"): while the merge use is on and a direction heard from the captain is served to the work, `spawn_crewmate` refuses a change started now in a project that asks first, which sets neither `autonomy_ask` nor `leave_merging_to_project`, files nothing and names both ways that pass (`TaskIntake.commission`, `CaptainOverrides.startDirectionServed`).
+A change in a project that merges on its own is never refused, since it needs no direction to merge, nor is work that merges nothing, such as an answer, folder work, the personal workspace or work with no project, nor a spawn queued for later, whose first start waits for the first mate's go on the `ready-start` wake ([Task graph](task-graph.md), "A queued task's go").
+The spawn's `direction` may also stand behind its `rigor_ask`, `delivery_ask` and `runs_on_ask`, as `update_task`'s does behind its edits, so a direction's care, such as Careful for a repair of the app's own code, is set in the same call; the batch-held wake and the refusal of an `autonomy_ask` no direction covers name `leave_merging_to_project` for a repair no direction lets merge on its own.
 The task's policy keeps the direction's id, revision and item (`autonomyDirection`, `src/shared/taskPolicies.ts`), its history names them, and its crewmate is told to declare `asks_first`, citing the direction, when the finished change falls under an exception the direction names.
 At the merge offer the app still asks the merge question, and the card waits for the captain's click, its reason on it, when the cited direction changed or was retired between the task's start and the merge card, its kept reading is missing or unsure, its risk rule is not met by the declared ratings as `mergeChoice` compares them, or the answer asks naming that direction (`startHold`, `src/core/decisions/mergeQuestion.ts`).
 Any other answer, unsure, none, an abstention or a failed call, leaves the setting to merge, and the app's approval is the task's own, never a direction approval asked again.
@@ -315,7 +318,14 @@ The host adds the button as the card goes up (`withPlanCritique` in `planCritiqu
 The button shows while no critique runs on the version shown and none finished at it, and reads Critique again once a finished critique read an earlier version.
 A plan card's version is a digest of what its planner wrote on it (`planCardVersion`), recorded on the planner as `delivery.planCritique.shown` when the card goes up, so the host's own redraws are the same version and a planner's revision is a new one.
 
-The press closes, approves and files nothing: `CardActions.act` starts the critique and returns, the card stays up, the planner hears no choice (`taskResultResponse` is false for it), and Decide automatically and a phone's swipe never press it, while it never stops them deciding the card's own choices.
+The press closes, approves and files nothing: `CardActions.act` starts the critique and returns, the planner hears no choice (`taskResultResponse` is false for it), and Decide automatically and a phone's swipe never press it, while it never stops them deciding the card's own choices.
+The press takes the card off the stack at once on every window and phone, as a Review carefully press does on a merge card, and the next card comes up (`CardService.sendAwayForCritique`).
+The card waits in its close-out wait, held for its critique (`StageHold.forCritique`), so a phone that knows nothing of critiques drops it too; its place reads waiting, so the planner's task leaves Waiting on you, a captain wait naming the card included, and the planner's row says the critique runs, with the model (`WorkPosture.critique`).
+The press writes one app line in the card's thread and one on the feed: Critique started, with any words sent with it.
+The card comes back once, unread, as an arrival with the phones' notice, never one Decide automatically takes: at the planner's close-out after a clear or findings verdict, the turn that answers the critique; at once when the critique did not run, with the Critique button back; at once when the findings cannot reach the planner; and at the background-job bound (`JOB_BOUND_MS`, two hours) after the press at the latest (`critiqueHolds` in `critiqueHold.ts`).
+Any return to the stage ends the send-away for good (`endCritiqueAway`), so a later close-out never takes the card off again.
+The hold is read from the planner's record, so after a restart a running critique still holds the card; a restart ends every turn, so it is the close-out a finished critique waits for.
+Opening the card early, from its task's row or record, command search, a phone, the call's voice or the first mate's `show-card` (`docs/card-threads.md`, "A plan card away for its critique"), brings it back for good with its running line, and its choices answer it as usual.
 The app critiques no plan on its own: a critique starts only from the press, or from `review_of` naming the planning task (below).
 The critique is a review child of the planner, `kind_source: host:plan-critique` (`IntakeReviews.commissionCritique`, `src/core/orchestrator/intakeReviews.ts`), working in a fresh copy of the default branch, never the planner's.
 Its brief carries the captain's words, the plan card handed over whole as a file on whichever computer the critique runs, the card's thread, the words sent with the press, the planner's report and the planner's task, whose record names its evidence folder, and never the planner's session.
@@ -332,7 +342,8 @@ The planner changes the plan where it agrees, asks the captain a real tradeoff w
 The code-review machinery leaves the critique out, as it does a repair assessment (`isHostAssessment`).
 
 The card carries one Critique line once the captain pressed it, in the app's words: running with the model, done with the model and the counts by seriousness, done on an earlier version, or not run and why.
-The host draws it with the plan's own strips and redraws it with the button through `refreshPlanCard` on the press, the start, the verdict and the critique's close.
+The line sits at the body's end, just above the reply field and buttons, behind a state dot (`factDot`): running, ok for a critique with no serious finding, warn for serious findings or one that did not run, and idle for one that read an earlier version; the card bundle both phones share draws its style.
+The host redraws it with the button through `refreshPlanCard` on the press, the start, the verdict and the critique's close.
 The host sends the findings to an idle planner as a steer that starts its turn, and to a running one into that turn.
 The critic's words and its answer shape are scored by the evaluation kept in `tests/plan-critique-eval/`, so a later wording is scored the same way.
 
@@ -413,6 +424,7 @@ The host never infers a stop from a wait on the captain and keeps no round count
    A review asked for on a version a pass already covers by its change reading starts nothing: the ask is refused with the pass that covers it, and the version's reading is stored as carried (INF-8988).
    It still starts when a live proof run is recorded and not accepted at that version, since only a review there can judge that the earlier run still reaches it.
    It starts too while an exact effect asked at that version waits for a review there to clear it (`effectsAwaitingClearance`, INF-15068): the carried pass records no review at that version, so it clears no effect, and the captain's card, their click and the effect's start stay refused until one does.
+   A validation write approved at an earlier version waits the same way to start at that version, and only a review recorded at that version has read it, since a review started after the write was asked may have read only the older version (INF-16179).
    With a review of the task already open, the ask names that review to steer instead.
    The builder's committed head must be available on the builder's computer before the reviewer can start at that commit.
    A bounded follow-up coverage turn is not implied.
@@ -480,7 +492,7 @@ The host never infers a stop from a wait on the captain and keeps no round count
    Before asking a question an earlier round's card asked, the reviewer reads that card, since the round's decisions date from the round's start: an answer the captain gave settles the question, and the reviewer raises no card for it (`docs/card-threads.md`, "A question already answered").
    The host labels a decision card from an independent review Review finding and draws the builder's change on it, with none of its checks or the review's own state, which stay on the merge card; the first mate raises no card for an ask-user finding and is not told about one, and a builder's report wake names its reviewer's open Review finding cards so the first mate asks nobody for another.
    The card opens with a short paragraph reminding the captain what the builder's task set out to do, from the user's words and the builder's goal, which the host names in the reviewer's card handoff since the review brief carries the goal only when no user words were recorded; one sentence then says how many choices wait and whether people using the project will notice.
-   For each finding the card asks the question in plain words, with no file or code name, beside a plain seriousness tag: Serious for an error, Worth fixing for a warning, Minor otherwise.
+   For each finding the card asks the question in a fieldset's legend, beside a plain seriousness tag: Serious for an error, Worth fixing for a warning, Minor otherwise.
    Under it, one figure shows what happens now on one concrete example from the change, with at most one sentence beside it, then one option per way in a dozen words at most with its rough size after the words.
    One option is what the code does now, marked `data-inf-current`, which the app tags As built (the reviewer adds Leave it as built when no listed way is), and the Recommended mark goes on the reviewer's pick.
    Under the options a table marked `data-inf-tradeoff`, required on a review question with the as-built row while the shared card rules say how to write it, lays out the tradeoff: one row per option, as built included, naming its option's value, one column per heading where the options differ, and in each cell a level, high, medium or low, where high is always better, the most of what a positively named heading names, with a few words for this change.
@@ -715,6 +727,7 @@ A failed batch still needs a repair.
   A new commit needs a new merge offer after its checks pass, even if the repair leaves the work unchanged; `conflictRepair` cannot extend that approval.
   For an approval that can carry, any new version after the approved one is a repair - bringing the change up to date, a reworded commit, a fix for what refused the merge - and the crewmate declares it with `check_change conflictRepair` (`fromHead`, `toHead`, `newBase`, `impact`, `changedPaths`, `evidence`, `validation`).
   The host checks the closed facts with git: the repair starts from the candidate head, `toHead` is a commit here, `newBase` - the default branch commit the repaired change sits on, newer or the one it already had - is in it, and every path that differs between the ORIGINAL approved change and the repaired one is named, so drift across several repairs adds up.
+  A contributor review's update that is no commit here is first fetched from its pull request's head where the project lives (docs/forge.md, "A requested merge").
   Before those checks it writes each of `fromHead`, `toHead` and `newBase` given as a short commit id as the whole id of the one commit it names here, and refuses a short id that names more than one (`wholeRepairHeads`): the merge compares the branch head it reads with the recorded heads as whole ids.
   Generated files count among those paths, so the crewmate diffs the two heads before it declares.
   The ORIGINAL approved change is read from the version its approved head was built on (`approvedChangeBase` over `approvedBaseCandidates`): the nearest of the versions the record names that the approved head holds - the part it was built on and that task's pushed versions, and each batch or practice version the change was told to rebuild on or sat on in line that carries only other changes (`builtOnVersions`) - and where the approved head and `newBase` meet, whichever each of the others is an ancestor of; with no such one, where they meet.
@@ -859,29 +872,34 @@ A hold that rests on a fact the app holds, on the captain's own consent or on a 
 Which level a hold takes is a judgment by the four questions above, made by its author and its reviewer, never a lint.
 `scripts/holds.ts` in `pnpm check` only keeps the list, the sites that cite it and this table in step: a kind with no site, a hold sentence written outside the registry, or a row here that differs from the entry fails the check.
 
-| Kind | Level | Rests on | What it holds | What passes it |
-|---|---|---|---|---|
-| `asks-first` | soft | consent | a first mate merge while autonomy is off | the captain's click on the merge card, or the override |
-| `decisions` | soft | record | a first mate merge, or its own close as done, while another decision on the task is open | the override, or the captain's words on the close; for an answer the captain has not read, also a close carried on by the work the captain's reply under its card started, or, once no card of its is up, its crewmate's finished report (`docs/task-record.md`, "One close as done") |
-| `waits` | soft | record | a close or merge card while a wait on other work stands, and the first mate's own close as done while a gate the captain does not own holds the task | the override, or the captain's words on the close |
-| `parts` | soft | record | a close while the task's planned parts are open | `proceed_with_open`, the override, or the captain's words on the close |
-| `checks` | soft | record | a merge card or merge while the checks failed or are running | Merge anyway on the merge card, or the override |
-| `proof` | soft | record | the first mate's own close as done while its crewmate has not reported, its own pull request is open, or its unmerged work goes nowhere the close names; and the merge card while the live proof at its version is not accepted | the override, or the captain's words on the close |
-| `story` | soft | consent | a GitHub or GitLab pull request opened, or merged, without its current published story | the override |
-| `escalation` | soft | made-up number | a stronger model past the ladder's top | the captain names the model |
-| `program-bound` | soft | consent | a program's task() call past its bound | on the captain's words the crewmate that started it raises the bound with `start_program`, or the first mate with `update_task program_bound` |
-| `start-waits` | soft | record | starting a task that waits on other work | the first mate removes the wait on the captain's words |
-| `card-question` | soft | consent | the first mate's start of unstarted work, its when-ready setting, its removal of when-ready work's last wait, another edit that leaves when-ready work waiting on nothing, or the ready sweep's first start of that work, which waits for the first mate's go, while its own open decision card still asks the captain about that task or the captain's choice on that card waits unread on the first mate's lane | the first mate has read the captain's answer on that card, the captain types their own words, or the first mate withdraws the card, and the first mate starts the task again |
-| `load-line` | soft | record | a declared heavy run waiting for its computer's capacity or pressure reading | the override |
-| `cost-limit` | soft | consent | a task, and everything under it, past its cost limit (docs/usage.md, "The cost limit") | the captain's click on its card, or the override |
-| `model-levels` | soft | record | a task's next conversation while the model it routed to left every level and no model where it runs can take it (docs/routing.md, "A model that left every level") | the captain places a model that can take it on a level, names one for the task, or adds a sign-in that serves one where it runs |
-| `kept-write` | soft | consent | a write where a project lives that a task keeps for the captain's click: an answer or side-effect task's write on its own project, or any write through the github.com sign-in (docs/forge.md, "A write that asks") | the captain's click on its card, or a yes that still stands named as `github_write`'s allowance |
-| `draft-review-only` | soft | consent | a merge of the task’s review-only draft, before it is sent and afterward, including after a push | the captain chooses Send for review only if it is still a draft, then clicks Merge on the current version’s merge card; neither words nor an override pass it |
-| `host-rules` | fixed | outside fact | a merge the rules or readiness where the project lives hold | no one |
-| `nothing-to-merge` | fixed | physical limit | a merge or merge policy for work that has no merge | no one |
-| `sign-in` | fixed | outside fact | work where the app is not signed in | no one |
-| `sent-once` | fixed | outside fact | a write or merge sent a second time | no one |
-| `recorded-path` | fixed | physical limit | a merge outside the merge card, and a wait that closes a cycle | no one |
+The actions and owners list the possible cases, not permission to bypass them.
+`taskHolds` in `src/core/tasks/taskHolds.ts` selects the actual wait for a task and action.
+An outside event includes a timer, a reset and a change at the host.
+The last column names exceptions, not the normal owner.
+
+| Kind | Level | Rests on | Applies when | Ended by | What it holds | What passes it |
+|---|---|---|---|---|---|---|
+| `asks-first` | soft | consent | merge | captain | a first mate merge while autonomy is off | the captain's click on the merge card, or the override |
+| `decisions` | soft | record | close, merge | captain, outside | a first mate merge, or its own close as done, while another decision on the task is open | the override, or the captain's words on the close; for an answer the captain has not read, also a close carried on by the work the captain's reply under its card started, or, once no card of its is up, its crewmate's finished report (`docs/task-record.md`, "One close as done") |
+| `waits` | soft | record | close, merge | crewmate, outside, firstmate | a close or merge card while a wait on other work stands, and the first mate's own close as done while a gate the captain does not own holds the task | the override, or the captain's words on the close |
+| `parts` | soft | record | close, merge | crewmate | a close while the task's planned parts are open | `proceed_with_open`, the override, or the captain's words on the close |
+| `checks` | soft | record | merge | outside | a merge card or merge while the checks failed or are running | Merge anyway on the merge card, or the override |
+| `proof` | soft | record | close, merge | crewmate | the first mate's own close as done while its crewmate has not reported, its own pull request is open, or its unmerged work goes nowhere the close names; and the merge card while the live proof at its version is not accepted | the override, or the captain's words on the close |
+| `story` | soft | consent | publish, merge | crewmate | a GitHub or GitLab pull request opened, or merged, without its current published story | the override |
+| `escalation` | soft | made-up number | escalate | captain | a stronger model past the ladder's top | the captain names the model |
+| `program-bound` | soft | consent | file | firstmate, crewmate | a program's task() call past its bound | on the captain's words the crewmate that started it raises the bound with `start_program`, or the first mate with `update_task program_bound` |
+| `start-waits` | soft | record | start, move | firstmate, crewmate, outside, captain | a start or next move waiting on a gate, a tag, other work, an assignment or a job | the first mate removes the wait on the captain's words |
+| `card-question` | soft | consent | start | captain, firstmate | the first mate's start of unstarted work, its when-ready setting, its removal of when-ready work's last wait, another edit that leaves when-ready work waiting on nothing, or the ready sweep's first start of that work, which waits for the first mate's go, while its own open decision card still asks the captain about that task or the captain's choice on that card waits unread on the first mate's lane | the first mate has read the captain's answer on that card, the captain types their own words, or the first mate withdraws the card, and the first mate starts the task again |
+| `load-line` | soft | record | run | outside | a declared heavy run waiting for its computer's capacity or pressure reading | the override |
+| `cost-limit` | soft | consent | run | captain | a task, and everything under it, past its cost limit (docs/usage.md, "The cost limit") | the captain's click on its card, or the override |
+| `model-levels` | soft | record | start, move | captain | a task's next conversation while the model it routed to left every level and no model where it runs can take it (docs/routing.md, "A model that left every level") | the captain places a model that can take it on a level, names one for the task, or adds a sign-in that serves one where it runs |
+| `kept-write` | soft | consent | write | captain | a write where a project lives that a task keeps for the captain's click: an answer or side-effect task's write on its own project, or any write through the github.com sign-in (docs/forge.md, "A write that asks") | the captain's click on its card, or a yes that still stands named as `github_write`'s allowance |
+| `draft-review-only` | soft | consent | merge | captain | a merge of the task’s review-only draft, before it is sent and afterward, including after a push | the captain chooses Send for review only if it is still a draft, then clicks Merge on the current version’s merge card; neither words nor an override pass it |
+| `host-rules` | fixed | outside fact | merge | outside | a merge the rules or readiness where the project lives hold | no one |
+| `nothing-to-merge` | fixed | physical limit | merge | nobody | a merge or merge policy for work that has no merge | no one |
+| `sign-in` | fixed | outside fact | run | captain | work where the app is not signed in | no one |
+| `sent-once` | fixed | outside fact | write, merge | nobody | a write or merge sent a second time | no one |
+| `recorded-path` | fixed | physical limit | merge, link | nobody | a merge outside the merge card, and a wait that closes a cycle | no one |
 
 The list leaves out what is no hold of the app's on work: an unsafe data reader's fence ("An unsafe data reader" in `docs/agents-reach.md`), which keeps its writes for the captain's click whatever yes they name, a feedback report, which only the captain's click or their spoken yes on a call publishes, and the limits ledger, which counts limits and holds nothing.
 Every refusal ends with its hold's sentence.
@@ -932,7 +950,7 @@ When they pass the checks, its merge reads Merge the pull request, or Merge in t
 **The first mate's own cards and a story note.**
 The `decisions` hold on a first mate merge counts a crewmate's question, a write request and a validation question, never a card of the first mate's own (INF-242's question 9).
 Nor does it count a captain wait or gate on the task's own story note: the completion of work that merges on its own stays off the stack until the merge has a result ("Work that closed without the captain's click" in `docs/card-authoring.md`), so the captain reads it after the merge, the same as a wait on a merge offer (INF-2761).
-Nor does it count an allowance gate on started work: only open work's start sweep ends one (`docs/task-graph.md`, "Gates on active rows"), so nothing would end that wait and only the captain's words would pass it; on open work it still holds (`gateHoldWords`, `src/core/orchestrator/settleService.ts`).
+Nor does it count an allowance gate on started work: only open work's start sweep ends one (`docs/task-graph.md`, "Gates on active rows"), so nothing would end that wait and only the captain's words would pass it; on open work it still holds (`decisionsHold` and `gateHoldWords` in `src/core/orchestrator/settleService.ts`).
 
 A refusal written with no kind at all is beyond the check; the weekly audit reads each week's changes for one, beside the limits ledger and the override counts (`docs/agents-reach.md`).
 
@@ -1095,7 +1113,7 @@ The reviewer judges whether a named yes's words cover what the check declares; o
 `TaskService` keeps the approval on the check by its id for every later run and version of the task, including script fixes and reruns, with no limit on runs.
 The captain's click on a check's card counts at whatever version the builder has reached while the card waited, so a commit made meanwhile does not void it, as long as the check is still the one the card showed (INF-6250 finding 2).
 A gap's click counts the same way while the gap stands: its check's whole scenario is unchanged and the newest run still records that check untested with the same missing capability and reason (`standingGap`, INF-11899 part G), so a builder's fix need not wait on its gap card; a rewording of that check, or a newer run that passes, fails or records another gap for it, makes the card ask again.
-An effect's click stays bound to the version it was asked at.
+An effect's click stays bound to the version it was asked at, except a validation write ("Visible validation effects" below), whose click counts at any later version while its own scenario reads as it was asked.
 The check the card showed is its three panel fields, what it does, what it uses and the cost of one run (`SHOWN_CHECK_FIELDS`), so a plan revision that rewords only the check's other fields, such as its signal, leaves the click counting (INF-9366 finding 2).
 A plan revision that changes one of those three fields, or removes the check, expires its unanswered ask when it is recorded: the host takes that card's buttons away, leaving it up as a note that says the check changed above what it showed, and the plan's answer names the request, the card and the changed fields, so the crewmate asks again then (`retireCheckQuestions`).
 A gap's or an effect's click compares its whole scenario.
@@ -1111,6 +1129,7 @@ An effect someone else can see keeps its single-use request below.
 The captain's approval of such an effect at a version also covers the one run of the check it started there, so the run that observed it needs no check approval as well (INF-15072): once the effect's outcome is recorded succeeded or failed, the builder records that run, and its audit names the effect.
 It covers that one run: a later run carries the observation by `carriedFrom`, and a new live observation of the check needs a new approval.
 It covers no other version, no resources or cost the plan changed since the effect was asked, and no check through a prerequisite publication, whose yes is to publishing the branch.
+For a validation write, that version is the one it started at, kept as its `startHead` when it is not the one it was asked at.
 The effect's consent was checked when it started, so a kept yes taken back after it ran does not undo it.
 While the effect is unused, or started with no recorded outcome, the refusal of the run says which effect state to record first; it never asks for the action again.
 
@@ -1207,8 +1226,16 @@ Its request names that finding's id in `diagnosticFor`; the host refuses one who
 A review with code findings that still holds that finding clears the diagnostic when it names it in `effects`; under code findings no other effect counts as cleared (`validationEffectClearance`).
 Clearing a diagnostic clears neither its finding nor the code: code clearance, accepted proof, publication and the merge read the review's code verdict as before, and the diagnostic still needs the captain's exact click or a named yes that still stands.
 
-A changed version or effect needs a new request and approval, except a later version of a branch an approved prerequisite publication covers (below).
+A changed version or effect needs a new request and approval, except a later version of a branch an approved prerequisite publication covers (below) and a validation write.
 For `github_write`, `validationEffect` names that request: the gateway rechecks it when sending, including a previously kept write, and consumes it before the call.
+
+A validation write is an effect bound to the exact call the gateway checks (`forgeWrite`: host, method, path and body digest) that is neither a prerequisite publication, a pre-change reproduction nor a diagnostic (`carriedWrite`, INF-16179).
+What it sends cannot change with the code, so its clearance and the captain's yes carry across commits, runs and plan revisions while its own scenario reads as it was asked: on INF-16040 a commit and then a rewording of another check each voided the same two environment writes, and the captain approved them four times.
+Its clearance is the reviewer's newest review, at whatever version, evidence or plan it read, when it cleared the code and named the write while the write's scenario read as asked; a later review with code findings, or one that leaves the write out, takes it back.
+The card's binding and the captain's click count at any version under that clearance.
+The write starts at a version only once the newest review of that version cleared the code there, since a write such as a workflow dispatch runs that version's code; until then it waits for that review (`effectsAwaitingClearance`), with no new request or card.
+A change to the write's own scenario makes it ask again with a new request.
+The same write asked again for the same scenario, with only its id or version changed, is refused while an earlier one is asked or approved, so the captain gets no second card; the crewmate keeps using the earlier request.
 Other actions record `effect-state: started` before execution and an evidenced outcome afterward.
 An action that is a check's run also covers the observation of that run ("Check approval" above).
 An uncertain result stays unknown and is reconciled, never repeated.

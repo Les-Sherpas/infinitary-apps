@@ -1,3 +1,4 @@
+import { HOME } from "@shared/deviceNames";
 import { formatList } from "@shared/i18n/format";
 import { type Said, said } from "@shared/i18n/said";
 
@@ -179,4 +180,47 @@ export const BATCH_WORDS = {
   notMember: (task: string) => `${task} is not in the held batch, so nothing was sent back.`,
   namedTwice: (task: string) =>
     `${task} is named more than once, so nothing was sent back: name each change once, with one reason.`,
+} as const;
+
+/** What a crewmate's batch write waits behind for its turn at the record (`BatchTurns`). */
+export type TurnBehind = {
+  project: string;
+  /** The turn running as the write was asked. */
+  kind: "pass" | "job" | "write" | "crew";
+  /** How long that turn had run, as "45s" or "9m". */
+  ran: string;
+  /** Writes asked earlier that still wait. */
+  ahead: number;
+};
+
+function turnBehind(behind: TurnBehind): string {
+  // i18n-exempt: part of a step and an answer served to the crew
+  const what =
+    behind.kind === "pass"
+      ? `${behind.project}'s batch pass`
+      : behind.kind === "job"
+        ? `other work on ${behind.project}'s batches`
+        : `another write to ${behind.project}'s batches`;
+  // i18n-exempt: part of a step and an answer served to the crew
+  const ahead =
+    behind.ahead === 0
+      ? ""
+      : `, with ${behind.ahead} ${behind.ahead === 1 ? "write" : "writes"} ahead`;
+  // i18n-exempt: part of a step and an answer served to the crew
+  return `${what}, running ${behind.ran}${ahead}`;
+}
+
+/**
+ * The steps and answer of a crewmate's request whose write waits its turn at a project's batch
+ * record (`BatchTurns`), served to the crewmate's tool and named in its crew status and the home's
+ * limit on the request (docs/helper.md, "The home's limit on a request").
+ */
+export const BATCH_TURN_WORDS = {
+  // i18n-exempt: a step served to the crew, beside the request limit's other English steps
+  waiting: (behind: TurnBehind) => `waiting for ${turnBehind(behind)}`,
+  // i18n-exempt: a step served to the crew, beside the request limit's other English steps
+  recording: (project: string) => `recording in ${project}'s batches`,
+  // i18n-exempt: an answer served to the crewmate's tool, not shown to a person
+  dropped: (behind: TurnBehind, waitedMs: number) =>
+    `${HOME.The} waited ${Math.round(waitedMs / 60_000)} minutes for this write's turn at ${behind.project}'s batches, behind ${turnBehind(behind)} when it was asked, and dropped it before it ran, so nothing of it was recorded there. Send it again.`,
 } as const;

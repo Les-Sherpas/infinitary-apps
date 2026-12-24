@@ -19,6 +19,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | account | Konto | |
 | action (an integration action) | Aktion | |
 | administrative template (Windows) | administrative Vorlage | Windows' own German word; the Group Policy editor's folder is „Administrative Vorlagen“. |
+| administrator password | Administratorpasswort | The account password for sudo, not a password to sign in over SSH. |
 | agent plugins | Agenten-Plugins | Only the plugins turned on in the person's coding agent; a panel stays "Panel". |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | KI-gestützter Agent | "KI-Agenten" for AI agents in general. |
 | Allow (secrets approval button) | „Erlauben“ |  |
@@ -39,6 +40,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | audit log (sent to an organization's collector) | Audit-Protokoll | Neuter; kept apart from a task's own Protokoll by the prefix. |
 | Automatic review | Automatisches Review | a Crew actions mode |
 | Automation | Automatisierung | The Settings section; one of them is "eine Automatisierung", feminine. |
+| AWS profile (what an Amazon Bedrock sign-in uses) | AWS-Profil | Neuter; Nova Sonic takes only one, never a Bedrock-Schlüssel. |
 | backlog | Backlog | |
 | batch (your approved changes, combined) | Bündel | Neuter, matching "gebündelter Pull Request"; "Stapel" reads like a pile of paper. |
 | batch / batch run | Bündel / Bündellauf | Matches "gebündelter Pull Request"; "Sammelprüfung" stays the batch check. |
@@ -57,6 +59,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | card | Karte | |
 | certificate | Zertifikat | "CA-Zertifikat" for an organization certificate. |
 | Chat (card button) | Chat | The established German word (der Chat); pages name it as the button shows. |
+| CI's queue (where a check run waits) | Warteschlange seiner CI | As the app says it: „wartet in der Warteschlange seiner CI“; CI is feminine. |
 | claim (recorded claim) | Aussage | "Festgehaltene Aussage" |
 | clipboard | Zwischenablage | Where Copy value puts a secret's value. |
 | clone | klonen | "geklont", never "kopiert". |
@@ -125,7 +128,9 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | harness (the program the crew runs in, which enforces its rules) | Laufumgebung | Feminine; "Infinitary ist seine eigene Laufumgebung". |
 | header (a request header) | Header | Masculine, plural "Header"; in the custom API form, the usage reporting form, Settings → General's organization rows for the crew's browser and the administrator guide. |
 | heartbeat (the metric a computer sends its collector) | Heartbeat | Masculine; the established IT word. |
+| heavy run (a build, a test suite or another heavy command a crewmate declares) | aufwendiger Lauf | As in „die Warteschlange für aufwendige Läufe“, the heavy-run line. |
 | held (a batch that stopped) | angehalten | "Bündel angehalten", "Seit {since} angehalten"; "pausiert" stays for what a person pauses. |
+| held button (a card button held for the captain's click) | Schaltfläche, die auf deinen Klick wartet | A live voice either confirms it by voice or leaves it to the click; never „gehaltene Schaltfläche“. |
 | hold (on a task) | zurückhalten | "sobald sie nicht mehr zurückgehalten wird" instead of a noun |
 | holds an override passes (named on a task's Activity) | asking first: das Fragen vorher; the open decisions: die offenen Entscheidungen; the waits: das Warten auf andere Arbeit; the open parts: die offenen Teile; the checks: die Überprüfungen; the delivery proof: der Nachweis der Auslieferung; the saved story: die gespeicherte Geschichte; the heavy-run line: die Warteschlange für aufwendige Läufe; the cost limit: die Kostengrenze; a retired hold: ein Halt, den es nicht mehr gibt | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | Hook | Masculine, plural "Hooks", as Claude Code's German docs keep it; the setting is „Hooks“. |
@@ -221,7 +226,10 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | rigor levels: Quick, Default, Careful | Schnell, Standard, Sorgfältig | "{care} rigor" is "Sorgfalt: {care}". |
 | rule set (the host's own) | Regelsatz | GitHub's German docs. |
 | run (of an automation) | Lauf, laufen | "Nächster Lauf", "Zuletzt gelaufen", "Läuft". |
+| Run command | Befehl ausführen | The final press in an administrator step names what will run. |
+| Run over SSH | Über SSH ausführen | Names the connection in the button that opens the review, unlike Run in Terminal. |
 | Runbooks | Leitfäden | Plain word for a settings section a non-developer reads. |
+| runner (a CI's machine that runs checks) | Runner | Masculine, plural "Runner", as GitHub's German docs keep it. |
 | Runs on | Läuft auf | |
 | Save secret / Don't save (an ask for a secret) | Geheimnis speichern / Nicht speichern | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | gespeicherter Reset | ChatGPT's saved resets for Codex; one is „eingelöst“ (einlösen), by Infinitary only when the person chooses it, through Codex. |
@@ -236,10 +244,12 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | standing reply (your words kept on a task, which pass its holds) | stehende Antwort | |
 | start | starten | |
 | starter | Einstieg | A button that begins a sentence in the message box. |
+| Startup disk | Startvolume | The system volume, not a user-chosen disk name. |
 | Steer (button) | Lenken |  |
 | stop | stoppen | |
 | story (a change's) | Geschichte | |
 | subscription | Abo | The short everyday word. |
+| System resource scheduler (a computer's switch; heavy runs wait their turn) | Systemressourcen-Planer | The per-computer switch under „Während er arbeitet“; the hyphen keeps the compound readable. |
 | tablet | Tablet | Neuter ("das Tablet"); an iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | Tag | Git's own word, kept as in German developer tools; neuter, "das Tag". "Ein Tag erreicht" for work a tag holds. |
 | tag (a project's name for a kind of task) | Tag | The loanword the app's catalog already uses and German software commonly says; neuter ("das Tag", "ein Tag"), plural "Tags". Tagging a task is "taggen" ("getaggt"), and a task "trägt" its tags. |
@@ -271,6 +281,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | vote (on a shared card's options) | Stimme, abstimmen | Voting is "die Abstimmung". |
 | waiting on others (sub-line under Working) | wartet auf andere | |
 | Waiting on you (board lane) | Wartet auf dich | |
+| watch (on a crewmate's change while its checks run) | Beobachtung, beobachten | "Die Beobachtung endet". |
 | web search (Settings > Intelligence list) | Websuche | Exa Free keeps its own name. |
 | where the project lives | wo das Projekt liegt | "dort, wo das Projekt liegt". |
 | workflow run (GitHub Actions) | Workflow-Lauf | Masculine; "Ein Workflow-Lauf schlägt fehl"; the workflow itself stays "Workflow". |

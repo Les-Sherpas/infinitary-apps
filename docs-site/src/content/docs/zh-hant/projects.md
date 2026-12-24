@@ -7,7 +7,7 @@ source:
   "#your-github-gitlab-or-bitbucket-sign-in":
     "bb876d3cdfb6c2ce"
   "#several-accounts-on-one-host":
-    "706bd5f27a5ff0c5"
+    "84ac770fc26786cb"
   "#several-repositories-in-one-project":
     "32a59e372a5d527f"
   "#move-a-repository-to-another-project":
@@ -105,6 +105,8 @@ Bitbucket 專案也可以選擇批次 pull request，它的合併會遵循它在
 
 在**設定 → 整合**中，在某台電腦那一組的登入下方，按**提交身分**旁的**變更**，設定這台電腦上新任務提交所使用的姓名和電子郵件。
 選擇**使用 Git 設定**即可保留預設行為。
+兩者都沒有設定姓名時，新的提交會使用 GitHub 或 GitLab 為你的帳號分配的私密提交地址，既能連結到你，又不會顯示你的電子郵件；**提交身分**會顯示這個地址。
+在 GitHub Enterprise Server 上，這個地址可能不會連結到你的帳號。
 這不會變更登入資訊或先前的提交。
 
 ## 一個專案裡的多個存放庫 {#several-repositories-in-one-project}

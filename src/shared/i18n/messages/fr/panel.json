@@ -108,6 +108,7 @@
     "other": "Les lectures depuis {place} échouent depuis {time}, {count} essais d’affilée."
   },
   "panelFailingStillShows": "Le panneau affiche toujours ce qu’il a lu en dernier.",
+  "panelHeaderSearchTasks": "Rechercher des tâches",
   "panelHide": "Masquer",
   "panelIntegrationAskAgain": "Redemander",
   "panelIntegrationAsking": "Ce panneau demande l’autorisation de {action} sur {place}. Sa carte d’approbation est affichée.",
@@ -162,5 +163,10 @@
   "panelSettingsUsage": "Utilisation",
   "panelStillWorking": "Toujours en cours",
   "panelStoppedLine": "Ce panneau a cessé de s’afficher.",
+  "panelTitleActivity": "Activité",
+  "panelTitleAutomation": "Automatisation",
+  "panelTitleBatches": "Lots",
+  "panelTitleKnowledge": "Connaissances",
+  "panelTitleTasks": "Tâches",
   "panelUnresponsiveLine": "Ce panneau ne répond plus."
 }

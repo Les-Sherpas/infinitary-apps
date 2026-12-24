@@ -292,13 +292,10 @@ export const secretsViewSchema = z.strictObject({
   question: secretQuestionSchema.nullable().optional(),
   signedRemovalsHere: z.boolean().optional(),
   signedSettingsHere: z.boolean().optional(),
-  /**
-   * Filled by a window's own program, never the home: while the home cannot
-   * confirm the person, this window's computer can confirm the setting up of
-   * an approving device there with its own system confirmation
-   * (`secret-approver-from-controller.md`).
-   */
+  /** The home knows which computers still control it; only the window knows its own signer. */
+  setupConfirmation: z.enum(["local", "signed"]).optional(),
   setUpHere: z.boolean().optional(),
+  signedRecoveryHere: z.boolean().optional(),
   pairedCopyHere: z.boolean().optional(),
   removalMac: z.string().optional(),
   entries: z.array(secretMetadataSchema),
@@ -617,17 +614,23 @@ const secretApprovalsShape = {
     )
     .optional(),
   /**
-   * While the home cannot confirm the person, each waiting enrollment card
-   * this asking computer's window confirms with its own system confirmation,
-   * and the one-time pass its program sends with `inf:secrets:enroll-confirm`
-   * (`secret-approver-from-controller.md`); absent otherwise, and from an
-   * older home.
+   * A challenge requires the asking computer's signature over the proposed
+   * authority. Without one its program still needs fresh system confirmation.
    */
   confirmHere: z
     .array(
       z.strictObject({
         card: z.string(),
         pass: z.string(),
+        challenge: z
+          .strictObject({
+            request: z.string().startsWith("enroll:"),
+            home: z.string(),
+            digest: z.string(),
+            nonce: z.string(),
+            expires: z.number(),
+          })
+          .optional(),
         /** The device being set up, as the card names it, for the system confirmation's words. */
         label: z.string(),
       }),
@@ -649,7 +652,10 @@ export const secretApprovalsSchema: SecretApprovalsSchema = z.strictObject(secre
  */
 export const SECRET_CARD_ROWS = 8;
 /** A setup confirmed on the asking computer: its card's one-time pass. */
-export const secretEnrollConfirmInputSchema = z.strictObject({ pass: z.string().min(1).max(128) });
+export const secretEnrollConfirmInputSchema = z.strictObject({
+  pass: z.string().min(1).max(128),
+  proof: remoteProofSchema.optional(),
+});
 /** Whether the home saved the approving device. */
 export const secretEnrollConfirmSchema = z.strictObject({ saved: z.boolean() });
 /** An enrollment offer: the captain confirms it on the computer before it counts. */
@@ -820,16 +826,14 @@ export function secretsCrewOff(view: Pick<SecretsView, "availability" | "allows"
 }
 
 /**
- * Whether Secrets needs recovery and this computer cannot confirm the person:
- * Restore and Start over each need its own fresh confirmation, which no phone
- * or Mac gives, so neither can work here until it can (docs/secrets.md, "On a
- * computer that cannot confirm you"). A home that sends no `allows` predates
- * the fact and is read as able to confirm.
+ * A paired recovery signs on the approving computer, never through the
+ * first mate's own confirmation. An older home omits `allows`.
  */
 export function secretsRecoveryCannotConfirm(
-  view: Pick<SecretsView, "availability" | "allows">,
+  view: Pick<SecretsView, "availability" | "allows" | "signedRecoveryHere">,
 ): boolean {
   return (
+    !view.signedRecoveryHere &&
     (view.availability === "lost" || view.availability === "tampered") &&
     (view.allows ?? "here") !== "here"
   );
@@ -851,7 +855,7 @@ export const SECRETS_CREW_OFF_WORDS = {
    * The way out, by how this app was installed. A package install whose own
    * desktop polkit cannot reach (`desktop`) names an approving phone, Mac or
    * Windows PC instead, which needs no confirmation here; recovery passes no
-   * `desktop`, since only this computer's own confirmation restores it.
+   * `desktop`, since a new enrollment cannot repair a damaged store.
    */
   wayOut: (install: SecretsInstall | undefined, desktop?: SecretsDesktop) =>
     install === "nix"
@@ -1063,8 +1067,9 @@ export const SECRETS_RECOVERY_WORDS = {
   options: "Recovery options",
   startOverButton: "Start over",
   /** Beside Start over: what it resets, since a platform's own confirmation may not say. */
-  startOverNote:
-    "Start over clears your stored secrets, saved decisions, phone approvals and temporary access, and it cannot be undone.",
+  get startOverNote() {
+    return m.secretsStartOverNote();
+  },
   startOver: {
     started:
       "Secrets started over with an empty list. Add each secret again; every use asks you first. History was kept.",
@@ -1161,8 +1166,7 @@ export const SECRET_MAC_WORDS = {
   confirmBring: (home: string) => m.secretsMacConfirmBring({ home }),
   /** Added to the home's enrollment card in this Mac's window, for the comparison. */
   code: (code: string) => `This Mac shows the code ${code}.`,
-  notSetUp: (home: string) =>
-    `This Mac does not approve Secrets uses. To set it up, turn on Approves secret uses on its row in Settings, Devices, then confirm it on ${home}.`,
+  notSetUp: (home: string) => m.secretsPcNotSetUp({ home }),
   /** Where this window cannot keep an approval key at all, as on Linux. */
   cannotApprove: (home: string) =>
     `This computer cannot approve Secrets uses. Allow this use on ${home}, or on a phone, Mac or Windows PC set up to approve them.`,
@@ -1171,8 +1175,7 @@ export const SECRET_MAC_WORDS = {
   /** Under a use card, while the home also reads Allow for this task signed here. */
   saveOnHomeTask: (home: string) => m.secretsMacSaveOnHomeTask({ home }),
   /**
-   * Where the home cannot confirm the person, so neither it nor a new setup
-   * can allow: the enrolled phones, Macs and Windows PCs that can, by label.
+   * Where the home cannot confirm the person, name the devices ready to approve.
    */
   homeCannotConfirm: (home: string, devices: readonly string[]) =>
     m.secretsMacHomeCannotConfirm({ home, devices: formatList(devices, "or") }),
@@ -1188,7 +1191,6 @@ export const SECRET_MAC_WORDS = {
 export const SECRET_PC_WORDS = {
   ...SECRET_MAC_WORDS,
   code: (code: string) => m.secretsPcCode({ code }),
-  notSetUp: (home: string) => m.secretsPcNotSetUp({ home }),
   saveOnHome: (home: string) => m.secretsPcSaveOnHome({ home }),
   saveOnHomeTask: (home: string) => m.secretsPcSaveOnHomeTask({ home }),
   get notConfirmed() {

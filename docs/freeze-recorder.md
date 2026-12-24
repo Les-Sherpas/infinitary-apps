@@ -109,7 +109,7 @@ The absence of a `waited` or `late` mark establishes no cause.
 
 Most recorded stalls began in the seconds right after the once-a-minute pass over open tasks, and their call paths were spread over hundreds of places, so the record could not say which step of the pass crossed the line (INF-4076).
 The recorder now times each step and tags each stall with the step that was running (`src/core/freeze/passSteps.ts`, `PassSteps`).
-A step is one pass the ticker runs (`src/core/orchestrator/ticker.ts`), named as it registered, such as `idle-ladder`, `gate-sweep` or `check-watch`, and three pieces of work the passes set off that run in turns of their own: `sweep-release`, which lets the held board and presentation updates go, `board-push`, the task board's push, and `presentation-refresh`, each row's posture and place.
+A step is one pass the ticker runs (`src/core/orchestrator/ticker.ts`), named as it registered, such as `idle-ladder`, `gate-sweep` or `check-watch`, and four pieces of work the passes set off that run in turns of their own: `sweep-release`, which lets the held board and presentation updates go, `board-push`, which builds the task board's push, `board-send`, which writes and sends that board on a later turn, and `presentation-refresh`, each row's posture and place.
 A pass that starts async work returns its promise to the ticker, which awaits nothing; only the steps follow it, to see when it settles.
 With no recorder, which is every build but an alpha, a step only runs; with one, the step's result, its thrown error and a rejection left unhandled are the same as before.
 
@@ -160,7 +160,8 @@ The same runner times it (`StepRunner`, `CoreServices.step`), so its stalls are 
 - `message:<channel>`, tallied: every message on the app's connections, a window's, a phone's or another computer's, as the core's dispatcher starts answering it; a request queued behind others runs its handler later as `handler:<channel>`, tallied too.
 - `settle-facts` and `held-recheck`: the check watch's work once its reads came back, and `evidence-record`, a check reading's record writes (`ChangeChecks.readWatched`).
 - `card-broadcast`, `card-presentation` and `card-order`: the card stack's broadcast timer, its presentation check, and its order check after a task change (`StackOrder`).
-- `crew-task-read`, tallied: a crewmate's `tasks` read (`CrewToolHooks.queryTasks`), each of its synchronous parts a run: its start, which builds a key read whole, and a list's rows, built once the record's thread answers its page (INF-14038, which found crew reads holding 44.7 s of an alpha's stalls against 7.9 s in a lab replay of the same reads).
+- `crew-task-read`, tallied: a crewmate's `tasks` read (`CrewToolHooks.queryTasks`), each of its synchronous parts a run: its start, which builds a key read whole, a list's rows, built once the record's thread answers its page, and a review window page's token use and summary, built once the record's thread answers its ledger read (INF-14038, which found crew reads holding 44.7 s of an alpha's stalls against 7.9 s in a lab replay of the same reads).
+- `crew-conversation-read`, tallied: a crewmate's `conversation` read of a review window (`CrewToolHooks.readConversation`), one run that reads the page of the captain's rounds and marks a reader's card words.
 - `load-reading`, `load-line` and `resource-feed`, tallied: keeping each reading of a work computer's declared runs (`ComputerLoads`), this computer's heavy-run line's watch, and the resource feed's rounds and pushes.
 - `standby-rescan` and `standby-look-over`: the standby stream's rescan, and, tallied, what the main thread does with each part of what a look over the record found; the walk itself runs on the record's own thread (`docs/devices.md`, "Keeping a copy on another computer").
 - `quota-reading` and `quota-snapshot`: keeping an allowance reading as it lands, and each snapshot's push to the rest of the app.
@@ -271,12 +272,11 @@ A pull request no longer starts journeys, so a crewmate whose change it selects 
 A blocked main thread can spend almost no processor time, so `pnpm check` enforces one wait rule in `scripts/main-thread-waits.ts`:
 
 - In `src/main`, `src/core` and `src/shared`, `execSync`, `execFileSync` and `spawnSync` need a reason in `LISTED_WAITS` until the file stops waiting, and every `utilityProcess.fork` goes directly inside `stopsWithoutWaiting`.
-- In `src/main` and `src/core`, each file's synchronous `node:fs` references, including callbacks, must match `scripts/main-thread-files.json`, and a change may not raise their total against its base.
+- In `src/main` and `src/core`, a change may not raise the total of synchronous `node:fs` references, including callbacks, against its base.
   Use asynchronous I/O or a worker instead.
-  When removing a reference, lower that file's count or delete its entry at zero.
-  A split that moves references between files lists each file's new count, since moving adds none to the total.
-  The check counts the base's references in its code, not its list: a held batch's version can list fewer than its combined code holds, and its fix's list update adds none.
-  So a change may also add a reference in one file while it removes one elsewhere.
+  The check counts the base's references in its code, so a split that moves references between files adds none, and a change may add a reference in one file while it removes one elsewhere.
+  It keeps no per-file list: one written before main or another change in the same batch split a file read out of step once the two were combined (INF-16913).
+  `node scripts/main-thread-waits.ts --list` prints each file's count.
   The TypeScript parser skips worker source in strings, not expressions inside templates.
 
 The journey sees only the work it drives, and only stalls of 50 ms or more, the recorder's threshold.

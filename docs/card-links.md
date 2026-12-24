@@ -120,6 +120,16 @@ Report sends the link's key and a reason, so the person who judges it can open t
 A live connection the service closes for a limit says which limit, and Reconnect where reconnecting helps.
 An open page sends the bare text `ping` each 30 seconds to keep its connection, which the service answers with `pong` without counting it as a message (`src/share-page/service.ts`).
 
+## What is counted
+
+The share service counts new links and viewers, tied to no one (its own `docs/share-service.md`, "What it sends").
+The page's read of the card carries `Share-First-Open: 1` only when this browser kept no key for the link (`keptViewerKey`, `src/share-page/viewer.ts`), so a browser counts once per link until its storage is cleared.
+The page makes and keeps the key only once the card opens, so a link that is gone or damaged leaves nothing in the browser, and its next open still counts.
+A browser that keeps nothing counts on every visit, and a private window, another browser and the author's own browser each count too.
+With Diagnostics on, the first mate's computer also records `card_link_created` each time Create link makes a link, whichever window or phone pressed it (`CardLinksDeps.created`), with only the app version and the install ID (`docs/sharing.md`, "The events"): never the link, its fingerprint, its length or anything of the card.
+A press for a card that already has a link, a refused press and Update link record nothing.
+The service keeps each link's creation time beside its fingerprint's digest, so a `card_link_created` could be lined up with a link by time; that trade lets shares count per install, the unit active first mates are counted in.
+
 ## Sharing from the app
 
 Share sits in a card's ⋯ menu, after Find in this card, between Point at and Maximize in its corner, on open and past cards alike, and the `cards.share` command, ⇧⌘S (Ctrl+Shift+S on Linux and Windows) or chosen by name, does the same for the shown card; when the share service takes no links, or the card offers no Share, it opens the card's menu instead, whose disabled row says why.
@@ -146,7 +156,8 @@ The panel shows, top to bottom:
    The page's wrapper is one marked part around the whole page, so words selected anywhere, the title and a plain-text card's words included, are reported.
    Tab or Enter on selected words moves focus to Hide selected words, and clearing the selection (`selection-cleared`) leaves nothing to hide.
 3. Private details found, each hidden until the author shows it: file paths, the names of the first mate's computers and of their user, email addresses and network addresses.
-   Keys and tokens are found by the formats the app knows (`KEY_FORMATS`, `src/core/keyFormats.ts`) and are never shown.
+   Keys and tokens are found by the formats the app knows (`KEY_FORMATS`, `src/shared/keyFormats.ts`) and are never shown.
+   The finder is the app's one list of private details (`PrivateDetailFinder`, `docs/private-details.md`).
 4. Pictures, each of which can be left out; text inside a picture is not found, and the panel says so.
 5. The name people see, optional and never checked.
 6. What is never sent: the thread, earlier versions, the task, project and model, the author's answer, attached files, which the page names only, and recordings and sounds, whose still picture the page shows.

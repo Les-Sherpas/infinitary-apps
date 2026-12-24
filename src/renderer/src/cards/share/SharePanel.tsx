@@ -593,6 +593,8 @@ function PreviewFrame({
   onSelection: (text: string, focus: boolean) => void;
 }) {
   const theme = useShellStore((s) => s.theme);
+  // The preview hears no theme message, so it is born with the window's choice on personal details.
+  const hidden = !useShellStore((s) => s.privateDetailsShown);
   const frame = useRef<HTMLIFrameElement>(null);
   const srcdoc = useMemo(
     () =>
@@ -601,8 +603,9 @@ function PreviewFrame({
         theme,
         style: cardStylesheet(),
         html: sharePreviewPage({ title: preview.title, html: preview.html }),
+        private: hidden,
       }),
-    [preview.title, preview.html, theme],
+    [preview.title, preview.html, theme, hidden],
   );
   const [height, setHeight] = useState<number | null>(null);
   /** The document the frame has drawn, so `data-frame-drawn` marks only the page now asked for. */

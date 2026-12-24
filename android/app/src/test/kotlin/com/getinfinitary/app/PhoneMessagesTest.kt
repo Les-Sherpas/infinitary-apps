@@ -6,7 +6,15 @@ import android.icu.text.NumberFormat
 import android.icu.text.PluralRules
 import android.util.LayoutDirection
 import androidx.test.core.app.ApplicationProvider
+import com.getinfinitary.kit.PhoneTask
+import com.getinfinitary.kit.PhoneTaskFacts
 import com.getinfinitary.kit.PhoneWords
+import com.getinfinitary.kit.StandInComputer
+import com.getinfinitary.kit.get
+import com.getinfinitary.kit.list
+import com.getinfinitary.kit.text
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonObject
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -81,6 +89,87 @@ class PhoneMessagesTest {
                     val values = fills.map { blank -> if (blank == count) n else "‹$blank›" }
                     assertEquals("$tag $name $n", expected, PhoneWords.format(name, values, count?.let { n }))
                 }
+            }
+        }
+    }
+
+    /**
+     * INF-16315's goal: the checks tallies read on the phone as on a task's Activity, each count agreeing with its word,
+     * with the phone's and the task record's words one wording. In every catalog language the phone words a reading's
+     * counts with the task record's own counted messages, each at a count that picks a different Polish or Russian form,
+     * and a reading of one check with that state's own message.
+     */
+    @Test
+    fun wordsAChecksTallyWithTheTaskRecordsMessagesInEveryLanguage() {
+        val tally = listOf(
+            Triple("success", "taskChecksPassedCount", 21),
+            Triple("pending", "taskChecksRunningCount", 1),
+            Triple("startup_failure", "taskChecksDidNotStartCount", 5),
+            Triple("action_required", "taskChecksNeedsDecisionCount", 22),
+            Triple("failure", "taskChecksFailedCount", 2),
+            Triple("skipped", "taskChecksSkippedCount", 12),
+            Triple("manual", "taskChecksWaitingToStartCount", 3),
+            Triple("failureAllowed", "taskChecksAllowedToFailCount", 1),
+        )
+        val items = tally.flatMap { (kind, _, count) ->
+            List(count) { at ->
+                when (kind) {
+                    "manual" -> PhoneTask.Delivery.CheckSnapshot.Item("deploy preview ${at + 1}", "pending", true, null)
+                    "failureAllowed" -> PhoneTask.Delivery.CheckSnapshot.Item("nightly ${at + 1}", "neutral", null, true)
+                    else -> PhoneTask.Delivery.CheckSnapshot.Item("$kind ${at + 1}", kind, null, null)
+                }
+            }
+        }
+        val reading = PhoneTask.Delivery.CheckSnapshot("3e8b1f0", items, null, null, false)
+        val alone = PhoneTask.Delivery.CheckSnapshot("0d6a2e5", listOf(PhoneTask.Delivery.CheckSnapshot.Item("unit", "success", null, null)), null, null, false)
+        for (tag in catalogTags()) {
+            speak(tag)
+            val locale = Locale.forLanguageTag(tag)
+            val rules = PluralRules.forLocale(locale)
+            val digits = NumberFormat.getIntegerInstance(locale)
+            val messages = catalogMessages(tag)
+            val expected = tally.joinToString(" · ") { (_, name, count) ->
+                val forms = messages.getValue(name) as JSONObject
+                filled(forms.optString(rules.select(count.toDouble()), forms.getString("other"))) { digits.format(count) }
+            }
+            assertEquals(tag, expected, PhoneTaskFacts.checkSummary(reading).words)
+            assertEquals(tag, messages.getValue("taskChecksPassed"), PhoneTaskFacts.checkSummary(alone).words)
+        }
+    }
+
+    /**
+     * INF-16578's goal: on the phones the one-word state of a task's checks, of a run of them started by hand, which
+     * shows under the same Checks label, and of a review's verdict agrees with what it describes in French and
+     * Portuguese (Brazil): the checks in the feminine plural (les vérifications, as verificações) and a review in the
+     * feminine singular (la revue, a revisão), as each language's glossary words them. The tasks are the desktop's own
+     * recorded readings.
+     */
+    @Test
+    fun wordsTheChecksAndAReviewsStateAgreeingWithEachInFrenchAndPortuguese() {
+        val cases = StandInComputer.recorded("PhoneTaskFacts.generated.json")["cases"].list
+        // A risk rides after the verdict's word (`phoneReviewWithRisk`), so the rows leave it out to read the word alone.
+        fun delivery(name: String): PhoneTaskFacts.Delivery {
+            val row = cases.single { it["name"].text == name }["row"]!!.jsonObject
+            val facts = JsonObject(row.getValue("delivery").jsonObject - "reviewRisk")
+            return PhoneTaskFacts.delivery(PhoneTask.read(JsonObject(row + ("delivery" to facts))))!!
+        }
+        data class Said(val case: String, val of: String, val french: String, val portuguese: String)
+        val said = listOf(
+            Said("waiting for your merge", "checks", "réussies", "aprovadas"),
+            Said("green with no reading", "checks", "réussies", "aprovadas"),
+            Said("waiting for its checks", "checks", "échouées", "com falha"),
+            Said("working with its record, plan and checks", "checks", "en cours", "em execução"),
+            Said("only skipped checks, declared", "checks", "ignorées", "puladas"),
+            Said("a run started by hand", "checks", "en cours", "em execução"),
+            Said("a run cancelled by hand", "checks", "annulées", "canceladas"),
+            Said("done and answered", "review", "réussie", "aprovada"),
+            Said("a review blocked", "review", "bloquée", "bloqueada"),
+        )
+        for ((tag, words) in listOf("fr" to Said::french, "pt-BR" to Said::portuguese)) {
+            speak(tag)
+            for (case in said) {
+                val shown = delivery(case.case).let { if (case.of == "review") it.review!!.words else it.checks!!.state }
+                assertEquals("$tag ${case.case}", words(case), shown)
             }
         }
     }

@@ -3,13 +3,14 @@
  * "A new feature"). Taken from INF-8661's survey of what the home and a computer
  * that runs work each wrote for themselves: a slice or pair that `merges` names
  * the part of that plan which removes it, and deletes the entry in the same
- * change; one that `stands` names one of the seven listed reasons and why.
+ * change; one that `stands` names why and one of the seven reasons for a
+ * difference between computers, or one of the three hold reasons for `shapes.holds`.
  * Data only, with type-only imports, so the check can load the base's copy.
  */
-import type { Ledger, Owner, Reason, Slice } from "./second-copies.ts";
+import type { CopyReason, Ledger, Owner, Slice } from "./second-copies.ts";
 
 const merges = (part: Extract<Owner, { merges: unknown }>["merges"], count: number): Slice => ({ merges: part, count });
-const stands = (reason: Reason, why: string, count: number): Slice => ({ stands: reason, why, count });
+const stands = (reason: CopyReason, why: string, count: number): Slice => ({ stands: reason, why, count });
 
 const OWN_SESSION = "a model session runs on the computer whose sign-in it uses; another computer's runs through PlacedSessions.factories";
 const BRANCH_HOME = "merges and publication happen only at the home, so a branch on another computer is brought home first";
@@ -56,6 +57,7 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/changePresentations.ts": [stands("owns", FILES_THERE, 1)],
     "src/core/orchestrator/changePublication.ts": [stands("one record", BRANCH_HOME, 5)],
     "src/core/orchestrator/checkedOutHead.ts": [stands("one record", BRANCH_HOME, 2)],
+    "src/core/orchestrator/firstmateTools.ts": [stands("owns", FILES_THERE, 1)],
     "src/core/orchestrator/crewBrief.ts": [stands("owns", "the brief names the folders and files of the computer that runs the task", 8)],
     "src/core/orchestrator/computerMoveEligibility.ts": [stands("link", MOVES, 10)],
     "src/core/orchestrator/computerMoves.ts": [stands("link", MOVES, 14)],
@@ -130,6 +132,7 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/homeCrew.ts": [
       stands("link", "a computer's load line is confirmed from that computer over the connection, and this Mac's is keyed by null", 1),
       stands("older", "a computer reads its load line only when its contract has the load reading", 1),
+      stands("one record", "the home keeps its own System resource scheduler switch under a computer id of null, as it does its own load line", 1),
     ],
     "src/core/orchestrator/homeFirstmate.ts": [
       stands("one record", "the first mate runs only at the home, so its account is never another computer's", 2),
@@ -198,6 +201,7 @@ export const LEDGER: Ledger = {
     "src/core/workspace/repoRegistry.ts": [stands("owns", FILES_THERE, 1)],
     "src/panels/now/cards/board.tsx": [stands("link", OUT_OF_REACH, 1)],
     "src/panels/now/row.tsx": [stands("link", OUT_OF_REACH, 3)],
+    "src/main/view/adminSteps.ts": [stands("link", "the paired window needs its device id to bind a reviewed SSH step to the same connection at execution", 1)],
     "src/renderer/src/design/core/TaskStatusMark.tsx": [stands("link", OUT_OF_REACH, 2)],
     "src/renderer/src/settings/devicesState.ts": [stands("link", DEVICES, 3)],
     "src/renderer/src/settings/DevicesTab.tsx": [stands("link", DEVICES, 1)],
@@ -415,7 +419,7 @@ export const LEDGER: Ledger = {
     "src/core/tasks/taskStarts.ts": [stands("owns", "a task on a computer that runs work has its working copy there, none here", 1)],
     "src/renderer/src/character/crew/computers.ts": [stands("one record", "the crew drawing places each task at the computer its record names, and the home for none", 6)],
     "src/renderer/src/design/core/TaskResourceUse.tsx": [stands("one record", NULL_IS_HOME, 1)],
-    "src/shared/placement.ts": [stands("one record", NULL_IS_HOME, 1)],
+    "src/shared/placement.ts": [stands("one record", NULL_IS_HOME, 2)],
   },
 
   twins: {
@@ -441,11 +445,30 @@ export const LEDGER: Ledger = {
     "src/shared/dependencyVisual.ts": "`placed` is the set of tasks already laid out",
   },
   /**
-   * The stores of each area that has one shape every computer reports, and the reads of them outside the
-   * adapter folders that stand or that a part merges (docs/helper.md, "A new feature"). A line that reads a
-   * store the ledger does not hold reads the shape through the computer port instead.
+   * Computer facts come through the port outside adapters. Task gates come from the hold owner
+   * even inside adapters (docs/helper.md, "A new feature").
    */
   shapes: {
+    holds: {
+      shape: "taskHolds in src/core/tasks/taskHolds.ts",
+      stores: {},
+      reads: {
+        "src/core/storage/taskRecords.ts": [stands("hold storage", "encode the saved gate and its update in their columns", 5)],
+        "src/core/orchestrator/intake.ts": [
+          stands("hold wording", "describe a proposed start wait before the row exists", 3),
+          stands("hold writer", "carry the proposed start gate into the new row and its event", 3),
+        ],
+        "src/core/orchestrator/reasoningHolds.ts": [stands("hold writer", "save the new allowance gate for the requested model level", 1)],
+        "src/core/orchestrator/starts.ts": [stands("hold wording", "describe the gate being cleared at dispatch", 2)],
+        "src/core/orchestrator/idleLadder.ts": [
+          stands("hold wording", "name the expired timer in the wake", 1),
+          stands("hold writer", "compare the proposed captain gate before replacing the saved one", 1),
+        ],
+        "src/core/tasks/taskService.ts": [stands("hold writer", "stamp a new row’s proposed start wait", 1)],
+        "src/core/tasks/taskTurns.ts": [stands("hold storage", "match the saved timeline gate to its timer", 1)],
+        "src/core/tasks/taskWriter.ts": [stands("hold writer", "compare the old and new gate before stamping a change", 1)],
+      },
+    },
     accounts: {
       shape: "the account and allowance shape every computer reports (`ComputerSignIns`, built by `signInsReport`), read through the port's `signIns` side",
       stores: {

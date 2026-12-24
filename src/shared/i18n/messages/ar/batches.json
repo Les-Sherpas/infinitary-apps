@@ -52,6 +52,8 @@
   "batchesPanelCombining": "قيد الجمع",
   "batchesPanelCountFailed": "فشل {count}",
   "batchesPanelCountPassed": "نجح {count}",
+  "batchesPanelCountQueued": "{count} بانتظار دورها في طابور CI",
+  "batchesPanelCountQueuedFor": "بانتظار دوره في طابور CI منذ {duration}",
   "batchesPanelCountRunning": "قيد التشغيل {count}",
   "batchesPanelEmpty": "لا توجد دفعات في هذا المشروع",
   "batchesPanelEndedTook": "{time} · استغرقت {took}",

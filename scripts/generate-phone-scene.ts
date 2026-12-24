@@ -942,6 +942,9 @@ try {
       ["working between turns, its live words still coming", { activity: "idle", workPosture: { state: "idle", reason: "inactive" } }, { since: now - 2 * min }],
       // INF-9997: a turn held after the app stopped under it twice - its attention words, and no Continue on its bar.
       ["held after the app stopped twice", { activity: "interrupted", workPosture: { state: "idle", reason: "inactive", crashHeld: true } }, null],
+      // INF-16580: a plan away for its critique - the critique on its pill, and Show the card on its bar to bring it forward early.
+      ["its plan away for its critique", { workPosture: { state: "active", reason: "job", critique: { model: "Claude Opus 5.5" } },
+        awayCardId: "card-plan" }, null],
       ["backlog, never started", { ...unstarted, startPolicy: "on-request", dropEffects: effects([], ["INF-3002"], ["INF-3003", "INF-3004"]) }, null],
       ["queued behind other work, held by a gate", { ...unstarted, queueWait: { line: "Waiting for a free crewmate · since 9:40 AM", since: now - 20 * min },
         hold: { title: "Held until the allowance resets", text: "It starts once your plan's allowance resets." } }, null],

@@ -51,6 +51,7 @@ import { CrewToolHooks } from "./crewToolHooks";
 import { CrewTurns } from "./crewTurns";
 import { CrewUpdates } from "./crewUpdates";
 import { CrewWatch } from "./crewWatch";
+import { critiqueHolds } from "./critiqueHold";
 import { ForgeSignInWaits } from "./forgeSignInWaits";
 import { HoldRules } from "./holdRules";
 import { premiumRetryPossible } from "./holds";
@@ -60,11 +61,12 @@ import { type HeartbeatWaits, IdleLadder } from "./idleLadder";
 import { InPlaceWork } from "./inPlaceWork";
 import { TaskIntake } from "./intake";
 import { IntegrationAsks } from "./integrationAsks";
-import { oldestBoundJob } from "./jobWakes";
+import { boundJob } from "./jobWakes";
 import { mergeHold, standingAuthorization } from "./mergeAuthorization";
 import { MergeDirections } from "./mergeDirections";
 import { approvalOwner } from "./mergeIssuerWords";
 import { momentsUnsaid } from "./momentsUnsaid";
+import { endCritiqueAway } from "./planCritiques";
 import {
   checkPlanDeclaration,
   type PlanStartHost,
@@ -447,6 +449,14 @@ export class CrewSupervisor {
       readAfterTurn: (taskId) => {
         if (this.holdReadable) this.watch.readAfterTurn(taskId);
       },
+      critiqueBack: (card) => endCritiqueAway(options.tasks, card),
+      critiqueHold: (card, closeOut) =>
+        critiqueHolds(
+          card.taskId ? options.tasks.get(card.taskId) : undefined,
+          card,
+          closeOut,
+          this.now(),
+        ),
       mergedLine: (card) => this.storyNotes.mergedLineOf(card),
       otherChangeOpen: (taskId) => this.storyNotes.otherChangeOpen(taskId),
       followupNotice: (taskId) => this.settleFacts.followupNotice(taskId),
@@ -811,6 +821,9 @@ export class CrewSupervisor {
       openReviewOf: (builderId) => this.reviewReads.openReviewOf(builderId),
       startTask: (spec) => this.starts.startTask(spec),
       startBehind: (taskId, options) => this.starts.startBehind(taskId, options),
+      directionCanSetMerging: (repoId) =>
+        this.mergeDirections?.enabled() === true &&
+        this.overrides.startDirectionServed({ taskId: "", repoId }),
       startTaskBehind: (taskId, title, start, named) =>
         this.starts.startTaskBehind(taskId, title, start, named),
       announceReach: (taskId) => this.steer.announceReach(taskId),
@@ -861,7 +874,8 @@ export class CrewSupervisor {
         this.starts.clientJobStart(taskId) !== undefined,
       oldestRunningJob: (taskId) => this.starts.oldestJob(taskId),
       oldestBoundJob: (taskId, now) =>
-        oldestBoundJob(this.starts.oldestJob(taskId), options.oldestLineJob?.(taskId, now)),
+        boundJob(this.starts.oldestJob(taskId), options.oldestLineJob?.(taskId, now)),
+      lineWaiting: (taskId) => options.lineRun?.(taskId) !== undefined,
       openCards: () => this.cards.values(),
       place: (id) => this.cards.place(id),
       heldMerge: (record) => heldMergeFact(record, this.cards, this.facts),

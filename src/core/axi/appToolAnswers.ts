@@ -90,6 +90,17 @@ function fitsShellWhole(shaped: ShapedAppAnswer): boolean {
   return printed <= SHELL_WHOLE_MAX_CHARACTERS - EARLIER_LEAD_ROOM;
 }
 
+/**
+ * Whether a review window's page prints whole through the shell once shaped
+ * (`shapeWindowAnswer`), as its pages are packed to (src/core/pi/windowPages.ts).
+ */
+export function windowPagePrintsWhole(commandName: string, rawText: string): boolean {
+  const shaped =
+    shapeWindowAnswer(commandName, "tasks", rawText) ??
+    shapeWindowAnswer(commandName, "conversation", rawText);
+  return shaped !== undefined && fitsShellWhole(shaped);
+}
+
 function countBy(values: Iterable<string>): Record<string, number> {
   const counts: Record<string, number> = {};
   for (const v of values) {
@@ -391,6 +402,8 @@ function shapeTasksAnswer(
   if (typeof params.key === "string" && !params.field) {
     return shapeTasksKeyOverview(commandName, params, rawText);
   }
+  const window = shapeWindowAnswer(commandName, "tasks", rawText);
+  if (window) return window;
   // A parked `tasks --key` answer read back via the bare command arrives with
   // empty params; detect a single-row key overview by its overview note or
   // non-list fields so it is never flattened by the list shaper.
@@ -398,6 +411,74 @@ function shapeTasksAnswer(
     return shapeTasksKeyOverview(commandName, params, rawText);
   }
   return shapeTasksList(commandName, rawText);
+}
+
+// A review window's page (`renderWindowTasks`, `renderConversationWindow`).
+const WINDOW_TASKS_HEADING =
+  /^(\d+) tasks? updated from (\S+) to (\S+)(?:, rows (\d+) to (\d+))?, newest first:\n/;
+const WINDOW_ROUNDS_HEADING =
+  /^Your messages, presses and card lines from (\S+) to (\S+), newest first:\n/;
+
+/** A window page's summary, rows and next cursor, as its renderer wrote them. */
+function windowParts(
+  rawText: string,
+  heading: RegExpExecArray,
+): { summary?: unknown; rows: unknown[]; next?: string } | undefined {
+  const body = rawText.slice(heading[0].length);
+  const rowsAt = body.startsWith("[") ? 0 : body.indexOf("\n[") + 1;
+  if (rowsAt === 0 && !body.startsWith("[")) return undefined;
+  const head = body.slice(0, rowsAt).trim();
+  const after = body.slice(rowsAt);
+  const more = TASKS_MORE_LINE.exec(after);
+  const rows = tryParseJson(more ? after.slice(0, more.index) : after);
+  if (!rows.ok || !Array.isArray(rows.value)) return undefined;
+  const summary = head.startsWith("summary: ") ? tryParseJson(head.slice(9)) : undefined;
+  if (summary && !summary.ok) return undefined;
+  return {
+    ...(summary?.ok ? { summary: summary.value } : {}),
+    rows: rows.value,
+    ...(more?.[1] ? { next: more[1] } : {}),
+  };
+}
+
+/** A review window's page of tasks or of the person's rounds, as TOON with its next page. */
+function shapeWindowAnswer(
+  commandName: string,
+  verb: "tasks" | "conversation",
+  rawText: string,
+): ShapedAppAnswer | undefined {
+  const tasks = verb === "tasks" ? WINDOW_TASKS_HEADING.exec(rawText) : null;
+  const rounds = verb === "conversation" ? WINDOW_ROUNDS_HEADING.exec(rawText) : null;
+  const heading = tasks ?? rounds;
+  if (!heading) return undefined;
+  const parts = windowParts(rawText, heading);
+  if (!parts) return undefined;
+  const window = tasks
+    ? { since: tasks[2], until: tasks[3] }
+    : { since: heading[1], until: heading[2] };
+  const data: Record<string, unknown> = {
+    window,
+    ...(tasks
+      ? {
+          matching: Number(tasks[1]),
+          ...(tasks[4] ? { rows: `${tasks[4]} to ${tasks[5]}` } : {}),
+        }
+      : {}),
+    ...(parts.next ? { next: parts.next } : {}),
+    ...(parts.summary !== undefined ? { summary: parts.summary } : {}),
+    [tasks ? "tasks" : "rounds"]:
+      parts.rows.length === 0
+        ? // i18n-exempt: served to the crew in English
+          tasks
+          ? "0 matching tasks"
+          : "0 rounds"
+        : parts.rows,
+  };
+  const help = parts.next
+    ? // i18n-exempt: served to the crew in English
+      [`Run \`${commandName} ${verb} --next ${parts.next}\` for the next page`]
+    : [];
+  return { data, help };
 }
 
 function looksLikeTasksKeyOverview(rawText: string): boolean {
@@ -612,6 +693,8 @@ function shapeCheckChangeAnswer(rawText: string): ShapedAppAnswer | undefined {
     ...(c.manual === true ? { manual: true } : {}),
     ...(c.expected === true ? { expected: true } : {}),
     ...(c.failureAllowed === true ? { failureAllowed: true } : {}),
+    ...(c.queued === true ? { queued: true } : {}),
+    ...(c.queued === true && typeof c.queuedAt === "number" ? { queuedAt: c.queuedAt } : {}),
   }));
 
   const changeObj = isRecord(facts.change) ? facts.change : undefined;
@@ -976,6 +1059,9 @@ export function shapeAppToolAnswer(
       break;
     case "note_progress":
       shaped = shapeNoteProgressAnswer(rawText);
+      break;
+    case "conversation":
+      shaped = shapeWindowAnswer(commandName, "conversation", rawText);
       break;
   }
   if (shaped) return shaped;

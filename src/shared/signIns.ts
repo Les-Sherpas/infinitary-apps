@@ -119,6 +119,8 @@ export const computerForgesSchema = z.object({
       state: forgeSignInStateSchema,
       commitIdentity: connectionIdentityViewSchema.optional(),
       identityRevision: z.string().length(64).optional(),
+      /** The account's private commit address there (`forge-account-address`). */
+      accountAddress: commitIdentitySchema.optional(),
       /** When the sign-in was made there. */
       since: z.number().int().nonnegative(),
       /** Made through that computer's own GitHub CLI, which it asks for each sign-in. */

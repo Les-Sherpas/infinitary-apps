@@ -7,7 +7,7 @@ source:
   "#your-github-gitlab-or-bitbucket-sign-in":
     "bb876d3cdfb6c2ce"
   "#several-accounts-on-one-host":
-    "706bd5f27a5ff0c5"
+    "84ac770fc26786cb"
   "#several-repositories-in-one-project":
     "32a59e372a5d527f"
   "#move-a-repository-to-another-project":
@@ -105,6 +105,8 @@ GitHub, GitLab, GitHub Enterprise, Bitbucket에 계정 여러 개로 로그인�
 
 **설정 → 통합**에서 컴퓨터 그룹의 로그인 아래에 있는 **커밋 작성자**의 **변경**을 눌러 그 컴퓨터에서 새 작업 커밋에 사용할 이름과 이메일을 설정하세요.
 기본값을 유지하려면 **Git 설정 사용**을 선택하세요.
+둘 다 이름을 정하지 않으면 새 커밋에는 GitHub 또는 GitLab이 계정에 부여한 비공개 커밋 주소가 들어가, 이메일을 드러내지 않고 내 계정과 연결됩니다. **커밋 작성자**에 그 주소가 표시됩니다.
+GitHub Enterprise Server에서는 이 주소가 계정과 연결되지 않을 수 있습니다.
 로그인이나 이전 커밋은 변경되지 않습니다.
 
 ## 한 프로젝트의 여러 저장소 {#several-repositories-in-one-project}

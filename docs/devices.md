@@ -115,9 +115,22 @@ A home whose window lists no `device-add-abilities` refuses nothing new; a windo
 (`src/main/view/viewBackend.ts`).
 An older Infinitary reads a link with `can` as damaged, since its link reader refuses parts it does not know, so a computer added with one switch off needs this version.
 
+### While it works
+
+Under What it can do, the row of every computer that runs work - this computer, another computer and running as another user - has a group "While it works": its awake line ("Staying awake while it works") and its System resource scheduler switch.
+The switch turns that computer's heavy-run line on, and is off unless someone turned it on (`docs/heavy-runs.md`, "When the scheduler is off").
+Its line reads "Your crew's heavy runs wait their turn so Mac mini keeps enough processors and memory."
+It is set from any window that controls the first mate, through `inf:devices:set-scheduler`, and the first mate's computer keeps it; the device view carries it as `scheduler`, and this computer's row reads its own from `inf:devices:own-name`.
+Turning it on happens at once.
+Turning it off happens at once while nothing waits there; while runs wait, the home refuses with their count and the row asks in place, "Turn off the System resource scheduler on Mac mini?", "3 runs waiting there start at once." and "Runs already going keep going.", with Keep it on focused and Turn off.
+Escape or Keep it on gives focus back to the switch, which is a Tab stop answering Space like every switch.
+Activity says each change, naming the window it was changed on when that was another computer's (`device_scheduler`).
+The phone apps show no list of computers, so they show no switch.
+`tests/browser/devices-tab-scheduler.test.tsx` covers the group, Space on the switch and the question by keys; `tests/e2e/system-resource-scheduler.spec.ts` covers the switch off on a fresh launch, on by keys with its Activity line, and on again after a relaunch.
+
 ### Staying awake while it works
 
-Each computer's row in Settings -> Devices has one line on whether it stays awake while it works, with no switch: standing directions change it (`docs/helper.md`, "Staying awake while it works").
+Each computer's row in Settings -> Devices has one line on whether it stays awake while it works, in its "While it works" group, with no switch: standing directions change it (`docs/helper.md`, "Staying awake while it works").
 It reads "Stays awake while it works" by default while plugged in, "Sleeps as usual: on battery" on battery, "Sleeps as usual" where a direction lets it sleep plugged in and the answer names none, the standing direction that decided, quoted and cut to 80 characters with the whole in the line's tooltip, or "Infinitary cannot keep it awake" on a Linux computer where no desktop and no `systemd-inhibit` takes the hold.
 The device view carries it as `awake` (`awakeLineSchema`, `src/shared/awake.ts`), and this computer's row reads it from `inf:devices:own-name`; an older view never receives it, and a computer that runs work shows none until it answers the awake order.
 The phone apps show no list of computers, so they show no line.
@@ -1106,7 +1119,7 @@ A bundle does not carry objects reachable only through a reflog, such as older s
 A repository with no refs crosses with its object format instead of a bundle (`home-move-empty-format`); older peers use the receiving Git's default when there is a remote and otherwise leave a plain folder.
 A bundle failure stops the move before the stop, so no project is ever cloned without its commits.
 The record crosses into `home-arriving/<move>/` in the destination's work folder, which stays that computer's own (`RECORD_ROOTS`, `src/core/homeMove/record.ts`): the database, knowledge, the crew's folders, the personal workspace and the files its panels kept, the kept copies of the person's turned-on hooks ([hooks](hooks.md)), the first mate's own folders, the device list with this home's key, and the first mate's Claude conversations, which land in Claude's own folder there.
-The files command refuses the sign-ins and keys among them there, as it refuses them in the data folder (`docs/files.md`, "What is refused").
+The files command refuses the entire arriving copy (`docs/files.md`, "What is refused").
 A task's temporary folder, the database's side files and anything a computer keeps for itself stay behind.
 It crosses with `inf:home:pack` under the contract change `home-move-packs` (`src/shared/contract-changes/home-move-packs.md`), so a home moves only to a computer whose hello lists it.
 Small files cross many to an order, up to `PLACED_COPY_CHUNK_BYTES` of bytes or `STANDBY_FILES_PER_ORDER` files, each with its size and SHA-256; the destination checks every file of the order before it writes any, and refuses the whole order when one did not arrive whole.
@@ -1227,9 +1240,10 @@ It runs inside the arrive, after the record is placed and before the first mate 
 5. Each started task's conversation reopens on the first mate from its own file, before any turn on its lane (`computer_move` with `joined` and `preparing`, `ComputerMoves.reopenMovedTask`), and its crewmate is told once that its task folders moved (the `work-handed-over` notice), which starts a turn only when one was under way as the work was handed over.
    A conversation that cannot reopen here opens anew on the next look instead, told the same (`restartFrom`).
 6. Runs on choices naming the device name this computer, and its entry, name, switches, reach records and copy go from the record.
-7. The rest of the work folder goes aside in `moved-away/<move>/work/`, deleting nothing, keeping the app copy the first mate starts from, the working copies, what the running service still uses until it ends, its display's key on Linux among them, which the files command refuses there and would read under `moved-away/` (`docs/files.md`, "What is refused"), and a takeover's ask, answer and copy.
+7. The rest of the work folder goes aside in `moved-away/<move>/work/`, deleting nothing, keeping the app copy the first mate starts from, the working copies, what the running service still uses until it ends, its display's key on Linux among them, which the files command refuses in both places (`docs/files.md`, "What is refused"), and a takeover's ask, answer and copy.
 
-Step 7 also keeps, on Linux, any part file a start of the work's display left beside its key (`display.auth.<process>.part`, `isDisplayKeyPart`), since it may hold that very key: the files command refuses it there and could copy it under `moved-away/`.
+Step 7 sets aside any part file a start of the work display left beside its key.
+The files command refuses the whole set-aside folder, including a part that holds the live key.
 
 Every change on disk is noted before it is made, as one more line of the move's step log, `hand-over-undo.jsonl` in the move's folder (`HandOverJournal` and `HandOverStepLog`, `src/core/homeMove/handOverJournal.ts`), so a failure before the first mate starts takes all of it back, even after a restart, and the service loads its own work again.
 A hand-over of thousands of tasks notes over a hundred thousand steps, so no step rewrites the ones before it, and `arriving.json` only says that a hand-over began.
@@ -1250,7 +1264,7 @@ A hand-over by a version before `carryNamed` left those objects in the clone it 
 So once after each hand-over, at the first mate's next start and in the background, the first mate looks at every copy in `work/worktrees/` and brings what its index and history log name and its project lacks from the clones in `moved-away/<move>/work/repos/` and those still in `work/repos/` (`repairHandedOver`, `src/core/homeMove/handOverRepair.ts`).
 It writes nothing in a copy or its index, and notes the look in `moved-away/<move>/copies-checked.json`; one that could not read a copy or a clone it needed is taken again at the next start.
 Nothing in the app clears `moved-away/`; where a person deleted the clone first, what only it held is gone, and git's cleanup in the project finishes again once that task's copy is removed.
-The files command refuses the sign-ins and keys set aside there as it refuses them in their own places (`docs/files.md`, "What is refused").
+The files command refuses the entire set-aside folder (`docs/files.md`, "What is refused").
 
 ### The computer it leaves
 
@@ -1357,7 +1371,7 @@ An order whose answer is lost may or may not have been applied, so until the com
 
 The copy lives in `standby/copy/` in that computer's work folder, never in the app's own data folder, and nothing there opens it as a first mate.
 Each batch of changes is written first to `standby/redo.json` and applied whole, so a restart finishes it; the copy on disk is always as of one change of the home's, and a home that stops in the middle of a change leaves a copy that opens.
-The files command refuses the sign-ins and keys in the copy, in a full copy being built and in the copy one replaces, as it refuses them in the data folder, and refuses `blobs/` and `redo.json` whole (`docs/files.md`, "What is refused").
+The files command refuses the entire standby folder, including partial and replaced copies (`docs/files.md`, "What is refused").
 The work mode's `status` command says when the copy is from.
 Once it deleted its copy, the computer refuses a full copy's pieces, packs and parts until the home's next hello, so a home from before, which goes on sending a copy turned off, cannot fill the emptied folder again.
 Windows refuses to rename or remove a file or folder another reader holds open, so the keeper's writes and the reads of another copy gathering this one never overlap: a write waits until every read under way has closed its file, and a read waits while a write runs (`CopyAccess`, `src/core/standby/copyAccess.ts`).
@@ -2166,7 +2180,7 @@ The captain may click and write from more than one window: the one on the comput
 Each request says which, as a typed fact the connection proved: the window on the first mate's own computer asks as the captain with no device, and a paired view asks naming its device (`docs/connection.md`, "Requests").
 `CaptainPlaces` (`src/core/devices/captainPlaces.ts`) reads it for the captain's own input - a message, a Suggest tags press, a card's choice, close or Got it, a reply under a card, and a line in the Crewmate tab (`CAPTAIN_INPUT_CHANNELS`) - and keeps both the latest input and the computer whose window the captain last used (`latestComputer`), in memory only, with their times.
 
-The first mate hears it on every captain turn while another computer or phone is paired, as `captain_at` beside `project_filter` (`FirstmateContext.contextParts`, `src/core/orchestrator/firstmateContext.ts`).
+The first mate hears it on every captain turn while another computer or phone is paired, as `captain_at` (`FirstmateContext.contextParts`, `src/core/orchestrator/firstmateContext.ts`).
 The place is read at dispatch (`CaptainPlaces.place()`) and kept with the input (including parked turns and card choices) so a turn that runs after the request ends still knows where it came from:
 
 - A computer that controls this one: its name, and that a window's own setting goes there through `app_change` `computer` unless the words name another computer.
@@ -2530,7 +2544,7 @@ A link that expires with nothing paired stops the listener.
 - `tests/e2e/view-home-moved.spec.ts`: a Mac controlling another finds it at its new address by its announcement and refuses another computer announcing Infinitary (`docs/view.md`).
 - `src/core/devices/announce.test.ts`: this Mac announces itself over Bonjour while a phone or a computer that dials it at an address is on the list, or a direct invitation is open, never for one on this computer or on its own SSH, once, under its own name at the connection's port, stops when neither remains, starts again after a run that ended by itself, and starts nothing once disposed, and a Linux home asks `avahi-publish` for the same; `src/core/devices/dnsSd.test.ts` the held run ending dns-sd when stopped.
   `src/core/devices/pairing.test.ts`: a phone joins as a `view` by a link for a Mac or an older `view`, is refused a link for another user here, finds the home again, and is never a computer that runs work.
-- `tests/e2e/devices-address.spec.ts`, "lists Macs nearby but this one": with a stand-in dns-sd, this Mac is not a row, ↓ and Enter fill the field with the user name selected, a changed user name is typed, the Mac is added over a throwaway SSH server and marked on the list when the aside opens again, and closing it leaves no run of dns-sd; "has not allowed the local network": the list says so and a private network's name still goes in.
+- `tests/e2e/devices-address.spec.ts`, "lists Macs nearby but this one": with a stand-in dns-sd, this Mac is not a row, ↓ reaches the row, the first Enter shows its hidden address (`docs/private-details.md`) and the next fills the field with the user name selected, a changed user name is typed, the Mac is added over a throwaway SSH server and marked on the list when the aside opens again, and closing it leaves no run of dns-sd; "has not allowed the local network": the list says so and a private network's name still goes in.
 - `src/core/devices/remoteLogin.test.ts`, "how far the copy has gone": a copy of incompressible bytes over a throwaway SSH server, its count said at every piece, each more than the last, its last count the archive's own size, one run of lines in the feed's words between preparing and starting, no total and no percentage; said at most once a second, a second copy says fewer counts and the same last one.
   `src/core/devices/appArchive.test.ts`: the count's rule, its first bytes at once and its end once; `src/core/core.settings.trail.test.ts`: a count rewrites its line in place while it is Activity's newest, and one after another line writes its own; `src/renderer/src/settings/DevicesTab.test.tsx`: the row preparing, sending with its count and starting, on a new row and on a computer found again.
 - `tests/e2e/devices-address.spec.ts`, "says how far the copy has gone": an add by its address with a stand-in carrying incompressible bytes hears preparing, counts that rise, and starting, with no share of a total, and the feed keeps the last count as one line beside the starting line.

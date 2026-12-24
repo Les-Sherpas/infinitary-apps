@@ -51,6 +51,7 @@ import {
   workOrderIdSchema,
 } from "./workIdentity";
 import { secretWorkRequests } from "./workSecretRequests";
+import { staySchema } from "./workStay";
 import { HANDOVER_FILE_NAME, workRequestsOfTools } from "./workTools";
 import { updateSaveOrders } from "./workUpdate";
 
@@ -808,6 +809,8 @@ export const workRequests = {
     request: z.tuple([
       z.object({
         task: placedTaskIdSchema,
+        /** The stay the events' conversation belongs to (`stay-numbers.md`); absent as `asked`'s is. */
+        stay: staySchema.optional(),
         events: z.array(placedEventRecordSchema).min(1).max(PLACED_EVENTS_MAX_PER_REQUEST),
       }),
     ]),
@@ -979,6 +982,12 @@ export const placedRosterTaskSchema = z.object({
   accountId: z.string().min(1).max(256).optional(),
   /** Its working copy is there, not yet retired (`inf:working-copy:retire`). */
   workingCopy: z.boolean().optional(),
+  /**
+   * The stay what it holds of the task belongs to (`stay-numbers.md`);
+   * absent from a computer without the change, or for a task it holds no
+   * number of.
+   */
+  stay: staySchema.optional(),
 });
 export type PlacedRosterTask = z.infer<typeof placedRosterTaskSchema>;
 

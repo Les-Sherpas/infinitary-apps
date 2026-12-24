@@ -110,6 +110,7 @@
     "other": "Odczyty z {place} nie udają się od {time} – {count} nieudanej próby z rzędu."
   },
   "panelFailingStillShows": "Panel nadal pokazuje to, co odczytał ostatnio.",
+  "panelHeaderSearchTasks": "Szukaj zadań",
   "panelHide": "Ukryj",
   "panelIntegrationAskAgain": "Zapytaj ponownie",
   "panelIntegrationAsking": "Ten panel prosi o zgodę na działanie „{action}” w {place}. Karta z prośbą o zatwierdzenie jest już widoczna.",
@@ -164,5 +165,10 @@
   "panelSettingsUsage": "Użycie",
   "panelStillWorking": "Praca nad tym nadal trwa",
   "panelStoppedLine": "Ten panel przestał się rysować.",
+  "panelTitleActivity": "Aktywność",
+  "panelTitleAutomation": "Automatyzacja",
+  "panelTitleBatches": "Pakiety",
+  "panelTitleKnowledge": "Wiedza",
+  "panelTitleTasks": "Zadania",
   "panelUnresponsiveLine": "Ten panel przestał odpowiadać."
 }

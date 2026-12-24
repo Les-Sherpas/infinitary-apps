@@ -7,7 +7,7 @@ source:
   "#1-install-infinitary":
     "a8986359157edc55"
   "#2-start-it":
-    "06c78753821318b5"
+    "d6ffbe816713fc8e"
   "#3-let-your-other-computer-in":
     "c72bf6daf023e320"
   "#4-make-a-link":
@@ -19,11 +19,11 @@ source:
   "#if-your-other-computer-already-has-a-first-mate":
     "41015fc5fef7876c"
   "#update-it":
-    "be02f4a860e023fb"
+    "41575f59aa644820"
   "#stop-it":
     "410b23e22dddaa67"
   "#when-something-goes-wrong":
-    "c13851b777e93360"
+    "9db394d22bbb29b6"
 title: 화면이 없는 컴퓨터
 description: Linux 서버나 아무도 앞에 앉지 않는 다른 컴퓨터에서 명령으로 Infinitary를 시작해 일등항해사가 그곳에 있게 하고, Mac, Linux 컴퓨터, Windows PC에서 제어하세요.
 ---
@@ -91,7 +91,9 @@ Infinitary가 지금 창 없이 시작하고, 그 계정이 로그인할 때마�
 sudo loginctl enable-linger <your account>
 ```
 
-그 줄이 나타나면 실행하세요.
+연결한 후에도 로그인 전에 시작할 권한이 필요하면 **설정 → 기기**에서도 이 명령을 찾을 수 있어요.
+**SSH로 실행**을 선택하면 내 SSH 키를 사용해 창에서 실행할 수 있어요.
+
 Infinitary가 실행 중인지 확인하려면 `infinitary status`를 쓰세요.
 
 Infinitary가 Xvfb가 필요하다고 하면 시스템의 소프트웨어로 Xvfb를 설치한 다음 명령을 다시 실행하세요.
@@ -160,7 +162,9 @@ Windows PC는 암호를 묻지 않으므로, Windows PC에서 참여하려면 �
 1단계와 같은 방법으로 새 패키지를 설치하세요.
 그곳의 Infinitary가 새 버전을 알아차리고, 멈춘 다음 새 버전으로 알아서 다시 시작해요.
 
-다른 컴퓨터에서 Ubuntu나 Fedora 패키지를 암호 없이 업데이트하려면, 그 컴퓨터에서 이것을 한 번 실행하세요:
+Ubuntu나 Fedora 패키지를 암호 없이 업데이트하도록 허용하려면 일등항해사 컴퓨터의 업데이트 행에서 명령 옆에 있는 **SSH로 실행**을 선택하세요.
+계정, 주소, 명령을 확인한 다음 관리자 암호를 입력하고 **명령 실행**을 선택하세요.
+해당 컴퓨터에서 다음 명령을 한 번 실행해도 돼요:
 
 ```sh
 sudo /opt/infinitary/resources/updater/infinitary-allow-updates on
@@ -179,6 +183,12 @@ infinitary start-at-boot --off
 일등항해사가 저장한 일은 그 컴퓨터에 남아요.
 
 ## 문제가 생기면 {#when-something-goes-wrong}
+
+Linux에서 일등항해사가 시작할 때 비밀 정보가 여전히 잠겨 있으면 모든 창에 카드가 나타나요.
+잠금을 해제할 때까지 선원들은 저장한 비밀 정보, 연동에서 로그인한 계정, Google 및 MCP 키를 사용할 수 없어요.
+GNOME Keyring을 사용한다면 다른 컴퓨터에서도 카드에 키링 비밀번호를 입력할 수 있어요.
+KWallet이나 KeePassXC를 사용한다면 Linux 컴퓨터에서 직접 저장소의 잠금을 해제하세요.
+비밀 정보가 열리면 모든 창에서 카드가 사라져요.
 
 - **`infinitary link`가 "Infinitary is not running here, as this user."라고 해요.**
   같은 계정으로 2단계처럼 시작한 다음, 링크를 다시 만드세요.

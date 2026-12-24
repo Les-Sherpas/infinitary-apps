@@ -3,13 +3,13 @@ source:
   start:
     "db66a3082a8aaf6b"
   "#where-your-secrets-live":
-    "c666432f7d2215a6"
+    "7c92e24963fa4af1"
   "#keep-a-secret":
     "8e559d5b98643e7a"
   "#when-a-crewmate-needs-one-you-have-not-kept":
     "2d0a0e30b49fc07e"
   "#copy-a-value":
-    "1cc54d3483dc7550"
+    "d116053e95963140"
   "#allow-a-use":
     "692c4a07cffad99e"
   "#when-several-runs-wait":
@@ -25,11 +25,11 @@ source:
   "#keys-for-your-integrations":
     "e33fcbf98aab9345"
   "#use-history-and-backups":
-    "8b1cc02571e16440"
+    "6726f8e21a993e0e"
   "#when-your-computer-cannot-confirm-you":
-    "34b1b1e1e37d4603"
+    "c37dafdcde97b615"
   "#when-secrets-cannot-open":
-    "025f8851bf317a6a"
+    "d07749d460084ffb"
   "#signed-in-sites":
     "f344ddb68beb9138"
   "#when-your-first-mate-moves":
@@ -59,10 +59,10 @@ Unter Linux und Windows steht dort, dass deine Crew sie nur mit deiner Freigabe 
 Geheimnisse bleiben auf dem Computer, auf dem dein erster Offizier lebt.
 Auf einem Computer, der deinen ersten Offizier von woanders aus steuert, zeigen **Einstellungen**, dann **Geheimnisse** dieselben Geheimnisse.
 Dort kannst du ein Geheimnis hinzufügen, ersetzen und vergessen, Zugriff beenden, eine wartende Anfrage prüfen oder abbrechen und den **Nutzungsverlauf** exportieren oder löschen.
-**Entsperren oder erneut prüfen**, **Sichern und Wiederherstellen**, **Neu beginnen** und das Einrichten freigebender Geräte bleiben auf dem Computer, auf dem dein erster Offizier lebt.
+KWallet und KeePassXC musst du weiterhin direkt am jeweiligen Bildschirm entsperren.
 Ist der Geheimnisspeicher deines ersten Offiziers GNOME Keyring unter Linux, kannst du ihn auch von dort aus entsperren oder einrichten ([Wenn Geheimnisse sich nicht öffnen lassen](#when-secrets-cannot-open)).
-Solange dieser Computer nicht bestätigen kann, dass du es bist, richtest du ein freigebendes Gerät stattdessen von einem Computer aus ein, der ihn steuert ([Wenn dein Computer dich nicht bestätigen kann](#when-your-computer-cannot-confirm-you)).
-**Wert kopieren** funktioniert auch in einem verknüpften Mac-Fenster, das für Freigaben eingerichtet ist, nach Bestätigung mit Touch ID auf diesem Mac.
+Du kannst [dein erstes Gerät für Freigaben einrichten](#when-your-computer-cannot-confirm-you), auch von einem Linux-Computer aus, der deinen ersten Offizier steuert.
+Auf einem für Freigaben eingerichteten Mac oder Windows-PC stehen dir auch **Wert kopieren**, **Sichern und Wiederherstellen** und **Neu beginnen** zur Verfügung.
 In einem verknüpften Fenster eines Macs oder Windows-PCs, das bereits Freigaben erteilt, kannst du mit Touch ID, dem Passwort oder Windows Hello dieses Computers eine gespeicherte Entscheidung entfernen oder die Freigaben eines Geräts beenden.
 Änderungen an Geheimnissen, Zugriff und Nutzungsverlauf erscheinen in **Aktivität** mit dem Namen des Computers.
 
@@ -97,7 +97,7 @@ Gib ein Geheimnis nur in ein Feld ein, das Infinitary zeichnet, nie in das Antwo
 
 Wenn du einen Wert selbst brauchst, etwa um einen Schlüssel auf einer Website einzufügen, öffne die Zeile des Geheimnisses und wähl **Wert kopieren**.
 Am Computer des ersten Offiziers akzeptiert macOS Touch ID oder dein Passwort, Linux fragt nach deinem Passwort und Windows akzeptiert Windows Hello oder dein Windows-Passwort.
-In einem verknüpften Mac-Fenster, das für Freigaben eingerichtet ist, ist Touch ID auf diesem Mac nötig; ein Passwort bestätigt diese Kopie nicht.
+Bestätige die Kopie auf einem verknüpften, für Freigaben eingerichteten Mac mit Touch ID oder auf einem solchen PC mit Windows Hello. Ein Passwort allein reicht nicht.
 
 Der Wert landet nur in der Zwischenablage des Computers, auf dem du das Kopieren bestätigt hast.
 Auf einem Mac und unter Windows wandert er nicht auf deine anderen Geräte.
@@ -107,7 +107,7 @@ Die Zeile sagt dann „Kopiert. Um … wird er aus der Zwischenablage entfernt.�
 Infinitary entfernt ihn dann, oder wenn du **Jetzt entfernen** wählst, oder wenn du Infinitary beendest.
 Hast du inzwischen etwas anderes kopiert, lässt es deine Zwischenablage unberührt.
 
-Auf dem Computer des Ersten Offiziers steht in der Zeile und im [Nutzungsverlauf](#use-history-and-backups) **Von dir kopiert**. Bei einem verknüpften Mac zeigt die Zeile den Zeitpunkt der Autorisierung. Der Verlauf nennt den Mac, der die Kopie autorisiert hat, ohne zu bestätigen, dass der Wert in seiner Zwischenablage angekommen ist.
+Auf dem Computer des ersten Offiziers steht in der Zeile und im [Nutzungsverlauf](#use-history-and-backups) **Von dir kopiert**. Bei einem verknüpften Mac oder Windows-PC zeigt die Zeile den Zeitpunkt der Freigabe. Der Verlauf nennt den Computer, der die Kopie freigegeben hat, ohne zu bestätigen, dass der Wert in seiner Zwischenablage angekommen ist.
 Wo dein Computer nicht bestätigen kann, dass du es bist, ist die Schaltfläche aus, und die Zeile sagt, warum.
 
 Dein erster Offizier kopiert nie einen Wert.
@@ -247,7 +247,8 @@ Er bleibt, bis du ihn löschst, mit **Verlauf exportieren** und **Verlauf lösch
 
 **Sichern und Wiederherstellen** hat **Verschlüsselte Sicherung speichern**, das eine verschlüsselte Kopie und einen separaten Wiederherstellungsschlüssel speichert.
 Bewahre sie getrennt auf: Wer beides hat, kann die gespeicherten Werte lesen, und der Schlüssel lässt sich nicht zurücksetzen.
-**Aus Sicherung wiederherstellen** ersetzt deine gespeicherten Werte und löscht gespeicherte Entscheidungen, Immer erlaubt, Freigaben per Telefon und befristeten Zugriff.
+Auf einem für Freigaben eingerichteten Mac oder Windows-PC wählst du beide Dateien aus und bestätigst dort. Die Sicherung bleibt am gewählten Speicherort.
+**Aus Sicherung wiederherstellen** ersetzt deine gespeicherten Werte und löscht gespeicherte Entscheidungen, Immer erlaubt, Gerätefreigaben und befristeten Zugriff.
 
 ## Wenn dein Computer dich nicht bestätigen kann {#when-your-computer-cannot-confirm-you}
 
@@ -264,7 +265,7 @@ Auf einem Mac oder Windows-PC, der Freigaben erteilen kann, kannst du auch **Imm
 Wenn ein verknüpftes Fenster eines Macs oder Windows-PCs Freigaben erteilen kann, sind Entfernen und Freigaben beenden in den Geheimniseinstellungen des ersten Offiziers wieder verfügbar.
 Beantworte dort die Frage und öffne dann Geheimnisse auf dem genannten Computer, um mit dessen Touch ID, Passwort oder Windows Hello zu bestätigen.
 
-Um ein freigebendes Gerät einzurichten, nutze einen Mac, Windows-PC oder Linux-Computer, der deinen ersten Offizier steuert:
+Nutze für das erste Gerät jeden Computer, der deinen ersten Offizier steuert und deine Identität bestätigen kann. Nimm für ein weiteres Gerät einen steuernden Mac oder Windows-PC, der bereits Freigaben erteilen kann. Ist keiner dafür eingerichtet und kann der Computer deines ersten Offiziers deine Identität nicht bestätigen, kann jeder steuernde Mac oder Windows-PC die Einrichtung bestätigen.
 
 1. Schalte in Einstellungen → **Geräte** auf diesem Computer **Gibt Geheimnisse frei** in der Zeile des Telefons, Macs oder Windows-PCs ein, das freigeben soll.
 2. Wenn die Karte erscheint, prüf, ob ihr Code mit dem übereinstimmt, den dieses Gerät zeigt.
@@ -273,6 +274,12 @@ Um ein freigebendes Gerät einzurichten, nutze einen Mac, Windows-PC oder Linux-
 **Aktivität** nennt dann den Computer, der es bestätigt hat.
 
 ## Wenn Geheimnisse sich nicht öffnen lassen {#when-secrets-cannot-open}
+
+Sind die Geheimnisse beim Start deines ersten Offiziers unter Linux noch gesperrt, erscheint in jedem Fenster eine Karte.
+Bis du sie entsperrst, kann die Crew gespeicherte Geheimnisse, Anmeldungen aus Integrationen sowie Google- und MCP-Schlüssel nicht nutzen.
+Bei GNOME Keyring gibst du das Schlüsselbund-Passwort auf der Karte ein, auch von einem anderen Computer aus.
+Bei KWallet oder KeePassXC entsperrst du den Speicher auf dem Linux-Computer selbst.
+Sobald sich die Geheimnisse öffnen, verschwindet die Karte aus allen Fenstern.
 
 Wenn der Geheimnisspeicher deines Computers gesperrt ist, zeigt Geheimnisse **Speicher gesperrt** mit **Entsperren oder erneut prüfen**.
 Anfragen warten weiter, bis er sich öffnet.
@@ -291,8 +298,8 @@ Bei einem anderen Geheimnisspeicher sagt Geheimnisse, dass ihn nur der eigene Bi
 
 Wenn Infinitary nicht mehr lesen kann, was es aufbewahrt hat, zeigt Geheimnisse **Wiederherstellung nötig** und erlaubt keine Nutzung.
 **Wiederherstellungsoptionen** öffnet **Sichern und Wiederherstellen**, um aus einer Sicherung wiederherzustellen.
-**Neu beginnen** löscht deine gespeicherten Geheimnisse, gespeicherte Entscheidungen, Freigaben per Telefon und befristeten Zugriff und lässt sich nicht rückgängig machen.
-Auf einem Computer, der nicht bestätigen kann, dass du es bist, sind **Aus Sicherung wiederherstellen** und **Neu beginnen** aus, und der Hinweis sagt, was du ändern musst, damit dieser Computer dich bestätigen kann.
+**Neu beginnen** löscht deine gespeicherten Geheimnisse, gespeicherte Entscheidungen, Gerätefreigaben und befristeten Zugriff und lässt sich nicht rückgängig machen.
+Du kannst **Aus Sicherung wiederherstellen** oder **Neu beginnen** auf einem für Freigaben eingerichteten Mac oder Windows-PC bestätigen, solange dein erster Offizier dessen Freigabe prüfen kann. Fehlt dieser Eintrag, musst du am Computer deines ersten Offiziers bestätigen.
 
 ## Angemeldete Websites {#signed-in-sites}
 

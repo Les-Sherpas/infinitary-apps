@@ -15,7 +15,14 @@ import { TaskService } from "../tasks/taskService";
 import { observeRunFailures } from "./checkRepair";
 import type { RunBatchFacts } from "./deliveryWakes";
 import type { TypedWake } from "./wakes";
+import { queueAfter, watchTimedOut } from "./watchQueue";
 
+/**
+ * How long a run watch reads one run before it wakes the crewmate that the
+ * run is still going, not counting time the run waits in its CI's queue
+ * while another run of the project runs; every watch ends by
+ * `WATCH_LIMIT_MS` (`./watchQueue.ts`).
+ */
 export const RUN_WATCH_BOUND_MS = 3 * 60 * 60_000;
 export const RUN_WATCH_LIMIT = 5;
 export const RUN_WATCH_TICK_MS = 60_000;
@@ -48,6 +55,28 @@ function runChecksState(run: WorkflowRun): RunChecks["state"] {
 
 /** Job states on both hosts that mean a machine has taken the job. */
 const STARTED_JOB_STATES = new Set(["in_progress", "running"]);
+
+/**
+ * Job states that wait for a machine: GitHub's `queued` and `pending`,
+ * GitLab's `created`, `pending` and `waiting_for_resource`, Bitbucket's
+ * `pending` and `ready`. A job waiting for a person, such as GitHub's
+ * `waiting` for an environment's approval or GitLab's `manual`, is not one.
+ */
+const QUEUED_JOB_STATES = new Set([
+  "queued",
+  "pending",
+  "created",
+  "waiting_for_resource",
+  "ready",
+]);
+
+/**
+ * Every unfinished job of the run waits for a machine, so the watch leaves
+ * the wait out; a job waiting for a person keeps the wait counted.
+ */
+function jobsQueued(jobs: readonly { status: string; conclusion: string | null }[]): boolean {
+  return jobs.every((job) => job.conclusion !== null || QUEUED_JOB_STATES.has(job.status));
+}
 
 /**
  * What a read of an unfinished run shows on the merge card's strip: its
@@ -168,6 +197,16 @@ export class RunWatcher {
        * task is not one of its changes (INF-4574): absent where no batch is read.
        */
       batchOf?: (taskId: string, run: WorkflowRun) => RunBatchFacts | undefined;
+      /**
+       * Whether another run of the task's project runs now, not this one
+       * (`CheckWatcherHost.othersRunning`): asked only while the watched run
+       * waits in its CI's queue. Absent = never.
+       */
+      othersRunning?: (
+        taskId: string,
+        own: { head?: string; run?: number },
+        now: number,
+      ) => Promise<boolean>;
     },
   ) {}
 
@@ -215,7 +254,15 @@ export class RunWatcher {
           !(caught instanceof ForgeError) ||
           caught.failure === "transient" ||
           resetAt !== undefined;
-        if (transient && now - watch.since < RUN_WATCH_BOUND_MS) {
+        const inBound = !watchTimedOut({
+          since: watch.since,
+          now,
+          boundMs: RUN_WATCH_BOUND_MS,
+          queue: watch.queue,
+          waiting: false,
+          held: false,
+        });
+        if (transient && inBound) {
           const wait =
             resetAt === undefined
               ? RUN_WATCH_TICK_MS
@@ -252,15 +299,31 @@ export class RunWatcher {
         ...(ciRepair ? { ciRepair } : {}),
       };
       const reading = watchReadingOf(watch, read, now);
+      // A run waiting in its CI's queue asks whether another run of the
+      // project runs meanwhile: only then is the wait not the bound's to count.
+      const waiting = reading?.state === "queued" && jobsQueued(read.list.jobs);
+      const held = waiting
+        ? ((await this.host.othersRunning?.(taskId, { run: read.run.id }, now)) ?? false)
+        : false;
+      if (!this.current(taskId, watch)) return;
+      const queue = queueAfter(watch.queue, watch.since, now, waiting, held);
       const current: RunWatch = {
         ...watch,
         attempt: read.run.attempt,
         name: read.run.name,
         ...(reading ? { reading } : {}),
+        queue,
       };
       const failed = failedRunJobs(read.list);
       const finished = runFinished(read.run);
-      const timedOut = now - watch.since >= RUN_WATCH_BOUND_MS;
+      const timedOut = watchTimedOut({
+        since: watch.since,
+        now,
+        boundMs: RUN_WATCH_BOUND_MS,
+        queue,
+        waiting,
+        held,
+      });
       const firstFailure = !watch.failureSeen && failed.length > 0;
       // Read only for a wake: what the app knows of the batch this run checks.
       const batch = finished || firstFailure ? this.host.batchOf?.(taskId, read.run) : undefined;
@@ -289,7 +352,19 @@ export class RunWatcher {
         return;
       }
       if (timedOut) {
-        await this.end(taskId, current, { ...facts, outcome: "timed-out" });
+        await this.end(taskId, current, {
+          ...facts,
+          outcome: "timed-out",
+          watchedMs: now - watch.since,
+          ...(queue.waitedMs > 0
+            ? {
+                queuedMs: queue.waitedMs,
+                ...(waiting && read.list.jobs.every((job) => QUEUED_JOB_STATES.has(job.status))
+                  ? { notStarted: true as const }
+                  : {}),
+              }
+            : {}),
+        });
         return;
       }
       if (firstFailure) {

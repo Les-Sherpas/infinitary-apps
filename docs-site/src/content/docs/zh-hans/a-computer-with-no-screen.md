@@ -7,7 +7,7 @@ source:
   "#1-install-infinitary":
     "a8986359157edc55"
   "#2-start-it":
-    "06c78753821318b5"
+    "d6ffbe816713fc8e"
   "#3-let-your-other-computer-in":
     "c72bf6daf023e320"
   "#4-make-a-link":
@@ -19,11 +19,11 @@ source:
   "#if-your-other-computer-already-has-a-first-mate":
     "41015fc5fef7876c"
   "#update-it":
-    "be02f4a860e023fb"
+    "41575f59aa644820"
   "#stop-it":
     "410b23e22dddaa67"
   "#when-something-goes-wrong":
-    "c13851b777e93360"
+    "9db394d22bbb29b6"
 title: 没有屏幕的电脑
 description: 在一台 Linux 服务器或另一台没人坐在前面的电脑上用命令启动 Infinitary，让你的大副住在那里，再从你的 Mac、Linux 电脑或 Windows PC 控制它。
 ---
@@ -91,7 +91,9 @@ Infinitary 会立即启动，没有窗口，并在那个账户每次登录时再
 sudo loginctl enable-linger <your account>
 ```
 
-如果出现了这一行，就运行它。
+连接后，如果电脑仍需获得在登录前启动的权限，你也能在 **设置 → 设备** 中找到这条命令。
+选择 **通过 SSH 运行**，即可在窗口中使用自己的 SSH 密钥运行命令。
+
 要检查 Infinitary 是否在运行，请使用 `infinitary status`。
 
 如果 Infinitary 说它需要 Xvfb，请用你系统的软件安装 Xvfb，然后再次运行命令。
@@ -160,7 +162,9 @@ Infinitary 随后会自己向在那里运行的 Infinitary 要一条链接。
 用第 1 步中同样的方式安装新的软件包。
 那里的 Infinitary 会注意到新版本，自己停止，然后用新版本重新启动。
 
-要从你的另一台电脑免密码更新 Ubuntu 或 Fedora 软件包，请在那台电脑上运行一次以下命令：
+要允许 Ubuntu 或 Fedora 软件包免密码更新，请在大副所在电脑的更新行中选择命令旁的 **通过 SSH 运行**。
+检查账户、地址和命令，然后输入管理员密码并选择 **运行命令**。
+你也可以在那台电脑上运行一次以下命令：
 
 ```sh
 sudo /opt/infinitary/resources/updater/infinitary-allow-updates on
@@ -179,6 +183,12 @@ infinitary start-at-boot --off
 你的大副保存的工作会留在那台电脑上。
 
 ## 出问题时 {#when-something-goes-wrong}
+
+如果大副在 Linux 上启动后机密仍然锁着，每个窗口都会显示一张卡片。
+解锁前，船员无法使用已保存的机密、在“集成”中登录的账号以及 Google 和 MCP 密钥。
+如果使用 GNOME Keyring，你可以在卡片上输入密钥环密码，即使在另一台电脑上也可以。
+如果使用 KWallet 或 KeePassXC，请在那台 Linux 电脑上解锁存储。
+机密一打开，所有窗口中的卡片就会消失。
 
 - **`infinitary link` 显示“Infinitary is not running here, as this user.”**
   按第 2 步启动它，使用同一个账户，然后重新生成链接。

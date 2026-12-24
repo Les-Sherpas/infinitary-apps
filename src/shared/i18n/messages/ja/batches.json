@@ -47,6 +47,8 @@
   "batchesPanelCombining": "まとめ中",
   "batchesPanelCountFailed": "失敗 {count}",
   "batchesPanelCountPassed": "合格 {count}",
+  "batchesPanelCountQueued": "CI のキューで待機中 {count}",
+  "batchesPanelCountQueuedFor": "CI のキューで {duration} 待機中",
   "batchesPanelCountRunning": "実行中 {count}",
   "batchesPanelEmpty": "このプロジェクトに一括プルリクエストはありません",
   "batchesPanelEndedTook": "{time} · 所要時間 {took}",

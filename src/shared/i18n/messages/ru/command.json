@@ -198,6 +198,8 @@
   "commandPanelNowGroupWords": "сортировка, метки, порядок",
   "commandPanelNowTagFilter": "Отфильтровать задачи по метке",
   "commandPanelNowTagFilterWords": "метки, ярлык",
+  "commandPrivateToggle": "Показать или скрыть личные данные",
+  "commandPrivateToggleWords": "конфиденциальность, почта, адрес, ключ, демонстрация экрана, трансляция, запись, скрыть",
   "commandProjectFocusClear": "Показать все проекты",
   "commandProjectFocusClearWords": "фильтр, фокус, проект, сбросить",
   "commandProjectFocusOpen": "Показать только один проект",

@@ -6,6 +6,7 @@ import { CHOICE_ATTACHMENTS } from "@shared/choiceCarried";
 import type { Spelling } from "@shared/codeNames";
 import {
   type DecisionsView,
+  decisionsViewBeforeCatalog,
   decisionsViewBeforeChecks,
   decisionsViewBeforeGemini,
   decisionsViewBeforeLastUse,
@@ -28,6 +29,8 @@ import { type ActionReads, frameWithoutUnreadActions } from "./taskAllow";
 export const FORGE_COMMIT_IDENTITY = contractChange("forge-commit-identity");
 /** Several sign-ins on one code host, each by its key (`forge-accounts.md`). */
 export const FORGE_ACCOUNTS = contractChange("forge-accounts");
+/** A sign-in's private commit address (`forge-account-address.md`). */
+export const FORGE_ACCOUNT_ADDRESS = contractChange("forge-account-address");
 /** The ambient music's switch and volume in the look (`ambient-music.md`). */
 export const AMBIENT_MUSIC = contractChange("ambient-music");
 export const AMBIENT_PAUSE = contractChange("ambient-pause");
@@ -48,6 +51,8 @@ export const CREW_LABELS = contractChange("crew-labels");
 export const CARD_VIEW = contractChange("card-view");
 /** Side-by-side views on wide windows in the look (`side-by-side-views.md`). */
 export const SIDE_BY_SIDE_VIEWS = contractChange("side-by-side-views");
+/** Personal details drawn in the open, in the look (`private-details-shown.md`). */
+export const PRIVATE_DETAILS_SHOWN = contractChange("private-details-shown");
 /** Sizes below 100 in the look (`smaller-sizes.md`). */
 export const SMALLER_SIZES = contractChange("smaller-sizes");
 /**
@@ -86,6 +91,9 @@ export const COMPUTER_RESTARTING = contractChange("computer-restarting");
 
 /** A computer's line about staying awake while it works, on its row and the home's own names (`computer-awake.md`). */
 export const COMPUTER_AWAKE = contractChange("computer-awake");
+
+/** A computer's System resource scheduler switch (`load-scheduler.md`). */
+export const LOAD_SCHEDULER = contractChange("load-scheduler");
 /** Only views listing this change can read `joinFailed` on the strict device list (`work-joins-home.md`). */
 export const WORK_JOINS_HOME = contractChange("work-joins-home");
 /** A device's own name beside the name the person chose for it (`device-saved-names.md`). */
@@ -163,6 +171,7 @@ const POLICY_FIXED_UNREAD = "abilityFixedPolicy";
 
 const DEVICE_FIELDS = [
   "awake",
+  "scheduler",
   "keepsOwnCopy",
   "updateWork",
   "updating",
@@ -223,6 +232,7 @@ const PAST_CARD_CHANNELS = new Set(["inf:cards:show", "inf:cards:past", "inf:car
 /** A past card's task key for its PAST strip (`past-card-task-key.md`). */
 export const PAST_CARD_TASK_KEY = contractChange("past-card-task-key");
 
+export const CARD_LABEL_FACTS = contractChange("card-label-facts");
 /** A past card's files for the captain (`past-card-files.md`). */
 export const PAST_CARD_FILES = contractChange("past-card-files");
 export const FIRSTMATE_CARD_EFFORT = contractChange("firstmate-card-effort");
@@ -251,7 +261,16 @@ export function pastCardFor(
     ...(listsChange(changes, PAST_CARD_FILES) ? [] : ["files"]),
     ...(readsModelEffort ? [] : ["modelEffort"]),
   ];
-  const asSent = value as Record<string, unknown>;
+  let asSent = value as Record<string, unknown>;
+  if (
+    !listsChange(changes, CARD_LABEL_FACTS) &&
+    asSent.ending &&
+    typeof asSent.ending === "object" &&
+    "labelSaid" in asSent.ending
+  ) {
+    const { labelSaid: _fact, ...ending } = asSent.ending;
+    asSent = { ...asSent, ending };
+  }
   const record =
     typeof asSent.body === "string" && !listsChange(changes, PLAN_STEPS_IN_BODY)
       ? { ...asSent, body: withoutPlanStepsPanel(asSent.body) }
@@ -389,22 +408,28 @@ export function threadLinesFor(
  */
 export function lookFor(channel: string, value: unknown, unread: readonly string[]): unknown {
   if (unread.length === 0 || !value || typeof value !== "object") return value;
+  const signInFields = [
+    ...(unread.includes("commitIdentity") ? ["commitIdentity", "identityRevision"] : []),
+    ...(unread.includes("accountAddress") ? ["accountAddress"] : []),
+  ];
   const forgeRows =
-    ["inf:forges", "inf:forges:list", "inf:forges:cancel", "inf:forges:sign-out"].includes(
-      channel,
-    ) &&
+    [
+      "inf:forges",
+      "inf:forges:list",
+      "inf:forges:cancel",
+      "inf:forges:commit-identity",
+      "inf:forges:sign-out",
+    ].includes(channel) &&
     "signIns" in value &&
     Array.isArray(value.signIns);
-  if (forgeRows && (unread.includes("commitIdentity") || unread.includes(FORGE_ACCOUNTS_UNREAD))) {
+  if (forgeRows && (signInFields.length > 0 || unread.includes(FORGE_ACCOUNTS_UNREAD))) {
     // A view from before several accounts reads one row per host: each host's first account.
     const rows = unread.includes(FORGE_ACCOUNTS_UNREAD)
       ? firstAccountRows(value.signIns as unknown[]).map((row) => without(row, ["key", "user"]))
       : (value.signIns as unknown[]);
     return {
       ...value,
-      signIns: unread.includes("commitIdentity")
-        ? rows.map((row) => without(row, ["commitIdentity", "identityRevision"]))
-        : rows,
+      signIns: signInFields.length > 0 ? rows.map((row) => without(row, signInFields)) : rows,
     };
   }
   if (channel === "inf:settings:appearance:get") return appearanceFor(value, unread);
@@ -890,6 +915,8 @@ export const DECISION_CHECKS = contractChange("decision-checks");
 export const DECISION_GEMINI = contractChange("gemini-decision-model");
 /** A last answer that names its use and every answer of its call (`decision-last-use.md`). */
 export const DECISION_LAST_USE = contractChange("decision-last-use");
+/** Every decision provider, ready or locked, with its model count (`decision-catalog.md`). */
+export const DECISION_CATALOG = contractChange("decision-catalog");
 /** The answers that carry the Decisions view, which an older view reads strictly. */
 const DECISIONS_CHANNELS = new Set([
   "inf:settings:decisions",
@@ -899,16 +926,17 @@ const DECISIONS_CHANNELS = new Set([
   "inf:decisions:use:set",
 ]);
 
-/** The Decisions view as a view from before `decision-checks`, `decision-providers` or `decision-last-use` reads it. */
+/** The Decisions view as a view from before `decision-catalog`, `decision-checks`, `decision-providers` or `decision-last-use` reads it. */
 export function decisionsFor(
   channel: string,
   value: unknown,
   changes: readonly string[] | null | undefined,
 ): unknown {
   if (!DECISIONS_CHANNELS.has(channel)) return value;
-  const gemini = listsChange(changes, DECISION_GEMINI)
+  const listed = listsChange(changes, DECISION_CATALOG)
     ? (value as DecisionsView)
-    : decisionsViewBeforeGemini(value as DecisionsView);
+    : decisionsViewBeforeCatalog(value as DecisionsView);
+  const gemini = listsChange(changes, DECISION_GEMINI) ? listed : decisionsViewBeforeGemini(listed);
   const known = listsChange(changes, DECISION_LAST_USE)
     ? gemini
     : decisionsViewBeforeLastUse(gemini);

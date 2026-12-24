@@ -11,12 +11,14 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 
 | English | French | Note |
 | --- | --- | --- |
+| a count of checks (a reading's tally) | "3 réussies", "1 échouée" | The count leads and the state agrees with "vérification", feminine, singular for 0 and 1: "2 ignorées", "1 non démarrée", "5 en cours"; a reading of one check names its state alone ("réussie"). |
 | a panel by <name> | un panneau de <nom> | |
 | A phone (the item under Devices) | « Un téléphone » |  |
 | a stronger model | un modèle plus puissant | "Passée à un modèle plus puissant". |
 | About (the phone's Settings row) | À propos | Under This phone; holds the app's version and the privacy policy. |
 | account | compte | |
 | administrative template (Windows) | modèle d’administration | Windows’s own French name; the Group Policy editor shows « Modèles d’administration ». |
+| administrator password | Mot de passe administrateur | The account password for sudo, not a password to sign in over SSH. |
 | agent plugins | plugins d’agent | Only the plugins turned on in the person's coding agent; a panel stays "panneau". |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | agent basé sur l’IA | "agents d’IA" for AI agents in general. |
 | Allow (secrets approval button) | « Autoriser » |  |
@@ -37,6 +39,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | audit log / audit event | journal d’audit / événement d’audit | What Infinitary sends an organization's collector about what the crew did; masculine "journal", kept apart from a check's "journal" by "d’audit". |
 | Automatic review | Revue automatique | a Crew actions mode |
 | automation | automatisation | The Settings section and each scheduled prompt in it; feminine ("créée par votre second"). |
+| AWS profile (what an Amazon Bedrock sign-in uses) | profil AWS | |
 | backlog | réserve | A plain word for tasks waiting for your Start. |
 | batch (your approved changes, combined) | lot | Masculine; "groupée" stays the adjective of the pull request and its check. |
 | batched pull request | demande de tirage groupée | |
@@ -52,6 +55,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | captain | capitaine | The word a ship's crew uses; masculine default form, lowercase mid-sentence ("Bienvenue à bord d’Infinitary, capitaine"). |
 | card | carte | Feminine. |
 | Chat (card button) | Discuter | A verb, as buttons are; pages name it as the button shows. |
+| CI's queue (where a check run waits) | file de sa CI | As the app says it: « en attente dans la file de sa CI »; CI is feminine. |
 | claim (a recorded relationship) | affirmation | "Affirmation enregistrée". |
 | clipboard | presse-papiers | Where Copy value puts a secret's value. |
 | clone | cloner | "cloné", never "copié". |
@@ -77,6 +81,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | custom API | API personnalisée | Feminine: "une API personnalisée". |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Cartes de décision / Me demander / Proposer les choix par défaut / Décider automatiquement | |
 | decision record | fiche de décision | What Contribution sends, as "fiche" already names a record; "anonymisées" for redacted. |
+| decisions / decision model | décisions / modèle de décision | |
 | default (a card question's option a skip sends) | par défaut | The option a skipped card question sends: "2 par défaut". |
 | delivery | livraison | The record label "Livraison". |
 | demo / recording | démo / enregistrement | Never "vidéo" or "clip". |
@@ -117,7 +122,9 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | harness (the program the crew runs in, which enforces its rules) | environnement d’exécution | "Infinitary est son propre environnement d’exécution". |
 | header (a request's) | en-tête | Masculine: "un en-tête". |
 | heartbeat (a computer's periodic report) | signal de vie | What each computer sends its organization's collector every few minutes. |
+| heavy run (a build, a test suite or another heavy command a crewmate declares) | exécution lourde | As in « la file des exécutions lourdes », the heavy-run line. |
 | held (a batch that stopped) | retenu | "Lot retenu", "Retenu depuis {since}"; the same verb as "la retient" on a merge a rule holds. |
+| held button (a card button held for the captain's click) | bouton qui attend votre clic | A live voice confirms it by voice or leaves it to the click. |
 | hold (on a task) | retenue | "elle est retenue", "à la fin de sa retenue"; as in "la retient" for a merge. |
 | holds an override passes (named on a task's Activity) | asking first: la demande préalable; the open decisions: les décisions ouvertes; the waits: les attentes; the open parts: les parties ouvertes; the checks: les vérifications; the delivery proof: la preuve de livraison; the saved story: le récit enregistré; the heavy-run line: la file des exécutions lourdes; the cost limit: le plafond de coût; a retired hold: une retenue qui n’existe plus | Joined as one list in the reader's language on the line. |
 | hook (Claude Code's, run before or after a call) | hook | Masculine, plural "hooks", as Claude Code's French docs keep it; the setting is « Hooks ». |
@@ -213,13 +220,16 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | repository (one of a project's) | dépôt | "Ajouter un dépôt", "2 dépôts". Names one of a project's repositories, or the thing on GitHub. |
 | reset (Infinitary on this computer) | réinitialiser | Settings → General's row that deletes everything the app keeps on this computer; apart from "effacer", which clears tasks only. |
 | resets | se renouvelle | "se renouvelle ven."; the allowance comes back, nothing is erased. |
-| review | revue | "Revue réussie". |
+| review | revue | Feminine, so its verdict agrees: "Revue réussie", "bloquée". |
 | reviewer (the one Automatic review uses) | relecteur | As Settings' Crew actions description says it. |
 | revision (of a knowledge record) | révision | Kept apart from "revue", which is review. |
 | rigor levels: Quick, Default, Careful | Rapide, Par défaut, Minutieux | The rigor label reads "Soin : {care}". |
 | rule set (the host's own) | ensemble de règles | GitHub's French docs. |
 | run (of an automation) | exécution | "Prochaine exécution", "Dernière exécution"; the verb is "s’exécuter". |
+| Run command | Exécuter la commande | The final press in an administrator step names what will run. |
+| Run over SSH | Exécuter via SSH | Names the connection in the button that opens the review, unlike Run in Terminal. |
 | runbooks | procédures | The Settings section "Procédures". |
+| runner (a CI's machine that runs checks) | exécuteur | GitHub's French docs say "exécuteur". |
 | Save secret / Don't save (an ask for a secret) | Enregistrer le secret / Ne pas enregistrer | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | réinitialisation enregistrée | ChatGPT's saved resets for Codex; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
 | Secrets approvals (the phone's Settings row) | Approbations des secrets | Under This phone. |
@@ -235,10 +245,12 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | standing reply (your words kept on a task, which pass its holds) | réponse permanente | Feminine. |
 | start | démarrer | "Démarrée", "Démarrer un nouveau projet". |
 | starter | amorce | A sentence start the person finishes ("appuyez sur une amorce"). |
+| Startup disk | Disque de démarrage | The system volume, not a user-chosen disk name. |
 | Steer (button) | Orienter |  |
 | stop | arrêter | |
 | story (a change's) | récit | |
 | subscription | abonnement | "Connectez un abonnement pour commencer". |
+| System resource scheduler (a computer's switch; heavy runs wait their turn) | Planificateur de ressources système | The per-computer switch under « Pendant qu’il travaille »; a name, so it keeps its capital mid-sentence. |
 | tablet | tablette | An iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | tag | Kept as Git says it, masculine ("un tag"), so it never reads as a task's "étiquette". |
 | tag (a project's name for a kind of task) | étiquette | The catalog's own word ("Étiquettes", "Ajouter une étiquette"), plain French for a label put on a thing; feminine, so "une étiquette renommée"; a task "porte" one and the verb is "étiqueter". |
@@ -247,7 +259,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | tenant (a Microsoft Entra tenant) | locataire | Microsoft's own French word ("restrictions de locataire"); in the administrator guide's section on the crew's browser. |
 | test call (a live voice model's check) | appel de test | "un court appel de test". |
 | Text size; Text Size, Control Center (iOS's own names) | Taille du texte; Taille du texte, centre de contrôle | iOS's own French names for the control. |
-| the checks | les vérifications | "Les vérifications ont réussi", "ont échoué", "sont en cours". |
+| the checks | les vérifications | "Les vérifications ont réussi", "ont échoué", "sont en cours"; their state alone agrees in the feminine plural, a run started by hand under the same label too: "réussies", "échouées", "annulées", "ignorées". |
 | the project's host | l’hébergeur du projet | |
 | the record (a task's record) | la fiche (de la tâche) | "Fiche de la tâche" as a label; "dossier" would collide with a folder. |
 | Theme: Device / Dark / Light | Thème : Appareil / Sombre / Clair |  |
@@ -268,6 +280,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | version (replaces SHA, hash) | version | Feminine: "la version {version}", "une version plus récente". |
 | vote (on a shared card's options) | vote, voter | "Le vote est clos". |
 | waiting on others (sub-line under Working) | en attente d'autres personnes | |
+| watch (on a crewmate's change while its checks run) | suivi, suivre | "Le changement est suivi", "le suivi prend fin". |
 | web search (Settings > Intelligence list) | recherche web | Exa Free keeps its own name. |
 | where the project lives | là où le projet est hébergé | |
 | window wash | voile de la fenêtre | The theme color laid over the blurred background. |

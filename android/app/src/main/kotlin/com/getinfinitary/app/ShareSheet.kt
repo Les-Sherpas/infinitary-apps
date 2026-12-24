@@ -117,7 +117,7 @@ internal fun ShareSheet(session: PhoneSession, cardId: String, onClose: () -> Un
     var style by remember { mutableStateOf<String?>(null) }
     var selected by remember { mutableStateOf("") }
     var hideNext by remember { mutableStateOf(false) }
-    val language = context.resources.configuration.locales[0].toLanguageTag()
+    val language = context.getString(R.string.catalog_language)
     val view = remember(WebRenderer.generation) { SharePreview(context, CardBody.assets(context, session)) }
     DisposableEffect(view) { onDispose { view.close() } }
 
@@ -306,7 +306,7 @@ internal fun ShareSheetBody(
     val link = state.link
     val allowance = state.allowance ?: preview?.allowance
     Column(
-        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = PhoneTheme.space4)
+        Modifier.fillMaxWidth().verticalScroll(rememberScrollState().also { PhoneMotion.Scroll(it) }).padding(horizontal = PhoneTheme.space4)
             .padding(bottom = PhoneTheme.space5).testTag("share-sheet"),
         verticalArrangement = Arrangement.spacedBy(PhoneTheme.space3),
     ) {

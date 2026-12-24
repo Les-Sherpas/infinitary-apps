@@ -22,7 +22,7 @@ import { defaultClaudeConfigDir } from "../claude/claudeQuota";
 import { createClaudeSessionFactory } from "../claude/session";
 import { protectedPlaces } from "../files/fileReach";
 import { ForgeSignInStore } from "../forge";
-import { accountCommitAs } from "../forge/commitAs";
+import { accountCommitNames } from "../forge/commitAs";
 import { captureLoginPath, hostEnv } from "../hostEnv";
 import { PlanRefusals } from "../image/imageService";
 import { JobManager } from "../jobs/jobManager";
@@ -415,11 +415,12 @@ export async function startConversations(options: {
   host = new SessionHost({
     tasks,
     copies,
+    ...(options.load ? { stayBegan: options.load.beganStay.bind(options.load) } : {}),
     commitName: async (cwd, taskId) =>
       sessionCommitName(
         cwd,
         { taskId },
-        accountCommitAs(forgeStore, await copies.accountOfTask(taskId)),
+        accountCommitNames(forgeStore, await copies.accountOfTask(taskId)),
       ),
     secretRunsDir,
     ...(options.commandFolders ? { commandFolders: options.commandFolders } : {}),
@@ -522,7 +523,7 @@ export async function startConversations(options: {
     runningJobCount: (task) => jobs.runningJobCount(task),
     oldestRunningJob: (task) => jobs.oldestRunningJob(task),
     killJobs: (task) => jobs.killForOwner(task),
-    // The app's own sign-ins and keys here, which a card's files never copy.
+    // A card must respect the same closed places as the files command on this computer.
     protectedPlaces: protectedPlaces({
       userData: dirname(options.dataDir),
       home: hostEnv().HOME ?? homedir(),

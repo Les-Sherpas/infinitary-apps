@@ -1,10 +1,8 @@
 import type { Reason } from "./second-copies.ts";
 
 export const PARTS = [
-  "secrets-upkeep",
   "dictation-everywhere",
   "prompts-reach-you",
-  "admin-steps",
 ] as const;
 
 type Entry = { count: number } & (
@@ -27,7 +25,6 @@ const policy: Entry[] = [
   },
 ];
 const dictation: Entry[] = [{ count: 1, kind: "opens", part: "dictation-everywhere" }];
-const secrets: Entry[] = [{ count: 1, kind: "opens", part: "secrets-upkeep" }];
 const olderHandover: Entry[] = [
   {
     count: 1,
@@ -84,18 +81,16 @@ export const LEDGER: Ledger = {
   "inf:presence:set": windowOnly,
   "inf:app:reset-prepare": windowOnly,
 
-  "secret:copy": secrets,
-  "secret:clear-copy": secrets,
-  "secret:backup-recovery": secrets,
-  "secret:restore-recovery": secrets,
-  "secret:start-over": secrets,
-  "secret:ask-phone": secrets,
-  "secret:cancel-phone": secrets,
-
   "arrival:home-move": olderHandover,
   "arrival:standby-keep": olderHandover,
   "arrival:keep-home": olderHandover,
-  "arrival:secrets-page": secrets,
+  "arrival:secrets-page": [
+    {
+      count: 1,
+      kind: "older",
+      why: "A pairing without secrets-from-a-view cannot open a Secrets page from this window.",
+    },
+  ],
 
   "settings/DevicesTabView.tsx": [
     ...olderHandover,

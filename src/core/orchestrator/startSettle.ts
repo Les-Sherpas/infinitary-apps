@@ -7,6 +7,7 @@ import { forgeSignInCardId } from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
+import { liveGate } from "../tasks/taskHolds";
 import { ForgeAuthRequiredError } from "../workspace/forgeAuth";
 import type { CrewCore } from "./crewCore";
 import { lostStepWords, type StartStep } from "./lostStarts";
@@ -261,7 +262,7 @@ export class StartSettle {
       ? await this.core.placement.placedWaitFor(now.deviceId, now.repoId)
       : undefined;
     if (
-      now.gate ||
+      liveGate(now) ||
       signIn ||
       setup ||
       (now.deviceId && this.core.placement.waitsForComputer(now.id, now.deviceId))
@@ -340,7 +341,7 @@ export class StartSettle {
         ),
       );
     }
-    if (now?.status !== "active" && now?.deviceId && !now.gate) {
+    if (now?.status !== "active" && now?.deviceId && !liveGate(now)) {
       const waitFor = await this.core.placement.placedWaitFor(now.deviceId, now.repoId);
       if (waitFor?.kind === "no-sign-ins") {
         const place = this.core.options.machines?.placeOf(now.deviceId);
@@ -360,7 +361,7 @@ export class StartSettle {
       const text = `${handle} could not start${why ? `: ${why}` : ""}${audience === "tool" ? "; see the feed" : ""}.`;
       // A gate is named on the tile (`queueWaitOf`), and a gate with a wake
       // of its own - a level's reset, a failed start - already sent it.
-      return now?.gate ? { text, shown: true } : told(text);
+      return liveGate(now) ? { text, shown: true } : told(text);
     }
     // A model the captain named routes only when it can serve; the tool's
     // answer says which model took the task, so the Firstmate never reports

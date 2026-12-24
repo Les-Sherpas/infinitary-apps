@@ -4,7 +4,11 @@ import { seatTool } from "../axi/appToolWords";
 import { localTimeZone } from "../orchestrator/calendar";
 import { scheduleText } from "../orchestrator/scheduler";
 import { boundTool, parseWithZodRefusal, stringEnum } from "../session/tools";
-import type { ScheduleRecord, ScheduleSpec } from "../storage/scheduleStore";
+import {
+  MIN_INTERVAL_MINUTES,
+  type ScheduleRecord,
+  type ScheduleSpec,
+} from "../storage/scheduleStore";
 
 /**
  * The Firstmate agent's scheduling tools (R3). The agent may create
@@ -19,12 +23,13 @@ export type ScheduleDelegate = {
   /**
    * `project` is a project key (backlog, or tasks with projects); unknown is refused.
    * A draft waits for the captain to turn it on, and so does a recurring
-   * schedule made outside a captain's turn.
+   * schedule made outside a captain's turn. `runbook` ties the rule to an on
+   * runbook, by id or name, which removes it when it stops serving.
    */
   create(
     spec: ScheduleSpec,
     prompt: string,
-    extra: { name?: string; project?: string; draft?: boolean },
+    extra: { name?: string; project?: string; draft?: boolean; runbook?: string },
   ): ScheduleRecord;
   /** Settings → Automation's Delete, by the catalog's automation-delete. */
   cancel(id: string): Promise<boolean>;
@@ -32,12 +37,18 @@ export type ScheduleDelegate = {
 
 const WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"] as const;
 
+/**
+ * Where to send a rule that should hear sooner than a clock allows, said
+ * once for the description and the refusal of an interval under the floor.
+ */
+const SOONER =
+  "To hear sooner: on_event for an event an integration announces; on_event <integration>/answer_changed to watch a read, which the app makes every minute, waking you only when its answer changes; for what only a program on this computer sees, a crewmate's kept job running infinitary-axi note, heard on inbox/event_arrived.";
+
 export function createScheduleTools(delegate: ScheduleDelegate) {
   const schedule = boundTool({
     name: "schedule_prompt",
     label: "Schedule prompt",
-    description:
-      "Schedule [fm-op]: one of every_minutes (min 15), daily_at (HH:MM, or several comma-separated for one rule that runs at each; optional days, IANA time_zone; default local), at_time (ISO 8601), on_event (integration/event; event_filter from integrations). Use on_event, not a clock, for announced results. A started task's wait on a time is update_task hold, not a schedule. Put all context in prompt. Runs while the app does; missed runs fold. Closing words are its found line. Draft if details open.",
+    description: `Schedule [fm-op]: one of every_minutes (min 15), daily_at (HH:MM, or several comma-separated for one rule that runs at each; optional days, IANA time_zone; default local), at_time (ISO 8601), on_event (integration/event; event_filter from integrations). Every clock run is a turn of yours even when nothing changed, so keep clocks for jobs that need judgment each run. ${SOONER} A started task's wait on a time is update_task hold, not a schedule. Put all context in prompt. Runs while the app does; missed runs fold. Closing words are its found line. Draft if details open.`,
     parameters: Type.Object({
       prompt: Type.String(),
       every_minutes: Type.Optional(Type.Number()),
@@ -58,6 +69,12 @@ export function createScheduleTools(delegate: ScheduleDelegate) {
       name: Type.Optional(Type.String()),
       project: Type.Optional(Type.String({ description: "Project key" })),
       draft: Type.Optional(Type.Boolean()),
+      runbook: Type.Optional(
+        Type.String({
+          description:
+            "Id of the on runbook whose guide asked for this rule; the rule goes when that runbook is turned off.",
+        }),
+      ),
     }),
     run: async (params) => {
       const spec = specFrom(params);
@@ -65,6 +82,7 @@ export function createScheduleTools(delegate: ScheduleDelegate) {
         ...(params.name ? { name: params.name } : {}),
         ...(params.project ? { project: params.project } : {}),
         ...(params.draft ? { draft: true } : {}),
+        ...(params.runbook ? { runbook: params.runbook } : {}),
       });
       return {
         text:
@@ -110,6 +128,11 @@ function specFrom(params: {
   );
   if (set.length !== 1) {
     throw new Error("Pass exactly one of every_minutes, daily_at, at_time, on_event.");
+  }
+  if (params.every_minutes !== undefined && params.every_minutes < MIN_INTERVAL_MINUTES) {
+    throw new Error(
+      `every_minutes is at least ${MIN_INTERVAL_MINUTES}: each run is a turn of yours even when nothing changed. ${SOONER} Keep a clock for a job that needs judgment each run.`,
+    );
   }
   if ((params.days !== undefined || params.time_zone !== undefined) && !params.daily_at) {
     throw new Error("days and time_zone go with daily_at.");

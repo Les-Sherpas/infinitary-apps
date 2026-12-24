@@ -12,8 +12,7 @@ import {
   type MoveCancel,
   type PlacementSnapshot,
   type PlacementWait,
-  placementReason,
-  placementReasonSaid,
+  placementReasonNote,
   placementSnapshotSchema,
   UNCOMPARED_WAIT,
 } from "@shared/placement";
@@ -24,6 +23,9 @@ import { TaskGraphRefusal } from "./taskGraph";
 import { TaskService } from "./taskService";
 import { type TaskWriter, withShapeKey } from "./taskWriter";
 
+/** A task's stay, as `TaskPlacement.stayOf` reads it. */
+export type TaskStay = { stay: number; on: string | null };
+
 /**
  * Where a task's work runs and what its start waits on there: its computer
  * and a move to another one, its account, the placement a start waits for,
@@ -31,6 +33,28 @@ import { type TaskWriter, withShapeKey } from "./taskWriter";
  */
 export class TaskPlacement {
   constructor(private readonly writer: TaskWriter) {}
+
+  /**
+   * The task's stay now (docs/helper.md, "A task's stay"): its number, 0
+   * before its first start, and the computer it is on, by its device id or
+   * null for the first mate's own.
+   */
+  stayOf(id: string): TaskStay {
+    const execution = this.writer.store.execution;
+    if (!execution.exists()) return { stay: 0, on: null };
+    const { stay, stayOn } = execution.get(id);
+    return { stay, on: stayOn };
+  }
+
+  /** `stayOf` for each of `ids` in one read; a task with no number yet reads stay 0. */
+  staysOf(ids: readonly string[]): Map<string, TaskStay> {
+    const execution = this.writer.store.execution;
+    const stays = new Map<string, TaskStay>(ids.map((id) => [id, { stay: 0, on: null }]));
+    if (!execution.exists()) return stays;
+    for (const [id, { stay, stayOn }] of execution.staysOf(ids))
+      stays.set(id, { stay, on: stayOn });
+    return stays;
+  }
 
   /**
    * A task's conversation changed between its builder and a repair
@@ -320,8 +344,9 @@ export class TaskPlacement {
    * here, or none here for a computer that runs work - and the move turns
    * to removing the copy it left. Its start's placement ends: it describes
    * where the task started. Refused for a closed task or one that already
-   * runs on `deviceId`. Its line is a quiet timeline row, never news or a
-   * feed line: a landed move is the app's own step (INF-14952, part C).
+   * runs on `deviceId`. It begins the task's next stay (`stayOf`). Its line
+   * is a quiet timeline row, never news or a feed line: a landed move is the
+   * app's own step (INF-14952, part C).
    */
   commitComputerMove(
     id: string,
@@ -368,6 +393,9 @@ export class TaskPlacement {
         shape,
         updatedAt: at,
       });
+      // The move's one commit begins the task's next stay, on the computer it lands on.
+      if (this.writer.store.execution.exists())
+        this.writer.store.execution.advanceStay(id, input.deviceId);
       this.writer.addEvent({
         taskId: id,
         at,
@@ -450,6 +478,9 @@ export class TaskPlacement {
         ...(shape !== record.shape ? { shape } : {}),
         updatedAt: at,
       });
+      // Taken over here, it begins a stay on this computer: what the work
+      // service here kept of it reads as an earlier stay's.
+      if (this.writer.store.execution.exists()) this.writer.store.execution.advanceStay(id, null);
       if (input.line)
         this.writer.addEvent({
           taskId: id,
@@ -664,14 +695,14 @@ export class TaskPlacement {
           : {}),
         updatedAt: this.writer.now(),
       });
-      const reasonSaid = placementReasonSaid(snapshot);
+      const reason = placementReasonNote(snapshot);
       this.writer.addEvent({
         taskId: id,
         at: this.writer.now(),
         actor: "host",
         kind: "note",
-        text: placementReason(snapshot),
-        data: { news: true, ...(reasonSaid ? { said: reasonSaid } : {}) },
+        text: reason.text,
+        data: { news: true, ...reason.data },
         feed: true,
       });
       return placement;

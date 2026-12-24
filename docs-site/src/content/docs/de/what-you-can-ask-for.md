@@ -7,7 +7,7 @@ source:
   "#a-question-answered":
     "874d102d02fd1a48"
   "#a-plan-before-building":
-    "5e49c9f051684600"
+    "548101b25bfd36c2"
   "#research":
     "906ba319089d713f"
   "#a-schedule":
@@ -67,6 +67,7 @@ Eine Karte, die für oder gegen eine Änderung rät, sagt neben ihrer Empfehlung
 
 Bitte um einen Prototyp oder einen Entwurf, und die Karte enthält eine Vorschau, die du ausprobieren und anpassen kannst, bevor etwas gebaut wird.
 Zum Vergleichen bitte um mehrere Prototypen nebeneinander und nenne für jeden ein Modell, wenn du willst: „Zeig mir zwei Varianten der Anmeldeseite, eine von Claude und eine von Codex.“
+Jede Karte kann die Form annehmen, um die du bittest: Bitte deinen ersten Offizier oder ein Crewmitglied um eine Karte, die sich bewegt, auf deine Klicks reagiert oder einem Aussehen folgt, das du beschreibst, und die ganze Karte wird so gebaut.
 Dein erster Offizier plant auch von sich aus zuerst, wenn ein Auftrag unklar ist oder mehrere Bildschirme berührt.
 
 ## Recherche {#research}

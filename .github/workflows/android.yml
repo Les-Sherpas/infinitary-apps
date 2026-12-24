@@ -17,7 +17,7 @@ name: android
 # Without them every job downloads its plugins and libraries from public repositories, any of which can answer a burst
 # with 429 Too Many Requests, and even with them Gradle asks again for a file it recorded missing once a day has passed,
 # so every job's builds give a refused download minutes to recover.
-# A request of no named parts that runs the journeys takes the affected or the whole-request title, so a tmp/ branch's
+# A request of no named parts that runs the journeys takes the affected or the whole-request title, so the repeat
 # guard finds it (scripts/phone-repeat-request.ts); every other run keeps the workflow's name.
 run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.parts == '' && inputs.journeys && (inputs.affected && 'android · affected request' || 'android · whole request') || 'android' }}
 on:
@@ -306,15 +306,18 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 24
-      # Fix 4 of the Dec 22 daily velocity review: on a tmp/ branch, a request of no named parts is refused while the
-      # branch's newest such request failed, before any emulator job starts (docs/testing.md, "A retry after a failed
-      # phone request"). The checks job and the release bundle's launch do not wait on it.
+      # Before any emulator job starts, a request of no named parts is refused on any branch but main when the branch's
+      # earlier request of the same inputs at this version passed or failed (fix 3 of the Dec 23 daily velocity review),
+      # and on a tmp/ branch while its newest such request failed at any version (fix 4 of the Dec 22 review;
+      # docs/testing.md, "A retry after a failed phone request"). The checks job and the release bundle's launch do not
+      # wait on it.
       - id: repeat-guard
-        name: Refuse a repeat whole request after a failure
-        if: github.event_name == 'workflow_dispatch' && inputs.parts == '' && startsWith(github.ref, 'refs/heads/tmp/')
+        name: Refuse a repeat whole request
+        if: github.event_name == 'workflow_dispatch' && inputs.parts == '' && github.ref != 'refs/heads/main'
         env:
           CHECK: android
           BRANCH: ${{ github.ref_name }}
+          SELECTION: ${{ toJSON(inputs) }}
           RUNS_TOKEN: ${{ github.token }}
         run: node scripts/phone-repeat-request.ts
       - id: choose

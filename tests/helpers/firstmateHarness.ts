@@ -45,6 +45,7 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import { RepoRegistry } from "../../src/core/workspace/repoRegistry";
 import type { WorkspaceService } from "../../src/core/workspace/workspaceService";
 import { AdmissionClock } from "./admissionClock";
+import { readContexts } from "./contextReader";
 import { freshDatabase as openInMemoryDatabase } from "./database";
 import { FAKE_CONTROL_PROFILE, fakeBinding, fakeSessionFactory } from "./fakeSession";
 import { scratchDir } from "./scratchDirs";
@@ -70,7 +71,7 @@ type ContextObject = Record<string, unknown> & {
     line: string;
     place?: string;
   }>;
-  backlog?: { note: string; projects: Array<Record<string, unknown>> };
+  backlog?: Array<Record<string, unknown>>;
   surfaces: {
     panels: Array<{ id: string }>;
   };
@@ -81,45 +82,13 @@ type ContextObject = Record<string, unknown> & {
   about?: string;
 };
 
-function rowId(row: Record<string, unknown>): string {
-  return String(row.task_id ?? row.repo_id ?? row.card_id ?? row.id);
-}
-
 /**
- * What a model holds after reading these inputs in order (INF-1712): each
- * complete context replaces its view, and each later one applies its
- * changes - the same fold `tests/e2e/providerRequest.ts` makes.
+ * What a model holds after reading these inputs in order (INF-1712), by the
+ * one reader of the delivery rule (`tests/helpers/contextReader.ts`), which
+ * `tests/e2e/providerRequest.ts` folds with too.
  */
 export function heldContext(inputs: readonly string[]): ContextObject {
-  let held: Record<string, unknown> = {};
-  for (const input of inputs) {
-    const context = decodeContext(input) as Record<string, unknown>;
-    if (String(context.delivery).startsWith("complete")) {
-      held = { ...context };
-      continue;
-    }
-    for (const [name, value] of Object.entries(context)) {
-      if (name === "removed_sections") {
-        for (const gone of value as string[]) delete held[gone];
-        continue;
-      }
-      const prior = held[name];
-      if (Array.isArray(prior) && value && typeof value === "object" && !Array.isArray(value)) {
-        const delta = value as { changed?: Record<string, unknown>[]; removed?: string[] };
-        const rows = new Map(
-          (prior as Record<string, unknown>[]).map((row) => [rowId(row), row] as const),
-        );
-        for (const id of delta.removed ?? []) rows.delete(id);
-        for (const row of delta.changed ?? []) rows.set(rowId(row), row);
-        held[name] = [...rows.values()];
-      } else if (prior === undefined && value && typeof value === "object" && "changed" in value) {
-        held[name] = (value as { changed: unknown[] }).changed;
-      } else {
-        held[name] = value;
-      }
-    }
-  }
-  return held as ContextObject;
+  return readContexts(inputs.map((input) => decodeContext(input))) as ContextObject;
 }
 
 export function decodeContext(block: string): ContextObject {
@@ -351,6 +320,10 @@ export function setup(
     onTurnSettled?: ConstructorParameters<typeof FirstmateAgent>[0]["onTurnSettled"];
     availableModels?: () => { provider: string; id: string }[];
     quotaModels?: () => ModelsCatalogView | undefined;
+    /** The allowance line and its typed state; absent, one fixed line. */
+    quotaLine?: () => string;
+    quotaState?: ConstructorParameters<typeof FirstmateAgent>[0]["quotaState"];
+    supervisionLog?: ConstructorParameters<typeof FirstmateAgent>[0]["supervisionLog"];
     slotsOf?: (ref: { provider: string; id: string }) => Slot[];
     listedModels?: () => { provider: string; id: string }[];
     offeredModels?: ConstructorParameters<typeof FirstmateAgent>[0]["offeredModels"];
@@ -421,7 +394,7 @@ export function setup(
   const repos = new RepoRegistry(db, paths.fleetDir);
   const events: FmEvent[] = [];
   let cards: Card[] = [];
-  const tasks = new TaskService({ db, strict: true });
+  const tasks = new TaskService({ db, repos, strict: true });
   options.beforeBoot?.({ db, tasks });
   for (const seed of options.seedTasks ?? []) seedTask(tasks, seed);
   const seededCards = new CardStore(db);
@@ -524,7 +497,9 @@ export function setup(
       ...(options.automaticReadsHours ? { automaticReadsHours: options.automaticReadsHours } : {}),
       ...(options.readsPictures ? { readsPictures: options.readsPictures } : {}),
       ...(options.modelName ? { modelName: options.modelName } : {}),
-      quotaLine: () => "codex 62% weekly on_pace",
+      quotaLine: options.quotaLine ?? (() => "codex 62% weekly on_pace"),
+      ...(options.quotaState ? { quotaState: options.quotaState } : {}),
+      ...(options.supervisionLog ? { supervisionLog: options.supervisionLog } : {}),
       repos,
       supervisor,
       tasks,

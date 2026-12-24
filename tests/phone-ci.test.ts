@@ -565,6 +565,8 @@ describe("the native gate on an affected request", () => {
             name !== "Restore the passes of this run's earlier attempts" &&
             !SHARED_BUILD_STEPS.includes(name) &&
             name !== PASS_TIMES &&
+            // A dealt job alone keeps its record for the next request, as it keeps its pass times.
+            name !== "Keep the passes for the branch's next request" &&
             !SKIPPED_STEPS.includes(name),
         ),
       );
@@ -732,6 +734,64 @@ describe("a rerun of a failed phone job", () => {
           { failed: outcome === "failure", cancelled: outcome === "cancelled" },
         ),
       ).toBe(kept);
+  });
+});
+
+// Fix 2 of the phone queue review, the captain's "a request after a failed one keeps the parts that passed, when edits
+// since reach none of them": every dealt job and the request itself keep their pass records where the branch's next
+// request downloads them, and that request hands them and the failed version to the chooser.
+describe("a phone request after a failed one", () => {
+  type WithStep = Step & { with?: Plain };
+  const native = workflow.jobs[NATIVE_JOB].steps as WithStep[];
+  const request = workflow.jobs.request.steps as WithStep[];
+  const record = native.find(
+    (step) => step.name === "Keep the passes for the branch's next request",
+  )!;
+  const kept = request.find((step) => step.name === "Keep the passes this request kept")!;
+  const download = request.find((step) => step.name === "Fetch the passes of the failed request")!;
+  const chooser = request.find((step) => step.id === "request-select")!;
+  const temp = { runner: { temp: "/runner/temp" }, matrix: { key: "job-3" } };
+  const value = (step: WithStep, field: string) => workflowString(String(step.with?.[field]), temp);
+
+  it("keeps each job's record of the passes the gate wrote, whatever the gate's end, under a name the next request reads", () => {
+    const gate = native.find(isGate)!;
+    expect(value(record, "path")).toBe(workflowString(String(gate.env?.PHONE_PASSES), temp));
+    expect(native.indexOf(record)).toBeGreaterThan(native.indexOf(gate));
+    for (const status of [{}, { failed: true }, { cancelled: true }])
+      expect(
+        holds(
+          condition(record),
+          { github: { event_name: "workflow_dispatch" }, matrix: { passes: "[]" } },
+          status,
+        ),
+      ).toBe(true);
+    // A rerun of the job replaces its record with the one holding every attempt's passes.
+    expect(record.with?.overwrite).toBe(true);
+    expect(matchesGlob(value(record, "name"), value(download, "pattern"))).toBe(true);
+    expect(matchesGlob(value(kept, "name"), value(download, "pattern"))).toBe(true);
+    expect(chooser.run).toContain('--kept "$RUNNER_TEMP/phone-kept/passes.json"');
+    expect(value(kept, "path")).toBe("/runner/temp/phone-kept/passes.json");
+  });
+
+  it("downloads the failed request's records before the chooser and hands it the failed version", () => {
+    expect(request.indexOf(download)).toBeLessThan(request.indexOf(chooser));
+    expect(download.with?.["run-id"]).toBe("${{ steps.last-pass.outputs.failed_run }}");
+    expect(chooser.env?.FAILED).toBe("${{ steps.last-pass.outputs.failed }}");
+    expect(chooser.run).toContain('--failed-passes "$RUNNER_TEMP/failed-passes"');
+    expect(value(download, "path")).toBe("/runner/temp/failed-passes");
+    const branch = { github: { event_name: "workflow_dispatch" }, inputs: { evidence_run: "" } };
+    expect(
+      holds(condition(download), {
+        ...branch,
+        steps: { "last-pass": { outputs: { failed_run: "46991048859" } } },
+      }),
+    ).toBe(true);
+    expect(
+      holds(condition(download), {
+        ...branch,
+        steps: { "last-pass": { outputs: { failed_run: "" } } },
+      }),
+    ).toBe(false);
   });
 });
 
@@ -1123,8 +1183,8 @@ describe("a phone request's last pass", () => {
     expect(title({ affected: true, last_pass: "9f74931a814210031e75483074bfb30113b22f1d" })).toBe(
       AFFECTED_REQUEST_TITLE,
     );
-    // A request of no named parts on one device, or of every part, takes the whole-request title the tmp/ branch
-    // repeat guard reads (tests/phone-repeat-request.test.ts).
+    // A request of no named parts on one device, or of every part, takes the whole-request title the repeat guard
+    // reads (tests/phone-repeat-request.test.ts).
     for (const inputs of [{ affected: false }, { affected: true, device: "ipad" }] as Plain[])
       expect(title(inputs), JSON.stringify(inputs)).toBe(WHOLE_REQUEST_TITLES.phone[1]);
     for (const inputs of [

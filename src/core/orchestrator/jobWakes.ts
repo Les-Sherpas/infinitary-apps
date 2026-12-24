@@ -1,3 +1,4 @@
+import { liveGates } from "../tasks/taskHolds";
 /**
  * A background job's wakes: one running past its bound, its exit, a turn
  * that ended while it ran, a timed wait that came due, and a heavy run that
@@ -101,11 +102,16 @@ export type JobFacts =
 export type RunningJob = { jobId: string; command: string; startedAt: number };
 export type BoundJob = RunningJob & { lineState?: "waiting" | "running" };
 
-export function oldestBoundJob(
+/**
+ * The job a task's bound counts: its heavy run in a line when it has one,
+ * since the shell or client job that declared the run wraps it and is older,
+ * and otherwise its oldest shell job (docs/report-sort.md).
+ */
+export function boundJob(
   shell: RunningJob | undefined,
   line: BoundJob | undefined,
 ): BoundJob | undefined {
-  return line && (!shell || line.startedAt < shell.startedAt) ? line : shell;
+  return line ?? shell;
 }
 
 /**
@@ -154,16 +160,15 @@ export function jobBoundOnce(job: Pick<BoundJob, "jobId" | "startedAt" | "lineSt
  * backstop.
  */
 export function checkBackPastBound(
-  record: Pick<TaskRecord, "gate" | "delivery">,
+  record: Pick<TaskRecord, "gate" | "delivery" | "status">,
   running: boolean,
   now: number,
   boundMs: number,
 ): boolean {
   const back = record.delivery?.checkBack;
   return (
-    record.gate?.kind === "at-time" &&
     back !== undefined &&
-    record.gate.until === back.until &&
+    liveGates(record).continuation?.until === back.until &&
     !running &&
     now - back.at >= boundMs &&
     back.until > now

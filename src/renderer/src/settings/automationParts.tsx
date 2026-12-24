@@ -5,7 +5,7 @@ import type React from "react";
 import { useEffect, useState } from "react";
 import { useShellStore } from "../app/store";
 import { isView, waitsForUpdate } from "../devices/viewWords";
-import type { ReviewFact } from "./automationWords";
+import { ANSWER_CHANGED, type ReviewFact } from "./automationWords";
 
 /**
  * What the parts of an automation's page in Settings → Automation share
@@ -59,7 +59,13 @@ export type Listenable = {
   /** "An item arrives in Stand-in". */
   label: string;
   every: number;
-  filters?: { name: string; label: string; defaultValue?: string }[];
+  filters?: {
+    name: string;
+    label: string;
+    defaultValue?: string;
+    /** The only values the field takes, each in the person's words, drawn as a choice. */
+    choices?: { value: string; label: string }[];
+  }[];
 };
 
 /**
@@ -105,10 +111,17 @@ export function listenableOf(
         integration: integration.name,
       }),
       every: event.every,
-      filters: event.filters?.map((field) => ({
-        ...field,
-        label: FILTER_LABELS[`${labels}/${event.name}/${field.name}`]?.() ?? field.label,
-      })),
+      filters: event.filters?.map((field) => {
+        const choices = event.name === ANSWER_CHANGED ? WATCH_CHOICES[field.name]?.() : undefined;
+        return {
+          ...field,
+          label:
+            FILTER_LABELS[`${labels}/${event.name}/${field.name}`]?.() ??
+            (event.name === ANSWER_CHANGED ? WATCH_FILTER_LABELS[field.name]?.() : undefined) ??
+            field.label,
+          ...(choices ? { choices } : {}),
+        };
+      }),
     }));
   });
 }
@@ -130,8 +143,34 @@ export function integrationEventLabel(
   integration: { id: string; kind?: string },
   event: { name: string; label: string },
 ): string {
-  return APP_EVENT_LABELS[`${labelsOf(integration)}/${event.name}`]?.() ?? event.label;
+  return (
+    APP_EVENT_LABELS[`${labelsOf(integration)}/${event.name}`]?.() ??
+    (event.name === ANSWER_CHANGED ? m.settingsAutomationEventAnswerChanged() : undefined) ??
+    event.label
+  );
 }
+
+/** A watch's filter labels, by field: a forge's path and fields, another kind's read and input. */
+const WATCH_FILTER_LABELS: Record<string, (() => string) | undefined> = {
+  path: m.settingsAutomationFilterWatchPath,
+  fields: m.settingsAutomationFilterWatchFields,
+  read: m.settingsAutomationFilterWatchRead,
+  input: m.settingsAutomationFilterWatchInput,
+  tell: m.settingsAutomationFilterWatchTell,
+  burst: m.settingsAutomationFilterWatchBurst,
+};
+
+/** The values a watch's tell and burst take, in the order the core declares them (`answerWatch.ts`). */
+const WATCH_CHOICES: Record<string, (() => { value: string; label: string }[]) | undefined> = {
+  tell: () => [
+    { value: "any", label: m.settingsAutomationWatchTellAny() },
+    { value: "new", label: m.settingsAutomationWatchTellNew() },
+  ],
+  burst: () => [
+    { value: "wait-15", label: m.settingsAutomationWatchBurstWait() },
+    { value: "every", label: m.settingsAutomationWatchBurstEvery() },
+  ],
+};
 
 /**
  * The app's own events, and an integration's where the catalog holds them,

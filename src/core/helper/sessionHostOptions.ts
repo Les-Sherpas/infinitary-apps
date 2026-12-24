@@ -1,6 +1,7 @@
 import type { WorkInvokeChannel } from "@shared/ipc";
 import type { PlacedSpec } from "@shared/work";
 import type { CrewmateBrowser } from "../browser/taskBrowsers";
+import type { ProtectedPlaces } from "../files/fileReach";
 import type { TaskFiles } from "../files/taskFiles";
 import type { TaskIntegrations } from "../integrations";
 import type { MediaProbe, TypefaceProbe } from "../pi/cardImages";
@@ -66,10 +67,10 @@ export type SessionHostOptions = {
    */
   mediaProbe?: MediaProbe;
   /**
-   * The app's own sign-ins and keys on this computer (`protectedPlaces`),
+   * Closed places on this computer (`protectedPlaces`),
    * which a crewmate's card files never copy.
    */
-  protectedPlaces?: readonly string[];
+  protectedPlaces?: ProtectedPlaces;
   /**
    * This computer's loader for a preview's project font (docs/card-authoring.md
    * "Fonts by reference"). Absent, a card naming one is refused here.
@@ -158,13 +159,23 @@ export type SessionHostOptions = {
    */
   claudeConfigDirs?: () => string[];
   /**
+   * A task began a later stay here (`SessionHost`, docs/helper.md "A task's
+   * stay"): this computer's heavy-run line lets go of the places it kept for
+   * the task's ended stays (`LoadLine.beganStay`).
+   */
+  stayBegan?: (task: string, stay: number) => void;
+  /**
    * The close's sweep of what the task left running here (docs/leftover-programs.md):
    * its stops run, or go to the task that carries its work on here, and the
    * programs holding its folders end. Absent, a close stops nothing.
    */
   leftovers?: (
     task: string,
-    close: { carriedTo?: { task: string; key: string }; startedAt?: number },
+    close: {
+      carriedTo?: { task: string; key: string };
+      startedAt?: number;
+      keeps?: "keep" | "remove";
+    },
   ) => Promise<import("@shared/leftoverPrograms").LeftoversReport>;
   /**
    * Wraps a close from its start to its sweep's end, so what finished tasks

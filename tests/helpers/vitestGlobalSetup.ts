@@ -10,6 +10,7 @@ import {
   thisRun,
   vitestRunNeeds,
 } from "../../scripts/heavy-run-place";
+import { AXI_PROCESS_RUN_DIR } from "./axiProcessRunBundle";
 import { closeChromiumTemp, openChromiumTemp } from "./browserChromiumTemp";
 import { standInDnsSd } from "./dnsSdStandIn";
 import { holdRunnerGitSettings } from "./runnerGitSettings";
@@ -91,10 +92,16 @@ export default async function setup(project: TestProject): Promise<() => Promise
   const previousDnsSd = process.env.INFINITARY_DNS_SD;
   const dnsSd = previousDnsSd === undefined ? standInDnsSd([]) : undefined;
   if (dnsSd) process.env.INFINITARY_DNS_SD = dnsSd;
+  // The command process's one build for the run (tests/helpers/axiProcessRunBundle.ts).
+  const previousAxiProcessDir = process.env[AXI_PROCESS_RUN_DIR];
+  const axiProcessDir = join(run.root, "axi-process");
+  process.env[AXI_PROCESS_RUN_DIR] = axiProcessDir;
   return async () => {
     delete process.env[OWNED];
     if (previousPolicyDir === undefined) delete process.env.INFINITARY_MANAGED_POLICY_DIR;
     if (previousDnsSd === undefined) delete process.env.INFINITARY_DNS_SD;
+    if (previousAxiProcessDir === undefined) delete process.env[AXI_PROCESS_RUN_DIR];
+    else process.env[AXI_PROCESS_RUN_DIR] = previousAxiProcessDir;
     try {
       // Tests have finished, but Vitest normally closes its browser after
       // global teardown. Its Chromium also holds files outside its profile.
@@ -104,8 +111,10 @@ export default async function setup(project: TestProject): Promise<() => Promise
       // What a Chromium process left in its own folder goes with its browser;
       // a program still holding a file there is still found below.
       closeChromiumTemp(run.root);
-      // The stand-in belongs to the run, not a test, so it is no leftover.
+      // The stand-in and the built command process belong to the run, not a
+      // test, so neither is a leftover.
       if (dnsSd) rmSync(dirname(dnsSd), { recursive: true, force: true });
+      rmSync(axiProcessDir, { recursive: true, force: true });
       const leaked = await closeRunTempRoot(run, 0, BROWSER_ENTRIES);
       const report = leakReport("unit", leaked);
       if (report) throw new Error(report);

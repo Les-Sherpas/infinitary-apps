@@ -21,7 +21,7 @@ import type { HomeDevices } from "../devices/homeDevices";
 import type { CoreEventSink } from "../events";
 import { type FeedbackHost, taskFeedback } from "../feedback/feedbackCommand";
 import type { startHomeFiles } from "../files/homeFiles";
-import { projectCommitAs } from "../forge/commitAs";
+import { projectCommitNames } from "../forge/commitAs";
 import type { HomeForges } from "../forge/homeForges";
 import type { HostCapabilities } from "../host";
 import type { HomeIntegrations } from "../integrations/homeIntegrations";
@@ -157,6 +157,7 @@ export function startHomeCrew({
   feedback,
   leftBehind,
   loadLine,
+  loadScheduler,
   files,
   availableModels,
   quota,
@@ -205,11 +206,11 @@ export function startHomeCrew({
   auth: Pick<PiAuthService, "accountless">;
   /** Every computer's account selector (`HomeRouting.selectors`). */
   selectors: HomeRouting["selectors"];
-  recordReader: Pick<RecordReader, "tasks">;
+  recordReader: Pick<RecordReader, "tasks" | "windowUsage">;
   noteCutOff: HomeQuota["noteCutOff"];
   costLimitStore: CostLimitStore;
   recordUsage: HomeUsage["recordUsage"];
-  usageStore: Pick<UsageStore, "latestForTask" | "cacheReadings">;
+  usageStore: Pick<UsageStore, "latestForTask" | "cacheReadings" | "windowUsage">;
   paths: AppPaths;
   ticker: Pick<Ticker, "now">;
   credentialHealth: Pick<CredentialHealthService, "tick">;
@@ -239,6 +240,7 @@ export function startHomeCrew({
   feedback?: FeedbackHost;
   leftBehind: ReturnType<LeftoverPrograms["leftBehind"]>;
   loadLine: HomeDevices["loadLine"];
+  loadScheduler: HomeDevices["scheduler"];
   files: ReturnType<typeof startHomeFiles>;
   availableModels: HomeRouting["availableModels"];
   quota: QuotaService;
@@ -313,7 +315,7 @@ export function startHomeCrew({
       return sessionCommitName(
         cwd,
         branch ? { branch } : { taskId },
-        projectCommitAs(forgeSignIns, project),
+        projectCommitNames(forgeSignIns, project),
       );
     },
     mergeDecision: {
@@ -428,6 +430,9 @@ export function startHomeCrew({
         }),
     },
     taskSelection: host.recordProcess ? (input) => recordReader.tasks(input) : undefined,
+    windowUsage: host.recordProcess
+      ? (input) => recordReader.windowUsage(input)
+      : async (input) => usageStore.windowUsage(input),
     // Whoever observes a typed cut-off records it on the account.
     noteCutOff,
     // The first mate's reading of a refusal holds the account where it
@@ -549,6 +554,7 @@ export function startHomeCrew({
     webRead: (taskId, input, signal) => readerWeb.read(taskId, input, signal),
     readerOpenIssue: (taskId, issue) => githubGateway.readerOpenIssue(taskId, issue),
     readCheckWatch: (taskId, afterTurn) => changeDelivery.checks.readWatched(taskId, afterTurn),
+    othersRunning: (taskId, own, now) => changeDelivery.checks.othersRunning(taskId, own, now),
     readComments: (taskId) => changeDelivery.comments.readTask(taskId),
     readMainChecks: (repoId) => changeDelivery.checks.readDefaultBranchChecks(repoId),
     readRunWatch: (taskId, runId) => workflowEvidence.readWatched(taskId, runId),
@@ -582,7 +588,12 @@ export function startHomeCrew({
             forTask: (taskId: string) => withJobStop(loadLine.forTask(taskId), jobs, taskId),
             available: (machine: string) =>
               machine === LOCAL_MACHINE_ID ||
-              (placed.keepsTaskCommands(machine) && computerLoads.supports(machine)),
+              (placed.keepsTaskCommands(machine) &&
+                computerLoads.supports(machine) &&
+                loadScheduler.grantsLoad(machine)),
+            // Read at each conversation's start (docs/heavy-runs.md, "When the scheduler is off").
+            scheduled: (machine: string) =>
+              loadScheduler.isOn(machine === LOCAL_MACHINE_ID ? null : machine),
           },
         }
       : {}),

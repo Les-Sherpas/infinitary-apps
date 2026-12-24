@@ -3,9 +3,8 @@ import { writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
-import { inLanguage, setCurrentLanguage } from "@shared/i18n/current";
+import { setCurrentLanguage } from "@shared/i18n/current";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
-import { wordedLine } from "@shared/i18n/said";
 import { expect, it } from "vitest";
 import { WebSocketServer } from "ws";
 import {
@@ -31,12 +30,14 @@ import {
   crewmateTempDir,
 } from "../paths";
 import { catalogRefreshesSettled, createModelRuntime } from "../pi/modelRuntime";
+import { CREWMATE_LOAD_LINE } from "../pi/piResources";
 import { createPiSessionFactory } from "../pi/sessionFactory";
 import { languageCompletionHeadings } from "../prompts/captainLanguage";
 import {
   CREWMATE_SECRETS_CATALOG_LINE,
   CREWMATE_SECRETS_LINE,
   CREWMATE_SECRETS_THERE_LINE,
+  crewmateSecretsLine,
 } from "../secrets/commandWords";
 import { answersDir, savedAnswerText } from "../session/answerFiles";
 import { LOCAL_MACHINE_ID, type RenewalParts, type SessionEvent } from "../session/session";
@@ -123,6 +124,38 @@ it.each(["pi", "claude"] as const)(
     expect(open(true, shell, LOCAL_MACHINE_ID, catalog)).not.toContain(
       CREWMATE_SECRETS_CATALOG_LINE,
     );
+  },
+);
+
+it.each(["pi", "claude"] as const)(
+  "a %s session whose computer has its System resource scheduler off reads none of the line's words",
+  (backend) => {
+    // INF-16387's approved plan: CREWMATE_LOAD_LINE and the secrets words naming the load run are
+    // served only where the switch is on; the command itself stays for cancel.
+    const root = scratchDir("crew-scheduler-off-");
+    const open = (schedulerOff?: true) =>
+      crewmateSessionSpec(
+        appPathsFor(root),
+        {
+          machineId: LOCAL_MACHINE_ID,
+          taskId: "scheduler-task",
+          cwd: root,
+          load: true,
+          ...(schedulerOff ? { schedulerOff } : {}),
+          secrets: true,
+          shell: { path: [root], env: {} },
+        },
+        backend === "pi" ? fakeBinding("test-account") : { backend, accountId: "test-account" },
+      );
+    const on = open().instructions.base;
+    expect(on).toContain(CREWMATE_LOAD_LINE);
+    expect(on).toContain(CREWMATE_SECRETS_LINE);
+    const off = open(true);
+    expect(off.instructions.base).not.toContain(CREWMATE_LOAD_LINE);
+    expect(off.instructions.base).not.toContain("infinitary-load-axi");
+    expect(off.instructions.base).toContain(crewmateSecretsLine(false));
+    // The session's shell keeps the command, whose cancel its job receipts name (`createEventBashTool`).
+    expect(off.load).toBe(true);
   },
 );
 
@@ -326,17 +359,6 @@ it("names an update only when the builds differ, and otherwise what moved", () =
     undefined,
   ];
   for (const parts of unclaimed) expect(why(parts)).not.toContain("updated");
-});
-
-it("words the Activity line for changed global instructions and skills like the other restarts", () => {
-  const line = crewmateRenewedNote({ from: "old", changed: ["instructions"] });
-  expect(line).toEqual({
-    text: "It moved to a new conversation, because the global instructions and skills its earlier one started with changed. The earlier one is kept.",
-    said: { m: "taskRecordRenewedPersonal" },
-  });
-  expect(inLanguage("de", () => wordedLine(line))).toBe(
-    "Sie läuft in einem neuen Gespräch weiter, weil sich die globalen Anweisungen und Skills geändert haben, mit denen das frühere begann. Das frühere bleibt erhalten.",
-  );
 });
 
 // A user's report: GPT-6.x Sol crew sessions summarized near 483,600 tokens,

@@ -352,6 +352,12 @@
       "path": "src/core/usageReport",
       "about": "Infinitary's own usage report, one format per destination, and the errors and heartbeat an administrator's managed setup gets",
       "group": "The app's upkeep"
+    },
+    {
+      "name": "terminalStep",
+      "path": "src/core/terminalStep",
+      "about": "Checks the exact command and target, opens a terminal or runs over SSH and records the outcome",
+      "group": "Other computers"
     }
   ],
   "outside": [
@@ -700,7 +706,7 @@
     {
       "from": "devices",
       "to": "placed",
-      "why": "reads each computer's loads and resources"
+      "why": "reads each computer's loads and resources, and turns its resource scheduler"
     },
     {
       "from": "devices",
@@ -736,11 +742,6 @@
       "from": "files",
       "to": "tasks",
       "why": "checks hand-over files"
-    },
-    {
-      "from": "files",
-      "to": "standby",
-      "why": "refuses the sign-ins and keys in a kept copy of the record"
     },
     {
       "from": "folderMove",
@@ -1015,7 +1016,7 @@
     {
       "from": "orchestrator",
       "to": "integrations",
-      "why": "carries integration outcomes"
+      "why": "carries integration outcomes and watches a read's answer"
     },
     {
       "from": "orchestrator",
@@ -2035,7 +2036,7 @@
     {
       "from": "integrations",
       "to": "forge",
-      "why": "reads a host's API dialect and moved repositories"
+      "why": "reads a host's API dialect, moved repositories and an answer's fields"
     },
     {
       "from": "integrations",
@@ -2935,7 +2936,7 @@
     {
       "from": "orchestrator",
       "to": "secrets",
-      "why": "names secret ask cards and answers older computers"
+      "why": "names secret ask cards, reports a locked Linux start and answers older computers"
     },
     {
       "from": "releaseNotes",
@@ -2986,6 +2987,61 @@
       "from": "reset",
       "to": "cardLinks",
       "why": "ends every open link before a reset"
+    },
+    {
+      "from": "terminalStep",
+      "to": "devices",
+      "why": "checks controlling computers and uses their SSH with the paired server key"
+    },
+    {
+      "from": "terminalStep",
+      "to": "connection",
+      "why": "checks which computers support terminal steps"
+    },
+    {
+      "from": "terminalStep",
+      "to": "storage",
+      "why": "restricts the local terminal wrapper to its owner"
+    },
+    {
+      "from": "terminalStep",
+      "to": "shared",
+      "why": "reads step, command and result shapes"
+    },
+    {
+      "from": "terminalStep",
+      "to": "placed",
+      "why": "checks the current Mac file service incident and records its restart"
+    },
+    {
+      "from": "terminalStep",
+      "to": "update",
+      "why": "checks whether the Linux package needs permission"
+    },
+    {
+      "from": "terminalStep",
+      "to": "tasks",
+      "why": "reads the current step and reports the run and its completion"
+    },
+    {
+      "from": "terminalStep",
+      "to": "the system",
+      "why": "opens a local terminal and checks Linux boot permission"
+    },
+    {
+      "from": "main",
+      "to": "terminalStep",
+      "why": "runs a reviewed command from a controlling window"
+    },
+    {
+      "from": "tasks",
+      "to": "terminalStep",
+      "why": "checks which computers may run a step"
+    },
+    {
+      "from": "helper",
+      "to": "terminalStep",
+      "why": "opens a named terminal step on a work computer"
     }
   ],
   "machines": [
@@ -2995,6 +3051,7 @@
       "states": [
         "offered",
         "administrator prompt",
+        "running over SSH",
         "checking",
         "unconfirmed",
         "recovered",
@@ -3060,6 +3117,30 @@
           "to": "answered automatically",
           "why": "the Mac's opt-in root job restarted the copy first, and its own note replaces the card",
           "by": "the system"
+        },
+        {
+          "from": "offered",
+          "to": "running over SSH",
+          "why": "a controlling window confirms the one-time command for the current process on the first mate’s Mac",
+          "by": "terminalStep"
+        },
+        {
+          "from": "running over SSH",
+          "to": "checking",
+          "why": "the command requested a restart and the Mac must report a replacement",
+          "by": "placed"
+        },
+        {
+          "from": "running over SSH",
+          "to": "unconfirmed",
+          "why": "the process changed, the command failed or the Mac received no result",
+          "by": "placed"
+        },
+        {
+          "from": "unconfirmed",
+          "to": "running over SSH",
+          "why": "after a definite failure, a fresh reading still allows the one-time restart",
+          "by": "terminalStep"
         }
       ]
     },
@@ -3205,7 +3286,13 @@
         {
           "from": "held",
           "to": "shown",
-          "why": "its author's turn closes out or is already over, or its new version's checks end",
+          "why": "its author's turn closes out or is already over, its new version's checks end, or its plan's critique is in",
+          "by": "orchestrator"
+        },
+        {
+          "from": "shown",
+          "to": "held",
+          "why": "the captain presses Critique on its plan",
           "by": "orchestrator"
         },
         {
@@ -3443,6 +3530,32 @@
           "to": "not run",
           "why": "no model takes it, its start fails, or it closes without a verdict",
           "by": "orchestrator"
+        }
+      ]
+    },
+    {
+      "name": "the Linux restart card",
+      "in": "secrets",
+      "about": "One startup lock shared by all controlling windows",
+      "states": ["checking", "locked", "finished"],
+      "moves": [
+        {
+          "from": "checking",
+          "to": "locked",
+          "why": "the first silent open finds the Linux store locked",
+          "by": "secrets"
+        },
+        {
+          "from": "checking",
+          "to": "finished",
+          "why": "there is no startup lock",
+          "by": "secrets"
+        },
+        {
+          "from": "locked",
+          "to": "finished",
+          "why": "Secrets opens successfully",
+          "by": "secrets"
         }
       ]
     },

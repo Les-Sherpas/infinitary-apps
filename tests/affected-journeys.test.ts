@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   closureOf,
+  DIFF_FOLDERS,
   declaredJourneys,
   FALLBACKS,
   FREEZE_JOURNEY,
@@ -9,11 +10,13 @@ import {
   holdsHook,
   holdsPhrase,
   importsOf,
+  inFolders,
   JOURNEY_SELECTION_CAP,
   named,
   ownedHooks,
   patternsIn,
   requested,
+  SCREEN_FOLDERS,
   select,
   selectionCoverage,
   standInAreas,
@@ -496,7 +499,7 @@ describe("hooks a changed screen file draws (INF-625)", () => {
     expect(reasons.has(fixture.unchosen)).toBe(false);
   });
 
-  it("reads only screen files, not a unit test beside them or a module outside the renderer", () => {
+  it("reads only screen files, not a unit test beside them or a module outside the screen folders", () => {
     const files = new Map([
       ["src/renderer/src/cards/stageSlots.test.ts", 'const x = "[data-stage-entry]";'],
       ["src/core/tasks/record.ts", 'const y = "data-stage-entry";'],
@@ -587,6 +590,123 @@ it("INF-658: a JSX hook-value edit does not select a sibling screen region", () 
   expect(hooks?.has("data-prompt-dock")).toBe(true);
   expect(hooks?.has("data-character-frame")).toBe(false);
   expect(hooks?.has("data-stage-entry")).toBe(false);
+});
+
+// INF-16956: the board tile wait-dot fix edited only src/panels/now/cards/board.tsx,
+// and its request listed no journey, though four read the data-board-wait it
+// draws. The fixture keeps board.tsx on both sides, the change's real diff, the
+// hook lines of those four journeys and of now-panel, which reads none of the
+// board's hooks, and the hook lines of the panel's own unit test.
+describe("hooks an app panel's edited region draws (INF-16956)", () => {
+  const fixture = JSON.parse(
+    readFileSync(
+      new URL("./fixtures/affected-journeys/panel-board-wait.json", import.meta.url),
+      "utf8",
+    ),
+  ) as {
+    file: string;
+    before: string;
+    after: string;
+    sourceDiff: string;
+    journeys: Record<string, string>;
+    missed: string[];
+    unchosen: string;
+    unitTest: Record<string, string>;
+  };
+  const chosen = select({
+    changed: [fixture.file],
+    sourceDiff: fixture.sourceDiff,
+    specs: Object.keys(fixture.journeys),
+    read: (file) => (file === fixture.file ? fixture.after : fixture.journeys[file]),
+    readBefore: (file) => (file === fixture.file ? fixture.before : undefined),
+  });
+
+  it("requests each journey reading a hook the edited board region draws, and not now-panel", () => {
+    const request = requested(chosen);
+    expect([...request.keys()].sort()).toEqual([
+      "tests/e2e/task-board-moves.spec.ts",
+      "tests/e2e/task-queue-wait.spec.ts",
+      "tests/e2e/task-wait-reason.spec.ts",
+      "tests/e2e/waiting-crewmate.spec.ts",
+    ]);
+    for (const journey of fixture.missed)
+      expect(request.get(journey), journey).toEqual([
+        expect.stringMatching(
+          /^reads data-board-[a-z-]+, which src\/panels\/now\/cards\/board\.tsx draws$/,
+        ),
+      ]);
+    expect(chosen.has(fixture.unchosen)).toBe(false);
+  });
+
+  it("draws the wait's hook from the edited region, and nothing from the panel's unit test", () => {
+    const [test, text] = Object.entries(fixture.unitTest)[0] ?? ["", ""];
+    const owned = ownedHooks(
+      [fixture.file, test],
+      (file) => (file === fixture.file ? fixture.after : text),
+      (file) => (file === fixture.file ? fixture.before : text),
+      fixture.sourceDiff,
+    );
+    expect([...owned.keys()]).toEqual([fixture.file]);
+    expect(owned.get(fixture.file)?.has("data-board-wait")).toBe(true);
+  });
+});
+
+// INF-16958: the window mounts a built-in runbook's panel, such as Batches, in
+// frames as it mounts src/panels/, yet a fix to resources/runbooks/batches/panel/
+// panel.tsx (173e10015ab) requested no journey, though three read the hooks its
+// edited component draws. The fixture keeps panel.tsx on both sides of that fix
+// and of the counts line edit (35499f2a2be), their real diffs, and the hook lines
+// of those three journeys and of now-panel, which reads no Batches hook.
+describe("hooks a built-in runbook's panel draws (INF-16958)", () => {
+  const fixture = JSON.parse(
+    readFileSync(
+      new URL("./fixtures/affected-journeys/runbook-panel-batches.json", import.meta.url),
+      "utf8",
+    ),
+  ) as {
+    file: string;
+    journeys: Record<string, string>;
+    unchosen: string;
+    press: { before: string; after: string; sourceDiff: string };
+  };
+
+  it("requests each journey reading a hook the edited Batches panel region draws, and not now-panel", () => {
+    const { press } = fixture;
+    const chosen = select({
+      changed: [fixture.file],
+      sourceDiff: press.sourceDiff,
+      specs: Object.keys(fixture.journeys),
+      read: (file) => (file === fixture.file ? press.after : fixture.journeys[file]),
+      readBefore: (file) => (file === fixture.file ? press.before : undefined),
+    });
+    const request = requested(chosen);
+    expect([...request.keys()].sort()).toEqual([
+      "tests/e2e/batch-panel.spec.ts",
+      "tests/e2e/follow-base.spec.ts",
+      "tests/e2e/paired-window-settings.spec.ts",
+    ]);
+    for (const [journey, whys] of request)
+      expect(whys, journey).toEqual([
+        expect.stringMatching(
+          /^reads data-batches-[a-z-]+, which resources\/runbooks\/batches\/panel\/panel\.tsx draws$/,
+        ),
+      ]);
+    expect(chosen.has(fixture.unchosen)).toBe(false);
+  });
+
+  it("reads every panel folder a built-in runbook's manifest declares as a screen folder", () => {
+    const runbooks = new URL("../resources/runbooks/", import.meta.url);
+    const panels = readdirSync(runbooks).flatMap((id) => {
+      const manifest = new URL(`${id}/runbook.json`, runbooks);
+      if (!existsSync(manifest)) return [];
+      const { panels = [] } = JSON.parse(readFileSync(manifest, "utf8")) as { panels?: string[] };
+      return panels.map((folder) => `resources/runbooks/${id}/${folder}/panel.tsx`);
+    });
+    expect(panels).toContain("resources/runbooks/batches/panel/panel.tsx");
+    expect(
+      panels.filter((file) => !inFolders(file, SCREEN_FOLDERS) || !inFolders(file, DIFF_FOLDERS)),
+    ).toEqual([]);
+  });
 });
 
 describe("journeys a change declares (INF-631)", () => {

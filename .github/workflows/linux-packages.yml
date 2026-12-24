@@ -488,7 +488,8 @@ jobs:
       # package this check installs already in it, so the check reads no
       # registry or mirror; the check's own docker run finds it here. The daily
       # fill (check-images.yml) keeps it, and a run whose packaging files have
-      # no entry yet fills its own first (.github/actions/linux-check-image).
+      # no entry yet fills its own first, which only a run on main keeps
+      # (.github/actions/linux-check-image).
       - name: Restore the system's filled image
         if: matrix.image
         timeout-minutes: 60
@@ -730,7 +731,8 @@ jobs:
       # package this check installs already in it, so the check reads no
       # registry or mirror; the check's own docker run finds it here. The daily
       # fill (check-images.yml) keeps it, and a run whose packaging files have
-      # no entry yet fills its own first (.github/actions/linux-check-image).
+      # no entry yet fills its own first, which only a run on main keeps
+      # (.github/actions/linux-check-image).
       - name: Restore the system's filled image
         if: matrix.image
         timeout-minutes: 60

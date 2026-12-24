@@ -19,9 +19,11 @@ source:
   "#choose-which-account-does-what":
     "1a1ef5874691e74d"
   "#new-models":
-    "90a694ffbd954c35"
+    "95d9ac45c6582d55"
   "#crew-speed":
     "5ecb43eed8fed359"
+  "#decision-models":
+    "f0c02abbf290a3f1"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -234,8 +236,11 @@ Eine Prüfung sendet keinen Prompt und verbraucht daher nichts von deinem Kontin
 Amazon Bedrock und Verbindungen über eine eigene API werden so nicht geprüft.
 Um ein Konto sofort zu prüfen, öffne sein Menü **⋯** und wähle **Nach neuen Modellen suchen**.
 Das verbraucht kein Kontingent, und die Zeile sagt danach **Gerade geprüft** oder warum die Prüfung nicht laufen konnte.
+Die Prüfung läuft auch, während dein erster Offizier oder deine Crew mit diesem Konto arbeiten; nur während die Anmeldung des Kontos aktualisiert wird, wartet sie und prüft danach von selbst erneut.
 Bei einem Codex- oder Grok-Konto nennt die Zeile außerdem das Datum von Infinitarys Liste der Modelle, die es ausführen kann.
 Bei einem Codex-Konto nennt sie die Codex-Version, als die Infinitary gefragt hat, jedes Modell, das dein Konto anbietet und Infinitary noch nicht ausführen kann, und jedes, das mit einem ChatGPT-Konto nie läuft, etwa GPT-5.5.
+Bei einem Claude-Konto nennt sie die Claude-Code-Version, die geantwortet hat.
+Bei jedem Konto nennt sie jedes Modell, das auf der Modelltafel neu ist, und wo es steht, oder sagt, dass es keine neuen Modelle gibt.
 
 ## Crew-Tempo {#crew-speed}
 
@@ -249,6 +254,14 @@ Crew-Arbeit und ihre Gesprächszusammenfassungen nutzen die Wahl; dein erster Of
 
 Jede Antwort von Grok nennt das Tempo, mit dem sie bearbeitet wurde, und das Feld des Modells zeigt, welches Tempo Grok am letzten Tag zuletzt geliefert hat.
 Ist das gewählte Tempo nicht verfügbar, nutzt die Aufgabe **Standard** auf demselben Modell und Konto und erklärt den Grund in ihrer Aktivität.
+
+## Entscheidungsmodelle {#decision-models}
+
+Unter Einstellungen → **Intelligenz** → **Modelle** → **Entscheidungen** wählst du das Modell, das die Entscheidungsfragen von Infinitary beantwortet, etwa welche Art von Arbeit eine Aufgabe ist.
+Dort steht jede Wahl offen in der Liste: **Automatisch**, dein günstigstes eingeordnetes Modell; **Ein bestimmtes Modell** aus deinen eingeordneten Modellen; **Jev** von TypeSafe und **Gemini Decision 1** von Google, jeweils mit deinem eigenen Schlüssel; und die Entscheidungsmodelle von **OpenRouter** und **OpenCode Go**, mit der Zahl, die jeder anbietet.
+Eine Wahl, die du noch nicht nutzen kannst, sagt, was ihr fehlt, etwa ein Schlüssel oder eine Anmeldung, und ihr Button startet diesen Schritt.
+Wenn deine gespeicherte Wahl noch nicht antworten kann, sagt das die Zeile oben in der Gruppe, und welches Modell bis dahin antwortet.
+Was ein Modell, das du einschaltest, gesendet bekommt, steht unter [Was deinen Computer verlässt](/de/what-leaves-your-computer/#decision-models-you-turn-on).
 
 ## Wenn ein Kontingent aufgebraucht ist {#when-an-allowance-runs-out}
 

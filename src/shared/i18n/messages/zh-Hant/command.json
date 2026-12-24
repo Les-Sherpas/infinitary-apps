@@ -198,6 +198,8 @@
   "commandPanelNowGroupWords": "排序, 標籤, 順序",
   "commandPanelNowTagFilter": "依標籤篩選任務",
   "commandPanelNowTagFilterWords": "標籤, 分類",
+  "commandPrivateToggle": "顯示或隱藏個人資料",
+  "commandPrivateToggleWords": "隱私, 電子郵件, 位址, 金鑰, 螢幕分享, 直播, 錄影, 隱藏",
   "commandProjectFocusClear": "顯示所有專案",
   "commandProjectFocusClearWords": "篩選, 聚焦, 專案, 清除",
   "commandProjectFocusOpen": "聚焦在一個專案",

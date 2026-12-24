@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "905c92cd17ca63f6"
+    "35e85bba896dfa0b"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -116,13 +116,24 @@ description: 你的大副是谁，它做什么、不做什么，如何与它交�
 Gemini 的实时模型和 Nova Sonic 不会标出你每次发言从哪里开始，因此等你点击的按钮仍要你亲自点击。
 从手机发起的通话中，打开设置、把任务的浏览器交给你或决定机密请求的按钮，要等你在电脑上点击。
 按标题找到的卡片无论在哪里都会来到前面，即使你把它放到了一边，或它显示在某个自动化卡片里。
+用电脑通话时，你可以要求以列表或堆叠方式查看卡片，或打开对话。视图并排显示时，键盘焦点会移到你指定的那一列。
 除了只会说话的 GPT-Live，所有实时语音模型都能这样做。
 
 先在设置 → **智能** → **模型** → **实时语音**中选择一个实时语音模型。
-这里列出你的登录能用到的语音：有 Grok 订阅时是 Grok Voice，有你在这里添加的 Gemini 密钥时是 Gemini 的实时模型，有在 `https://api.openai.com/v1` 使用你的 OpenAI 密钥的[自定义 API](/zh-hans/subscriptions-and-quota/#custom-api)时是 GPT-Live 和 GPT-Realtime，有 Amazon Bedrock 账户时是 Nova Sonic，以及经由 OpenRouter 的 Grok Voice。
+这里列出 Infinitary 能通过其进行通话的每个服务商，不论你是否已经登录：
+
+- **Grok**：Grok Voice，需要 Grok 订阅。Grok API 密钥不包含它。
+- **Google**：Gemini 的实时模型，需要你在这里添加的 Gemini 密钥。它与“决定”使用的 Gemini 密钥分开保存。
+- **OpenAI**：GPT-Live 和 GPT-Realtime，需要在 `https://api.openai.com/v1` 使用你的 OpenAI 密钥的[自定义 API](/zh-hans/subscriptions-and-quota/#custom-api)。Codex 订阅不包含它们。
+- **Amazon Bedrock**：Nova 2.5 Sonic 和 Nova 2 Sonic，需要一个使用 AWS 配置文件的 Amazon Bedrock 登录，且该配置文件所在区域提供 Nova Sonic。
+- **OpenRouter**：经由 OpenRouter 的 Grok Voice，需要 OpenRouter 登录。
+
+每个可选的声音都会说明它在通话中能做什么，以及由谁付费。
+还不能使用的服务商会说明它需要什么、为什么你已有的登录不算数，并提供一个开始这一步的按钮：在智能中登录、添加 Gemini 密钥，或打开已为 OpenAI 填好的自定义 API 表单。
+这一步完成后，它的声音就会出现。
 你第一次选择某个服务商的模型时，会显示发送给它的内容，以及由谁为通话计费。
-之后每次选择都会进行一次简短的测试通话，只有这次通话成功，这个模型才会保留。
-同一处的“**关闭通话**”会清除所选的模型。
+之后每次选择都会进行一次简短的测试通话，只有这次通话成功，这个模型才会保留；如果没有保留，下方那一行会说明原因。
+列表顶部的“**通话已关闭**”会清除所选的模型。
 
 要发起通话，请点击空消息框末端的电话按钮，或按 ⌥⌘C（Linux 和 Windows 上按 Ctrl+Alt+C）。
 通话期间：

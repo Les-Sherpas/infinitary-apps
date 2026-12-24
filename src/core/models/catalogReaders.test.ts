@@ -2,7 +2,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { CLAUDE_CLIENT_MISSING_TEXT } from "@shared/claudeClient";
 import { afterEach, describe, expect, it } from "vitest";
-import { acquireSessionLease, resetStoreLeasesForTest } from "../claude/claudeStoreLease";
+import {
+  acquireSessionLease,
+  resetStoreLeasesForTest,
+  runExclusiveStoreTask,
+} from "../claude/claudeStoreLease";
 import type { QuotaHttp } from "../quota/http";
 import { claudeListReader } from "./clientLists";
 import {
@@ -25,7 +29,9 @@ afterEach(() => resetStoreLeasesForTest());
 describe("the Claude read", () => {
   const claude = { accountId: "acct-claude", providerId: "anthropic-claude" };
 
-  it("reads the client's catalog as one row per model", async () => {
+  // INF-16348's approved plan, part 2: a check names the Claude Code version
+  // whose list it read.
+  it("reads the client's catalog as one row per model, with the version it was asked as", async () => {
     const reader = claudeListReader({
       configDir: () => "/claude-home",
       clientVersion: async () => "2.1.293",
@@ -45,6 +51,7 @@ describe("the Claude read", () => {
         { id: "claude-opus-5-5", name: "Claude Opus 5.5" },
         { id: "claude-opus-4-8", name: "Claude Opus 4.8" },
       ],
+      clientVersion: "2.1.293",
     });
   });
 
@@ -68,6 +75,7 @@ describe("the Claude read", () => {
     expect(await reader(claude)).toEqual({
       status: "ok",
       models: [{ id: "claude-haiku-4-5", name: "Claude Haiku 4.5" }],
+      clientVersion: "2.1.293",
     });
   });
 
@@ -93,20 +101,37 @@ describe("the Claude read", () => {
     expect(await reader(claude)).toMatchObject({ status: "failed", reason: "unrecognised" });
   });
 
-  it("defers, never reads, while a crewmate session holds the store", async () => {
+  // INF-16348's approved plan, part 1: the read runs beside the first mate's
+  // and crewmates' clients, and defers only while a store task rewrites it.
+  it("reads beside a live session, and defers, never reads, while a sign-in rewrites the store", async () => {
     let reads = 0;
-    const release = await acquireSessionLease("/claude-home");
     const reader = claudeListReader({
       configDir: () => "/claude-home",
       clientVersion: async () => "2.1.293",
       read: async () => {
         reads += 1;
-        return [];
+        return [
+          { value: "claude-opus-4-8", resolvedModel: "claude-opus-4-8", displayName: "Opus 4.8" },
+        ];
       },
     });
-    expect(await reader(claude)).toEqual({ status: "deferred" });
-    expect(reads).toBe(0);
+    const release = await acquireSessionLease("/claude-home");
+    expect(await reader(claude)).toEqual({
+      status: "ok",
+      models: [{ id: "claude-opus-4-8", name: "Claude Opus 4.8" }],
+      clientVersion: "2.1.293",
+    });
     release();
+
+    let finish: () => void = () => {};
+    const held = new Promise<void>((resolve) => {
+      finish = resolve;
+    });
+    const signIn = runExclusiveStoreTask("/claude-home", () => held);
+    expect(await reader(claude)).toEqual({ status: "deferred" });
+    expect(reads).toBe(1);
+    finish();
+    await signIn;
   });
 
   it("names a missing client", async () => {

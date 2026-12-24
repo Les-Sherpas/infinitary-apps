@@ -32,9 +32,6 @@
     "core/quota": [
       "src/core/quota/panelAccountLabels.ts: accountsPanelPlace number: String(place + 1)"
     ],
-    "core/terminalStep": [
-      "src/core/terminalStep/terminalSteps.ts: cardRequiredActionTerminalRan exit: String(result.exit)"
-    ],
     "core/update": [
       "src/core/update/macUpdateFailures.ts: updateDownloadRefused status: String(failure.status)",
       "src/core/update/updateDownload.ts: updateDownloadRefused status: String(response.status)"
@@ -784,6 +781,7 @@
           "ar-XB home/crewmate-tab-files",
           "ar-XB home/crewmate-tab-long",
           "ar-XB home/crewmate-tab-pending-send",
+          "ar-XB home/crewmate-tab-scroll-up",
           "ar-XB home/crewmate-tab-streaming",
           "pl home/character-supernova",
           "pl home/character-warp",
@@ -794,6 +792,7 @@
           "pl home/crewmate-tab-files",
           "pl home/crewmate-tab-long",
           "pl home/crewmate-tab-pending-send",
+          "pl home/crewmate-tab-scroll-up",
           "pl home/crewmate-tab-streaming"
         ],
         "issues": [
@@ -1151,7 +1150,6 @@
           "data-crew-scene vertical overflow",
           "data-gate-title vertical overflow",
           "fm-connect-chip-note text: install Claude Code first",
-          "span text: Activity",
           "span text: Amazon Bedrock",
           "span text: Antigravity",
           "span text: Claude",
@@ -1756,7 +1754,6 @@
           "data-gate-title vertical overflow",
           "fm-gate-choice-line horizontal overflow",
           "fm-gate-inner horizontal overflow",
-          "span text: Activity",
           "span vertical overflow"
         ]
       },
@@ -1860,6 +1857,7 @@
           "en-XA home/crewmate-tab-files",
           "en-XA home/crewmate-tab-long",
           "en-XA home/crewmate-tab-pending-send",
+          "en-XA home/crewmate-tab-scroll-up",
           "en-XA home/crewmate-tab-streaming"
         ],
         "issues": [
@@ -1873,7 +1871,6 @@
           "data-gate-title vertical overflow",
           "fm-gate-choice-line horizontal overflow",
           "fm-gate-inner horizontal overflow",
-          "span text: Activity",
           "span vertical overflow"
         ]
       },
@@ -1894,7 +1891,6 @@
           "fm-gate-choice-line horizontal overflow",
           "fm-gate-inner horizontal overflow",
           "span horizontal overflow",
-          "span text: Activity",
           "span text: This computer",
           "span vertical overflow"
         ]
@@ -1915,7 +1911,6 @@
           "data-gate-title vertical overflow",
           "fm-gate-choice-line horizontal overflow",
           "fm-gate-inner horizontal overflow",
-          "span text: Activity",
           "span vertical overflow"
         ]
       },
@@ -1942,7 +1937,6 @@
           "fm-gate-inner horizontal overflow",
           "span horizontal overflow",
           "span horizontal overflow",
-          "span text: Activity",
           "span text: This computer",
           "span vertical overflow"
         ]
@@ -1970,7 +1964,6 @@
           "data-round vertical overflow",
           "fm-gate-choice-line horizontal overflow",
           "fm-gate-inner horizontal overflow",
-          "span text: Activity",
           "span vertical overflow"
         ]
       },
@@ -1999,7 +1992,6 @@
           "data-round vertical overflow",
           "fm-gate-choice-line horizontal overflow",
           "fm-gate-inner horizontal overflow",
-          "span text: Activity",
           "span vertical overflow"
         ]
       },
@@ -2075,7 +2067,6 @@
           "data-pf-count vertical overflow",
           "fm-gate-choice-line horizontal overflow",
           "fm-gate-inner horizontal overflow",
-          "span text: Activity",
           "span vertical overflow"
         ]
       },
@@ -2107,7 +2098,6 @@
           "data-round vertical overflow",
           "fm-gate-choice-line horizontal overflow",
           "fm-gate-inner horizontal overflow",
-          "span text: Activity",
           "span vertical overflow"
         ]
       },
@@ -2281,7 +2271,6 @@
           "data-gate-title vertical overflow",
           "fm-gate-choice-line horizontal overflow",
           "fm-gate-inner horizontal overflow",
-          "span text: Activity",
           "span text: Create your own panel",
           "span text: Tell your first mate what this should show",
           "span vertical overflow",
@@ -2420,6 +2409,7 @@
           "en-XA home/crewmate-tab-files",
           "en-XA home/crewmate-tab-long",
           "en-XA home/crewmate-tab-pending-send",
+          "en-XA home/crewmate-tab-scroll-up",
           "en-XA home/crewmate-tab-streaming",
           "en-XA home/first-launch",
           "en-XA home/language-record",
@@ -2772,26 +2762,10 @@
           "div horizontal overflow",
           "div horizontal overflow",
           "div horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
           "div text: Only this dev checkout: the first mate's seat alone moves to the endpoint below; crewmates route as usual. A packaged build has no such control.",
           "div vertical overflow",
           "div vertical overflow",
           "input placeholder: qwen3:8b"
-        ]
-      },
-      {
-        "platform": "linux",
-        "on": [
-          "en-XA settings/general"
-        ],
-        "issues": [
-          "data-screen-label horizontal overflow",
-          "data-setting horizontal overflow",
-          "data-settings-column horizontal overflow",
-          "div horizontal overflow"
         ]
       }
     ],
@@ -2837,38 +2811,7 @@
           "data-grouped-pill text: Tmux",
           "data-grouped-pill text: VS Code",
           "data-grouped-pill text: Vim",
-          "kbd text: F6",
-          "kbd text: PageDown",
-          "kbd text: PageUp",
-          "kbd text: ⇧F6",
-          "kbd text: ⇧⌘A",
-          "kbd text: ⇧⌘C",
-          "kbd text: ⇧⌘F",
-          "kbd text: ⇧⌘G",
-          "kbd text: ⇧⌘J",
-          "kbd text: ⇧⌘L",
-          "kbd text: ⇧⌘M",
-          "kbd text: ⇧⌘P",
-          "kbd text: ⇧⌘S",
-          "kbd text: ⇧⌘U",
-          "kbd text: ⌃K",
-          "kbd text: ⌃P",
-          "kbd text: ⌃U",
-          "kbd text: ⌃W",
-          "kbd text: ⌃Y",
-          "kbd text: ⌃⇧O",
-          "kbd text: ⌘B",
-          "kbd text: ⌘F",
-          "kbd text: ⌘G",
-          "kbd text: ⌘I",
-          "kbd text: ⌘J",
-          "kbd text: ⌘K",
-          "kbd text: ⌘L",
-          "kbd text: ⌘S",
-          "kbd text: ⌥⇧⌘M",
-          "kbd text: ⌥⌘C",
-          "kbd text: ⌥⌘L",
-          "kbd text: ⌥⌘P"
+          "kbd text: ⌃⇧O"
         ]
       }
     ],
@@ -2901,11 +2844,7 @@
           "span horizontal overflow",
           "span horizontal overflow",
           "span horizontal overflow",
-          "span horizontal overflow",
-          "span text: Activity",
-          "span text: Automation",
-          "span text: Knowledge",
-          "span text: Tasks"
+          "span horizontal overflow"
         ]
       }
     ],
@@ -3005,18 +2944,6 @@
           "span vertical overflow",
           "span vertical overflow"
         ]
-      },
-      {
-        "platform": "linux",
-        "on": [
-          "en-XA settings/runbooks"
-        ],
-        "issues": [
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow"
-        ]
       }
     ],
     "settings/secrets": [
@@ -3046,18 +2973,6 @@
           "en-XA settings/subscriptions"
         ],
         "issues": [
-          "data-intelligence-block horizontal overflow",
-          "data-intelligence-board horizontal overflow",
-          "data-screen-label horizontal overflow",
-          "data-setting horizontal overflow",
-          "data-settings-column horizontal overflow",
-          "data-settings-section horizontal overflow",
-          "data-subscriptions horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
           "fm-connect-chip-note text: API key",
           "fm-connect-chip-note text: install Claude Code first",
           "fm-custom-mono text: https://llm.example.test/v1",

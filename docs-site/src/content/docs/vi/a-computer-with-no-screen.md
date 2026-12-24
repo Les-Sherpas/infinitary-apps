@@ -7,7 +7,7 @@ source:
   "#1-install-infinitary":
     "a8986359157edc55"
   "#2-start-it":
-    "06c78753821318b5"
+    "d6ffbe816713fc8e"
   "#3-let-your-other-computer-in":
     "c72bf6daf023e320"
   "#4-make-a-link":
@@ -19,11 +19,11 @@ source:
   "#if-your-other-computer-already-has-a-first-mate":
     "41015fc5fef7876c"
   "#update-it":
-    "be02f4a860e023fb"
+    "41575f59aa644820"
   "#stop-it":
     "410b23e22dddaa67"
   "#when-something-goes-wrong":
-    "c13851b777e93360"
+    "9db394d22bbb29b6"
 title: Máy tính không có màn hình
 description: Khởi động Infinitary bằng một lệnh trên máy chủ Linux hoặc một máy tính khác không có ai ngồi trước, để thuyền phó của bạn sống ở đó, và điều khiển thuyền phó từ máy Mac, máy tính Linux hoặc PC Windows của bạn.
 ---
@@ -91,7 +91,9 @@ Lệnh này cho biết nơi đọc những gì Infinitary ghi ra.
 sudo loginctl enable-linger <your account>
 ```
 
-Hãy chạy dòng đó nếu nó xuất hiện.
+Sau khi kết nối, bạn cũng có thể tìm thấy lệnh này trong **Cài đặt → Thiết bị** nếu máy tính vẫn cần quyền khởi động trước khi bạn đăng nhập.
+Chọn **Chạy qua SSH** để chạy từ cửa sổ của bạn bằng khóa SSH của chính bạn.
+
 Để kiểm tra Infinitary có đang chạy không, dùng `infinitary status`.
 
 Nếu Infinitary báo cần Xvfb, hãy cài Xvfb bằng phần mềm của hệ thống, rồi chạy lại lệnh.
@@ -160,7 +162,9 @@ Bạn đăng nhập lại vào các gói đăng ký của mình ở đó, và [B
 Cài gói mới theo cùng cách như ở bước 1.
 Infinitary ở đó nhận ra phiên bản mới, dừng lại, và tự khởi động lại trên phiên bản đó.
 
-Để cập nhật gói Ubuntu hoặc Fedora từ máy tính khác của bạn mà không cần mật khẩu, hãy chạy lệnh này một lần tại máy đó:
+Để cho phép cập nhật gói Ubuntu hoặc Fedora mà không cần mật khẩu, chọn **Chạy qua SSH** cạnh lệnh trên hàng cập nhật của máy tính chạy thuyền phó.
+Kiểm tra tài khoản, địa chỉ và lệnh, nhập mật khẩu quản trị viên rồi chọn **Chạy lệnh**.
+Bạn cũng có thể chạy lệnh sau một lần trên máy tính đó:
 
 ```sh
 sudo /opt/infinitary/resources/updater/infinitary-allow-updates on
@@ -179,6 +183,12 @@ Lệnh này dừng Infinitary ở đó và ngăn nó khởi động lại.
 Công việc đã lưu của thuyền phó vẫn ở trên máy tính đó.
 
 ## Khi có trục trặc {#when-something-goes-wrong}
+
+Nếu Bí mật vẫn bị khóa khi thuyền phó khởi động trên Linux, một thẻ sẽ xuất hiện trong mỗi cửa sổ.
+Cho đến khi bạn mở khóa, thủy thủ đoàn không thể dùng các bí mật đã lưu, các tài khoản đã đăng nhập trong Tích hợp hay khóa Google và MCP.
+Với GNOME Keyring, hãy nhập mật khẩu chuỗi khóa trên thẻ, kể cả từ máy tính khác.
+Với KWallet hoặc KeePassXC, hãy mở khóa kho ngay trên máy tính Linux.
+Thẻ biến mất khỏi mọi cửa sổ ngay khi Bí mật mở được.
 
 - **`infinitary link` báo “Infinitary is not running here, as this user.”**
   Khởi động nó như ở bước 2, dưới cùng tài khoản, rồi tạo lại liên kết.

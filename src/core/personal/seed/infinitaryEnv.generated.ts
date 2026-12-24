@@ -90,7 +90,7 @@ declare module "@infinitary/contracts" {
 
   /**
    * Physical-system observations, not task limits or available scheduling capacity.
-   * A panel sees installed memory, the one memory-used figure and Mac pressure.
+   * A panel sees installed memory, the one memory-used figure, Mac pressure and known disks.
    * It does not see the raw counts, so it cannot compute its own RAM used.
    * Unknown never means zero usage. A missing figure is unknown, never zero.
    * Ages come from the home's receiver, not a computer's wall clock.
@@ -102,6 +102,8 @@ declare module "@infinitary/contracts" {
         ageMs: number;
         /** Bytes of installed memory counted as used. Absent means unknown, never zero. */
         memoryUsedBytes?: number;
+        /** The localized startup disk name and working-copy disk names with their byte counts. A missing list or disk means unknown, never zero. */
+        disks?: { name: string; freeBytes: number; totalBytes: number }[];
         observation: {
           status: "sampled";
           epoch: string;
@@ -553,6 +555,13 @@ declare module "@infinitary/contracts" {
     failed: number;
     /** Queued or running. */
     running: number;
+    /**
+     * Of \`running\`, the checks their CI has not started, waiting in its own
+     * queue, and since when the first waited (epoch ms). Absent with none,
+     * and from an older home.
+     */
+    queued?: number;
+    queuedSince?: number;
     failedNames: string[];
   };
 
@@ -1770,8 +1779,8 @@ declare module "@infinitary/contracts" {
    * Keeping a file for the panel's pages to show (docs/personal-panels.md,
    * "Files a panel shows"). \`keep\` copies the file at an absolute path on
    * this computer into the panel's own kept files and answers what to show
-   * it by. It rejects with words saying why for a link, a folder, the app's
-   * own sign-ins or keys, an empty file, a file over 1 GB, a PDF over 256 MB
+   * it by. It rejects with words saying why for a link, a folder, a file in
+   * a place closed to the files command, an empty file, a file over 1 GB, a PDF over 256 MB
    * or a kind the viewer does not show, judged by the file's own bytes,
    * never its name. A panel keeps at most 2 GB: a keep past that lets its
    * oldest files go first. Keeping the same bytes again names them anew and

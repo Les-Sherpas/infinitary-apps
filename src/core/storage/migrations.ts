@@ -40,6 +40,7 @@ import { guardReaderOffers } from "./readerOffersMigration";
 import { moveReleaseWaitsToTags } from "./releaseWaitMigration";
 import { retireKeepOpen } from "./retireKeepOpen";
 import { addReviewGateColumn } from "./reviewGateMigration";
+import { addRunbookRuleColumns } from "./runbookRuleMigration";
 import {
   addHousekeepingIndexes,
   addPluginKind,
@@ -68,6 +69,7 @@ import {
 } from "./taskRecordMigrations";
 import { migrateTaskRecordRetirement } from "./taskRecordProjection";
 import { REPETITION_TABLES } from "./taskRepetitionStore";
+import { addTaskStays } from "./taskStayMigration";
 import { addTaskTimeTotals } from "./taskTimeMigration";
 import { migratePublishedViews } from "./views";
 
@@ -1761,4 +1763,27 @@ export const MIGRATIONS: readonly Migration[] = [
   // older version reads past it. Dropping the column reverses it.
   (db) => addColumn(db, "repos", "forge_account", "TEXT"),
   MERGE_RECEIPTS,
+  // The read a watch's rule was turned on for in Settings (docs/automation.md,
+  // "Watches"), as a hash of its filter: null on every existing rule, so a
+  // watch the first mate saved looks only while its read goes without asking.
+  // `ScheduleStore` is the only writer; no published view reads it. Dropping
+  // the column reverses it.
+  (db) => addColumn(db, "schedules", "event_read_yes", "TEXT"),
+  // Only synthetic presses have no matching offered action. An author can reuse
+  // these ids and labels, so a real offered button must keep its own words.
+  // i18n-exempt: these are the literal labels stored by old versions, independent of today’s catalog.
+  `UPDATE card_observations AS press
+   SET payload_json = json_set(payload_json, '$.labelSaid', json_object('m',
+     CASE json_extract(payload_json, '$.label') WHEN 'Got it' THEN 'cardGotIt' ELSE 'cardAnswerDone' END))
+   WHERE kind = 'action' AND json_valid(payload_json) AND json_extract(payload_json, '$.closes') = 1
+     AND json_extract(payload_json, '$.labelSaid') IS NULL
+     AND (json_extract(payload_json, '$.actionId'), json_extract(payload_json, '$.label'))
+       IN (('note-done', 'Got it'), ('note-done', 'Done'), ('signed-off', 'Done'))
+     AND NOT EXISTS (SELECT 1 FROM card_observations AS offer, json_each(CASE WHEN json_valid(offer.payload_json) THEN offer.payload_json END, '$.actions') AS button
+       WHERE offer.id = press.offer_id AND json_extract(button.value, '$.id') = json_extract(press.payload_json, '$.actionId'))`,
+  // The runbook a rule comes with; its own comment says what and how to undo it.
+  addRunbookRuleColumns,
+  // A task's stay (docs/saved-data-compatibility.md, "A task's stay"): its
+  // own comment says what and how to undo it.
+  addTaskStays,
 ];

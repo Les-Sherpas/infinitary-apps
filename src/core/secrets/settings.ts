@@ -1,7 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
+import type { RestartLock } from "@shared/channels/secrets";
 import { HOME } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
+import { type RecoveryAnswer, type RecoveryAsk, recoveryOperation } from "@shared/recoveryWindow";
 import { secretName as nameOf } from "@shared/secretNames";
 import {
   type PairedCopyAnswer,
@@ -69,13 +71,14 @@ import type { KeyringPassword } from "./custody";
 import { SecretUsesElsewhere } from "./elsewhere";
 import { SecretEnrollments } from "./enrollments";
 import {
+  acceptsWindowAction,
   askingWindow,
   fromAnotherWindow,
-  ONLY_IN_ITS_OWN_WINDOW,
   PAIRED_SECRET_COPY,
   type SecretChangeElsewhere,
   SIGNED_SECRET_REMOVALS,
   SIGNED_SECRET_SETTINGS,
+  SIGNED_SECRET_UPKEEP,
 } from "./fromAWindow";
 import { type HistoryItem, lastUseOf } from "./journal";
 import { allowedKept, withoutKept } from "./keptDecisions";
@@ -232,6 +235,8 @@ export { newReference } from "./references";
 export class SecretsSettings {
   private opening: Promise<Owner> | undefined;
   private owner: Owner | undefined;
+  /** Undefined until the startup read; a lock id survives failed reads until Secrets opens. Null rules out later locks. */
+  private lockedStart: string | null | undefined;
   private readonly offers = new Map<string, Offer>();
   private readonly requesters = new UseRequesters();
   /** Each card choice still running, by its card's group. */
@@ -301,7 +306,8 @@ export class SecretsSettings {
         [...this.offers]
           .filter(([, offer]) => offer.place === "controller" && offer.window === window)
           .map(([pass, { group }]) => ({ group, pass })),
-      spend: (pass) => this.decide(pass, "controller"),
+      spend: (pass, proof) => this.decide(pass, "controller", proof),
+      now: this.now,
       drop: (group) => {
         for (const [id, offer] of this.offers) if (offer.group === group) this.offers.delete(id);
       },
@@ -315,6 +321,7 @@ export class SecretsSettings {
         this.message = line;
       },
       controller: (device) => this.options.controller?.(device) === true,
+      approvingComputer: (device) => this.options.approvingComputer?.(device) === true,
       computerName: (device) => this.options.computerName?.(device),
       homeName: () => this.options.homeName?.(),
       ...(this.options.changedElsewhere ? { changedElsewhere: this.options.changedElsewhere } : {}),
@@ -458,6 +465,17 @@ export class SecretsSettings {
       for (const broker of this.appServices.brokers.values())
         opened.protected.registerBroker(broker);
       this.owner = opened;
+      // Only Linux supplies the password probe, even when its store answers no.
+      if (this.lockedStart === undefined) {
+        this.lockedStart =
+          this.options.keyringPassword && opened.protected.availability === "locked"
+            ? randomUUID()
+            : null;
+      } else if (this.lockedStart && opened.protected.availability === "available") {
+        this.lockedStart = null;
+        // An unlock outside Infinitary sends no Settings change of its own.
+        this.options.changed();
+      }
       const open = (task: string) => this.options.taskOpen?.(task) !== false;
       for (const { task, receipt } of cutOffTasks(opened.protected.cutOff(), open))
         this.options.settled?.(task, receipt, true);
@@ -551,14 +569,25 @@ export class SecretsSettings {
   }
 
   /**
-   * `secretsCrewOff` of the view, from only the two facts it reads. It opens
-   * Secrets as `resumeUses` does, showing no dialog.
+   * A window's startup and reconnect read needs neither the list nor history.
+   * Like `resumeUses`, it opens silently through `ready`, which rereads a locked store.
    */
-  async crewOff(): Promise<boolean> {
+  async windowStatus(): Promise<{ crewOff: boolean; restartLock?: RestartLock }> {
     const owner = await this.ready().catch(() => undefined);
-    if (!owner) return false;
-    const availability = await owner.protected.status().catch(() => "unavailable" as const);
-    return secretsCrewOff({ availability, allows: await secretAllowsWhere(owner.protected) });
+    const availability = (await owner?.protected.status().catch(() => null)) ?? "unavailable";
+    const crewOff = owner
+      ? secretsCrewOff({ availability, allows: await secretAllowsWhere(owner.protected) })
+      : false;
+    if (this.lockedStart && (availability === "locked" || availability === "unavailable")) {
+      const { keyringPassword, homeName } = this.options;
+      const takesPassword = await keyringPasswordHere(keyringPassword, availability, undefined);
+      // Another window may have opened Secrets during the bus read.
+      if (this.lockedStart) {
+        const computer = homeName?.() ?? HOME.the;
+        return { crewOff, restartLock: { id: this.lockedStart, computer, takesPassword } };
+      }
+    }
+    return { crewOff };
   }
 
   async view(): Promise<SecretsView> {
@@ -605,6 +634,7 @@ export class SecretsSettings {
       ...empty,
       availability,
       home: authority?.home ?? null,
+      recoveryAvailable: this.recovery.available(owner.protected),
       entries: metadata.map(
         ({
           ref,
@@ -663,6 +693,7 @@ export class SecretsSettings {
         }),
       ),
       phones: this.enrollments.setups(),
+      ...this.enrollments.setupView(authority?.devices, allows === "here"),
       ...copyView(
         this.options.clipboard,
         allows === "here",
@@ -720,7 +751,13 @@ export class SecretsSettings {
     if (!paired || !askingViewLists(PAIRED_SECRET_COPY)) return { state: "refused" };
     const owner = await this.ready();
     if (!owner) return { state: "unavailable" };
-    const answer = await owner.protected.pairedCopy(paired, input);
+    const answer = await owner.protected.pairedCopy(
+      paired,
+      input,
+      () => this.options.approvingComputer?.(paired) === true,
+    );
+    if (answer.state === "copied")
+      this.options.changedElsewhere?.({ kind: "copy", window: paired });
     if (input.proof) this.options.changed();
     return answer;
   }
@@ -859,7 +896,10 @@ export class SecretsSettings {
     return saved ? { ...view, saved } : view;
   }
 
-  async action(action: SecretAction): Promise<SecretsView> {
+  async action(
+    action: SecretAction,
+    ask?: (paired: string, input: RecoveryAsk) => Promise<RecoveryAnswer>,
+  ): Promise<SecretsView> {
     if (action.kind === "answer") {
       this.questionView();
       if (fromAnotherWindow() && action.proof && !askingViewLists(SIGNED_SECRET_REMOVALS))
@@ -872,18 +912,7 @@ export class SecretsSettings {
       action.kind === "save-rules" ||
       action.kind === "forget-device" ||
       action.kind === "always-off";
-    // A computer that controls this one turns a device's switch while this one cannot confirm you.
-    const setUp =
-      (action.kind === "ask-phone" || action.kind === "cancel-phone") &&
-      !!remote &&
-      this.options.controller?.(remote) === true;
-    if (
-      remote &&
-      ((action.kind === "always-on" &&
-        (!askingViewLists(SIGNED_SECRET_SETTINGS) || !this.options.approvingMac?.(remote))) ||
-        (ONLY_IN_ITS_OWN_WINDOW.has(action.kind) && !setUp) ||
-        (removal && !askingViewLists(SIGNED_SECRET_REMOVALS)))
-    ) {
+    if (remote && !acceptsWindowAction(action.kind, remote, this.options, !!ask)) {
       this.message = this.onlyThere();
       return this.view();
     }
@@ -895,12 +924,32 @@ export class SecretsSettings {
     const owner = await this.ready();
     if (!owner) return this.view();
     if (
-      (setUp && (await owner.protected.canConfirm())) ||
+      (remote &&
+        action.kind === "cancel-phone" &&
+        !this.enrollments.askedBy(action.paired, remote)) ||
+      (remote &&
+        action.kind === "ask-phone" &&
+        !(await this.enrollments.canAsk(owner.protected, remote))) ||
       (remote &&
         removal &&
         !owner.protected.authority()?.devices.some(({ paired }) => paired === remote))
     ) {
       this.message = this.onlyThere();
+      return this.view();
+    }
+    if (remote && recoveryOperation(action.kind)) {
+      if (!ask || !owner.protected.approvers().some((device) => device.paired === remote)) {
+        this.message = this.onlyThere();
+        return this.view();
+      }
+      const window = {
+        paired: remote,
+        active: () => this.options.approvingComputer?.(remote) === true,
+        ask: (input: RecoveryAsk) => ask(remote, input),
+      };
+      if (await this.recovery.fromWindow(owner, action.kind, window))
+        this.options.changedElsewhere?.({ kind: action.kind, window: remote });
+      this.options.changed();
       return this.view();
     }
     switch (action.kind) {
@@ -1050,7 +1099,7 @@ export class SecretsSettings {
         break;
       }
       case "ask-phone":
-        this.enrollments.ask(action.paired);
+        this.enrollments.ask(action.paired, askingViewLists(SIGNED_SECRET_UPKEEP));
         break;
       case "cancel-phone":
         this.enrollments.cancel(action.paired);
@@ -1208,7 +1257,7 @@ export class SecretsSettings {
 
   /** A computer that controls this one confirmed a setup there (`inf:secrets:enroll-confirm`). */
   confirmEnrollment(input: SecretEnrollConfirmInput): Promise<{ saved: boolean }> {
-    return this.enrollments.confirm(input.pass);
+    return this.enrollments.confirm(input.pass, input.proof);
   }
 
   decideRemotely(input: SecretDecisionInput): Promise<SecretDecision> {
@@ -1719,6 +1768,7 @@ export class SecretsSettings {
 
   firstMateAsks() {
     return {
+      restartLocked: () => !!this.lockedStart,
       ask: (input: SecretAskInput) => this.askToKeep(null, input),
       cancel: (id: string) => this.cancelAsk(null, id),
     };

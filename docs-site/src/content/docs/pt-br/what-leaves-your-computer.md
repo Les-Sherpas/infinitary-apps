@@ -31,7 +31,7 @@ source:
   "#calls-with-your-first-mate":
     "7148202abd3cf1c4"
   "#diagnostics-the-one-switch-that-sends-to-us":
-    "d43c69e1be589710"
+    "9862e3f1b1330650"
   "#feedback-you-send":
     "76ea584a5bb6d80a"
   "#a-report-you-send-from-your-phone":
@@ -200,6 +200,7 @@ O Diagnóstico envia eventos de uso anônimos:
 - o app sendo aberto,
 - seu imediato terminando ou falhando uma rodada, com apenas o tipo de falha,
 - até onde chegou a configuração da primeira vez,
+- um cartão que você compartilha com **Criar link**, sem nada do cartão nem do link,
 - e, de um iPhone, iPad ou celular Android que você adicionou, o app sendo aberto, sendo configurado, uma mensagem enviada e um cartão respondido.
 
 Um celular Android também envia o nível de qualidade em que a cena da tripulação se estabilizou: completo, leve ou econômico.

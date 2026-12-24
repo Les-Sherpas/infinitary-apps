@@ -44,6 +44,7 @@ import type { CardAdds } from "./devices/cardAdds";
 import type { Computers } from "./devices/computers";
 import type { DeviceSignIns } from "./devices/deviceSignIns";
 import type { FarBuild } from "./devices/farBuilds";
+import type { HomeDevices } from "./devices/homeDevices";
 import type { NearbyMacs } from "./devices/nearby";
 import type { DevicePairing } from "./devices/pairing";
 import type { RemoteLogin } from "./devices/remoteLogin";
@@ -113,6 +114,7 @@ import type { LeftoverPrograms } from "./tasks/leftoverPrograms";
 import type { TaskProtocol } from "./tasks/taskProtocol";
 import type { TaskService } from "./tasks/taskService";
 import type { TaskTimeline } from "./tasks/taskTimeline";
+import type { HomeAdminSteps } from "./terminalStep/homeAdminSteps";
 import type { UpdateChecker } from "./update/updateChecker";
 import type { ProjectChanges } from "./workspace/projectChanges";
 import type { ProjectContributions } from "./workspace/projectContributions";
@@ -392,6 +394,8 @@ export type CoreServices = {
   computerResources: ComputerResources;
   computerResourceFeed: ComputerResourceFeed;
   loadLine: LoadLine;
+  /** Each computer's System resource scheduler switch (`HomeDevices.scheduler`). */
+  loadScheduler: HomeDevices["scheduler"];
   computerLoads: ComputerLoads;
   automaticPlacement: AutomaticPlacement;
   /** What the standing directions said of each computer, for its Devices row. */
@@ -515,4 +519,5 @@ export type CoreServices = {
   /** Knowledge (docs/knowledge.md); present in every home, absent only in a helper or test. */
   knowledge?: KnowledgeService;
   updateChecker: UpdateChecker;
+  adminSteps: HomeAdminSteps;
 };

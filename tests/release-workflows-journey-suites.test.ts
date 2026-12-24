@@ -821,6 +821,53 @@ describe("the phone check request guard (INF-2576)", () => {
       expect(runGuard(call, { source_commit: "a".repeat(40), device }).status).toBe(0);
   });
 
+  // Fix 1 of INF-16742's phone queue review, the captain's pick "a tmp/ diagnostic phone run names its parts and
+  // device; a full diagnostic sweep must give its task and reason": tmp/ diagnostic runs took 83 of a week's 376 phone
+  // Mac-hours. A task's own branch keeps its affected request, as the test above holds.
+  describe("on a tmp/ diagnostic branch", () => {
+    const diagnostic = {
+      event_name: "workflow_dispatch",
+      ref: "refs/heads/tmp/cards-read-full-screen",
+    };
+    const explained = {
+      task: "INF-16368",
+      reason: "The shared card row changed every part's first screen",
+    };
+
+    it("refuses a request that leaves out its parts or its device without a task and reason", () => {
+      for (const inputs of [
+        { affected: true },
+        { affected: true, device: "iphone" },
+        { parts: "cards-merge" },
+        { parts: "cards-merge join-read", task: explained.task },
+        { affected: true, device: "ipad", reason: explained.reason },
+      ]) {
+        const result = runGuard(diagnostic, inputs);
+        expect(result.status, JSON.stringify(inputs)).not.toBe(0);
+        expect(result.stdout).toContain("A tmp/ diagnostic request names its parts and device");
+        expect(result.summary).toBe("");
+      }
+    });
+
+    it("passes named parts on one device, wait clocks, tools, evidence and an explained sweep", () => {
+      for (const inputs of [
+        { parts: "cards-merge", device: "iphone" },
+        { parts: "cards-merge join-read", device: "ipad" },
+        { waits: true },
+        { tools: true },
+        { evidence_run: "41700000002" },
+        { affected: true, ...explained },
+        { parts: "cards-merge", ...explained },
+      ]) {
+        const result = runGuard(diagnostic, inputs);
+        expect(result.status, `${JSON.stringify(inputs)} ${result.stdout}`).toBe(0);
+      }
+      expect(runGuard(diagnostic, { affected: true, ...explained }).summary).toBe(
+        `Phone request: every_part=false affected=true parts= device=every task=${explained.task} reason=${explained.reason}\n`,
+      );
+    });
+  });
+
   // INF-4071 (the captain's "Only the change's own edits"): a re-run after a pass names that version, which narrows
   // an affected request alone, by its full commit id.
   it("passes an affected request that names its last pass and records it", () => {

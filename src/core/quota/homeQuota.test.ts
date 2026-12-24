@@ -8,7 +8,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { type AccountBackend, statusFromHealth } from "../accounts/accountBackend";
 import { createOwnAccounts } from "../accounts/ownAccounts";
 import { CLAUDE_HAIKU_CATALOG_VERSION, type ClaudeModelRow } from "../claude/claudeModelCatalog";
-import { acquireSessionLease, resetStoreLeasesForTest } from "../claude/claudeStoreLease";
+import { resetStoreLeasesForTest, runExclusiveStoreTask } from "../claude/claudeStoreLease";
 import type { Computer } from "../computers/computers";
 import { absentKeychain } from "../host";
 import { servedStartersFile } from "../models/servedStarters";
@@ -16,7 +16,7 @@ import { ActivityStore } from "../storage/activityStore";
 import { openInMemoryDatabase } from "../storage/db";
 import { limitingResetOf } from "./catalog";
 import { CLAUDE_ASK_INTERVAL_MS } from "./fetchQuota";
-import { quotaContextLine, startHomeQuota } from "./homeQuota";
+import { allowanceLine, allowanceState, quotaContextLine, startHomeQuota } from "./homeQuota";
 
 // No allowance request leaves the test: Claude's usage answers as its
 // recorded shape does, and every other request is refused.
@@ -49,10 +49,24 @@ const ROWS: ClaudeModelRow[] = [
 ];
 
 /**
+ * A sign-in still rewriting the store, which it lets go of when called: since
+ * INF-16348's approved plan, part 1, only a store task defers a list read,
+ * never a session.
+ */
+function holdBySignIn(configDir: string): () => void {
+  let finish: () => void = () => {};
+  const held = new Promise<void>((resolve) => {
+    finish = resolve;
+  });
+  void runExclusiveStoreTask(configDir, () => held);
+  return finish;
+}
+
+/**
  * The home's wiring as the app makes it (src/core/services.ts): a list read
  * that settles rebuilds the catalog and pushes the snapshot again, and a
  * deferred list read is tried again at each allowance read. Two Claude
- * accounts, each with its own store, both held by a session.
+ * accounts, each with its own store, both held by a sign-in.
  */
 async function heldHome(
   options: {
@@ -127,10 +141,7 @@ async function heldHome(
   const releases =
     options.held === false
       ? []
-      : [
-          await acquireSessionLease(join(dir, first.id)),
-          await acquireSessionLease(join(dir, second.id)),
-        ];
+      : [holdBySignIn(join(dir, first.id)), holdBySignIn(join(dir, second.id))];
   const home = startHomeQuota({
     standIns: {},
     db: openInMemoryDatabase(),
@@ -156,7 +167,7 @@ async function settle() {
 // INF-8671 review: a deferred read's settle pushes the snapshot again, so a
 // retry started from the push started itself, and two held stores read in
 // turn froze the core.
-describe("a list read a session's hold deferred", () => {
+describe("a list read a sign-in deferred", () => {
   it("is tried again once per allowance read, never by the push its own settle makes", async () => {
     const home = await heldHome();
     await home.home.quota.refresh("startup");
@@ -359,6 +370,34 @@ it("serves an absolute local reset only for spent accounts with a future reset (
   );
   now.mockReturnValue(READ_AT + 120_000);
   expect(served()).toBe(beforeMidnight);
+});
+
+it("moves the allowance line's state when an account runs out, never when only its room moves (INF-16819)", () => {
+  // Part 3 of INF-16813's plan: the first mate's quota goes again only when this state moves.
+  const at = (percentRemaining: number): QuotaSnapshotView => ({
+    fetchedAt: READ_AT,
+    generatedAt: new Date(READ_AT).toISOString(),
+    providers: [
+      {
+        ...claudeAllowance([
+          { ...SESSION, percentRemaining, resetsAtMs: SESSION_RESET },
+          { ...WEEKLY, percentRemaining: 70, resetsAtMs: WEEKLY_RESET },
+        ]),
+        accountLabel: "Work",
+      },
+    ],
+  });
+  const read = (percent: number) => {
+    const computers = [{ allowance: at(percent), limitRefused: [], readerless: [] }];
+    return { line: allowanceLine(computers, {}), state: allowanceState(computers, {}) };
+  };
+  using _now = vi.spyOn(Date, "now").mockReturnValue(READ_AT);
+  const roomy = read(62);
+  const lower = read(23);
+  const spent = read(0);
+  expect(lower.line).not.toBe(roomy.line);
+  expect(lower.state).toEqual(roomy.state);
+  expect(spent.state).toEqual([{ subject: "claude/Work", out: true, credits: false, held: false }]);
 });
 
 it("serves each model group's room for an account whose every limit names its models (INF-11388 review)", () => {

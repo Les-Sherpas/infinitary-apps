@@ -29,7 +29,7 @@ source:
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
-    "bd61cabcca4cb06f"
+    "7e7f8e3dd18c5cf2"
   "#the-infinitary-command":
     "74fcf724a8802167"
   "#private-sites":
@@ -415,6 +415,7 @@ Một hàng đang mở liệt kê những mục này, được đánh dấu **b�
 - Gmail: **Có thư mới**.
 - Lịch: **Một sự kiện lịch thay đổi**.
 - Máy chủ MCP có hỗ trợ: **Một tài nguyên đã thay đổi**.
+- GitHub, GitLab, Bitbucket, Google và các công cụ chỉ đọc của máy chủ MCP: **Câu trả lời của nó thay đổi**, cho một lần đọc bạn chỉ định, chẳng hạn một đường dẫn GitHub.
 - X: **Có người nhắc đến bạn**, từ bất kỳ ai hoặc từ một tên người dùng X bạn chỉ ra.
 - Slack: **Có người trả lời trong một chuỗi**, trong chuỗi bạn chỉ ra bằng liên kết; **Có tin nhắn được đăng trong một cuộc trò chuyện**, trong cuộc bạn chỉ ra bằng ID hoặc liên kết; và **Có người nhắc đến bạn**, ở bất cứ đâu hoặc trong một cuộc trò chuyện, tin nhắn trực tiếp gửi bạn cũng tính là nhắc đến.
 

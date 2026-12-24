@@ -7,7 +7,7 @@ source:
   "#your-github-gitlab-or-bitbucket-sign-in":
     "bb876d3cdfb6c2ce"
   "#several-accounts-on-one-host":
-    "706bd5f27a5ff0c5"
+    "84ac770fc26786cb"
   "#several-repositories-in-one-project":
     "32a59e372a5d527f"
   "#move-a-repository-to-another-project":
@@ -105,6 +105,8 @@ Ist das Konto eines Projekts abgemeldet oder verliert es den Zugriff, warten sei
 
 Drücke unter **Einstellungen → Integrationen** bei **Commits als**, unter einer Anmeldung in der Gruppe eines Computers, auf **Ändern**, um Namen und E-Mail-Adresse für neue Aufgaben-Commits auf diesem Computer festzulegen.
 Mit **Git-Einstellungen verwenden** behältst du die Voreinstellung.
+Nennt keines von beiden einen Namen, tragen neue Commits die private Commit-Adresse, die GitHub oder GitLab deinem Konto gibt; so werden sie dir zugeordnet, ohne deine E-Mail-Adresse zu zeigen, und **Commits als** zeigt sie an.
+Auf einem GitHub Enterprise Server wird diese Adresse womöglich nicht deinem Konto zugeordnet.
 Deine Anmeldung und frühere Commits bleiben unverändert.
 
 ## Mehrere Repositorys in einem Projekt {#several-repositories-in-one-project}

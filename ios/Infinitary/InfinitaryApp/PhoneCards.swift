@@ -922,6 +922,9 @@ struct PhoneCardPane: View {
     @State var scrollFrame: CGFloat = 0
     /// A scroll that began on the card while the keyboard was up is still moving: dragged, settling, or following the caret.
     @State var bouncesUntilRest = false
+    #if targetEnvironment(simulator)
+    @State var journeyMotion = PhoneCardMotion()
+    #endif
     /// Whether this pane is the shown card at rest, as its body's drawing reads it (`markSeen`).
     @State var atRest = PhoneCardAtRest()
 
@@ -1093,11 +1096,7 @@ struct PhoneCardPane: View {
         // A container identifier can replace the face’s card-frame or card-scroll. Keep the journey marker
         // beside the face, outside its measurements and out of VoiceOver’s focus order.
         .overlay {
-            if shown && host.cardReady && !voiceOver {
-                Color.clear.frame(width: 1, height: 1)
-                    .accessibilityElement().accessibilityIdentifier("frame-drawn")
-                    .allowsHitTesting(false)
-            }
+            if shown && !voiceOver { journeySignals }
         }
         // INF-3106 direction B: a pull down that starts anywhere on the card, its head included, puts the keyboard away.
         .simultaneousGesture(DragGesture(minimumDistance: 16).onEnded { value in
@@ -1138,9 +1137,10 @@ struct PhoneCardPane: View {
         }
         // INF-3460: a body the row kept loaded beside the shown card has drawn already, so a card opened from the count's
         // menu shows drawn and its first drawing never comes to mark it read.
-        .onAppear { connectHost(); readThread(); if let facts = host.facts { showFacts(facts) }; markSeen() }
+        .onAppear { connectHost(); if let facts = host.facts { showFacts(facts) }; markSeen() }
         .onChange(of: host.facts) { _, facts in if let facts { showFacts(facts) } }
-        .onChange(of: session.contact) { _, contact in if contact == "in-reach" { readThread(); markSeen() } }
+        .task(id: card.id) { await session.follow { await readThread() } }
+        .onChange(of: session.contact) { _, contact in if contact == "in-reach" { markSeen() } }
         .onChange(of: phase) { _, phase in if phase == .active { markSeen() } }
         .onChange(of: visible) { _, visible in connectHost(); if visible { markSeen() } }
         // The card's sound stops when the card leaves the front: another card shows, it is answered, or it goes.
@@ -1280,6 +1280,9 @@ struct PhoneCardPane: View {
 
     /// A card's scroller closes the keyboard as a person starts to scroll it, never as the scroller follows the caret.
     func scrolled(_ phase: ScrollPhase) {
+        #if targetEnvironment(simulator)
+        if PhoneCardMotion.enabled { journeyMotion.scrolling = phase != .idle }
+        #endif
         // INF-7482: the pane re-runs its whole body when this changes, 3 to 8 ms at every scroll start and stop, so it
         // is written only when the bounce it holds changes.
         let bounces = Self.bouncesUntilRest(after: phase, keyboardUp: messageContext.keyboardUp, bouncing: bouncesUntilRest)

@@ -476,6 +476,23 @@ export const crewStopViewSchema = z.strictObject({
 });
 export type CrewStopView = z.infer<typeof crewStopViewSchema>;
 
+/**
+ * What only the captain gives (INF-15889's plan, part owner-first): the one
+ * reason the first mate may leave standing work to the captain.
+ */
+export const CAPTAIN_GIVES = ["choice", "consent", "sign-in", "money", "device"] as const;
+export type CaptainGives = (typeof CAPTAIN_GIVES)[number];
+
+/** A captain outcome on standing work: what only the captain gives, and the card asking it. */
+export const captainPartSchema = z.strictObject({
+  gives: z.enum(CAPTAIN_GIVES),
+  card: z.string(),
+});
+export type CaptainPart = z.infer<typeof captainPartSchema>;
+
+/** The timeline ref of a captain outcome's line (`TaskStarts.declareCaptainPart`). */
+export const CAPTAIN_PART_REF = "captain-part";
+
 /** The stop as its saved line holds it. */
 export const crewStopSchema = crewStopViewSchema.extend({
   /** A stop saved before owners were typed has none. */
@@ -644,6 +661,12 @@ const taskViewShape = {
   outcomeSummary: z.string().nullable(),
   /** Reachable shown ready decision on a live task; not durable attention/holds. */
   waitingCardId: z.string().nullable(),
+  /**
+   * Its plan card away for its critique (docs/delivery-rigor.md, "Critiquing
+   * a plan"): off the stack and not the captain's turn, though opening it
+   * brings it forward now (`inf:cards:show`). Absent otherwise.
+   */
+  awayCardId: z.string().optional(),
   /** A saved answer note ready for the captain’s explicit Done, even after reading it. */
   answerNoteId: z.string().optional(),
   answerSince: z.number().optional(),

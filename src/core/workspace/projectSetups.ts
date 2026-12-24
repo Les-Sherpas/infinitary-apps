@@ -342,14 +342,8 @@ export class ProjectSetups {
       throw new Error(BATCH_HOST_REFUSAL);
     if (delivery === "queue-pr" && !this.options.repos.batchesOffered())
       throw new Error(BATCHES_OFF_REFUSAL);
-    const listed = runsHereOnly({ kind: "project", origin: checked.origin })
-      ? []
-      : this.options.devices();
+    const listed = this.options.devices();
     const computers = listed.filter(deviceTakesWork);
-    if (runsOnAsk && !checked.origin)
-      throw new Error(
-        `${checked.name} would be kept on ${HERE.this} only, so its tasks run there. Pass runsOn null.`,
-      );
     const resolved = runsOnAsk ? resolveTakingWork(runsOnAsk, listed) : runsOnAsk;
     const runsOn = resolved === RUNS_ON_THIS_MAC ? null : resolved;
     const item: ProjectSetupBatchItemOffer = {
@@ -924,13 +918,11 @@ function settingRows(
     `<option value="${escapeCardText(device.id)}"${device.id === proposed.runsOn ? " selected" : ""}>${escapeCardText(signInPlace({ ...device, onThisMac: device.onThisMac ?? false }).label)}</option>`;
   const macs = computers.filter((device) => !device.onThisMac);
   const users = computers.filter((device) => device.onThisMac);
-  const runsOn = checked.origin
-    ? row(
-        WORDS.runsOn,
-        `<select name="${fieldName(FIELDS.runsOn)}" aria-label="${WORDS.runsOn}" data-inf-options-only><option value="${AUTOMATIC_COMPUTER}"${proposed.runsOn === AUTOMATIC_COMPUTER ? " selected" : ""}>${AUTOMATIC_WORD}</option><option value="${RUNS_ON_THIS_MAC}"${proposed.runsOn === null ? " selected" : ""}>${HERE.This}</option>${macs.length > 0 ? `<optgroup label="Your ${COMPUTER.many}">${macs.map(option).join("")}</optgroup>` : ""}${users.length > 0 ? `<optgroup label="As another user">${users.map(option).join("")}</optgroup>` : ""}</select>`,
-        false,
-      )
-    : "";
+  const runsOn = row(
+    WORDS.runsOn,
+    `<select name="${fieldName(FIELDS.runsOn)}" aria-label="${WORDS.runsOn}" data-inf-options-only><option value="${AUTOMATIC_COMPUTER}"${proposed.runsOn === AUTOMATIC_COMPUTER ? " selected" : ""}>${AUTOMATIC_WORD}</option><option value="${RUNS_ON_THIS_MAC}"${proposed.runsOn === null ? " selected" : ""}>${HERE.This}</option>${macs.length > 0 ? `<optgroup label="Your ${COMPUTER.many}">${macs.map(option).join("")}</optgroup>` : ""}${users.length > 0 ? `<optgroup label="As another user">${users.map(option).join("")}</optgroup>` : ""}</select>`,
+    false,
+  );
   // The approved sketch's order: where it runs first, then its row's settings.
   return [
     landing,

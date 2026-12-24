@@ -149,7 +149,7 @@ export class WorkflowEvidenceService {
         news: false,
       });
     }
-    return `The app watches run ${runId} every minute for up to 3 hours, and wakes you once on its first failed job and once when it ends. End your turn and wait; never sleep or loop on reads.`;
+    return `The app watches run ${runId} every minute for up to 3 hours, not counting time it waits in its CI's queue behind another run of the project and never past 24 hours, and wakes you once on its first failed job and once when it ends. End your turn and wait; never sleep or loop on reads.`;
   }
 
   private observe(taskId: string, { run, list }: RunReading): string {
@@ -195,7 +195,7 @@ export class WorkflowEvidenceService {
       this.options.tasks.note(taskId, `Started watching ${run.name} (run ${run.id}).`, {
         news: false,
       });
-    return "The app watches this run every minute for up to 3 hours, and wakes you once on its first failed job and once when it ends. A failure you already read sends no early wake. End your turn and wait; never sleep or loop on reads.";
+    return "The app watches this run every minute for up to 3 hours, not counting time it waits in its CI's queue behind another run of the project and never past 24 hours, and wakes you once on its first failed job and once when it ends. A failure you already read sends no early wake. End your turn and wait; never sleep or loop on reads.";
   }
 
   async download(taskId: string, input: DownloadArtifactInput): Promise<string> {

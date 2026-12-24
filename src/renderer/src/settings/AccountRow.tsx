@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { SpendLine } from "../accounts/AccountSpend";
 import { rowSaysMonth } from "../accounts/accountSpendWords";
 import { menuItemForUseOn, type UseOnOffer, UseOnPanel, UseOnTag } from "../accounts/UseOnPanel";
+import { PrivateText } from "../app/PrivateText";
 import type { RowMenuItem } from "../design";
 import { Button, Input, QuotaMicroMeter, RowMenu, StatusDot } from "../design";
 import { useOverflowTitle } from "../design/core/overflowTitle";
@@ -543,7 +544,7 @@ export function AccountRow({
                 <span className="fm-subs-label">
                   <span className="fm-subs-name" data-account-name="">
                     <span className="fm-subs-prov-inline">{providerName} · </span>
-                    {account.label}
+                    <PrivateText text={account.label} />
                   </span>
                   {/* A one-at-a-time provider's account in use shows by its lit stop, in a group. */}
                   {account.pinned && !isOneActiveProvider(account.providerId) && (

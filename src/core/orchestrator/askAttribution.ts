@@ -4,6 +4,17 @@ import type { BoundTool } from "../session/tools";
 import type { AskCapture } from "./askCapture";
 import { type HeldRead, unnamedAuthority } from "./turnSources";
 
+/** Withdrawal must see a named message before even a bad origin can refuse the call. */
+export function callSource(params: unknown) {
+  const { ask_id, origin } = (params ?? {}) as Record<string, unknown>;
+  const ids = Array.isArray(ask_id) ? ask_id : [ask_id];
+  const messages = [
+    ...new Set(ids.filter((id): id is string => typeof id === "string" && id !== "")),
+  ];
+  const namesOrigin = origin !== undefined && origin !== "";
+  return { messages, namesOrigin, omitted: ask_id === undefined && !namesOrigin };
+}
+
 // These actions reach AskCapture.attach, including operation/card filing.
 export const ATTRIBUTING_TOOLS: ReadonlySet<string> = new Set([
   "spawn_crewmate",
@@ -280,19 +291,18 @@ export function withAskAttribution<Tool extends BoundTool>(
         !(list && given.length > 0 && given.every((id) => typeof id === "string" && id !== ""))
       )
         throw new Error("ask_id must name a read message, or be empty for unrelated work.");
-      const declaredIds = list ? [...new Set(given as string[])] : given ? [given as string] : [];
+      const { messages: declaredIds, namesOrigin, omitted } = callSource(params);
       for (const declared of declaredIds) {
         if (witnessed(declared)) continue;
         const refusal = nameRefusal(declared);
         if (refusal) throw new Error(refusal);
       }
       const [first, ...also] = declaredIds;
-      const namesOrigin = named !== undefined && named !== "";
       const answered = typeof named === "string" && named ? capture.readOrigin(named) : undefined;
       if (answered?.origin.kind === "automation" && declaredIds.length > 0)
         throw new Error(BOTH_NAMED);
       // A named origin is the work's source in place of the turn's latest message.
-      const askId = given === undefined && !namesOrigin ? capture.current()?.id : first;
+      const askId = omitted ? capture.current()?.id : first;
       const declares = declaredIds.length > 0;
       if (!namesOrigin) {
         const steers = filing && given === undefined ? unreadSteers() : [];
@@ -313,7 +323,7 @@ export function withAskAttribution<Tool extends BoundTool>(
           undefined,
           declares,
           also,
-          given === undefined,
+          omitted,
         );
       }
       const runs = answered || !filing ? [] : capture.severalRuns();

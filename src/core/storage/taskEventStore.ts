@@ -16,6 +16,9 @@ import { STOP_LINE } from "./taskStopLine";
  * (src/core/tasks/taskFeed.ts authors the feed line from event and record).
  */
 
+/** A typed move of a task's start (`TaskEventStore.startMoves`). */
+export type StartMove = { move: "entered" | "left" | "queued" | "unqueued"; at: number };
+
 export type TaskEventActor = "captain" | "firstmate" | "crewmate" | "supervisor" | "host";
 
 export type TaskEventKind =
@@ -809,6 +812,35 @@ export class TaskEventStore {
     return row ? fromRow(row) : undefined;
   }
 
+  /**
+   * A task's typed moves after `after`, oldest first, from its stop lines
+   * (`latestStopLine`): a started task's move into or out of the backlog,
+   * and a start policy set by a board move, an edit that changed it
+   * (`startPolicyChanged`) or a start (`when-ready`
+   * starts it by itself, `on-request` waits for a Start). The record keeps
+   * only the newest of these, or none, so this is where each is read.
+   */
+  startMoves(taskId: string, after: number): StartMove[] {
+    const rows = prepared(
+      this.db,
+      // The partial index's filter is repeated word for word so SQLite uses it.
+      // i18n-exempt: SQL, never shown to a person
+      `SELECT at, json_extract(data_json, '$.backlog') AS backlog,
+              COALESCE(json_extract(data_json, '$.startPolicy'),
+                       CASE WHEN json_extract(data_json, '$.startPolicyChanged') = 1
+                            THEN json_extract(data_json, '$.changes.startPolicy') END) AS policy
+         FROM task_events ${indexedBy(this.db, "task_events_stop_line")}
+        WHERE task_id = ? AND ${STOP_LINE} AND at > ? ORDER BY at, id`,
+    ).all(taskId, after) as { at: number; backlog: unknown; policy: unknown }[];
+    return rows.flatMap((row): StartMove[] => {
+      if (row.backlog === "entered" || row.backlog === "left")
+        return [{ move: row.backlog, at: row.at }];
+      if (row.policy === "when-ready") return [{ move: "queued", at: row.at }];
+      if (row.policy === "on-request") return [{ move: "unqueued", at: row.at }];
+      return [];
+    });
+  }
+
   /** `latestStopLine` of each of these tasks in one read; a task with none is left out. */
   latestStopLines(taskIds: readonly string[]): Map<string, TaskEvent> {
     if (taskIds.length === 0) return new Map();
@@ -1050,6 +1082,22 @@ export class TaskEventStore {
   /** The tasks run `run` of rule `ruleId` started, as each one's first run note and program parent say (`runTaskIds`). */
   runTaskIds(ruleId: string, run: number, partsInProgramTable: boolean): string[] {
     return runTaskIds(this.db, ruleId, run, partsInProgramTable);
+  }
+
+  /** A task's events of `kind` dated inside [since, until], oldest first, by its kind and time index. */
+  listOfKindBetween(
+    taskId: string,
+    kind: TaskEventKind,
+    since: number,
+    until: number,
+  ): TaskEvent[] {
+    const rows = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `SELECT * FROM task_events ${indexedBy(this.db, "task_events_task_kind_at")}
+       WHERE task_id = ? AND kind = ? AND at >= ? AND at <= ? ORDER BY at, id`,
+    ).all(taskId, kind, since, until) as Row[];
+    return rows.map(fromRow);
   }
 
   firstRunNote(taskId: string): TaskEvent | undefined {

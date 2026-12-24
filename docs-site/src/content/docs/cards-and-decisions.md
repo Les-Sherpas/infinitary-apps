@@ -16,8 +16,10 @@ Among cards of the same kind, those about more urgent tasks come first, then the
 - **Show the next card**: ⇧⌘] (Ctrl+Shift+] on Linux and Windows).
 - **Show the previous card**: ⇧⌘[ (Ctrl+Shift+[ on Linux and Windows).
 
-To find a card directly, open command search with ⌘K (Ctrl+K on Linux and Windows) and type part of its title, project or task key.
+To find a card directly, open command search with ⌘K (Ctrl+K on Linux and Windows) and type a few words from its title, its task's title, its project or its task key; they need not match exactly, so disconnecting finds a card about disconnect.
+Cards holding the most of your words come first, then those holding fewer.
 Select the card under **Cards** and press Enter to bring it forward, even if you put it aside or your project focus holds it back.
+A question inside an automation's card brings that card forward, and a card waiting off the stack says when it comes back.
 Choose **Go to a card** in command search to list all open cards without typing a filter.
 
 A task with a card waiting for you is listed under Waiting on you in Tasks.
@@ -279,8 +281,10 @@ A reply naming a reviewer asks that person for review; it does not mark the draf
 
 A plan card that is ready to approve has a **Critique** button left of its main button.
 Press it to have an independent reviewer read the plan before you approve it: it reads the card, your words and the planner's report, never the planner's conversation, and looks at whether the plan's direction and shape are right.
-Nothing is approved or closed, and the card stays up with a Critique line that says which model is reading it.
-When the critique is done, the line counts its findings by how serious they are, and the planner revises the same card: it changes the plan where it agrees, asks you where only your choice settles it, and folds the findings into the card.
+Nothing is approved or closed.
+The card leaves your stack at once and the next card comes up; its thread and the feed say the critique started, and the planner's row says which model is reading the plan.
+The card comes back once the critique is in and the planner has answered it, or at once if the critique could not run; you can still open it early from its task's row or record, from command search, on a phone, on a call or by asking the first mate, and approve it.
+A Critique line at the end of the card, just above its buttons, says how the critique stands: it counts the findings by how serious they are, and the planner revises the same card: it changes the plan where it agrees, asks you where only your choice settles it, and folds the findings into the card.
 After the plan changes, the button reads **Critique again**.
 Decide automatically and swiping never press it.
 
@@ -317,7 +321,12 @@ A step that needs an administrator, such as rebuilding a Mac's system, shows its
 In Infinitary's window on a computer the step names, **Run in Terminal** opens the command in your own terminal there.
 Your terminal shows the command again and runs it only when you press Return; closing the window runs nothing.
 How it ended comes back to the card's thread with the end of its output, and a step that is done when its command succeeds completes on its own.
-In a window on another computer, or on your phone, the card says where to press **Run in Terminal**.
+When the step names your first mate’s Mac or Linux computer, you can also choose **Run over SSH** in a window on another computer.
+Check the computer, account and command, enter the administrator password if needed, then choose **Run command**.
+Only sudo receives that password, not the command or your first mate.
+The card learns whether the command succeeded, not its output.
+You need an SSH key that signs you in from this computer, and Remote Login on the Mac or an SSH server on Linux.
+On a Windows target, on your phone or without SSH, use **Copy** and run the command yourself.
 If you ran the command yourself, choose **I ran it myself** on the card, in any window or on your phone, and the step completes on your word.
 When a crewmate needs such a step before anything is approved, such as a disk report only an administrator can run, the step's own card comes up at once, and the crewmate's card says it is up now.
 

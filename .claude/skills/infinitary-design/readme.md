@@ -190,10 +190,10 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
   An inline `<script>` (never `src`) may add behavior - draw a `<canvas>` in token colors read from the frame's computed style, toggle a view, raise a declared action with `inf.action`, move a figure - and can load nothing.
   A `<button data-inf-draft="words">` needs no script: the captain's own press puts its one line of words at the start of the message box, caret after them, sending nothing.
   Text the captain takes out of the app as written - a drafted email, a reply to paste, a command - sits whole in one block marked `data-inf-copy`: a `--line-1` / `--radius-m` box on `--bg-1`, with the bridge's own Copy floated into its top-right corner as a `--text-xs` button on `--bg-2` that reads Copied in `--ok` for 1.5 s; a press copies the block's shown text as plain text (`docs/card-authoring.md`, "Text to take out").
-  A figure plays only when a press shows what one still drawing cannot hold - the same thing in two places or more states than panels would fit - and a figure with one value the reader would vary takes one control.
+  A figure moves only when motion shows what one still drawing cannot hold - the same thing in two places or more states than panels would fit - and a figure with one value the reader would vary takes one control.
   Every other figure stays still, including timelines, charts, numbered steps and flows; a cursor or highlight sweeping a drawing that already shows every state adds nothing.
   Previews are exempt: they draw something that does not exist yet.
-  A moving figure moves only on a press or a drag, one pass, its script inside its `<figure>`, so the card stays prose (`components/viz/Viz.prompt.md`, Motion).
+  A moving figure may start on arrival, a press or a drag, and may play once or loop, resting on its resting markup under reduced motion, its script inside its `<figure>`, so the card stays prose (`components/viz/Viz.prompt.md`, Motion); the captain's ask for a card's look, layout, motion or interaction overrides these defaults.
   A card whose script stops answering is replaced by one quiet line in the body (`--fg-3`, `--text-sm`: "This card stopped responding.") with a secondary small "Retry" Button beside it; the card chrome stays.
 
 ## VISUAL FOUNDATIONS
@@ -269,6 +269,9 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
   **Facts shown on rest:** a fact the app shows on rest - a mark's meaning, a reset time, the exact time behind a short age, why a chip cannot be pressed, words cut short - is drawn in the icon button's label, never the native title, for the pointer's rest and the keyboard's focus alike.
   The element that holds it is a Tab stop of its own (words cut short only while cut), and its accessible name or description carries the same words, because the label is hidden from assistive technology (`docs/keyboard.md`, "Facts shown on rest").
   A control that cannot be pressed for a reason is marked off rather than disabled - dimmed, still a Tab stop, its reason on rest and as its description - and a fact that sits inside a control rides that control's focus and description.
+- **Personal details on screen:** an email address, a network address written as numbers or a key never draws in the open while Settings → General → Show personal details is off, so a screen share, recording or stream shows none (`docs/private-details.md`).
+  Draw them as ordinary text and the window's pass covers them with a bar; a new surface that draws outside the DOM's text, such as a canvas, a native list's option or a system notification, hides them itself, with a stand-in (Email 1, Email 2) where two must be told apart (`PrivateText`, `withStandIns`).
+  Names, computer names, user names and folder paths stay drawn, and pictures stay as drawn.
 - **Transparency/blur:** overlays use `--blur-overlay` over `--bg-0` at ~80% opacity — used only for modal-level surfaces.
 - **Data viz:** thin 2–3px bars, mono numerals, semantic pace colors; no chart junk.
 
@@ -345,7 +348,7 @@ The artwork source is `packaging/build/dmg-background.svg`, with literal colors 
 
 ## Index
 - `styles.css` → `tokens/` (colors, typography, spacing, effects, fonts)
-- `components/core/` — Button, IconButton, Input, Switch, GroupedPills, Badge, KeyCap, StatusDot, RowMenu, and CommandSearch, ConsentDialog (the one dialog that asks before something is shared or charged), KeyboardSettings, NextKeysHint (the next keys after a two-key shortcut's first), KeyReminder (an action's key after a mouse click on it), PanelsSettings, ProjectsPicker (which projects a setting applies to), SettingsTabs, TabStrip (a hairline row of tabs over the panel it switches), ProjectFocus (the top bar's project pill), TaskKey, the rule for every task key the app shows, and TaskPriorityMark, the chevron beside it on urgent, high and low work (prompt pages only)
+- `components/core/` — Button, IconButton, Input, Switch, GroupedPills, Badge, KeyCap, StatusDot, RowMenu, and CommandSearch, ConsentDialog (the one dialog that asks before something is shared or charged), KeyboardSettings, NextKeysHint (the next keys after a two-key shortcut's first), KeyReminder (an action's key after a mouse click on it), PanelsSettings, ProjectsPicker (which projects a setting applies to), SettingsTabs, TabStrip (a hairline row of tabs over the panel it switches), ProjectFocus (the top bar's project pill), TaskKey, the rule for every task key the app shows, TaskPriorityMark, the chevron beside it on urgent, high and low work, and SupportedChoices, the rule that a picker lists every supported choice with what it needs (prompt pages only)
 - `components/mate/` — Firstmate (4D character), Crewmate (3D mini), CrewStrip
 - `components/voice/` — VoiceInput (idle ↔ recording states, and the call with the first mate: the Call button, its row and the top bar's chip)
 - `components/cards/` — ResponseCard, CardStack, TaskRecord (the record card's body), TaskCrewmate (a task's Crewmate tab: its crewmate's session as a transcript, and a prompt that steers it), TaskBrowser (a task's own browser on the stage), PanelCard (one of a panel's cards on the stack)

@@ -1,4 +1,4 @@
-import { existsSync, renameSync, statSync } from "node:fs";
+import { statSync } from "node:fs";
 import { speaksChangePresentations, speaksKnowledge, speaksSeed } from "@shared/contractFeatures";
 import { COMPUTER, PLACE_SAID } from "@shared/deviceNames";
 import { type ComputerReach, type ListedDevice, ownPlaceWord } from "@shared/devices";
@@ -55,7 +55,7 @@ import { accountKey, PlacedAccounts, type PlacedAccountsOptions } from "./placed
 import type { CallbackReach } from "./placedCallbacks";
 import { PlacedCloses } from "./placedCloses";
 import { PlacedCopies, type PlacedCopiesOptions, type PlacedCopy } from "./placedCopies";
-import { PlacedLedger } from "./placedLedger";
+import type { PlacedLedger } from "./placedLedger";
 import { PlacedOpens } from "./placedOpens";
 import { deleteOutside, type OutsideReach } from "./placedOutside";
 import type { MoveCheckInput } from "./placedRehearsal";
@@ -65,6 +65,7 @@ import {
   awaitRoster,
   type Device,
   heldSession,
+  ledgerOfStay,
   loadPlaced,
   newDevice,
   nextMark,
@@ -74,6 +75,7 @@ import {
 import type { PlacedWork } from "./placedWork";
 import { RecordCopy } from "./recordCopy";
 import { sendSourceFile } from "./sourceFiles";
+import { rosterRowOfStay, rosterStays, STAY_NUMBERS } from "./stays";
 import type { WorkDevices } from "./workDevices";
 
 /**
@@ -362,6 +364,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
       settleSaid: (placed) => this.settleSaid(placed),
       reopenIfOwed: (placed) => this.reopenIfOwed(placed),
       recount: (placed, first, wholly) => this.recount(placed, first, wholly),
+      numbersStays: (deviceId) => this.listsChange(deviceId, STAY_NUMBERS),
     });
     this.stopContacts = options.devices.onWorkDevice((contact) => this.contact(contact));
     // A record that closes closes its conversation there; one that goes - a start that failed,
@@ -699,17 +702,10 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     return this.copies.retireMoved(machine, taskId, stay);
   }
 
-  forgetExecution(taskId: string): () => void {
-    const placed = this.placed.get(taskId);
+  heldForMove(taskId: string): void {
+    const placed = this.current(taskId);
     if (placed && heldSession(placed))
       throw new Error("The task's conversation there is still held here.");
-    return () => {
-      // Out of memory first: a rename that fails leaves the place on disk, read
-      // back as maybe an earlier conversation's (`earlierPlace`).
-      this.placed.delete(taskId);
-      const dir = crewmatePlacedDir(this.options.paths, taskId);
-      if (existsSync(dir)) renameSync(dir, `${dir}-before-${this.options.now()}`);
-    };
   }
 
   workStatus(taskId: string): Promise<{ dirty: boolean; unlandedCommits: number } | null> {
@@ -757,8 +753,10 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   }
 
   private ledgerOf(taskId: string): PlacedLedger {
-    const dir = crewmatePlacedDir(this.options.paths, taskId);
-    return this.placed.get(taskId)?.ledger ?? new PlacedLedger(dir);
+    return (
+      this.current(taskId)?.ledger ??
+      ledgerOfStay(taskId, this.options.tasks.placement.stayOf(taskId).stay, this.options, this.log)
+    );
   }
 
   servingAccount(session: ModelSession): string | undefined {
@@ -766,7 +764,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   }
 
   accountOf(machine: string, taskId: string): string | undefined {
-    const placed = this.placed.get(taskId);
+    const placed = this.current(taskId);
     const roster = this.devices.get(machine)?.roster;
     const listed = roster?.tasks.get(taskId);
     const accountId =
@@ -778,7 +776,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   }
 
   personalOf(taskId: string): PersonalVersion | undefined {
-    const placed = this.placed.get(taskId);
+    const placed = this.current(taskId);
     return placed ? heldSession(placed)?.personalVersion() : undefined;
   }
 
@@ -814,7 +812,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     if (!this.options.devices.inReach(machine)) return false;
     const roster = this.devices.get(machine)?.roster;
     if (!roster) return false;
-    const placed = this.placed.get(taskId);
+    const placed = this.current(taskId);
     if (placed?.adopting) return false;
     const there = roster.tasks.get(taskId);
     if (!there) return true;
@@ -828,7 +826,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
 
   conversationOpen(machine: string, taskId: string): boolean {
     const roster = this.devices.get(machine)?.roster;
-    if (!roster || this.placed.get(taskId)?.adopting) return true;
+    if (!roster || this.current(taskId)?.adopting) return true;
     const there = roster.tasks.get(taskId);
     return there?.open === true || there?.running !== undefined;
   }
@@ -840,7 +838,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   catchingUpSince(machine: string, taskId: string): number | undefined {
     if (!this.options.devices.inReach(machine) || this.ready(machine, taskId)) return undefined;
     const back = this.devices.get(machine)?.reachedAt ?? this.startedAt;
-    return Math.max(back, this.placed.get(taskId)?.adoptingSince ?? back);
+    return Math.max(back, this.current(taskId)?.adoptingSince ?? back);
   }
 
   refusingSince(machine: string): number | undefined {
@@ -1143,8 +1141,15 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
    * place read from disk, with nothing taken since, says that place is an
    * earlier conversation's (INF-14979). Once an event is taken, a lower count
    * is only an answer older than that event.
+   *
+   * A computer that numbers stays never sends an earlier conversation's
+   * count: each stay counts from its start there, and a place kept here of
+   * an ended stay is set aside when the stay ends (`loadPlaced`), so its
+   * count is never read as an earlier place's. Only a computer without the
+   * change is read so (docs/helper.md, "A task's stay").
    */
   private earlierPlace(placed: Placed, counted: number): boolean {
+    if (this.listsChange(placed.deviceId, STAY_NUMBERS)) return false;
     return placed.placeFrom === "disk" && counted < placed.through;
   }
 
@@ -1161,7 +1166,7 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
 
   /**
    * The place here was an earlier conversation's: it is set aside as a move
-   * sets it aside (`forgetExecution`), and this Mac takes up that computer's
+   * sets it aside (`loadPlaced`), and this Mac takes up that computer's
    * count after `through`, so every later event of the conversation it holds
    * is heard.
    */
@@ -1439,7 +1444,11 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
         await this.options.devices.ask(deviceId, "inf:session:roster", []),
       );
       if (device.contact === contact) device.refusedAt = undefined;
-      return roster;
+      const held = rosterStays(this.options.tasks, roster.tasks, deviceId);
+      return {
+        ...roster,
+        tasks: roster.tasks.map((row) => rosterRowOfStay(row, held.get(row.task))),
+      };
     } catch (caught) {
       if (device.contact === contact && this.options.devices.inReach(deviceId))
         device.refusedAt ??= this.options.now();
@@ -1457,7 +1466,20 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   }
 
   private load(task: string, deviceId: string): Placed {
-    return loadPlaced(this.placed, task, deviceId, this.options, this.log);
+    return loadPlaced(
+      this.placed,
+      task,
+      deviceId,
+      this.options,
+      this.log,
+      this.options.tasks.placement.stayOf(task).stay,
+    );
+  }
+
+  /** The place this Mac holds of the task's current stay, if any (`loadPlaced`). */
+  private current(task: string): Placed | undefined {
+    const placed = this.placed.get(task);
+    return placed?.stay === this.options.tasks.placement.stayOf(task).stay ? placed : undefined;
   }
 
   private devicesWithWork(): Set<string> {

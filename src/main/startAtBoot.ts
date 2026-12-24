@@ -513,9 +513,14 @@ function shellWord(word: string): string {
 
 /** Whether systemd keeps this user's services running with nobody logged in (linger). */
 async function lingering(context: BootContext): Promise<boolean> {
-  if (!context.loginctl) return false;
-  const shown = await context.loginctl(["show-user", context.user, "--property=Linger", "--value"]);
-  return shown.ok && shown.output.trim() === "yes";
+  return (await readLinger(context.loginctl, context.user)) === "yes";
+}
+
+/** An unreadable login manager is not evidence that an administrator needs to change it. */
+export async function readLinger(loginctl: BootContext["loginctl"], user: string) {
+  if (!loginctl) return undefined;
+  const shown = await loginctl(["show-user", user, "--property=Linger", "--value"]);
+  return shown.ok ? shown.output.trim() : undefined;
 }
 
 /** Turns linger on where systemd lets this user do it without an administrator. */

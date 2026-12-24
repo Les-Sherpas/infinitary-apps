@@ -29,6 +29,7 @@ import { withPresentationReads } from "../storage/presentationReads";
 import type { ProjectRecord, ProjectStore } from "../storage/projectStore";
 import type {
   ConcernedTaskEvent,
+  StartMove,
   TaskConcern,
   TaskEvent,
   TaskEventActor,
@@ -87,6 +88,7 @@ import { type TaskCardClick, taskCardClicksSince } from "./taskCardClicks";
 import { TaskDeliveries } from "./taskDeliveries";
 import { recordReference, updateTaskFields } from "./taskFieldEdits";
 import { TaskGraph, TaskGraphRefusal } from "./taskGraph";
+import { liveBlocker } from "./taskHolds";
 import { TaskPlacement } from "./taskPlacement";
 import { TaskStarts } from "./taskStarts";
 import {
@@ -718,6 +720,11 @@ export class TaskService {
     return this.writer.store.countFinishedCrewmates(upTo);
   }
 
+  /** `TaskEventStore.startMoves`: the task's typed backlog and start-policy moves after `after`. */
+  startMoves(id: string, after: number): StartMove[] {
+    return this.writer.events.startMoves(id, after);
+  }
+
   /** These rows, oldest first; an unknown id reads as nothing. */
   getMany(ids: readonly string[]): TaskRecord[] {
     return this.writer.store.getMany(ids);
@@ -735,6 +742,16 @@ export class TaskService {
 
   timeline(id: string): TaskEvent[] {
     return this.writer.events.listFor(id);
+  }
+
+  /** The task's events of `kind` dated inside [since, until], decoding no other. */
+  eventsOfKindBetween(
+    id: string,
+    kind: TaskEvent["kind"],
+    since: number,
+    until: number,
+  ): TaskEvent[] {
+    return this.writer.events.listOfKindBetween(id, kind, since, until);
   }
 
   /** The task's oldest event of `kind` holding an object under `key` (and text under `textKey`), decoding no other. */
@@ -929,11 +946,6 @@ export class TaskService {
     return this.writer.events.listFeed(limit);
   }
 
-  /** A blocker clears its wait only when done; a dropped one can never clear. */
-  static blockerCleared(blocker: Pick<TaskRecord, "status">): boolean {
-    return blocker.status === "done";
-  }
-
   isClosed(record: Pick<TaskRecord, "status">): boolean {
     return TaskService.isClosed(record);
   }
@@ -983,7 +995,7 @@ export class TaskService {
    * reads open rows), so it would strand with no way out.
    */
   static blockerHoldsClose(blocker: Pick<TaskRecord, "status">): boolean {
-    return blocker.status === "open" || blocker.status === "active";
+    return liveBlocker(blocker);
   }
 
   create(input: CreateTaskInput): TaskRecord {

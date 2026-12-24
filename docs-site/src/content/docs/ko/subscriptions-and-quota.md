@@ -19,9 +19,11 @@ source:
   "#choose-which-account-does-what":
     "1a1ef5874691e74d"
   "#new-models":
-    "90a694ffbd954c35"
+    "95d9ac45c6582d55"
   "#crew-speed":
     "5ecb43eed8fed359"
+  "#decision-models":
+    "f0c02abbf290a3f1"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -235,8 +237,11 @@ Infinitary는 시작할 때, 약 4시간마다, 요금제가 바뀐 직후, 그�
 Amazon Bedrock과 사용자 지정 API 연결은 이렇게 확인하지 않아요.
 계정 하나를 바로 확인하려면 그 계정의 **⋯** 메뉴를 열고 **새 모델 확인**을 고르세요.
 사용 한도를 쓰지 않으며, 행에 **방금 확인함** 또는 확인하지 못한 이유가 표시돼요.
+일등항해사나 선원들이 그 계정으로 일하는 중에도 확인해요. 계정의 로그인을 업데이트하는 동안에만 기다렸다가, 그 뒤에 자동으로 다시 확인해요.
 Codex나 Grok 계정이라면 Infinitary가 실행할 수 있는 모델 목록의 날짜도 행에 표시돼요.
 Codex 계정이라면 Infinitary가 어떤 Codex 버전으로 물었는지, 계정이 제공하지만 Infinitary가 아직 실행할 수 없는 모델, 그리고 GPT-5.5처럼 ChatGPT 계정으로는 실행되지 않는 모델도 표시돼요.
+Claude 계정이라면 응답한 Claude Code 버전이 표시돼요.
+어떤 계정이든 모델 보드에 새로 들어온 모델과 그 위치를 알려 주고, 없으면 새 모델이 없다고 알려 줘요.
 
 ## 선원 속도 {#crew-speed}
 
@@ -250,6 +255,14 @@ Codex와 Grok 모델은 비용을 더 들여 선원을 더 빠르게 일하게 �
 
 Grok의 각 응답은 처리한 속도를 알려 주고, 모델 패널에는 지난 하루 동안 Grok가 마지막으로 처리한 속도가 표시돼요.
 고른 속도를 쓸 수 없으면 작업은 같은 모델과 계정에서 **Standard**를 쓰고 그 이유를 활동에 남겨요.
+
+## 결정 모델 {#decision-models}
+
+설정 → **지능** → **모델** → **결정**에서 작업이 어떤 종류의 일인지 같은 Infinitary의 결정 질문에 답할 모델을 골라요.
+여기에는 모든 선택지가 그대로 보여요. 배치한 모델 중 가장 저렴한 **자동**, 배치한 모델에서 고르는 **특정 모델**, 각자 내 키로 쓰는 TypeSafe의 **Jev**와 Google의 **Gemini Decision 1**, 그리고 각각 몇 개를 제공하는지와 함께 **OpenRouter**와 **OpenCode Go**의 결정 모델이에요.
+아직 쓸 수 없는 선택지는 키나 로그인처럼 필요한 것을 알려 주고, 그 버튼으로 그 단계를 시작해요.
+저장한 선택이 아직 답할 수 없으면, 그룹 맨 위 줄이 그 사실과 그때까지 어떤 모델이 답하는지 알려 줘요.
+켠 모델에 무엇이 보내지는지는 [컴퓨터 밖으로 나가는 것](/ko/what-leaves-your-computer/#decision-models-you-turn-on)을 참고하세요.
 
 ## 사용 한도를 다 쓰면 {#when-an-allowance-runs-out}
 

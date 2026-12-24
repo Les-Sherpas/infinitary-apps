@@ -93,6 +93,8 @@ export function buildPrototypeSrcdoc(
     html: cardBodyMarkup(body, marks).html,
     // Its animations wait until the card is shown, as a scripted page's do.
     held: true,
+    // Hidden until the window's look says otherwise (docs/private-details.md).
+    private: true,
   });
 }
 

@@ -17,11 +17,13 @@ source:
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
-    "2c18959d14c9e39d"
+    "5d320561078ec620"
   "#keep-a-computer-awake-while-it-works":
     "b15bd2620c0aef19"
+  "#let-heavy-runs-wait-their-turn":
+    "9871f47ad8555010"
   "#disk-space-on-a-computer-that-runs-work":
-    "4cc1823a0ed39d32"
+    "375441578b5028e3"
   "#move-a-task-to-another-computer":
     "459a5044ad06307a"
   "#files-on-another-computer":
@@ -184,6 +186,9 @@ Luego dale un proyecto.
 En Configuración → **Proyectos**, abre un proyecto y define **Se ejecuta en**: **Automático**, **Esta computadora**, que es la computadora donde vive tu primer oficial, o una de **Tus computadoras**.
 Mientras esa computadora está fuera de alcance, las tareas del proyecto esperan, y nunca se ejecutan en la computadora donde vive tu primer oficial en su lugar.
 
+Un proyecto que vive solo en la computadora donde vive tu primer oficial también puede ejecutarse en tus otras computadoras.
+Infinitary le envía a esa computadora el historial del proyecto, y el trabajo de cada tarea vuelve para fusionarse en la carpeta del proyecto.
+
 Con **Automático**, tus directrices permanentes pueden decir qué computadora toma trabajo, y cuándo, como «usa la MacBook solo de 2 a 8 de la mañana» o «no mientras la estoy usando».
 Automático las contrasta con tu hora local y con si alguien está usando cada computadora, y una tarea espera al horario de una computadora cuando una directriz mantiene el trabajo nuevo fuera de ella por ahora.
 Una computadora con Linux no puede saber si alguien la está usando.
@@ -223,12 +228,21 @@ La fila de cada computadora en Configuración → **Dispositivos** dice qué hac
 Para cambiarlo, díselo a tu primer oficial, por ejemplo "Deja dormir mi MacBook después de las 10 PM" o "Mantén el Mac mini despierto incluso con batería", y guárdalo como directriz.
 Una computadora Linux cuyo escritorio no ofrece una forma de evitar la suspensión, y que no tiene `systemd-inhibit`, no se puede mantener despierta, y su fila lo dice.
 
+## Deja que las ejecuciones pesadas esperen su turno {#let-heavy-runs-wait-their-turn}
+
+Las ejecuciones pesadas de tu tripulación, como instalaciones, compilaciones y conjuntos de pruebas, empiezan de inmediato en cada computadora salvo que actives el **Programador de recursos del sistema** de esa computadora.
+Actívalo en Configuración → **Dispositivos**, en **Mientras trabaja** de la fila de esa computadora, y sus ejecuciones pesadas esperan su turno para que conserve suficientes procesadores y memoria.
+El registro de la tarea muestra entonces una ejecución que espera su turno, y empieza sola en cuanto hay lugar.
+Desactivarlo mientras hay ejecuciones en espera pregunta primero y dice cuántas empiezan de inmediato.
+Las ejecuciones que ya están en marcha siguen en marcha en ambos casos.
+Tras la actualización que lo añadió, una computadora cuya tripulación tenía ejecuciones en espera o en marcha lo mantuvo activado; las demás empiezan con él desactivado.
+
 ## Espacio en disco en un equipo que ejecuta tareas {#disk-space-on-a-computer-that-runs-work}
 
 Actividad avisa una vez si un disco se va a llenar en dos horas o tiene menos de 20 GiB libres, incluso cuando la tripulación no está trabajando.
 Tu primer oficial avisa al tripulante cuya tarea escribe el archivo o te pregunta si la tripulación no puede intervenir.
 Una advertencia no impide que se inicien tareas nuevas.
-Mientras el disco que guarda el trabajo de una tarea tenga menos de 10 GiB libres, su computadora ejecuta una sola ejecución pesada a la vez en ese disco, como una instalación, una compilación o una comprobación, para que un disco pequeño también termine su trabajo; las que ya están en marcha siguen.
+Mientras el disco que guarda el trabajo de una tarea tenga menos de 10 GiB libres, su computadora, si tiene activado el Programador de recursos del sistema, ejecuta una sola ejecución pesada a la vez en ese disco, como una instalación, una compilación o una comprobación, para que un disco pequeño también termine su trabajo; las que ya están en marcha siguen.
 El registro de la tarea muestra una ejecución que espera su turno como en espera de espacio en disco, con el espacio libre, y empieza sola en cuanto termina la ejecución anterior o el disco tiene más.
 Si quedan menos de 10 GiB libres en una Mac, Infinitary puede pausar un programa de una tarea si su archivo sigue creciendo y llenaría el disco en 30 minutos.
 Actividad y el registro de la tarea indican qué programa se pausó. Las demás tareas siguen funcionando, y si el poco espacio libre se mantiene estable, nada se pausa.

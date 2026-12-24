@@ -17,6 +17,7 @@
   "taskBrowserStoppedIdle": "30分間使われず停止しました",
   "taskBrowserStoppedQuit": "Infinitary の終了時に停止しました",
   "taskBrowserStoppedTaskClosed": "タスクの終了とともに停止しました",
+  "taskCaptainPartActivity": "一等航海士がこのタスクの質問をカードであなたに尋ねました。答えられるのはあなただけです。",
   "taskChecksAllowedToFail": "失敗を許容",
   "taskChecksAllowedToFailCount": {
     "plural": "count",
@@ -87,6 +88,11 @@
   },
   "taskChecksUnreadable": "一部のチェックを取得できません：{problem}",
   "taskChecksWaitingForBatch": "一括プルリクエスト待ち",
+  "taskChecksWaitingInQueue": "CI のキューで待機中",
+  "taskChecksWaitingInQueueCount": {
+    "plural": "count",
+    "other": "CI のキューで待機中 {count}件"
+  },
   "taskChecksWaitingToStart": "開始待ち",
   "taskChecksWaitingToStartCount": {
     "plural": "count",
@@ -136,6 +142,7 @@
   "taskMoveCrashHeld": "このタスクのターン中にアプリが予期せず2回停止したため、続け方は一等航海士が選びます。",
   "taskMoveWithFirstmate": "一等航海士が担当しています。",
   "taskNextMoveCrewStopped": "担当の乗組員が {ago} 前に停止し、バックログに移動しました: {why}。待っているもの: {until}。開始されるまで、何もレビューに戻りません。",
+  "taskNextMoveFirstmateSilent": "一等航海士に 2 回伝えましたが、応答がありませんでした。",
   "taskNextMoveReviewStopped": "レビュー {review} が {ago} 前に停止し、バックログに移動しました: {why}。待っているもの: {until}。開始されるまで、何もレビューに戻りません。",
   "taskNoteReworkHeld": "新しいバージョンのチェックが終わるまで、マージカード「{title}」をあなたに戻さずにおきました。",
   "taskNoteSameFiles": "{head} は {reviewed} と同じファイルなので、そこでのレビューと証明がこのバージョンにも適用されます。",
@@ -150,6 +157,8 @@
   "taskPostureChangesRequested": "{who} が変更を要求",
   "taskPostureChangesRequestedUnnamed": "変更が要求されています",
   "taskPostureCrashHeld": "このタスクのターン中にアプリが予期せず2回停止しました",
+  "taskPostureCritique": "{model}で批評を実行中",
+  "taskPostureCritiqueStarting": "批評を開始中",
   "taskPostureMaintainers": "メンテナー待ち",
   "taskPosturePutOffDate": "指定の時刻まで後回し",
   "taskPosturePutOffEvent": "{source} からのイベントまで後回し",

@@ -698,6 +698,7 @@ export class SettingsStore {
       ...labels,
       ...(this.get("card-view") === "list" ? { cardView: "list" as const } : {}),
       ...(this.get("side-by-side-views") === false ? { sideBySideViews: false } : {}),
+      ...(this.get("private-details-shown") === true ? { privateDetailsShown: true } : {}),
       ...(ambient.success
         ? { ambientMusic: ambient.data.on, ambientVolume: ambient.data.volume }
         : {}),
@@ -733,8 +734,9 @@ export class SettingsStore {
    * a task's key or short title are `crew-labels`, kept only while chosen,
    * and the look keeps `showCrewModelNames` false for Off and true for every
    * other choice, which an older build reads (`crewLabelsOf`), as the list view is
-   * `card-view`, and side-by-side views are `side-by-side-views`, kept only
-   * while off. A look saved paused, by this
+   * `card-view`, side-by-side views are `side-by-side-views`, kept only
+   * while off, and personal details drawn in the open are
+   * `private-details-shown`, kept only while on. A look saved paused, by this
    * build's read of the old `ambient-paused` row or by an older view, is
    * saved off and the row removed (`foldAmbientPause`). The person's own
    * styles and color themes are never saved here: they are the one list every
@@ -772,6 +774,7 @@ export class SettingsStore {
       crewLabels: _crewLabels,
       cardView,
       sideBySideViews,
+      privateDetailsShown,
       usageWrapped,
       usageWrappedOpened,
       size: chosenSize,
@@ -808,6 +811,8 @@ export class SettingsStore {
     else this.remove("card-view");
     if (sideBySideViews === false) this.set("side-by-side-views", false);
     else this.remove("side-by-side-views");
+    if (privateDetailsShown) this.set("private-details-shown", true);
+    else this.remove("private-details-shown");
     if (colorTheme === undefined) this.remove("color-theme");
     else this.set("color-theme", { theme: colorTheme, base: look.theme });
     if (language === undefined) this.remove("language");

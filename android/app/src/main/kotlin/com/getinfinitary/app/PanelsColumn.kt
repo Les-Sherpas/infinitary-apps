@@ -1,5 +1,7 @@
 package com.getinfinitary.app
 
+import android.content.Context
+import android.view.View
 import android.view.ViewGroup
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -46,6 +48,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -71,6 +74,7 @@ import java.time.format.DateTimeParseException
 @Composable
 fun PanelsColumn(model: PanelsModel, modifier: Modifier) {
     val scroll = rememberScrollState()
+    PhoneMotion.Scroll(scroll)
     // The column's scroller moves a panel's whole view with the finger, which its page cannot tell: a press it holds
     // does nothing once the column moves.
     LaunchedEffect(scroll) {
@@ -157,27 +161,43 @@ private fun PanelLine(words: String, tag: String, action: String? = null, perfor
 
 /**
  * A panel's page in the view tree, the one WebView its host keeps for this generation. A folded panel's view leaves
- * the tree and comes back the same view, so it leaves its old holder first.
+ * the tree and comes back the same view, so it leaves its old holder first. A page takes focus as a press lifts in it
+ * (`PressWebView`), and a focused view leaving can leave its holding layout placing it after it is gone, as a card's
+ * body did on Home (`MeasuresAgain`); [measuresAgain], on that layout, has it measure again once the view is released.
  */
 @Composable
-fun PanelView(page: PanelPage, tag: String, modifier: Modifier) {
+internal fun PanelView(page: PanelPage, tag: String, modifier: Modifier, measuresAgain: MeasuresAgain? = null) {
     val dark = LocalDark.current
     val colorTheme = LocalColorTheme.current
     val scale = PhoneTextSize.scale(LocalConfiguration.current.fontScale)
+    PanelPageView(
+        page, page.generation, modifier.testTag(tag), measuresAgain,
+        make = { context -> page.makeView(context, dark, colorTheme, scale).also { (it.parent as? ViewGroup)?.removeView(it) } },
+        update = {
+            page.updateTheme(dark, colorTheme)
+            page.updateTextScale(scale)
+        },
+    )
+}
+
+/**
+ * The holder [PanelView] gives a panel's page, a new one for each [page] and [generation]. On a touch screen focus leaves
+ * the page only for what the person presses (`focusLeavesPageOnPress`): a page that holds focus as it mounts again,
+ * stops to Retry or is released as Home's row turns would otherwise have Compose focus the next field it finds, such as
+ * a neighbouring card's reply field or the message box, and open the keyboard with nothing pressed.
+ */
+@Composable
+internal fun PanelPageView(page: Any, generation: Int, modifier: Modifier, measuresAgain: MeasuresAgain?, make: (Context) -> View, update: () -> Unit) {
+    val inputMode = LocalInputModeManager.current
     // A card's page released while its card stayed in the row (another card showed for a moment) comes back as a new page
     // at generation 0: keyed on the generation alone, the old holder would keep the destroyed view and never load the new.
-    key(page, page.generation) {
+    key(page, generation) {
         AndroidView(
-            modifier = modifier.testTag(tag),
-            factory = { context ->
-                page.makeView(context, dark, colorTheme, scale).also { (it.parent as? ViewGroup)?.removeView(it) }
-            },
-            update = {
-                page.updateTheme(dark, colorTheme)
-                page.updateTextScale(scale)
-            },
+            modifier = modifier.focusLeavesPageOnPress(inputMode),
+            factory = make,
+            update = { update() },
             // The page outlives its view: the model closes it when its panel or card goes.
-            onRelease = {},
+            onRelease = { measuresAgain?.now() },
         )
     }
 }
@@ -384,6 +404,7 @@ fun PanelCardPage(model: PanelsModel, entryId: String, shown: Boolean) {
     val page = if (shown) model.cardPage(entryId) else model.cardPages[entryId]
     val shape = RoundedCornerShape(PhoneTheme.cardRadius)
     val shadow = PhoneTheme.cardShadows(dark).firstOrNull()
+    val bodyMeasuresAgain = remember { MeasuresAgain() }
     BoxWithConstraints(Modifier.fillMaxSize().padding(vertical = PhoneTheme.space2)) {
         val room = maxHeight
         Column(
@@ -407,9 +428,12 @@ fun PanelCardPage(model: PanelsModel, entryId: String, shown: Boolean) {
                     Icon(PhoneIcons.minus, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(18.dp))
                 }
             }
+            // A page mounted again (a new version, a renderer Android ended) replaces its view here while the old one may
+            // hold focus, so this column measures again once that view is released (`PanelView`).
             Column(
                 Modifier.fillMaxWidth().then(if (entry.height == "fill") Modifier.weight(1f) else Modifier)
-                    .padding(start = PhoneTheme.space4, end = PhoneTheme.space4, bottom = PhoneTheme.space3),
+                    .padding(start = PhoneTheme.space4, end = PhoneTheme.space4, bottom = PhoneTheme.space3)
+                    .measuresAgain(bodyMeasuresAgain),
             ) {
                 val stand = page?.stand
                 when {
@@ -420,6 +444,7 @@ fun PanelCardPage(model: PanelsModel, entryId: String, shown: Boolean) {
                         page, "panel-card-body-${entry.panel}-${entry.id}",
                         Modifier.fillMaxWidth().then(if (entry.height == "fill") Modifier.weight(1f) else Modifier.height(page.contentHeight.dp))
                             .alpha(if (stand == PanelPage.Stand.Drawn) 1f else 0f),
+                        bodyMeasuresAgain,
                     )
                 }
                 page?.let { PanelFileStrip(it.files, it.computer) }

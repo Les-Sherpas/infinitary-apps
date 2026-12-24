@@ -715,6 +715,11 @@ jobs:
       - name: Keep Windows awake while work runs
         if: ${{ !inputs.tests }}
         run: pnpm exec vitest run src/main/awakeHold.windows.integration.test.ts
+      # Windows cannot flush a read-only directory. Exercise the real file
+      # writer and recovery staging there as well as on POSIX.
+      - name: Save and restore a Secrets backup from an approving computer
+        if: ${{ !inputs.tests }}
+        run: pnpm exec vitest run src/main/view/pairedRecovery.test.ts
       # A pushed branch's check names the Windows-only tests its change
       # reaches (scripts/unit-repeats.ts --windows), each run alone as the
       # steps above run theirs, and every one runs though another failed.

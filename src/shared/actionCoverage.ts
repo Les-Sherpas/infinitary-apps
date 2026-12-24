@@ -49,11 +49,11 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   ],
   "inf:secrets:enroll": [
     "credential",
-    "A phone offers its approval key; nothing changes until the captain confirms on the home, or on a computer that controls it while the home cannot confirm",
+    "A device offers its approval key; only a fresh confirmation on the home or an eligible controlling computer can enroll it",
   ],
   "inf:secrets:enroll-confirm": [
     "credential",
-    "Sets up an approving device once a computer that controls the first mate confirmed the person with its own system confirmation, while the home cannot; asked only by that computer's program, never a page, a phone or a command",
+    "Only the asking computer spends the pass after fresh confirmation; a signature is optional only for first setup or when neither the home nor an enrolled controlling computer can confirm",
   ],
   "inf:secrets:decide": [
     "consent",
@@ -61,7 +61,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   ],
   "inf:secrets:paired-copy": [
     "credential",
-    "The enrolled Mac requests and signs one exact clipboard copy after its own Touch ID; no agent or renderer receives the value",
+    "An enrolled computer signs one exact clipboard copy after Touch ID or Windows Hello; no agent or renderer receives the value",
   ],
   "inf:secrets:keep": [
     "credential",
@@ -114,6 +114,11 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "destructive",
     // i18n-exempt: an inventory reason the channel parity test reads, never shown
     "Stops reporting and forgets the connection's kept headers on the captain's click in Settings",
+  ],
+  "inf:devices:set-scheduler": [
+    "consent",
+    // i18n-exempt: an inventory reason the channel parity test reads, never shown
+    "Turns a computer's System resource scheduler on the captain's click in Settings -> Devices; turning it off while runs wait starts them only on the captain's answer to the question there",
   ],
   "inf:devices:tailscale:logout": [
     "consent",
@@ -241,6 +246,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:devices:home-at-cancel": [
     "consent",
     "The person's own Cancel on the welcome screen's setup on another computer",
+  ],
+  "inf:admin-step:home": [
+    "consent",
+    "Checks a current step for the controlling computer's own program and records the outcome after the person reviewed it; no agent may run it",
   ],
   "inf:home-reset:start": [
     "destructive",
@@ -644,6 +653,10 @@ export const ACTION_FIELD_EXCEPTIONS: Partial<
       "window",
       "The day Wrapped last opened, which the window writes when the person opens it; it only quiets the top bar's December door",
     ],
+    privateDetailsShown: [
+      "consent",
+      "Whether the window draws emails, network addresses and keys in the open is the captain's own privacy choice, switched in Settings -> General, by command search or its key; the first mate never shows them",
+    ],
   },
   "inf:settings:layout:set": {
     moved: [
@@ -703,7 +716,7 @@ export const ACTION_FIELD_EXCEPTIONS: Partial<
     "kind=answer": ["credential", "A pass code the captain types"],
     "kind=copy": [
       "credential",
-      "Copying a secret's value takes the captain's own Touch ID or password, and the value never reaches an agent",
+      "Copying a secret requires confirmation on the computer receiving it, and the value never reaches an agent",
     ],
     "kind=clear-copy": [
       "credential",
@@ -745,6 +758,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
     "credential",
     `Joins the first mate on another ${COMPUTER.one} with the link its person pasted; the link is a credential`,
   ],
+  "inf:admin-step:run": [
+    "credential",
+    "Only the person can give sudo their administrator password for the command they just reviewed",
+  ],
   "inf:devices:join-at": [
     "credential",
     `Asks a ${COMPUTER.one} at an address for a joining link over the person's own SSH, with their password once`,
@@ -760,6 +777,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
   "inf:devices:show-first-mate": [
     "window",
     `Which first mate the window on this ${COMPUTER.one} shows; the first mate's tools do not reach that window`,
+  ],
+  "inf:devices:secret-recovery": [
+    "credential",
+    "Only the approving computer's program signs the selected recovery operation and exchanges its private files",
   ],
   "inf:devices:confirm-move": [
     "credential",

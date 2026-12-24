@@ -17,6 +17,7 @@
   "taskBrowserStoppedIdle": "zastaven po 30 minutách nečinnosti",
   "taskBrowserStoppedQuit": "zastaven při ukončení aplikace Infinitary",
   "taskBrowserStoppedTaskClosed": "zastaven při uzavření úkolu",
+  "taskCaptainPartActivity": "Váš první důstojník vám otázku tohoto úkolu položil na kartě: odpovědět na ni můžete jen vy.",
   "taskChecksAllowedToFail": "smí selhat",
   "taskChecksAllowedToFailCount": {
     "plural": "count",
@@ -126,6 +127,14 @@
   },
   "taskChecksUnreadable": "nelze přečíst všechny kontroly: {problem}",
   "taskChecksWaitingForBatch": "čeká se na dávku",
+  "taskChecksWaitingInQueue": "čeká ve frontě svého CI",
+  "taskChecksWaitingInQueueCount": {
+    "plural": "count",
+    "one": "{count} čeká ve frontě svého CI",
+    "few": "{count} čekají ve frontě svého CI",
+    "many": "{count} čeká ve frontě svého CI",
+    "other": "{count} čeká ve frontě svého CI"
+  },
   "taskChecksWaitingToStart": "čeká na spuštění",
   "taskChecksWaitingToStartCount": {
     "plural": "count",
@@ -184,6 +193,7 @@
   "taskMoveCrashHeld": "Aplikace se během jeho kola dvakrát nečekaně ukončila, takže jak bude pokračovat, rozhodne váš první důstojník.",
   "taskMoveWithFirstmate": "Je u vašeho prvního důstojníka.",
   "taskNextMoveCrewStopped": "Jeho člen posádky ho před {ago} zastavil a přesunul do backlogu: {why}. Čeká na: {until}. Dokud se nespustí, nic se k posouzení nevrátí.",
+  "taskNextMoveFirstmateSilent": "Váš první důstojník o tom dostal dvakrát zprávu a neodpověděl.",
   "taskNextMoveReviewStopped": "Jeho posouzení {review} ho před {ago} zastavilo a přesunulo do backlogu: {why}. Čeká na: {until}. Dokud se nespustí, nic se k posouzení nevrátí.",
   "taskNoteReworkHeld": "Karta ke sloučení „{title}“ se vám zobrazí, až skončí kontroly její nové verze.",
   "taskNoteSameFiles": "Verze {head} má stejné soubory jako {reviewed}, takže ji pokrývá tamní posouzení i důkaz.",
@@ -198,6 +208,8 @@
   "taskPostureChangesRequested": "Změny požaduje {who}",
   "taskPostureChangesRequestedUnnamed": "Požadovány změny",
   "taskPostureCrashHeld": "Aplikace se během jeho kola dvakrát nečekaně ukončila",
+  "taskPostureCritique": "Kritika běží na modelu {model}",
+  "taskPostureCritiqueStarting": "Kritika se spouští",
   "taskPostureMaintainers": "Čeká na správce",
   "taskPosturePutOffDate": "Odloženo do určeného času",
   "taskPosturePutOffEvent": "Odloženo do události ze služby {source}",

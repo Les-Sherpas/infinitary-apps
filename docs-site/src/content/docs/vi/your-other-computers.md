@@ -17,11 +17,13 @@ source:
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
-    "2c18959d14c9e39d"
+    "5d320561078ec620"
   "#keep-a-computer-awake-while-it-works":
     "b15bd2620c0aef19"
+  "#let-heavy-runs-wait-their-turn":
+    "9871f47ad8555010"
   "#disk-space-on-a-computer-that-runs-work":
-    "4cc1823a0ed39d32"
+    "375441578b5028e3"
   "#move-a-task-to-another-computer":
     "459a5044ad06307a"
   "#files-on-another-computer":
@@ -184,6 +186,9 @@ Sau đó giao cho nó một dự án.
 Trong Cài đặt → **Dự án**, mở một dự án và đặt **Chạy trên**: **Tự động**, **Máy tính này**, tức là máy tính nơi thuyền phó của bạn sống, hoặc một trong **Máy tính của bạn**.
 Khi máy tính đó ở ngoài tầm với, các tác vụ của dự án sẽ chờ, và không bao giờ chạy trên máy tính nơi thuyền phó của bạn sống thay thế.
 
+Một dự án chỉ có trên máy tính nơi thuyền phó của bạn sống cũng có thể chạy trên các máy tính khác của bạn.
+Infinitary gửi cho máy tính đó lịch sử của dự án, và công việc của mỗi tác vụ quay về để hợp nhất vào thư mục của dự án.
+
 Với **Tự động**, các chỉ dẫn cố định của bạn có thể nói máy tính nào nhận công việc, và khi nào, chẳng hạn “chỉ dùng MacBook từ 2 đến 8 giờ sáng” hoặc “đừng dùng khi tôi đang dùng nó”.
 Tự động đối chiếu chúng với giờ địa phương của bạn và việc có ai đang dùng từng máy tính hay không, và một tác vụ sẽ chờ đến khung giờ của một máy tính khi một chỉ dẫn tạm thời không cho công việc mới chạy trên máy đó.
 Máy tính Linux không biết được có ai đang dùng nó hay không.
@@ -223,12 +228,21 @@ Hàng của mỗi máy tính trong Cài đặt → **Thiết bị** cho biết n
 Để thay đổi, hãy nói với thuyền phó của bạn, ví dụ "Cho MacBook của tôi ngủ sau 10 giờ tối" hoặc "Giữ Mac mini thức kể cả khi chạy pin", và giữ điều đó làm chỉ dẫn cố định.
 Một máy tính Linux có màn hình nền không cho cách nào để ngăn ngủ và cũng không có `systemd-inhibit` thì không thể được giữ thức, và hàng của nó nói vậy.
 
+## Để các lượt chạy nặng chờ đến lượt {#let-heavy-runs-wait-their-turn}
+
+Các lượt chạy nặng của thủy thủ đoàn, như cài đặt, build và bộ kiểm thử, bắt đầu ngay trên mọi máy tính trừ khi bạn bật **Bộ điều phối tài nguyên hệ thống** của máy đó.
+Bật nó trong Cài đặt → **Thiết bị**, dưới **Khi đang làm việc** trên hàng của máy đó, và các lượt chạy nặng của máy sẽ chờ đến lượt để máy còn đủ bộ xử lý và bộ nhớ.
+Khi đó hồ sơ tác vụ cho thấy lượt chạy đang chờ đến lượt, và nó tự bắt đầu khi có chỗ.
+Tắt nó khi có lượt chạy đang chờ sẽ hỏi trước và cho biết bao nhiêu lượt bắt đầu ngay.
+Các lượt chạy đang diễn ra vẫn tiếp tục trong cả hai trường hợp.
+Sau bản cập nhật bổ sung nó, máy tính nào có thủy thủ đoàn đang có lượt chạy chờ hoặc đang chạy thì vẫn giữ nó bật; các máy còn lại bắt đầu với nó tắt.
+
 ## Dung lượng đĩa trên một máy tính chạy công việc {#disk-space-on-a-computer-that-runs-work}
 
 Hoạt động cảnh báo một lần khi một ổ đĩa đầy nhanh đến mức sẽ hết chỗ trong vòng hai giờ hoặc còn trống dưới 20 GiB, ngay cả khi thủy thủ đoàn đang nghỉ.
 Thuyền phó liên hệ với thủy thủ có tác vụ đang ghi tệp đó, hoặc hỏi bạn khi thủy thủ đoàn không xử lý được.
 Một cảnh báo không ngăn các tác vụ mới bắt đầu.
-Khi đĩa chứa công việc của một tác vụ còn trống dưới 10 GiB, máy tính của nó chỉ chạy một lượt chạy nặng mỗi lần trên đĩa đó, như cài đặt, build hoặc kiểm tra, để đĩa nhỏ vẫn làm xong việc; các lượt đang chạy vẫn tiếp tục.
+Khi đĩa chứa công việc của một tác vụ còn trống dưới 10 GiB, máy tính của nó, nếu đã bật Bộ điều phối tài nguyên hệ thống, chỉ chạy một lượt chạy nặng mỗi lần trên đĩa đó, như cài đặt, build hoặc kiểm tra, để đĩa nhỏ vẫn làm xong việc; các lượt đang chạy vẫn tiếp tục.
 Hồ sơ tác vụ cho thấy lượt chạy đang chờ đến lượt là đang chờ dung lượng đĩa, kèm dung lượng trống, và nó tự bắt đầu khi lượt chạy trước kết thúc hoặc đĩa có thêm chỗ.
 Nếu dung lượng trống xuống dưới 10 GiB trên máy Mac, Infinitary có thể tạm dừng một chương trình của tác vụ có tệp cứ lớn dần và sẽ làm đầy đĩa trong vòng 30 phút.
 Hoạt động và hồ sơ tác vụ cho bạn biết chương trình nào đã tạm dừng. Các tác vụ khác vẫn tiếp tục chạy, và một ổ đĩa sắp đầy nhưng ổn định thì không làm tạm dừng gì cả.

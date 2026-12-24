@@ -13,7 +13,7 @@ source:
   "#free-links":
     "f0e2ca74a5aec849"
   "#sealed-so-we-cannot-read-it":
-    "2d608dd67a1b25da"
+    "e02914792330f886"
 title: 카드를 링크로 공유하기
 description: 카드를 누구에게나 웹 페이지로 보내 읽고, 투표하고, 메모를 남기게 하고, 남긴 내용을 Infinitary에서 보고, 다 되면 링크를 끝내요.
 ---
@@ -94,6 +94,7 @@ iPhone, iPad, Android 휴대폰에서는 카드 위쪽 막대의 **⋯** 메뉴�
 카드는 컴퓨터에서 링크의 일부인 키로 봉인돼요.
 그 키는 `#` 뒤에 있어요.
 브라우저는 그 부분을 절대 보내지 않으므로, 공유 서비스는 열 수 없는 것만 보관해요.
+브라우저가 링크를 처음 열면 그 페이지가 그렇다고 알리고, 공유 서비스는 보는 사람을 한 명으로 세요. 주소도, 링크나 브라우저를 가리키는 것도 담지 않아요.
 [컴퓨터 밖으로 나가는 것](/ko/what-leaves-your-computer/#a-card-you-share-as-a-link)을 보세요.
 
 조직은 `disableCardSharing`으로 공유를 끌 수 있어요.

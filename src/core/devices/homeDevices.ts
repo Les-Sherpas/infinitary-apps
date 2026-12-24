@@ -24,6 +24,7 @@ import type { FmEvent } from "@shared/events";
 import { overridePasses } from "@shared/holds";
 import { saidLine } from "@shared/i18n/said";
 import { PROTOCOL_VERSION } from "@shared/ipc";
+import type { SchedulerAnswer } from "@shared/loadScheduler";
 import {
   inviteKinds,
   NETWORK_KINDS,
@@ -35,6 +36,8 @@ import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import type { ComputerResourcesView } from "@shared/resources";
 import type { SystemPackageKind } from "@shared/workUpdate";
 import { interfacesFromAddresses } from "../connection/addresses";
+import { LOAD_SCHEDULER } from "../connection/cardCompatibility";
+import { listsChange } from "../connection/contractChanges";
 import type { CoreEventSink } from "../events";
 import type { StepRunner } from "../freeze/passSteps";
 import { appLauncher } from "../helper/launcher";
@@ -63,6 +66,8 @@ import type { PlacedSessions } from "../placed/placedSessions";
 import { physicalComputerId } from "../placed/placementFacts";
 import { readProcessPass } from "../placed/processResources";
 import { ResourceSampler } from "../placed/resourceSampler";
+import { SCHEDULER_FILE, SchedulerSwitches } from "../placed/schedulerSwitches";
+import { stayOn } from "../placed/stays";
 import { WorkDevices } from "../placed/workDevices";
 import { hostPlatform, thisDeviceSystem } from "../platform";
 import type { ManagedPolicyOwner } from "../policy/managedPolicy";
@@ -125,6 +130,26 @@ export type HomeDevices = {
    */
   work: WorkDevices;
   loadLine: LoadLine;
+  /**
+   * Each computer's System resource scheduler (docs/heavy-runs.md, "When the
+   * scheduler is off"): null is this computer. `set` is the captain's click,
+   * refused as `waiting` while turning off finds runs waiting and
+   * `startWaiting` is not given.
+   */
+  scheduler: {
+    isOn: (computerId: string | null) => boolean;
+    /**
+     * Whether a task there may have the load command: always where the line is
+     * on, and where it is off only on a computer that reads the switch, since
+     * an older one would keep its line on (`load-scheduler.md`).
+     */
+    grantsLoad: (computerId: string) => boolean;
+    set: (
+      computerId: string | null,
+      on: boolean,
+      startWaiting?: boolean,
+    ) => Promise<SchedulerAnswer>;
+  };
   /** Stops the crew memory watch the line reads on Linux and Windows (`startCrewWatch`); the home calls it as it quits. */
   stopCrewWatch: () => void;
   computerResources: ComputerResources;
@@ -246,7 +271,10 @@ export async function startHomeDevices(options: {
   const networkClosed = () => !someRemoteAllowed(options.policy.current().effective, NETWORK_KINDS);
   const workClosed = () => !remoteAllows("work-computers");
   const packaged = host.app.packaged;
-  const workDevices = new WorkDevices();
+  // Every order about a task names the stay it is about (docs/helper.md, "A task's stay").
+  const workDevices = new WorkDevices({
+    stayFor: (deviceId, task, landing) => stayOn(tasks, task, deviceId, landing),
+  });
   const loadOverridden = (taskId: string): boolean => {
     const delivery = tasks.get(taskId)?.delivery;
     return overridePasses(delivery, "load-line", delivery?.headSha);
@@ -259,8 +287,11 @@ export async function startHomeDevices(options: {
     isolated: standIns.isolatedResources === true,
     crewFile: join(paths.userData, "load", "crew-jobs.json"),
   });
+  // Made once the list of computers is read, which the update rule reads (`SchedulerSwitches`).
+  let schedulerSwitches: SchedulerSwitches | undefined;
   const loadLine = new LoadLine({
     stateFile: join(paths.userData, "load", "holds.json"),
+    scheduler: () => schedulerSwitches?.isOn(null) ?? true,
     crewCeiling: crewWatch.ceiling,
     crew: crewWatch.crew,
     overridden: loadOverridden,
@@ -344,6 +375,15 @@ export async function startHomeDevices(options: {
       due: (computerId) => placesDueOn(tasks, computerId, Date.now()),
       held: (ids) => placesHeld(tasks, ids),
       takes: (computerId) => takesPlaces(workDevices.version(computerId)?.changes),
+    },
+    scheduler: {
+      on: (computerId) =>
+        !schedulerSwitches || schedulerSwitches.undecided(computerId)
+          ? undefined
+          : schedulerSwitches.isOn(computerId),
+      heard: (computerId, holdsRun) => {
+        if (schedulerSwitches?.heard(computerId, holdsRun)) devicesChanged();
+      },
     },
   });
   computerLoads.follow(tasks);
@@ -430,6 +470,16 @@ export async function startHomeDevices(options: {
         kind: device.kind,
       }),
   });
+  schedulerSwitches = await SchedulerSwitches.open({
+    path: join(paths.userData, "load", SCHEDULER_FILE),
+    homeBusy: () => loadLine.holdsRun(),
+    computers: () =>
+      devices
+        .list()
+        .filter((device) => deviceRunsWork(device.kind))
+        .map((device) => device.id),
+  });
+  const switches = schedulerSwitches;
   // Turns alone until the crew is attached, which adds its background work.
   let crewWork: () => (string | null)[] = () => tasks.workingDevices();
   const computerResourceFeed = new ComputerResourceFeed({
@@ -827,6 +877,32 @@ export async function startHomeDevices(options: {
   return {
     work: workDevices,
     loadLine,
+    scheduler: {
+      isOn: (computerId) => switches.isOn(computerId),
+      grantsLoad: (computerId) =>
+        switches.grantsLoad(
+          computerId,
+          listsChange(workDevices.version(computerId)?.changes, LOAD_SCHEDULER),
+        ),
+      set: async (computerId, on, startWaiting) => {
+        if (
+          computerId !== null &&
+          !devices.list().some((device) => device.id === computerId && deviceRunsWork(device.kind))
+        )
+          return { ok: false, refused: "unknown" };
+        if (!switches.canTurn()) return { ok: false, refused: "unreadable" };
+        if (!on && !startWaiting && switches.isOn(computerId)) {
+          const waiting = computerLoads.runsWaiting(computerId);
+          if (waiting > 0) return { ok: false, refused: "waiting", waiting };
+        }
+        await switches.set(computerId, on);
+        // Each waiting run's held claim hears its start from this pass, or from the order's answer there.
+        if (computerId === null) loadLine.reconsider();
+        else void computerLoads.refresh(computerId, true);
+        devicesChanged();
+        return { ok: true };
+      },
+    },
     stopCrewWatch: crewWatch.stop,
     computerResources,
     computerLoads,
@@ -870,6 +946,7 @@ export async function startHomeDevices(options: {
         repos,
         stopTasks: (deviceId) => supervisor.sessions.stopTasksOn(deviceId),
         ...(awake ? { awake: (deviceId: string) => awake.line(deviceId) } : {}),
+        scheduler: (deviceId: string) => switches.isOn(deviceId),
         runsOnMoved: (taskId) => supervisor.placement.runsOnChanged(taskId),
         bringHome: (deviceId) => placed.bringHome(deviceId),
         // Carry its tasks on (docs/devices.md, "Joined again"): the captain's

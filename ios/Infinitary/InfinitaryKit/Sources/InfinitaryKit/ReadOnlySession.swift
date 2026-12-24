@@ -50,6 +50,13 @@ import Observation
     public var projectPills: PhoneProjectFocus.Pills { homeReadings.projectPills }
     /// Whether the bar offers Filter, apart from the pills' counts, which change far more often.
     public var projectFilterShown: Bool { homeReadings.projectFilterShown }
+    /// What the widget shows of this computer (`PhoneGlance.of`), stamped with no time or colors; nil before the board
+    /// is read. It changes only when the record would, so its reader draws again only then, not at every board push.
+    public var glance: PhoneGlance? {
+        guard var glance = homeReadings.glance else { return nil }
+        glance.computer = .init(pin: mac.pin, name: mac.name)
+        return glance
+    }
     public private(set) var lastTurn: PhoneLastTurn? {
         didSet { call.turned(from: oldValue, to: lastTurn) }
     }
@@ -220,6 +227,7 @@ import Observation
     public private(set) var contact = "reaching" {
         didSet {
             if contact == "in-reach" || contact == "removed" { homeLost = false }
+            if contact != "in-reach" { followers.lost() }
             if contact != oldValue { settleReach(); noteHomeContact(was: oldValue) }
             if contact == "in-reach" && oldValue != "in-reach" { sendOwedSightings() }
         }
@@ -369,7 +377,7 @@ import Observation
     @ObservationIgnored private var sequence = 0
     @ObservationIgnored private var nextID = 0
     @ObservationIgnored private var pending: [Int: String] = [:]
-    @ObservationIgnored private var dirty = Set<String>()
+    @ObservationIgnored private var order = ReadOrder()
     /// INF-14706: board deltas the board held could not take while a board read was out. The read answers with the
     /// board as the computer read it, and they fold onto it there (`resyncBoard`).
     @ObservationIgnored private var boardDeltasWaiting: [PhoneBoardDelta] = []
@@ -391,6 +399,12 @@ import Observation
     @ObservationIgnored var primed = false
     @ObservationIgnored private var missed = false
     /// How many times contact became in-reach, and the card reads waiting for the next time.
+    @ObservationIgnored private let followers = FollowReads()
+
+    public func follow(poll: Duration? = nil, read: @escaping @MainActor () async -> Void) async {
+        await followers.follow(poll: poll, read: read)
+    }
+
     @ObservationIgnored private var reaches = 0
     /// When the computer was last heard, on the clock the deadlines use.
     @ObservationIgnored private var heard: ContinuousClock.Instant?
@@ -447,6 +461,14 @@ import Observation
     }
 
     private func invoke(_ channel: String, changes: Bool, args: [Any], waits: Bool = true) async throws -> Data {
+        if !changes, let round = FollowReads.round, round.owner === followers {
+            let key = try JSONSerialization.data(withJSONObject: [channel, args], options: .sortedKeys)
+            return try await followers.ask(round, key: key) { try await self.sendCall(channel, changes: false, args: args, waits: waits) }
+        }
+        return try await sendCall(channel, changes: changes, args: args, waits: waits)
+    }
+
+    private func sendCall(_ channel: String, changes: Bool, args: [Any], waits: Bool) async throws -> Data {
         guard !Task.isCancelled, contact == "in-reach", let socket, !removed else { throw PhoneError.unavailable }
         if changes, let reason = changeRefusal, !(messagesWhileReading && Self.plainWords(channel, args)),
            !(homeUpdates && Self.homeUpdateAsk(channel, args)) {
@@ -723,7 +745,12 @@ import Observation
         if !show && ledger.intents.isEmpty { return }
         let before = ledger.intents.map(\.id)
         // A push the welcome replays can predate a change whose result was lost, so it settles only what it holds.
-        let contradicted = ledger.saw(snapshot, welcome: replayed ? Int.min : welcomes)
+        var settled = ledger
+        let contradicted = settled.saw(snapshot, welcome: replayed ? Int.min : welcomes)
+        // A write of the ledger tells every reader, even one that changes nothing, and Home's root reads it
+        // (`messageSending`), so a snapshot that settles nothing leaves it unwritten: written, every board push drew
+        // all of Home again (docs/ios.md, "Smooth while the crew works"). Settling only ever takes intents out.
+        if settled.intents.count != ledger.intents.count { ledger = settled }
         for intent in contradicted {
             restorers.removeValue(forKey: intent.id)?()
             say(PhoneError.unconfirmed.localizedDescription, at: intent)
@@ -1089,7 +1116,7 @@ import Observation
         var attempt = 0
         while alive(current) {
             failCalls()
-            pending.removeAll(); waitingSince.removeAll(); dirty.removeAll(); ready.removeAll(); boardDeltasWaiting = []; boardAwaitsRead = false
+            pending.removeAll(); waitingSince.removeAll(); order = ReadOrder(); ready.removeAll(); boardDeltasWaiting = []; boardAwaitsRead = false
             catchingUp = nil
             access = "read"; firstmateBusy = false; firstmateObserved = false; firstmateFolding = false
             // Out of reach stays while later rounds try again on their own; a reopen says it is reaching.
@@ -1144,7 +1171,7 @@ import Observation
                         PhoneContract.crewGrouping, PhoneContract.crewGroupingNone, PhoneContract.automationSeveralTimes, PhoneContract.sentPictures,
                         PhoneContract.sentFiles, PhoneContract.planStepsInBody, PhoneContract.projectFileRules,
                         PhoneContract.integrationUseOn,
-                        PhoneContract.pastCardFiles, PhoneContract.crewmateTranscriptTails,
+                        PhoneContract.cardLabelFacts, PhoneContract.pastCardFiles, PhoneContract.crewmateTranscriptTails,
                         PhoneContract.homeMoveReachPhone,
                         PhoneContract.liveVoiceSources, PhoneContract.callVoiceMoves, PhoneContract.callVoiceHeldPresses]]
         if let epoch { hello["cursor"] = ["epoch": epoch, "seq": sequence] }
@@ -1517,9 +1544,10 @@ import Observation
                 let answer = try decoded.board(), waiting = boardDeltasWaiting
                 boardDeltasWaiting = []
                 // A gap the waiting deltas leave on the answer reads the board again.
-                if let next = answer.applying(run: waiting) { syncedBoard = next } else { syncedBoard = answer; dirty.insert(channel) }
+                if let next = answer.applying(run: waiting) { syncedBoard = next; order.folded(channel) }
+                else { syncedBoard = answer; order.gap(channel) }
                 // A gap the answer leaves keeps the catch-up's board for the read again.
-                if boardAwaitsRead { boardAwaitsRead = dirty.contains(channel) }
+                if boardAwaitsRead { boardAwaitsRead = order.owes(channel) }
                 saw(.board(syncedBoard!)); workRevision += 1
             case PhoneRequest.conversationState.rawValue: firstmateBusy = try decoded.conversation().busy; firstmateObserved = true
             case PhoneRequest.computers.rawValue: computers = try decoded.computers()
@@ -1528,7 +1556,7 @@ import Observation
             default: break
             }
             markReady(channel)
-            if dirty.remove(channel) != nil { try await refresh(channel, on: socket) }
+            if order.finish(channel) { try await refresh(channel, on: socket) }
         case "live":
             if frame["channel"] as? String == PhoneContract.callLive, let payload = frame["payload"],
                let value = try? PhoneJSON.read(payload), let (id, live) = PhoneCallLive.read(value) {
@@ -1566,6 +1594,7 @@ import Observation
     }
 
     private func supersede(_ channel: String) {
+        _ = order.finish(channel)
         if let id = pending.first(where: { $0.value == channel })?.key {
             pending.removeValue(forKey: id); waitingSince.removeValue(forKey: id)
         }
@@ -1584,7 +1613,7 @@ import Observation
         if reached { reachRoute() }
         contact = "in-reach"
         if missed { missed = false; returns += 1 }
-        if reached { reaches += 1; onSecretsChanged?(); wakeReachWaiters(); handUsage(); giveAddress(); onReached?(); readDrafts(); readCrewGrouping()
+        if reached { reaches += 1; followers.welcome(); onSecretsChanged?(); wakeReachWaiters(); handUsage(); giveAddress(); onReached?(); readDrafts(); readCrewGrouping()
             if resyncOnReach { resyncOnReach = false; onPanelResync?(); for page in readPages.values { page.resync() } }
             conversationReadable = true; readStrip()
             if let id = openOnReach { openOnReach = nil; openCard(id) }
@@ -1652,7 +1681,7 @@ import Observation
     }
 
     private func refresh(_ channel: String, on socket: any PhoneSocket) async throws {
-        if pending.values.contains(channel) { dirty.insert(channel); return }
+        if pending.values.contains(channel) { order.invalidate(channel); return }
         nextID += 1; pending[nextID] = channel; waitingSince[nextID] = Date()
         // INF-3764: the board leaves out its closed rows until Tasks shows them.
         let lesser = channel == PhoneRequest.board.rawValue && homeLeavesClosed && !closedRowsWanted

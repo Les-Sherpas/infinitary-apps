@@ -14,7 +14,12 @@ import {
   unservedToolTokens,
 } from "../axi/appToolSwitch";
 import { appTool, withAppToolWords } from "../axi/appToolWords";
-import { CREW_COMMAND_TOOL, type HeldCommands, heldCommandTool } from "../axi/crewCommandTool";
+import {
+  CREW_COMMAND_TOOL,
+  type HeldCommands,
+  heldCommandTool,
+  READER_RECORD_REFUSALS,
+} from "../axi/crewCommandTool";
 import { APP_COMMAND_TOOL_NAME } from "../axi/names";
 import { type AppPaths, crewmateSessionsDir } from "../paths";
 import { crewmateToolsFor } from "../pi/crewmateTaskTools";
@@ -169,6 +174,12 @@ export type CrewmateSpec = CrewmateToolDelegate & {
   appHome?: HeldCommands["home"];
   /** This computer supports the declared heavy-run command. */
   load?: boolean;
+  /**
+   * Its computer's System resource scheduler is off: the load command stays
+   * for cancel, but it reads no words on declaring a run (docs/heavy-runs.md,
+   * "When the scheduler is off").
+   */
+  schedulerOff?: boolean;
   /** Its shell has `infinitary-stops-axi`, here or on the computer it runs on (docs/leftover-programs.md). */
   stops?: boolean;
   /** A local protected owner granted the closed Secrets command; not secret authority. */
@@ -555,6 +566,7 @@ function servedCrewmateSpec(
             files: !spec.fenced,
             shell: !spec.fenced,
             ...(spec.appHome && !spec.fenced ? { home: spec.appHome } : {}),
+            ...(spec.fenced ? { refused: READER_RECORD_REFUSALS } : {}),
           },
           spec.cwd,
         )
@@ -589,7 +601,7 @@ function servedCrewmateSpec(
       // Its integrations' command rides the same channel, here or there.
       spec.integrations !== undefined &&
         (spec.shell !== undefined || spec.machineId !== LOCAL_MACHINE_ID),
-      spec.load,
+      spec.load ? (spec.schedulerOff ? "off" : true) : undefined,
       spec.runbookText,
       // Secrets uses run here, or there when the home decides them for that
       // computer (docs/secrets.md, "On a computer that runs work"); a computer

@@ -102,6 +102,16 @@ export class ComputerLoads {
         /** Whether that computer lists `load-moved-places`; one that does not gets none. */
         takes: (computerId: string) => boolean;
       };
+      /**
+       * Each computer's System resource scheduler switch (`SchedulerSwitches`):
+       * `on` is what its order carries, undefined while its first answer has
+       * not decided it (the update rule), which an order then leaves out so its
+       * line stays on; `heard` hands each kept answer's runs to that rule.
+       */
+      scheduler?: {
+        on: (computerId: string) => boolean | undefined;
+        heard: (computerId: string, holdsRun: boolean) => void;
+      };
     },
   ) {
     this.unsubscribe = options.work.onWorkDevice(({ deviceId }) => {
@@ -170,7 +180,9 @@ export class ComputerLoads {
       jobId: `load:${computer.id ?? "home"}:${run.id}`,
       // i18n-exempt: A description for the model, not a shell command.
       command: `heavy run on ${computer.label}`,
-      startedAt: now - run.ageMs,
+      // A run admitted after waiting counts from its admission: its bound
+      // means it held the line that long, never that it waited (`LineWait`).
+      startedAt: now - (run.state === "running" ? (run.runningMs ?? run.ageMs) : run.ageMs),
       lineState: run.state,
     };
   }
@@ -224,6 +236,13 @@ export class ComputerLoads {
     return false;
   }
 
+  /** How many runs wait in a computer's line as last read, null for this one's own. */
+  runsWaiting(computerId: string | null): number {
+    const snapshot =
+      computerId === null ? this.options.local.snapshot() : this.held.get(computerId)?.snapshot;
+    return snapshot?.runs.filter((run) => run.state === "waiting").length ?? 0;
+  }
+
   supports(computerId: string): boolean {
     return this.options.work.takesCurrentWork(computerId);
   }
@@ -259,6 +278,7 @@ export class ComputerLoads {
       const priorities = this.prioritiesFor(computerId);
       this.sentPriorities.set(computerId, priorities);
       const places = this.placesFor(computerId);
+      const scheduler = this.options.scheduler?.on(computerId);
       const request = work.ask(computerId, LOAD_ORDER, [
         {
           overrides: this.options.overrides(computerId),
@@ -267,6 +287,7 @@ export class ComputerLoads {
           ...(priorities.size > 0 ? { priorities: Object.fromEntries(priorities) } : {}),
           ...(this.options.ended ? { endedKept: this.endedKept.get(computerId) ?? [] } : {}),
           ...(places ? { places } : {}),
+          ...(scheduler === undefined ? {} : { scheduler }),
         },
       ]);
       this.asking.set(computerId, request);
@@ -319,6 +340,9 @@ export class ComputerLoads {
     if (order < (this.kept.get(computerId) ?? 0)) return true;
     const snapshot = loadSnapshotSchema.parse(raw);
     this.kept.set(computerId, order);
+    // `holds` is the order's answer's alone, as `ended` and `placed` are.
+    const holds = (raw as { holds?: unknown } | null)?.holds === true;
+    this.options.scheduler?.heard(computerId, snapshot.runs.length > 0 || holds);
     this.keepEnded(computerId, raw);
     this.keepPlaced(raw);
     const waiters = this.waiting.get(computerId) ?? [];

@@ -420,8 +420,10 @@ The switch lists `alpha` and `stable`; releases of either channel also update th
 - **A run that publishes nothing fails.**
   Every job after the phone check names the results of the jobs it needs in its own condition, with `!cancelled()` or `always()`.
   A condition without a status function is read as `success()`, which needs every job above it, at any depth, to have passed, so the Play job every alpha skips would skip the Linux packages, the Windows installer, the desktop checks and the signed installer check, and with them the upload and the publication, with nothing failed (`tests/release-workflows-alpha-cut.test.ts` reads the whole workflow this way).
-  The last job, `<trigger> · Fail a release that skipped its publication`, starts when the gate did not skip the run, nobody cancelled it, no job before the publication failed and the publication did not pass, and fails naming the publication's result, so such a run shows as a failed release rather than a green one with no release.
-  The watch ends once a reading lists that job, as it does for the upload, and never stops the cut for it, since it starts only after the publication ended.
+  The last job, `<trigger> · Fail a release that skipped its publication`, starts when the gate did not skip the run, nobody cancelled it, no job failed and the publication did not pass, and fails naming the publication's result, so such a run shows as a failed release rather than a green one with no release.
+  It needs every other job of the run, the watch included, and reads their results itself rather than through `failure()`: in the alpha cut of main run 249 a Linux package check failed and the watch stopped the cut, yet `failure()` read false and the last job ran, saying no job failed.
+  A cut the watch stopped therefore never starts it, since the watch fails once it stops the cut, and the watch never stops the cut for the last job.
+  Otherwise the watch ends once a reading lists the upload by its name, or once two readings in a row find every other listed job ended, as when the upload skipped and GitHub lists it under its unrendered name, so waiting for the watch adds at most two of its half-minute readings.
 - **Published bytes never change** (`scripts/publish-release-asset.sh`).
   The source release is the record: its tag must name the source commit.
   When GitHub answers a release's create with a server error, the script reads the release again and creates it once more only while it is still missing; a second error, or any other refusal, fails the upload.
@@ -683,7 +685,7 @@ A release crewmate sends `"return_run_details": true` with its GitHub dispatch; 
 It confirms the run's version through `github_read` and ends its turn when the answer says the watch stands.
 If the accepted answer supplies no run number, it finds the run through `github_read`, confirms its version, and calls `read_workflow` with `runId` alone.
 That short read saves the app's minute watch while the run goes on: end the turn, never sleep or loop on run reads.
-The app wakes the crewmate on the first failed job and when the run ends, up to three hours (`docs/forge.md`, "The run watch").
+The app wakes the crewmate on the first failed job and when the run ends, up to three hours not counting time held in its CI's queue, and never past 24 hours (`docs/forge.md`, "The run watch").
 Read the named job's log on a failure wake; a release run outcome is not a pull request green reading or permission to merge.
 
 1. **Pick the highlights.**

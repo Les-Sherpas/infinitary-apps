@@ -4,10 +4,11 @@ import {
   earlierResultNote,
   FINISHES_LAST,
   openingCard,
+  REPEATED_CALL_RESULT,
   retoldInstructions,
   silentCardNote,
 } from "../prompts/liveVoiceCall";
-import type { ProviderEvent, Reopened } from "./callTrace";
+import type { ProviderError, ProviderEvent, Reopened } from "./callTrace";
 
 /**
  * One live voice model's realtime session (docs/live-voice.md): it hears the
@@ -50,7 +51,9 @@ export type VoiceEvents = {
   /**
    * The provider ended the session, or it failed; `provider-refused` when the
    * provider ended it refusing what the session sent, as Gemini's
-   * `GEMINI_REFUSED` close says.
+   * `GEMINI_REFUSED` close says, and `provider-limited` when it ended it
+   * because the account reached a limit, as Gemini's close words say
+   * (`geminiLimited`).
    */
   closed(how: VoiceClosed, detail?: VoiceClosedDetail): void;
   /** The provider's handle on the conversation so far, which a new session can resume from. */
@@ -60,8 +63,9 @@ export type VoiceEvents = {
   /** The provider took the captain's turn into the conversation, as a realtime commit says, naming the turn's `item` id. */
   taken?(item?: string): void;
   /**
-   * An event from the provider, by its type and the audio times it names, for
-   * the call trace; audio, transcript and argument deltas are left out.
+   * An event from the provider, by its type and the audio times it names, and
+   * an error event's error, for the call trace; audio, transcript and argument
+   * deltas are left out.
    */
   provider?(event: ProviderEvent): void;
   /** The speech detector's highest score in the next piece of the person's audio it read. */
@@ -71,7 +75,7 @@ export type VoiceEvents = {
 };
 
 /** How a session ended (`VoiceEvents.closed`). */
-export type VoiceClosed = "provider-closed" | "provider-refused" | "failed";
+export type VoiceClosed = "provider-closed" | "provider-refused" | "provider-limited" | "failed";
 
 /**
  * What a session's end said, as far as the session heard it, for the call's
@@ -109,6 +113,20 @@ export function failureOf(error: unknown): string {
     at = at.cause;
   }
   return words.join(": ");
+}
+
+/**
+ * The error a realtime or Live `error` event carries, as the call trace keeps
+ * it: OpenAI's and xAI's protocols name its kind, code and words.
+ */
+export function providerError(value: unknown): ProviderError {
+  const error = (value && typeof value === "object" ? value : {}) as Record<string, unknown>;
+  const kept: ProviderError = {};
+  for (const field of ["type", "code", "message"] as const) {
+    const text = error[field];
+    if (typeof text === "string" && text) kept[field] = text;
+  }
+  return kept;
 }
 
 /** One side's words on the call, as a new session is told them. */
@@ -262,6 +280,8 @@ export type VoiceSetup = {
   tools: readonly VoiceTool[];
   /** The instructions for a voice that calls no tool and marks when it needs work instead, as GPT-Live does. */
   marking: string;
+  /** What a voice whose tool calls hold its speech until their result is told after the instructions, as Gemini 3.1 Live is. */
+  callFirst: string;
   /**
    * Words typed before the session opened, which GPT-Live answers first.
    * Told of them while it runs, it speaks of doing the work and marks nothing.
@@ -333,7 +353,8 @@ export function untilReady(
       if (verdict instanceof Error) done(verdict);
       else if (verdict) done();
     };
-    const onClose = (code: number) => done(new VoiceRefused(code));
+    const onClose = (code: number, reason: Buffer) =>
+      done(new VoiceRefused(code, socketClosed(code, reason).reason));
     const onError = (error: Error & { message: string }) =>
       done(new VoiceUnreachable(error.message));
     const timer = setTimeout(() => done(new VoiceUnreachable("timeout")), VOICE_SETUP_MS);
@@ -344,13 +365,20 @@ export function untilReady(
   });
 }
 
-/** The provider closed the socket during setup: its code says why. */
+/** The provider closed the socket during setup: its code, and the words it closed with, say why. */
 export class VoiceRefused extends Error {
-  constructor(readonly code: number) {
-    // i18n-exempt: never shown; the call reads the code alone
-    super(`closed during setup: ${code}`);
+  constructor(
+    readonly code: number,
+    /** The provider's words in its close frame. */
+    readonly reason?: string,
+  ) {
+    // i18n-exempt: never shown; the call's trace keeps it (`failureOf`)
+    super(`closed during setup: ${code}${reason ? ` ${reason}` : ""}`);
   }
 }
+
+/** The provider ended the setup because the account reached a limit, such as its credit or quota. */
+export class VoiceLimited extends Error {}
 
 /** The provider answered the setup with an error. */
 export const REFUSED_SETUP = "refused-setup";
@@ -554,6 +582,7 @@ export async function openRealtimeVoice(input: {
         ...(count(message.audio_end_ms) !== undefined
           ? { audioEndMs: count(message.audio_end_ms) }
           : {}),
+        ...(message.type === "error" ? { error: providerError(message.error) } : {}),
       });
     switch (message.type) {
       case "response.created":
@@ -700,6 +729,37 @@ function geminiEvents(message: Record<string, unknown>): string[] {
  */
 export const GEMINI_REFUSED = 1007;
 
+/** The trace type of a call Gemini made again before the captain spoke, which `openGeminiVoice` answers and never runs. */
+export const GEMINI_REPEATED_CALL = "toolCall.repeated";
+
+/**
+ * Whether a Gemini Live model's tool calls hold its speech until their
+ * result. Google documents gemini-3.1-flash-live-preview as never running a
+ * call asynchronously, whatever behavior its declaration names, and its other
+ * Live models, 2.5 among them, as running NON_BLOCKING calls while they go on
+ * speaking; Google's model list has no field that says which.
+ */
+export function holdsSpeech(model: string): boolean {
+  return model.startsWith("gemini-3.1-flash-live");
+}
+
+/**
+ * Google's words in a Live close for a key whose project reached a limit:
+ * its prepaid credit ran out, or its quota did. The close carries no typed
+ * field for either, and its code, 1011, is also Google's close for an
+ * internal error, so only the words tell them apart. The credit close was
+ * read on Google's own address at a test call's setup; the quota closes are
+ * as developers reported them from Google's address, at the setup and
+ * partway through a call.
+ */
+const GEMINI_CREDIT_OR_QUOTA_WORDS =
+  /prepayment credits are depleted|exceeded your current quota|resource has been exhausted/i;
+
+/** Whether Google's close words say the key's project reached a limit. */
+export function geminiLimited(reason: string | undefined): boolean {
+  return reason !== undefined && GEMINI_CREDIT_OR_QUOTA_WORDS.test(reason);
+}
+
 /**
  * Gemini Live, over Google's bidirectional protocol, opened with a
  * one-session token minted from the person's key inside Secrets, so the key
@@ -717,14 +777,15 @@ export async function openGeminiVoice(input: {
 }): Promise<VoiceSession> {
   const { carry } = input;
   const opening = openingCard(Boolean(carry));
+  const told = holdsSpeech(input.model)
+    ? `${input.setup.instructions}\n\n${input.setup.callFirst}`
+    : input.setup.instructions;
   const instructions = carry
     ? cardInstructions(
-        carry.resume
-          ? input.setup.instructions
-          : retoldInstructions(input.setup.instructions, recentTurns(carry.said, RETOLD_BYTES)),
+        carry.resume ? told : retoldInstructions(told, recentTurns(carry.said, RETOLD_BYTES)),
         carry.card,
       )
-    : input.setup.instructions;
+    : told;
   const socket = (input.open ?? openSocket)(
     `${input.url}?access_token=${encodeURIComponent(input.token)}`,
     {},
@@ -765,21 +826,54 @@ export async function openGeminiVoice(input: {
         }),
       ),
   ).catch((error: unknown) => {
-    throw error instanceof VoiceRefused && error.code === GEMINI_REFUSED
-      ? new VoiceUnreachable(REFUSED_SETUP)
-      : error;
+    if (!(error instanceof VoiceRefused)) throw error;
+    if (error.code === GEMINI_REFUSED) throw new VoiceUnreachable(REFUSED_SETUP);
+    throw geminiLimited(error.reason) ? new VoiceLimited(error.message) : error;
   });
   let closed = false;
   const send = (message: unknown) => {
     if (!closed && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
   };
+  // Every call since the captain was last heard, by its tool and arguments,
+  // with its id and whether a repeat of it was answered aloud. Google warns
+  // that Gemini Live can make the same call twice, and Gemini 4 Live made it
+  // again about half a second after its result, with nothing said between:
+  // such a call is answered and never runs again. Hearing the captain clears
+  // it, so words asked again run again; Gemini 2.5 sends no voice activity,
+  // and its transcript of the words comes before their call.
+  const sinceHeard = new Map<string, { id: string; aloud: boolean }>();
+  const spokenResults = new Set<string>();
+  const heardAgain = () => {
+    sinceHeard.clear();
+    spokenResults.clear();
+  };
   // Gemini takes a result only under the name of the function that asked for it.
   const named = new Map<string, string>();
+  const respond = (id: string, result: string, speak: boolean) => {
+    if (speak) spokenResults.add(id);
+    send({
+      toolResponse: {
+        functionResponses: [
+          {
+            id,
+            name: named.get(id) ?? input.setup.tools[0]?.name,
+            response: { result },
+            // Google reads scheduling beside the response, never inside it: there
+            // it ignored SILENT, so a result meant to pass unspoken was spoken, and
+            // the model read "scheduling" as part of what its press or work did.
+            scheduling: speak ? "WHEN_IDLE" : "SILENT",
+          },
+        ],
+      },
+    });
+  };
   socket.on("message", (data) => {
     const message = parse(data);
     if (!message) return;
     const content = message.serverContent as Record<string, unknown> | undefined;
     for (const type of geminiEvents(message)) input.events.provider?.({ type });
+    if ((message.voiceActivity as { type?: unknown } | undefined)?.type === "ACTIVITY_START")
+      heardAgain();
     if (content) {
       const turn = content.modelTurn as { parts?: unknown[] } | undefined;
       for (const part of turn?.parts ?? []) {
@@ -791,7 +885,10 @@ export async function openGeminiVoice(input: {
           input.events.audio(Buffer.from(inline.data, "base64"));
       }
       const heard = (content.inputTranscription as { text?: unknown } | undefined)?.text;
-      if (typeof heard === "string" && heard) input.events.heard(heard);
+      if (typeof heard === "string" && heard) {
+        heardAgain();
+        input.events.heard(heard);
+      }
       const said = (content.outputTranscription as { text?: unknown } | undefined)?.text;
       if (typeof said === "string" && said) input.events.said(said);
       if (content.interrupted) input.events.cut();
@@ -801,6 +898,23 @@ export async function openGeminiVoice(input: {
       const typed = call as { id?: unknown; name?: unknown; args?: Record<string, unknown> };
       if (typeof typed.id !== "string") continue;
       if (typeof typed.name === "string") named.set(typed.id, typed.name);
+      const same = JSON.stringify([
+        typed.name,
+        Object.entries(typed.args ?? {}).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
+      ]);
+      const first = sinceHeard.get(same);
+      if (first) {
+        input.events.provider?.({ type: GEMINI_REPEATED_CALL });
+        // Gemini 4 Live made the repeat in place of saying its first result, and
+        // a silent answer left the captain with no word of the move or press it
+        // made, so the first repeat of a spoken result is answered aloud. Only
+        // once, so a voice calling again on that answer cannot loop on it.
+        const aloud = !first.aloud && spokenResults.has(first.id);
+        if (aloud) first.aloud = true;
+        respond(typed.id, REPEATED_CALL_RESULT, aloud);
+        continue;
+      }
+      sinceHeard.set(same, { id: typed.id, aloud: false });
       toolCalled(input.setup, input.events, { id: typed.id, name: typed.name, args: typed.args });
     }
     const resumption = message.sessionResumptionUpdate as
@@ -829,9 +943,14 @@ export async function openGeminiVoice(input: {
   socket.on("close", (code: number, reason: Buffer) => {
     if (closed) return;
     closed = true;
+    const detail = socketClosed(code, reason);
     input.events.closed(
-      code === GEMINI_REFUSED ? "provider-refused" : "provider-closed",
-      socketClosed(code, reason),
+      code === GEMINI_REFUSED
+        ? "provider-refused"
+        : geminiLimited(detail.reason)
+          ? "provider-limited"
+          : "provider-closed",
+      detail,
     );
   });
   socket.on("error", (error: Error) => {
@@ -865,20 +984,9 @@ export async function openGeminiVoice(input: {
         },
       });
     },
-    sendResult(id, result, speak) {
-      send({
-        toolResponse: {
-          functionResponses: [
-            {
-              id,
-              name: named.get(id) ?? input.setup.tools[0]?.name,
-              response: { result, scheduling: speak ? "WHEN_IDLE" : "SILENT" },
-            },
-          ],
-        },
-      });
-    },
+    sendResult: respond,
     sendText(text) {
+      heardAgain();
       send({ clientContent: { turns: [{ role: "user", parts: [{ text }] }], turnComplete: true } });
     },
     tellEarlier(request, result, speak) {

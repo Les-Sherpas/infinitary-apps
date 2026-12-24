@@ -60,6 +60,7 @@ import {
 } from "./accountRows";
 import {
   AUTOMATION_SHEET_WORDS,
+  automationRunbookNote,
   automationStoppedWhen,
   DELIVERY_TONES,
   deliveryNote,
@@ -672,6 +673,7 @@ export function automationRulePage(input: RuleInput): PhoneRule {
           ]
         : []),
       ...(rule.state === "draft" && !rule.stopped ? [AUTOMATION_SHEET_WORDS.draftNote] : []),
+      ...(rule.runbook ? [automationRunbookNote(rule.runbook)] : []),
       // A rule from a repository's files names its file below instead.
       ...(rule.captainRequested || rule.source ? [] : [PHONE_SETTINGS_WORDS.byFirstMate]),
       ...fileNotes(rule),
@@ -1012,9 +1014,8 @@ export function projectsPage(input: {
   const projects = ordered.map((repo): PhoneProject => {
     const group = groupOf.get(repo.id);
     const personal = repo.kind === "personal";
-    // As the computer's row: a project with an address can be placed even before any computer is paired.
-    const computers =
-      devices?.length || (repo.kind === "project" && repo.origin) ? (devices ?? []) : null;
+    // As the computer's row: a project can be placed even before any computer is paired.
+    const computers = devices?.length || repo.kind === "project" ? (devices ?? []) : null;
     const words = projectRowWords(repo, folder, computers ? runsOnWhere(repo, computers) : null);
     const cost = personal ? undefined : costOf(repo.costLimit);
     // A rigor the repository's own settings.json sets changes only in that file, as on the computer.

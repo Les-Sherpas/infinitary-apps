@@ -31,7 +31,7 @@ import { ANTIGRAVITY_ON_COMPUTERS, checkAntigravitySave } from "../antigravity/p
 import { isBridgedAppTool } from "../axi/appToolRegistry";
 import { appToolWordsFor, splitAppCommands } from "../axi/appToolSwitch";
 import { withAppToolWords } from "../axi/appToolWords";
-import { heldCommandTool } from "../axi/crewCommandTool";
+import { heldCommandTool, READER_RECORD_REFUSALS } from "../axi/crewCommandTool";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import { revisionFor } from "../connection/projectFileCompatibility";
 import {
@@ -95,6 +95,7 @@ import { keepOrdered } from "./personalCopy";
 import { SecretUsesThere } from "./secretUses";
 import type { SessionHostOptions } from "./sessionHostOptions";
 import { messageOf, type OutboxTask, SessionHostOutbox } from "./sessionHostOutbox";
+import { heldStay, type StayHost, stayOf } from "./sessionHostStay";
 import { recordName, rewriteSessionRecords } from "./sessionRecordFiles";
 import { refuseSessionOpen, refuseSessionPrompt } from "./sessionRefusals";
 import {
@@ -268,6 +269,7 @@ export class SessionHost {
   /** What a working copy's order asks of this host (`workingCopyOrder`). */
   private readonly copyHost: WorkingCopyHost<Held>;
   private readonly outbox: SessionHostOutbox;
+  private readonly stayHost: StayHost<Held>;
   private readonly stopHearingOutboxes: () => void;
   /** Every job's end this computer's tasks wait on, and each open Claude client's background tasks. */
   private readonly jobEnds: JobEnds;
@@ -284,6 +286,7 @@ export class SessionHost {
       updateHolding: () => this.updates.holding,
       homeTakesAntigravity: () => this.homeTakesAntigravity(),
     });
+    this.stayHost = { options, outbox: this.outbox, closeTask: (held) => this.closeTask(held) };
     this.stopHearingOutboxes = options.tasks.listenToOutboxes({
       synced: (task, through) => {
         const held = this.held.get(task);
@@ -496,7 +499,16 @@ export class SessionHost {
       );
       return { answered: answered.slice(0, 100) } as WorkOrderResponse<C>;
     }
-    const [fields] = request as [{ task: string; orderId?: string }];
+    const [fields] = request as [{ task: string; orderId?: string; stay?: number }];
+    // A move's rehearsal names the stay it would land as and changes nothing
+    // here (docs/helper.md, "A move's rehearsal"): its own read of the saved
+    // stay judges it, and `move-in` begins the stay.
+    if (
+      typeof fields.task === "string" &&
+      fields.stay !== undefined &&
+      channel !== "inf:working-copy:move-check"
+    )
+      await heldStay(this.stayHost, this.hold(fields.task), fields.stay);
     if (channel === "inf:session:copy") {
       const [copy] = request as WorkOrderRequest<"inf:session:copy">;
       if (copy.refresh) await this.held.get(copy.task)?.session?.recordPath({ refresh: true });
@@ -727,6 +739,7 @@ export class SessionHost {
             ? { running: { turn: held.state.running.turn, orderId: held.state.running.orderId } }
             : {}),
           seq: held.state.seq,
+          ...stayOf(held),
           ...(state ? { state } : {}),
           ...(account ? { accountId: account } : {}),
           ...(copies ? { workingCopy: copies.has(task) || copies.leftover(task) } : {}),
@@ -912,6 +925,7 @@ export class SessionHost {
                 files: !spec.fenced,
                 shell: !spec.fenced,
                 ...(appHome && !spec.fenced ? { home: appHome } : {}),
+                ...(spec.fenced ? { refused: READER_RECORD_REFUSALS } : {}),
               },
               folders.work,
             )
@@ -1653,7 +1667,11 @@ export class SessionHost {
     await this.outbox.flushed(held, signal);
     signal.throwIfAborted();
     try {
-      return await this.options.ask(channel, [{ task: held.task, ...fields }], signal);
+      return await this.options.ask(
+        channel,
+        [{ task: held.task, ...stayOf(held), ...fields }],
+        signal,
+      );
     } catch (error) {
       const finalRequest = !requestRepeatsSafely(channel);
       if (error instanceof HomeLinkStoppedError)

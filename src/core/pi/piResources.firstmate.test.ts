@@ -137,14 +137,25 @@ describe("FIRSTMATE_PROMPT_CORE (contract v1)", () => {
     expect(core).not.toMatch(/\bdifficulty\b/);
   });
 
-  it("sends interactive UI prototyping to a plan while leaving static figures to the Firstmate", () => {
-    expect(core).toContain(
-      "Never author an interactive UI prototype or a multi-option UI exploration with emit_card: an ask for a prototype, a mock-up or a try is a plan with a playable preview, relayed as the plan line says.",
-    );
+  // INF-16652's plan, part cards-take-asked-form: the captain's words, "your
+  // cards should be able to pretty much do everything the crewmate's cards can
+  // do"; a prototype of a project's own screens stays a plan, since the first
+  // mate reads no project source.
+  it("lets the Firstmate's cards carry what a crewmate's can, and sends a project's prototype to a plan", () => {
     // Stated as a fact about the Firstmate's cards, not a permission
     // (contract v3.6, captain lock 2): the permission line scored 0 of 13.
+    expect(core).toContain(
+      "Your cards carry anything a crewmate's can, scripts, motion, pictures and reads of app data included.",
+    );
+    expect(core).toContain(
+      "A prototype, mock-up or try of a project's own screens is a plan with a playable preview, relayed as the plan line says.",
+    );
+    expect(core).toContain(
+      "composition - before a card with its own script, style, canvas, picture, demo or app data read;",
+    );
+    expect(core).not.toContain("static SVG");
+    expect(core).not.toContain("Never author an interactive UI prototype");
     // Non-prescriptive (contract v2.5): no figure shape, no recipe, no helper.
-    expect(core).toContain("Your own cards carry static SVG figures, and you draw them.");
     expect(core).not.toContain("fm.viz");
   });
 

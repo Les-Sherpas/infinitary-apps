@@ -763,6 +763,15 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     "mac-placement-probe.yml:when-cancelled",
     "mac-placement-probe.yml:on-failure",
     "mac-placement-probe.yml:verdict",
+    // Outside intake on GitHub, whose agent jobs hold the intake plan's token
+    // and read strangers' words, so none reaches the project's own machines
+    // (docs/public-ci.md, "Intake").
+    "intake-shadow.yml:list",
+    "intake-shadow.yml:read",
+    "intake-shadow.yml:draft",
+    "intake-shadow.yml:check",
+    "intake-shadow.yml:gate",
+    "intake-shadow.yml:keep-cursor",
   ];
   // INF-9050 (arm64-build-check): ARM64 Linux package jobs always run on
   // GitHub's free ubuntu-24.04-arm runner, never on x64 LINUX_RUNNER.

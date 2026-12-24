@@ -5,6 +5,7 @@ import { type SpeedSelection, speedNote } from "@shared/crewSpeed";
 import { COMPUTER, HOME } from "@shared/deviceNames";
 import type { FmEvent } from "@shared/events";
 import { formatDurationShort } from "@shared/quotaSignals";
+import type { ConversationWindowInput, ConversationWindowPage } from "@shared/reviewWindow";
 import { isPullRepair } from "@shared/routingPolicy";
 import { planOf } from "@shared/taskPlan";
 import { branchWorkGoesInto, goesIntoOwnBranch } from "@shared/workingBranch";
@@ -63,6 +64,7 @@ import type { WebReadInput } from "../web/publicPage";
 import { withCommitName } from "../workspace/commitName";
 import { cardMutationText } from "./cardMutationText";
 import { declareRunCheck } from "./checkRepair";
+import { servedConversationRounds } from "./conversationWindowRead";
 import type { CrewCore } from "./crewCore";
 import { CrewmatePrograms } from "./crewmatePrograms";
 import type { TaskRuntime } from "./crewRuntime";
@@ -336,6 +338,7 @@ export class CrewToolHooks {
         : {
             onReadCard: (cardId: string) => this.core.crewmateCards.readCard(cardId),
             onQueryTasks: (input: TaskQueryInput) => this.queryTasks(input),
+            onReadConversation: (input: ConversationWindowInput) => this.readConversation(input),
             ...this.knowledgeHooks(task, machine),
             ...this.panelToolHooks(task, personal),
           }),
@@ -389,6 +392,7 @@ export class CrewToolHooks {
     | "shell"
     | "integrations"
     | "load"
+    | "schedulerOff"
     | "files"
     | "secrets"
     | "secretsCatalog"
@@ -408,6 +412,8 @@ export class CrewToolHooks {
     } = this.core.options;
     const browsers = this.core.options.browserDisabled?.(task.id) ? undefined : availableBrowsers;
     const hasLoad = load?.available(machine) === true;
+    // The command stays for cancel; its words on declaring a run come only with the line on.
+    const schedulerOff = hasLoad && load?.scheduled?.(machine) === false;
     if (machine !== LOCAL_MACHINE_ID) {
       const browserEligible = availableBrowsers && machines?.keepsBrowsers?.(machine);
       const command =
@@ -416,6 +422,7 @@ export class CrewToolHooks {
       // for the captain and answers its integrations' calls and its files'.
       return {
         ...(hasLoad ? { load: true } : {}),
+        ...(schedulerOff ? { schedulerOff: true } : {}),
         // Its stops are kept and run there, beside its shell (docs/leftover-programs.md).
         ...(machines?.takesStops?.(machine) ? { stops: true } : {}),
         ...(browserEligible ? { browserEligible: true as const } : {}),
@@ -455,6 +462,7 @@ export class CrewToolHooks {
       return {};
     return {
       ...(hasLoad ? { load: true } : {}),
+      ...(schedulerOff ? { schedulerOff: true } : {}),
       ...(taskStops ? { stops: true } : {}),
       ...(browser ? { browser } : {}),
       ...(reach ? { integrations: reach } : {}),
@@ -1035,6 +1043,23 @@ export class CrewToolHooks {
   }
 
   /**
+   * The captain's own rounds in a review window (docs/axi-commands.md,
+   * "Reading a review window"), from this home's record, a reader's card
+   * words marked (`servedConversationRounds`).
+   */
+  private readConversation(input: ConversationWindowInput): ConversationWindowPage {
+    const tasks = this.core.options.tasks;
+    const read = () => {
+      const page = tasks.capture.conversationWindow(input);
+      return {
+        rounds: servedConversationRounds(page.rounds, tasks, this.core.cards.threads),
+        more: page.more,
+      };
+    };
+    return (this.core.options.step ?? unstepped)("crew-conversation-read", read, { tally: true });
+  }
+
+  /**
    * What the `tasks` query names beyond the record (INF-1217): a project's
    * folder, which is always on the computer where the first mate lives, and
    * the computer a task's crewmate ran on with its evidence folder there,
@@ -1043,6 +1068,7 @@ export class CrewToolHooks {
   taskQueryReach(): TaskQueryReach {
     return {
       select: this.core.options.taskSelection,
+      ...(this.core.options.windowUsage ? { windowUsage: this.core.options.windowUsage } : {}),
       timeline: this.core.options.taskTimeline,
       time: this.core.options.taskTime,
       pendingResponses: (taskId) => this.core.options.inbox.pendingResponses(taskId),

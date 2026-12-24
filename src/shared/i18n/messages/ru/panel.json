@@ -110,6 +110,7 @@
     "other": "Чтение из {place} не удаётся с {time}: {count} попытки подряд."
   },
   "panelFailingStillShows": "Панель по-прежнему показывает то, что прочитала в последний раз.",
+  "panelHeaderSearchTasks": "Поиск задач",
   "panelHide": "Скрыть",
   "panelIntegrationAskAgain": "Спросить снова",
   "panelIntegrationAsking": "Эта панель просит разрешения на действие «{action}» в {place}. Карточка с запросом уже показана.",
@@ -164,5 +165,10 @@
   "panelSettingsUsage": "Использование",
   "panelStillWorking": "Работа ещё идёт",
   "panelStoppedLine": "Эта панель перестала отображаться.",
+  "panelTitleActivity": "Активность",
+  "panelTitleAutomation": "Автоматизация",
+  "panelTitleBatches": "Пакеты",
+  "panelTitleKnowledge": "Знания",
+  "panelTitleTasks": "Задачи",
   "panelUnresponsiveLine": "Эта панель перестала отвечать."
 }

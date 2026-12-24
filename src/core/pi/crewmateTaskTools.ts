@@ -22,6 +22,7 @@ import { keepHandoverFiles } from "../tasks/handoverFiles";
 import { DELIVERED_ASK_LIMIT } from "../tasks/reportEntry";
 import { cardPictureRoot } from "./cardImages";
 import { closeCardToolFor, emitCardToolFor } from "./cardTool";
+import { CONVERSATION_TOOL } from "./conversationTool";
 import {
   CHECK_CHANGE_TOOL,
   downloadArtifactToolFor,
@@ -718,6 +719,7 @@ function buildCrewmateTools(mode: AppToolWordsMode) {
     REPLY_TOOL,
     reviseRequiredActionToolFor(mode),
     TASKS_QUERY_TOOL,
+    CONVERSATION_TOOL,
     KNOWLEDGE_TOOL,
     RECORD_KNOWLEDGE_TOOL,
     LINT_PANEL_TOOL,

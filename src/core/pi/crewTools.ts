@@ -193,9 +193,11 @@ export type CrewStatusEntry = {
      * When its waiting heavy run joined its computer's line, on this computer's
      * clock. No place in line: the count moves with every run admitted ahead,
      * and each move would resend the whole crew row (INF-14700); crew_status's
-     * `line` words and the line-wait wake keep the count.
+     * `line` words keep the count.
      */
     line?: { since: number; computer: string };
+    /** The gate's words with the time it runs from in place of how long, where they name one. */
+    gate?: string;
   };
 };
 
@@ -226,6 +228,8 @@ export type CrewDelegate = {
     direction?: string;
     /** With `direction`: the numbered item of it that names this work's kind. */
     directionItem?: string;
+    /** The spawn left its merging to the project on purpose (`leave_merging_to_project`). */
+    leaveMergingToProject?: true;
     repoId?: string;
     /**
      * The facts the Firstmate alone can see (contract v3.3): the task whose
@@ -438,7 +442,7 @@ const SHAPE_FIELD_RULES = {
     "Low, medium or high; premium needs the captain's premium ask. To the captain a level is its difficulty: high Hard, medium Normal, low Simple, premium On demand.",
   kind: "Declare kind: read-only answers use plan/retrieval/research/reproduce; changes use implement/fix/chore. The classifier sorts what you omit; review is host-owned.",
   delivery_ask:
-    "Only when the user asked in words for this task to ship as a pull request or stay local. The repository default is unchanged.",
+    "Only when the user asked in words for this task to ship as a pull request or stay local. The repository default is unchanged. Or when a standing direction says so, cited in direction.",
   basis: BASIS_DESCRIPTION,
   premium_ask:
     'True only when the user asked for an on demand (premium) model or the best model in words, or clicked your "Try an on demand model" action. Never your own judgment.',
@@ -448,7 +452,8 @@ const SHAPE_FIELD_RULES = {
     "The user-named model, as the task-settings guide says. Only when named by the user; it wins when available; otherwise the task waits for a computer serving it. Omit for normal routing.",
   escalate_from:
     "Task (id or key) whose result the user rejected, only under the escalation rule. The host stops that attempt, keeps its branch and report, and runs this one a tier up.",
-  rigor_ask: "Only when the user said in words how careful to be.",
+  rigor_ask:
+    "Only when the user said in words how careful to be. Or when a standing direction says so, cited in direction.",
   autonomy_ask:
     "Only when the user said in words whether this task merges its green work itself (true) or asks first (false). The repository default is unchanged.",
   runs_on_ask: "As update_task's runs_on.",
@@ -692,11 +697,17 @@ export function createCrewTools(delegate: CrewDelegate) {
       direction: Type.Optional(
         Type.String({
           description:
-            "The standing direction behind autonomy_ask; while the merge decision use is on, only as update_task's direction says, with direction_item.",
+            "The standing direction served to this work that its rigor_ask, delivery_ask, runs_on_ask or autonomy_ask come from instead of the user's words, as update_task's direction says for each; autonomy_ask with direction_item.",
         }),
       ),
       direction_item: Type.Optional(
         Type.String({ maxLength: 20, description: "As update_task's direction_item." }),
+      ),
+      leave_merging_to_project: Type.Optional(
+        Type.Boolean({
+          description:
+            "True when no heard direction lets this change's kind merge on its own, so its merging stays with its project and the merge offer. While the merge decision use is on and a direction heard from the captain is served to it, a change started now in a project that asks first, with neither this nor autonomy_ask, is refused: such a direction sets merging only as work starts.",
+        }),
       ),
       goal: Type.String({
         description:
@@ -859,6 +870,7 @@ export function createCrewTools(delegate: CrewDelegate) {
         intent,
         ...(params.direction?.trim() ? { direction: params.direction.trim() } : {}),
         ...(params.direction_item?.trim() ? { directionItem: params.direction_item.trim() } : {}),
+        ...(params.leave_merging_to_project ? { leaveMergingToProject: true as const } : {}),
         ...(params.repo_id ? { repoId: params.repo_id } : {}),
         ...(shape ? { shape } : {}),
         ...(startAfter ? { startAfter } : {}),

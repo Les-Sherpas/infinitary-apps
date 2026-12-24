@@ -1,4 +1,5 @@
 import type { AfterMergeShown } from "@shared/afterMerge";
+import type { CardPlace } from "@shared/cardPlace";
 import { type Card, type CardThread, mergeEffectOf } from "@shared/cards";
 import type { FmEvent } from "@shared/events";
 import type { FolderNoticed, FolderRefreshRefusal } from "@shared/folderRefresh";
@@ -59,6 +60,8 @@ export type SettleOutcome = Omit<PrOutcome, "signIn"> & {
  */
 export type SettleCards = {
   get(id: string): Card | undefined;
+  /** Where a card stands for the captain (`CardService.place`); absent reads every card as theirs. */
+  place?(id: string): CardPlace | undefined;
   values(): IterableIterator<Card>;
   snapshot(): Card[];
   put(next: Card): void;

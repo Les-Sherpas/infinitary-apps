@@ -495,6 +495,12 @@ export type PlanCritiqueRun = {
   why?: string;
   /** The words the captain sent with the press. */
   words?: string;
+  /**
+   * When the press sent the card off the stack: the card waits off it for
+   * this critique until its planner's close-out after the verdict, at once
+   * once it did not run, and no longer than `JOB_BOUND_MS` from here.
+   */
+  awayAt?: number;
   at: number;
   /** When the findings went to the planner, so they go once. */
   toldAt?: number;
@@ -971,7 +977,17 @@ export type RunWatch = {
   failureSeen?: boolean;
   /** What the app's newest read of the unfinished run saw, for the merge card's strip. */
   reading?: RunWatchReading;
+  /** The queue's account of this watch (`WatchQueue`); absent on a watch saved before the app kept it. */
+  queue?: WatchQueue;
 };
+
+/**
+ * How long a watched run has waited in its CI's own queue, by the app's
+ * reads (docs/forge.md, "The check watch"): `waitedMs` all of it, and
+ * `heldMs` the part another run of the same project was running, which the
+ * watch's bound does not count. `at` is the read the account last added to.
+ */
+export type WatchQueue = { waitedMs: number; heldMs: number; at: number };
 
 /**
  * A watched run as the app last read it while it had not finished: the
@@ -1000,6 +1016,8 @@ export type CiWatch = {
   nextAt: number;
   tries: number;
   failureSeen?: boolean;
+  /** The queue's account of this watch (`WatchQueue`); absent on a watch saved before the app kept it. */
+  queue?: WatchQueue;
 };
 
 export type TaskRecord = {
