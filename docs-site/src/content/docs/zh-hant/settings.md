@@ -17,7 +17,7 @@ source:
   "#runbooks":
     "c087bb55ce4698c1"
   "#community":
-    "b030fdf21243bce5"
+    "21d5841203019718"
 title: 設定
 description: 設定的每個部分裡有什麼；這裡說明「一般」和「外觀」，其他部分附上連結。
 ---

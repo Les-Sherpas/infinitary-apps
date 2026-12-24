@@ -17,7 +17,7 @@ source:
   "#runbooks":
     "c087bb55ce4698c1"
   "#community":
-    "b030fdf21243bce5"
+    "21d5841203019718"
 title: Ajustes
 description: O que cada seção dos Ajustes contém, com Geral e Aparência explicadas aqui e um link para as demais.
 ---

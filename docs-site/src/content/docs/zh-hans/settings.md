@@ -17,7 +17,7 @@ source:
   "#runbooks":
     "c087bb55ce4698c1"
   "#community":
-    "b030fdf21243bce5"
+    "21d5841203019718"
 title: 设置
 description: 设置的每个分区里有什么，其中“通用”和“外观”在这里详细说明，其余分区附有链接。
 ---

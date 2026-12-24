@@ -17,7 +17,7 @@ source:
   "#runbooks":
     "c087bb55ce4698c1"
   "#community":
-    "b030fdf21243bce5"
+    "21d5841203019718"
 title: 설정
 description: 설정의 각 항목에 무엇이 있는지 알려 주고, 일반과 모양은 여기서 설명하며 나머지는 링크로 안내해요.
 ---

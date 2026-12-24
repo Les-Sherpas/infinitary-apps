@@ -17,7 +17,7 @@ source:
   "#runbooks":
     "c087bb55ce4698c1"
   "#community":
-    "b030fdf21243bce5"
+    "21d5841203019718"
 title: Configuración
 description: Lo que contiene cada sección de Configuración, con General y Apariencia explicadas aquí y un enlace para el resto.
 ---
