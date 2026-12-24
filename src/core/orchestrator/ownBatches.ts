@@ -151,6 +151,10 @@ export function createOwnBatches(owners: {
     forgeFor,
     now: owners.ticker.now,
     request: currentRequest,
+    // A pass asks the merge question for every approved change, and each answer reads the
+    // project, whose row holds the whole batch, and its standing directions: one projection
+    // reads each once for the pass.
+    readApprovals: (read) => tasks.readProjection(read),
     approved: (taskId, head, repo) => {
       const kept = approval(taskId, head);
       const record = tasks.get(taskId);

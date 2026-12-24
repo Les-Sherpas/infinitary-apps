@@ -69,6 +69,7 @@ import {
   type HeldAnswersOwner,
   markRepairAnswer,
   NO_DECLARED_FIX_REFUSAL,
+  readingApprovals,
   reconcileCurrentApprovals,
   recordHeldRefusals,
   withdrawFixAnswer,
@@ -175,6 +176,12 @@ export type BatchesOptions = {
     head: string,
     repo: RepoView,
   ) => boolean | "former-address" | "checking";
+  /**
+   * One reading of every change's approval, as a pass over the line and the open batch takes it:
+   * what each `approved` answer reads of the records, settings and projects is read once for the
+   * whole reading (`TaskService.readProjection`). Absent, each answer reads its own.
+   */
+  readApprovals?: <T>(read: () => T) => T;
   /**
    * Whether the approval covering a task's version holds the captain's newer words its crewmate
    * has not yet answered (FI3-662): the batch keeps it, and its last look sends no merge while
@@ -1062,15 +1069,17 @@ export class Batches {
 
   /** A kept approval covers a version only at its approved repository. */
   private withCurrentApprovals(repo: RepoView, record: BatchRecord): BatchRecord {
-    return reconcileCurrentApprovals(
-      {
-        ...this.heldAnswers,
-        approved: this.options.approved,
-        ...(this.options.leftLine ? { leftLine: this.options.leftLine } : {}),
-        addressMoved: this.options.addressMoved,
-      },
-      repo,
-      record,
+    return readingApprovals(this.options, () =>
+      reconcileCurrentApprovals(
+        {
+          ...this.heldAnswers,
+          approved: this.options.approved,
+          ...(this.options.leftLine ? { leftLine: this.options.leftLine } : {}),
+          addressMoved: this.options.addressMoved,
+        },
+        repo,
+        record,
+      ),
     );
   }
 

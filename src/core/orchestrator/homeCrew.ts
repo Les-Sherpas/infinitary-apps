@@ -66,6 +66,7 @@ import type { InboxStore } from "../storage/inboxStore";
 import type { SettingsStore } from "../storage/settingsStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { UsageStore } from "../storage/usageStore";
+import { TRANSCRIPT_EVENT_KINDS } from "../tasks/crewTranscript";
 import type { startHomeCrewRecords } from "../tasks/homeCrewRecords";
 import type { LeftoverPrograms } from "../tasks/leftoverPrograms";
 import type { TaskService } from "../tasks/taskService";
@@ -327,7 +328,11 @@ export function startHomeCrew({
       words: (record) =>
         captainWords(
           record,
-          crewRecords.crewTranscripts.captainSent(record, tasks.timeline(record.id), false),
+          crewRecords.crewTranscripts.captainSent(
+            record,
+            tasks.eventsOfKinds(record.id, TRANSCRIPT_EVENT_KINDS),
+            false,
+          ),
         ),
       directions: (repo) => knowledge.directions.applying(repo),
       onUnreadable: (direction) =>

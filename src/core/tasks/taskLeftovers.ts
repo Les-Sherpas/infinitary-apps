@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import { fileSizeWords } from "@shared/attachments";
 import { type Said, said } from "@shared/i18n/said";
+import { CAPTAIN_WORDS_FILE, CAPTAIN_WORDS_NEXT_FILE } from "../paths";
 import { lstat, mkdir, readdir, rename, rm } from "../plainFs";
 import {
   OLDER_TEMP_MARKER_NAME,
@@ -30,8 +31,10 @@ export const APP_KEPT_PARTS: ReadonlySet<string> = new Set([
 /**
  * What the app itself derives in a task's folder and never keeps past the
  * week, whatever the person chose: the completions journal its follower
- * reads (with SQLite's sidecars), the task browser's last page and the
- * registered stops. Nobody reads them as working files.
+ * reads (with SQLite's sidecars), the task browser's last page, the
+ * registered stops and the captain's words the merge question last read
+ * (with the file their next words are written to).
+ * Nobody reads them as working files.
  */
 export const NEVER_KEPT_PARTS: ReadonlySet<string> = new Set([
   "completions.sqlite",
@@ -39,6 +42,8 @@ export const NEVER_KEPT_PARTS: ReadonlySet<string> = new Set([
   "completions.sqlite-shm",
   "browser.json",
   "stops.json",
+  CAPTAIN_WORDS_FILE,
+  CAPTAIN_WORDS_NEXT_FILE,
 ]);
 
 /**
