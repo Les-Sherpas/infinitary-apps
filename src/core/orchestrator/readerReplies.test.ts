@@ -58,6 +58,35 @@ const SETS = [
   { body: FORGED_BODY, readerId: "scout", builderId: "maker", rule: "rule-forged" },
 ];
 
+/**
+ * The cards one home's replies are typed under. Each open message makes every
+ * later turn and overview longer, so one home holding all 280 ran past the
+ * test's limit on GitHub. The two run card kinds share a home, since the
+ * thread read once the row left also holds the replies from before. `own`
+ * counts the reads only that card's replies reach.
+ */
+type Home = { kinds: string[]; own: Record<string, number> };
+const HOMES: Home[] = [
+  {
+    kinds: ["reader"],
+    own: {
+      "card read's waiting line: reader": 1,
+      "open-work unanswered line: reader": 1,
+      "reader's own timeline": 35,
+      "brief built on the answer": 32,
+    },
+  },
+  { kinds: ["run", "run, row left"], own: {} },
+  {
+    kinds: ["ordinary"],
+    own: {
+      "card read's waiting line: ordinary": 1,
+      "open-work unanswered line: ordinary": 1,
+      "brief built on the answer": 32,
+    },
+  },
+];
+
 const readerTask = (id: string) => ({
   id,
   title: "Read the waiting issues",
@@ -129,7 +158,7 @@ function servedTurn(f: Fixture, before: { prompts: number; steers: number }) {
  * reply as saved once the marks go; the ordinary card's reply reads as saved
  * in each.
  */
-it("marks every reader word and no captain word of each reply shape in every agent read", async () => {
+async function everyReadMarked({ rule, kinds, own }: Home & { rule: string }) {
   const sets = SETS.map((set) => {
     const reader = crewCard(`card-${set.readerId}-1`, set.readerId, READER_TITLE, set.body);
     return {
@@ -156,7 +185,7 @@ it("marks every reader word and no captain word of each reply shape in every age
   const checked = (read: string) => {
     reads[read] = (reads[read] ?? 0) + 1;
   };
-  for (const set of sets) {
+  for (const set of sets.filter((each) => each.rule === rule)) {
     const readerWords = [...READER_WORDS, ...(set.body === FORGED_BODY ? FORGED_WORDS : [])];
     /** A read of a reply under a card a reader's words reach, against its unmarked rendering. */
     const expectMarked = (text: string, unmarked: string, sent: Sent, where: string) => {
@@ -190,6 +219,7 @@ it("marks every reader word and no captain word of each reply shape in every age
       ["run, row left", set.run],
       ["ordinary", set.ordinary],
     ] as const) {
+      if (!kinds.includes(kind)) continue;
       const inRow = card === set.run;
       const ordinary = card === set.ordinary;
       const name = (field: string) => (inRow ? rowAlias(set.reader, field) : field);
@@ -361,21 +391,21 @@ it("marks every reader word and no captain word of each reply shape in every age
       }
     }
   }
-  // 2 sets, 3 typed, 3 note counts and 4 settings, less the empty reply: 35 replies a card,
+  // 3 typed, 3 note counts and 4 settings, less the empty reply: 35 replies a card,
   // 3 of them settings alone. Only a crewmate's card waits on its author's answer.
-  const replies = 2 * (3 * 3 * 4 - 1);
+  const replies = kinds.length * (3 * 3 * 4 - 1);
   expect(reads).toEqual({
-    "first mate's turn": 4 * replies,
-    "thread activity": 4 * replies,
-    "card read": 4 * replies,
-    "card read's waiting line: reader": 2,
-    "card read's waiting line: ordinary": 2,
-    "open-work card read": 4 * replies,
-    "open-work unanswered line: reader": 2,
-    "open-work unanswered line: ordinary": 2,
-    "open-work message read": 4 * replies,
-    "open-work overview": 4 * replies,
-    "reader's own timeline": replies,
-    "brief built on the answer": 2 * (replies - 2 * 3),
+    "first mate's turn": replies,
+    "thread activity": replies,
+    "card read": replies,
+    "open-work card read": replies,
+    "open-work message read": replies,
+    "open-work overview": replies,
+    ...own,
   });
-});
+}
+
+it.each(SETS.flatMap(({ rule }) => HOMES.map((home) => ({ rule, ...home }))))(
+  "marks every reader word and no captain word of each reply shape in every agent read: $kinds, $rule",
+  everyReadMarked,
+);
