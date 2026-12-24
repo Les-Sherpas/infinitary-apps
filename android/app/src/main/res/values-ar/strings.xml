@@ -4497,7 +4497,6 @@
     <string name="phoneCardsTaskKeyHint">يفتح سجلها</string>
     <string name="phoneCharacterFirstMate">نائب القبطان</string>
     <string name="phoneChecksAfterDuration">%2$s بعد %1$s</string>
-    <string name="phoneChecksAllowedToFail">مسموح بفشلها</string>
     <string name="phoneChecksCancelled">أُلغيت</string>
     <plurals name="phoneChecksCounted">
         <item quantity="zero">%2$s: %1$s</item>
@@ -4507,11 +4506,9 @@
         <item quantity="many">%2$s: %1$s</item>
         <item quantity="other">%2$s: %1$s</item>
     </plurals>
-    <string name="phoneChecksError">خطأ</string>
     <string name="phoneChecksFailed">فشلت</string>
     <string name="phoneChecksForDuration">%2$s منذ %1$s</string>
     <string name="phoneChecksInDuration">%2$s خلال %1$s</string>
-    <string name="phoneChecksNeutral">محايد</string>
     <string name="phoneChecksPassed">نجحت</string>
     <string name="phoneChecksRunning">قيد التشغيل</string>
     <string name="phoneChecksSkipped">متخطّى</string>
@@ -5281,21 +5278,14 @@
     <string name="phoneTaskFactsBlockedByAnother">تعيقها مهمة أخرى</string>
     <string name="phoneTaskFactsChangeBranch">فرع</string>
     <string name="phoneTaskFactsChangePull">طلب سحب</string>
-    <string name="phoneTaskFactsCheckDidNotStart">لم يبدأ</string>
-    <string name="phoneTaskFactsCheckNeedsDecision">يحتاج إلى قرار</string>
-    <string name="phoneTaskFactsCheckOutOfDate">قديم</string>
-    <string name="phoneTaskFactsCheckTimedOut">انتهت مهلته</string>
     <string name="phoneTaskFactsChecksAgo">قبل %1$s</string>
     <string name="phoneTaskFactsChecksIncomplete">القراءة غير مكتملة</string>
     <string name="phoneTaskFactsChecksJustNow">قبل قليل</string>
     <string name="phoneTaskFactsChecksMergedOutside">دُمج خارج التطبيق</string>
     <string name="phoneTaskFactsChecksNoPull">لا يوجد طلب سحب بعد</string>
-    <string name="phoneTaskFactsChecksNone">لا فحوصات</string>
-    <string name="phoneTaskFactsChecksNoneReported">لم يُبلَّغ عن شيء</string>
     <string name="phoneTaskFactsChecksNotRead">لم تُقرأ بعد</string>
     <string name="phoneTaskFactsChecksOtherVersion">لم تُقرأ لهذه النسخة</string>
     <string name="phoneTaskFactsChecksUnreadable">تعذّرت قراءة كل الفحوصات</string>
-    <string name="phoneTaskFactsChecksUnreadableWhy">تعذّرت قراءة كل الفحوصات: %1$s</string>
     <string name="phoneTaskFactsClosedAnswered">تمت الإجابة</string>
     <string name="phoneTaskFactsClosedFailed">فشلت</string>
     <string name="phoneTaskFactsCouldNotStart">تعذّر البدء</string>

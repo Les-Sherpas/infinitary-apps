@@ -271219,19 +271219,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "de":
         return `Fehlschlag erlaubt`;
       case "es":
-        return `fallo permitido`;
+        return `puede fallar`;
       case "fr":
-        return `échec autorisé`;
+        return `autorisée à échouer`;
       case "ja":
         return `失敗を許容`;
       case "ko":
         return `실패 허용`;
       case "pl":
-        return `mogą się nie powieść`;
+        return `może się nie powieść`;
       case "pt-BR":
-        return `falha permitida`;
+        return `pode falhar`;
       case "ru":
-        return `необязательно`;
+        return `необязательная`;
       case "vi":
         return `được phép thất bại`;
       case "zh-Hans":
@@ -271284,20 +271284,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `fallo permitido: ${count}`;
+            return `${count} puede fallar`;
           case "many":
-            return `fallo permitido: ${count}`;
+            return `${count} pueden fallar`;
           default:
-            return `fallo permitido: ${count}`;
+            return `${count} pueden fallar`;
         }
       case "fr":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `échec autorisé : ${count}`;
+            return `${count} autorisée à échouer`;
           case "many":
-            return `échec autorisé : ${count}`;
+            return `${count} autorisées à échouer`;
           default:
-            return `échec autorisé : ${count}`;
+            return `${count} autorisées à échouer`;
         }
       case "ja":
         switch (pluralCategory(input2.count)) {
@@ -271312,33 +271312,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${count} mogą się nie powieść`;
+            return `${count} może się nie powieść`;
           case "few":
             return `${count} mogą się nie powieść`;
           case "many":
-            return `${count} mogą się nie powieść`;
+            return `${count} może się nie powieść`;
           default:
-            return `${count} mogą się nie powieść`;
+            return `${count} może się nie powieść`;
         }
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `falha permitida: ${count}`;
+            return `${count} pode falhar`;
           case "many":
-            return `falha permitida: ${count}`;
+            return `${count} podem falhar`;
           default:
-            return `falha permitida: ${count}`;
+            return `${count} podem falhar`;
         }
       case "ru":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${count} необязательно`;
+            return `${count} необязательная`;
           case "few":
-            return `${count} необязательно`;
+            return `${count} необязательные`;
           case "many":
-            return `${count} необязательно`;
+            return `${count} необязательных`;
           default:
-            return `${count} необязательно`;
+            return `${count} необязательные`;
         }
       case "vi":
         switch (pluralCategory(input2.count)) {
@@ -271386,19 +271386,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "de":
         return `abgebrochen`;
       case "es":
-        return `canceladas`;
+        return `cancelada`;
       case "fr":
-        return `annulé`;
+        return `annulée`;
       case "ja":
         return `キャンセル`;
       case "ko":
         return `취소됨`;
       case "pl":
-        return `anulowane`;
+        return `anulowana`;
       case "pt-BR":
-        return `cancelado`;
+        return `cancelada`;
       case "ru":
-        return `отменено`;
+        return `отменена`;
       case "vi":
         return `đã hủy`;
       case "zh-Hans":
@@ -271451,20 +271451,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `canceladas: ${count}`;
+            return `${count} cancelada`;
           case "many":
-            return `canceladas: ${count}`;
+            return `${count} canceladas`;
           default:
-            return `canceladas: ${count}`;
+            return `${count} canceladas`;
         }
       case "fr":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `annulé : ${count}`;
+            return `${count} annulée`;
           case "many":
-            return `annulé : ${count}`;
+            return `${count} annulées`;
           default:
-            return `annulé : ${count}`;
+            return `${count} annulées`;
         }
       case "ja":
         switch (pluralCategory(input2.count)) {
@@ -271479,33 +271479,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${count} anulowane`;
+            return `${count} anulowana`;
           case "few":
             return `${count} anulowane`;
           case "many":
-            return `${count} anulowane`;
+            return `${count} anulowanych`;
           default:
-            return `${count} anulowane`;
+            return `${count} anulowanej`;
         }
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `cancelado: ${count}`;
+            return `${count} cancelada`;
           case "many":
-            return `cancelado: ${count}`;
+            return `${count} canceladas`;
           default:
-            return `cancelado: ${count}`;
+            return `${count} canceladas`;
         }
       case "ru":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${count} отменено`;
+            return `${count} отменена`;
           case "few":
-            return `${count} отменено`;
+            return `${count} отменены`;
           case "many":
             return `${count} отменено`;
           default:
-            return `${count} отменено`;
+            return `${count} отменены`;
         }
       case "vi":
         switch (pluralCategory(input2.count)) {
@@ -271565,7 +271565,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pt-BR":
         return `não iniciou`;
       case "ru":
-        return `не запустилось`;
+        return `не запустилась`;
       case "vi":
         return `chưa khởi chạy`;
       case "zh-Hans":
@@ -271618,20 +271618,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `no se inició: ${count}`;
+            return `${count} no se inició`;
           case "many":
-            return `no se inició: ${count}`;
+            return `${count} no se iniciaron`;
           default:
-            return `no se inició: ${count}`;
+            return `${count} no se iniciaron`;
         }
       case "fr":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `non démarrée : ${count}`;
+            return `${count} non démarrée`;
           case "many":
-            return `non démarrée : ${count}`;
+            return `${count} non démarrées`;
           default:
-            return `non démarrée : ${count}`;
+            return `${count} non démarrées`;
         }
       case "ja":
         switch (pluralCategory(input2.count)) {
@@ -271648,31 +271648,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
           case "one":
             return `${count} nie uruchomiła się`;
           case "few":
-            return `${count} nie uruchomiła się`;
+            return `${count} nie uruchomiły się`;
           case "many":
-            return `${count} nie uruchomiła się`;
+            return `${count} nie uruchomiło się`;
           default:
-            return `${count} nie uruchomiła się`;
+            return `${count} nie uruchomiło się`;
         }
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `não iniciou: ${count}`;
+            return `${count} não iniciou`;
           case "many":
-            return `não iniciou: ${count}`;
+            return `${count} não iniciaram`;
           default:
-            return `não iniciou: ${count}`;
+            return `${count} não iniciaram`;
         }
       case "ru":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${count} не запустилось`;
+            return `${count} не запустилась`;
           case "few":
-            return `${count} не запустилось`;
+            return `${count} не запустились`;
           case "many":
-            return `${count} не запустилось`;
+            return `${count} не запустились`;
           default:
-            return `${count} не запустилось`;
+            return `${count} не запустились`;
         }
       case "vi":
         switch (pluralCategory(input2.count)) {
@@ -271720,17 +271720,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "de":
         return `Fehler`;
       case "es":
-        return `error`;
+        return `con error`;
       case "fr":
-        return `anomalie`;
+        return `en anomalie`;
       case "ja":
         return `エラー`;
       case "ko":
         return `오류`;
       case "pl":
-        return `błąd`;
+        return `z błędem`;
       case "pt-BR":
-        return `erro`;
+        return `com erro`;
       case "ru":
         return `с ошибкой`;
       case "vi":
@@ -271785,20 +271785,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `error: ${count}`;
+            return `${count} con error`;
           case "many":
-            return `error: ${count}`;
+            return `${count} con error`;
           default:
-            return `error: ${count}`;
+            return `${count} con error`;
         }
       case "fr":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `anomalie : ${count}`;
+            return `${count} en anomalie`;
           case "many":
-            return `anomalie : ${count}`;
+            return `${count} en anomalie`;
           default:
-            return `anomalie : ${count}`;
+            return `${count} en anomalie`;
         }
       case "ja":
         switch (pluralCategory(input2.count)) {
@@ -271813,22 +271813,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${count} błąd`;
+            return `${count} z błędem`;
           case "few":
-            return `${count} błąd`;
+            return `${count} z błędem`;
           case "many":
-            return `${count} błąd`;
+            return `${count} z błędem`;
           default:
-            return `${count} błąd`;
+            return `${count} z błędem`;
         }
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `erro: ${count}`;
+            return `${count} com erro`;
           case "many":
-            return `erro: ${count}`;
+            return `${count} com erro`;
           default:
-            return `erro: ${count}`;
+            return `${count} com erro`;
         }
       case "ru":
         switch (pluralCategory(input2.count)) {
@@ -271887,19 +271887,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "de":
         return `fehlgeschlagen`;
       case "es":
-        return `fallidas`;
+        return `fallida`;
       case "fr":
-        return `échoué`;
+        return `échouée`;
       case "ja":
         return `失敗`;
       case "ko":
         return `실패`;
       case "pl":
-        return `niezaliczone`;
+        return `niezaliczona`;
       case "pt-BR":
         return `com falha`;
       case "ru":
-        return `не пройдено`;
+        return `не пройдена`;
       case "vi":
         return `thất bại`;
       case "zh-Hans":
@@ -271952,20 +271952,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `fallidas: ${count}`;
+            return `${count} fallida`;
           case "many":
-            return `fallidas: ${count}`;
+            return `${count} fallidas`;
           default:
-            return `fallidas: ${count}`;
+            return `${count} fallidas`;
         }
       case "fr":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `échoué : ${count}`;
+            return `${count} échouée`;
           case "many":
-            return `échoué : ${count}`;
+            return `${count} échouées`;
           default:
-            return `échoué : ${count}`;
+            return `${count} échouées`;
         }
       case "ja":
         switch (pluralCategory(input2.count)) {
@@ -271980,33 +271980,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${count} niezaliczone`;
+            return `${count} niezaliczona`;
           case "few":
             return `${count} niezaliczone`;
           case "many":
-            return `${count} niezaliczone`;
+            return `${count} niezaliczonych`;
           default:
-            return `${count} niezaliczone`;
+            return `${count} niezaliczonej`;
         }
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `com falha: ${count}`;
+            return `${count} com falha`;
           case "many":
-            return `com falha: ${count}`;
+            return `${count} com falha`;
           default:
-            return `com falha: ${count}`;
+            return `${count} com falha`;
         }
       case "ru":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${count} не пройдено`;
+            return `${count} не пройдена`;
           case "few":
-            return `${count} не пройдено`;
+            return `${count} не пройдены`;
           case "many":
             return `${count} не пройдено`;
           default:
-            return `${count} не пройдено`;
+            return `${count} не пройдены`;
         }
       case "vi":
         switch (pluralCategory(input2.count)) {
@@ -272091,7 +272091,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         return `necesita una decisión`;
       case "fr":
-        return `décision requise`;
+        return `en attente de décision`;
       case "ja":
         return `判断が必要`;
       case "ko":
@@ -272154,20 +272154,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `necesita una decisión: ${count}`;
+            return `${count} necesita una decisión`;
           case "many":
-            return `necesita una decisión: ${count}`;
+            return `${count} necesitan una decisión`;
           default:
-            return `necesita una decisión: ${count}`;
+            return `${count} necesitan una decisión`;
         }
       case "fr":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `décision requise : ${count}`;
+            return `${count} en attente de décision`;
           case "many":
-            return `décision requise : ${count}`;
+            return `${count} en attente de décision`;
           default:
-            return `décision requise : ${count}`;
+            return `${count} en attente de décision`;
         }
       case "ja":
         switch (pluralCategory(input2.count)) {
@@ -272184,7 +272184,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
           case "one":
             return `${count} wymaga decyzji`;
           case "few":
-            return `${count} wymaga decyzji`;
+            return `${count} wymagają decyzji`;
           case "many":
             return `${count} wymaga decyzji`;
           default:
@@ -272193,22 +272193,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `precisa de uma decisão: ${count}`;
+            return `${count} precisa de uma decisão`;
           case "many":
-            return `precisa de uma decisão: ${count}`;
+            return `${count} precisam de uma decisão`;
           default:
-            return `precisa de uma decisão: ${count}`;
+            return `${count} precisam de uma decisão`;
         }
       case "ru":
         switch (pluralCategory(input2.count)) {
           case "one":
             return `${count} ждёт решения`;
           case "few":
-            return `${count} ждёт решения`;
+            return `${count} ждут решения`;
           case "many":
-            return `${count} ждёт решения`;
+            return `${count} ждут решения`;
           default:
-            return `${count} ждёт решения`;
+            return `${count} ждут решения`;
         }
       case "vi":
         switch (pluralCategory(input2.count)) {
@@ -272256,7 +272256,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "de":
         return `neutral`;
       case "es":
-        return `neutras`;
+        return `neutra`;
       case "fr":
         return `neutre`;
       case "ja":
@@ -272264,11 +272264,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `중립`;
       case "pl":
-        return `neutralne`;
+        return `neutralna`;
       case "pt-BR":
-        return `neutro`;
+        return `neutra`;
       case "ru":
-        return `нейтрально`;
+        return `нейтральная`;
       case "vi":
         return `trung lập`;
       case "zh-Hans":
@@ -272321,20 +272321,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `neutras: ${count}`;
+            return `${count} neutra`;
           case "many":
-            return `neutras: ${count}`;
+            return `${count} neutras`;
           default:
-            return `neutras: ${count}`;
+            return `${count} neutras`;
         }
       case "fr":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `neutre : ${count}`;
+            return `${count} neutre`;
           case "many":
-            return `neutre : ${count}`;
+            return `${count} neutres`;
           default:
-            return `neutre : ${count}`;
+            return `${count} neutres`;
         }
       case "ja":
         switch (pluralCategory(input2.count)) {
@@ -272349,33 +272349,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${count} neutralne`;
+            return `${count} neutralna`;
           case "few":
             return `${count} neutralne`;
           case "many":
-            return `${count} neutralne`;
+            return `${count} neutralnych`;
           default:
-            return `${count} neutralne`;
+            return `${count} neutralnej`;
         }
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `neutro: ${count}`;
+            return `${count} neutra`;
           case "many":
-            return `neutro: ${count}`;
+            return `${count} neutras`;
           default:
-            return `neutro: ${count}`;
+            return `${count} neutras`;
         }
       case "ru":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${count} нейтрально`;
+            return `${count} нейтральная`;
           case "few":
-            return `${count} нейтрально`;
+            return `${count} нейтральные`;
           case "many":
-            return `${count} нейтрально`;
+            return `${count} нейтральных`;
           default:
-            return `${count} нейтрально`;
+            return `${count} нейтральные`;
         }
       case "vi":
         switch (pluralCategory(input2.count)) {
@@ -272503,9 +272503,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         return `nieaktualna`;
       case "pt-BR":
-        return `desatualizado`;
+        return `desatualizada`;
       case "ru":
-        return `устарело`;
+        return `устарела`;
       case "vi":
         return `đã cũ`;
       case "zh-Hans":
@@ -272558,20 +272558,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `desactualizada: ${count}`;
+            return `${count} desactualizada`;
           case "many":
-            return `desactualizada: ${count}`;
+            return `${count} desactualizadas`;
           default:
-            return `desactualizada: ${count}`;
+            return `${count} desactualizadas`;
         }
       case "fr":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `obsolète : ${count}`;
+            return `${count} obsolète`;
           case "many":
-            return `obsolète : ${count}`;
+            return `${count} obsolètes`;
           default:
-            return `obsolète : ${count}`;
+            return `${count} obsolètes`;
         }
       case "ja":
         switch (pluralCategory(input2.count)) {
@@ -272588,31 +272588,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
           case "one":
             return `${count} nieaktualna`;
           case "few":
-            return `${count} nieaktualna`;
+            return `${count} nieaktualne`;
           case "many":
-            return `${count} nieaktualna`;
+            return `${count} nieaktualnych`;
           default:
-            return `${count} nieaktualna`;
+            return `${count} nieaktualnej`;
         }
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `desatualizado: ${count}`;
+            return `${count} desatualizada`;
           case "many":
-            return `desatualizado: ${count}`;
+            return `${count} desatualizadas`;
           default:
-            return `desatualizado: ${count}`;
+            return `${count} desatualizadas`;
         }
       case "ru":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${count} устарело`;
+            return `${count} устарела`;
           case "few":
-            return `${count} устарело`;
+            return `${count} устарели`;
           case "many":
-            return `${count} устарело`;
+            return `${count} устарели`;
           default:
-            return `${count} устарело`;
+            return `${count} устарели`;
         }
       case "vi":
         switch (pluralCategory(input2.count)) {
@@ -272660,19 +272660,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "de":
         return `erfolgreich`;
       case "es":
-        return `superadas`;
+        return `superada`;
       case "fr":
-        return `réussi`;
+        return `réussie`;
       case "ja":
         return `合格`;
       case "ko":
         return `통과`;
       case "pl":
-        return `zaliczone`;
+        return `zaliczona`;
       case "pt-BR":
-        return `aprovado`;
+        return `aprovada`;
       case "ru":
-        return `пройдено`;
+        return `пройдена`;
       case "vi":
         return `đã đạt`;
       case "zh-Hans":
@@ -272725,20 +272725,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `superadas: ${count}`;
+            return `${count} superada`;
           case "many":
-            return `superadas: ${count}`;
+            return `${count} superadas`;
           default:
-            return `superadas: ${count}`;
+            return `${count} superadas`;
         }
       case "fr":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `réussi : ${count}`;
+            return `${count} réussie`;
           case "many":
-            return `réussi : ${count}`;
+            return `${count} réussies`;
           default:
-            return `réussi : ${count}`;
+            return `${count} réussies`;
         }
       case "ja":
         switch (pluralCategory(input2.count)) {
@@ -272753,33 +272753,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${count} zaliczone`;
+            return `${count} zaliczona`;
           case "few":
             return `${count} zaliczone`;
           case "many":
-            return `${count} zaliczone`;
+            return `${count} zaliczonych`;
           default:
-            return `${count} zaliczone`;
+            return `${count} zaliczonej`;
         }
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `aprovado: ${count}`;
+            return `${count} aprovada`;
           case "many":
-            return `aprovado: ${count}`;
+            return `${count} aprovadas`;
           default:
-            return `aprovado: ${count}`;
+            return `${count} aprovadas`;
         }
       case "ru":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${count} пройдено`;
+            return `${count} пройдена`;
           case "few":
-            return `${count} пройдено`;
+            return `${count} пройдены`;
           case "many":
             return `${count} пройдено`;
           default:
-            return `${count} пройдено`;
+            return `${count} пройдены`;
         }
       case "vi":
         switch (pluralCategory(input2.count)) {
@@ -272835,7 +272835,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `필수, 보고되지 않음`;
       case "pl":
-        return `wymagane, niezgłoszone`;
+        return `wymagana, niezgłoszona`;
       case "pt-BR":
         return `obrigatória, não relatada`;
       case "ru":
@@ -272892,20 +272892,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `obligatoria, sin informar: ${count}`;
+            return `${count} obligatoria, sin informar`;
           case "many":
-            return `obligatoria, sin informar: ${count}`;
+            return `${count} obligatorias, sin informar`;
           default:
-            return `obligatoria, sin informar: ${count}`;
+            return `${count} obligatorias, sin informar`;
         }
       case "fr":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `obligatoire, non signalée : ${count}`;
+            return `${count} obligatoire, non signalée`;
           case "many":
-            return `obligatoire, non signalée : ${count}`;
+            return `${count} obligatoires, non signalées`;
           default:
-            return `obligatoire, non signalée : ${count}`;
+            return `${count} obligatoires, non signalées`;
         }
       case "ja":
         switch (pluralCategory(input2.count)) {
@@ -272920,33 +272920,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${count} wymagane, niezgłoszone`;
+            return `${count} wymagana, niezgłoszona`;
           case "few":
             return `${count} wymagane, niezgłoszone`;
           case "many":
-            return `${count} wymagane, niezgłoszone`;
+            return `${count} wymaganych, niezgłoszonych`;
           default:
-            return `${count} wymagane, niezgłoszone`;
+            return `${count} wymaganej, niezgłoszonej`;
         }
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `obrigatória, não relatada: ${count}`;
+            return `${count} obrigatória, não relatada`;
           case "many":
-            return `obrigatória, não relatada: ${count}`;
+            return `${count} obrigatórias, não relatadas`;
           default:
-            return `obrigatória, não relatada: ${count}`;
+            return `${count} obrigatórias, não relatadas`;
         }
       case "ru":
         switch (pluralCategory(input2.count)) {
           case "one":
             return `${count} обязательна, не сообщила`;
           case "few":
-            return `${count} обязательна, не сообщила`;
+            return `${count} обязательны, не сообщили`;
           case "many":
-            return `${count} обязательна, не сообщила`;
+            return `${count} обязательны, не сообщили`;
           default:
-            return `${count} обязательна, не сообщила`;
+            return `${count} обязательны, не сообщили`;
         }
       case "vi":
         switch (pluralCategory(input2.count)) {
@@ -273002,7 +273002,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `실행 중`;
       case "pl":
-        return `trwają`;
+        return `trwa`;
       case "pt-BR":
         return `em execução`;
       case "ru":
@@ -273059,20 +273059,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `en curso: ${count}`;
+            return `${count} en curso`;
           case "many":
-            return `en curso: ${count}`;
+            return `${count} en curso`;
           default:
-            return `en curso: ${count}`;
+            return `${count} en curso`;
         }
       case "fr":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `en cours : ${count}`;
+            return `${count} en cours`;
           case "many":
-            return `en cours : ${count}`;
+            return `${count} en cours`;
           default:
-            return `en cours : ${count}`;
+            return `${count} en cours`;
         }
       case "ja":
         switch (pluralCategory(input2.count)) {
@@ -273087,33 +273087,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${count} trwają`;
+            return `${count} trwa`;
           case "few":
             return `${count} trwają`;
           case "many":
-            return `${count} trwają`;
+            return `${count} trwa`;
           default:
-            return `${count} trwają`;
+            return `${count} trwa`;
         }
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `em execução: ${count}`;
+            return `${count} em execução`;
           case "many":
-            return `em execução: ${count}`;
+            return `${count} em execução`;
           default:
-            return `em execução: ${count}`;
+            return `${count} em execução`;
         }
       case "ru":
         switch (pluralCategory(input2.count)) {
           case "one":
             return `${count} выполняется`;
           case "few":
-            return `${count} выполняется`;
+            return `${count} выполняются`;
           case "many":
-            return `${count} выполняется`;
+            return `${count} выполняются`;
           default:
-            return `${count} выполняется`;
+            return `${count} выполняются`;
         }
       case "vi":
         switch (pluralCategory(input2.count)) {
@@ -273161,19 +273161,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "de":
         return `übersprungen`;
       case "es":
-        return `omitidas`;
+        return `omitida`;
       case "fr":
-        return `ignoré`;
+        return `ignorée`;
       case "ja":
         return `スキップ`;
       case "ko":
         return `건너뜀`;
       case "pl":
-        return `pominięte`;
+        return `pominięta`;
       case "pt-BR":
-        return `pulado`;
+        return `pulada`;
       case "ru":
-        return `пропущено`;
+        return `пропущена`;
       case "vi":
         return `đã bỏ qua`;
       case "zh-Hans":
@@ -273226,20 +273226,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `omitidas: ${count}`;
+            return `${count} omitida`;
           case "many":
-            return `omitidas: ${count}`;
+            return `${count} omitidas`;
           default:
-            return `omitidas: ${count}`;
+            return `${count} omitidas`;
         }
       case "fr":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `ignoré : ${count}`;
+            return `${count} ignorée`;
           case "many":
-            return `ignoré : ${count}`;
+            return `${count} ignorées`;
           default:
-            return `ignoré : ${count}`;
+            return `${count} ignorées`;
         }
       case "ja":
         switch (pluralCategory(input2.count)) {
@@ -273254,33 +273254,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${count} pominięte`;
+            return `${count} pominięta`;
           case "few":
             return `${count} pominięte`;
           case "many":
-            return `${count} pominięte`;
+            return `${count} pominiętych`;
           default:
-            return `${count} pominięte`;
+            return `${count} pominiętej`;
         }
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `pulado: ${count}`;
+            return `${count} pulada`;
           case "many":
-            return `pulado: ${count}`;
+            return `${count} puladas`;
           default:
-            return `pulado: ${count}`;
+            return `${count} puladas`;
         }
       case "ru":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${count} пропущено`;
+            return `${count} пропущена`;
           case "few":
-            return `${count} пропущено`;
+            return `${count} пропущены`;
           case "many":
             return `${count} пропущено`;
           default:
-            return `${count} пропущено`;
+            return `${count} пропущены`;
         }
       case "vi":
         switch (pluralCategory(input2.count)) {
@@ -273328,9 +273328,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "de":
         return `Zeit überschritten`;
       case "es":
-        return `tiempo agotado`;
+        return `con tiempo agotado`;
       case "fr":
-        return `délai dépassé`;
+        return `expirée`;
       case "ja":
         return `タイムアウト`;
       case "ko":
@@ -273338,9 +273338,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         return `przekroczyła limit czasu`;
       case "pt-BR":
-        return `tempo esgotado`;
+        return `com tempo esgotado`;
       case "ru":
-        return `прервано по времени`;
+        return `прервана по времени`;
       case "vi":
         return `hết thời gian chờ`;
       case "zh-Hans":
@@ -273393,20 +273393,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `tiempo agotado: ${count}`;
+            return `${count} con tiempo agotado`;
           case "many":
-            return `tiempo agotado: ${count}`;
+            return `${count} con tiempo agotado`;
           default:
-            return `tiempo agotado: ${count}`;
+            return `${count} con tiempo agotado`;
         }
       case "fr":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `délai dépassé : ${count}`;
+            return `${count} expirée`;
           case "many":
-            return `délai dépassé : ${count}`;
+            return `${count} expirées`;
           default:
-            return `délai dépassé : ${count}`;
+            return `${count} expirées`;
         }
       case "ja":
         switch (pluralCategory(input2.count)) {
@@ -273423,31 +273423,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
           case "one":
             return `${count} przekroczyła limit czasu`;
           case "few":
-            return `${count} przekroczyła limit czasu`;
+            return `${count} przekroczyły limit czasu`;
           case "many":
-            return `${count} przekroczyła limit czasu`;
+            return `${count} przekroczyło limit czasu`;
           default:
-            return `${count} przekroczyła limit czasu`;
+            return `${count} przekroczyło limit czasu`;
         }
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `tempo esgotado: ${count}`;
+            return `${count} com tempo esgotado`;
           case "many":
-            return `tempo esgotado: ${count}`;
+            return `${count} com tempo esgotado`;
           default:
-            return `tempo esgotado: ${count}`;
+            return `${count} com tempo esgotado`;
         }
       case "ru":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${count} прервано по времени`;
+            return `${count} прервана по времени`;
           case "few":
-            return `${count} прервано по времени`;
+            return `${count} прерваны по времени`;
           case "many":
             return `${count} прервано по времени`;
           default:
-            return `${count} прервано по времени`;
+            return `${count} прерваны по времени`;
         }
       case "vi":
         switch (pluralCategory(input2.count)) {
@@ -273631,20 +273631,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `esperando en la cola de su CI: ${count}`;
+            return `${count} esperando en la cola de su CI`;
           case "many":
-            return `esperando en la cola de su CI: ${count}`;
+            return `${count} esperando en la cola de su CI`;
           default:
-            return `esperando en la cola de su CI: ${count}`;
+            return `${count} esperando en la cola de su CI`;
         }
       case "fr":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `en attente dans la file de sa CI : ${count}`;
+            return `${count} en attente dans la file de sa CI`;
           case "many":
-            return `en attente dans la file de sa CI : ${count}`;
+            return `${count} en attente dans la file de sa CI`;
           default:
-            return `en attente dans la file de sa CI : ${count}`;
+            return `${count} en attente dans la file de sa CI`;
         }
       case "ja":
         switch (pluralCategory(input2.count)) {
@@ -273670,11 +273670,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `aguardando na fila do seu CI: ${count}`;
+            return `${count} aguardando na fila do seu CI`;
           case "many":
-            return `aguardando na fila do seu CI: ${count}`;
+            return `${count} aguardando na fila do seu CI`;
           default:
-            return `aguardando na fila do seu CI: ${count}`;
+            return `${count} aguardando na fila do seu CI`;
         }
       case "ru":
         switch (pluralCategory(input2.count)) {
@@ -273741,7 +273741,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `시작 대기 중`;
       case "pl":
-        return `czekają na uruchomienie`;
+        return `czeka na uruchomienie`;
       case "pt-BR":
         return `aguardando início`;
       case "ru":
@@ -273798,20 +273798,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `esperando inicio: ${count}`;
+            return `${count} esperando inicio`;
           case "many":
-            return `esperando inicio: ${count}`;
+            return `${count} esperando inicio`;
           default:
-            return `esperando inicio: ${count}`;
+            return `${count} esperando inicio`;
         }
       case "fr":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `en attente de lancement : ${count}`;
+            return `${count} en attente de lancement`;
           case "many":
-            return `en attente de lancement : ${count}`;
+            return `${count} en attente de lancement`;
           default:
-            return `en attente de lancement : ${count}`;
+            return `${count} en attente de lancement`;
         }
       case "ja":
         switch (pluralCategory(input2.count)) {
@@ -273826,33 +273826,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pl":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `${count} czekają na uruchomienie`;
+            return `${count} czeka na uruchomienie`;
           case "few":
             return `${count} czekają na uruchomienie`;
           case "many":
-            return `${count} czekają na uruchomienie`;
+            return `${count} czeka na uruchomienie`;
           default:
-            return `${count} czekają na uruchomienie`;
+            return `${count} czeka na uruchomienie`;
         }
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
-            return `aguardando início: ${count}`;
+            return `${count} aguardando início`;
           case "many":
-            return `aguardando início: ${count}`;
+            return `${count} aguardando início`;
           default:
-            return `aguardando início: ${count}`;
+            return `${count} aguardando início`;
         }
       case "ru":
         switch (pluralCategory(input2.count)) {
           case "one":
             return `${count} ждёт запуска`;
           case "few":
-            return `${count} ждёт запуска`;
+            return `${count} ждут запуска`;
           case "many":
-            return `${count} ждёт запуска`;
+            return `${count} ждут запуска`;
           default:
-            return `${count} ждёт запуска`;
+            return `${count} ждут запуска`;
         }
       case "vi":
         switch (pluralCategory(input2.count)) {

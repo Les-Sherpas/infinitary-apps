@@ -3568,14 +3568,11 @@ public enum PhoneMessages {
     public static func `phoneCardsTaskKeyHint`() -> String { PhoneWords.format("phoneCardsTaskKeyHint", []) }
     public static func `phoneCharacterFirstMate`() -> String { PhoneWords.format("phoneCharacterFirstMate", []) }
     public static func `phoneChecksAfterDuration`(`duration`: String, `words`: String) -> String { PhoneWords.format("phoneChecksAfterDuration", [`duration`, `words`]) }
-    public static func `phoneChecksAllowedToFail`() -> String { PhoneWords.format("phoneChecksAllowedToFail", []) }
     public static func `phoneChecksCancelled`() -> String { PhoneWords.format("phoneChecksCancelled", []) }
     public static func `phoneChecksCounted`(`count`: Int, `word`: String) -> String { PhoneWords.format("phoneChecksCounted", [`count`, `word`]) }
-    public static func `phoneChecksError`() -> String { PhoneWords.format("phoneChecksError", []) }
     public static func `phoneChecksFailed`() -> String { PhoneWords.format("phoneChecksFailed", []) }
     public static func `phoneChecksForDuration`(`duration`: String, `words`: String) -> String { PhoneWords.format("phoneChecksForDuration", [`duration`, `words`]) }
     public static func `phoneChecksInDuration`(`duration`: String, `words`: String) -> String { PhoneWords.format("phoneChecksInDuration", [`duration`, `words`]) }
-    public static func `phoneChecksNeutral`() -> String { PhoneWords.format("phoneChecksNeutral", []) }
     public static func `phoneChecksPassed`() -> String { PhoneWords.format("phoneChecksPassed", []) }
     public static func `phoneChecksRunning`() -> String { PhoneWords.format("phoneChecksRunning", []) }
     public static func `phoneChecksSkipped`() -> String { PhoneWords.format("phoneChecksSkipped", []) }
@@ -4191,21 +4188,14 @@ public enum PhoneMessages {
     public static func `phoneTaskFactsBlockedByAnother`() -> String { PhoneWords.format("phoneTaskFactsBlockedByAnother", []) }
     public static func `phoneTaskFactsChangeBranch`() -> String { PhoneWords.format("phoneTaskFactsChangeBranch", []) }
     public static func `phoneTaskFactsChangePull`() -> String { PhoneWords.format("phoneTaskFactsChangePull", []) }
-    public static func `phoneTaskFactsCheckDidNotStart`() -> String { PhoneWords.format("phoneTaskFactsCheckDidNotStart", []) }
-    public static func `phoneTaskFactsCheckNeedsDecision`() -> String { PhoneWords.format("phoneTaskFactsCheckNeedsDecision", []) }
-    public static func `phoneTaskFactsCheckOutOfDate`() -> String { PhoneWords.format("phoneTaskFactsCheckOutOfDate", []) }
-    public static func `phoneTaskFactsCheckTimedOut`() -> String { PhoneWords.format("phoneTaskFactsCheckTimedOut", []) }
     public static func `phoneTaskFactsChecksAgo`(`age`: String) -> String { PhoneWords.format("phoneTaskFactsChecksAgo", [`age`]) }
     public static func `phoneTaskFactsChecksIncomplete`() -> String { PhoneWords.format("phoneTaskFactsChecksIncomplete", []) }
     public static func `phoneTaskFactsChecksJustNow`() -> String { PhoneWords.format("phoneTaskFactsChecksJustNow", []) }
     public static func `phoneTaskFactsChecksMergedOutside`() -> String { PhoneWords.format("phoneTaskFactsChecksMergedOutside", []) }
     public static func `phoneTaskFactsChecksNoPull`() -> String { PhoneWords.format("phoneTaskFactsChecksNoPull", []) }
-    public static func `phoneTaskFactsChecksNone`() -> String { PhoneWords.format("phoneTaskFactsChecksNone", []) }
-    public static func `phoneTaskFactsChecksNoneReported`() -> String { PhoneWords.format("phoneTaskFactsChecksNoneReported", []) }
     public static func `phoneTaskFactsChecksNotRead`() -> String { PhoneWords.format("phoneTaskFactsChecksNotRead", []) }
     public static func `phoneTaskFactsChecksOtherVersion`() -> String { PhoneWords.format("phoneTaskFactsChecksOtherVersion", []) }
     public static func `phoneTaskFactsChecksUnreadable`() -> String { PhoneWords.format("phoneTaskFactsChecksUnreadable", []) }
-    public static func `phoneTaskFactsChecksUnreadableWhy`(`problem`: String) -> String { PhoneWords.format("phoneTaskFactsChecksUnreadableWhy", [`problem`]) }
     public static func `phoneTaskFactsClosedAnswered`() -> String { PhoneWords.format("phoneTaskFactsClosedAnswered", []) }
     public static func `phoneTaskFactsClosedFailed`() -> String { PhoneWords.format("phoneTaskFactsClosedFailed", []) }
     public static func `phoneTaskFactsCouldNotStart`() -> String { PhoneWords.format("phoneTaskFactsCouldNotStart", []) }
@@ -12442,14 +12432,11 @@ extension PhoneWords {
         "phoneCardsTaskKeyHint": [],
         "phoneCharacterFirstMate": [],
         "phoneChecksAfterDuration": ["duration", "words"],
-        "phoneChecksAllowedToFail": [],
         "phoneChecksCancelled": [],
         "phoneChecksCounted": ["count", "word"],
-        "phoneChecksError": [],
         "phoneChecksFailed": [],
         "phoneChecksForDuration": ["duration", "words"],
         "phoneChecksInDuration": ["duration", "words"],
-        "phoneChecksNeutral": [],
         "phoneChecksPassed": [],
         "phoneChecksRunning": [],
         "phoneChecksSkipped": [],
@@ -13065,21 +13052,14 @@ extension PhoneWords {
         "phoneTaskFactsBlockedByAnother": [],
         "phoneTaskFactsChangeBranch": [],
         "phoneTaskFactsChangePull": [],
-        "phoneTaskFactsCheckDidNotStart": [],
-        "phoneTaskFactsCheckNeedsDecision": [],
-        "phoneTaskFactsCheckOutOfDate": [],
-        "phoneTaskFactsCheckTimedOut": [],
         "phoneTaskFactsChecksAgo": ["age"],
         "phoneTaskFactsChecksIncomplete": [],
         "phoneTaskFactsChecksJustNow": [],
         "phoneTaskFactsChecksMergedOutside": [],
         "phoneTaskFactsChecksNoPull": [],
-        "phoneTaskFactsChecksNone": [],
-        "phoneTaskFactsChecksNoneReported": [],
         "phoneTaskFactsChecksNotRead": [],
         "phoneTaskFactsChecksOtherVersion": [],
         "phoneTaskFactsChecksUnreadable": [],
-        "phoneTaskFactsChecksUnreadableWhy": ["problem"],
         "phoneTaskFactsClosedAnswered": [],
         "phoneTaskFactsClosedFailed": [],
         "phoneTaskFactsCouldNotStart": [],

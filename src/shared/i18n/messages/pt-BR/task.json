@@ -18,115 +18,115 @@
   "taskBrowserStoppedQuit": "parou quando o Infinitary foi fechado",
   "taskBrowserStoppedTaskClosed": "parou quando a tarefa foi encerrada",
   "taskCaptainPartActivity": "Seu imediato levou a pergunta desta tarefa a você em um cartão: só você pode respondê-la.",
-  "taskChecksAllowedToFail": "falha permitida",
+  "taskChecksAllowedToFail": "pode falhar",
   "taskChecksAllowedToFailCount": {
     "plural": "count",
-    "one": "falha permitida: {count}",
-    "many": "falha permitida: {count}",
-    "other": "falha permitida: {count}"
+    "one": "{count} pode falhar",
+    "many": "{count} podem falhar",
+    "other": "{count} podem falhar"
   },
-  "taskChecksCancelled": "cancelado",
+  "taskChecksCancelled": "cancelada",
   "taskChecksCancelledCount": {
     "plural": "count",
-    "one": "cancelado: {count}",
-    "many": "cancelado: {count}",
-    "other": "cancelado: {count}"
+    "one": "{count} cancelada",
+    "many": "{count} canceladas",
+    "other": "{count} canceladas"
   },
   "taskChecksDidNotStart": "não iniciou",
   "taskChecksDidNotStartCount": {
     "plural": "count",
-    "one": "não iniciou: {count}",
-    "many": "não iniciou: {count}",
-    "other": "não iniciou: {count}"
+    "one": "{count} não iniciou",
+    "many": "{count} não iniciaram",
+    "other": "{count} não iniciaram"
   },
-  "taskChecksError": "erro",
+  "taskChecksError": "com erro",
   "taskChecksErrorCount": {
     "plural": "count",
-    "one": "erro: {count}",
-    "many": "erro: {count}",
-    "other": "erro: {count}"
+    "one": "{count} com erro",
+    "many": "{count} com erro",
+    "other": "{count} com erro"
   },
   "taskChecksFailed": "com falha",
   "taskChecksFailedCount": {
     "plural": "count",
-    "one": "com falha: {count}",
-    "many": "com falha: {count}",
-    "other": "com falha: {count}"
+    "one": "{count} com falha",
+    "many": "{count} com falha",
+    "other": "{count} com falha"
   },
   "taskChecksIncomplete": "leitura incompleta",
   "taskChecksNeedsDecision": "precisa de uma decisão",
   "taskChecksNeedsDecisionCount": {
     "plural": "count",
-    "one": "precisa de uma decisão: {count}",
-    "many": "precisa de uma decisão: {count}",
-    "other": "precisa de uma decisão: {count}"
+    "one": "{count} precisa de uma decisão",
+    "many": "{count} precisam de uma decisão",
+    "other": "{count} precisam de uma decisão"
   },
-  "taskChecksNeutral": "neutro",
+  "taskChecksNeutral": "neutra",
   "taskChecksNeutralCount": {
     "plural": "count",
-    "one": "neutro: {count}",
-    "many": "neutro: {count}",
-    "other": "neutro: {count}"
+    "one": "{count} neutra",
+    "many": "{count} neutras",
+    "other": "{count} neutras"
   },
   "taskChecksNone": "sem verificações",
   "taskChecksNoneReported": "nenhuma relatada",
-  "taskChecksOutOfDate": "desatualizado",
+  "taskChecksOutOfDate": "desatualizada",
   "taskChecksOutOfDateCount": {
     "plural": "count",
-    "one": "desatualizado: {count}",
-    "many": "desatualizado: {count}",
-    "other": "desatualizado: {count}"
+    "one": "{count} desatualizada",
+    "many": "{count} desatualizadas",
+    "other": "{count} desatualizadas"
   },
-  "taskChecksPassed": "aprovado",
+  "taskChecksPassed": "aprovada",
   "taskChecksPassedCount": {
     "plural": "count",
-    "one": "aprovado: {count}",
-    "many": "aprovado: {count}",
-    "other": "aprovado: {count}"
+    "one": "{count} aprovada",
+    "many": "{count} aprovadas",
+    "other": "{count} aprovadas"
   },
   "taskChecksRequiredNotReported": "obrigatória, não relatada",
   "taskChecksRequiredNotReportedCount": {
     "plural": "count",
-    "one": "obrigatória, não relatada: {count}",
-    "many": "obrigatória, não relatada: {count}",
-    "other": "obrigatória, não relatada: {count}"
+    "one": "{count} obrigatória, não relatada",
+    "many": "{count} obrigatórias, não relatadas",
+    "other": "{count} obrigatórias, não relatadas"
   },
   "taskChecksRunning": "em execução",
   "taskChecksRunningCount": {
     "plural": "count",
-    "one": "em execução: {count}",
-    "many": "em execução: {count}",
-    "other": "em execução: {count}"
+    "one": "{count} em execução",
+    "many": "{count} em execução",
+    "other": "{count} em execução"
   },
-  "taskChecksSkipped": "pulado",
+  "taskChecksSkipped": "pulada",
   "taskChecksSkippedCount": {
     "plural": "count",
-    "one": "pulado: {count}",
-    "many": "pulado: {count}",
-    "other": "pulado: {count}"
+    "one": "{count} pulada",
+    "many": "{count} puladas",
+    "other": "{count} puladas"
   },
-  "taskChecksTimedOut": "tempo esgotado",
+  "taskChecksTimedOut": "com tempo esgotado",
   "taskChecksTimedOutCount": {
     "plural": "count",
-    "one": "tempo esgotado: {count}",
-    "many": "tempo esgotado: {count}",
-    "other": "tempo esgotado: {count}"
+    "one": "{count} com tempo esgotado",
+    "many": "{count} com tempo esgotado",
+    "other": "{count} com tempo esgotado"
   },
   "taskChecksUnreadable": "não é possível ler todas as verificações: {problem}",
   "taskChecksWaitingForBatch": "aguardando seu lote",
   "taskChecksWaitingInQueue": "aguardando na fila do seu CI",
   "taskChecksWaitingInQueueCount": {
     "plural": "count",
-    "one": "aguardando na fila do seu CI: {count}",
-    "many": "aguardando na fila do seu CI: {count}",
-    "other": "aguardando na fila do seu CI: {count}"
+    "one": "{count} aguardando na fila do seu CI",
+    "many": "{count} aguardando na fila do seu CI",
+    "other": "{count} aguardando na fila do seu CI"
   },
   "taskChecksWaitingToStart": "aguardando início",
   "taskChecksWaitingToStartCount": {
     "plural": "count",
-    "one": "aguardando início: {count}",
-    "many": "aguardando início: {count}",
-    "other": "aguardando início: {count}"
+    "one": "{count} aguardando início",
+    "many": "{count} aguardando início",
+    "other": "{count} aguardando início"
   },
   "taskFilesListen": "Ouvir",
   "taskFilesNone": "Nenhum cartão desta tarefa tem ainda um arquivo, imagem, gravação ou clipe de som.",

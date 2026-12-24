@@ -18,29 +18,29 @@
   "taskBrowserStoppedQuit": "остановлен при выходе из Infinitary",
   "taskBrowserStoppedTaskClosed": "остановлен при закрытии задачи",
   "taskCaptainPartActivity": "Ваш старпом задал вам вопрос этой задачи на карточке: ответить на него можете только вы.",
-  "taskChecksAllowedToFail": "необязательно",
+  "taskChecksAllowedToFail": "необязательная",
   "taskChecksAllowedToFailCount": {
     "plural": "count",
-    "one": "{count} необязательно",
-    "few": "{count} необязательно",
-    "many": "{count} необязательно",
-    "other": "{count} необязательно"
+    "one": "{count} необязательная",
+    "few": "{count} необязательные",
+    "many": "{count} необязательных",
+    "other": "{count} необязательные"
   },
-  "taskChecksCancelled": "отменено",
+  "taskChecksCancelled": "отменена",
   "taskChecksCancelledCount": {
     "plural": "count",
-    "one": "{count} отменено",
-    "few": "{count} отменено",
+    "one": "{count} отменена",
+    "few": "{count} отменены",
     "many": "{count} отменено",
-    "other": "{count} отменено"
+    "other": "{count} отменены"
   },
-  "taskChecksDidNotStart": "не запустилось",
+  "taskChecksDidNotStart": "не запустилась",
   "taskChecksDidNotStartCount": {
     "plural": "count",
-    "one": "{count} не запустилось",
-    "few": "{count} не запустилось",
-    "many": "{count} не запустилось",
-    "other": "{count} не запустилось"
+    "one": "{count} не запустилась",
+    "few": "{count} не запустились",
+    "many": "{count} не запустились",
+    "other": "{count} не запустились"
   },
   "taskChecksError": "с ошибкой",
   "taskChecksErrorCount": {
@@ -50,80 +50,80 @@
     "many": "{count} с ошибкой",
     "other": "{count} с ошибкой"
   },
-  "taskChecksFailed": "не пройдено",
+  "taskChecksFailed": "не пройдена",
   "taskChecksFailedCount": {
     "plural": "count",
-    "one": "{count} не пройдено",
-    "few": "{count} не пройдено",
+    "one": "{count} не пройдена",
+    "few": "{count} не пройдены",
     "many": "{count} не пройдено",
-    "other": "{count} не пройдено"
+    "other": "{count} не пройдены"
   },
   "taskChecksIncomplete": "данные неполные",
   "taskChecksNeedsDecision": "ждёт решения",
   "taskChecksNeedsDecisionCount": {
     "plural": "count",
     "one": "{count} ждёт решения",
-    "few": "{count} ждёт решения",
-    "many": "{count} ждёт решения",
-    "other": "{count} ждёт решения"
+    "few": "{count} ждут решения",
+    "many": "{count} ждут решения",
+    "other": "{count} ждут решения"
   },
-  "taskChecksNeutral": "нейтрально",
+  "taskChecksNeutral": "нейтральная",
   "taskChecksNeutralCount": {
     "plural": "count",
-    "one": "{count} нейтрально",
-    "few": "{count} нейтрально",
-    "many": "{count} нейтрально",
-    "other": "{count} нейтрально"
+    "one": "{count} нейтральная",
+    "few": "{count} нейтральные",
+    "many": "{count} нейтральных",
+    "other": "{count} нейтральные"
   },
   "taskChecksNone": "проверок нет",
   "taskChecksNoneReported": "сведений нет",
-  "taskChecksOutOfDate": "устарело",
+  "taskChecksOutOfDate": "устарела",
   "taskChecksOutOfDateCount": {
     "plural": "count",
-    "one": "{count} устарело",
-    "few": "{count} устарело",
-    "many": "{count} устарело",
-    "other": "{count} устарело"
+    "one": "{count} устарела",
+    "few": "{count} устарели",
+    "many": "{count} устарели",
+    "other": "{count} устарели"
   },
-  "taskChecksPassed": "пройдено",
+  "taskChecksPassed": "пройдена",
   "taskChecksPassedCount": {
     "plural": "count",
-    "one": "{count} пройдено",
-    "few": "{count} пройдено",
+    "one": "{count} пройдена",
+    "few": "{count} пройдены",
     "many": "{count} пройдено",
-    "other": "{count} пройдено"
+    "other": "{count} пройдены"
   },
   "taskChecksRequiredNotReported": "обязательна, не сообщила",
   "taskChecksRequiredNotReportedCount": {
     "plural": "count",
     "one": "{count} обязательна, не сообщила",
-    "few": "{count} обязательна, не сообщила",
-    "many": "{count} обязательна, не сообщила",
-    "other": "{count} обязательна, не сообщила"
+    "few": "{count} обязательны, не сообщили",
+    "many": "{count} обязательны, не сообщили",
+    "other": "{count} обязательны, не сообщили"
   },
   "taskChecksRunning": "выполняется",
   "taskChecksRunningCount": {
     "plural": "count",
     "one": "{count} выполняется",
-    "few": "{count} выполняется",
-    "many": "{count} выполняется",
-    "other": "{count} выполняется"
+    "few": "{count} выполняются",
+    "many": "{count} выполняются",
+    "other": "{count} выполняются"
   },
-  "taskChecksSkipped": "пропущено",
+  "taskChecksSkipped": "пропущена",
   "taskChecksSkippedCount": {
     "plural": "count",
-    "one": "{count} пропущено",
-    "few": "{count} пропущено",
+    "one": "{count} пропущена",
+    "few": "{count} пропущены",
     "many": "{count} пропущено",
-    "other": "{count} пропущено"
+    "other": "{count} пропущены"
   },
-  "taskChecksTimedOut": "прервано по времени",
+  "taskChecksTimedOut": "прервана по времени",
   "taskChecksTimedOutCount": {
     "plural": "count",
-    "one": "{count} прервано по времени",
-    "few": "{count} прервано по времени",
+    "one": "{count} прервана по времени",
+    "few": "{count} прерваны по времени",
     "many": "{count} прервано по времени",
-    "other": "{count} прервано по времени"
+    "other": "{count} прерваны по времени"
   },
   "taskChecksUnreadable": "не удаётся прочитать все проверки: {problem}",
   "taskChecksWaitingForBatch": "ждёт своего пакета",
@@ -139,9 +139,9 @@
   "taskChecksWaitingToStartCount": {
     "plural": "count",
     "one": "{count} ждёт запуска",
-    "few": "{count} ждёт запуска",
-    "many": "{count} ждёт запуска",
-    "other": "{count} ждёт запуска"
+    "few": "{count} ждут запуска",
+    "many": "{count} ждут запуска",
+    "other": "{count} ждут запуска"
   },
   "taskFilesListen": "Слушать",
   "taskFilesNone": "Ни в одной карточке этой задачи пока нет файла, изображения, записи или звукового фрагмента.",

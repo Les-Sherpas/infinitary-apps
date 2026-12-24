@@ -18,115 +18,115 @@
   "taskBrowserStoppedQuit": "arrêté quand Infinitary a quitté",
   "taskBrowserStoppedTaskClosed": "arrêté à la clôture de la tâche",
   "taskCaptainPartActivity": "Votre second vous a posé la question de cette tâche sur une carte : vous seul pouvez y répondre.",
-  "taskChecksAllowedToFail": "échec autorisé",
+  "taskChecksAllowedToFail": "autorisée à échouer",
   "taskChecksAllowedToFailCount": {
     "plural": "count",
-    "one": "échec autorisé : {count}",
-    "many": "échec autorisé : {count}",
-    "other": "échec autorisé : {count}"
+    "one": "{count} autorisée à échouer",
+    "many": "{count} autorisées à échouer",
+    "other": "{count} autorisées à échouer"
   },
-  "taskChecksCancelled": "annulé",
+  "taskChecksCancelled": "annulée",
   "taskChecksCancelledCount": {
     "plural": "count",
-    "one": "annulé : {count}",
-    "many": "annulé : {count}",
-    "other": "annulé : {count}"
+    "one": "{count} annulée",
+    "many": "{count} annulées",
+    "other": "{count} annulées"
   },
   "taskChecksDidNotStart": "non démarrée",
   "taskChecksDidNotStartCount": {
     "plural": "count",
-    "one": "non démarrée : {count}",
-    "many": "non démarrée : {count}",
-    "other": "non démarrée : {count}"
+    "one": "{count} non démarrée",
+    "many": "{count} non démarrées",
+    "other": "{count} non démarrées"
   },
-  "taskChecksError": "anomalie",
+  "taskChecksError": "en anomalie",
   "taskChecksErrorCount": {
     "plural": "count",
-    "one": "anomalie : {count}",
-    "many": "anomalie : {count}",
-    "other": "anomalie : {count}"
+    "one": "{count} en anomalie",
+    "many": "{count} en anomalie",
+    "other": "{count} en anomalie"
   },
-  "taskChecksFailed": "échoué",
+  "taskChecksFailed": "échouée",
   "taskChecksFailedCount": {
     "plural": "count",
-    "one": "échoué : {count}",
-    "many": "échoué : {count}",
-    "other": "échoué : {count}"
+    "one": "{count} échouée",
+    "many": "{count} échouées",
+    "other": "{count} échouées"
   },
   "taskChecksIncomplete": "lecture incomplète",
-  "taskChecksNeedsDecision": "décision requise",
+  "taskChecksNeedsDecision": "en attente de décision",
   "taskChecksNeedsDecisionCount": {
     "plural": "count",
-    "one": "décision requise : {count}",
-    "many": "décision requise : {count}",
-    "other": "décision requise : {count}"
+    "one": "{count} en attente de décision",
+    "many": "{count} en attente de décision",
+    "other": "{count} en attente de décision"
   },
   "taskChecksNeutral": "neutre",
   "taskChecksNeutralCount": {
     "plural": "count",
-    "one": "neutre : {count}",
-    "many": "neutre : {count}",
-    "other": "neutre : {count}"
+    "one": "{count} neutre",
+    "many": "{count} neutres",
+    "other": "{count} neutres"
   },
   "taskChecksNone": "aucune vérification",
   "taskChecksNoneReported": "aucune signalée",
   "taskChecksOutOfDate": "obsolète",
   "taskChecksOutOfDateCount": {
     "plural": "count",
-    "one": "obsolète : {count}",
-    "many": "obsolète : {count}",
-    "other": "obsolète : {count}"
+    "one": "{count} obsolète",
+    "many": "{count} obsolètes",
+    "other": "{count} obsolètes"
   },
-  "taskChecksPassed": "réussi",
+  "taskChecksPassed": "réussie",
   "taskChecksPassedCount": {
     "plural": "count",
-    "one": "réussi : {count}",
-    "many": "réussi : {count}",
-    "other": "réussi : {count}"
+    "one": "{count} réussie",
+    "many": "{count} réussies",
+    "other": "{count} réussies"
   },
   "taskChecksRequiredNotReported": "obligatoire, non signalée",
   "taskChecksRequiredNotReportedCount": {
     "plural": "count",
-    "one": "obligatoire, non signalée : {count}",
-    "many": "obligatoire, non signalée : {count}",
-    "other": "obligatoire, non signalée : {count}"
+    "one": "{count} obligatoire, non signalée",
+    "many": "{count} obligatoires, non signalées",
+    "other": "{count} obligatoires, non signalées"
   },
   "taskChecksRunning": "en cours",
   "taskChecksRunningCount": {
     "plural": "count",
-    "one": "en cours : {count}",
-    "many": "en cours : {count}",
-    "other": "en cours : {count}"
+    "one": "{count} en cours",
+    "many": "{count} en cours",
+    "other": "{count} en cours"
   },
-  "taskChecksSkipped": "ignoré",
+  "taskChecksSkipped": "ignorée",
   "taskChecksSkippedCount": {
     "plural": "count",
-    "one": "ignoré : {count}",
-    "many": "ignoré : {count}",
-    "other": "ignoré : {count}"
+    "one": "{count} ignorée",
+    "many": "{count} ignorées",
+    "other": "{count} ignorées"
   },
-  "taskChecksTimedOut": "délai dépassé",
+  "taskChecksTimedOut": "expirée",
   "taskChecksTimedOutCount": {
     "plural": "count",
-    "one": "délai dépassé : {count}",
-    "many": "délai dépassé : {count}",
-    "other": "délai dépassé : {count}"
+    "one": "{count} expirée",
+    "many": "{count} expirées",
+    "other": "{count} expirées"
   },
   "taskChecksUnreadable": "impossible de lire toutes les vérifications : {problem}",
   "taskChecksWaitingForBatch": "en attente de son lot",
   "taskChecksWaitingInQueue": "en attente dans la file de sa CI",
   "taskChecksWaitingInQueueCount": {
     "plural": "count",
-    "one": "en attente dans la file de sa CI : {count}",
-    "many": "en attente dans la file de sa CI : {count}",
-    "other": "en attente dans la file de sa CI : {count}"
+    "one": "{count} en attente dans la file de sa CI",
+    "many": "{count} en attente dans la file de sa CI",
+    "other": "{count} en attente dans la file de sa CI"
   },
   "taskChecksWaitingToStart": "en attente de lancement",
   "taskChecksWaitingToStartCount": {
     "plural": "count",
-    "one": "en attente de lancement : {count}",
-    "many": "en attente de lancement : {count}",
-    "other": "en attente de lancement : {count}"
+    "one": "{count} en attente de lancement",
+    "many": "{count} en attente de lancement",
+    "other": "{count} en attente de lancement"
   },
   "taskFilesListen": "Écouter",
   "taskFilesNone": "Aucune carte de cette tâche ne contient encore de fichier, d'image, d'enregistrement ou d'extrait sonore.",
