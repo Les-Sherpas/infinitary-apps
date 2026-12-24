@@ -1282,7 +1282,10 @@ export class InboxStore {
     this.changed();
     return (
       this.db
-        .prepare("UPDATE inbox SET payload = ? WHERE id = ? AND delivered_at IS NOT NULL")
+        .prepare(
+          // i18n-exempt: SQL, never shown to a person
+          "UPDATE inbox SET payload = ? WHERE id = ? AND delivered_at IS NOT NULL",
+        )
         .run(encodeWake(body), id).changes > 0
     );
   }

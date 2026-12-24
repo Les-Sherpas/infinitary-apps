@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
+import { PRIORITY_NOTICE_LEAD } from "../../src/core/orchestrator/priorityNotice";
 import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
 import type { TaskView } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -14,7 +15,6 @@ import {
   askPriority,
   askTitle,
   PRIORITY_NOTICE_ANSWER,
-  PRIORITY_NOTICE_OPENING,
   PRIORITY_NOTICE_TITLE,
   PRIORITY_NOTICE_WAIT,
   priorityNotice,
@@ -62,7 +62,7 @@ const crewmateTold = () =>
 /** Each notice the crewmate's model was sent, by the levels it names. */
 const notices = () =>
   crewmateTold()
-    .filter((words) => words.includes(PRIORITY_NOTICE_OPENING))
+    .filter((words) => words.includes(PRIORITY_NOTICE_LEAD))
     .map((words) =>
       /priority changed from (.+?) to (.+?)\. /.exec(words)?.slice(1, 3).join(" -> "),
     );
@@ -77,11 +77,15 @@ const saved = (taskId: string) =>
   readSavedData(userDataDir, (db) => {
     const row = db
       .prepare(
-        "SELECT activity, idle_since, gate_kind, gate_until, gate_reason, delivery_json FROM tasks WHERE id = ?",
+        `SELECT t.activity, t.gate_kind, t.gate_until, t.gate_reason, e.idle_since, e.turn_json
+         FROM tasks t JOIN task_execution e ON e.task_id = t.id WHERE t.id = ?`,
       )
-      .get(taskId) as Record<string, unknown> & { activity: string; delivery_json: string | null };
-    const { activity, delivery_json, ...wait } = row;
-    const { checkBack } = JSON.parse(delivery_json ?? "{}") as {
+      .get(taskId) as
+      | (Record<string, unknown> & { activity: string; turn_json: string | null })
+      | undefined;
+    if (!row) return undefined;
+    const { activity, turn_json, ...wait } = row;
+    const { checkBack } = JSON.parse(turn_json ?? "{}") as {
       checkBack?: { waitingFor?: string };
     };
     return { activity, wait: { ...wait, checkBack } };
@@ -95,7 +99,7 @@ test("a waiting crewmate hears a raise and a lowering of its task's priority onc
   await expect
     .poll(() => saved(task.id), { timeout: 30_000 })
     .toMatchObject({ activity: "idle", wait: { checkBack: { waitingFor: PRIORITY_NOTICE_WAIT } } });
-  const waiting = saved(task.id).wait;
+  const waiting = saved(task.id)?.wait;
   expect(waiting).toMatchObject({ gate_kind: "at-time" });
 
   // Before the raise: a new title, then the priority the task already has.
@@ -137,7 +141,7 @@ test("a waiting crewmate hears a raise and a lowering of its task's priority onc
       {
         crewmateTold: crewmateTold().slice(told),
         waitBefore: waiting,
-        waitAfter: saved(task.id).wait,
+        waitAfter: saved(task.id)?.wait,
       },
       null,
       2,

@@ -20,10 +20,13 @@ export type PriorityNoticeFacts = {
   read?: true;
 };
 
+// i18n-exempt: served to the crewmate's model, never shown to a person
+export const PRIORITY_NOTICE_LEAD = "Your task's priority changed from";
+
 export const PRIORITY_NOTICE_WORDS: KindWords<PriorityNoticeFacts> = {
   "task-priority-changed": (facts) =>
     // i18n-exempt: served to the crewmate's model, never shown to a person
-    `Your task's priority changed from ${priorityWords(facts.from)} to ${priorityWords(facts.to)}. If something you asked for at the old priority still waits its turn, such as a check that has not started, ask for it again at the new one, and leave what has started. This notice ends nothing you wait for and changes neither your scope nor your instructions. When nothing needs asking again, it needs no tool call and no report; when asking again changes what you wait for, report that.`,
+    `${PRIORITY_NOTICE_LEAD} ${priorityWords(facts.from)} to ${priorityWords(facts.to)}. If something you asked for at the old priority still waits its turn, such as a check that has not started, ask for it again at the new one, and leave what has started. This notice ends nothing you wait for and changes neither your scope nor your instructions. When nothing needs asking again, it needs no tool call and no report; when asking again changes what you wait for, report that.`,
 };
 
 type NoticeRow = InboxRow & { facts: PriorityNoticeFacts };

@@ -1,3 +1,4 @@
+import { PRIORITY_NOTICE_LEAD } from "../../../src/core/orchestrator/priorityNotice";
 import type { Scenario } from "../mockProvider";
 import { calledTool, sinceLastUser } from "../providerRequest";
 
@@ -10,8 +11,6 @@ import { calledTool, sinceLastUser } from "../providerRequest";
 export const PRIORITY_NOTICE_TITLE = "Publish the meter release";
 export const PRIORITY_NOTICE_WAIT = "the queued release check";
 export const PRIORITY_NOTICE_ANSWER = "Noted; nothing I asked for still waits its turn.";
-/** The notice's opening, as its crewmate is served it. */
-export const PRIORITY_NOTICE_OPENING = "Your task's priority changed from";
 
 /** The captain's words for each edit, which the stand-in first mate reads. */
 export const askPriority = (key: string, priority: number) => `Set ${key} to priority ${priority}.`;
@@ -32,7 +31,7 @@ export const priorityNotice: Scenario = () => (request) => {
     return { calls: [{ name: "update_task", args }] };
   }
   if (!body.includes(PRIORITY_NOTICE_TITLE)) return undefined;
-  if (turn.user.includes(PRIORITY_NOTICE_OPENING)) return { text: PRIORITY_NOTICE_ANSWER };
+  if (turn.user.includes(PRIORITY_NOTICE_LEAD)) return { text: PRIORITY_NOTICE_ANSWER };
   if (calledTool(body, "report")) return { text: "The release waits for its check." };
   return {
     calls: [
