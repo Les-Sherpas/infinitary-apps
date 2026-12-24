@@ -133,9 +133,11 @@ async function blockedLine() {
       count(reads.overridden, taskId);
       return false;
     },
+    // A moving task with no run here: the line must look for it among every waiting run, and none
+    // leaves. With no task moving the line looks at no run, and a read per run would go unseen.
     moving: () => {
       moving.lists++;
-      return new Set<string>();
+      return new Set(["task-moving-elsewhere"]);
     },
   });
   const wrappers = new AbortController();
