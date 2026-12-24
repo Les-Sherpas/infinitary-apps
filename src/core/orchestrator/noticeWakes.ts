@@ -35,7 +35,7 @@ import { appTool, seatTool } from "../axi/appToolWords";
 import type { CorrectionInput, CorrectionReview } from "../decisions/correctionTypes";
 import type { ForgeReadiness } from "../forge";
 import type { FreezeLine } from "../freeze/freezeRecorder";
-import type { FreezeLocation, VersionSummary } from "../freeze/freezeTally";
+import type { FreezeLocation, SampledStall, VersionSummary } from "../freeze/freezeTally";
 import { capWithOverflow } from "../overflow";
 import { failingReadWords } from "../personal/panelReadWords";
 import type { DiskWarningVolume } from "../placed/diskWarning";
@@ -679,6 +679,27 @@ function freezeLocationLine(location: FreezeLocation, place: number): string {
   return `${place}. ${location.stalls} stalls, ${location.stallMs} ms in all, ${location.cpuMs} ms processor time, longest ${location.longestMs} ms, first ${location.firstAt}, last ${location.lastAt}${marks.length ? `, ${marks.join(", ")}` : ""}: ${path}`;
 }
 
+function sampledStallLine(stall: SampledStall, place: number): string {
+  const path = stall.frames
+    .map(
+      (frame) =>
+        `${frame.name}${frame.offset === undefined ? "" : ` + ${frame.offset}`} (${frame.library})`,
+    )
+    .join(" <- ");
+  // i18n-exempt: a wake served to the first mate, never shown to a person
+  const length = stall.wallMs === undefined ? "never finished" : `${stall.wallMs} ms`;
+  const innermost = stall.frames[0]?.samples ?? 0;
+  // i18n-exempt: a wake served to the first mate, never shown to a person
+  return `${place}. ${length}, began ${stall.at}, incident ${stall.incidentId}, innermost frame in ${innermost} of ${stall.samples} stacks: ${path}`;
+}
+
+/** The native stacks of a version's sampled stalls, or nothing when it has none. */
+function sampledStallWords(sampled: VersionSummary["sampled"]): string {
+  if (!sampled?.length) return "";
+  // i18n-exempt: a wake served to the first mate, never shown to a person
+  return `Native stacks of the main thread, each sampled inside a stall that had gone seconds with no JavaScript frame read, unfinished and longest first; innermost first, each name with the bytes past its start and its library (a very large number of bytes means that library ships without the function's own name, so the name is only the nearest one before it). Carry them into the brief beside the locations:\n${capWithOverflow(sampled.map((stall, index) => sampledStallLine(stall, index + 1)).join("\n"), "freeze-native-stacks")}\n`;
+}
+
 /** One installed version's whole freeze tally, as the first mate hears it at the next version's first start. */
 function renderFreezeSummary(
   project: { id: string; name: string },
@@ -702,7 +723,7 @@ function renderFreezeSummary(
       ? `The longest stopped it for ${example.wallMs} ms at ${example.at}, ${example.cpuMs} ms of that its own processor time`
       : `None finished; the newest that never finished began at ${example.at}`;
   const timing = `capture requested: ${example.captureRequestedAt ?? "not recorded"}; captured: ${example.capturedAt ?? "not recorded"}; incident: ${example.incidentId ?? "not recorded"}; status: ${example.status ?? "not recorded"}.`;
-  return `[fm-op] the app has started on a version after ${summary.version}, so that version's freeze record is complete: over ${summary.runs} runs of it on this computer and ${Math.round(minutes)} minutes awake, the freeze recorder saw its main thread, which handles the captain's clicks and keys, stop answering ${summary.stalls} times${perMinute}, ${summary.stallMs} ms in all, ${summary.cpuMs} ms of that the main thread's own processor time${span}${unfinished}.${build}${locations}${exampleWords}; ${timing} The app's own source is the captain's project "${project.name}" (repo_id ${project.id}). ${FREEZE_GUIDANCE} Carry the version and build identity, each location's counts and times, the longest stall's incident and capture timing and missing evidence into its brief, without inventing unavailable facts. ${FREEZE_REPAIR} You hear one automatic summary per installed app version, when the app first starts on the next one; individual incidents stay in the local record.`;
+  return `[fm-op] the app has started on a version after ${summary.version}, so that version's freeze record is complete: over ${summary.runs} runs of it on this computer and ${Math.round(minutes)} minutes awake, the freeze recorder saw its main thread, which handles the captain's clicks and keys, stop answering ${summary.stalls} times${perMinute}, ${summary.stallMs} ms in all, ${summary.cpuMs} ms of that the main thread's own processor time${span}${unfinished}.${build}${locations}${sampledStallWords(summary.sampled)}${exampleWords}; ${timing} The app's own source is the captain's project "${project.name}" (repo_id ${project.id}). ${FREEZE_GUIDANCE} Carry the version and build identity, each location's counts and times, the longest stall's incident and capture timing and missing evidence into its brief, without inventing unavailable facts. ${FREEZE_REPAIR} You hear one automatic summary per installed app version, when the app first starts on the next one; individual incidents stay in the local record.`;
 }
 
 /** A recorded main thread freeze: a version's summary, or a wake saved before INF-3044. */

@@ -514,6 +514,81 @@ const CASES: WordsCases<FirstmateNoticeWakeKind> = {
         '[fm-op] the app has started on a version after 0.6.3-alpha.280, so that version\'s freeze record is complete: over 3 runs of it on this computer and 150 minutes awake, the freeze recorder saw its main thread, which handles the captain\'s clicks and keys, stop answering 500 times (about 3.3 a minute awake), 79400 ms in all, 77100 ms of that the main thread\'s own processor time, from 2026-11-07T08:18:22.000Z through 2026-11-07T10:47:51.000Z, and found 1 that never finished, whose duration, processor time and location are unknown. Version build identity: {"computer":"a Mac","version":"0.6.3-alpha.280","commit":"8421eddf0010a80709febc5ad5d8fbfd661878a1","mutable":false}. Every captured location, most time first; each is one captured JavaScript call path, innermost first, not a cause or per-function timing ("waited": the main thread spent under half that stall on its own processor, so it was likely waiting outside JavaScript and the names may come from code that ran after the wait; "late": the names were read only after that stall had ended):\n1. 179 stalls, 32220 ms in all, 31870 ms processor time, longest 1204 ms, first 2026-11-07T08:18:22.000Z, last 2026-11-07T10:47:51.000Z, 2 marked late: listFeed (out/main/index.js:52310:11) <- recentFeed (out/main/index.js:61022:7)\n2. 124 stalls, 19840 ms in all, 19510 ms processor time, longest 412 ms, first 2026-11-07T08:20:01.000Z, last 2026-11-07T10:44:12.000Z: resolveKey (out/main/index.js:40118:5)\n3. 197 stalls, 27340 ms in all, 25720 ms processor time, longest 980 ms, first 2026-11-07T08:19:40.000Z, last 2026-11-07T10:46:02.000Z, 31 marked waited: no JavaScript frames captured\nThe longest stopped it for 1204 ms at 2026-11-07T08:41:13.000Z, 1188 ms of that its own processor time; capture requested: 2026-11-07T08:41:13.060Z; captured: 2026-11-07T08:41:14.210Z; incident: fz-77; status: completed. The app\'s own source is the captain\'s project "infinitary" (repo_id b3483155). Every stack is only a captured location, not a cause: even high processor use and a capture before recovery can name short JavaScript after long native work. Treat any cause as a hypothesis until measured. Judge whether investigation is worthwhile. If it is, first judge whether a standing direction already says what to do with this app\'s stalls: if one says to start diagnosis, start a fix task in that project now whose first work is diagnosis, not a targeted repair, cite that direction\'s d: id, and show no card. If an open task already investigates these stalls, hand it this notice instead. Otherwise tell the captain once and offer that fix task on a decision card. Carry the version and build identity, each location\'s counts and times, the longest stall\'s incident and capture timing and missing evidence into its brief, without inventing unavailable facts. Before choosing a targeted repair, measure the suspected work in the affected context; require causal before/after evidence with comparable workload and instrumentation, not just a faster unrelated snapshot or a changed stack. If the evidence does not establish a cause, report it as unknown rather than substituting another hypothesis. Unless a direction already answered, file or start nothing before their choice. You hear one automatic summary per installed app version, when the app first starts on the next one; individual incidents stay in the local record.',
     },
     {
+      name: "a version whose longest stalls were sampled outside JavaScript",
+      wake: {
+        facts: {
+          kind: "freeze-recorded",
+          project: { id: "b3483155", name: "infinitary" },
+          summary: {
+            version: "0.8.20-alpha.235",
+            runs: 1,
+            runningMs: 49_920_000,
+            stalls: 1,
+            stallMs: 48_102,
+            cpuMs: 44,
+            interrupted: 1,
+            locations: [
+              {
+                frames: [
+                  { name: "onStreamRead", file: "stream_base_commons", line: 171, column: 22 },
+                ],
+                stalls: 1,
+                stallMs: 48_102,
+                cpuMs: 44,
+                longestMs: 48_102,
+                firstAt: "2026-12-20T08:10:46.089Z",
+                lastAt: "2026-12-20T08:10:46.089Z",
+                waited: 1,
+                late: 0,
+              },
+            ],
+            sampled: [
+              {
+                incidentId: "fz-91",
+                at: "2026-12-20T09:02:11.000Z",
+                samples: 88,
+                frames: [
+                  { name: "???", library: "<unknown binary>", samples: 51 },
+                  { name: "start", library: "dyld", samples: 88, offset: 6_652 },
+                ],
+              },
+              {
+                incidentId: "fz-90",
+                at: "2026-12-20T08:10:46.089Z",
+                wallMs: 48_102,
+                samples: 89,
+                frames: [
+                  {
+                    name: "__psynch_cvwait",
+                    library: "libsystem_kernel.dylib",
+                    samples: 89,
+                    offset: 8,
+                  },
+                  {
+                    name: "_pthread_cond_wait",
+                    library: "libsystem_pthread.dylib",
+                    samples: 89,
+                    offset: 1_024,
+                  },
+                ],
+              },
+            ],
+            example: {
+              incidentId: "fz-90",
+              status: "completed",
+              at: "2026-12-20T08:10:46.089Z",
+              wallMs: 48_102,
+              cpuMs: 44,
+              frames: [],
+              uncertain: "waited",
+            },
+          },
+        },
+      },
+      words:
+        "[fm-op] the app has started on a version after 0.8.20-alpha.235, so that version's freeze record is complete: over 1 runs of it on this computer and 832 minutes awake, the freeze recorder saw its main thread, which handles the captain's clicks and keys, stop answering 1 times (about 0.0 a minute awake), 48102 ms in all, 44 ms of that the main thread's own processor time, and found 1 that never finished, whose duration, processor time and location are unknown. Version build identity: not recorded. Every captured location, most time first; each is one captured JavaScript call path, innermost first, not a cause or per-function timing (\"waited\": the main thread spent under half that stall on its own processor, so it was likely waiting outside JavaScript and the names may come from code that ran after the wait; \"late\": the names were read only after that stall had ended):\n1. 1 stalls, 48102 ms in all, 44 ms processor time, longest 48102 ms, first 2026-12-20T08:10:46.089Z, last 2026-12-20T08:10:46.089Z, 1 marked waited: onStreamRead (stream_base_commons:171:22)\nNative stacks of the main thread, each sampled inside a stall that had gone seconds with no JavaScript frame read, unfinished and longest first; innermost first, each name with the bytes past its start and its library (a very large number of bytes means that library ships without the function's own name, so the name is only the nearest one before it). Carry them into the brief beside the locations:\n1. never finished, began 2026-12-20T09:02:11.000Z, incident fz-91, innermost frame in 51 of 88 stacks: ??? (<unknown binary>) <- start + 6652 (dyld)\n2. 48102 ms, began 2026-12-20T08:10:46.089Z, incident fz-90, innermost frame in 89 of 89 stacks: __psynch_cvwait + 8 (libsystem_kernel.dylib) <- _pthread_cond_wait + 1024 (libsystem_pthread.dylib)\nThe longest stopped it for 48102 ms at 2026-12-20T08:10:46.089Z, 44 ms of that its own processor time; capture requested: not recorded; captured: not recorded; incident: fz-90; status: completed. The app's own source is the captain's project \"infinitary\" (repo_id b3483155). Every stack is only a captured location, not a cause: even high processor use and a capture before recovery can name short JavaScript after long native work. Treat any cause as a hypothesis until measured. Judge whether investigation is worthwhile. If it is, first judge whether a standing direction already says what to do with this app's stalls: if one says to start diagnosis, start a fix task in that project now whose first work is diagnosis, not a targeted repair, cite that direction's d: id, and show no card. If an open task already investigates these stalls, hand it this notice instead. Otherwise tell the captain once and offer that fix task on a decision card. Carry the version and build identity, each location's counts and times, the longest stall's incident and capture timing and missing evidence into its brief, without inventing unavailable facts. Before choosing a targeted repair, measure the suspected work in the affected context; require causal before/after evidence with comparable workload and instrumentation, not just a faster unrelated snapshot or a changed stack. If the evidence does not establish a cause, report it as unknown rather than substituting another hypothesis. Unless a direction already answered, file or start nothing before their choice. You hear one automatic summary per installed app version, when the app first starts on the next one; individual incidents stay in the local record.",
+    },
+    {
       name: "a measured stall with frames, saved before the version summary",
       wake: {
         facts: {
