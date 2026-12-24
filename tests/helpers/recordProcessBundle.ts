@@ -31,6 +31,9 @@ export async function bundleNodeProcess(entry: string): Promise<string> {
       emptyOutDir: false,
       minify: false,
       target: "node24",
+      // `ws` guards these optional packages with a try of its own. Under Vitest's
+      // NODE_ENV, Vite puts a module that throws as it loads in a missing one's place.
+      commonjsOptions: { ignore: ["bufferutil", "utf-8-validate"] },
       rollupOptions: {
         external: ["better-sqlite3"],
         output: {
