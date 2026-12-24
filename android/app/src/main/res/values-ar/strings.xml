@@ -9824,6 +9824,7 @@
     <string name="settingsSecretsDeleteHistory">حذف السجل</string>
     <string name="settingsSecretsDeviceCode">الرمز %1$s</string>
     <string name="settingsSecretsEndAllowance">إنهاء الوصول</string>
+    <string name="settingsSecretsEndNotSaved">انتهى الوصول، لكن تعذّر حفظ ذلك. قد يعود عند إعادة تشغيل Infinitary. إن عاد، فأنهِه مرة أخرى.</string>
     <string name="settingsSecretsExportFailed">تعذّر تصدير السجل.</string>
     <string name="settingsSecretsExportHistory">تصدير السجل</string>
     <string name="settingsSecretsFailedMissingBeside">كان ملف يحتاجه بجانبه مفقودًا من نسخته</string>

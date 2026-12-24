@@ -255713,6 +255713,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `End access`;
   }
+  function settingsSecretsEndNotSaved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهى الوصول، لكن تعذّر حفظ ذلك. قد يعود عند إعادة تشغيل Infinitary. إن عاد، فأنهِه مرة أخرى.`;
+      case "cs":
+        return `Přístup je ukončen, ale nepodařilo se to uložit. Po restartování aplikace Infinitary se může vrátit. Pokud se vrátí, ukončete ho znovu.`;
+      case "de":
+        return `Der Zugriff ist beendet, aber das konnte nicht gespeichert werden. Er kann zurückkehren, wenn Infinitary neu startet. Beende ihn dann noch einmal.`;
+      case "es":
+        return `El acceso terminó, pero eso no se pudo guardar. Puede volver cuando Infinitary se reinicie. Si vuelve, termínalo otra vez.`;
+      case "fr":
+        return `L’accès a pris fin, mais cela n’a pas pu être enregistré. Il peut revenir au redémarrage d’Infinitary. Dans ce cas, mettez-y fin de nouveau.`;
+      case "ja":
+        return `アクセスは終了しましたが、それを保存できませんでした。Infinitary を再起動すると元に戻ることがあります。その場合は、もう一度終了してください。`;
+      case "ko":
+        return `액세스가 종료되었지만 이를 저장하지 못했어요. Infinitary를 다시 시작하면 되살아날 수 있어요. 그러면 다시 종료하세요.`;
+      case "pl":
+        return `Dostęp zakończony, ale nie udało się tego zapisać. Może wrócić po ponownym uruchomieniu Infinitary. Jeśli wróci, zakończ go jeszcze raz.`;
+      case "pt-BR":
+        return `O acesso foi encerrado, mas não foi possível salvar isso. Ele pode voltar quando o Infinitary reiniciar. Se voltar, encerre de novo.`;
+      case "ru":
+        return `Доступ закрыт, но сохранить это не удалось. Он может вернуться после перезапуска Infinitary. Если вернётся, закройте его ещё раз.`;
+      case "vi":
+        return `Quyền truy cập đã kết thúc, nhưng không lưu được thay đổi này. Quyền có thể trở lại khi Infinitary khởi động lại. Nếu vậy, hãy kết thúc lần nữa.`;
+      case "zh-Hans":
+        return `访问已结束，但未能保存这一更改。Infinitary 重启后，访问可能会恢复。如果恢复，请再次结束。`;
+      case "zh-Hant":
+        return `存取已結束，但無法儲存這項變更。Infinitary 重新啟動後，存取可能會恢復。如果恢復，請再次結束。`;
+      case "en-XA":
+        return `[Åççéšš éñðéð, ƀûţ ţĥáţ çöûļð ñöţ ƀé šáṽéð. Îţ ɱáý çöɱé ƀáçķ ŵĥéñ Îñƒîñîţáŕý ŕéšţáŕţš. Îƒ îţ ðöéš, éñð îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Access ended, but that could not be saved. It may come back when Infinitary restarts. If it does, end it again.‬`;
+    }
+    return `Access ended, but that could not be saved. It may come back when Infinitary restarts. If it does, end it again.`;
+  }
   function settingsSecretsExportFailed() {
     switch (currentLanguage()) {
       case "ar":
@@ -323116,6 +323151,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSecretsDeleteHistory,
     settingsSecretsDeviceCode,
     settingsSecretsEndAllowance,
+    settingsSecretsEndNotSaved,
     settingsSecretsExportFailed,
     settingsSecretsExportHistory,
     settingsSecretsFailedMissingBeside,
@@ -331173,6 +331209,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSecretsDeleteHistory": [],
     "settingsSecretsDeviceCode": ["code"],
     "settingsSecretsEndAllowance": [],
+    "settingsSecretsEndNotSaved": [],
     "settingsSecretsExportFailed": [],
     "settingsSecretsExportHistory": [],
     "settingsSecretsFailedMissingBeside": [],

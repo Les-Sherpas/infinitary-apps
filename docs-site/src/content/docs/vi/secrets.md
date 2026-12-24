@@ -99,7 +99,7 @@ Sau đó hãy chọn:
 
 - **Chỉ lần này** chỉ cấp bí mật cho lần chạy này.
 - **Cho phép trong tác vụ này** cấp bí mật cho lần chạy này, và cho phép mọi chương trình trong tác vụ đó dùng lại cùng các bí mật cho đến khi tác vụ đóng, với bất kỳ đối số hay tập lệnh nào.
-  Quyền này kéo dài cho đến khi tác vụ đóng, Infinitary khởi động lại, bạn thay thế bí mật, hoặc bạn nhấn **Kết thúc quyền truy cập** trên hàng của bí mật trong Cài đặt → Bí mật.
+  Quyền này vẫn giữ nguyên khi Infinitary khởi động lại, và kéo dài cho đến khi tác vụ đóng, bạn thay thế bí mật, hoặc bạn nhấn **Kết thúc quyền truy cập** trên hàng của bí mật trong Cài đặt → Bí mật.
   Lựa chọn này chỉ có cho tác vụ của một thủy thủ, và không bao giờ có với một bí mật được đặt để hỏi mỗi lần.
   Bạn cũng có thể chọn nó trên một điện thoại, máy Mac hoặc PC Windows duyệt việc dùng bí mật, để một loạt lần chạy trong một tác vụ chỉ hỏi bạn một lần.
   Khi chương trình chạy trên một máy tính khác đang chạy công việc, quyền này chỉ áp dụng cho các lần chạy của tác vụ đó trên máy tính đó, và dòng bên cạnh nút ghi tên máy tính.

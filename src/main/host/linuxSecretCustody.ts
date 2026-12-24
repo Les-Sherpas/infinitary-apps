@@ -154,9 +154,16 @@ export type LinuxSecretCustody = SecretCustody & {
 const LABEL: Record<CustodySlot, string> = {
   root: "Infinitary Secrets root key",
   "authority-head": "Infinitary Secrets rules check",
+  // i18n-exempt: an item's name in the person's keyring, kept beside its English siblings' names
+  "task-uses-head": "Infinitary Secrets task access check",
   "post-quantum": "Infinitary Standby Secrets post-quantum lock",
   "forge-sign-ins": "Infinitary sign-ins where projects live",
 };
+/**
+ * What Unlock and setup wait on. `task-uses-head` is left out: it is missing
+ * until the first task allowance, and a missing item here asks for the default
+ * keyring. Where it alone reads locked, a kept allowance asks again.
+ */
 const SLOTS: readonly CustodySlot[] = ["root", "authority-head"];
 
 export function createLinuxSecretCustody(

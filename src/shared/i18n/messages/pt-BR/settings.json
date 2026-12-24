@@ -2460,6 +2460,7 @@
   "settingsSecretsDeleteHistory": "Excluir histórico",
   "settingsSecretsDeviceCode": "Código {code}",
   "settingsSecretsEndAllowance": "Encerrar acesso",
+  "settingsSecretsEndNotSaved": "O acesso foi encerrado, mas não foi possível salvar isso. Ele pode voltar quando o Infinitary reiniciar. Se voltar, encerre de novo.",
   "settingsSecretsExportFailed": "Não foi possível exportar o histórico.",
   "settingsSecretsExportHistory": "Exportar histórico",
   "settingsSecretsFailedMissingBeside": "Faltava na cópia um arquivo de que ele precisa ao lado",

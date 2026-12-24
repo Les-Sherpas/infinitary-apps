@@ -7853,6 +7853,7 @@ settingsSecretsCustodyThere	mac
 settingsSecretsDeleteHistory		
 settingsSecretsDeviceCode	code	
 settingsSecretsEndAllowance		
+settingsSecretsEndNotSaved		
 settingsSecretsExportFailed		
 settingsSecretsExportHistory		
 settingsSecretsFailedMissingBeside		

@@ -493,6 +493,28 @@ describe("close invariants (interaction P0, WI-7)", () => {
       expect(record.closedAt, record.id).toBeGreaterThan(0);
     }
   });
+
+  // Intent: INF-17050, a task's allowance on a secret ends when the task closes,
+  // even if the task is open again before anyone reads that. Opening clears closed_at.
+  it("still tells that a task closed once it is open again, from the time it closed", () => {
+    const { tasks, tick } = setup();
+    tasks.create({ id: "stream", title: "Stream", prompt: "p", repoId: null });
+    tasks.create({ id: "part", title: "Part", prompt: "p", repoId: null, parentId: "stream" });
+    tick(9);
+    expect(tasks.closedSince("stream", 1_000)).toBe(false);
+    tasks.close("stream", {
+      status: "done",
+      reason: "finished",
+      actor: "host",
+      data: { container: true },
+    });
+    tick(10);
+    expect(tasks.reopenHeldContainers()).toEqual(["stream"]);
+    expect(tasks.get("stream")?.closedAt ?? null).toBeNull();
+    expect(tasks.closedSince("stream", 1_009)).toBe(true);
+    expect(tasks.closedSince("stream", 1_010)).toBe(false);
+    expect(tasks.closedSince("part", 1_000)).toBe(false);
+  });
 });
 
 describe("TaskService (task-system P0)", () => {

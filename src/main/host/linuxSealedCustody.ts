@@ -27,7 +27,13 @@ import { canReplaceSeal } from "@shared/secretSeal";
 import { type Credentials, probeCredentials, type TpmProbe } from "./linuxCredentials";
 import type { LinuxSecretCustody } from "./linuxSecretCustody";
 
-const SLOTS = ["root", "authority-head", "post-quantum", "forge-sign-ins"] as const;
+const SLOTS = [
+  "root",
+  "authority-head",
+  "task-uses-head",
+  "post-quantum",
+  "forge-sign-ins",
+] as const satisfies readonly CustodySlot[];
 const CLOSED = { kind: "unavailable", cause: "seal" } as const;
 
 type Choices = {

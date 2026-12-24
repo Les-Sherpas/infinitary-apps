@@ -95,7 +95,7 @@ The person fills in nothing: the crew checked the run before asking.
 The shared approval body describes confirmation without naming a device, and clearly labels temporary access as computer-only; an enrolled phone keeps its own pinned identities and confirmation instructions.
 Its answers are Only this time, Allow for this task (on this computer, for a task's ask with no saved rule), Always allow (Allow for 10 minutes and twenty uses for an eligible read instead) and Not now, drawn left to right as Not now, Always allow, Allow for this task, then Only this time as the default; every allow needs fresh system confirmation.
 Always allow runs the shown use and sets every secret it names to Always allowed under the same confirmation; it saves no exact-run decision.
-Allow for this task runs the shown use and lets any program in that task use the same secrets on that computer, until the task closes, the app restarts, the secret changes or End access on the secret's row ends it; a run of that task on another computer asks once more there.
+Allow for this task runs the shown use and lets any program in that task use the same secrets on that computer, until the task closes, the secret changes or End access on the secret's row ends it; a run of that task on another computer asks once more there.
 Not now sends nothing and saves nothing, raises no other card, and the next run asks again.
 No card asks for a secret value.
 

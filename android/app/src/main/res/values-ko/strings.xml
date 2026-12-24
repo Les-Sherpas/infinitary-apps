@@ -8419,6 +8419,7 @@
     <string name="settingsSecretsDeleteHistory">기록 삭제</string>
     <string name="settingsSecretsDeviceCode">코드 %1$s</string>
     <string name="settingsSecretsEndAllowance">접근 끝내기</string>
+    <string name="settingsSecretsEndNotSaved">액세스가 종료되었지만 이를 저장하지 못했어요. Infinitary를 다시 시작하면 되살아날 수 있어요. 그러면 다시 종료하세요.</string>
     <string name="settingsSecretsExportFailed">기록을 내보낼 수 없었어요.</string>
     <string name="settingsSecretsExportHistory">기록 내보내기</string>
     <string name="settingsSecretsFailedMissingBeside">옆에 필요한 파일이 사본에 없었음</string>

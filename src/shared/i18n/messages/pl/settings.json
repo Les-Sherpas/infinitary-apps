@@ -2514,6 +2514,7 @@
   "settingsSecretsDeleteHistory": "Usuń historię",
   "settingsSecretsDeviceCode": "Kod {code}",
   "settingsSecretsEndAllowance": "Zakończ dostęp",
+  "settingsSecretsEndNotSaved": "Dostęp zakończony, ale nie udało się tego zapisać. Może wrócić po ponownym uruchomieniu Infinitary. Jeśli wróci, zakończ go jeszcze raz.",
   "settingsSecretsExportFailed": "Nie udało się wyeksportować historii.",
   "settingsSecretsExportHistory": "Eksportuj historię",
   "settingsSecretsFailedMissingBeside": "W jego kopii brakowało pliku, którego potrzebuje obok siebie",
