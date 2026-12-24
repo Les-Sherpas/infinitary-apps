@@ -832,6 +832,7 @@
         "!tests/conditional-handoff.integration.test.ts",
         "!tests/intake-round-brief-eval.test.ts",
         "!tests/intake-senders-eval.test.ts",
+        "!tests/intake-shadow-replay.test.ts",
         "!tests/careful-live-eval.test.ts",
         "!tests/plan-steps-eval.test.ts",
         "!tests/plan-fit-eval.test.ts",
