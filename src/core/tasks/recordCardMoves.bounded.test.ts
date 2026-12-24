@@ -1,11 +1,15 @@
+import type { Card, CardThread } from "@shared/cards";
 import type { FmEvent } from "@shared/events";
 import { readCatalog } from "@shared/reads";
 import type { TaskDetail } from "@shared/tasks";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { setup } from "../../../tests/helpers/cardServiceHarness";
+import { freshDatabase } from "../../../tests/helpers/database";
+import { CardService } from "../orchestrator/cardService";
 import { taskCardRowsWithHolds } from "../storage/cardHolds";
+import { CardStore } from "../storage/cardStore";
 import { seedTask } from "./seedTask";
 import { TaskProtocol } from "./taskProtocol";
+import { TaskService } from "./taskService";
 import { TaskTimeline } from "./taskTimeline";
 
 // Intent: INF-17245, the goal that a change to a card an open task page does not show no longer has
@@ -30,28 +34,44 @@ afterEach(() => vi.useRealTimers());
 
 function world() {
   let at = NOW;
-  const f = setup(undefined, () => (at += 1_000));
+  const now = () => (at += 1_000);
   const events: FmEvent[] = [];
-  const cards = f.make();
+  const pushes: Card[][] = [];
+  const threads: CardThread[] = [];
+  const db = freshDatabase();
+  const tasks = new TaskService({ db, strict: true, now });
+  const cardStore = new CardStore(db);
+  const cards = new CardService({
+    now,
+    tasks,
+    cardStore,
+    syncCaptainGate: () => {},
+    closeAnsweredTask: () => false,
+    settleFacts: () => undefined,
+    followupNotice: () => undefined,
+    broadcastCrewCounts: () => {},
+    broadcastEvent: () => {},
+    broadcastCards: (stack) => pushes.push(stack),
+    broadcastThread: (thread) => threads.push(thread),
+  });
   const protocol = new TaskProtocol({
-    tasks: f.tasks,
+    tasks,
     repos: { get: () => undefined },
     cards: {
       listOpen: () => [...cards.values()],
       snapshot: () => cards.taskSnapshot(),
       shownAs: (id) => cards.shownAs(id),
-      forTask: (id, extraIds, evidence) =>
-        taskCardRowsWithHolds(f.cardStore, id, extraIds, evidence),
-      observationsForTask: (id) => f.cardStore.observationsForTaskParts(id),
+      forTask: (id, extraIds, evidence) => taskCardRowsWithHolds(cardStore, id, extraIds, evidence),
+      observationsForTask: (id) => cardStore.observationsForTaskParts(id),
     },
     broadcastEvent: (event) => events.push(event),
     emit: () => {},
     now: () => NOW,
-    timeline: new TaskTimeline({ tasks: f.tasks, cards: f.cardStore }),
+    timeline: new TaskTimeline({ tasks, cards: cardStore }),
   });
   for (const id of ["chart", "footer"])
-    seedTask(f.tasks, { id, title: `The work of ${id}`, status: "idle" });
-  const crewCard = (taskId: string, more: Partial<typeof decision> = {}) => {
+    seedTask(tasks, { id, title: `The work of ${id}`, status: "idle" });
+  const crewCard = (taskId: string, more: Partial<typeof decision> & { reply?: string } = {}) => {
     const id = cards.emitCrewmateCard(taskId, { ...decision, ...more }, "The work", "A model");
     cards.closeOut({ kind: "crewmate", taskId }, "idle");
     return id;
@@ -59,8 +79,8 @@ function world() {
   /** Makes `change` and answers whether anything it pushed asks for the record `held` again. */
   const asksAgain = (held: TaskDetail, change: () => void): boolean => {
     cards.flushBroadcast();
-    let before = f.pushes.at(-1);
-    f.pushes.length = f.threads.length = events.length = 0;
+    let before = pushes.at(-1);
+    pushes.length = threads.length = events.length = 0;
     change();
     cards.flushBroadcast();
     const { invalidate } = readCatalog["tasks.detail"];
@@ -69,18 +89,18 @@ function world() {
       invalidate.pushesWhen?.some(
         (push) => push.channel === channel && push.moves(payload, args, held, last),
       ) ?? false;
-    const cardsMoved = f.pushes.map((pushed) => {
+    const cardsMoved = pushes.map((pushed) => {
       const last = before;
       before = pushed;
       return moves("inf:cards", pushed, last);
     });
     return (
       cardsMoved.includes(true) ||
-      f.threads.some((thread) => moves("inf:cards:thread", thread)) ||
+      threads.some((thread) => moves("inf:cards:thread", thread)) ||
       events.some((event) => invalidate.events?.(event, args, held))
     );
   };
-  return { f, cards, protocol, crewCard, asksAgain };
+  return { tasks, cardStore, cards, protocol, crewCard, asksAgain };
 }
 type World = ReturnType<typeof world>;
 
@@ -89,7 +109,7 @@ const CARDS: Record<string, (w: World) => { cardId: string; taskId: string }> = 
   "a crewmate's card": (w) => ({ cardId: w.crewCard("chart"), taskId: "chart" }),
   "a decision that names no task": (w) => {
     const cardId = w.cards.addFirstmateCard(decision);
-    const taskId = w.f.tasks.capture.taskForCard(cardId)?.id;
+    const taskId = w.tasks.capture.taskForCard(cardId)?.id;
     if (!taskId) throw new Error("the card service files a decision's own task");
     return { cardId, taskId };
   },
@@ -122,9 +142,14 @@ const CHANGES: Record<string, Change> = {
     if (card) cards.dismiss(card);
   },
   "taken down": ({ cards }, id) => cards.takeDown(id, "No longer needed"),
-  "shown again with other words": (w, _id, taskId) => {
-    if (taskId === "chart") w.crewCard("chart", { body: "<p>The linear one fits better.</p>" });
-    else w.cards.addFirstmateCard({ ...decision, body: "<p>The linear one fits better.</p>" });
+  "shown again with other words": (w, id, taskId) => {
+    const more = {
+      body: "<p>The linear one fits better.</p>",
+      // A revision of a card with the captain's line waiting answers it, or is refused.
+      ...(w.cardStore.awaitingAuthor(id) ? { reply: "The linear one, as it now says." } : {}),
+    };
+    if (taskId === "chart") w.crewCard("chart", more);
+    else w.cards.addFirstmateCard({ ...decision, ...more });
   },
   "another card beside it": (w) =>
     void w.crewCard("chart", { id: "which-color", title: "Which color?" }),
@@ -152,12 +177,17 @@ describe("a card change and an open task's record", () => {
           const { cardId, taskId } = show(w);
           for (const before of earlier) before(w, cardId, taskId);
           const held = recordOf(w, taskId);
-          const asked = w.asksAgain(held, () => change(w, cardId, taskId));
-          if (JSON.stringify(recordOf(w, taskId)) !== JSON.stringify(held)) {
+          try {
+            const asked = w.asksAgain(held, () => change(w, cardId, taskId));
+            if (JSON.stringify(recordOf(w, taskId)) === JSON.stringify(held)) continue;
             moving.add(name);
             if (!asked) missed.push(`${whose}, ${state}: ${name}`);
+          } catch (caught) {
+            // A change this state does not allow, such as new words on an answered card.
+            if (!String(caught).includes("refused")) throw caught;
+          } finally {
+            end(w);
           }
-          end(w);
         }
     expect(missed).toEqual([]);
     // Every kind of change moved the record from at least one state, so none passed unread.
