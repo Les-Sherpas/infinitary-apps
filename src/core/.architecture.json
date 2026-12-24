@@ -255,7 +255,7 @@
     {
       "name": "recordReads",
       "path": "src/core/recordReads",
-      "about": "Task searches and usage sums in a read-only process",
+      "about": "Task searches and usage sums in their own process, which also writes the task search's word index",
       "group": "Saved state"
     },
     {
@@ -1331,7 +1331,7 @@
     {
       "from": "recordReads",
       "to": "storage",
-      "why": "searches tasks and sums usage"
+      "why": "searches tasks, sums usage and writes the word index"
     },
     {
       "from": "routing",
