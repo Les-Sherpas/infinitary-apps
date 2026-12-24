@@ -708,12 +708,33 @@ function profileSource<T extends PolicyRules>(
 }
 
 /**
- * The computer's profile, then this account's. macOS copies a profile
- * installed for the whole computer into each account's own folder too, so a
- * file there that holds exactly what the computer's holds, its `PayloadUUID`
- * included, is that one profile and is not read as a second source; anything
- * that differs is. Leaving the copy out cannot loosen the policy, since the
- * strictest of a source and its exact copy is the source's own value.
+ * What this account's own profile adds to its file. macOS writes that file
+ * as both profiles merged: every key the computer's profile sets, its value
+ * in place of the account's where both set one, then each key only the
+ * account's sets. So a key the computer's file holds with the same value is
+ * the computer's. The policy address keys make one address between them
+ * (`addressConfigOf`), so they are left out only when all of them are the
+ * computer's.
+ */
+function accountsOwn(account: unknown, computer: unknown): unknown {
+  const isKeys = (held: unknown): held is Record<string, unknown> =>
+    typeof held === "object" && held !== null && !Array.isArray(held);
+  if (!isKeys(account) || !isKeys(computer)) return account;
+  const own = (key: string) =>
+    Object.hasOwn(account, key) &&
+    !(Object.hasOwn(computer, key) && isDeepStrictEqual(account[key], computer[key]));
+  const ownAddress = POLICY_LOCAL_KEYS.some(own);
+  const kept = Object.entries(account).filter(([key]) =>
+    POLICY_LOCAL_KEYS.includes(key) ? ownAddress : own(key),
+  );
+  return kept.length > 0 ? Object.fromEntries(kept) : null;
+}
+
+/**
+ * The computer's profile, then this account's with only the keys its own
+ * profile adds (`accountsOwn`), and no source for an account whose file adds
+ * none. Leaving the computer's keys out cannot loosen the policy, since the
+ * computer's file holds each of them with the same value.
  */
 async function profileSources<T extends PolicyRules>(
   io: PolicyIo,
@@ -727,15 +748,14 @@ async function profileSources<T extends PolicyRules>(
     readProfile(io, computerPath),
     accountPath ? readProfile(io, accountPath) : null,
   ]);
-  const copied =
-    computer !== null &&
-    "held" in computer &&
-    account !== null &&
-    "held" in account &&
-    isDeepStrictEqual(account.held, computer.held);
+  let own = account;
+  if (computer && "held" in computer && account && "held" in account) {
+    const held = accountsOwn(account.held, computer.held);
+    own = held === null ? null : { held };
+  }
   return [
     profileSource("mac-profile", computerPath, computer, rules),
-    accountPath && !copied ? profileSource("mac-profile-user", accountPath, account, rules) : null,
+    accountPath ? profileSource("mac-profile-user", accountPath, own, rules) : null,
   ];
 }
 

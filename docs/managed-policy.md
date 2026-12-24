@@ -77,8 +77,11 @@ A source that is added can only turn more off, because the strictest value wins,
 | Every system | `managed-policy.json` in `/Library/Application Support/Infinitary`, `C:\ProgramData\Infinitary` or `/etc/infinitary` | `file` |
 | Every system | Each `.json` file of `managed-policy.d` beside it, read in name order | `drop-in` |
 
-macOS also copies a profile installed for the whole computer into each account's own folder, so an account's file that holds exactly what the computer's file holds, its `PayloadUUID` included, is that one profile and is not read as a `mac-profile-user` source; an account's file that differs in anything is (`profileSources`, `src/core/policy/readPolicy.ts`).
-Leaving the copy out cannot loosen the policy, since the strictest of a source and its exact copy is the source's own value.
+macOS writes an account's file as both profiles merged: every key the computer's profile sets, then each key only the account's sets, and with no profile installed for the account, a copy of the computer's.
+So the `mac-profile-user` source holds only the keys whose value in the account's file is not the computer's, `PayloadUUID` included, and there is no such source when none is left (`accountsOwn`, `src/core/policy/readPolicy.ts`).
+The three policy address keys make one address, so they are left out only when all of them are the computer's.
+Leaving the computer's keys out cannot loosen the policy, since the computer's file holds each with the same value; while that file cannot be converted or gives no answer, the account's is read whole.
+Where both profiles set a key, macOS keeps the computer's value alone, a looser one too, and joins no lists, so the account's value reaches neither file and the strictest value is chosen without it: a stricter value belongs in the computer's profile.
 A source on the computer may also name a policy address, which is read and merged as one more source ("A policy address").
 
 ## How each source holds a value
