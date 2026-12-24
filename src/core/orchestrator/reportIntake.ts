@@ -91,6 +91,8 @@ export type ReportIntakeHost = {
   broadcastCrewCounts(): void;
   /** Whether a relay made now wakes the first mate at once (`CrewTurns.relayWakesNow`). */
   relayWakesNow(task: TaskRuntime): boolean;
+  /** The review verdict a builder knows now (`Reviews.verdictHeard`). */
+  verdictHeard(taskId: string): number | undefined;
   /** Retire an unsafe data reader's pages still waiting, never opened (`IntegrationAsks.retirePages`). */
   retirePages(taskId: string, why: string): readonly WebReadAsk[];
   /** The captain's words a report passes on, read where he typed them (`CaptainOverrides.relayedCaptainWords`). */
@@ -579,6 +581,7 @@ export class ReportIntake {
     task.explicitReport = report;
     task.explicitSummary = summary?.replace(/\s+/g, " ").trim() || undefined;
     task.explicitDeclared = declaration;
+    task.explicitHeard = this.host.verdictHeard(task.id);
     this.host.noteTaskActivity(task);
     if (responseReceipts.length) this.host.pokeInbox();
     const receipt = ["Reported."];

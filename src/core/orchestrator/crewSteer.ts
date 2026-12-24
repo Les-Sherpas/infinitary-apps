@@ -357,6 +357,14 @@ export class CrewSteer {
     return this.steeringRows.has(id);
   }
 
+  /** Takes back messages no turn was handed, so no quiet check names one as still waiting. */
+  takeBack(taskId: string, ids: readonly number[]): void {
+    const taken = this.core.options.inbox.withdraw(ids);
+    const task = this.core.tasks.get(taskId);
+    if (task)
+      task.queuedSteers = task.queuedSteers.filter((steer) => !taken.includes(steer.inboxId));
+  }
+
   /** Whether a hand-over of files to the task is still crossing, which holds its lane. */
   handingOver(taskId: string): boolean {
     return this.handing.has(taskId) || this.owed.has(taskId);

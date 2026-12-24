@@ -738,6 +738,8 @@ export class CrewSupervisor {
       settling: this.settling,
       notifyOp: (wake, origin, ref) => this.hooks.notifyOp(wake, origin, ref),
       steer: (taskId, wake) => this.steer.steerInternal(taskId, wake, SUPERVISOR_STEER),
+      takeBack: (taskId, ids) => this.steer.takeBack(taskId, ids),
+      unheardRows: (taskId) => this.facts.unheardRows(taskId),
       startTask: (spec) => this.starts.startTask(spec),
       reviewBuilderOf: (record) => this.reviewReads.reviewBuilderOf(record),
       heldModel: (deviceId, bucket) => this.starts.spent.held(deviceId, bucket),
@@ -792,6 +794,7 @@ export class CrewSupervisor {
       broadcastCrewCounts: () => this.facts.broadcastCrewCounts(),
       relayedCaptainWords: (taskId, from) => this.overrides.relayedCaptainWords(taskId, from),
       relayWakesNow: (task) => this.turns.relayWakesNow(task),
+      verdictHeard: (taskId) => this.reviews.verdictHeard(taskId),
       retirePages: (taskId, why) => this.integrationAsks.retirePages(taskId, why),
     });
     this.inPlaceWork = new InPlaceWork(options, {

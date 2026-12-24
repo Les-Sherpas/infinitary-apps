@@ -478,6 +478,7 @@ export class CrewTurns {
     task.explicitReport = undefined;
     task.explicitSummary = undefined;
     task.explicitDeclared = undefined;
+    task.explicitHeard = undefined;
     task.relayWoken = undefined;
     task.lastTurnError = undefined;
     task.lastTurnCutOff = undefined;
@@ -698,7 +699,11 @@ export class CrewTurns {
       withdrawn: task.withdrawnThisTurn.length,
       recovery: relayRecovery(declared),
     };
-    const turn = { filed: [...task.filedThisTurn], withdrawn: [...task.withdrawnThisTurn] };
+    const turn = {
+      filed: [...task.filedThisTurn],
+      withdrawn: [...task.withdrawnThisTurn],
+      heard: task.explicitHeard,
+    };
     this.core.options.tasks.readProjection(() => {
       const { wake, stall, recoveryWays } = this.sorting.reportWake(
         task,
@@ -939,11 +944,13 @@ export class CrewTurns {
         : undefined;
     const declared = task.explicitReport !== undefined ? task.explicitDeclared : undefined;
     const closingText = task.explicitReport === undefined;
+    const explicitHeard = task.explicitHeard;
     const turnReview = task.turnReview;
     task.turnReport = undefined;
     task.explicitReport = undefined;
     task.explicitSummary = undefined;
     task.explicitDeclared = undefined;
+    task.explicitHeard = undefined;
     task.turnReview = undefined;
     task.currentTurnText = "";
     const filed = task.filedThisTurn;
@@ -1251,6 +1258,10 @@ export class CrewTurns {
       void this.commitLiveTurn(task, report || "ongoing work turn", personal);
       return;
     }
+    // Closing words are written now, after every steer the turn read; the rows it left unread are
+    // back on the lane, and no later turn has taken them yet.
+    const heard = closingText ? this.core.reviews.verdictHeard(task.id) : explicitHeard;
+    const acts = { filed, withdrawn, relayed, closingText, heard };
     const saved =
       report &&
       !turnError &&
@@ -1362,15 +1373,10 @@ export class CrewTurns {
       void saved.then((committed) => {
         const record = this.core.options.tasks.get(task.id);
         if (committed && record && !TaskService.isClosed(record))
-          this.sorting.sortReport(
-            task,
-            report,
-            { filed, withdrawn, relayed, closingText },
-            declared,
-          );
+          this.sorting.sortReport(task, report, acts, declared);
       });
     } else if (report) {
-      this.sorting.sortReport(task, report, { filed, withdrawn, relayed, closingText }, declared);
+      this.sorting.sortReport(task, report, acts, declared);
     }
     if (!turnError && !options.interrupted && !paused && !quiet)
       this.askForCheckBack(task, declared);
