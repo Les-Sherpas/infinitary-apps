@@ -6,6 +6,7 @@ import { expect, test } from "@playwright/test";
 import { CRASH_FILES_KEPT, crashNotes, FINISHED_FOLDERS } from "../../src/main/crashFiles";
 import { connectClient } from "../helpers/connectionClient";
 import { type LaunchedApp, launchApp } from "./launch";
+import { MAC_ONLY_TAG } from "./tags";
 
 /**
  * The crash file (INF-17473's ask: "when Infinitary's background process
@@ -139,8 +140,12 @@ test("a worker thread running out of memory leaves a file with the main heap's f
   }
 });
 
-// Found while building this: on a Mac a program the app starts inherits its crash handler.
-test("a program the app started that crashes leaves no file, and the app runs on", async () => {
+// "Keep a crash file ... when Infinitary's background process crashes", so none of another
+// program's: on a Mac a program the app starts inherits its crash handler.
+test("a program the app started that crashes leaves no file, and the app runs on", {
+  tag: MAC_ONLY_TAG,
+}, async () => {
+  test.skip(process.platform !== "darwin", "Only macOS hands a crash handler on to a child.");
   const app = await launchApp();
   try {
     const left = await app.app.evaluate(async ({ app: electron, crashReporter }) => {
@@ -158,7 +163,7 @@ test("a program the app started that crashes leaves no file, and the app runs on
     });
     expect(left.signal).toBe("SIGABRT");
     expect(left.uploads).toBe(false);
-    if (process.platform === "darwin") expect(left.written).toBeGreaterThan(0);
+    expect(left.written).toBeGreaterThan(0);
     await expect.poll(() => crashFiles(app.userDataDir)).toEqual([]);
   } finally {
     await app.close();
