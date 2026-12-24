@@ -76,7 +76,8 @@ async function guarded(dataDir = scratchDir("infinitary-guarded-")) {
     /** Whether it still runs what it is sent, once it does. */
     answers: async () => {
       child.send("7 * 6");
-      await expect.poll(() => answers, { timeout: 60_000 }).toContain(42);
+      // Not `expect.poll`, which refuses a case that runs beside others.
+      await vi.waitFor(() => expect(answers).toContain(42), { timeout: 60_000, interval: 100 });
     },
   };
 }

@@ -327,8 +327,11 @@ test("a computer that runs work is restarted once by its background when it stay
         .toBe(true);
     const begin = async (args: string[]) => {
       const running = work(["run", ...args], { ...me.env, ...GUARD }, "", false, ["--inspect=0"]);
-      const pauses = pausesOf(running.child.pid ?? -1, await insideOf(running.error));
+      const inside = await insideOf(running.error);
       await inReach();
+      // Only now that its guard runs: on Linux a program started later would join the server's
+      // control group, and be frozen with it.
+      const pauses = pausesOf(running.child.pid ?? -1, inside);
       await sleep(6 * TIMES.beat);
       return { ...running, pauses };
     };
