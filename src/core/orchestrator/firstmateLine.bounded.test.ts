@@ -107,7 +107,7 @@ async function cardOf(f: Fixture, kind: Kind): Promise<{ id: string; asked: numb
     "crewmate's answer": async () => "card-a1000005-checks",
     "app's note": async () => {
       const id = "card-claude-bypass";
-      f.supervisor.cards.hostCards.raiseHostCard({ ...note, id, actions: [] }, { note: true });
+      f.supervisor.cards.hostCards.addSystemNoteCard(id, note.title, note.body);
       return id;
     },
     "automation's closed card": async () => {
