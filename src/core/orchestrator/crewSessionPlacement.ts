@@ -204,7 +204,7 @@ export class CrewSessionPlacement {
     // Its review's lane may have waited for this one (`ReviewReads.awaitsBuilder`).
     const review = this.core.openReviewOf(taskId);
     if (review?.status === "active")
-      void onConversationTurn(async () => {
+      void onConversationTurn(review.id, async () => {
         if (!this.core.disposed()) await this.core.watch.sweepTaskLane(review.id, this.core.now());
       });
   }
