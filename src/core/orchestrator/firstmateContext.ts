@@ -1352,6 +1352,7 @@ export class FirstmateContext {
             : {}),
           ...(times.jobSince !== undefined
             ? {
+                // i18n-exempt: served to the first mate, which reads English
                 job: `${times.jobWaiting ? "waiting in line" : "running"} since ${iso(times.jobSince)}: ${times.job ?? ""}`,
               }
             : {}),
@@ -1393,7 +1394,8 @@ export class FirstmateContext {
           job:
             times.jobSince === undefined
               ? null
-              : `${times.jobWaiting ? "waiting in line" : "running"}: ${times.job ?? ""}`,
+              : // i18n-exempt: a change key for the first mate's crew row, never shown to a person
+                `${times.jobWaiting ? "waiting in line" : "running"}: ${times.job ?? ""}`,
           check_back: times.checkBackUntil === undefined ? null : (times.checkBackFor ?? ""),
         },
       };

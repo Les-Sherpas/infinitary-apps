@@ -293,10 +293,14 @@ function jobWords(job: {
 function startsOnce(wait: RunWait): string {
   // i18n-exempt: words served to the crewmate's model, never shown to a person
   if (wait.disk) return "the disk holding its work has free space again";
+  // i18n-exempt: words served to the crewmate's model, never shown to a person
   if (wait.reason === "pressure") return "the computer's memory pressure eases";
+  // i18n-exempt: words served to the crewmate's model, never shown to a person
   if (wait.reason === "unavailable") return "the computer's readings come back";
   if (wait.reason === "capacity")
+    // i18n-exempt: words served to the crewmate's model, never shown to a person
     return "the computer has room for the processors and memory it declared";
+  // i18n-exempt: words served to the crewmate's model, never shown to a person
   return "the runs ahead of it have started";
 }
 
@@ -385,10 +389,12 @@ export const JOB_WORDS: KindWords<JobFacts> = {
   "check-back-bound": (facts) =>
     `[fm-op] task ${facts.task.id} "${facts.task.title}" has waited ${Math.round((facts.setMs / 3_600_000) * 10) / 10} hours on its crewmate's own check-back, with nothing of its running: "${facts.waitingFor}", due in ${formatDurationShort(facts.dueMs)}. It no longer counts as the task moving, so the idle ladder now watches the task.`,
   "timed-wait-over": (facts) =>
+    // i18n-exempt: a wake served to the crewmate's model, never shown to a person
     facts.event !== undefined
       ? `The event this task was waiting for came${facts.reason ? ` (${facts.reason})` : ""}:\n${facts.event}\nCarry on from where you stopped.`
       : `The time this task was waiting for has come${facts.reason ? ` (${facts.reason})` : ""}.${facts.job ? ` Your ${jobWords(facts.job)} ${facts.job.waiting ? `If you no longer need it, ${stopWords(facts.job.jobId)}; otherwise report again with check_back for your next look.` : `Read its output so far: if it is stuck or waiting on something that will not come, ${stopWords(facts.job.jobId)}; if it is still making progress, report again with check_back for your next look.`}` : ""} Carry on from where you stopped.`,
   "check-back-ask": (facts) =>
+    // i18n-exempt: a wake served to the crewmate's model, never shown to a person
     `Your turn ended while your ${jobWords(facts)} ${facts.waiting ? "Nothing tells you when it starts." : `Nothing tells you if it stalls until it ends or runs for ${formatDurationShort(facts.boundMs)}.`} Report again with check_back: how many minutes until you look at it again, and what you wait for. The app wakes you then with the job's facts. If you are not waiting on it, say so in that report.`,
   "job-exit": (facts) => renderJobExit(facts),
   "heavy-run-quiet": (facts) => renderQuietRun(facts),
