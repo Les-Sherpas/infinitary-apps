@@ -634,8 +634,10 @@ export class FirstmateAgent {
     }
     this.takeBacks.handing(ask.id);
     if (correctionOf) this.takeBacks.replaced(correctionOf, trimmed);
+    // A reply under a reader's card reads with that card's words marked; the ask keeps it as typed.
+    const words = this.options.supervisor.cards.threads.servedAsk(ask) ?? trimmed;
     const accepted: AcceptedSteer = {
-      words: trimmed,
+      words,
       attachments,
       aboutCardId,
       askId: ask.id,
@@ -693,7 +695,7 @@ export class FirstmateAgent {
     const riding = images ? ridingAndMore(images).riding : undefined;
     const userBody = renderWake(
       captainTurn(
-        trimmed,
+        words,
         false,
         attachments,
         undefined,
