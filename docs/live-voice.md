@@ -35,6 +35,7 @@ The first mate's computer sends the list as the view's `sources` (`LiveVoiceMode
 
 The list is read again when Settings asks for the group, when the accounts change, when the Gemini key changes and when the custom API form closes.
 The group shows whenever calls are offered, even when the Models board has nothing to place.
+It draws once Intelligence has read the model slots and pins, which say whether it sits inside the board or alone, so it is drawn in one place and never redrawn there with focus on it (`SubscriptionsTab`, `ModelsSection`).
 Call with no voice picked opens Settings with the Models heading open and focus on the first voice to pick, or else the first unlock button (`openLiveVoiceModels`).
 A view from before `sources` gets the view without it (`liveVoiceCatalogFor`, `src/core/connection/liveVoiceCatalogCompatibility.ts`), and a view of a first mate from before it lists only the ready voices.
 
