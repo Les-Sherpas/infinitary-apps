@@ -603,7 +603,8 @@ export class CrewWatch {
         taskId,
         "waiting",
         this.core.updates.updateWait(taskId) ??
-          (this.core.facts.outOfReach(taskId)
+          (this.core.facts.outOfReach(taskId) ||
+          this.core.facts.laneHold(taskId)?.kind === "out-of-reach"
             ? "its computer is out of reach or still catching up"
             : this.core.updates.waitsForUpdateThere(taskId)
               ? "its computer must be updated first"

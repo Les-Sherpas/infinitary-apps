@@ -7,22 +7,13 @@
  * every answer landing in one turn, as frames that waited while the thread
  * was busy do.
  */
-import { PROTOCOL_VERSION } from "@shared/ipc";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { computerSelectors } from "../../../tests/helpers/accountSelectors";
 import { fakeCrewmate, reboot, setup } from "../../../tests/helpers/crewHarness";
-import { CONTRACT_CHANGES } from "../connection/contractChanges";
-import { PI_CONTROL_PROFILE } from "../pi/controlProfile";
-import { servePlacedToCrew } from "../placed/homePlacedCrew";
-import { PlacedSessions } from "../placed/placedSessions";
-import { WorkDevices } from "../placed/workDevices";
+import { THERE, workComputerCrew } from "../../../tests/helpers/workComputerCrew";
 import type { SessionSpec } from "../session/session";
 import { JobStore } from "../storage/jobStore";
 import { seedTask } from "../tasks/seedTask";
-import type { CrewSupervisor } from "./crewSupervisor";
 
-const THERE = "work-computer";
-const MODEL = { provider: "openai-codex", id: "gpt-5.5" };
 const TASKS = ["task-one", "task-two", "task-three", "task-four"];
 
 let stopCounting = () => {};
@@ -128,121 +119,27 @@ describe("a start that finds many finished jobs", () => {
   });
 });
 
-/** A computer that runs work holding every task's conversation, over a stand-in connection. */
+/** Every task's conversation on one computer that runs work, its opens answered together. */
 function workComputerWorld() {
-  const h = setup(fakeCrewmate());
-  for (const [index, id] of TASKS.entries())
-    seedTask(h.tasks, {
-      id,
-      title: `Sort shelf ${index + 1}`,
-      status: "idle",
-      deviceId: THERE,
-      sessionFile: `/there/${id}.jsonl`,
-      model: MODEL,
-    });
   const events = journal();
   const opens = together();
-  /** Whether that computer holds the conversations open: not once it restarted. */
-  let holds = true;
-  let hear: (contact: { deviceId: string; contact: "in-reach" | "gone" }) => void = () => {};
-  const devices = new WorkDevices();
-  devices.attach({
-    ask: async (_deviceId, channel, args) => {
-      if (channel === "inf:session:roster")
-        return {
-          tasksDir: "/there/tasks",
-          worktreesDir: "/there/worktrees",
-          browsers: false,
-          taskCommands: true,
-          tasks: TASKS.map((task) => ({
-            task,
-            open: holds,
-            closed: false,
-            seq: 0,
-            workingCopy: true,
-          })),
-        };
-      // Each contact's first ask, before the roster.
-      if (channel === "inf:session:release-update") return { stopped: [], withdrawn: [] };
-      const { task } = (args as { task: string }[])[0] ?? { task: "" };
-      if (channel === "inf:session:open") {
-        await opens.answer();
-        return {
-          state: {
-            sessionId: `there-${task}`,
-            backend: "pi",
-            model: MODEL,
-            controlProfile: PI_CONTROL_PROFILE,
-            streaming: false,
-            resume: `/there/${task}.jsonl`,
-          },
-        };
-      }
-      if (channel === "inf:session:prompt") events.note("prompt", task);
-      return new Promise(() => {});
-    },
-    onWorkDevice: (heard) => {
-      hear = heard;
-      return () => {};
-    },
-    onViewDevice: () => () => {},
-    onWorkVersion: (heard) => {
-      heard(THERE, {
-        contract: PROTOCOL_VERSION,
-        takesWork: true,
-        changes: [...CONTRACT_CHANGES.names],
-      } as Parameters<typeof heard>[1]);
-      return () => {};
-    },
-  });
-  const accountSelectors = computerSelectors(() => null);
-  const placed = new PlacedSessions({
-    selectors: () => accountSelectors,
-    tasks: h.tasks,
-    paths: h.paths,
-    devices,
-    profiles: { pi: PI_CONTROL_PROFILE },
-    deviceName: () => "Work computer",
-    projectName: () => undefined,
-    broadcastEvent: () => {},
-    now: () => Date.now(),
-    log: () => {},
-  });
-  const supervisor: CrewSupervisor = reboot(h, async () => fakeCrewmate(), {
-    machines: placed,
-    tasks: h.tasks,
-    inbox: h.inbox,
-  });
-  const reopened = supervisor.placedReopened.bind(supervisor);
-  supervisor.placedReopened = (task) => {
-    events.note("reopened", task);
-    reopened(task);
-  };
-  servePlacedToCrew({
-    placed,
-    supervisor,
-    workDevices: devices as never,
-    ticker: { register: () => () => {} } as never,
-    leftovers: { decideKept: async () => undefined } as never,
+  const world = workComputerCrew({
+    tasks: TASKS.map((id, index) => ({ id, title: `Sort shelf ${index + 1}` })),
+    open: opens.answer,
+    heard: events.note,
   });
   return {
-    h,
-    supervisor,
-    placed,
+    ...world,
     events,
     opens,
-    contact: (contact: "in-reach" | "gone") => hear({ deviceId: THERE, contact }),
     /** That computer in reach, every task's conversation open and at rest. */
     connected: async () => {
-      hear({ deviceId: THERE, contact: "in-reach" });
+      world.contact("in-reach");
       // A task's folder there is known once what that computer holds is read.
-      await placed.settled();
-      const adopted = Promise.all(TASKS.map((task) => supervisor.adoptPlaced(task)));
+      await world.placed.settled();
+      const adopted = Promise.all(TASKS.map((task) => world.supervisor.adoptPlaced(task)));
       await opens.land(TASKS.length);
       await adopted;
-    },
-    restart: () => {
-      holds = false;
     },
   };
 }

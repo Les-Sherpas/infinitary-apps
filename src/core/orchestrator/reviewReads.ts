@@ -11,6 +11,7 @@ import { currentCarefulApproval, routineRepairReviewDeferred } from "./carefulRe
 import type { CrewFacts } from "./crewFacts";
 import type { PlacementRecord, TaskRuntime } from "./crewRuntime";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import { lostComputer } from "./lostStarts";
 import type { WakeOpenReview } from "./reportWakes";
 import { type ReviewBriefFacts, reviewBriefParts } from "./reviewBrief";
 import { storeFilesTree } from "./reviewCarry";
@@ -25,12 +26,32 @@ import { innerFactsOf } from "./wakes";
  */
 export type ReviewServed = { text?: string; read?: ReviewRead };
 
+/**
+ * A review's turn found its builder not taken up on their computer yet, so
+ * nothing of it was read: the turn's words go back to their lane unspent,
+ * and the lane waits for the builder (`ReviewReads.awaitsBuilder`).
+ */
+export class BuilderNotTakenUp extends Error {
+  constructor(builderId: string, cause?: unknown) {
+    // i18n-exempt: an internal signal the turn catches; no person reads it.
+    super(`The review waits for its builder ${builderId} to be taken up on its computer.`, {
+      cause,
+    });
+    this.name = "BuilderNotTakenUp";
+  }
+}
+
 /** What the review owner reads from the supervisor that builds it. */
 export interface ReviewReadsHost {
   readonly options: CrewSupervisorOptions;
   reviewFacts: Reviews["reviewFacts"];
   claimRepair: Reviews["claimRepair"];
   taskDelivery: CrewFacts["taskDelivery"];
+}
+
+/** The review still has the assignment its commission prepared, and never reported on it. */
+function keepsFirstAssignment(review: TaskRecord): boolean {
+  return Boolean(review.delivery?.headSha && !review.outcome);
 }
 
 /**
@@ -98,6 +119,21 @@ export class ReviewReads {
   }
 
   /**
+   * Whether a review's next turn must wait for its builder: the turn reads the
+   * builder on the computer both run on, which is away or has not caught up
+   * with the builder's conversation, though it may have with the review's own.
+   * A first assignment is already prepared and reads without it, and a closed
+   * builder may never catch up, so neither waits.
+   */
+  awaitsBuilder(review: TaskRecord | undefined): boolean {
+    if (!review?.deviceId || keepsFirstAssignment(review)) return false;
+    const builder = this.reviewBuilderOf(review);
+    if (!builder || TaskService.isClosed(builder) || builder.deviceId !== review.deviceId)
+      return false;
+    return this.host.options.machines?.ready(review.deviceId, builder.id) !== true;
+  }
+
+  /**
    * Refresh only between review turns; never move a checkout under a running reviewer.
    * A turn whose `rows` open a new conversation is served the assignment even when it
    * is still the first one, unless the restart reason carries the review section itself:
@@ -128,9 +164,14 @@ export class ReviewReads {
     // a turn after a first turn that ended with no report, such as a
     // provider failure, takes the builder's newer commit like any later
     // turn (INF-3141). A head that cannot be read then keeps the prepared one.
-    const firstAssignment = Boolean(review.delivery?.headSha && !review.outcome);
+    const firstAssignment = keepsFirstAssignment(review);
+    // The builder can begin opening again after the lane let this turn go.
+    if (this.awaitsBuilder(review)) throw new BuilderNotTakenUp(builder.id);
     const facts = await this.host.reviewFacts(builder, read?.head).catch((caught: unknown) => {
       if (firstAssignment) return undefined;
+      // The computer went mid-read. One still in reach is no wait: the turn would only repeat.
+      if (lostComputer(caught) && this.awaitsBuilder(review))
+        throw new BuilderNotTakenUp(builder.id, caught);
       throw caught;
     });
     if (!facts) {

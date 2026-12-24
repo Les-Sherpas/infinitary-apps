@@ -122,6 +122,8 @@ export type CrewCore = {
   ): Promise<ReviewServed | undefined>;
   /** The builder a review task reads: its parent, the one stored join. */
   reviewBuilderOf(record: PlacementRecord | undefined): TaskRecord | undefined;
+  /** A review whose turn must wait for its builder (`ReviewReads.awaitsBuilder`). */
+  reviewAwaitsBuilder(record: TaskRecord | undefined): boolean;
   /** A builder's open review whose last verdict was findings or blocked, while no cap holds its re-reviews. */
   reviewToReread(builder: TaskRecord, currentHead?: string): WakeOpenReview | undefined;
   /** The one router for crew lifecycle events. */

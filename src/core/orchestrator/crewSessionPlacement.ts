@@ -200,5 +200,11 @@ export class CrewSessionPlacement {
   placedSettled(taskId: string): void {
     if (this.core.disposed() || this.core.options.tasks.get(taskId)?.status !== "active") return;
     void this.core.watch.sweepTaskLane(taskId, this.core.now());
+    // Its review's lane may have waited for this one (`ReviewReads.awaitsBuilder`).
+    const review = this.core.openReviewOf(taskId);
+    if (review?.status === "active")
+      void onConversationTurn(async () => {
+        if (!this.core.disposed()) await this.core.watch.sweepTaskLane(review.id, this.core.now());
+      });
   }
 }

@@ -626,7 +626,8 @@ export class CrewFacts {
    * (`reselectForResume`), so the record's account is read too. The idle
    * ladder reads the hold as the task moving. A lane whose computer that
    * runs work is out of reach, or back and not yet caught up, is held the
-   * same way (`outOfReach`).
+   * same way (`outOfReach`), and so is a review's until that computer caught
+   * up with its builder too (`ReviewReads.awaitsBuilder`).
    */
   laneHeld(taskId: string): boolean {
     return this.laneHold(taskId) !== undefined;
@@ -693,6 +694,7 @@ export class CrewFacts {
         this.core.updates.lettingGoThere(this.machineOf(taskId))
         ? { kind: "update" }
         : { kind: "out-of-reach" };
+    if (this.core.reviewAwaitsBuilder(record)) return { kind: "out-of-reach" };
     return undefined;
   }
 

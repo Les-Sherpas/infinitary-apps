@@ -1513,6 +1513,12 @@ This placement applies in every build, without a development gate.
   A review from an older version with no assigned commit cannot pass until a new turn records one.
   An already-running home review of a placed builder is not moved live: end that review and commission a new one on the builder's computer.
   Missing evidence is still a finding, not permission to run the builder's tests (`docs/delivery-rigor.md`, "The reviewed sequence").
+- **Waiting for the builder.**
+  A computer that comes back takes its conversations up one at a time, so a review can be ready before its builder is.
+  The review's lane then holds as if its own computer were out of reach, and its waiting messages stay on it (`ReviewReads.awaitsBuilder`, read by `CrewFacts.laneHold`).
+  A turn that already began when the builder stopped being ready, at its start or while the builder is read, ends before its model hears anything and its messages go back unspent (`BuilderNotTakenUp`).
+  Taking the builder up sweeps its open review's lane (`CrewSessionPlacement.placedSettled`), and the inbox tick does the same if that step is missed.
+  A first assignment is already prepared and does not wait, and a review of a closed builder does not wait either, since that conversation may never be taken up again.
 - **A return that loses the builder's computer.**
   A builder's report goes back to its open review once the host has read the builder's version there (`Reviews.returnToReview`).
   When that read loses the builder's computer (`lostComputer`, as a start does above, "Waiting"), the report is not handed to the first mate: the builder's record says "Mac mini went out of reach while the fix was read for its reviewer; it goes to the reviewer once Mac mini is back", and the report waits (`Reviews.waitForLostReturn`).
