@@ -1,29 +1,4 @@
 ---
-source:
-  start:
-    "5750201927aca9d7"
-  "#a-change-to-a-project":
-    "89232d6daceb8748"
-  "#a-question-answered":
-    "874d102d02fd1a48"
-  "#a-plan-before-building":
-    "548101b25bfd36c2"
-  "#research":
-    "906ba319089d713f"
-  "#a-schedule":
-    "09b345b0f338b280"
-  "#a-panel":
-    "77e772fef5b107b7"
-  "#a-subject-learned-across-days":
-    "7c1f1eb180129934"
-  "#a-small-project-for-fun":
-    "4ce25f7942517b2e"
-  "#a-look-at-a-computer-under-strain":
-    "902958c7348accca"
-  "#a-job-kept-running":
-    "cc1604b082ef3e64"
-  "#the-guidance-behind-these":
-    "13640fdeeae2b303"
 title: 你可以請它做什麼
 description: 大副和船員會接下的各種請求，每種附上一個例子，以及會帶回什麼。
 ---

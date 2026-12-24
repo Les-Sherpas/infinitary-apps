@@ -1,21 +1,4 @@
 ---
-source:
-  start:
-    "f8edccc49284a759"
-  "#how-infinitary-reads-a-waiting-run":
-    "22fe1fdca560c69d"
-  "#github-actions":
-    "0f635130870f4b70"
-  "#keep-queue-max-on-a-shared-group":
-    "daa6c18396d75770"
-  "#gitlab-ci":
-    "96c8f3fd87c426ed"
-  "#bitbucket-pipelines":
-    "c8e88d4382d57da3"
-  "#ask-the-first-mate":
-    "7ee76a7b258a8421"
-  "#next":
-    "a842488fff21d978"
 title: 当你的 CI 一次只能承受少量运行时
 description: 在项目自己的 CI 文件中，把项目的检查运行限制在它的运行器能承受的数量，以及 Infinitary 如何看待在那个队列中等待的运行。
 ---

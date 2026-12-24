@@ -1,21 +1,4 @@
 ---
-source:
-  start:
-    "f8edccc49284a759"
-  "#how-infinitary-reads-a-waiting-run":
-    "22fe1fdca560c69d"
-  "#github-actions":
-    "0f635130870f4b70"
-  "#keep-queue-max-on-a-shared-group":
-    "daa6c18396d75770"
-  "#gitlab-ci":
-    "96c8f3fd87c426ed"
-  "#bitbucket-pipelines":
-    "c8e88d4382d57da3"
-  "#ask-the-first-mate":
-    "7ee76a7b258a8421"
-  "#next":
-    "a842488fff21d978"
 title: CI が一度に少しの実行しか受けられないとき
 description: プロジェクト自身の CI ファイルで、プロジェクトのチェックの実行をランナーが受けられる数に抑える方法と、そのキューで待つ実行を Infinitary がどう読むかを説明します。
 ---

@@ -1,27 +1,4 @@
 ---
-source:
-  start:
-    "363a59988a0fbe60"
-  "#where-runbooks-live":
-    "7581826fda5a4a25"
-  "#turn-a-runbook-on-or-off":
-    "4a743c64bda75e82"
-  "#the-built-in-runbooks":
-    "c2a98d4013104fb3"
-  "#read-a-runbook":
-    "24bd42779c54ae45"
-  "#make-your-own":
-    "402f28dff2721f4f"
-  "#make-a-built-in-runbook-yours":
-    "33383ed4e56637b8"
-  "#add-a-runbook-someone-shared":
-    "24de0545b998b9a5"
-  "#a-runbook-from-a-project":
-    "ce40ee6e52aa7420"
-  "#from-another-computer":
-    "c3b48cdcab31fb00"
-  "#use-the-keyboard":
-    "5a468dbc69944e02"
 title: Quy trình
 description: Hướng dẫn bằng văn bản mà thuyền phó và thủy thủ đoàn của bạn làm theo cho từng loại công việc, và cách bật hoặc tắt, đọc, tự tạo hoặc thêm quy trình của riêng bạn.
 ---

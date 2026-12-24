@@ -1,19 +1,4 @@
 ---
-source:
-  start:
-    "e463f02983938130"
-  "#share-a-card":
-    "4e31fa48fac0f0a7"
-  "#after-you-share":
-    "3ddb13ffc16c7402"
-  "#what-people-with-the-link-can-do":
-    "cf608332f2306fd0"
-  "#what-came-in-from-the-link":
-    "684ca5c38af7a9cb"
-  "#free-links":
-    "f0e2ca74a5aec849"
-  "#sealed-so-we-cannot-read-it":
-    "e02914792330f886"
 title: 카드를 링크로 공유하기
 description: 카드를 누구에게나 웹 페이지로 보내 읽고, 투표하고, 메모를 남기게 하고, 남긴 내용을 Infinitary에서 보고, 다 되면 링크를 끝내요.
 ---

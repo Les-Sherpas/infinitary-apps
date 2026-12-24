@@ -1,19 +1,4 @@
 ---
-source:
-  start:
-    "e463f02983938130"
-  "#share-a-card":
-    "4e31fa48fac0f0a7"
-  "#after-you-share":
-    "3ddb13ffc16c7402"
-  "#what-people-with-the-link-can-do":
-    "cf608332f2306fd0"
-  "#what-came-in-from-the-link":
-    "684ca5c38af7a9cb"
-  "#free-links":
-    "f0e2ca74a5aec849"
-  "#sealed-so-we-cannot-read-it":
-    "e02914792330f886"
 title: カードをリンクで共有する
 description: カードを誰にでもウェブページとして送り、読んでもらい、投票やメモを残してもらい、その内容を Infinitary で確かめ、用が済んだらリンクを終了します。
 ---
