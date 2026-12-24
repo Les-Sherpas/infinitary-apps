@@ -211,7 +211,11 @@ export function stubCallStage(): void {
         callStart: () => stage.computer.start(),
         callAudio: async (_id: string, pcm: string) => void stage.computer.spoken.push(pcm),
         callCard: async () => {},
-        callEnd: async (id: string) => stage.computer.end(id, "hung-up"),
+        // The computer answers from another process, so never before the window's own step is done.
+        callEnd: async (id: string) => {
+          await null;
+          stage.computer.end(id, "hung-up");
+        },
         callMoved: async (_id: string, moveId: string, moved: CallMoved) =>
           void stage.computer.moved.push({ moveId, ...moved }),
         micAccess: async () => "granted",

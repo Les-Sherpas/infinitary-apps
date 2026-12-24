@@ -18,7 +18,9 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import com.getinfinitary.kit.PhoneCallAudio
+import com.getinfinitary.kit.PhoneCallOpening
 import com.getinfinitary.kit.PhoneCallOutput
+import com.getinfinitary.kit.PhoneCallTrack
 import com.getinfinitary.kit.PhoneContract
 import com.getinfinitary.kit.PhoneError
 import com.getinfinitary.kit.PhoneSpeechGate
@@ -37,6 +39,7 @@ import kotlin.concurrent.thread
 class PhoneCallSound(context: Context, private val ask: suspend () -> Boolean) : PhoneCallAudio {
     private val manager = context.applicationContext.getSystemService(AudioManager::class.java)
     private val main = Handler(Looper.getMainLooper())
+    /** The call's sound from the moment it starts to open, so `stop` reaches one that is still opening. */
     private var open: OpenSound? = null
     /** When what has been queued so far has played out, on the clock that runs since the phone started. */
     private var playedOutAt = 0L
@@ -45,12 +48,12 @@ class PhoneCallSound(context: Context, private val ask: suspend () -> Boolean) :
 
     override suspend fun start(hear: (FloatArray) -> Unit, lost: () -> Unit, played: (PhoneCallOutput) -> Unit) {
         val sound = OpenSound(manager, main, hear, lost, played)
+        open = sound
         try { withContext(opener) { sound.open() } } catch (error: Throwable) {
             // A cancelled wait too: the microphone may have opened by then.
-            opener.executor.execute(sound::close)
+            if (open === sound) stop()
             throw error
         }
-        open = sound
     }
 
     override fun play(pcm: ByteArray) {
@@ -90,8 +93,9 @@ private class OpenSound(
     private val queue = LinkedBlockingQueue<ByteArray>()
     /** Counts the cuts, so a piece half played when the captain talks over it stops there. */
     @Volatile private var cuts = 0
-    private var record: AudioRecord? = null
-    private var track: AudioTrack? = null
+    /** Both are made on the opening thread, and a hang-up may stop them from the main one before they are open. */
+    @Volatile private var record: AudioRecord? = null
+    @Volatile private var track: AudioTrack? = null
     private var echo: AcousticEchoCanceler? = null
     private var modeBefore: Int? = null
     private var workers = emptyList<Thread>()
@@ -136,35 +140,19 @@ private class OpenSound(
 
         record.startRecording()
         if (record.recordingState != AudioRecord.RECORDSTATE_RECORDING) throw PhoneError.Unavailable
+        // The recorder keeps what nobody reads, so it is read while the sound opens too: the call drops those pieces, where
+        // kept ones would be sent once it is on.
+        workers += thread(name = "call microphone") { listen(record) }
         track.play()
-        playOut(track)
-        workers = listOf(thread(name = "call microphone") { listen(record) }, thread(name = "call voice") { speak(track) })
+        PhoneCallOpening.awaitSound(Output(track), over = { over }, now = SystemClock::elapsedRealtime, rest = Thread::sleep)
+        workers += thread(name = "call voice") { speak(track) }
     }
 
-    /**
-     * Plays a tenth of a second of silence and returns once the phone's output plays it, so the call comes on only when
-     * its first reply can be heard: the track's timestamp names a frame the output has played, or, on a route that gives
-     * no timestamp, the output has taken the whole silence. A phone that plays nothing within `SOUND_LIMIT_MS` opens no
-     * call.
-     */
-    private fun playOut(track: AudioTrack) {
-        val frames = PhoneContract.callAudioOutRate / 10
-        val silence = ByteArray(frames * 2)
-        var written = 0
-        val stamp = AudioTimestamp()
-        val until = SystemClock.elapsedRealtime() + SOUND_LIMIT_MS
-        while (SystemClock.elapsedRealtime() < until) {
-            // A blocking write would wait for an output that never plays, past the limit.
-            if (written < silence.size) {
-                val count = track.write(silence, written, silence.size - written, AudioTrack.WRITE_NON_BLOCKING)
-                if (count < 0) throw PhoneError.Unavailable
-                written += count
-            }
-            if (track.getTimestamp(stamp) && stamp.framePosition > 0) return
-            if (track.playbackHeadPosition >= frames) return
-            Thread.sleep(LOOK_MS)
-        }
-        throw PhoneError.Unavailable
+    private class Output(private val track: AudioTrack) : PhoneCallTrack {
+        private val stamp = AudioTimestamp()
+        override fun write(pcm: ByteArray) = track.write(pcm, 0, pcm.size, AudioTrack.WRITE_NON_BLOCKING)
+        override fun played() = if (track.getTimestamp(stamp)) stamp.framePosition else null
+        override fun taken() = track.playbackHeadPosition.toLong()
     }
 
     fun play(pcm: ByteArray) { queue.add(pcm) }
@@ -252,8 +240,6 @@ private class OpenSound(
 
     private companion object {
         const val STEP_MS = 20L
-        const val SOUND_LIMIT_MS = 5_000L
-        const val LOOK_MS = 10L
         /** The kind of output a device is, never its name. */
         fun outputOf(type: Int) = when (type) {
             AudioDeviceInfo.TYPE_BUILTIN_SPEAKER -> PhoneCallOutput.Loudspeaker

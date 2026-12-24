@@ -16,6 +16,7 @@ import Testing
         /// How many times iOS moves the route right after the engine starts, as it may while the call's sound opens.
         var movesAfterStart: Int
         var running = false
+        var hear: @Sendable ([Float]) -> Void = { _ in }
         var listens = 0
         var halts = 0
         /// Where iOS plays the call now; with no headset in, a voice call may start on the earpiece.
@@ -90,17 +91,17 @@ import Testing
         var up: Bool { lock.withLock { raised } }
     }
 
-    final class Played: @unchecked Sendable {
+    final class Kept<Value: Sendable>: @unchecked Sendable {
         private let lock = NSLock()
-        private var outputs: [PhoneCallOutput] = []
-        func add(_ output: PhoneCallOutput) { lock.withLock { outputs.append(output) } }
-        var all: [PhoneCallOutput] { lock.withLock { outputs } }
+        private var values: [Value] = []
+        func add(_ value: Value) { lock.withLock { values.append(value) } }
+        var all: [Value] { lock.withLock { values } }
     }
 
     /// The phone's notice that the call's sound moved to another output (`AVAudioSession.routeChangeNotification`).
     static let routes = Notification.Name("test route change")
 
-    /// Everything the keeper was asked so far has run, and the main queue has said where the voice plays.
+    /// Everything the keeper was asked so far has run, and the main queue has handed over what it was given.
     static func settleSaid(_ keeper: PhoneCallSoundKeeper) async {
         await settle(keeper)
         await MainActor.run {}
@@ -156,7 +157,7 @@ import Testing
     // and Bluetooth outputs alone; keep PhoneCallSoundKeeper's single-engine restart intact", and tell the home "their
     // output kind at the call's start and on each change".
     @Test func theVoiceLeavesTheEarpieceForTheLoudspeakerAndLeavesHeadsetsAlone() async throws {
-        let center = NotificationCenter(), made = Made(), played = Played()
+        let center = NotificationCenter(), made = Made(), played = Kept<PhoneCallOutput>()
         let keeper = PhoneCallSoundKeeper(label: "test call sound", changes: .AVAudioEngineConfigurationChange,
                                           routes: Self.routes, center: center)
         try await keeper.open(make: { let engine = Engine(center: center, output: .earpiece); made.add(engine); return engine },
@@ -192,7 +193,7 @@ import Testing
     }
 
     @Test func aPhoneThatKeepsTheCallOnTheEarpieceSaysSo() async throws {
-        let center = NotificationCenter(), made = Made(), played = Played()
+        let center = NotificationCenter(), made = Made(), played = Kept<PhoneCallOutput>()
         let keeper = PhoneCallSoundKeeper(label: "test call sound", changes: .AVAudioEngineConfigurationChange,
                                           routes: Self.routes, center: center)
         try await keeper.open(make: {
@@ -233,6 +234,29 @@ import Testing
         engine.playOut()
         try await open.value
         #expect(opened.up && engine.running && made.all.count == 1)
+        keeper.close()
+    }
+
+    // The release note's "A call now waits until its sound is actually playing before it ... starts listening": the call
+    // drops what it is given before it is on, so a piece kept until the sound opened would be sent after all.
+    @Test func whatTheMicrophoneHearsWhileTheSoundOpensIsHandedOverThen() async throws {
+        let center = NotificationCenter(), made = Made(), heard = Kept<[Float]>()
+        let keeper = PhoneCallSoundKeeper(label: "test call sound", changes: .AVAudioEngineConfigurationChange, center: center)
+        let open = Task {
+            try await keeper.open(make: { let engine = Engine(center: center, playsOut: false); made.add(engine); return engine },
+                                  hear: { heard.add($0) }, lost: {})
+        }
+        while made.all.isEmpty { await Task.yield() }
+        await Self.settle(keeper)
+        let engine = try #require(made.all.first)
+        engine.hear([0.5])
+        await Self.settleSaid(keeper)
+        #expect(heard.all == [[0.5]], "What was said before the call was on is still to come")
+        engine.playOut()
+        try await open.value
+        engine.hear([0.25])
+        await Self.settleSaid(keeper)
+        #expect(heard.all == [[0.5], [0.25]])
         keeper.close()
     }
 

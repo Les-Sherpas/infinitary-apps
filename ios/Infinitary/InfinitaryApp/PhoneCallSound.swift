@@ -8,7 +8,6 @@ import InfinitaryKit
     private let keeper = PhoneCallSoundKeeper(label: "call sound", changes: .AVAudioEngineConfigurationChange,
                                               routes: AVAudioSession.routeChangeNotification)
     private let meter = CallMeter()
-    private var heard: Task<Void, Never>?
     private var watching: [NSObjectProtocol] = []
     /// When what has been queued so far has played out, on `ProcessInfo.systemUptime`'s clock.
     private var playedOutAt = 0.0
@@ -18,18 +17,12 @@ import InfinitaryKit
     func start(hear: @escaping @MainActor ([Float]) -> Void, lost: @escaping @MainActor () -> Void,
                played: @escaping @MainActor (PhoneCallOutput) -> Void) async throws {
         stop()
-        // One consumer, so the microphone's pieces reach the call in the order they were heard.
-        let (pieces, feed) = AsyncStream.makeStream(of: [Float].self)
         let meter = meter
         // Headphones coming or going stop the engine; the keeper starts it again at the new route's rate.
         // Headphones coming or going also move the voice, which the keeper keeps off the earpiece.
-        do {
-            try await keeper.open(make: { [keeper] in
-                try CallEngine(hear: { feed.yield($0) }, meter: meter, later: { [weak keeper] work in keeper?.use { _ in work() } })
-            }, lost: lost, played: played)
-        }
-        catch { feed.finish(); throw error }
-        heard = Task { for await piece in pieces { if Task.isCancelled { return }; hear(piece) } }
+        try await keeper.open(make: { [keeper] in
+            try CallEngine(meter: meter, later: { [weak keeper] work in keeper?.use { _ in work() } })
+        }, hear: hear, lost: lost, played: played)
         let centre = NotificationCenter.default
         watching = [
             // A phone call or another app took the sound.
@@ -54,7 +47,6 @@ import InfinitaryKit
     func stop() {
         for watch in watching { NotificationCenter.default.removeObserver(watch) }
         watching = []
-        heard?.cancel(); heard = nil
         playedOutAt = 0
         keeper.close()
     }
@@ -76,14 +68,13 @@ private final class CallMeter: @unchecked Sendable {
 /// The audio engine behind `PhoneCallSound`, which its keeper calls on one queue off the main thread, in the order asked.
 private final class CallEngine: PhoneCallSoundEngine {
     private let engine = AVAudioEngine(), voice: PhoneCallVoice
-    private let hear: @Sendable ([Float]) -> Void
+    var hear: @Sendable ([Float]) -> Void = { _ in }
     private let meter: CallMeter
 
     /// Opens the phone's sound for a call. Turning voice processing on makes iOS post a change of the engine, so it is
     /// turned on here, once, and never when the engine listens again. `later` runs what it is given on the keeper's queue.
-    init(hear: @escaping @Sendable ([Float]) -> Void, meter: CallMeter,
-         later: @escaping @Sendable (@escaping @Sendable () -> Void) -> Void) throws {
-        self.hear = hear; self.meter = meter
+    init(meter: CallMeter, later: @escaping @Sendable (@escaping @Sendable () -> Void) -> Void) throws {
+        self.meter = meter
         let session = AVAudioSession.sharedInstance()
         do {
             try session.setCategory(.playAndRecord, mode: .voiceChat, options: [.defaultToSpeaker, .allowBluetoothHFP])

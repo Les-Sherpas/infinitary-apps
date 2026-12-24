@@ -7,6 +7,8 @@ public protocol PhoneCallSoundEngine: AnyObject {
     var noticed: AnyObject { get }
     /// The phone stops the engine whenever the route's channels or rate change, and only then says so.
     var running: Bool { get }
+    /// Gets each piece the microphone hears, 16 kHz mono, from any thread; set once, before the engine first listens.
+    var hear: @Sendable ([Float]) -> Void { get set }
     /// Listens at the route's present rate and plays, from stopped: once it is made, and again after each stop the phone made.
     func listen() throws
     /// Stops listening and playing for good, and gives the phone its sound back.
@@ -32,9 +34,10 @@ public protocol PhoneCallSoundEngine: AnyObject {
 ///
 /// iOS stops a call's audio engine and posts `changes` whenever the route's channels or rate change, and turning voice
 /// processing on is one such change; the engine then stays stopped until something starts it. So the keeper listens for
-/// the notice before the engine is made, and a notice that comes while the sound opens waits on the keeper's one queue
-/// until it is open. It starts the same engine again, which turns nothing on, so no notice of its own follows; making a
-/// new engine for each notice would turn voice processing on again and set off another notice, without end.
+/// the notice before the engine is made, and a notice that comes while the engine is made and started waits on the
+/// keeper's one queue until it runs. It starts the same engine again, which turns nothing on, so no notice of its own
+/// follows; making a new engine for each notice would turn voice processing on again and set off another notice, without
+/// end.
 ///
 /// The sound is open only once the phone has played out a moment of silence through the running engine, so the call
 /// comes on only when its first reply can be heard; an engine started again before then plays one out again. Sound that
@@ -70,10 +73,12 @@ public final class PhoneCallSoundKeeper: @unchecked Sendable {
         self.soundLimit = soundLimit
     }
 
-    /// Makes the engine and starts it, and returns once its first sound has played out. `lost` runs once if a change
-    /// leaves an engine that cannot run again; `played` gets where the voice plays once it runs and again on each change,
-    /// in order.
-    public func open(make: @escaping @Sendable () throws -> any PhoneCallSoundEngine, lost: @escaping @MainActor () -> Void,
+    /// Makes the engine and starts it, and returns once its first sound has played out. `hear` gets what the microphone
+    /// hears as it is heard, while the sound opens too, so the call can drop it: held until then, it would be sent once the
+    /// call is on. `lost` runs once if a change leaves an engine that cannot run again; `played` gets where the voice plays
+    /// once it runs and again on each change. Both `hear` and `played` run in order.
+    public func open(make: @escaping @Sendable () throws -> any PhoneCallSoundEngine,
+                     hear: @escaping @MainActor ([Float]) -> Void = { _ in }, lost: @escaping @MainActor () -> Void,
                      played: @escaping @MainActor (PhoneCallOutput) -> Void = { _ in }) async throws {
         var watch = [center.addObserver(forName: changes, object: nil, queue: nil) { [weak self] note in
             self?.changed((note.object as AnyObject?).map(ObjectIdentifier.init))
@@ -90,6 +95,7 @@ public final class PhoneCallSoundKeeper: @unchecked Sendable {
                 queue.async {
                     do {
                         let engine = try make()
+                        engine.hear = { piece in DispatchQueue.main.async { MainActor.assumeIsolated { hear(piece) } } }
                         self.engine = engine
                         self.lost = lost
                         self.played = played

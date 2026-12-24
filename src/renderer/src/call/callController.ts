@@ -344,9 +344,8 @@ async function openMicrophone(call: Attempt, callId: string): Promise<void> {
   const played = await call.playback.open();
   if (call.over) return;
   if (!played) {
-    // Finished before the first mate is told: its word of that end could otherwise come first and read as a hang-up.
-    finish(call, "failed");
     tellEnd(callId);
+    finish(call, "failed");
     return;
   }
   useCallStore.setState({ state: "live", liveAt: performance.now() });

@@ -200,8 +200,8 @@ export class CallCapture {
 export const SPEAKERS_POLL_MS = 10;
 /**
  * The longest a call waits for its speakers to play before it says the call
- * could not start. The first sound of a new window took up to 3 seconds to
- * reach a Mac mini's speakers; a headset waking can take longer.
+ * could not start. The first sound of a new window took 0.3 seconds to reach
+ * a Mac mini's speakers; a headset waking can take longer.
  */
 export const SPEAKERS_WAIT_MS = 10_000;
 

@@ -56,6 +56,8 @@ class PhoneCallTest {
         val asked = ArrayDeque<CompletableDeferred<Boolean>>()
         val opening = ArrayDeque<CompletableDeferred<Unit>>()
         var open = false
+        /** On from the moment the sound starts to open, as a phone's is. */
+        var microphone = false
         var hear: ((FloatArray) -> Unit)? = null
         var lost: (() -> Unit)? = null
         var output: ((PhoneCallOutput) -> Unit)? = null
@@ -64,12 +66,13 @@ class PhoneCallTest {
         override val level = 0.0
         override suspend fun allowed(): Boolean = CompletableDeferred<Boolean>().also(asked::add).await()
         override suspend fun start(hear: (FloatArray) -> Unit, lost: () -> Unit, played: (PhoneCallOutput) -> Unit) {
-            CompletableDeferred<Unit>().also(opening::add).await()
-            open = true; this.hear = hear; this.lost = lost; output = played
+            microphone = true; this.hear = hear; this.lost = lost; output = played
+            try { CompletableDeferred<Unit>().also(opening::add).await() } catch (error: Throwable) { microphone = false; throw error }
+            open = true
         }
         override fun play(pcm: ByteArray) { played += pcm[0].toInt() }
         override fun cut() {}
-        override fun stop() { open = false }
+        override fun stop() { open = false; microphone = false }
     }
 
     private class Bench {
@@ -318,11 +321,12 @@ class PhoneCallTest {
                 }
                 val said = bench.home.spoke.drop(sent).any { !silent(it) }
                 assertEquals("speech sent after $at", event == Event.Speak && wasOpen && mutePresses % 2 == 0, said)
-                if (event in setOf(Event.HangUp, Event.Left, Event.Drop))
-                    assertFalse("still on after $event in $at", call.on || bench.sound.open)
+                if (event in setOf(Event.HangUp, Event.Left, Event.Drop)) assertFalse("still on after $event in $at", call.on)
+                if (!call.on) assertFalse("the microphone is on with no call after $event in $at", bench.sound.microphone)
             }
             while (bench.owes) bench.answer()
-            assertEquals("the microphone is open as the call is on after $at", call.on, bench.sound.open)
+            assertEquals("the sound is open as the call is on after $at", call.on, bench.sound.open)
+            assertEquals("the microphone is on as the call is after $at", call.on, bench.sound.microphone)
             // The home ends a call itself when its phone goes; every other call hung up here is ended there.
             call.hangUp(); bench.settle()
             if (!dropped && Event.No !in tail) assertEquals("ended at the home after $at", bench.home.started.toSet(), bench.home.ended.toSet())
@@ -386,6 +390,8 @@ class PhoneCallTest {
         assertNull(problem { answers(true, true, true, true); push(PhoneCallLive.Ended("hung-up")) })
         assertEquals(PhoneCall.Problem.Left, problem { answers(true, true, true, true); call.left() })
         assertEquals(PhoneCall.Problem.Dropped, problem { answers(true, true, true, true); sound.lost?.invoke() })
+        // The phone took the sound away while it opened, so the call never came on.
+        assertEquals(PhoneCall.Problem.NotStarted, problem { answers(true, true, true); sound.lost?.invoke() })
     }
 
     @Test fun speechThatArrivesBeforeTheLoudspeakerOpensIsPlayedOnceItDoesUnlessTheCaptainTalkedOverIt() {

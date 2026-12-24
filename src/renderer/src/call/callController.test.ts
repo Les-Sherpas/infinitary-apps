@@ -140,7 +140,7 @@ it("sends a second of silence after a mute, so the voice answers words said just
 // The captain's ask (INF-17105): "Make sure the audio can actually be heard before saying the
 // call has started, otherwise the response comes back and the user cannot hear anything."
 // Chromium says a new context is running before its first sound reaches the device, which took
-// up to 3 seconds on a Mac mini.
+// 0.3 seconds on a Mac mini.
 describe("a call that waits for its speakers to play", () => {
   const speech = new Float32Array(CALL_AUDIO_IN_RATE / 10).fill(0.5);
   const speak = () => {

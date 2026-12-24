@@ -24,7 +24,7 @@ import {
  *    on and not muted, or the dictation key holds its microphone open.
  * 3. The window shows a call on only while its speakers play.
  *
- * A bounded check: every order of up to 8 of the events below on the real
+ * A bounded check: every order of up to 9 of the events below on the real
  * controller, capture and playback, over a first mate's computer that holds
  * one call at a time, a microphone that opens when the order says so, and
  * speakers that reach the sound device when the order says so.
@@ -60,7 +60,7 @@ const STEPS: Step[] = [
   "the provider closes",
   "speak",
 ];
-const BOUND = 8;
+const BOUND = 9;
 
 /** 100 ms of a loud voice: one whole piece, so whatever leaves leaves at once. */
 const SPEECH = new Float32Array(CALL_AUDIO_IN_RATE / 10).fill(0.5);
@@ -166,6 +166,6 @@ it(`releases the microphone with the call, sends only what an open one hears and
     grown = longer;
   }
   // Counted, so a change that stops most orders from being tried fails here.
-  expect(orders).toBeGreaterThan(4_000);
-  // Trying every order takes 1 to 3 seconds alone and over 8 on a busy machine, past the default 5.
+  expect(orders).toBeGreaterThan(19_000);
+  // Trying every order took up to 16 seconds on a busy machine, past the default 5.
 }, 60_000);

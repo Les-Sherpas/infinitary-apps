@@ -34,6 +34,8 @@ import Testing
         var asked: [CheckedContinuation<Bool, Never>] = []
         var opening: [CheckedContinuation<Void, Error>] = []
         var open = false
+        /// On from the moment the sound starts to open, as a phone's is.
+        var microphone = false
         var hear: (@MainActor ([Float]) -> Void)?
         var lost: (@MainActor () -> Void)?
         var output: (@MainActor (PhoneCallOutput) -> Void)?
@@ -44,12 +46,13 @@ import Testing
         func allowed() async -> Bool { await withCheckedContinuation { asked.append($0) } }
         func start(hear: @escaping @MainActor ([Float]) -> Void, lost: @escaping @MainActor () -> Void,
                    played: @escaping @MainActor (PhoneCallOutput) -> Void) async throws {
-            try await withCheckedThrowingContinuation { opening.append($0) }
-            open = true; self.hear = hear; self.lost = lost; output = played
+            microphone = true; self.hear = hear; self.lost = lost; output = played
+            do { try await withCheckedThrowingContinuation { opening.append($0) } } catch { microphone = false; throw error }
+            open = true
         }
         func play(_ pcm: Data) { played.append(pcm) }
         func cut() { cuts += 1 }
-        func stop() { open = false }
+        func stop() { open = false; microphone = false }
     }
 
     @MainActor final class Bench {
@@ -343,13 +346,16 @@ import Testing
                     if said != (event == .speak && wasOpen && mutePresses % 2 == 0) {
                         Issue.record("speech sent \(said) after \(tail) from step \(steps)"); return
                     }
-                    if [.hangUp, .left, .drop].contains(event), call.on || bench.sound.open {
+                    if [.hangUp, .left, .drop].contains(event), call.on {
                         Issue.record("still on after \(event) in \(tail) from step \(steps)"); return
+                    }
+                    if !call.on, bench.sound.microphone {
+                        Issue.record("the microphone is on with no call after \(event) in \(tail) from step \(steps)"); return
                     }
                 }
                 while bench.owes { await bench.answer() }
-                if bench.sound.open != call.on {
-                    Issue.record("microphone open \(bench.sound.open) with the call on \(call.on) after \(tail) from step \(steps)"); return
+                if bench.sound.open != call.on || bench.sound.microphone != call.on {
+                    Issue.record("sound open \(bench.sound.open) and microphone \(bench.sound.microphone) with the call on \(call.on) after \(tail) from step \(steps)"); return
                 }
                 // The home ends a call itself when its phone goes; every other call hung up here is ended there.
                 call.hangUp(); await bench.settle()
@@ -413,6 +419,8 @@ import Testing
         #expect(await problem { for _ in 0..<4 { await $0.answer() }; $0.push(.ended("hung-up")) } == nil)
         #expect(await problem { for _ in 0..<4 { await $0.answer() }; $0.call.left() } == .left)
         #expect(await problem { for _ in 0..<4 { await $0.answer() }; $0.sound.lost?() } == .dropped)
+        // The phone took the sound away while it opened, so the call never came on.
+        #expect(await problem { for _ in 0..<3 { await $0.answer() }; $0.sound.lost?() } == .notStarted)
     }
 
     @Test func speechThatArrivesBeforeTheLoudspeakerOpensIsPlayedOnceItDoesUnlessTheCaptainTalkedOverIt() async {
