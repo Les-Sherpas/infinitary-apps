@@ -528,6 +528,9 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/batches/combine.outside.test.ts` | real git against a bare host holding an outside pull request's ref, at the run's own priority | 10 s (Mac slowest 1.07 s) |
 | `src/core/batches/combine.credit.test.ts` | real git against a bare host, at the run's own priority | 10 s (Mac slowest 1.77 s) |
 | `src/core/batches/practice.test.ts` | real git against a bare host, at the run's own priority | 10 s (Mac slowest 1.55 s) |
+| `src/core/batches/practice.waits.test.ts` | real git against a bare host: which changes one practice of the waiting line holds back, at the run's own priority | 10 s (Mac slowest 1.88 s) |
+| `src/core/batches/practice.moves.bounded.test.ts` | real git against a bare host once per question, then every move of the line at every step a practice waits on, in memory, at the run's own priority | 60 s (Mac 3.2 s) |
+| `src/core/batches/ownEdits.bounded.test.ts` | real git in a scratch repository: whether two changes' own edits clash, for every pair of edits and starts, at the run's own priority | 90 s per case (Mac slowest 6.91 s) |
 | `src/core/orchestrator/baseFollow.test.ts` | real git in a scratch repository, at the run's own priority | 12 s (Mac slowest 2.4 s) |
 | `src/core/orchestrator/repairLineage.bounded.test.ts` | real git in a scratch repository: every case of the rule that a repair declared none is accepted only when its paths and the approved version's own paths agree, at the run's own priority | 200 s for the whole sweep of five approved bases, one test (Mac fastest 40 s) |
 | `src/core/forge/providers/plainGit.test.ts` | real git, at the run's own priority | 5 s default (five times its slowest is 2.5 s) |
