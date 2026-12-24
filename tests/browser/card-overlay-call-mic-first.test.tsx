@@ -4,7 +4,7 @@ import { openOverlay, TITLES } from "./overlayMessage";
 
 /**
  * Call pressed in the card overlay on a Mac whose microphone macOS has not
- * asked about (docs/live-voice.md, "In the card overlay"). INF-15581's
+ * asked about (docs/live-voice/in-the-card-overlay.md). INF-15581's
  * approved plan, item 3: macOS's question would take the keys over the game,
  * so the overlay starts no call and says the first call is made from
  * Infinitary's window, where macOS asks.

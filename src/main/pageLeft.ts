@@ -3,8 +3,8 @@
  * card overlay's panel, which hides at once as it goes and is destroyed
  * once its page settled its words (docs/card-overlay.md, "Going back").
  * What a page holds for as long as it is there - a call above all, which
- * ends whenever the overlay hides (docs/live-voice.md, "In the card
- * overlay") - hears it here as it hears the page being destroyed.
+ * ends whenever the overlay hides (docs/live-voice/in-the-card-overlay.md) - hears it here as it
+ * hears the page being destroyed.
  */
 const listeners = new WeakMap<object, (() => void)[]>();
 

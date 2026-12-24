@@ -156,7 +156,7 @@ export function registerIpc(options: IpcOptions): void {
     // (../rendererRecovery.ts): it watches no browser and holds no call.
     sender.on("render-process-gone", gone);
     // The overlay's panel leaves as it hides, before it is destroyed: a call it started ends then
-    // (docs/live-voice.md, "In the card overlay").
+    // (docs/live-voice/in-the-card-overlay.md).
     onPageLeft(sender, gone);
     const viewer: BrowserViewer = {
       show: (frame) => {

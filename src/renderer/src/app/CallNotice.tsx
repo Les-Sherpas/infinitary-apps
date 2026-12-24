@@ -37,7 +37,7 @@ const LINES: Record<CallProblem, Line> = {
  * captain, or could not start (docs/live-voice.md, "A call that ends by
  * itself"). It stays until they dismiss it, call again or send a message. In
  * the card overlay, Open settings is refused, since it would open Infinitary's
- * window behind the game (docs/live-voice.md, "In the card overlay").
+ * window behind the game (docs/live-voice/in-the-card-overlay.md).
  */
 export function CallNotice({
   width,

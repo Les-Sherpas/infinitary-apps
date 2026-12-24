@@ -16,7 +16,7 @@ It is this computer's own, off until a person turns it on in Settings → Keyboa
 | The first mate's message box in the panel | `OverlayMessage` in `src/renderer/src/overlay/OverlayMessage.tsx` |
 | The window's message lent to the panel and handed back | `DraftRelay` in `src/main/overlayDraft.ts`, `followOverlayLending` in `src/renderer/src/app/lendDraft.ts` |
 | The row in Settings → Keyboard, and the call's mute key under it | `CardOverlayRow` in `src/renderer/src/settings/KeyboardTab.tsx` |
-| A call in the panel, the mute key and the chip over other apps | `docs/live-voice.md`, "In the card overlay" |
+| A call in the panel, the mute key and the chip over other apps | `docs/live-voice/in-the-card-overlay.md` |
 | The newest notification's card, read without taking it | `noteNoticedCard`, `noticedCard` in `src/main/notifiedCard.ts` |
 
 ## The switch and the key
@@ -121,7 +121,7 @@ So the panel notes which app was in front when the key was pressed (`lsappinfo`)
 Hiding Infinitary instead would activate whichever app the system orders next, which after a Command-Tab is not the game.
 A panel that lost the keys first went because the person moved to another app, Infinitary's own window included, and that app keeps them.
 
-Every way out, and the switch going off or the app quitting, also ends a call started in the panel; a call the window holds goes on (`docs/live-voice.md`, "In the card overlay").
+Every way out, and the switch going off or the app quitting, also ends a call started in the panel; a call the window holds goes on (`docs/live-voice/in-the-card-overlay.md`).
 
 A press while the page is still starting, or while it is letting go, does nothing.
 
@@ -143,7 +143,7 @@ A window whose box holds words of its own leaves them kept, and one whose box ca
 Words an opening took stay kept until that opening hands back, so a page whose first reads fail, or that goes while starting, loses nothing: the next opening gets them again, and no window takes them meanwhile.
 
 A send carries the shown card's id as the window's does (`visibleCardId`), as a hint, not the topic.
-The box offers Call as the window's does, and during a call shows the call's row and its two lines (`docs/live-voice.md`, "In the card overlay").
+The box offers Call as the window's does, and during a call shows the call's row and its two lines (`docs/live-voice/in-the-card-overlay.md`).
 
 After a send from the box in this opening, the newest round - the message, the first mate's mark, its working words, its words so far as it writes and its reply line - shows above the field on the same surface; it is not a button and opens nothing, since the conversation stays in the window.
 

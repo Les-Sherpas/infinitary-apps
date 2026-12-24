@@ -5,7 +5,7 @@ import { openOverlay, TITLES } from "./overlayMessage";
 
 /**
  * A voice move during a window's call while the card overlay is open
- * (docs/live-voice.md, "One call in every page"). INF-15591's review finding
+ * (docs/live-voice/one-call-in-every-page.md). INF-15591's review finding
  * overlay-voice-moves-target, on INF-15533's ask "Put aside this current card
  * and show me the next one": the panel names its card to the window's call,
  * so the voice was told that card is in front, and the window passes the

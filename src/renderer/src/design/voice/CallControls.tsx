@@ -364,9 +364,8 @@ function ChipBars() {
 /**
  * The call in the top bar, shown while a view covers the message box's row:
  * a dot, the time, who speaks or the state in a word, Mute and End. Drawn
- * for display alone (`display`), as over other apps (docs/live-voice.md,
- * "The chip over other apps"), it has no buttons and no voice bars, since
- * the voice levels live in the page holding the call.
+ * for display alone (`display`), as over other apps (docs/live-voice/chip-over-other-apps.md), it
+ * has no buttons and no voice bars, since the voice levels live in the page holding the call.
  */
 export function CallChip({
   call,

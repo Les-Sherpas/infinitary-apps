@@ -227,7 +227,7 @@ After the mute one second of silence follows (`MUTE_TAIL_MS`), then nothing: the
 
 ### A call that ends by itself
 
-One line under the message box says why, with Dismiss and one button (`CallNotice`, `src/renderer/src/app/CallNotice.tsx`):
+One line under the message box says why, with Dismiss and one button (`CallNotice`, `src/renderer/src/app/CallNotice.tsx`; the card overlay adds two, `docs/live-voice/in-the-card-overlay.md`):
 
 | What happened | The line | The button |
 | --- | --- | --- |
@@ -235,8 +235,6 @@ One line under the message box says why, with Dismiss and one button (`CallNotic
 | It could not start | The call could not start | Try again |
 | The picked model is not there to call | The live voice model's sign-in or key is gone | Open settings |
 | Another window holds a call | A call is already on in another window | Try again |
-| In the card overlay, no live voice model is picked | Picking a live voice model opens Infinitary's window, so pick one there | Open settings, off, saying it opens the window |
-| In the card overlay on a Mac, macOS has not asked about the microphone yet | Make your first call from Infinitary's window, where macOS asks | none |
 
 It goes once the person presses Dismiss, calls again or sends a message.
 When Dismiss or the button held the keyboard as the line went, the keyboard lands in the message box, as it does after End.
@@ -262,7 +260,7 @@ GPT-Live's marks carry no words or flag, so for it the app sends the words said 
 
 ### Moving through the cards
 
-`press` moves through the cards whose front the voice was told at once, with no first mate turn: the cards of the window holding the call, or, while the card overlay names its card to that call, the overlay's own (see "In the card overlay").
+`press` moves through the cards whose front the voice was told at once, with no first mate turn: the cards of the window holding the call, or, while the card overlay names its card to that call, the overlay's own (`docs/live-voice/in-the-card-overlay.md`).
 It names one move by its keyboard command's id, from `VOICE_MOVES` (`src/shared/voiceMoves.ts`), which the tool lists with the English words `VOICE_MOVE_WORDS` gives each:
 
 - The next, previous or next new card, and Go to a card, with the title words the person said in `card`.
@@ -331,7 +329,7 @@ A window whose connection does not list `call-voice-held-presses` cannot light t
 
 Some buttons stay the person's own click even after a spoken yes, and the voice's press is refused at once (`clickOnlyForVoice`, `src/core/orchestrator/voiceClickOnly.ts`): Always allow, on an integration's ask or a Secrets use, Yes, make it standing, and a press with a reader row's From now on ticked, which grant beyond this card; a merge past the branch rules; a Run in Terminal step; Keep and Bring into Secrets, which take typed values; and any open other than a task's browser, since no window would receive it.
 `CardActions.act` refuses the same list for source `voice`, whatever path the press took.
-A browser hand-off the voice pressed opens in the window holding the call, or in the card overlay's panel while that names its card (`browser` on `inf:call:live`; "One call in every page"); a phone hears none, since its voice leaves the hand-off to the computer.
+A browser hand-off the voice pressed opens in the window holding the call, or in the card overlay's panel while that names its card (`browser` on `inf:call:live`; `docs/live-voice/one-call-in-every-page.md`); a phone hears none, since its voice leaves the hand-off to the computer.
 A Secrets Allow still asks for the computer's own confirmation (Touch ID or the password) after the spoken yes, as after a click.
 
 ### The card in front
@@ -434,46 +432,6 @@ A result for a request the old session made is told to the new one in words (`te
 `src/core/call/quietSession.test.ts` checks over every order of up to five events from speech, sound, a quiet moment, quiet, the provider taking the turn, the voice answering, openings, a provider's notice that it will end the session and results, with a time limit that forces moves, that the session taking a turn was sent every piece of it once and in order, that no later session gets a piece an earlier one took, that a session that took a turn stays open until its voice answers unless the take stretch passes or its limit, its end notice or a quiet stretch closes it (the check sets the take stretch out of reach), that each result reaches one session, and that nothing reaches a closed session.
 
 What it saves differs by voice: Grok Voice, Gemini, OpenRouter and GPT-Live bill an open session's time or its silent audio, so a quiet call stops costing; GPT-Realtime already bills no silence, so it saves little there, and Amazon does not say how Nova Sonic bills silence.
-
-## In the card overlay
-
-The card overlay's message box (`docs/card-overlay.md`, "The message box") offers Call as the window's does, so a person calls over a full-screen game without switching to Infinitary.
-The panel's page holds a call started there, its microphone and speaker included (`callFromOverlay`, `startOverlayCall`, `src/renderer/src/overlay/overlayCall.ts`), and the call ends whenever the overlay hides, by any way out: the panel's page ends its own call as it leaves (`endOwnCall`), and the panel going or its page dying ends it at the first mate as a window going does (`CallsOverLink`, through `pageLeft`, `src/main/pageLeft.ts`).
-A call the window holds goes on when the overlay leaves.
-
-Nothing the overlay does opens Infinitary's window or a question of macOS, which would take the keys over the game: with no live voice model picked the line under the box says a model is picked in the window, and on a Mac whose microphone macOS has not asked about, that the first call is made from the window.
-During a call the call's two lines take the round's place above the box, and a tap of the dictation key mutes, although the overlay has no dictation.
-During a call, held in the panel or in the window, a stack left with no cards keeps the panel open as the box alone until the person leaves it: closing a card never hangs up, and a page the voice's press opens there is not lost.
-
-### One call in every page
-
-One call is on at a time, and every page of this program draws it: the window, the overlay's panel and the chip over other apps.
-The page whose microphone and speaker carry the call tells the main process how it stands (`inf:call:share`), and `CallShare` (`src/main/callShare.ts`), the one owner of which page holds it, tells every other page (`inf:call:shared`).
-Such a page draws the call's row from that, its time counted from the holder's own start, and what it asks - mute, hold the microphone open, end, the card it shows - goes to the holder alone (`inf:call:ask`, then `inf:call:asked`).
-The panel names the card it shows while it is open; as it goes, the main process tells the holder the card is no longer named (`card-back`), and the window names its own card in front again.
-While the panel names its card, the voice was told that card is in front, so the holder passes each voice move on (`inf:call:ask` of kind `move`) and `CallShare` sends it to the panel, which runs it on its own stack and answers `inf:call:moved` itself; a move that reaches the main process after the panel stopped naming goes back to the holder's own cards.
-A browser hand-off the voice pressed goes the same way (kind `browser`) and opens the task's page over the panel's cards, although a click on that button in the overlay is refused as one that opens Infinitary's window.
-The asks carry the call's own push of each, by one schema (`callMoveSchema` and `callBrowserSchema`, `src/shared/liveVoice.ts`).
-The button the voice got ready travels in the call's shared state (`armed`), so its light shows wherever its card is drawn.
-A call the panel holds moves the panel's cards, as the window's own call moves the window's.
-A holder that goes leaves no call drawn anywhere.
-`src/main/overlayCall.bounded.test.ts` runs every order of up to four of twenty steps - a call from the window or the panel, each way the overlay hides, the panel's page dying, the switch off, quitting, another app in front, each mute, each end, a voice move and a browser hand-off the voice pressed - through the real controllers, and checks that a call held by the panel is over once the panel hides, that a mute reaches the holder, that no call is drawn with no holder, that with the switch on an open microphone is always on screen in a row or the chip, and that a voice move runs, and a hand-off opens, on the cards whose front the voice was told.
-
-### The mute key
-
-During a call, a system-wide key mutes and unmutes from any app, even a full-screen game: Control+Shift+M (Ctrl+Shift+M on Windows) until a person records another in Settings → Keyboard, under the overlay's own row.
-It follows the overlay's switch, so it works only while cards over other apps are on, and the app holds it with the system only while a call is on, so outside a call it is every other app's (`holdMute`, `src/main/cardOverlay.ts`).
-It obeys the overlay key's rules (`overlayKeyAllowed`), is never the overlay's own key, and a key macOS or Windows keeps, or that another program holds as it is recorded, is refused, keeping the one that worked; it is tried at every change, with the switch on or off.
-When the system refuses it as a call comes on, the row says it does nothing now.
-
-### The chip over other apps
-
-During a call held in Infinitary's window, with cards over other apps on, a small chip at the top centre of the display shows the call over whatever app is in front: its dot, its time and Connecting, Working or Muted (`CallChipController`, `src/main/callChip.ts`; its window, `src/main/callChipWindow.ts`; its page, `src/renderer/src/call/CallChipPage.tsx`).
-It is display only: it takes no keys and no clicks, which pass to the app behind, and it draws no voice level, which lives in the holder's page.
-It goes while Infinitary's window or the overlay's panel is in front, while the screen is locked, and at the call's end, when its window is destroyed.
-A display going away moves it to the display under the pointer.
-On Windows, while a program holds exclusive full screen (`exclusiveFullScreen`, read each second during a call while the overlay is switched on), the chip hides, since a window there would take the game out of full screen, and the microphone stays shut whatever Mute says, opening again as the person left it once the program lets the screen go or the overlay is switched off (`hush`).
-With the overlay off, nothing is read and the microphone follows Mute alone.
 
 ## From another computer
 

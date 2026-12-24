@@ -281,7 +281,7 @@ export const shellChannels = {
     request: z.tuple([z.array(overlayBoxSchema)]),
     response: okSchema,
   },
-  // One call in every page of this program (docs/live-voice.md, "One call in every page"): the call
+  // One call in every page of this program (docs/live-voice/one-call-in-every-page.md): the call
   // another page holds now, if one does.
   "inf:call:shared": {
     effect: "read",

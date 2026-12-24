@@ -15,10 +15,9 @@ export function isCallChipPage(): boolean {
 const noop = () => {};
 
 /**
- * The call's chip over other apps (docs/live-voice.md, "The chip over other
- * apps"): the call Infinitary's window holds, drawn for display alone - the
- * window takes no keys or clicks. The main process makes it for a call and
- * destroys it at the call's end.
+ * The call's chip over other apps (docs/live-voice/chip-over-other-apps.md): the call Infinitary's
+ * window holds, drawn for display alone - the window takes no keys or clicks. The main process
+ * makes it for a call and destroys it at the call's end.
  */
 export function CallChipPage() {
   const language = useSyncExternalStore(onLanguageChange, currentLanguage);

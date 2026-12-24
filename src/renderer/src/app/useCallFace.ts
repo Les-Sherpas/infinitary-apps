@@ -14,7 +14,7 @@ import { useShellStore } from "./store";
 /**
  * The call on now as its controls draw it, or null while none is: this
  * page's own, or the one another page of this program holds, whose End and
- * Mute reach that page (docs/live-voice.md, "One call in every page").
+ * Mute reach that page (docs/live-voice/one-call-in-every-page.md).
  */
 export function useCallFace(): CallFace | null {
   const own = useCallStore(

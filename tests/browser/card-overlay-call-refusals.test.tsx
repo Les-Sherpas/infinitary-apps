@@ -4,7 +4,7 @@ import { openOverlay, TITLES } from "./overlayMessage";
 
 /**
  * Call pressed in the card overlay with no live voice model picked
- * (docs/live-voice.md, "In the card overlay"). INF-15581's approved plan,
+ * (docs/live-voice/in-the-card-overlay.md). INF-15581's approved plan,
  * item 3: nothing the overlay does opens Infinitary's window over the game,
  * so the line under the box says a model is picked in Settings, and its
  * Open settings is off with the reason.

@@ -71,9 +71,8 @@ export const callOn = (call: Pick<CallView, "state">): boolean => call.state !==
 
 /**
  * The call another page of this program holds, the window's or the card
- * overlay's, as that page tells it (docs/live-voice.md, "One call in every
- * page"), or null while none does. This page draws it and asks the holder to
- * act on it.
+ * overlay's, as that page tells it (docs/live-voice/one-call-in-every-page.md), or null while none
+ * does. This page draws it and asks the holder to act on it.
  */
 export const useSharedCall = create<{ call: SharedCall | null }>(() => ({ call: null }));
 

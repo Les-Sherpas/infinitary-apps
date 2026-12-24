@@ -5,7 +5,7 @@ import { openOverlay, TITLES } from "./overlayMessage";
 
 /**
  * A call held in Infinitary's window, drawn in the card overlay's message
- * box (docs/live-voice.md, "In the card overlay"). INF-15581's approved
+ * box (docs/live-voice/in-the-card-overlay.md). INF-15581's approved
  * plan, items 1 and 4: the overlay shows the call row, the call's words take
  * the round's place above the box, Mute and End reach the page holding the
  * call, the voice knows the card the panel shows, and the dictation key

@@ -31,7 +31,7 @@ function roundAfter(sentAt: number | null, seq: number, turn: LastTurn | null): 
  * waits. After a send from it, the newest round shows above the field; it
  * opens nothing, since the conversation stays in the window. It offers Call
  * and draws the call on now, whichever page holds it, with the call's words
- * in the round's place (docs/live-voice.md, "In the card overlay").
+ * in the round's place (docs/live-voice/in-the-card-overlay.md).
  */
 export function OverlayMessage({ alone }: { alone: boolean }) {
   const inputText = useShellStore((s) => s.inputText);

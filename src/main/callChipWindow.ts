@@ -10,9 +10,9 @@ import { markChipWindow, openMainWindows } from "./windows";
 import { exclusiveFullScreen } from "./windowsFront";
 
 /**
- * The call's chip over other apps, its Electron half (docs/live-voice.md,
- * "The chip over other apps"); the rules live in `CallChipController`
- * (./callChip.ts). The window is made for a call and destroyed at its end.
+ * The call's chip over other apps, its Electron half (docs/live-voice/chip-over-other-apps.md);
+ * the rules live in `CallChipController` (./callChip.ts). The window is made for a call and
+ * destroyed at its end.
  */
 
 export type CallChipWindowOptions = {

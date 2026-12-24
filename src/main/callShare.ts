@@ -2,7 +2,7 @@ import type { CallAsk, SharedCall } from "@shared/callShare";
 
 /**
  * The one owner of which page of this program holds the call on now
- * (docs/live-voice.md, "One call in every page"). The page whose microphone
+ * (docs/live-voice/one-call-in-every-page.md). The page whose microphone
  * and speaker carry the call tells how it stands (`tell`); every other page
  * hears it (`inf:call:shared`) and draws it, and what such a page asks -
  * mute, hold the microphone open, end, the card it shows - goes to the

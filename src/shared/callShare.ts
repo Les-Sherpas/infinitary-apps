@@ -2,10 +2,9 @@ import { z } from "zod";
 import { callBrowserSchema, callMoveSchema } from "./liveVoice";
 
 /**
- * One call shown in every page of this program (docs/live-voice.md, "One
- * call in every page"): the page that holds a call's microphone and speaker
- * tells the main process how the call stands, and every other page - the
- * window, or the card overlay's panel - draws it from that and asks the
+ * One call shown in every page of this program (docs/live-voice/one-call-in-every-page.md): the
+ * page that holds a call's microphone and speaker tells the main process how the call stands, and
+ * every other page - the window, or the card overlay's panel - draws it from that and asks the
  * holder to mute, hold the microphone open, end it or know the card it shows.
  */
 

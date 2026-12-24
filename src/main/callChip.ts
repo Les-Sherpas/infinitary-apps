@@ -1,9 +1,8 @@
 /**
- * The call's chip over other apps (docs/live-voice.md, "The chip over other
- * apps"): a call held in Infinitary's window keeps running behind a game,
- * and the chip says so - a dot, the time and the call's state in a word -
- * while the card overlay is switched on and neither Infinitary's window nor
- * the overlay's panel is in front. It takes no keys or clicks. A call
+ * The call's chip over other apps (docs/live-voice/chip-over-other-apps.md): a call held in
+ * Infinitary's window keeps running behind a game, and the chip says so - a dot, the time and the
+ * call's state in a word - while the card overlay is switched on and neither Infinitary's window
+ * nor the overlay's panel is in front. It takes no keys or clicks. A call
  * started in the overlay has ended once another app is in front, so the
  * chip only ever shows a window's call. Electron stays behind `CallChipDeps`,
  * so the rules run without a window (./callChip.test.ts).

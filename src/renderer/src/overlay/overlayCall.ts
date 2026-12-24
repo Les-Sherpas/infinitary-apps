@@ -13,7 +13,7 @@ import { thisDesktop } from "../design/core/desktop";
 import { readMicAccess } from "../voice/micAccess";
 
 /**
- * A call in the card overlay (docs/live-voice.md, "In the card overlay").
+ * A call in the card overlay (docs/live-voice/in-the-card-overlay.md).
  * The panel's page holds a call started there, as the window holds its own,
  * and ends it whenever the overlay hides; a call the window holds shows in
  * the panel's box, and the panel names its card to it while open.

@@ -46,7 +46,7 @@ registerBuiltinPlugin(pluginHost);
 // The card overlay's page draws the stack and the first mate's message box
 // (docs/card-overlay.md): no panel, no music, nothing else of the window's own.
 const overlay = isCardOverlayPage();
-// The call's chip over other apps draws the chip alone (docs/live-voice.md, "The chip over other apps").
+// The call's chip over other apps draws the chip alone (docs/live-voice/chip-over-other-apps.md).
 const chip = isCallChipPage();
 if (!overlay && !chip) startWindow();
 

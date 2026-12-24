@@ -27,7 +27,7 @@ export const CALL_MUTE_DEFAULT_KEY: KeyChord = { key: "m", ctrl: true, shift: tr
 
 /**
  * What this computer keeps: the switch and the key, and the call's mute key
- * (docs/live-voice.md, "In the card overlay"), which a file from before it
+ * (docs/live-voice/in-the-card-overlay.md), which a file from before it
  * lacks and then is the default.
  */
 export const savedCardOverlaySchema = z.object({
@@ -202,7 +202,7 @@ export function isCardOverlayArgv(argv: readonly string[]): boolean {
  * The installed keys the overlay runs: the shown card's own, as in the
  * window (docs/keyboard.md), Go to the main message, which reaches the
  * overlay's message box, and the call's two, which call, end and mute from
- * the box as in the window (docs/live-voice.md, "In the card overlay");
+ * the box as in the window (docs/live-voice/in-the-card-overlay.md);
  * none that reach past them - a side panel, a search, another view. Every
  * other key the window would take does nothing in the overlay.
  */

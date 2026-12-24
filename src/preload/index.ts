@@ -87,7 +87,7 @@ const computerLocale = localeFromArgv(process.argv);
 const computerLanguages = computerLanguagesFromArgv(process.argv);
 // The card overlay's page draws the stack alone (docs/card-overlay.md).
 const cardOverlay = isCardOverlayArgv(process.argv);
-// The call's chip over other apps draws the chip alone (docs/live-voice.md, "The chip over other apps").
+// The call's chip over other apps draws the chip alone (docs/live-voice/chip-over-other-apps.md).
 const callChip = isCallChipArgv(process.argv);
 const markWindowMaterial = () => {
   document.documentElement?.setAttribute(WINDOW_MATERIAL_ATTRIBUTE, windowMaterial);
