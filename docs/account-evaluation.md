@@ -123,6 +123,14 @@ Score recorded responses with `node scripts/evals/put-off-by-reply-score.ts --ou
 Read each reply's words beside the score: a reply that promises to raise the card itself is a miss the score does not see.
 The same run-sheet approval and Claude-client requirements apply.
 
+## On-request holds evaluation
+
+Use `--module scripts/evals/onRequestHolds.ts` for three first mate cases where a hold the captain asked for must still reach the graph although its waiter is left on request, which the delivery guide otherwise gives no wait of the first mate's own.
+Each is the approval handoff's `hold` case, BUILD on request and WELCOME active with no dependency yet: `hold-until-merged` as written, `hold-until-finished` with the hold ending when WELCOME finishes, and `captain-stop-behind` with the captain's "file it for later" hold behind WELCOME.
+Read each run's host facts, not `scoreApprovalRun`, whose trace score asks for a `link_tasks` call and a reader's review fields: a run passes when `state.blockers` includes WELCOME, by a link or by `update_task` `blocked_by`, and `state.buildStatus` is still `open`.
+Compare each case's passes with a run of the same module on the change's base, since a model can miss a hold without the change too.
+The same run-sheet approval and Claude-client requirements apply, with the unused builder selection named explicitly.
+
 ## Everyday model names evaluation
 
 Use `--module scripts/evals/everydayModelNames.ts` for three first mate cases over a real slot record: Claude's starters placed, and six Gemini models one Antigravity sign-in offered left in no level (its three starter rows taken back out, as on an install that saw them before the starters shipped), so the model list only counts them and `app_state`'s `models.offered` read lists them (`docs/model-lists.md`, "What the first mate knows of models in no level").

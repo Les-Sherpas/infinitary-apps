@@ -392,7 +392,7 @@ const HANDOFF_PARTS: readonly InstructionPart[] = [
     "Separate what must wait from the work that establishes its condition. Read the source decision and reports: a recommendation grants nothing. For an agreed future step, look for its actual owner, including queued work, after-merge steps and event watches. Leave a working handoff alone. If none owns it and its scope and cost are covered, arrange it in this turn. Cite the source decision in the goal. Queue one ordinary task when-ready with blocked_by; if the check runs against merged main, include that prerequisite in needs_merge in the same call. Use an after-merge step or an outside event watch when that is the trigger, or assign a task to yourself for work only you can do. Verify the saved owner and trigger. If authority is missing, reuse a reachable question or ask once about just the uncovered scope or cost. When the check ends, read its verdict before applying the existing start rules: neither a merge nor a closed task is a pass. Do not lift a stop to arrange the check.",
   ),
   plansOnly(
-    "An explicit hold remains a hold: resolve its concrete prerequisite, record link_tasks blocks from it to the successor in this turn, and keep the successor on request. Record waits, never invent one.",
+    "A hold the captain stated remains a hold: resolve its concrete prerequisite, record link_tasks blocks from it to the successor in this turn, and keep the successor on request. Record waits, never invent one.",
   ),
   readBy(
     ["firstmate", "answer", "basis"],
