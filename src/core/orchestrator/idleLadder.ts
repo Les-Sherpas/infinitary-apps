@@ -2,7 +2,7 @@ import { type CardPlace, keepsCaptainTurn, ON_STACK, shownToCaptain } from "@sha
 import { type Card, cardWord } from "@shared/cards";
 import { said } from "@shared/i18n/said";
 import type { ProofAwaitingReader } from "@shared/liveValidation";
-import { answeringAgainSaid, providerOutageFold } from "@shared/plainProblem";
+import { answeringAgainSaid, isSpentAllowance, providerOutageFold } from "@shared/plainProblem";
 import type { KeptPutOff } from "@shared/putOff";
 import { formatDurationShort } from "@shared/quotaSignals";
 import type { WorkWait } from "@shared/recovery";
@@ -1068,6 +1068,10 @@ export class IdleLadder {
     if (outage.failures === 0 || outage.since === null) return;
     if (now - outage.since < STILL_DOWN_MS) return;
     if (this.host.inbox.woken(record.id, stillDownOnce(outage.since))) return;
+    // A spent allowance waits for its reset, as the outage's first wake said:
+    // still failing fifteen minutes in is nothing new (outside issue #2037).
+    const failure = this.host.tasks.turns.lastFailure(record.id);
+    if (failure && isSpentAllowance(failure.error, failure.typed)) return;
     const runtime = this.host.runtime(record.id);
     if (
       runtime?.answeredAt !== undefined &&

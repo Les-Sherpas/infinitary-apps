@@ -502,6 +502,16 @@ export function isProviderRefusal(error: string | undefined): boolean {
 }
 
 /**
+ * Whether a crewmate's provider failure is its plan's allowance running out,
+ * by the feed line's own reading: it waits for the reset, so the honest
+ * retry's still-down wake would tell the first mate nothing its first wake
+ * did not (outside issue #2037).
+ */
+export function isSpentAllowance(error: string | undefined, typed?: TypedFailure): boolean {
+  return crewProblem(error, typed) === ALLOWANCE_LINE;
+}
+
+/**
  * A refusal's words as the stuck count compares them: the provider's
  * per-response request id (Anthropic's `"request_id": "req_..."`) left out,
  * so the same refusal twice reads as the same words. A server's reason kept

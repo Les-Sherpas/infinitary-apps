@@ -7,6 +7,7 @@ import { reportSummary } from "@shared/feed";
 import { englishOf, said, saidLine } from "@shared/i18n/said";
 import {
   isProviderRefusal,
+  isSpentAllowance,
   refusalWords,
   type TypedFailure,
   turnRefusalWords,
@@ -1280,8 +1281,13 @@ export class CrewTurns {
           accountId: task.accountId ?? null,
           deviceId: this.core.options.tasks.get(task.id)?.deviceId ?? null,
         });
+      // The failure as recorded, which the ladder's still-down wake reads too.
+      const recorded = retrying ? this.core.options.tasks.turns.lastFailure(task.id) : undefined;
       const failedOp: TypedWake = retrying
-        ? outageFailedWake(task, error, keptReport, sameAccount, serverReason)
+        ? outageFailedWake(task, error, keptReport, sameAccount, serverReason, {
+            spentAllowance:
+              recorded !== undefined && isSpentAllowance(recorded.error, recorded.typed),
+          })
         : {
             facts: {
               kind: "turn-failed",

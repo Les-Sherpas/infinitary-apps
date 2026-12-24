@@ -4,7 +4,7 @@ import type { CrewStopOwner } from "@shared/crewStopOwners";
 import { reportSummary } from "@shared/feed";
 import { englishOf, type Said, type SaidPart, said, saidLine, saidPart } from "@shared/i18n/said";
 import type { KeptValidationInput } from "@shared/liveValidation";
-import { providerOutageFold, type TypedFailure } from "@shared/plainProblem";
+import { providerOutageFold, type TypedFailure, typedFailureOf } from "@shared/plainProblem";
 import type { DecisionRecord, InterruptEventData, SteerEventData } from "@shared/provenance";
 import type { IntelligenceBucket } from "@shared/quota";
 import { type KeptRecoveryWay, recoveryWay, type WorkWait } from "@shared/recovery";
@@ -652,6 +652,21 @@ export class TaskTurns {
       });
     });
     run();
+  }
+
+  /**
+   * The words of the task's newest failed turn and the class a typed
+   * backend gave them (`recordTurnFailure`), read back as its feed line
+   * reads them.
+   */
+  lastFailure(id: string): { error: string; typed?: TypedFailure } | undefined {
+    const failed = this.writer.events.latestOfKind(id, "failed");
+    if (!failed) return undefined;
+    const typed = typedFailureOf(failed.data);
+    return {
+      error: typeof failed.data?.error === "string" ? failed.data.error : failed.text,
+      ...(typed ? { typed } : {}),
+    };
   }
 
   /**
