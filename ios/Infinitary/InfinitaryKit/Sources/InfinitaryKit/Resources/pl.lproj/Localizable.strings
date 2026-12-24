@@ -7451,6 +7451,8 @@
 "settingsRunbookProgramsName" = "Programy";
 "settingsRunbookPullCommentsDescription" = "Członek załogi odpowiada na komentarze w swoim pull requeście, aż ten zostanie scalony: jasne poprawki wprowadza sam, niejasne przedstawia ci jako wybór.";
 "settingsRunbookPullCommentsName" = "Komentarze w pull requestach";
+"settingsRunbookSelfImprovementDescription" = "Dodaje cotygodniowy przegląd załogi, który proponuje zmiany w twojej konfiguracji, i kartę planowania, na której pierwszy oficer pomaga ci wybrać przeglądy dla każdego projektu.";
+"settingsRunbookSelfImprovementName" = "Samodoskonalenie";
 "settingsRunbookSequencesDescription" = "Jak pierwszy oficer podchodzi do planowania, budowania, poprawiania i badań.";
 "settingsRunbookSequencesName" = "Typowe schematy pracy";
 "settingsRunbookTestingDescription" = "Wskazówki dotyczące testowania przy planowaniu i zmianach w kodzie projektu.";

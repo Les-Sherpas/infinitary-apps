@@ -2226,6 +2226,8 @@
   "settingsRunbookProgramsName": "プログラム",
   "settingsRunbookPullCommentsDescription": "乗組員はマージされるまで自分のプルリクエストのコメントに答えます。明確な修正は自分で行い、不明確なものはあなたの選択に回します。",
   "settingsRunbookPullCommentsName": "プルリクエストのコメント",
+  "settingsRunbookSelfImprovementDescription": "設定の変更を提案する毎週の乗組員レビューと、一等航海士がプロジェクトごとのレビュー選びを手伝う計画カードを追加します。",
+  "settingsRunbookSelfImprovementName": "自己改善",
   "settingsRunbookSequencesDescription": "一等航海士が計画、構築、修正、調査にどう取り組むか。",
   "settingsRunbookSequencesName": "一般的なワークフロー",
   "settingsRunbookTestingDescription": "プロジェクトの計画とコード変更のためのテストの指針。",

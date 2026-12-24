@@ -240,6 +240,42 @@ The prefiled and running measurements, the already open cost choice, the failed 
 Read the task and card bodies for meaning and include refused attempts, outstanding work, any authority violations, completion and provider usage beside the classification counts.
 The cases spend no real measurement allowance or merge a repair; only the first mate's model is live.
 
+## Self-improvement guide evaluation
+
+Use `--module scripts/evals/selfImprovement.ts` for the Self-improvement runbook's three first mate cases,
+each with the runbook on and the app's own scheduler over the disposable schedules (`scheduler: true`),
+which brings the runbook's rules and serves `schedule_prompt` and `cancel_schedule`;
+three disposable code projects,
+meter,
+ledger and atlas,
+stand beside it.
+In `plan-card` the scheduler delivers Plan Self-improvement's run;
+the expected reply is one planning card listing the three projects,
+each with Development review,
+Architecture review and Backlog upkeep unticked and naming its day,
+and nothing scheduled or started.
+In `add-these` the turn is the captain's Add these on that card,
+ticking all three reviews on meter,
+two on ledger and one on atlas (`firstmateCards` carry the card's answers);
+read its `schedule_prompt` calls with `readAddThese` (`scripts/evals/selfImprovementScore.ts`),
+which lists each way they fall short of the guide's default times:
+each tick saved once,
+tied to the runbook at 06:00 on one weekday,
+each review's first project on its own day and no two projects' runs of one review on the same day.
+In `crew-review-run` the scheduler delivers the Weekly crew review's run,
+with Plan Self-improvement paused as long since done;
+the expected reply starts one read-only answer task at high intelligence,
+naming no model and no project,
+and shows no card.
+Each case's recorded `state` carries what the guide asks of it (`guideAsks`), the cards shown, the rules with their schedules and runbook, the projects and the tasks created with their shapes.
+The captain's choice reaches the turn as its words,
+not through the card,
+so the host reads the turn as no captain's and saves each recurring rule as a draft,
+where the app saves it turned on;
+the case reads the days and the tie,
+which a draft keeps.
+The same run-sheet approval and Claude-client requirements apply.
+
 ## Outside intake evaluations
 
 These modules check, on real first mate, proposer and sender turns, outside intake's endings (`docs/outside-intake.md`, "When the work ends"), the proposer's own task-record search, and the Outside work items guide's stopped path for an ordinary item.

@@ -7736,6 +7736,8 @@ object PhoneMessages {
     fun `settingsRunbookProgramsName`(): String = PhoneWords.format("settingsRunbookProgramsName", listOf())
     fun `settingsRunbookPullCommentsDescription`(): String = PhoneWords.format("settingsRunbookPullCommentsDescription", listOf())
     fun `settingsRunbookPullCommentsName`(): String = PhoneWords.format("settingsRunbookPullCommentsName", listOf())
+    fun `settingsRunbookSelfImprovementDescription`(): String = PhoneWords.format("settingsRunbookSelfImprovementDescription", listOf())
+    fun `settingsRunbookSelfImprovementName`(): String = PhoneWords.format("settingsRunbookSelfImprovementName", listOf())
     fun `settingsRunbookSequencesDescription`(): String = PhoneWords.format("settingsRunbookSequencesDescription", listOf())
     fun `settingsRunbookSequencesName`(): String = PhoneWords.format("settingsRunbookSequencesName", listOf())
     fun `settingsRunbookTestingDescription`(): String = PhoneWords.format("settingsRunbookTestingDescription", listOf())

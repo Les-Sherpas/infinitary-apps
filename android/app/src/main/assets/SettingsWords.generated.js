@@ -17590,6 +17590,76 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Pull request comments`;
   }
+  function settingsRunbookSelfImprovementDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يضيف مراجعة أسبوعية لعمل الطاقم تقترح تغييرات على إعدادك، وبطاقة تخطيط يساعدك فيها نائب القبطان على اختيار المراجعات لكل مشروع.`;
+      case "cs":
+        return `Přidá týdenní posouzení posádky, které navrhuje změny vašeho nastavení, a plánovací kartu, na které vám první důstojník pomůže vybrat posouzení pro každý projekt.`;
+      case "de":
+        return `Bringt einen wöchentlichen Crew-Rückblick, der Änderungen an deinem Setup vorschlägt, und eine Planungskarte, auf der dein erster Offizier dir hilft, Rückblicke für jedes Projekt zu wählen.`;
+      case "es":
+        return `Añade una revisión semanal de la tripulación que propone cambios en tu configuración, y una tarjeta de planificación donde tu primer oficial te ayuda a elegir revisiones para cada proyecto.`;
+      case "fr":
+        return `Ajoute une revue hebdomadaire de l’équipage qui propose des changements à votre configuration, et une carte de planification où votre second vous aide à choisir les revues de chaque projet.`;
+      case "ja":
+        return `設定の変更を提案する毎週の乗組員レビューと、一等航海士がプロジェクトごとのレビュー選びを手伝う計画カードを追加します。`;
+      case "ko":
+        return `설정 변경을 제안하는 주간 선원 검토와, 일등항해사가 프로젝트마다 받을 검토를 고르도록 돕는 계획 카드를 추가해요.`;
+      case "pl":
+        return `Dodaje cotygodniowy przegląd załogi, który proponuje zmiany w twojej konfiguracji, i kartę planowania, na której pierwszy oficer pomaga ci wybrać przeglądy dla każdego projektu.`;
+      case "pt-BR":
+        return `Traz uma revisão semanal da tripulação que propõe mudanças na sua configuração, e um cartão de planejamento em que o seu imediato ajuda você a escolher revisões para cada projeto.`;
+      case "ru":
+        return `Добавляет еженедельный обзор работы экипажа, который предлагает изменения в вашей настройке, и карточку планирования, где старпом помогает выбрать обзоры для каждого проекта.`;
+      case "vi":
+        return `Thêm một buổi rà soát thủy thủ đoàn hằng tuần đề xuất thay đổi cho thiết lập của bạn, và một thẻ lập kế hoạch nơi thuyền phó giúp bạn chọn các buổi rà soát cho từng dự án.`;
+      case "zh-Hans":
+        return `带来每周一次的船员回顾，提出对你的设置的改动；还有一张规划卡片，由大副帮你为每个项目选择回顾。`;
+      case "zh-Hant":
+        return `帶來每週一次的船員回顧，提出對你的設定的改動；還有一張規劃卡片，由大副幫你為每個專案選擇回顧。`;
+      case "en-XA":
+        return `[Ɓŕîñĝš á ŵééķļý çŕéŵ ŕéṽîéŵ ţĥáţ þŕöþöšéš çĥáñĝéš ţö ýöûŕ šéţûþ, áñð á þļáññîñĝ çáŕð ŵĥéŕé ýöûŕ ƒîŕšţ ɱáţé ĥéļþš ýöû çĥööšé ŕéṽîéŵš ƒöŕ éáçĥ þŕöĵéçţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Brings a weekly crew review that proposes changes to your setup, and a planning card where your first mate helps you choose reviews for each project.‬`;
+    }
+    return `Brings a weekly crew review that proposes changes to your setup, and a planning card where your first mate helps you choose reviews for each project.`;
+  }
+  function settingsRunbookSelfImprovementName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التحسين الذاتي`;
+      case "cs":
+        return `Sebezlepšování`;
+      case "de":
+        return `Selbstverbesserung`;
+      case "es":
+        return `Automejora`;
+      case "fr":
+        return `Auto-amélioration`;
+      case "ja":
+        return `自己改善`;
+      case "ko":
+        return `자기 개선`;
+      case "pl":
+        return `Samodoskonalenie`;
+      case "pt-BR":
+        return `Autoaperfeiçoamento`;
+      case "ru":
+        return `Самосовершенствование`;
+      case "vi":
+        return `Tự cải thiện`;
+      case "zh-Hans":
+        return `自我改进`;
+      case "zh-Hant":
+        return `自我改進`;
+      case "en-XA":
+        return `[Šéļƒ-îɱþŕöṽéɱéñţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Self-improvement‬`;
+    }
+    return `Self-improvement`;
+  }
   function settingsRunbookSequencesDescription() {
     switch (currentLanguage()) {
       case "ar":
@@ -29865,6 +29935,10 @@ ${events}` : prompt;
     "pull-comments": {
       name: settingsRunbookPullCommentsName,
       description: settingsRunbookPullCommentsDescription
+    },
+    "self-improvement": {
+      name: settingsRunbookSelfImprovementName,
+      description: settingsRunbookSelfImprovementDescription
     },
     sequences: {
       name: settingsRunbookSequencesName,
