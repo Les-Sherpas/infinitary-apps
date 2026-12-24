@@ -9839,10 +9839,10 @@
     <string name="uiTaskFactsChecks">Các kiểm tra</string>
     <string name="uiTaskFactsDifficulty">Độ khó</string>
     <plurals name="uiTaskFactsFoldedDone">
-        <item quantity="other">%1$s đã xong</item>
+        <item quantity="other">%1$s xong</item>
     </plurals>
     <plurals name="uiTaskFactsFoldedMore">
-        <item quantity="other">còn %1$s mục</item>
+        <item quantity="other">còn %1$s</item>
     </plurals>
     <string name="uiTaskFactsModel">Mô hình</string>
     <string name="uiTaskFactsNow">Hiện tại</string>

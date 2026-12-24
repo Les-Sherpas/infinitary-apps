@@ -10790,10 +10790,10 @@
     <string name="uiTaskFactsChecks">Проверки</string>
     <string name="uiTaskFactsDifficulty">Сложность</string>
     <plurals name="uiTaskFactsFoldedDone">
-        <item quantity="one">готово: %1$s</item>
-        <item quantity="few">готово: %1$s</item>
-        <item quantity="many">готово: %1$s</item>
-        <item quantity="other">готово: %1$s</item>
+        <item quantity="one">%1$s готово</item>
+        <item quantity="few">%1$s готово</item>
+        <item quantity="many">%1$s готово</item>
+        <item quantity="other">%1$s готово</item>
     </plurals>
     <plurals name="uiTaskFactsFoldedMore">
         <item quantity="one">ещё %1$s</item>
