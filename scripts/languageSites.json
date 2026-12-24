@@ -174,43 +174,143 @@
           "data-card-layer vertical overflow",
           "data-card-slot horizontal overflow",
           "data-card-title vertical overflow",
-          "div horizontal overflow",
-          "span vertical overflow",
-          "span vertical overflow"
+          "div horizontal overflow"
         ]
       },
       {
         "on": [
           "ar-XB home/after-merge-strip",
+          "ar-XB home/card-action-feedback-pending",
+          "ar-XB home/card-action-refusal-in-view",
+          "ar-XB home/card-annotation-inline",
+          "ar-XB home/card-annotation-layers",
+          "ar-XB home/card-annotation-mapping",
+          "ar-XB home/card-annotation-question",
+          "ar-XB home/card-annotation-review",
           "ar-XB home/card-annotation-row-words",
           "ar-XB home/card-annotation-table-row",
+          "ar-XB home/card-before-after",
+          "ar-XB home/card-code-wrap",
+          "ar-XB home/card-cursor-answers",
           "ar-XB home/card-cursor-blank-gap",
+          "ar-XB home/card-cursor-chart",
           "ar-XB home/card-cursor-moves",
           "ar-XB home/card-cursor-start",
+          "ar-XB home/card-cursor-trust",
+          "ar-XB home/card-cursor-visual",
           "ar-XB home/card-draft-unshown",
           "ar-XB home/card-drafts",
           "ar-XB home/card-drafts-preview",
           "ar-XB home/card-drafts-recommended",
+          "ar-XB home/card-find-answer-stays",
+          "ar-XB home/card-head-narrow",
+          "ar-XB home/card-key-late-scroll",
+          "ar-XB home/card-maximize-pointed",
+          "ar-XB home/card-menu",
+          "ar-XB home/card-overlay-message-last-card",
+          "ar-XB home/card-picture-fit",
+          "ar-XB home/card-picture-marks",
+          "ar-XB home/card-press-input",
+          "ar-XB home/card-question-end-focus",
+          "ar-XB home/card-question-send-keys",
+          "ar-XB home/card-refused-link",
+          "ar-XB home/card-resize",
+          "ar-XB home/card-seen-frame-focus",
+          "ar-XB home/card-seen-press",
+          "ar-XB home/card-seen-retry",
+          "ar-XB home/card-table-scroll",
+          "ar-XB home/card-threads",
           "ar-XB home/card-tradeoff-restored-pick",
+          "ar-XB home/card-visual-find",
+          "ar-XB home/card-visual-key-note",
+          "ar-XB home/card-visual-keys",
+          "ar-XB home/card-visual-note",
+          "ar-XB home/card-visual-point",
+          "ar-XB home/card-visual-reread",
+          "ar-XB home/card-visual-trust",
           "ar-XB home/devices-tab-update-from-card",
+          "ar-XB home/figures-pause",
+          "ar-XB home/language-window",
+          "ar-XB home/note-got-it-language",
+          "ar-XB home/reply-clear",
           "ar-XB home/risk-chart",
+          "ar-XB home/settle-facts-seen",
+          "ar-XB home/settle-foot-state-whole",
+          "ar-XB home/stage-reveals-reply-focus",
+          "ar-XB home/thread-first-reply",
+          "ar-XB home/thread-place",
+          "ar-XB home/thread-steady-height",
+          "ar-XB home/thread-working-reveal",
           "ar-XB home/view-card-no-healthcheck",
+          "ar-XB home/waiting-pastes",
+          "ar-XB home/waiting-pictures",
           "ar-XB home/work-notice-folds",
           "en-XA home/card-drafts",
           "pl home/after-merge-strip",
+          "pl home/card-action-feedback-pending",
+          "pl home/card-action-refusal-in-view",
+          "pl home/card-annotation-inline",
+          "pl home/card-annotation-layers",
+          "pl home/card-annotation-mapping",
+          "pl home/card-annotation-question",
+          "pl home/card-annotation-review",
           "pl home/card-annotation-row-words",
           "pl home/card-annotation-table-row",
+          "pl home/card-before-after",
+          "pl home/card-code-wrap",
+          "pl home/card-cursor-answers",
           "pl home/card-cursor-blank-gap",
+          "pl home/card-cursor-chart",
           "pl home/card-cursor-moves",
           "pl home/card-cursor-start",
+          "pl home/card-cursor-trust",
+          "pl home/card-cursor-visual",
           "pl home/card-draft-unshown",
           "pl home/card-drafts",
           "pl home/card-drafts-preview",
           "pl home/card-drafts-recommended",
+          "pl home/card-files-fold",
+          "pl home/card-find-answer-stays",
+          "pl home/card-key-late-scroll",
+          "pl home/card-maximize-pointed",
+          "pl home/card-menu",
+          "pl home/card-overlay-message-last-card",
+          "pl home/card-picture-fit",
+          "pl home/card-picture-marks",
+          "pl home/card-press-input",
+          "pl home/card-question-end-focus",
+          "pl home/card-question-send-keys",
+          "pl home/card-refused-link",
+          "pl home/card-resize",
+          "pl home/card-seen-frame-focus",
+          "pl home/card-seen-press",
+          "pl home/card-seen-retry",
+          "pl home/card-table-scroll",
+          "pl home/card-threads",
           "pl home/card-tradeoff-restored-pick",
+          "pl home/card-visual-find",
+          "pl home/card-visual-key-note",
+          "pl home/card-visual-keys",
+          "pl home/card-visual-note",
+          "pl home/card-visual-point",
+          "pl home/card-visual-reread",
+          "pl home/card-visual-trust",
           "pl home/devices-tab-update-from-card",
+          "pl home/figures-pause",
+          "pl home/language-window",
+          "pl home/note-got-it-language",
+          "pl home/reply-clear",
           "pl home/risk-chart",
+          "pl home/settle-facts-seen",
+          "pl home/settle-foot-state-whole",
+          "pl home/stage-reveals-reply-focus",
+          "pl home/thread-first-reply",
+          "pl home/thread-place",
+          "pl home/thread-steady-height",
+          "pl home/thread-working-reveal",
           "pl home/view-card-no-healthcheck",
+          "pl home/waiting-pastes",
+          "pl home/waiting-pictures",
           "pl home/work-notice-folds"
         ],
         "issues": [
@@ -221,17 +321,57 @@
           "data-card-slot horizontal overflow",
           "data-card-title vertical overflow",
           "div horizontal overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
       {
         "on": [
           "ar-XB home/approval-card-five-actions",
-          "pl home/approval-card-five-actions"
+          "ar-XB home/card-close-flash",
+          "ar-XB home/card-list-keys",
+          "ar-XB home/card-list-room",
+          "ar-XB home/card-maximize-keys",
+          "ar-XB home/card-maximize-wide",
+          "ar-XB home/card-overlay-message",
+          "ar-XB home/card-overlay-message-hint",
+          "ar-XB home/card-overlay-no-view-switch",
+          "ar-XB home/card-overlay-shape",
+          "ar-XB home/card-overlay-stays",
+          "ar-XB home/card-overlay-thread",
+          "ar-XB home/card-overlay-width",
+          "ar-XB home/card-stack-peeks",
+          "ar-XB home/card-width",
+          "ar-XB home/crewmate-tab-clear-of-pager",
+          "ar-XB home/focus-recovery-stack",
+          "ar-XB home/keep-cards-maximized",
+          "ar-XB home/last-card-fidget",
+          "ar-XB home/phase4-cards",
+          "ar-XB home/stage-reveals-card-after-next",
+          "ar-XB home/stage-reveals-plain-next",
+          "ar-XB home/story-layout",
+          "pl home/approval-card-five-actions",
+          "pl home/card-close-flash",
+          "pl home/card-list-keys",
+          "pl home/card-list-room",
+          "pl home/card-maximize-keys",
+          "pl home/card-maximize-wide",
+          "pl home/card-overlay-message",
+          "pl home/card-overlay-message-hint",
+          "pl home/card-overlay-no-view-switch",
+          "pl home/card-overlay-shape",
+          "pl home/card-overlay-stays",
+          "pl home/card-overlay-thread",
+          "pl home/card-overlay-width",
+          "pl home/card-stack-peeks",
+          "pl home/card-width",
+          "pl home/crewmate-tab-clear-of-pager",
+          "pl home/focus-recovery-stack",
+          "pl home/keep-cards-maximized",
+          "pl home/last-card-fidget",
+          "pl home/phase4-cards",
+          "pl home/stage-reveals-card-after-next",
+          "pl home/stage-reveals-plain-next",
+          "pl home/story-layout"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -242,16 +382,6 @@
           "data-card-title vertical overflow",
           "div horizontal overflow",
           "div horizontal overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -294,142 +424,6 @@
       },
       {
         "on": [
-          "ar-XB home/card-action-feedback-pending",
-          "ar-XB home/card-action-refusal-in-view",
-          "ar-XB home/card-cursor-chart",
-          "ar-XB home/card-find-answer-stays",
-          "ar-XB home/card-head-narrow",
-          "ar-XB home/card-key-late-scroll",
-          "ar-XB home/card-maximize-pointed",
-          "ar-XB home/card-menu",
-          "ar-XB home/card-overlay-message-last-card",
-          "ar-XB home/card-press-input",
-          "ar-XB home/card-question-end-focus",
-          "ar-XB home/card-question-send-keys",
-          "ar-XB home/card-threads",
-          "ar-XB home/reply-clear",
-          "ar-XB home/thread-first-reply",
-          "ar-XB home/thread-place",
-          "ar-XB home/thread-steady-height",
-          "ar-XB home/thread-working-reveal",
-          "ar-XB home/waiting-pastes",
-          "ar-XB home/waiting-pictures",
-          "pl home/card-action-feedback-pending",
-          "pl home/card-action-refusal-in-view",
-          "pl home/card-cursor-chart",
-          "pl home/card-find-answer-stays",
-          "pl home/card-key-late-scroll",
-          "pl home/card-maximize-pointed",
-          "pl home/card-menu",
-          "pl home/card-overlay-message-last-card",
-          "pl home/card-press-input",
-          "pl home/card-question-end-focus",
-          "pl home/card-question-send-keys",
-          "pl home/card-threads",
-          "pl home/reply-clear",
-          "pl home/thread-first-reply",
-          "pl home/thread-place",
-          "pl home/thread-steady-height",
-          "pl home/thread-working-reveal",
-          "pl home/waiting-pastes",
-          "pl home/waiting-pictures"
-        ],
-        "issues": [
-          "data-card-envelope horizontal overflow",
-          "data-card-envelope vertical overflow",
-          "data-card-layer horizontal overflow",
-          "data-card-layer vertical overflow",
-          "data-card-slot horizontal overflow",
-          "data-card-title vertical overflow",
-          "div horizontal overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "ar-XB home/card-annotation-inline",
-          "ar-XB home/card-annotation-layers",
-          "ar-XB home/card-annotation-mapping",
-          "ar-XB home/card-annotation-question",
-          "ar-XB home/card-annotation-review",
-          "ar-XB home/card-before-after",
-          "ar-XB home/card-code-wrap",
-          "ar-XB home/card-cursor-trust",
-          "ar-XB home/card-cursor-visual",
-          "ar-XB home/card-picture-fit",
-          "ar-XB home/card-picture-marks",
-          "ar-XB home/card-refused-link",
-          "ar-XB home/card-resize",
-          "ar-XB home/card-seen-frame-focus",
-          "ar-XB home/card-seen-press",
-          "ar-XB home/card-seen-retry",
-          "ar-XB home/card-table-scroll",
-          "ar-XB home/card-visual-find",
-          "ar-XB home/card-visual-key-note",
-          "ar-XB home/card-visual-keys",
-          "ar-XB home/card-visual-note",
-          "ar-XB home/card-visual-point",
-          "ar-XB home/card-visual-reread",
-          "ar-XB home/card-visual-trust",
-          "ar-XB home/figures-pause",
-          "ar-XB home/language-window",
-          "ar-XB home/note-got-it-language",
-          "ar-XB home/settle-facts-seen",
-          "ar-XB home/settle-foot-state-whole",
-          "ar-XB home/stage-reveals-reply-focus",
-          "pl home/card-annotation-inline",
-          "pl home/card-annotation-layers",
-          "pl home/card-annotation-mapping",
-          "pl home/card-annotation-question",
-          "pl home/card-annotation-review",
-          "pl home/card-before-after",
-          "pl home/card-code-wrap",
-          "pl home/card-cursor-trust",
-          "pl home/card-cursor-visual",
-          "pl home/card-files-fold",
-          "pl home/card-picture-fit",
-          "pl home/card-picture-marks",
-          "pl home/card-refused-link",
-          "pl home/card-resize",
-          "pl home/card-seen-frame-focus",
-          "pl home/card-seen-press",
-          "pl home/card-seen-retry",
-          "pl home/card-table-scroll",
-          "pl home/card-visual-find",
-          "pl home/card-visual-key-note",
-          "pl home/card-visual-keys",
-          "pl home/card-visual-note",
-          "pl home/card-visual-point",
-          "pl home/card-visual-reread",
-          "pl home/card-visual-trust",
-          "pl home/figures-pause",
-          "pl home/language-window",
-          "pl home/note-got-it-language",
-          "pl home/settle-facts-seen",
-          "pl home/settle-foot-state-whole",
-          "pl home/stage-reveals-reply-focus"
-        ],
-        "issues": [
-          "data-card-envelope horizontal overflow",
-          "data-card-envelope vertical overflow",
-          "data-card-layer horizontal overflow",
-          "data-card-layer vertical overflow",
-          "data-card-slot horizontal overflow",
-          "data-card-title vertical overflow",
-          "div horizontal overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
           "ar-XB home/card-asked-line",
           "pl home/card-asked-line"
         ],
@@ -448,14 +442,14 @@
           "data-round vertical overflow",
           "div horizontal overflow",
           "div horizontal overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
       {
         "on": [
-          "ar-XB home/card-body-room"
+          "ar-XB home/card-body-room",
+          "ar-XB home/multiline-composer-smallest",
+          "pl home/multiline-composer-smallest"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -471,14 +465,6 @@
           "data-round horizontal overflow",
           "data-round vertical overflow",
           "div horizontal overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -500,49 +486,21 @@
           "data-last-turn-words horizontal overflow",
           "data-round horizontal overflow",
           "data-round vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
       {
         "on": [
           "ar-XB home/card-changes-chrome",
-          "ar-XB home/card-thread-fold",
-          "pl home/card-changes-chrome",
-          "pl home/card-thread-fold"
-        ],
-        "issues": [
-          "data-card-envelope vertical overflow",
-          "data-card-layer vertical overflow",
-          "data-card-title vertical overflow",
-          "data-last-turn horizontal overflow",
-          "data-last-turn vertical overflow",
-          "data-last-turn-pair horizontal overflow",
-          "data-last-turn-pair vertical overflow",
-          "data-round horizontal overflow",
-          "data-round vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
           "ar-XB home/card-changes-legacy",
           "ar-XB home/card-changes-missing",
+          "ar-XB home/card-thread-fold",
+          "ar-XB home/thread-copy",
+          "pl home/card-changes-chrome",
           "pl home/card-changes-legacy",
-          "pl home/card-changes-missing"
+          "pl home/card-changes-missing",
+          "pl home/card-thread-fold",
+          "pl home/thread-copy"
         ],
         "issues": [
           "data-card-envelope vertical overflow",
@@ -554,75 +512,6 @@
           "data-last-turn-pair vertical overflow",
           "data-round horizontal overflow",
           "data-round vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "ar-XB home/card-close-flash",
-          "ar-XB home/card-list-keys",
-          "ar-XB home/card-maximize-wide",
-          "ar-XB home/card-overlay-shape",
-          "ar-XB home/card-overlay-width",
-          "ar-XB home/card-stack-peeks",
-          "ar-XB home/card-width",
-          "ar-XB home/crewmate-tab-clear-of-pager",
-          "ar-XB home/focus-recovery-stack",
-          "ar-XB home/last-card-fidget",
-          "ar-XB home/stage-reveals-card-after-next",
-          "ar-XB home/stage-reveals-plain-next",
-          "ar-XB home/story-layout",
-          "pl home/card-close-flash",
-          "pl home/card-list-keys",
-          "pl home/card-maximize-wide",
-          "pl home/card-overlay-shape",
-          "pl home/card-overlay-width",
-          "pl home/card-stack-peeks",
-          "pl home/card-width",
-          "pl home/crewmate-tab-clear-of-pager",
-          "pl home/focus-recovery-stack",
-          "pl home/last-card-fidget",
-          "pl home/stage-reveals-card-after-next",
-          "pl home/stage-reveals-plain-next",
-          "pl home/story-layout"
-        ],
-        "issues": [
-          "data-card-envelope horizontal overflow",
-          "data-card-envelope vertical overflow",
-          "data-card-layer horizontal overflow",
-          "data-card-layer vertical overflow",
-          "data-card-slot horizontal overflow",
-          "data-card-title vertical overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "ar-XB home/card-cursor-answers",
-          "pl home/card-cursor-answers"
-        ],
-        "issues": [
-          "data-card-envelope horizontal overflow",
-          "data-card-envelope vertical overflow",
-          "data-card-layer horizontal overflow",
-          "data-card-layer vertical overflow",
-          "data-card-slot horizontal overflow",
-          "data-card-title vertical overflow",
-          "div horizontal overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -639,8 +528,6 @@
           "data-card-slot horizontal overflow",
           "data-card-title vertical overflow",
           "div horizontal overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -666,51 +553,6 @@
           "data-last-turn-words horizontal overflow",
           "data-round horizontal overflow",
           "data-round vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "ar-XB home/card-list-room",
-          "ar-XB home/card-maximize-keys",
-          "ar-XB home/card-overlay-message",
-          "ar-XB home/card-overlay-message-hint",
-          "ar-XB home/card-overlay-no-view-switch",
-          "ar-XB home/card-overlay-stays",
-          "ar-XB home/card-overlay-thread",
-          "ar-XB home/keep-cards-maximized",
-          "ar-XB home/phase4-cards",
-          "pl home/card-list-room",
-          "pl home/card-maximize-keys",
-          "pl home/card-overlay-message",
-          "pl home/card-overlay-message-hint",
-          "pl home/card-overlay-no-view-switch",
-          "pl home/card-overlay-stays",
-          "pl home/card-overlay-thread",
-          "pl home/keep-cards-maximized",
-          "pl home/phase4-cards"
-        ],
-        "issues": [
-          "data-card-envelope horizontal overflow",
-          "data-card-envelope vertical overflow",
-          "data-card-layer horizontal overflow",
-          "data-card-layer vertical overflow",
-          "data-card-slot horizontal overflow",
-          "data-card-title vertical overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -731,14 +573,13 @@
           "div horizontal overflow",
           "div horizontal overflow",
           "div vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
       {
         "on": [
           "ar-XB home/card-place",
+          "pl home/card-head-narrow",
           "pl home/card-place"
         ],
         "issues": [
@@ -750,16 +591,17 @@
           "data-card-slot horizontal overflow",
           "data-card-title vertical overflow",
           "div horizontal overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
       {
         "on": [
           "ar-XB home/card-viewport-height",
+          "ar-XB home/share-panel-width",
           "en-XA home/card-viewport-height",
-          "pl home/card-viewport-height"
+          "en-XA home/share-panel-width",
+          "pl home/card-viewport-height",
+          "pl home/share-panel-width"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -768,9 +610,7 @@
           "data-card-layer vertical overflow",
           "data-card-slot horizontal overflow",
           "data-card-title vertical overflow",
-          "div horizontal overflow",
-          "span vertical overflow",
-          "span vertical overflow"
+          "div horizontal overflow"
         ]
       },
       {
@@ -905,34 +745,6 @@
       },
       {
         "on": [
-          "ar-XB home/multiline-composer-smallest",
-          "pl home/multiline-composer-smallest"
-        ],
-        "issues": [
-          "data-card-envelope horizontal overflow",
-          "data-card-envelope vertical overflow",
-          "data-card-layer horizontal overflow",
-          "data-card-layer vertical overflow",
-          "data-card-slot horizontal overflow",
-          "data-card-title vertical overflow",
-          "data-last-turn horizontal overflow",
-          "data-last-turn vertical overflow",
-          "data-last-turn-pair horizontal overflow",
-          "data-last-turn-pair vertical overflow",
-          "data-round horizontal overflow",
-          "data-round vertical overflow",
-          "div horizontal overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
           "ar-XB home/project-focus-still-click",
           "pl home/project-focus-still-click"
         ],
@@ -977,50 +789,6 @@
       },
       {
         "on": [
-          "ar-XB home/share-panel-width",
-          "en-XA home/share-panel-width",
-          "pl home/share-panel-width"
-        ],
-        "issues": [
-          "data-card-envelope horizontal overflow",
-          "data-card-envelope vertical overflow",
-          "data-card-layer horizontal overflow",
-          "data-card-layer vertical overflow",
-          "data-card-slot horizontal overflow",
-          "data-card-title vertical overflow",
-          "div horizontal overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "ar-XB home/thread-copy",
-          "pl home/thread-copy"
-        ],
-        "issues": [
-          "data-card-envelope vertical overflow",
-          "data-card-layer vertical overflow",
-          "data-card-title vertical overflow",
-          "data-last-turn horizontal overflow",
-          "data-last-turn vertical overflow",
-          "data-last-turn-pair horizontal overflow",
-          "data-last-turn-pair vertical overflow",
-          "data-round horizontal overflow",
-          "data-round vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
           "ar-XB home/thread-reply-addresses",
           "ar-XB home/thread-steady-height-sent",
           "ar-XB home/thread-steady-height-waiting",
@@ -1040,12 +808,6 @@
           "data-last-turn-words horizontal overflow",
           "data-round horizontal overflow",
           "data-round vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -1082,15 +844,24 @@
           "data-card-slot horizontal overflow",
           "data-card-title vertical overflow",
           "div horizontal overflow",
-          "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow"
+          "span text: ⇧⌘L"
         ]
       },
       {
         "on": [
           "en-XA home/after-merge-strip",
-          "en-XA home/risk-chart"
+          "en-XA home/card-before-after",
+          "en-XA home/card-code-wrap",
+          "en-XA home/card-files-fold",
+          "en-XA home/card-maximize-pointed",
+          "en-XA home/card-picture-fit",
+          "en-XA home/card-seen-frame-focus",
+          "en-XA home/card-seen-press",
+          "en-XA home/card-seen-retry",
+          "en-XA home/card-table-scroll",
+          "en-XA home/risk-chart",
+          "en-XA home/settle-facts-seen",
+          "en-XA home/settle-foot-state-whole"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -1102,10 +873,6 @@
           "data-task-key-part text: SCR",
           "div horizontal overflow",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -1125,16 +892,6 @@
           "div horizontal overflow",
           "span text: Not now",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -1168,50 +925,33 @@
         "on": [
           "en-XA home/card-action-feedback-pending",
           "en-XA home/card-action-refusal-in-view",
-          "en-XA home/card-cursor-chart",
-          "en-XA home/card-find-answer-stays",
-          "en-XA home/card-menu",
-          "en-XA home/card-overlay-message-last-card",
-          "en-XA home/card-press-input",
-          "en-XA home/card-question-end-focus",
-          "en-XA home/card-question-send-keys",
-          "en-XA home/card-threads",
-          "en-XA home/thread-first-reply",
-          "en-XA home/thread-place",
-          "en-XA home/thread-steady-height",
-          "en-XA home/thread-working-reveal",
-          "en-XA home/waiting-pastes",
-          "en-XA home/waiting-pictures"
-        ],
-        "issues": [
-          "data-card-envelope horizontal overflow",
-          "data-card-envelope vertical overflow",
-          "data-card-layer horizontal overflow",
-          "data-card-layer vertical overflow",
-          "data-card-slot horizontal overflow",
-          "data-card-title vertical overflow",
-          "div horizontal overflow",
-          "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
           "en-XA home/card-annotation-inline",
           "en-XA home/card-annotation-layers",
           "en-XA home/card-annotation-question",
           "en-XA home/card-annotation-review",
+          "en-XA home/card-annotation-row-words",
+          "en-XA home/card-annotation-table-row",
+          "en-XA home/card-cursor-answers",
+          "en-XA home/card-cursor-blank-gap",
+          "en-XA home/card-cursor-chart",
+          "en-XA home/card-cursor-moves",
+          "en-XA home/card-cursor-start",
           "en-XA home/card-cursor-trust",
           "en-XA home/card-cursor-visual",
+          "en-XA home/card-draft-unshown",
+          "en-XA home/card-drafts-preview",
+          "en-XA home/card-drafts-recommended",
+          "en-XA home/card-find-answer-stays",
+          "en-XA home/card-menu",
+          "en-XA home/card-overlay-message-last-card",
           "en-XA home/card-picture-marks",
+          "en-XA home/card-press-input",
+          "en-XA home/card-question-end-focus",
+          "en-XA home/card-question-send-keys",
           "en-XA home/card-refused-link",
           "en-XA home/card-resize",
+          "en-XA home/card-threads",
+          "en-XA home/card-tradeoff-restored-pick",
           "en-XA home/card-visual-find",
           "en-XA home/card-visual-key-note",
           "en-XA home/card-visual-keys",
@@ -1219,10 +959,19 @@
           "en-XA home/card-visual-point",
           "en-XA home/card-visual-reread",
           "en-XA home/card-visual-trust",
+          "en-XA home/devices-tab-update-from-card",
           "en-XA home/figures-pause",
           "en-XA home/language-window",
           "en-XA home/note-got-it-language",
-          "en-XA home/stage-reveals-reply-focus"
+          "en-XA home/stage-reveals-reply-focus",
+          "en-XA home/thread-first-reply",
+          "en-XA home/thread-place",
+          "en-XA home/thread-steady-height",
+          "en-XA home/thread-working-reveal",
+          "en-XA home/view-card-no-healthcheck",
+          "en-XA home/waiting-pastes",
+          "en-XA home/waiting-pictures",
+          "en-XA home/work-notice-folds"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -1233,8 +982,6 @@
           "data-card-title vertical overflow",
           "div horizontal overflow",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -1252,39 +999,6 @@
           "data-project-key-part text: SCR",
           "div horizontal overflow",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "en-XA home/card-annotation-row-words",
-          "en-XA home/card-annotation-table-row",
-          "en-XA home/card-cursor-blank-gap",
-          "en-XA home/card-cursor-moves",
-          "en-XA home/card-cursor-start",
-          "en-XA home/card-draft-unshown",
-          "en-XA home/card-drafts-preview",
-          "en-XA home/card-drafts-recommended",
-          "en-XA home/card-tradeoff-restored-pick",
-          "en-XA home/devices-tab-update-from-card",
-          "en-XA home/view-card-no-healthcheck",
-          "en-XA home/work-notice-folds"
-        ],
-        "issues": [
-          "data-card-envelope horizontal overflow",
-          "data-card-envelope vertical overflow",
-          "data-card-layer horizontal overflow",
-          "data-card-layer vertical overflow",
-          "data-card-slot horizontal overflow",
-          "data-card-title vertical overflow",
-          "div horizontal overflow",
-          "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -1309,29 +1023,6 @@
           "div horizontal overflow",
           "div horizontal overflow",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "en-XA home/card-before-after",
-          "en-XA home/settle-facts-seen",
-          "en-XA home/settle-foot-state-whole"
-        ],
-        "issues": [
-          "data-card-envelope horizontal overflow",
-          "data-card-envelope vertical overflow",
-          "data-card-layer horizontal overflow",
-          "data-card-layer vertical overflow",
-          "data-card-slot horizontal overflow",
-          "data-card-title vertical overflow",
-          "data-task-key-part text: SCR",
-          "div horizontal overflow",
-          "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -1359,14 +1050,6 @@
           "div horizontal overflow",
           "span text: claude-opus-5-5",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -1392,20 +1075,13 @@
           "data-task-key-part text: SCR",
           "span text: claude-opus-5-5",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
       {
         "on": [
-          "en-XA home/card-changes-chrome"
+          "en-XA home/card-changes-chrome",
+          "en-XA home/card-changes-missing"
         ],
         "issues": [
           "data-card-envelope vertical overflow",
@@ -1421,12 +1097,6 @@
           "span text: <local time>",
           "span text: <local time>",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -1447,31 +1117,6 @@
           "span text: <local time>",
           "span text: revised: An earlier revision",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "en-XA home/card-changes-missing"
-        ],
-        "issues": [
-          "data-card-envelope vertical overflow",
-          "data-card-layer vertical overflow",
-          "data-card-title vertical overflow",
-          "data-last-turn horizontal overflow",
-          "data-last-turn vertical overflow",
-          "data-last-turn-pair horizontal overflow",
-          "data-last-turn-pair vertical overflow",
-          "data-round horizontal overflow",
-          "data-round vertical overflow",
-          "span text: <local time>",
-          "span text: <local time>",
-          "span text: <local time>",
-          "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -1479,12 +1124,19 @@
         "on": [
           "en-XA home/card-close-flash",
           "en-XA home/card-list-keys",
+          "en-XA home/card-maximize-keys",
           "en-XA home/card-maximize-wide",
+          "en-XA home/card-overlay-message",
+          "en-XA home/card-overlay-message-hint",
+          "en-XA home/card-overlay-no-view-switch",
           "en-XA home/card-overlay-shape",
+          "en-XA home/card-overlay-stays",
+          "en-XA home/card-overlay-thread",
           "en-XA home/card-overlay-width",
           "en-XA home/card-stack-peeks",
           "en-XA home/crewmate-tab-clear-of-pager",
           "en-XA home/focus-recovery-stack",
+          "en-XA home/keep-cards-maximized",
           "en-XA home/last-card-fidget",
           "en-XA home/stage-reveals-card-after-next",
           "en-XA home/stage-reveals-plain-next",
@@ -1500,75 +1152,6 @@
           "div horizontal overflow",
           "div horizontal overflow",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "en-XA home/card-code-wrap",
-          "en-XA home/card-picture-fit",
-          "en-XA home/card-seen-frame-focus",
-          "en-XA home/card-seen-press",
-          "en-XA home/card-seen-retry",
-          "en-XA home/card-table-scroll"
-        ],
-        "issues": [
-          "data-card-envelope horizontal overflow",
-          "data-card-envelope vertical overflow",
-          "data-card-layer horizontal overflow",
-          "data-card-layer vertical overflow",
-          "data-card-slot horizontal overflow",
-          "data-card-title vertical overflow",
-          "data-task-key-part text: SCR",
-          "div horizontal overflow",
-          "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "en-XA home/card-cursor-answers"
-        ],
-        "issues": [
-          "data-card-envelope horizontal overflow",
-          "data-card-envelope vertical overflow",
-          "data-card-layer horizontal overflow",
-          "data-card-layer vertical overflow",
-          "data-card-slot horizontal overflow",
-          "data-card-title vertical overflow",
-          "div horizontal overflow",
-          "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "en-XA home/card-files-fold"
-        ],
-        "issues": [
-          "data-card-envelope horizontal overflow",
-          "data-card-envelope vertical overflow",
-          "data-card-layer horizontal overflow",
-          "data-card-layer vertical overflow",
-          "data-card-slot horizontal overflow",
-          "data-card-title vertical overflow",
-          "data-task-key-part text: SCR",
-          "div horizontal overflow",
-          "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -1589,12 +1172,6 @@
           "data-round horizontal overflow",
           "data-round vertical overflow",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -1614,12 +1191,6 @@
           "div horizontal overflow",
           "span text: Claude Opus 5.5",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -1638,12 +1209,6 @@
           "span text: new line",
           "span text: send ·",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -1662,64 +1227,6 @@
           "div horizontal overflow",
           "div horizontal overflow",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "en-XA home/card-maximize-keys",
-          "en-XA home/card-overlay-message",
-          "en-XA home/card-overlay-message-hint",
-          "en-XA home/card-overlay-no-view-switch",
-          "en-XA home/card-overlay-stays",
-          "en-XA home/card-overlay-thread",
-          "en-XA home/keep-cards-maximized"
-        ],
-        "issues": [
-          "data-card-envelope horizontal overflow",
-          "data-card-envelope vertical overflow",
-          "data-card-layer horizontal overflow",
-          "data-card-layer vertical overflow",
-          "data-card-slot horizontal overflow",
-          "data-card-title vertical overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "en-XA home/card-maximize-pointed"
-        ],
-        "issues": [
-          "data-card-envelope horizontal overflow",
-          "data-card-envelope vertical overflow",
-          "data-card-layer horizontal overflow",
-          "data-card-layer vertical overflow",
-          "data-card-slot horizontal overflow",
-          "data-card-title vertical overflow",
-          "data-task-key-part text: SCR",
-          "div horizontal overflow",
-          "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -1768,8 +1275,6 @@
           "div horizontal overflow",
           "div vertical overflow",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -1790,14 +1295,13 @@
           "div horizontal overflow",
           "span text: Mock Model",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
       {
         "on": [
-          "en-XA home/card-thread-fold"
+          "en-XA home/card-thread-fold",
+          "en-XA home/thread-copy"
         ],
         "issues": [
           "data-card-envelope vertical overflow",
@@ -1810,18 +1314,13 @@
           "data-round horizontal overflow",
           "data-round vertical overflow",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
       {
         "on": [
-          "en-XA home/card-width"
+          "en-XA home/card-width",
+          "en-XA home/phase4-cards"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -1835,8 +1334,6 @@
           "div horizontal overflow",
           "span text: Mock Model",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -2010,37 +1507,6 @@
           "span text: new line",
           "span text: send ·",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "en-XA home/phase4-cards"
-        ],
-        "issues": [
-          "data-card-envelope horizontal overflow",
-          "data-card-envelope vertical overflow",
-          "data-card-layer horizontal overflow",
-          "data-card-layer vertical overflow",
-          "data-card-slot horizontal overflow",
-          "data-card-title vertical overflow",
-          "data-task-key-part text: SCR",
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "span text: Mock Model",
-          "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -2110,12 +1576,6 @@
           "div horizontal overflow",
           "span text: Mock Model",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -2137,34 +1597,6 @@
           "fm-sent-file-size text: 11 KB",
           "fm-sent-gone-name vertical overflow",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "en-XA home/thread-copy"
-        ],
-        "issues": [
-          "data-card-envelope vertical overflow",
-          "data-card-layer vertical overflow",
-          "data-card-title vertical overflow",
-          "data-last-turn horizontal overflow",
-          "data-last-turn vertical overflow",
-          "data-last-turn-pair horizontal overflow",
-          "data-last-turn-pair vertical overflow",
-          "data-round horizontal overflow",
-          "data-round vertical overflow",
-          "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -2185,12 +1617,6 @@
           "data-round horizontal overflow",
           "data-round vertical overflow",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -2213,12 +1639,6 @@
           "data-round vertical overflow",
           "data-task-key-part text: SCR",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -2239,12 +1659,6 @@
           "data-round vertical overflow",
           "data-task-key-part text: SCR",
           "span text: ⇧⌘L",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -2292,36 +1706,6 @@
           "data-round horizontal overflow",
           "data-round vertical overflow",
           "div horizontal overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "pl home/card-head-narrow"
-        ],
-        "issues": [
-          "data-card-envelope horizontal overflow",
-          "data-card-envelope vertical overflow",
-          "data-card-layer horizontal overflow",
-          "data-card-layer vertical overflow",
-          "data-card-meta horizontal overflow",
-          "data-card-slot horizontal overflow",
-          "data-card-title vertical overflow",
-          "div horizontal overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
           "textarea vertical overflow"
         ]
       },
@@ -2457,9 +1841,7 @@
         "issues": [
           "data-record-card horizontal overflow",
           "data-record-title vertical overflow",
-          "data-task-tabs vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow"
+          "data-task-tabs vertical overflow"
         ]
       },
       {
@@ -2488,9 +1870,7 @@
         ],
         "issues": [
           "data-record-title vertical overflow",
-          "data-task-tabs vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow"
+          "data-task-tabs vertical overflow"
         ]
       },
       {
@@ -2506,9 +1886,7 @@
           "data-task-fact-label vertical overflow",
           "data-task-fact-label vertical overflow",
           "data-task-fact-label vertical overflow",
-          "data-task-tabs vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow"
+          "data-task-tabs vertical overflow"
         ]
       },
       {
@@ -2534,9 +1912,7 @@
           "data-record-title vertical overflow",
           "data-task-key-part text: SCR",
           "data-task-tabs vertical overflow",
-          "span text: Backlog",
-          "span vertical overflow",
-          "span vertical overflow"
+          "span text: Backlog"
         ]
       },
       {
@@ -2558,9 +1934,7 @@
           "data-record-title vertical overflow",
           "data-task-key-part text: SCR",
           "data-task-tabs vertical overflow",
-          "span text: Backlog",
-          "span vertical overflow",
-          "span vertical overflow"
+          "span text: Backlog"
         ]
       },
       {
@@ -2581,9 +1955,7 @@
           "data-task-key-part text: SCR",
           "data-task-resource-use text: Use unavailable",
           "data-task-tabs vertical overflow",
-          "span text: Backlog",
-          "span vertical overflow",
-          "span vertical overflow"
+          "span text: Backlog"
         ]
       },
       {
@@ -2598,9 +1970,7 @@
           "label horizontal overflow",
           "label horizontal overflow",
           "span text: <local time>",
-          "span text: Backlog",
-          "span vertical overflow",
-          "span vertical overflow"
+          "span text: Backlog"
         ]
       },
       {
@@ -2610,9 +1980,7 @@
         "issues": [
           "data-record-title vertical overflow",
           "data-task-tabs vertical overflow",
-          "label horizontal overflow",
-          "span vertical overflow",
-          "span vertical overflow"
+          "label horizontal overflow"
         ]
       }
     ],
@@ -2767,16 +2135,6 @@
     "settings/integrations": [
       {
         "on": [
-          "ar-XB settings/integrations",
-          "pl settings/integrations"
-        ],
-        "issues": [
-          "span vertical overflow",
-          "span vertical overflow"
-        ]
-      },
-      {
-        "on": [
           "en-XA settings/integrations"
         ],
         "issues": [
@@ -2789,9 +2147,7 @@
           "span text: Linear",
           "span text: Notion",
           "span text: Slack",
-          "span text: X",
-          "span vertical overflow",
-          "span vertical overflow"
+          "span text: X"
         ]
       }
     ],
@@ -2846,12 +2202,11 @@
     "settings/projects": [
       {
         "on": [
-          "ar-XB settings/projects"
+          "ar-XB settings/projects",
+          "pl settings/projects"
         ],
         "issues": [
-          "data-projects-folder-path horizontal overflow",
-          "span vertical overflow",
-          "span vertical overflow"
+          "data-projects-folder-path horizontal overflow"
         ]
       },
       {
@@ -2867,19 +2222,7 @@
           "div horizontal overflow",
           "div horizontal overflow",
           "div horizontal overflow",
-          "span text: personal",
-          "span vertical overflow",
-          "span vertical overflow"
-        ]
-      },
-      {
-        "on": [
-          "pl settings/projects"
-        ],
-        "issues": [
-          "data-projects-folder-path horizontal overflow",
-          "span vertical overflow",
-          "span vertical overflow"
+          "span text: personal"
         ]
       },
       {
@@ -2889,55 +2232,6 @@
         ],
         "issues": [
           "input horizontal overflow"
-        ]
-      }
-    ],
-    "settings/runbooks": [
-      {
-        "on": [
-          "ar-XB settings/runbooks",
-          "en-XA settings/runbooks",
-          "pl settings/runbooks"
-        ],
-        "issues": [
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow"
         ]
       }
     ],
@@ -2958,9 +2252,7 @@
           "pl settings/subscriptions"
         ],
         "issues": [
-          "fm-tab-strip vertical overflow",
-          "span vertical overflow",
-          "span vertical overflow"
+          "fm-tab-strip vertical overflow"
         ]
       },
       {
@@ -2981,9 +2273,7 @@
           "span text: Grok",
           "span text: Kimi Code",
           "span text: OpenCode Go",
-          "span text: OpenRouter",
-          "span vertical overflow",
-          "span vertical overflow"
+          "span text: OpenRouter"
         ]
       },
       {
