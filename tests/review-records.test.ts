@@ -5,7 +5,7 @@ import {
   unrecordedWording,
   wordingFile,
 } from "../scripts/generate-review-fingerprints.ts";
-import { parseRecords, recordLine, reviewed } from "../scripts/review-records.ts";
+import { generatedJson, parseRecords, recordLine, reviewed } from "../scripts/review-records.ts";
 
 // INF-17300's part batch-fingerprints: "the batch only recomputes values for
 // text whose changes each passed that check" - on a change's own branch, a
@@ -140,6 +140,11 @@ describe("the served card texts' fingerprints", () => {
       held: [],
     });
     expect(unrecordedWording(main, now, records)).toEqual([]);
+  });
+
+  it("leave a just-recorded file as it is written, so the batch commits nothing over it", () => {
+    const written = reviewedWording(wordingFile(mine), main, mine, record(mine));
+    expect(generatedJson(written.values)).toBe(generatedJson(wordingFile(mine)));
   });
 
   it("stay as they were when a change to the words recorded nothing", () => {

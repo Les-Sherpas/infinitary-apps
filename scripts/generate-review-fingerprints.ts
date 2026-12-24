@@ -100,12 +100,15 @@ function readWording(): WordingFile {
   return existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : { sentences: {} };
 }
 
-/** The wording file for these texts. */
+/**
+ * The wording file for these texts. Its sentences come first, as
+ * reviewedWording builds it, so the batch leaves a recorded file byte for byte.
+ */
 export function wordingFile(now: Wording): WordingFile {
   return {
+    sentences: sentencesOf(now),
     CARD_AUTHORING: wordingHash(now.CARD_AUTHORING),
     HANDOFF: wordingHash(now.HANDOFF),
-    sentences: sentencesOf(now),
   };
 }
 
