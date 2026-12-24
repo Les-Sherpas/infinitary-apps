@@ -215,7 +215,7 @@ export function DiscordSetup({
 /** Message Content Intent is off: the bot reads messages without their words until it is on. */
 function DiscordMessageContent({ application }: { application: string }) {
   return (
-    <p data-integration-discord-content-off="">
+    <p style={{ ...HINT, margin: 0 }} data-integration-discord-content-off="">
       {m.integrationsDiscordMessageContentOff()}{" "}
       <Button
         variant="ghost"

@@ -103,10 +103,11 @@ export function deleteScope(input: unknown): IntegrationScope {
     key: `exact ${JSON.stringify(input ?? null)}`,
     // i18n-exempt: a scope's key, only compared, and its English words, served to the crew
     words: "exactly this message",
+    // An exact place outside any container, as a forge's exact request is, so
+    // a card never says a yes covers any removal in the channel.
     place: {
-      size: "removals",
-      ...(channel ? { container: channel } : {}),
-      path: message,
+      size: "outside",
+      path: `channels/${channel ?? ""}/messages/${message}`,
       removes: true,
     },
   };

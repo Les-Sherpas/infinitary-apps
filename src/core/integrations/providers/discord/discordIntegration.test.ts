@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { DISCORD_STAND_IN as S, serveDiscord } from "../../../../../tests/helpers/discordStandIn";
 import { integrationKeys } from "../../../../../tests/helpers/integrationKeys";
 import { scratchDir } from "../../../../../tests/helpers/scratchDirs";
+import { integrationApprovalCard } from "../../../orchestrator/integrationApprovalCard";
 import { lastingYes, scopeOf } from "../../../yeses/integrationYeses";
 import { IntegrationSettingsStore, IntegrationsService } from "../..";
 import { DISCORD_ACTIONS, discordChannelScope } from "./discordActions";
@@ -294,6 +295,13 @@ describe("Discord through the integrations service", () => {
       (await f.call("task-1", "delete_message", { channel: S.general, message: own[0] })).refused,
     ).toBe("refused");
     expect(f.latest().always).toBe("none");
+    const card = integrationApprovalCard(f.latest(), {
+      id: "task-1",
+      title: "Tidy the test channel",
+    });
+    expect(card.body).toContain("The same kind of request to this address");
+    expect(card.body).not.toContain("Any removal in this project");
+    expect(card.body).toContain(`channels/${S.general}/messages/${own[0]}`);
     expect((await f.service.sendAsk("task-1", f.latest().id, "always")).outcome).toEqual({
       kind: "refused",
       why: "The captain's card offered no lasting yes for this call. Nothing ran.",
