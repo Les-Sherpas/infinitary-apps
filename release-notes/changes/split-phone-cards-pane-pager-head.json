@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "split-phone-cards-pane-pager-head",
+      "reason": "Moves the phone card pane, its head and the card pager into their own files to keep PhoneCards.swift under the size warning line, with no behavior change."
+    }
+  ]
+}
