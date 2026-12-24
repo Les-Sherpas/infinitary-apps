@@ -20,7 +20,7 @@ The app sweeps the folder at each start and whenever a file lands in it.
 On a Mac, a program the app starts inherits its crash handler, so a crewmate's own program that crashes, or a window's page, leaves a file in the same folder.
 The sweep removes each of those, since it holds another program's memory and would push the main process's files out.
 
-On Linux the file is written by a signal handler, so nothing may listen for SIGTRAP, the signal of a main-thread out-of-memory stop: Node would replace that handler and leave no file (`src/main/faultSignals.ts`).
+On Linux the file is written by a signal handler, so nothing may listen for the signals of a fault, such as SIGTRAP when the main thread runs out of memory and SIGABRT when a helper thread does: Node would replace that handler and leave no file (`src/main/faultSignals.ts`).
 
 ## What it holds
 
