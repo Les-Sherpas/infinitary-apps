@@ -433,7 +433,10 @@ export class DraftSync {
     const marked = this.dirty.get(cardId);
     const flying = this.flying.get(cardId)?.parts;
     const take: Parts = new Map();
+    // A window that holds no model pick (its home reads none) takes none either.
+    const picks = this.deps.local(cardId).reviewModel !== undefined;
     for (const [part, value] of partsOfDraft(latest)) {
+      if (part === REVIEW_MODEL && !picks) continue;
       const elsewhere = !was || canonical(was.get(part)) !== canonical(value);
       const refused = sent?.has(part) === true && canonical(sent.get(part)) !== canonical(value);
       // What this window sent and the draft kept is what its body showed when it went. Handed
