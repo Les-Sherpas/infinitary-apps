@@ -52,7 +52,7 @@ const RUNS: Record<number, ListedRun> = {
   51543115996: FAILED,
   51544172370: FAILED,
   // An outside pull request at its most alike: from its fork's main, with its own copy of this workflow.
-  51492174219: { ...OUTSIDE_RUN, path: OWN_RUN.path, head_branch: "main" },
+  51492174363: { ...OUTSIDE_RUN, path: OWN_RUN.path, head_branch: "main" },
 };
 // The files GitHub gave for the two newest, byte for byte.
 const FILES: Record<number, string> = {
@@ -125,7 +125,7 @@ describe("the list step's ledger and cursor", { timeout: 20_000 }, () => {
   });
 
   it("are never what an outside pull request's run uploaded by their names, however new", () => {
-    const planted = artifact(17750914297, "2026-12-24T08:28:26Z", 51492174219);
+    const planted = artifact(17750914297, "2026-12-24T08:28:26Z", 51492174363);
     const beside = fetchStep({
       "intake-shadow-ledger": [planted, ...LISTED["intake-shadow-ledger"]],
       "intake-shadow-cursor": [planted, ...LISTED["intake-shadow-cursor"]],

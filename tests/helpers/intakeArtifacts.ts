@@ -22,11 +22,11 @@ export const OWN_RUN: ListedRun = {
 };
 
 /**
- * Run 51492174219 of 2026-12-24 as GitHub gives it: the project's checks on an outside pull request,
- * which a maintainer let run. GitHub lists it, and what it uploads, under the project itself.
+ * Run 51492174363 of 2026-12-24 as GitHub gives it: the project's checks on an outside pull request,
+ * which a maintainer let run. GitHub lists it, and the artifacts it uploaded, under the project.
  */
 export const OUTSIDE_RUN: ListedRun = {
-  path: ".github/workflows/ci.yml",
+  path: ".github/workflows/contributors.yml",
   head_branch: "inf/claude-code-otlp-parity-29f8",
   event: "pull_request",
   conclusion: "success",
