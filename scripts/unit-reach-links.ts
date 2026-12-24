@@ -1001,6 +1001,18 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     owns: (path) => path === "src/core/orchestrator/answerDelivery.ts",
     readers: ["src/core/orchestrator/firstmateAgent.deliveryCards.test.ts"],
   },
+  // These tests pin the refusal of a first mate's card beside a crewmate's card, which
+  // cardLint.ts words, more than two imports away through firstmateTools.ts and
+  // firstmateAgent.ts: a reworded one passed its branch check and failed merge batch #2659
+  // (INF-16917).
+  {
+    owns: (path) => path === "src/core/pi/cardLint.ts",
+    readers: [
+      "src/core/orchestrator/firstmateAgent.actions.test.ts",
+      "src/core/orchestrator/firstmateAgent.delivery.test.ts",
+      "src/core/orchestrator/firstmateAgent.deliveryCards.test.ts",
+    ],
+  },
   // src/shared/cards.ts re-exports what a card's footer click carries from
   // src/shared/cardAnswers.ts and is a hub over TWO_HOP_IMPORTER_CAP, so the tests
   // that name those exports through it, parse or call them as they run, browser tests
