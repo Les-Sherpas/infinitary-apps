@@ -27,7 +27,7 @@ import { startCorrections } from "./decisions/startCorrections";
 import { startTaskTagger } from "./decisions/taskTagger";
 import { CaptainPlaces } from "./devices/captainPlaces";
 import { ownComputerName } from "./devices/computerName";
-import { startHomeDevices } from "./devices/homeDevices";
+import { homeDeviceServices, startHomeDevices } from "./devices/homeDevices";
 import { homeSourceOf, starterBuild } from "./devices/sourceArchive";
 import { createEventSeam } from "./eventSeam";
 import type { CoreEventSink } from "./events";
@@ -1579,7 +1579,8 @@ export async function createServices(
     secretBrings,
     savedOutsideData,
     keptFiles,
-
+    ...homeDeviceServices(homeDevices),
+    ownComputerName: sourceComputer,
     ownAwakeLine: () => awake.line(null),
     settledBeforeAct,
     computers,
