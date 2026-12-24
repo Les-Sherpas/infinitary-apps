@@ -353958,7 +353958,12 @@ ${FRAME_KEYBOARD_SCRIPT}
             this.port.post({ fm: V, type: "entries", entries: [...this.spec.entryRefs] });
           }
           if (message.document)
-            this.port.post({ fm: V, type: "initialize", document: message.document });
+            this.port.post({
+              fm: V,
+              type: "initialize",
+              document: message.document,
+              ...this.spec.rebuildsAccessibility ? { rebuildAccessibility: true } : {}
+            });
           if (this.activated) this.port.post({ fm: V, type: "activate" });
           this.armWatchdog();
           this.listenToStore();
@@ -356199,7 +356204,8 @@ svg { ${pinned} }
             });
           },
           store: { extensionId: panel.id },
-          state: viewState()
+          state: viewState(),
+          rebuildsAccessibility: value.rebuildsAccessibility
         },
         value.theme,
         {

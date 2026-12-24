@@ -129,6 +129,11 @@ export type FrameMountSpec = {
   onDrawn?: (height: number, width: number, held: boolean) => void;
   /** A new document of the mount was born (its bridge posted `ready`). */
   onBorn?: () => void;
+  /**
+   * Each document of the mount rebuilds its accessibility tree once, as it
+   * first draws: `initialize`'s `rebuildAccessibility` (bridge.ts).
+   */
+  rebuildsAccessibility?: boolean;
   onInteraction?: () => void;
   /**
    * A press began in the frame, by pointer or key, as its bridge says.
@@ -777,7 +782,12 @@ export class FrameController {
           this.port.post({ fm: V, type: "entries", entries: [...this.spec.entryRefs] });
         }
         if (message.document)
-          this.port.post({ fm: V, type: "initialize", document: message.document });
+          this.port.post({
+            fm: V,
+            type: "initialize",
+            document: message.document,
+            ...(this.spec.rebuildsAccessibility ? { rebuildAccessibility: true as const } : {}),
+          });
         if (this.activated) this.port.post({ fm: V, type: "activate" });
         this.armWatchdog();
         this.listenToStore();

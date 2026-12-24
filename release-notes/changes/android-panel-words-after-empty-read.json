@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "android-panel-words-after-empty-read",
+      "reason": "On Android a panel, in the Panels tab or as a panel's card on Home, has its accessibility rebuilt once as it first draws, so TalkBack finds its buttons and words even when it first read the panel before anything was drawn; no Android build is released to anyone yet, so nobody using Infinitary can see it."
+    }
+  ]
+}

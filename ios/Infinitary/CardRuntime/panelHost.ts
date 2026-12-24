@@ -100,6 +100,11 @@ type Input = {
    * imports by its `app-frame://` address is mapped there. Unset, the page uses the desktop's scheme as the iPhone serves it.
    */
   site?: string;
+  /**
+   * Set on Android, whose WebView can keep the panel's document as an accessibility service first read it, still empty:
+   * the document has its accessibility tree rebuilt once, as it first draws (docs/android.md, "Panels").
+   */
+  rebuildsAccessibility?: boolean;
 };
 
 /** An `app-frame://<host>/` address where [site] serves it, or unchanged with no site. */
@@ -360,6 +365,7 @@ window.phonePanel = {
         onSteady: () => { void native({ type: "steady" }).catch(() => {}); },
         store: { extensionId: panel.id },
         state: viewState() as never,
+        rebuildsAccessibility: value.rebuildsAccessibility,
       },
       value.theme,
       {
