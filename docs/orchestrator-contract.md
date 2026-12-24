@@ -259,12 +259,18 @@ It runs at the Careful level on the strongest model, so a second crewmate review
 ## What a context carries
 
 Each input the first mate is served opens with one context, and a context carries the saved facts once per conversation, then only what changed (INF-1712, the captain on INF-1699's finding 1).
-`ContextDelivery` (`src/core/orchestrator/contextDelivery.ts`) keeps what one model conversation has read, by section and by row.
+`ContextDelivery` (`src/core/orchestrator/contextDelivery.ts`) keeps what one model conversation has read, by section, by row and by field.
 
 - **Complete, then changes.**
   The first context of a conversation is complete: every saved section whole, with `delivery` saying so and saying once how a later context reads, so a later context's `delivery` is the one word `changes`.
-  Each later context carries only the sections and rows that changed since the model read them: a row section lists `changed` rows, which replace the row with the same id, and `removed` ids; a whole section is sent whole when any of it changed; `removed_sections` names a section now empty.
+  Each later context carries only the sections, rows and fields that changed since the model read them: a row section lists `changed` rows and `removed` ids; a whole section is sent whole when what decides it changed; `removed_sections` names a section now empty.
+  A changed row carries its id fields and only its fields that changed, each replacing that field of the row the model holds; a field given as an empty string is now empty; a row the model has not read since the last complete context comes whole (INF-16819).
   An ordinary wake with nothing saved changed carries none of them.
+- **What decides a change.**
+  A row or whole section may declare what decides it (`same`), so a part that only moves with the clock is not sent alone.
+  A crew row's report time, the since-times in `line_wait` and `job`, and the time in `check_back` decide nothing by their time: each is sent again only when its own words move or the row comes whole, and `crew_status` reads it now.
+  `quota` goes again only when an account's state changes - running out, coming back, a held reading, a reader offer - so its percentages in between are as of when it was sent, and `app_state` with action `refresh-usage` reads current usage.
+  `recent_fleet_outcomes` is rolling: each new outcome goes once, and the oldest drops off with no `removed` id.
 - **The read witness moves the view.**
   What the model holds moves only when the backend reports the input read (`input_read`), never when an input is built or queued.
   An unread steer, a failed turn or a refused delivery sends its changes again in the next input.
@@ -273,7 +279,7 @@ Each input the first mate is served opens with one context, and a context carrie
   A fold of the conversation, a restart and a new session each reset the view, so the next context is complete again.
   An input sent before the reset and read after that complete context still counts, in read order, so a stale fact it puts back goes again in the next input.
 - **The saved sections.**
-  `project_scopes`, `repos` (by repo id), `crew` (by task id), `computers`, `computer_versions`, `secrets_locked`, `backlog`, `firstmate_tasks` (by task id), `open_cards_note`, `open_cards` (by card id), `open_asks_note`, `open_asks` (by ask id), `introduction`, `schedules` (by id), `recent_fleet_outcomes`, `directions`, `saved_knowledge`, `surfaces`, `integrations`, `models_by_intelligence_bucket`, `quota`, `captain_time_zone`, `captain_language` and `self_source`.
+  `project_scopes`, `repos` (by repo id), `crew` (by task id), `computers`, `computer_versions`, `secrets_locked`, `backlog_note`, `backlog` (by project), `firstmate_tasks` (by task id), `open_cards_note`, `open_cards` (by card id), `open_asks_note`, `open_asks_unlisted`, `open_asks` (by ask id), `introduction`, `schedules` (by id), `recent_fleet_outcomes` (by outcome, rolling), `directions`, `saved_knowledge`, `surfaces`, `integrations`, `models_by_intelligence_bucket`, `quota`, `project_filter`, `captain_time_zone`, `captain_language` and `self_source`.
   `secrets_locked` points the first mate to the unlock card only while Secrets remains locked after a Linux start.
   A row carries the time a fact runs from, never an elapsed time, so it changes when its fact does and never with the clock; `as_of` says when the input was read.
   `directions` is one section: when any direction changes, every current direction goes again whole under its authority line, so the model never holds part of the set.
@@ -282,10 +288,10 @@ Each input the first mate is served opens with one context, and a context carrie
   `computers` is served only while another computer runs work, and `computer_versions` names each computer's running version.
   A computer added by its address carries `ssh` there, its address and this computer's connection to it, and while any does, `computers` adds the rule for using that reach (`docs/devices.md`, "What the first mate knows of SSH").
 - **The facts of one input.**
-  `as_of`, `captain_resolutions`, `thread_activity`, `visible_card_hint`, `about`, `project_filter`, `captain_at` and `recovery` belong to the input they ride and are sent whenever they apply.
+  `as_of`, `captain_resolutions`, `thread_activity`, `visible_card_hint`, `about`, `captain_at` and `recovery` belong to the input they ride and are sent whenever they apply.
 - **The crew lists started work.**
   `crew` lists every active task: running, idle, paused, held, and work on a computer that cannot be reached.
-  Unstarted work is the `backlog` section's count per project; the `tasks` query reads it, a page at a time: a list that stops short names the `next` that alone reads its later pages from the one cut its first page took, under that page's filters, and a `next` whose cut is no longer kept, or was taken by an earlier session's tool, is refused.
+  Unstarted work is the `backlog` section's count per project, one row per project beside the note `backlog_note`, so a count that moves sends that project's row alone; the `tasks` query reads it, a page at a time: a list that stops short names the `next` that alone reads its later pages from the one cut its first page took, under that page's filters, and a `next` whose cut is no longer kept, or was taken by an earlier session's tool, is refused.
   The same query takes `since` and `until` for a review window, as a crewmate's does (`docs/axi-commands.md`, "Reading a review window").
   A list that stops short keeps the one cut its owner took in the same read as the first page - every matching task id, in order - and its later pages read those ids, so work started or updated between pages neither drops nor repeats a row; a page with no kept first page reads the live list.
   A list row is the task's key, status, title, waiting line and closing reason; everything else, its goal and policies among them, is a by-key read away, so the default page of 30 rows stays short enough that no runtime cuts its middle (INF-9156); a page of 100 may not.

@@ -204,6 +204,7 @@ The first mate offers, once per account, to have a crewmate write an account's a
   The home reads its own accounts in process and each computer that runs work's from its last sign-ins report through the computer port (`SignInsNow.limitRefused` and `readerless`, `allowanceOfComputers` in `src/core/quota/allowanceAt.ts`); an account on a computer that runs work is named with where it is ("on Mac mini"), and its windows are listed as the home's are.
   The home's own list reads each custom connection's token command and reader from its saved settings (`AccountVault.customCredentialFacts`), building no connection view: a view builds a model catalog, whose cost grows with each Pi sign-in, and the Claude account cards' sync reads the home's sign-ins on every run of task writes (outside issue #2067).
   A computer older than `reported-limit-refusals` sends no refusal times, so its accounts are listed with none.
+  The line goes to the first mate again only when an account's state in it changes (`allowanceState`: running out, coming back, credits, a held reading, a refusal time or a reader offer), never when only a percentage moves (`docs/orchestrator-contract.md`, "What decides a change").
   The same line says when to offer (`READER_OFFER_WHEN`): once, when it shows a refusal for the limit or the captain asks about limits, allowance or routing, and after that only when asked for a reader.
   It sits on the line because a refusal reaches the first mate as a bare report, in a turn that opens no `app_state`.
 - **The offer.**

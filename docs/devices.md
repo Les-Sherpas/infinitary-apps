@@ -2180,7 +2180,7 @@ The captain may click and write from more than one window: the one on the comput
 Each request says which, as a typed fact the connection proved: the window on the first mate's own computer asks as the captain with no device, and a paired view asks naming its device (`docs/connection.md`, "Requests").
 `CaptainPlaces` (`src/core/devices/captainPlaces.ts`) reads it for the captain's own input - a message, a Suggest tags press, a card's choice, close or Got it, a reply under a card, and a line in the Crewmate tab (`CAPTAIN_INPUT_CHANNELS`) - and keeps both the latest input and the computer whose window the captain last used (`latestComputer`), in memory only, with their times.
 
-The first mate hears it on every captain turn while another computer or phone is paired, as `captain_at` beside `project_filter` (`FirstmateContext.contextParts`, `src/core/orchestrator/firstmateContext.ts`).
+The first mate hears it on every captain turn while another computer or phone is paired, as `captain_at` (`FirstmateContext.contextParts`, `src/core/orchestrator/firstmateContext.ts`).
 The place is read at dispatch (`CaptainPlaces.place()`) and kept with the input (including parked turns and card choices) so a turn that runs after the request ends still knows where it came from:
 
 - A computer that controls this one: its name, and that a window's own setting goes there through `app_change` `computer` unless the words name another computer.

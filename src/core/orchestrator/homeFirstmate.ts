@@ -155,7 +155,7 @@ export function startHomeFirstmate({
   localSeat: FirstmateAgentOptions["localOrchestrator"];
   routing: Pick<HomeRouting, "availableModels" | "capabilityFor">;
   slots: Pick<ModelSlots, "listedOf" | "slotsOf" | "nameOf" | "view" | "routable">;
-  homeQuota: Pick<HomeQuota, "contextLine">;
+  homeQuota: Pick<HomeQuota, "contextLine" | "contextState">;
   repos: RepoRegistry;
   supervisor: CrewSupervisor;
   tasks: TaskService;
@@ -266,6 +266,7 @@ export function startHomeFirstmate({
     modelName: (ref) => slots.nameOf(ref),
     quotaModels: () => quota.latestModels(),
     quotaLine: homeQuota.contextLine,
+    quotaState: homeQuota.contextState,
     repos,
     supervisor,
     tasks,

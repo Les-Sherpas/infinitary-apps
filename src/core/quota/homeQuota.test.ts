@@ -16,7 +16,7 @@ import { ActivityStore } from "../storage/activityStore";
 import { openInMemoryDatabase } from "../storage/db";
 import { limitingResetOf } from "./catalog";
 import { CLAUDE_ASK_INTERVAL_MS } from "./fetchQuota";
-import { quotaContextLine, startHomeQuota } from "./homeQuota";
+import { allowanceLine, allowanceState, quotaContextLine, startHomeQuota } from "./homeQuota";
 
 // No allowance request leaves the test: Claude's usage answers as its
 // recorded shape does, and every other request is refused.
@@ -370,6 +370,34 @@ it("serves an absolute local reset only for spent accounts with a future reset (
   );
   now.mockReturnValue(READ_AT + 120_000);
   expect(served()).toBe(beforeMidnight);
+});
+
+it("moves the allowance line's state when an account runs out, never when only its room moves (INF-16819)", () => {
+  // Part 3 of INF-16813's plan: the first mate's quota goes again only when this state moves.
+  const at = (percentRemaining: number): QuotaSnapshotView => ({
+    fetchedAt: READ_AT,
+    generatedAt: new Date(READ_AT).toISOString(),
+    providers: [
+      {
+        ...claudeAllowance([
+          { ...SESSION, percentRemaining, resetsAtMs: SESSION_RESET },
+          { ...WEEKLY, percentRemaining: 70, resetsAtMs: WEEKLY_RESET },
+        ]),
+        accountLabel: "Work",
+      },
+    ],
+  });
+  const read = (percent: number) => {
+    const computers = [{ allowance: at(percent), limitRefused: [], readerless: [] }];
+    return { line: allowanceLine(computers, {}), state: allowanceState(computers, {}) };
+  };
+  using _now = vi.spyOn(Date, "now").mockReturnValue(READ_AT);
+  const roomy = read(62);
+  const lower = read(23);
+  const spent = read(0);
+  expect(lower.line).not.toBe(roomy.line);
+  expect(lower.state).toEqual(roomy.state);
+  expect(spent.state).toEqual([{ subject: "claude/Work", out: true, credits: false, held: false }]);
 });
 
 it("serves each model group's room for an account whose every limit names its models (INF-11388 review)", () => {
