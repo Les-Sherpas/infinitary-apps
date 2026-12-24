@@ -72,8 +72,11 @@ jobs:
       # owed-items.mjs reads saved answers with this one package; the sparse
       # checkout has no package.json, so nothing else installs.
       - run: npm install --no-save --no-package-lock --ignore-scripts @toon-format/toon@4.1.1
-      # Fetched by id: download-artifact takes a name's highest id in a run,
-      # which is not always the newest once the run was started again.
+      # Any run of the repository may upload an artifact by these names, an
+      # outside pull request's included, so newest-artifact.mjs takes only one
+      # that a run of this workflow on main made. Fetched by id:
+      # download-artifact takes a name's highest id in a run, which is not
+      # always the newest once the run was started again.
       - name: Fetch the newest ledger and cursor
         env:
           GITHUB_TOKEN: ${{ github.token }}

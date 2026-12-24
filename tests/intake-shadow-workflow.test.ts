@@ -18,9 +18,9 @@ import {
   ROLES,
   settingsFor,
 } from "../scripts/intake/shadow/agent.mjs";
-import { gitHubReader } from "../scripts/intake/shadow/github.mjs";
 import { BATCHES_PER_RUN } from "../scripts/intake/shadow/list.mjs";
-import { newestArtifact } from "../scripts/intake/shadow/newest-artifact.mjs";
+import { type Artifact, newestArtifact } from "../scripts/intake/shadow/newest-artifact.mjs";
+import { artifactReader, OWN_RUN } from "./helpers/intakeArtifacts";
 import { loadYamlFile } from "./helpers/releaseWorkflows";
 
 type Step = {
@@ -160,14 +160,15 @@ describe("the intake shadow's workflow", () => {
   // A cursor is renewed only by a whole successful run and kept 2 days, so after 2 days of failed
   // runs the newest one has expired, and downloading it would fail every later list.
   it("takes the ledger and cursor only from artifacts that have not expired", async () => {
-    const row = (id: number, created_at: string, expired: boolean) => ({ id, created_at, expired });
-    const newest = (artifacts: object[]) =>
+    const row = (id: number, created_at: string, expired: boolean) => ({
+      id,
+      created_at,
+      expired,
+      workflow_run: { id: 51540246865 },
+    });
+    const newest = (artifacts: Artifact[]) =>
       newestArtifact(
-        gitHubReader({
-          repository: "infinitary-labs/infinitary-apps",
-          token: "",
-          fetchImpl: async () => Response.json({ artifacts }),
-        }),
+        artifactReader(artifacts, { runs: { 51540246865: OWN_RUN } }),
         "intake-shadow-cursor",
       );
     const expired = row(17748559947, "2026-12-24T07:55:40Z", true);

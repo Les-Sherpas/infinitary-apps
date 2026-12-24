@@ -2,7 +2,8 @@
  * The intake shadow's step that fetches the day's ledger and the list's cursor, run for real
  * (docs/outside-intake.md, "On GitHub, in shadow"): the workflow's own shell, against GitHub's own
  * list of 2026-12-24 and its own artifact files. The intent is INF-17291: a run that read a ledger
- * GitHub listed above a newer one counted its batches from the older.
+ * GitHub listed above a newer one counted its batches from the older; and INF-17319: any run can
+ * upload an artifact by these names, an outside pull request's included.
  */
 
 import { spawnSync } from "node:child_process";
@@ -11,6 +12,7 @@ import { tmpdir } from "node:os";
 import { delimiter, dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
+import { type ListedRun, OUTSIDE_RUN, OWN_RUN } from "./helpers/intakeArtifacts";
 import { loadYamlFile } from "./helpers/releaseWorkflows";
 
 const { jobs } = loadYamlFile(".github/workflows/intake-shadow.yml") as {
@@ -18,19 +20,39 @@ const { jobs } = loadYamlFile(".github/workflows/intake-shadow.yml") as {
 };
 const REPOSITORY = "infinitary-labs/infinitary-apps";
 
+const artifact = (id: number, created_at: string, run: number) => ({
+  id,
+  created_at,
+  expired: false,
+  workflow_run: { id: run },
+});
 // GitHub's answers at 08:28 UTC, in its order: each list's newest is not its first.
 const LISTED = {
   "intake-shadow-ledger": [
-    { id: 17750446348, created_at: "2026-12-24T08:10:08Z", expired: false },
-    { id: 17750298306, created_at: "2026-12-24T08:13:44Z", expired: false },
-    { id: 17749266430, created_at: "2026-12-24T07:55:28Z", expired: false },
-    { id: 17748869322, created_at: "2026-12-24T08:04:21Z", expired: false },
+    artifact(17750446348, "2026-12-24T08:10:08Z", 51542565612),
+    artifact(17750298306, "2026-12-24T08:13:44Z", 51543115996),
+    artifact(17749266430, "2026-12-24T07:55:28Z", 51540246865),
+    artifact(17748869322, "2026-12-24T08:04:21Z", 51541590290),
   ],
   "intake-shadow-cursor": [
-    { id: 17748971689, created_at: "2026-12-24T07:52:20Z", expired: false },
-    { id: 17748559947, created_at: "2026-12-24T07:55:40Z", expired: false },
-    { id: 17748008614, created_at: "2026-12-24T07:53:24Z", expired: false },
+    artifact(17748971689, "2026-12-24T07:52:20Z", 51539737629),
+    artifact(17748559947, "2026-12-24T07:55:40Z", 51540246865),
+    artifact(17748008614, "2026-12-24T07:53:24Z", 51539745952),
   ],
+};
+// Those runs, by id. The newest ledger's run failed, and the batches it started still count.
+const FAILED: ListedRun = { ...OWN_RUN, event: "issues", conclusion: "failure" };
+const OPENED: ListedRun = { ...OWN_RUN, event: "issues" };
+const RUNS: Record<number, ListedRun> = {
+  51539737629: OPENED,
+  51539745952: OPENED,
+  51540246865: OWN_RUN,
+  51541590290: FAILED,
+  51542565612: FAILED,
+  51543115996: FAILED,
+  51544172370: FAILED,
+  // An outside pull request at its most alike: from its fork's main, with its own copy of this workflow.
+  51492174363: { ...OUTSIDE_RUN, path: OWN_RUN.path, head_branch: "main" },
 };
 // The files GitHub gave for the two newest, byte for byte.
 const FILES: Record<number, string> = {
@@ -53,8 +75,12 @@ function fetchStep(listed: Record<string, object[]>) {
   writeFileSync(
     github,
     `const listed = ${JSON.stringify(listed)};
-globalThis.fetch = async (url) =>
-  Response.json({ artifacts: listed[new URL(url).searchParams.get("name")] });\n`,
+const runs = ${JSON.stringify(RUNS)};
+globalThis.fetch = async (url) => {
+  const { pathname, searchParams } = new URL(url);
+  const run = pathname.match(/\\/actions\\/runs\\/(\\d+)$/)?.[1];
+  return Response.json(run ? runs[run] : { artifacts: listed[searchParams.get("name")] });
+};\n`,
   );
   for (const [id, zip] of Object.entries(FILES))
     writeFileSync(join(temp, id), Buffer.from(zip, "base64"));
@@ -93,8 +119,25 @@ describe("the list step's ledger and cursor", { timeout: 20_000 }, () => {
     const none = fetchStep({ "intake-shadow-ledger": [], "intake-shadow-cursor": [] });
     expect(none.ran.status).toBe(0);
     expect([none.ledger, none.cursor]).toEqual([null, null]);
-    const gone = { id: 17750914296, created_at: "2026-12-24T08:28:25Z", expired: false };
+    const gone = artifact(17750914296, "2026-12-24T08:28:25Z", 51544172370);
     const refused = fetchStep({ ...LISTED, "intake-shadow-ledger": [gone] });
     expect(refused.ran.status).not.toBe(0);
+  });
+
+  it("are never what an outside pull request's run uploaded by their names, however new", () => {
+    const planted = artifact(17750914297, "2026-12-24T08:28:26Z", 51492174363);
+    const beside = fetchStep({
+      "intake-shadow-ledger": [planted, ...LISTED["intake-shadow-ledger"]],
+      "intake-shadow-cursor": [planted, ...LISTED["intake-shadow-cursor"]],
+    });
+    expect(beside.ran.status).toBe(0);
+    expect(beside.ledger).toEqual({ day: "2026-12-24", batches: 50 });
+    expect(beside.cursor).toEqual({ day: "2026-12-23", since: null, read: {} });
+    const alone = fetchStep({
+      "intake-shadow-ledger": [planted],
+      "intake-shadow-cursor": [planted],
+    });
+    expect(alone.ran.status).toBe(0);
+    expect([alone.ledger, alone.cursor]).toEqual([null, null]);
   });
 });

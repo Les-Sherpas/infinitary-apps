@@ -789,7 +789,8 @@ An agent's answer that holds anything shaped like a sign-in or key is refused be
 When the plan's limit stops an agent, its job fails, so the run does not count as successful and the next run lists the same window again.
 Each agent's usage record keeps how many tool calls its settings refused and which tools, never what they asked for.
 
-The list takes the day's count and the window from the newest artifact of each, picked by when it was made (`newest-artifact.mjs`): GitHub lists artifacts by id, and an artifact can sort below one made most of an hour earlier.
+The list takes the day's count and the window from the newest artifact of each that this workflow's own run on `main` made, picked by when it was made (`newest-artifact.mjs`): any run of the repository, an outside pull request's included, can upload an artifact by the same name, and GitHub lists artifacts by id, where one can sort below another made most of an hour earlier.
+A failed run's count is taken too, since its batches started; a window is only ever saved by a run with no failed job.
 When GitHub does not hand one over, the run stops before it starts a batch.
 
 `node scripts/intake/shadow/compare.mjs --shadow DIR --comments FILE --permissions FILE` compares downloaded artifacts with the replies the local rounds posted: over the outside acts the local round answered, one row for each item and act however often the shadow read it, whether the shadow would have sent the same disposition; how many tokens each item read cost; and how many items ran before a plan limit stopped runs.
