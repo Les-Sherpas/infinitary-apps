@@ -191,7 +191,7 @@ test("on a page drawn offscreen, clicks reach frames from other sites and pictur
     // A page the page opens is drawn the same way.
     outline = (await call("inspect")).text;
     await press("Read the terms");
-    await reads("page: 2 of 2");
+    await reads("Page 2 of 2");
     await photograph("second-page");
     await call("close");
   } finally {
