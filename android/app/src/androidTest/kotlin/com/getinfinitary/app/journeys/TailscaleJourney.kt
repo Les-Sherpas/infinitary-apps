@@ -29,7 +29,7 @@ import org.junit.runner.RunWith
  * Completion: a join no route answers while Tailscale in this app is off offers to turn it on, from the keyboard too,
  * and then joins through the device and reads Live over Tailscale, with the computer's own device list saying the phone
  * runs Tailscale in this app; Your computer shows the device's address when on and the free account's link when off;
- * a link that also answers directly joins and connects directly with nothing through the device; and an expired key
+ * a link that also answers directly joins and connects directly with nothing kept through the device; and an expired key
  * offers Sign in again.
  */
 @RunWith(AndroidJUnit4::class)
@@ -78,7 +78,7 @@ class TailscaleJourney : Journey() {
         tap(By.res("settings-button"))
         says("settings-computer", "Live", "Settings says the computer is in reach", REACH_MS)
         requireAbsent(By.textContains("Live over Tailscale"), "A direct answer wins before the device's turn")
-        assertEquals("Nothing went through the device", through, socks.forwarded)
+        nothingKeptThroughTheDevice(since = through)
 
         // An expired key asks for a new sign-in.
         tailscale.current = PhoneTailscaleState.KeyExpired(null)
@@ -110,6 +110,18 @@ class TailscaleJourney : Journey() {
             CardNodes.awaitSettled()
         }
         fail("Tab never reached $target\n${dump()}")
+    }
+
+    /**
+     * Every connection through the device since the first `since` is closed. The device's turn comes
+     * `PhoneTailscaleRoutePolicy.TAILSCALE_LEAD_MS` after the direct dial, and a direct dial that takes longer, as one to
+     * the test home can on a loaded hosted emulator, also dials through the device, whose connection the phone closes
+     * once the direct one wins. `PhoneTailscaleTest` holds under virtual time that a direct answer within the lead leaves
+     * the device unasked.
+     */
+    private fun nothingKeptThroughTheDevice(since: Int) {
+        CardNodes.waitUntil(WAIT_MS) { socks.heldAfter(since).isEmpty() }
+        assertEquals("Nothing stays connected through the device", emptyList<String>(), socks.heldAfter(since))
     }
 
     /** The computer's own device list says this phone runs Tailscale in this app (`phone-tailscale`). */
