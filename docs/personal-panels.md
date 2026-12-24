@@ -506,6 +506,33 @@ An update asks again only when what it can read or do changes - moves and settin
 Write it in the personal workspace first - the build loop, `lint_panel` and `capture_panel` all work there, in the same kind of frame - then add the folder from elsewhere to see it contained: the same files, the same pixels, served only what the captain agrees to.
 The one thing that works in the workspace and not contained is `invoke`: a panel for others brings no server code, so it reads its data through the reads and views it declares and keeps its own state in its store slice.
 
+## Listing for others
+
+A listing is one entry of the public registry: a file that points at a panel or runbook in its author's own public GitHub repository, whose schema `listingSchema` in `src/shared/listings.ts` owns.
+It holds the id, the kind (`panel` or `runbook`), the name, a one-line description, the author's GitHub login, the repository's address and GitHub's number for it, the folder when it is not at the repository's top, the licence's SPDX name, and its versions, each a version number, a whole 40-character commit and the day it was listed.
+A listing taken back keeps its file and gains `withdrawn` with a reason: `harmful`, `author` (its author took it back) or `gone` (its repository or commit is no longer there).
+
+`pnpm listing:check` says whether a panel or runbook may be listed, outside the app:
+
+```sh
+pnpm listing:check path/to/tokyo-clock
+pnpm listing:check https://github.com/octocat/panels --commit 7fd1a60b01f91b314f59955a4e4d4e80d8edf11d --folder tokyo-clock
+```
+
+It prints Pass and exits 0, or prints each refusal with its file and its fix and exits 1; a call it cannot read exits 2.
+It fetches with the installer's own fetcher and judges with the installer's own `checkInstallTree` (`src/core/plugins/installTree.ts`), as a fresh app with nothing added would, so its verdict and its reason are the installer's; `src/core/plugins/listingCheck.integration.test.ts` holds the two to one answer.
+A panel's id is its folder's name, or the repository's when it is at the top.
+Nothing the files hold runs.
+
+A listing is public, so the check also refuses three things the app lets a person add for themselves (`src/core/plugins/listingScan.ts`):
+
+- A key in a format of `KEY_FORMATS`, or the first line of any private key.
+- A path in someone's home folder, `~/` included (`PUBLISHED_HOME_PATHS`, `docs/private-details.md`).
+- No licence: a filled `LICENSE`, `LICENCE` or `COPYING` file, with no ending or `.md` or `.txt`, at the top of the panel's or runbook's own folder.
+  A runbook takes no file without an ending, so its licence is `LICENSE.txt` or `LICENSE.md`.
+
+The answer names the file and line and never the key or path, since it is printed in a public log.
+
 ## Notes moved from AGENTS.md
 
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.

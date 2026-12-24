@@ -13,6 +13,7 @@ Names, computer names, user names, a user name at a computer's local name (`sam@
   Paths are not among them, so an email inside a path is hidden while the rest of the path stays drawn.
   `ON_SCREEN_HINT` names a character run every pattern needs, so text without one is skipped unread.
 - The `/feedback` guard (`docs/feedback.md`, "The guard") refuses what `onScreenDetails` finds, a user name at a local computer (`SSH_ADDRESS`) and home-folder paths.
+- The listing check (`docs/personal-panels.md`, "Listing for others") refuses a public panel or runbook holding a key or a path `PUBLISHED_HOME_PATHS` finds, which reads code as written.
 
 Every counted kind is found by its form, so the screen needs no list of identifiers from the first mate's computer.
 

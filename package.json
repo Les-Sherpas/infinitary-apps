@@ -38,6 +38,7 @@
     "export:corpus": "node scripts/export-corpus.ts",
     "derive:misses": "node scripts/derive-miss-candidates.ts",
     "derive:duplicates": "node scripts/derive-duplicate-candidates.ts",
+    "listing:check": "node scripts/listing-check.ts",
     "replay:captain": "node scripts/replay-captain-session.ts",
     "replay:gate": "node scripts/checks-mode.ts replay-gate && node scripts/replay-captain-session.ts --fixtures tests/fixtures/replay --baseline tests/fixtures/replay/baseline.json --commands --out replay-report.json",
     "export:tasks": "node scripts/export-tasks.ts",

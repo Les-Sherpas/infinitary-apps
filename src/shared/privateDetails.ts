@@ -32,6 +32,25 @@ const PATHS = [
     "gu",
   ),
 ];
+/**
+ * Paths in someone's home folder, as a file about to be published may hold them
+ * (`src/core/plugins/listingScan.ts`): `named` spells out a user's folder, a backslash doubled as code writes it
+ * included, and `short` starts from `~`. Read as written, since source text has no sentences; never a part of an
+ * address or of a relative path, such as `https://site.example/home/page`.
+ */
+export const PUBLISHED_HOME_PATHS = {
+  named: [
+    new RegExp(
+      `(?<![${LETTER}_.@}$~/-])(?:file:\\/\\/)?/(?:Users|home)/(?!Shared/)${SEGMENT}`,
+      "gu",
+    ),
+    new RegExp(
+      String.raw`(?<![${LETTER}])[A-Za-z]:(?:\\{1,2}|/)Users(?:\\{1,2}|/)(?!Public)${SEGMENT}`,
+      "gu",
+    ),
+  ],
+  short: [new RegExp(`(?<![${LETTER}_.@}$~/-])~/${SEGMENT}`, "gu")],
+} as const;
 const EMAIL = new RegExp(String.raw`[${LETTER}._%+-]+@[${LETTER}.-]+\.\p{L}{2,}`, "gu");
 // An octet may carry leading zeros (`192.168.01.20`), as people and some tools write it.
 const OCTET = String.raw`(?:25[0-5]|2[0-4]\d|[01]?\d?\d)`;
