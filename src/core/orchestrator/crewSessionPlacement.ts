@@ -190,7 +190,7 @@ export class CrewSessionPlacement {
       // Before any lane waits its turn: a steer sent meanwhile puts rows in
       // flight that no turn holds yet, and they are not stranded.
       this.core.options.inbox.reparkUndelivered(stranded);
-      void onConversationTurn(async () => this.placedSettled(taskId));
+      void onConversationTurn(taskId, async () => this.placedSettled(taskId));
     }
     void this.core.watch.sweepGates(this.core.now());
     this.core.facts.broadcastCrewCounts();

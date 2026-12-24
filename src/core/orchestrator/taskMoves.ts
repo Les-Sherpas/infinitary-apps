@@ -20,7 +20,7 @@ import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { EffortSwitches } from "./effortSwitches";
 import { ModelReroutes, type ModelWaitCause } from "./modelReroutes";
 import { moveAccount } from "./moveAccount";
-import { ModelWaitError, NotAcceptedError, OpenedNothingError } from "./moveErrors";
+import { ModelWaitError, NotAcceptedError, notAccepted, OpenedNothingError } from "./moveErrors";
 import { repairShape } from "./repairLane";
 import { describeStatus } from "./settleService";
 import {
@@ -47,6 +47,7 @@ export {
   ModelWaitError,
   modelSwitchedLine,
   NotAcceptedError,
+  notAccepted,
   OpenedNothingError,
   switchAskedLine,
   switchKeptLine,

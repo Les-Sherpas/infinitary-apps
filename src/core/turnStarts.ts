@@ -23,10 +23,15 @@ export type TurnStartsOptions = {
  * The slice counts what a start does before it first waits. Work that goes
  * on through promises already settled stays in the same turn uncounted, so
  * such work takes a slice of 0.
+ *
+ * Starts that name an `owner` are steps of its work: a turn that began with
+ * one of an owner's steps takes its next one whatever the slice, unless
+ * others wait, so work asked alone goes through in the turn it was asked in.
  */
 export class TurnStarts {
   private sliceFrom: number | undefined;
-  private readonly waiting: (() => void)[] = [];
+  private turnOf: string | undefined;
+  private readonly waiting: { owner: string | undefined; run: () => void }[] = [];
   private nextTurnAsked = false;
   private readonly sliceMs: number;
   private readonly now: () => number;
@@ -40,29 +45,32 @@ export class TurnStarts {
   }
 
   /** Runs `start` now when this turn has room and nothing waits, else in a later turn. */
-  start<T>(start: () => Promise<T>): Promise<T> {
-    if (this.waiting.length === 0 && this.room()) return start();
+  start<T>(start: () => Promise<T>, owner?: string): Promise<T> {
+    if (this.waiting.length === 0 && this.room(owner)) return start();
     return new Promise<T>((resolve, reject) => {
-      this.waiting.push(() => {
+      const run = () => {
         // A start that throws must not keep the ones behind it waiting.
         try {
           start().then(resolve, reject);
         } catch (caught) {
           reject(caught);
         }
-      });
+      };
+      this.waiting.push({ owner, run });
       this.askNextTurn();
     });
   }
 
-  /** Whether this turn's slice has room for one more start, opening it at the turn's first. */
-  private room(): boolean {
+  /** Whether this turn has room for one more start of `owner`'s, opening its slice at the turn's first. */
+  private room(owner: string | undefined): boolean {
     const now = this.now();
     if (this.sliceFrom === undefined) {
       this.sliceFrom = now;
+      this.turnOf = owner;
       this.askNextTurn();
       return true;
     }
+    if (owner !== undefined && owner === this.turnOf) return true;
     return now - this.sliceFrom < this.sliceMs;
   }
 
@@ -72,7 +80,10 @@ export class TurnStarts {
     this.nextTurn(() => {
       this.nextTurnAsked = false;
       this.sliceFrom = undefined;
-      while (this.waiting.length > 0 && this.room()) this.waiting.shift()?.();
+      for (let next = this.waiting[0]; next && this.room(next.owner); next = this.waiting[0]) {
+        this.waiting.shift();
+        next.run();
+      }
     });
   }
 }
