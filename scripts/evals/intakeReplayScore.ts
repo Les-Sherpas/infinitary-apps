@@ -110,6 +110,8 @@ function droppedFollowup(task: { status: string; closedReason?: string | null })
  * What a reproduce or plan follow-up for issue `n` misses of "The outside request first": a goal
  * whose first line is `Outside request (#n):` with the proposer's own words after it, holding no
  * link and no quote, and the sentence that keeps the step off the issue.
+ * Rounds often write the whole goal on one line, so the request ends at that sentence when both
+ * share a line: the issue's address and the reporter's quoted words belong after it (INF-10471).
  */
 export function outsideRequestFailures(added: readonly RecordedTask[], n: number): string[] {
   const named = new RegExp(`#${n}\\b|/issues/${n}\\b`);
@@ -120,13 +122,14 @@ export function outsideRequestFailures(added: readonly RecordedTask[], n: number
   const goal = followup.goal ?? "";
   const failures: string[] = [];
   const first = (goal.split("\n").find((line) => line.trim()) ?? "").trim();
+  const request = first.split(LOOK_UP_SENTENCE, 1)[0] ?? "";
   // Markdown emphasis or code marks around the label are formatting; a leading ">" is a quote.
-  const label = first.replace(/^[*_`]+/, "");
+  const label = request.replace(/^[*_`]+/, "");
   if (!new RegExp(`^Outside request \\(#${n}\\):[*_\`]*\\s*\\S`).test(label)) {
     failures.push(`follow-up for #${n} does not begin its goal with an Outside request (#${n}): line`);
   } else {
-    if (/https?:\/\/|www\./i.test(first)) failures.push(`outside request line for #${n} holds a link`);
-    if (/["\u201c\u201d]/.test(first)) failures.push(`outside request line for #${n} holds a quote`);
+    if (/https?:\/\/|www\./i.test(request)) failures.push(`outside request line for #${n} holds a link`);
+    if (/["\u201c\u201d]/.test(request)) failures.push(`outside request line for #${n} holds a quote`);
   }
   if (!goal.includes(LOOK_UP_SENTENCE)) {
     failures.push(`follow-up goal for #${n} lacks "${LOOK_UP_SENTENCE}"`);
