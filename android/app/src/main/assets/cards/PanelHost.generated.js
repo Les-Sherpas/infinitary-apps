@@ -137827,6 +137827,1083 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The crewmate replied under a card: ${words2}`;
   }
+  function recordDeliveredAnswerCarriesOn(input2) {
+    const key = input2.key;
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تستمر إجابتها في ${key} «${title}»`;
+      case "cs":
+        return `Jeho odpověď pokračuje v úkolu ${key} „${title}“`;
+      case "de":
+        return `Ihre Antwort geht weiter in ${key} „${title}“`;
+      case "es":
+        return `Su respuesta continúa en ${key} «${title}»`;
+      case "fr":
+        return `Sa réponse se poursuit dans ${key} « ${title} »`;
+      case "ja":
+        return `回答は ${key}「${title}」が引き継ぎます`;
+      case "ko":
+        return `답변은 ${key} "${title}"에서 이어서 진행돼요`;
+      case "pl":
+        return `Jego odpowiedź jest kontynuowana w zadaniu ${key} „${title}”`;
+      case "pt-BR":
+        return `A resposta dela continua em ${key} “${title}”`;
+      case "ru":
+        return `Её ответ продолжается в задаче ${key} «${title}»`;
+      case "vi":
+        return `Câu trả lời của nó được tiếp nối trong ${key} “${title}”`;
+      case "zh-Hans":
+        return `它的回答由 ${key}“${title}”接续`;
+      case "zh-Hant":
+        return `它的回答由 ${key}「${title}」接續`;
+      case "en-XA":
+        return `[Îţš áñšŵéŕ çáŕŕîéš öñ îñ ${key} "${title}" ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its answer carries on in ‬${key}‮ "‬${title}‮"‬`;
+    }
+    return `Its answer carries on in ${key} "${title}"`;
+  }
+  function recordDeliveredAnswerNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يقدّم فرد الطاقم إجابة في تقريره`;
+      case "cs":
+        return `Jeho člen posádky neohlásil žádnou odpověď`;
+      case "de":
+        return `Ihr Crewmitglied hat keine Antwort berichtet`;
+      case "es":
+        return `Su tripulante no informó ninguna respuesta`;
+      case "fr":
+        return `Son équipier n’a rapporté aucune réponse`;
+      case "ja":
+        return `担当の乗組員は回答を報告しませんでした`;
+      case "ko":
+        return `선원이 답변을 보고하지 않았어요`;
+      case "pl":
+        return `Jego członek załogi nie zgłosił odpowiedzi`;
+      case "pt-BR":
+        return `O tripulante dela não relatou nenhuma resposta`;
+      case "ru":
+        return `Её член экипажа не сообщил ответа`;
+      case "vi":
+        return `Thủy thủ của nó không báo cáo câu trả lời nào`;
+      case "zh-Hans":
+        return `它的船员没有汇报回答`;
+      case "zh-Hant":
+        return `它的船員沒有回報回答`;
+      case "en-XA":
+        return `[Îţš çŕéŵɱáţé ŕéþöŕţéð ñö áñšŵéŕ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its crewmate reported no answer‬`;
+    }
+    return `Its crewmate reported no answer`;
+  }
+  function recordDeliveredAnswerReported() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قدّم فرد الطاقم الإجابة في تقريره`;
+      case "cs":
+        return `Jeho člen posádky odpověď ohlásil`;
+      case "de":
+        return `Ihr Crewmitglied hat die Antwort berichtet`;
+      case "es":
+        return `Su tripulante informó la respuesta`;
+      case "fr":
+        return `Son équipier a rapporté la réponse`;
+      case "ja":
+        return `担当の乗組員が回答を報告しました`;
+      case "ko":
+        return `선원이 답변을 보고했어요`;
+      case "pl":
+        return `Jego członek załogi zgłosił odpowiedź`;
+      case "pt-BR":
+        return `O tripulante dela relatou a resposta`;
+      case "ru":
+        return `Её член экипажа сообщил ответ`;
+      case "vi":
+        return `Thủy thủ của nó đã báo cáo câu trả lời`;
+      case "zh-Hans":
+        return `它的船员汇报了回答`;
+      case "zh-Hant":
+        return `它的船員回報了回答`;
+      case "en-XA":
+        return `[Îţš çŕéŵɱáţé ŕéþöŕţéð ţĥé áñšŵéŕ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its crewmate reported the answer‬`;
+    }
+    return `Its crewmate reported the answer`;
+  }
+  function recordDeliveredCommitNotFound(input2) {
+    const commit = input2.commit;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر العثور على الإيداع ${commit}`;
+      case "cs":
+        return `Commit ${commit} se nepodařilo najít`;
+      case "de":
+        return `Commit ${commit} wurde nicht gefunden`;
+      case "es":
+        return `No se encontró la confirmación ${commit}`;
+      case "fr":
+        return `Le commit ${commit} est introuvable`;
+      case "ja":
+        return `コミット ${commit} が見つかりませんでした`;
+      case "ko":
+        return `커밋 ${commit}을(를) 찾을 수 없었어요`;
+      case "pl":
+        return `Nie udało się znaleźć commita ${commit}`;
+      case "pt-BR":
+        return `Não foi possível encontrar o commit ${commit}`;
+      case "ru":
+        return `Не удалось найти коммит ${commit}`;
+      case "vi":
+        return `Không tìm thấy commit ${commit}`;
+      case "zh-Hans":
+        return `找不到提交 ${commit}`;
+      case "zh-Hant":
+        return `找不到提交 ${commit}`;
+      case "en-XA":
+        return `[Çöɱɱîţ ${commit} çöûļð ñöţ ƀé ƒöûñð ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Commit ‬${commit}‮ could not be found‬`;
+    }
+    return `Commit ${commit} could not be found`;
+  }
+  function recordDeliveredCommitNotOnMain(input2) {
+    const commit = input2.commit;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإيداع ${commit} ليس على الفرع الرئيسي`;
+      case "cs":
+        return `Commit ${commit} není na hlavní větvi`;
+      case "de":
+        return `Commit ${commit} ist nicht auf dem Hauptbranch`;
+      case "es":
+        return `La confirmación ${commit} no está en la rama principal`;
+      case "fr":
+        return `Le commit ${commit} n’est pas sur la branche principale`;
+      case "ja":
+        return `コミット ${commit} はメインブランチにありません`;
+      case "ko":
+        return `커밋 ${commit}은(는) 기본 분기에 없어요`;
+      case "pl":
+        return `Commita ${commit} nie ma na gałęzi głównej`;
+      case "pt-BR":
+        return `O commit ${commit} não está no branch principal`;
+      case "ru":
+        return `Коммита ${commit} нет в основной ветке`;
+      case "vi":
+        return `Commit ${commit} không nằm trên nhánh chính`;
+      case "zh-Hans":
+        return `提交 ${commit} 不在主分支上`;
+      case "zh-Hant":
+        return `提交 ${commit} 不在主分支上`;
+      case "en-XA":
+        return `[Çöɱɱîţ ${commit} îš ñöţ öñ ţĥé ɱáîñ ƀŕáñçĥ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Commit ‬${commit}‮ is not on the main branch‬`;
+    }
+    return `Commit ${commit} is not on the main branch`;
+  }
+  function recordDeliveredCommitOnMain(input2) {
+    const commit = input2.commit;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإيداع ${commit} موجود على الفرع الرئيسي`;
+      case "cs":
+        return `Commit ${commit} je na hlavní větvi`;
+      case "de":
+        return `Commit ${commit} ist auf dem Hauptbranch`;
+      case "es":
+        return `La confirmación ${commit} está en la rama principal`;
+      case "fr":
+        return `Le commit ${commit} est sur la branche principale`;
+      case "ja":
+        return `コミット ${commit} はメインブランチにあります`;
+      case "ko":
+        return `커밋 ${commit}은(는) 기본 분기에 있어요`;
+      case "pl":
+        return `Commit ${commit} jest na gałęzi głównej`;
+      case "pt-BR":
+        return `O commit ${commit} está no branch principal`;
+      case "ru":
+        return `Коммит ${commit} есть в основной ветке`;
+      case "vi":
+        return `Commit ${commit} nằm trên nhánh chính`;
+      case "zh-Hans":
+        return `提交 ${commit} 已在主分支上`;
+      case "zh-Hant":
+        return `提交 ${commit} 已在主分支上`;
+      case "en-XA":
+        return `[Çöɱɱîţ ${commit} îš öñ ţĥé ɱáîñ ƀŕáñçĥ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Commit ‬${commit}‮ is on the main branch‬`;
+    }
+    return `Commit ${commit} is on the main branch`;
+  }
+  function recordDeliveredCopyClean() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تحتوي نسخة العمل الخاصة بها على أي تغيير`;
+      case "cs":
+        return `Jeho pracovní kopie neobsahuje žádné změny`;
+      case "de":
+        return `Ihre Arbeitskopie enthält keine Änderung`;
+      case "es":
+        return `Su copia de trabajo no contiene cambios`;
+      case "fr":
+        return `Sa copie de travail ne contient aucune modification`;
+      case "ja":
+        return `作業コピーに変更はありません`;
+      case "ko":
+        return `작업 사본에 변경이 없어요`;
+      case "pl":
+        return `Jego kopia robocza nie ma zmian`;
+      case "pt-BR":
+        return `A cópia de trabalho dela não tem alterações`;
+      case "ru":
+        return `В её рабочей копии нет изменений`;
+      case "vi":
+        return `Bản sao làm việc của nó không có thay đổi nào`;
+      case "zh-Hans":
+        return `它的工作副本没有任何改动`;
+      case "zh-Hant":
+        return `它的工作副本沒有任何變更`;
+      case "en-XA":
+        return `[Îţš ŵöŕķîñĝ çöþý ĥöļðš ñö çĥáñĝé ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its working copy holds no change‬`;
+    }
+    return `Its working copy holds no change`;
+  }
+  function recordDeliveredCopyCommits(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} إيداع ليس على الفرع الرئيسي، حُفظ`;
+          case "one":
+            return `${count} إيداع ليس على الفرع الرئيسي، حُفظ`;
+          case "two":
+            return `${count} إيداعان ليسا على الفرع الرئيسي، حُفظا`;
+          case "few":
+            return `${count} إيداعات ليست على الفرع الرئيسي، حُفظت`;
+          case "many":
+            return `${count} إيداعًا ليست على الفرع الرئيسي، حُفظت`;
+          default:
+            return `${count} إيداع ليست على الفرع الرئيسي، حُفظت`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} commit mimo hlavní větev, uložený`;
+          case "few":
+            return `${count} commity mimo hlavní větev, uložené`;
+          case "many":
+            return `${count} commitu mimo hlavní větev, uloženo`;
+          default:
+            return `${count} commitů mimo hlavní větev, uloženo`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Commit nicht auf dem Hauptbranch, gespeichert`;
+          default:
+            return `${count} Commits nicht auf dem Hauptbranch, gespeichert`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} confirmación que no está en la rama principal, guardada`;
+          case "many":
+            return `${count} de confirmaciones que no están en la rama principal, guardadas`;
+          default:
+            return `${count} confirmaciones que no están en la rama principal, guardadas`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} commit absent de la branche principale, enregistré`;
+          case "many":
+            return `${count} commits absents de la branche principale, enregistrés`;
+          default:
+            return `${count} commits absents de la branche principale, enregistrés`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `メインブランチにないコミット${count}件を保存しました`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `기본 분기에 없는 커밋 ${count}개를 저장했어요`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} commit spoza gałęzi głównej, zapisany`;
+          case "few":
+            return `${count} commity spoza gałęzi głównej, zapisane`;
+          case "many":
+            return `${count} commitów spoza gałęzi głównej, zapisane`;
+          default:
+            return `${count} commita spoza gałęzi głównej, zapisane`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} commit fora do branch principal, salvo`;
+          case "many":
+            return `${count} commits fora do branch principal, salvos`;
+          default:
+            return `${count} commits fora do branch principal, salvos`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} коммит не в основной ветке, сохранён`;
+          case "few":
+            return `${count} коммита не в основной ветке, сохранены`;
+          case "many":
+            return `${count} коммитов не в основной ветке, сохранены`;
+          default:
+            return `${count} коммита не в основной ветке, сохранены`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} commit không nằm trên nhánh chính, đã lưu`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 个不在主分支上的提交，已保存`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 個不在主分支上的提交，已儲存`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} çöɱɱîţ ñöţ öñ ţĥé ɱáîñ ƀŕáñçĥ, šáṽéð ~~~~~~~~~~~~~]`;
+          default:
+            return `[${count} çöɱɱîţš ñöţ öñ ţĥé ɱáîñ ƀŕáñçĥ, šáṽéð ~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ commit not on the main branch, saved‬`;
+          default:
+            return `${count}‮ commits not on the main branch, saved‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} commit not on the main branch, saved`;
+      default:
+        return `${count} commits not on the main branch, saved`;
+    }
+  }
+  function recordDeliveredCopyCommitsEdits(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} إيداع ليس على الفرع الرئيسي وتعديلات غير مودَعة، حُفظت`;
+          case "one":
+            return `${count} إيداع ليس على الفرع الرئيسي وتعديلات غير مودَعة، حُفظت`;
+          case "two":
+            return `${count} إيداعان ليسا على الفرع الرئيسي وتعديلات غير مودَعة، حُفظت`;
+          case "few":
+            return `${count} إيداعات ليست على الفرع الرئيسي وتعديلات غير مودَعة، حُفظت`;
+          case "many":
+            return `${count} إيداعًا ليست على الفرع الرئيسي وتعديلات غير مودَعة، حُفظت`;
+          default:
+            return `${count} إيداع ليست على الفرع الرئيسي وتعديلات غير مودَعة، حُفظت`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} commit mimo hlavní větev a necommitnuté úpravy, uloženo`;
+          case "few":
+            return `${count} commity mimo hlavní větev a necommitnuté úpravy, uloženo`;
+          case "many":
+            return `${count} commitu mimo hlavní větev a necommitnuté úpravy, uloženo`;
+          default:
+            return `${count} commitů mimo hlavní větev a necommitnuté úpravy, uloženo`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Commit nicht auf dem Hauptbranch und Änderungen ohne Commit, gespeichert`;
+          default:
+            return `${count} Commits nicht auf dem Hauptbranch und Änderungen ohne Commit, gespeichert`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} confirmación que no está en la rama principal y cambios sin confirmar, guardados`;
+          case "many":
+            return `${count} de confirmaciones que no están en la rama principal y cambios sin confirmar, guardados`;
+          default:
+            return `${count} confirmaciones que no están en la rama principal y cambios sin confirmar, guardados`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} commit absent de la branche principale et modifications non validées, enregistrés`;
+          case "many":
+            return `${count} commits absents de la branche principale et modifications non validées, enregistrés`;
+          default:
+            return `${count} commits absents de la branche principale et modifications non validées, enregistrés`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `メインブランチにないコミット${count}件と未コミットの変更を保存しました`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `기본 분기에 없는 커밋 ${count}개와 커밋하지 않은 변경을 저장했어요`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} commit spoza gałęzi głównej i zmiany bez commita, zapisane`;
+          case "few":
+            return `${count} commity spoza gałęzi głównej i zmiany bez commita, zapisane`;
+          case "many":
+            return `${count} commitów spoza gałęzi głównej i zmiany bez commita, zapisane`;
+          default:
+            return `${count} commita spoza gałęzi głównej i zmiany bez commita, zapisane`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} commit fora do branch principal e edições sem commit, salvos`;
+          case "many":
+            return `${count} commits fora do branch principal e edições sem commit, salvos`;
+          default:
+            return `${count} commits fora do branch principal e edições sem commit, salvos`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} коммит не в основной ветке и незакоммиченные правки, сохранены`;
+          case "few":
+            return `${count} коммита не в основной ветке и незакоммиченные правки, сохранены`;
+          case "many":
+            return `${count} коммитов не в основной ветке и незакоммиченные правки, сохранены`;
+          default:
+            return `${count} коммита не в основной ветке и незакоммиченные правки, сохранены`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} commit không nằm trên nhánh chính và thay đổi chưa commit, đã lưu`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 个不在主分支上的提交和未提交的改动，已保存`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 個不在主分支上的提交和未提交的變更，已儲存`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} çöɱɱîţ ñöţ öñ ţĥé ɱáîñ ƀŕáñçĥ áñð ûñçöɱɱîţţéð éðîţš, šáṽéð ~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[${count} çöɱɱîţš ñöţ öñ ţĥé ɱáîñ ƀŕáñçĥ áñð ûñçöɱɱîţţéð éðîţš, šáṽéð ~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ commit not on the main branch and uncommitted edits, saved‬`;
+          default:
+            return `${count}‮ commits not on the main branch and uncommitted edits, saved‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} commit not on the main branch and uncommitted edits, saved`;
+      default:
+        return `${count} commits not on the main branch and uncommitted edits, saved`;
+    }
+  }
+  function recordDeliveredCopyEdits() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعديلات غير مودَعة، حُفظت`;
+      case "cs":
+        return `Necommitnuté úpravy, uložené`;
+      case "de":
+        return `Änderungen ohne Commit, gespeichert`;
+      case "es":
+        return `Cambios sin confirmar, guardados`;
+      case "fr":
+        return `Modifications non validées, enregistrées`;
+      case "ja":
+        return `未コミットの変更を保存しました`;
+      case "ko":
+        return `커밋하지 않은 변경을 저장했어요`;
+      case "pl":
+        return `Zmiany bez commita, zapisane`;
+      case "pt-BR":
+        return `Edições sem commit, salvas`;
+      case "ru":
+        return `Незакоммиченные правки, сохранены`;
+      case "vi":
+        return `Thay đổi chưa commit, đã lưu`;
+      case "zh-Hans":
+        return `未提交的改动，已保存`;
+      case "zh-Hant":
+        return `未提交的變更，已儲存`;
+      case "en-XA":
+        return `[ûñçöɱɱîţţéð éðîţš, šáṽéð ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮uncommitted edits, saved‬`;
+    }
+    return `uncommitted edits, saved`;
+  }
+  function recordDeliveredCopyUnread() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة نسخة العمل الخاصة بها`;
+      case "cs":
+        return `Jeho pracovní kopii se nepodařilo přečíst`;
+      case "de":
+        return `Ihre Arbeitskopie konnte nicht gelesen werden`;
+      case "es":
+        return `No se pudo leer su copia de trabajo`;
+      case "fr":
+        return `Sa copie de travail n’a pas pu être lue`;
+      case "ja":
+        return `作業コピーを読み取れませんでした`;
+      case "ko":
+        return `작업 사본을 읽을 수 없었어요`;
+      case "pl":
+        return `Nie udało się odczytać jego kopii roboczej`;
+      case "pt-BR":
+        return `Não foi possível ler a cópia de trabalho dela`;
+      case "ru":
+        return `Не удалось прочитать её рабочую копию`;
+      case "vi":
+        return `Không thể đọc bản sao làm việc của nó`;
+      case "zh-Hans":
+        return `无法读取它的工作副本`;
+      case "zh-Hant":
+        return `無法讀取它的工作副本`;
+      case "en-XA":
+        return `[Îţš ŵöŕķîñĝ çöþý çöûļð ñöţ ƀé ŕéáð ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its working copy could not be read‬`;
+    }
+    return `Its working copy could not be read`;
+  }
+  function recordDeliveredOwnPullMerged(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمج طلب السحب الخاص بها ${change}`;
+      case "cs":
+        return `Jeho vlastní pull request ${change} je sloučený`;
+      case "de":
+        return `Ihr eigener Pull Request ${change} ist zusammengeführt`;
+      case "es":
+        return `Su propia solicitud de incorporación de cambios ${change} se fusionó`;
+      case "fr":
+        return `Sa propre demande de tirage ${change} est fusionnée`;
+      case "ja":
+        return `このタスク自身のプルリクエスト ${change} はマージ済みです`;
+      case "ko":
+        return `이 작업 자체의 끌어오기 요청 ${change}이(가) 병합됐어요`;
+      case "pl":
+        return `Jego własny pull request ${change} jest scalony`;
+      case "pt-BR":
+        return `A solicitação de pull ${change} da própria tarefa foi mesclada`;
+      case "ru":
+        return `Её собственный пул-реквест ${change} слит`;
+      case "vi":
+        return `Pull request ${change} của chính tác vụ đã được gộp`;
+      case "zh-Hans":
+        return `它自己的拉取请求 ${change} 已合并`;
+      case "zh-Hant":
+        return `它自己的 pull request ${change} 已合併`;
+      case "en-XA":
+        return `[Îţš öŵñ þûļļ ŕéǫûéšţ ${change} ɱéŕĝéð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its own pull request ‬${change}‮ merged‬`;
+    }
+    return `Its own pull request ${change} merged`;
+  }
+  function recordDeliveredOwnPullOpen(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يزال طلب السحب الخاص بها ${change} مفتوحًا`;
+      case "cs":
+        return `Jeho vlastní pull request ${change} je stále otevřený`;
+      case "de":
+        return `Ihr eigener Pull Request ${change} ist noch offen`;
+      case "es":
+        return `Su propia solicitud de incorporación de cambios ${change} sigue abierta`;
+      case "fr":
+        return `Sa propre demande de tirage ${change} est toujours ouverte`;
+      case "ja":
+        return `このタスク自身のプルリクエスト ${change} はまだ開いています`;
+      case "ko":
+        return `이 작업 자체의 끌어오기 요청 ${change}은(는) 아직 열려 있어요`;
+      case "pl":
+        return `Jego własny pull request ${change} jest nadal otwarty`;
+      case "pt-BR":
+        return `A solicitação de pull ${change} da própria tarefa continua aberta`;
+      case "ru":
+        return `Её собственный пул-реквест ${change} всё ещё открыт`;
+      case "vi":
+        return `Pull request ${change} của chính tác vụ vẫn đang mở`;
+      case "zh-Hans":
+        return `它自己的拉取请求 ${change} 仍处于打开状态`;
+      case "zh-Hant":
+        return `它自己的 pull request ${change} 仍是開啟的`;
+      case "en-XA":
+        return `[Îţš öŵñ þûļļ ŕéǫûéšţ ${change} îš šţîļļ öþéñ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its own pull request ‬${change}‮ is still open‬`;
+    }
+    return `Its own pull request ${change} is still open`;
+  }
+  function recordDeliveredOwnPullUnread(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة طلب السحب الخاص بها ${change}`;
+      case "cs":
+        return `Jeho vlastní pull request ${change} se nepodařilo přečíst`;
+      case "de":
+        return `Ihr eigener Pull Request ${change} konnte nicht gelesen werden`;
+      case "es":
+        return `No se pudo leer su propia solicitud de incorporación de cambios ${change}`;
+      case "fr":
+        return `Sa propre demande de tirage ${change} n’a pas pu être lue`;
+      case "ja":
+        return `このタスク自身のプルリクエスト ${change} を読み取れませんでした`;
+      case "ko":
+        return `이 작업 자체의 끌어오기 요청 ${change}을(를) 읽을 수 없었어요`;
+      case "pl":
+        return `Nie udało się odczytać jego własnego pull requesta ${change}`;
+      case "pt-BR":
+        return `Não foi possível ler a solicitação de pull ${change} da própria tarefa`;
+      case "ru":
+        return `Не удалось прочитать её собственный пул-реквест ${change}`;
+      case "vi":
+        return `Không thể đọc pull request ${change} của chính tác vụ`;
+      case "zh-Hans":
+        return `无法读取它自己的拉取请求 ${change}`;
+      case "zh-Hant":
+        return `無法讀取它自己的 pull request ${change}`;
+      case "en-XA":
+        return `[Îţš öŵñ þûļļ ŕéǫûéšţ ${change} çöûļð ñöţ ƀé ŕéáð ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its own pull request ‬${change}‮ could not be read‬`;
+    }
+    return `Its own pull request ${change} could not be read`;
+  }
+  function recordDeliveredOwnPullWasOpen(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `كان طلب السحب الخاص بها ${change} مفتوحًا`;
+      case "cs":
+        return `Jeho vlastní pull request ${change} byl otevřený`;
+      case "de":
+        return `Ihr eigener Pull Request ${change} war offen`;
+      case "es":
+        return `Su propia solicitud de incorporación de cambios ${change} estaba abierta`;
+      case "fr":
+        return `Sa propre demande de tirage ${change} était ouverte`;
+      case "ja":
+        return `このタスク自身のプルリクエスト ${change} は開いていました`;
+      case "ko":
+        return `이 작업 자체의 끌어오기 요청 ${change}은(는) 열려 있었어요`;
+      case "pl":
+        return `Jego własny pull request ${change} był otwarty`;
+      case "pt-BR":
+        return `A solicitação de pull ${change} da própria tarefa estava aberta`;
+      case "ru":
+        return `Её собственный пул-реквест ${change} был открыт`;
+      case "vi":
+        return `Pull request ${change} của chính tác vụ khi đó đang mở`;
+      case "zh-Hans":
+        return `它自己的拉取请求 ${change} 当时处于打开状态`;
+      case "zh-Hant":
+        return `它自己的 pull request ${change} 當時是開啟的`;
+      case "en-XA":
+        return `[Îţš öŵñ þûļļ ŕéǫûéšţ ${change} ŵáš öþéñ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its own pull request ‬${change}‮ was open‬`;
+    }
+    return `Its own pull request ${change} was open`;
+  }
+  function recordDeliveredPartsPlanned(input2) {
+    formatNumber(input2.count);
+    const keys = input2.keys;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `تبقى الأجزاء المفتوحة ${keys} مخططًا لها`;
+          case "one":
+            return `يبقى الجزء المفتوح ${keys} مخططًا له`;
+          case "two":
+            return `يبقى الجزآن المفتوحان ${keys} مخططًا لهما`;
+          case "few":
+            return `تبقى الأجزاء المفتوحة ${keys} مخططًا لها`;
+          case "many":
+            return `تبقى الأجزاء المفتوحة ${keys} مخططًا لها`;
+          default:
+            return `تبقى الأجزاء المفتوحة ${keys} مخططًا لها`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Otevřená část ${keys} zůstává naplánovaná`;
+          case "few":
+            return `Otevřené části ${keys} zůstávají naplánované`;
+          case "many":
+            return `Otevřené části ${keys} zůstávají naplánované`;
+          default:
+            return `Otevřené části ${keys} zůstávají naplánované`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Offener Teil ${keys} bleibt geplant`;
+          default:
+            return `Offene Teile ${keys} bleiben geplant`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `La parte abierta ${keys} sigue planificada`;
+          case "many":
+            return `Las partes abiertas ${keys} siguen planificadas`;
+          default:
+            return `Las partes abiertas ${keys} siguen planificadas`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `La partie ouverte ${keys} reste planifiée`;
+          case "many":
+            return `Les parties ouvertes ${keys} restent planifiées`;
+          default:
+            return `Les parties ouvertes ${keys} restent planifiées`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `未完了のパート ${keys} は計画されたまま残ります`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `열린 부분 ${keys}은(는) 계획된 상태로 남아요`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Otwarta część ${keys} pozostaje zaplanowana`;
+          case "few":
+            return `Otwarte części ${keys} pozostają zaplanowane`;
+          case "many":
+            return `Otwarte części ${keys} pozostają zaplanowane`;
+          default:
+            return `Otwarte części ${keys} pozostają zaplanowane`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `A parte aberta ${keys} continua planejada`;
+          case "many":
+            return `As partes abertas ${keys} continuam planejadas`;
+          default:
+            return `As partes abertas ${keys} continuam planejadas`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Открытая часть ${keys} остаётся запланированной`;
+          case "few":
+            return `Открытые части ${keys} остаются запланированными`;
+          case "many":
+            return `Открытые части ${keys} остаются запланированными`;
+          default:
+            return `Открытые части ${keys} остаются запланированными`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Phần đang mở ${keys} vẫn được giữ trong kế hoạch`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `未完成的部分 ${keys} 保持已计划状态`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `未完成的部分 ${keys} 仍維持計畫中`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Öþéñ þáŕţ ${keys} šţáýš þļáññéð ~~~~~~~~]`;
+          default:
+            return `[Öþéñ þáŕţš ${keys} šţáý þļáññéð ~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Open part ‬${keys}‮ stays planned‬`;
+          default:
+            return `‮Open parts ‬${keys}‮ stay planned‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Open part ${keys} stays planned`;
+      default:
+        return `Open parts ${keys} stay planned`;
+    }
+  }
+  function recordDeliveredPullClosed(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلب السحب ${change} مغلق ولم يُدمج`;
+      case "cs":
+        return `Pull request ${change} je zavřený, nesloučený`;
+      case "de":
+        return `Pull Request ${change} ist geschlossen, nicht zusammengeführt`;
+      case "es":
+        return `La solicitud de incorporación de cambios ${change} está cerrada, sin fusionar`;
+      case "fr":
+        return `La demande de tirage ${change} est fermée, non fusionnée`;
+      case "ja":
+        return `プルリクエスト ${change} は閉じられ、マージされていません`;
+      case "ko":
+        return `끌어오기 요청 ${change}은(는) 닫혔고 병합되지 않았어요`;
+      case "pl":
+        return `Pull request ${change} jest zamknięty, niescalony`;
+      case "pt-BR":
+        return `A solicitação de pull ${change} está fechada, não mesclada`;
+      case "ru":
+        return `Пул-реквест ${change} закрыт, не слит`;
+      case "vi":
+        return `Pull request ${change} đã đóng, chưa gộp`;
+      case "zh-Hans":
+        return `拉取请求 ${change} 已关闭，未合并`;
+      case "zh-Hant":
+        return `Pull request ${change} 已關閉，未合併`;
+      case "en-XA":
+        return `[Þûļļ ŕéǫûéšţ ${change} îš çļöšéð, ñöţ ɱéŕĝéð ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pull request ‬${change}‮ is closed, not merged‬`;
+    }
+    return `Pull request ${change} is closed, not merged`;
+  }
+  function recordDeliveredPullMerged(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `دُمج طلب السحب ${change}`;
+      case "cs":
+        return `Pull request ${change} je sloučený`;
+      case "de":
+        return `Pull Request ${change} ist zusammengeführt`;
+      case "es":
+        return `La solicitud de incorporación de cambios ${change} se fusionó`;
+      case "fr":
+        return `La demande de tirage ${change} est fusionnée`;
+      case "ja":
+        return `プルリクエスト ${change} はマージ済みです`;
+      case "ko":
+        return `끌어오기 요청 ${change}이(가) 병합됐어요`;
+      case "pl":
+        return `Pull request ${change} jest scalony`;
+      case "pt-BR":
+        return `A solicitação de pull ${change} foi mesclada`;
+      case "ru":
+        return `Пул-реквест ${change} слит`;
+      case "vi":
+        return `Pull request ${change} đã được gộp`;
+      case "zh-Hans":
+        return `拉取请求 ${change} 已合并`;
+      case "zh-Hant":
+        return `Pull request ${change} 已合併`;
+      case "en-XA":
+        return `[Þûļļ ŕéǫûéšţ ${change} ɱéŕĝéð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pull request ‬${change}‮ merged‬`;
+    }
+    return `Pull request ${change} merged`;
+  }
+  function recordDeliveredPullOpen(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `طلب السحب ${change} مفتوح ولم يُدمج`;
+      case "cs":
+        return `Pull request ${change} je otevřený, nesloučený`;
+      case "de":
+        return `Pull Request ${change} ist offen, nicht zusammengeführt`;
+      case "es":
+        return `La solicitud de incorporación de cambios ${change} está abierta, sin fusionar`;
+      case "fr":
+        return `La demande de tirage ${change} est ouverte, non fusionnée`;
+      case "ja":
+        return `プルリクエスト ${change} は開いていて、マージされていません`;
+      case "ko":
+        return `끌어오기 요청 ${change}은(는) 열려 있고 병합되지 않았어요`;
+      case "pl":
+        return `Pull request ${change} jest otwarty, niescalony`;
+      case "pt-BR":
+        return `A solicitação de pull ${change} está aberta, não mesclada`;
+      case "ru":
+        return `Пул-реквест ${change} открыт, не слит`;
+      case "vi":
+        return `Pull request ${change} đang mở, chưa gộp`;
+      case "zh-Hans":
+        return `拉取请求 ${change} 处于打开状态，未合并`;
+      case "zh-Hant":
+        return `Pull request ${change} 是開啟的，未合併`;
+      case "en-XA":
+        return `[Þûļļ ŕéǫûéšţ ${change} îš öþéñ, ñöţ ɱéŕĝéð ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pull request ‬${change}‮ is open, not merged‬`;
+    }
+    return `Pull request ${change} is open, not merged`;
+  }
+  function recordDeliveredPullUnread(input2) {
+    const change = input2.change;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة طلب السحب ${change}`;
+      case "cs":
+        return `Pull request ${change} se nepodařilo přečíst`;
+      case "de":
+        return `Pull Request ${change} konnte nicht gelesen werden`;
+      case "es":
+        return `No se pudo leer la solicitud de incorporación de cambios ${change}`;
+      case "fr":
+        return `La demande de tirage ${change} n’a pas pu être lue`;
+      case "ja":
+        return `プルリクエスト ${change} を読み取れませんでした`;
+      case "ko":
+        return `끌어오기 요청 ${change}을(를) 읽을 수 없었어요`;
+      case "pl":
+        return `Nie udało się odczytać pull requesta ${change}`;
+      case "pt-BR":
+        return `Não foi possível ler a solicitação de pull ${change}`;
+      case "ru":
+        return `Не удалось прочитать пул-реквест ${change}`;
+      case "vi":
+        return `Không thể đọc pull request ${change}`;
+      case "zh-Hans":
+        return `无法读取拉取请求 ${change}`;
+      case "zh-Hant":
+        return `無法讀取 pull request ${change}`;
+      case "en-XA":
+        return `[Þûļļ ŕéǫûéšţ ${change} çöûļð ñöţ ƀé ŕéáð ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pull request ‬${change}‮ could not be read‬`;
+    }
+    return `Pull request ${change} could not be read`;
+  }
+  function recordDeliveredRelease(input2) {
+    const evidence = input2.evidence;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الإصدار الذي ذكره نائب القبطان: ${evidence}`;
+      case "cs":
+        return `Vydání, které uvedl první důstojník: ${evidence}`;
+      case "de":
+        return `Vom ersten Offizier genannte Veröffentlichung: ${evidence}`;
+      case "es":
+        return `Publicación indicada por el primer oficial: ${evidence}`;
+      case "fr":
+        return `Publication indiquée par le second : ${evidence}`;
+      case "ja":
+        return `一等航海士が挙げたリリース：${evidence}`;
+      case "ko":
+        return `일등항해사가 밝힌 릴리스: ${evidence}`;
+      case "pl":
+        return `Wydanie wskazane przez pierwszego oficera: ${evidence}`;
+      case "pt-BR":
+        return `Publicação indicada pelo imediato: ${evidence}`;
+      case "ru":
+        return `Релиз, названный старпомом: ${evidence}`;
+      case "vi":
+        return `Bản phát hành do thuyền phó nêu: ${evidence}`;
+      case "zh-Hans":
+        return `大副指明的发布：${evidence}`;
+      case "zh-Hant":
+        return `大副指明的發布：${evidence}`;
+      case "en-XA":
+        return `[Ŕéļéášé ñáɱéð ƀý ţĥé ƒîŕšţ ɱáţé: ${evidence} ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Release named by the first mate: ‬${evidence}`;
+    }
+    return `Release named by the first mate: ${evidence}`;
+  }
+  function recordDeliveredResult(input2) {
+    const evidence = input2.evidence;
+    switch (currentLanguage()) {
+      case "ar":
+        return `النتيجة التي ذكرها نائب القبطان: ${evidence}`;
+      case "cs":
+        return `Výsledek, který uvedl první důstojník: ${evidence}`;
+      case "de":
+        return `Vom ersten Offizier genanntes Ergebnis: ${evidence}`;
+      case "es":
+        return `Resultado indicado por el primer oficial: ${evidence}`;
+      case "fr":
+        return `Résultat indiqué par le second : ${evidence}`;
+      case "ja":
+        return `一等航海士が挙げた結果：${evidence}`;
+      case "ko":
+        return `일등항해사가 밝힌 결과: ${evidence}`;
+      case "pl":
+        return `Wynik wskazany przez pierwszego oficera: ${evidence}`;
+      case "pt-BR":
+        return `Resultado indicado pelo imediato: ${evidence}`;
+      case "ru":
+        return `Результат, названный старпомом: ${evidence}`;
+      case "vi":
+        return `Kết quả do thuyền phó nêu: ${evidence}`;
+      case "zh-Hans":
+        return `大副指明的结果：${evidence}`;
+      case "zh-Hant":
+        return `大副指明的結果：${evidence}`;
+      case "en-XA":
+        return `[Ŕéšûļţ ñáɱéð ƀý ţĥé ƒîŕšţ ɱáţé: ${evidence} ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Result named by the first mate: ‬${evidence}`;
+    }
+    return `Result named by the first mate: ${evidence}`;
+  }
   function recordDeliveryBatched() {
     switch (currentLanguage()) {
       case "ar":
@@ -318534,6 +319611,28 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordCrewmateOnModel,
     recordCrewmateReplied,
     recordCrewmateRepliedUntitled,
+    recordDeliveredAnswerCarriesOn,
+    recordDeliveredAnswerNone,
+    recordDeliveredAnswerReported,
+    recordDeliveredCommitNotFound,
+    recordDeliveredCommitNotOnMain,
+    recordDeliveredCommitOnMain,
+    recordDeliveredCopyClean,
+    recordDeliveredCopyCommits,
+    recordDeliveredCopyCommitsEdits,
+    recordDeliveredCopyEdits,
+    recordDeliveredCopyUnread,
+    recordDeliveredOwnPullMerged,
+    recordDeliveredOwnPullOpen,
+    recordDeliveredOwnPullUnread,
+    recordDeliveredOwnPullWasOpen,
+    recordDeliveredPartsPlanned,
+    recordDeliveredPullClosed,
+    recordDeliveredPullMerged,
+    recordDeliveredPullOpen,
+    recordDeliveredPullUnread,
+    recordDeliveredRelease,
+    recordDeliveredResult,
     recordDeliveryBatched,
     recordDeliveryLocalMerge,
     recordDeliveryPullRequest,
@@ -326560,6 +327659,28 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordCrewmateOnModel": ["crewmate", "model"],
     "recordCrewmateReplied": ["title", "words"],
     "recordCrewmateRepliedUntitled": ["words"],
+    "recordDeliveredAnswerCarriesOn": ["key", "title"],
+    "recordDeliveredAnswerNone": [],
+    "recordDeliveredAnswerReported": [],
+    "recordDeliveredCommitNotFound": ["commit"],
+    "recordDeliveredCommitNotOnMain": ["commit"],
+    "recordDeliveredCommitOnMain": ["commit"],
+    "recordDeliveredCopyClean": [],
+    "recordDeliveredCopyCommits": ["count"],
+    "recordDeliveredCopyCommitsEdits": ["count"],
+    "recordDeliveredCopyEdits": [],
+    "recordDeliveredCopyUnread": [],
+    "recordDeliveredOwnPullMerged": ["change"],
+    "recordDeliveredOwnPullOpen": ["change"],
+    "recordDeliveredOwnPullUnread": ["change"],
+    "recordDeliveredOwnPullWasOpen": ["change"],
+    "recordDeliveredPartsPlanned": ["count", "keys"],
+    "recordDeliveredPullClosed": ["change"],
+    "recordDeliveredPullMerged": ["change"],
+    "recordDeliveredPullOpen": ["change"],
+    "recordDeliveredPullUnread": ["change"],
+    "recordDeliveredRelease": ["evidence"],
+    "recordDeliveredResult": ["evidence"],
     "recordDeliveryBatched": [],
     "recordDeliveryLocalMerge": [],
     "recordDeliveryPullRequest": [],
@@ -348006,7 +349127,8 @@ ${FRAME_KEYBOARD_SCRIPT}
   const CREW_STOP_OWNERS = ["task", "firstmate", "outside", "captain"];
   const recordDeliveryFactSchema = object({
     basis: _enum(["checked", "stated", "unread"]),
-    text: string().min(1)
+    text: string().min(1),
+    said: saidSchema.optional()
   });
   const WRITE_SLOT = "{write}";
   const HOLDS = {
