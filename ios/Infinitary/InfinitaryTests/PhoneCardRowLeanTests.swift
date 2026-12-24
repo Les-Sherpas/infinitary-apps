@@ -85,7 +85,8 @@ import XCTest
 /// Where the card sits, upright, in the window.
 @MainActor private final class PhoneLeanProbeCard { var frame = CGRect.zero }
 
-private struct PhoneWindowPicture {
+/// What a window draws, read by its pixels.
+struct PhoneWindowPicture {
     let image: UIImage
     let scale: CGFloat
     private let pixels: [UInt8]
@@ -116,7 +117,7 @@ private struct PhoneWindowPicture {
     }
 }
 
-private extension UIWindow {
+extension UIWindow {
     func picture() -> PhoneWindowPicture {
         let format = UIGraphicsImageRendererFormat(for: traitCollection)
         let image = UIGraphicsImageRenderer(bounds: bounds, format: format).image { _ in
