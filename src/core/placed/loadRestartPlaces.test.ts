@@ -152,6 +152,7 @@ it("survives further restarts and goes a day after the app last opened", async (
       taskId: "A",
       demand: a,
       joined: f.joined,
+      recorded: f.clock.wall,
       windowUsedMs: expect.any(Number),
       until: expect.any(Number),
     },
