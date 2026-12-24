@@ -382,11 +382,14 @@ const shared: ViteUserConfig = {
   },
 };
 
+const withShared = (projects: ViteUserConfig[]) =>
+  projects.map((project) => mergeConfig(shared, project));
+
 export default defineConfig({
   ...shared,
   test: {
     ...shared.test,
-    projects: [
+    projects: withShared([
       {
         test: {
           name: "pure",
@@ -543,7 +546,7 @@ export default defineConfig({
           sequence: { groupOrder: 2 },
         },
       },
-    ].map((project: ViteUserConfig) => mergeConfig(shared, project)),
+    ]),
     // A run that names a file also writes each test file's time there, as the
     // record scripts/shard-timings.ts balances the unit groups by. Naming
     // reporters drops the GitHub one Vitest adds on its own inside GitHub
