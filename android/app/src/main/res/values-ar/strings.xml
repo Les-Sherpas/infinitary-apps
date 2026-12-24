@@ -5648,6 +5648,9 @@
         <item quantity="many">%1$s مهمةً في %2$s تُنفَّذ الآن محليًا، دون طلب سحب.</item>
         <item quantity="other">%1$s مهمة في %2$s تُنفَّذ الآن محليًا، دون طلب سحب.</item>
     </plurals>
+    <string name="projectsFolderHoldsSignIns">يحوي %1$s عمليات تسجيل الدخول أو المفاتيح الخاصة بالتطبيق، وهي لا تُنسخ أبدًا: سمِّ مجلدًا لا يحويها.</string>
+    <string name="projectsFolderIsFile">‏%1$s ملف وليس مجلدًا: سمِّ مجلد المشروع.</string>
+    <string name="projectsFolderNotBundled">تعذّر تجميع %1$s: %2$s.</string>
     <string name="projectsForgeAccountUpdate">يجب تحديث %1$s قبل أن يتمكن من العمل على مشروع يستخدم أحد عدة حسابات على مستضيف الشيفرة الخاص به.</string>
     <string name="projectsHost">مستضيف المشروع</string>
     <string name="projectsMoveAfterNew">مشروع مستقل (%1$s)</string>
@@ -5770,6 +5773,9 @@
     <string name="projectsSetupDeliveryDirectPr">طلبات السحب</string>
     <string name="projectsSetupDeliveryLocalOnly">دمج محلي</string>
     <string name="projectsSetupDeliveryQueuePr">طلبات سحب مجمّعة</string>
+    <string name="projectsSetupFolderElsewhere">تنسخ إضافتُه المجلد من %1$s إلى مجلد مشاريعك: كل فرع وكل وسم، والملفات التي تغيّرت منذ آخر إيداع. الملفات التي يتجاهلها git، مثل .env، تبقى هناك. يبقى المجلد على %1$s كما هو ولا يصله شيء من عمل الطاقم.</string>
+    <string name="projectsSetupFolderElsewherePlain">تنسخ إضافتُه المجلد من %1$s إلى مجلد مشاريعك، وتصبح ملفاته أول إيداع في النسخة. لا يبقى هناك إلا الملفات التي يسمّيها ملف ‎.gitignore‎ الخاص به. يبقى المجلد على %1$s كما هو ولا يصله شيء من عمل الطاقم.</string>
+    <string name="projectsSetupFolderOrigin">إن origin الخاص به، %1$s، مجلد على %2$s، لذا تحتفظ به النسخة باسم المستودع البعيد %3$s وتبدأ بوضع دمج محلي.</string>
     <string name="projectsSetupLeftFolder">مجلده لا يزال في مجلد مشاريعك، لذا تربط إضافتُه ذلك المجلد بدل استنساخ المشروع مرة أخرى.</string>
     <plurals name="projectsSetupPanels">
         <item quantity="zero">تجلب ملفاته %1$s لوحة تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، اللوحات.</item>
@@ -7116,6 +7122,7 @@
     <string name="settingsAddProjectAdd">إضافة</string>
     <string name="settingsAddProjectAddFolder">إضافة مجلد</string>
     <string name="settingsAddProjectAdded">أُضيف %1$s.</string>
+    <string name="settingsAddProjectAddedCopy">تمت إضافة %2$s: نُسخ مجلده على %1$s إلى مجلد مشاريعك، ويبقى المجلد هناك كما هو.</string>
     <string name="settingsAddProjectAddedGit">أُضيف %1$s. بدأ git في هذا المجلد بإيداع أول فارغ.</string>
     <string name="settingsAddProjectAddedLeftFolder">أُضيف %1$s. كان مجلده لا يزال في مجلد مشاريعك، لذا رُبط ذلك المجلد بدل استنساخ المشروع من جديد.</string>
     <string name="settingsAddProjectAddedMark">مضاف</string>
@@ -7125,6 +7132,7 @@
     <string name="settingsAddProjectClose">إغلاق</string>
     <string name="settingsAddProjectFind">البحث عن مستودع</string>
     <string name="settingsAddProjectFirstmate">ترحيل إعداد kunchenguid/firstmate</string>
+    <string name="settingsAddProjectFolderCopied">تنسخ إضافتُه المجلد إلى مجلد مشاريعك مع كل فرع ووسم وكل تغيير لم يُودَع بعد. الملفات التي يتجاهلها git تبقى على %1$s، ويبقى المجلد هناك كما هو.</string>
     <string name="settingsAddProjectFolderHere">مجلد على هذا الحاسوب</string>
     <string name="settingsAddProjectFolderOn">مجلد على %1$s</string>
     <string name="settingsAddProjectFolderPathOn">مسار المجلد على %1$s</string>

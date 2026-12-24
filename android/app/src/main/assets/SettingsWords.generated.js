@@ -29449,6 +29449,7 @@ ${events}` : prompt;
   const repoSetupKindSchema = _enum(["clone", "init", "adopt"]);
   const projectKeyChoiceSchema = string().trim().min(1).max(16);
   const projectJoinSchema = string().trim().min(1).max(16);
+  const folderComputerSchema = string().trim().min(1).max(64);
   discriminatedUnion("kind", [
     strictObject({
       kind: literal("clone"),
@@ -29478,7 +29479,14 @@ ${events}` : prompt;
       key: projectKeyChoiceSchema.optional(),
       project: projectJoinSchema.optional(),
       /** The account the person chose under Account, used only when several could serve the project. */
-      accountChoice: string().min(1).max(100).optional()
+      accountChoice: string().min(1).max(100).optional(),
+      /**
+       * The device id of the computer that runs work the folder is on: the
+       * home copies it into the projects folder and the folder there stays as
+       * it is (docs/fleet.md, "A folder on another computer"). Absent, the
+       * folder is on the home and is added where it is.
+       */
+      computer: folderComputerSchema.optional()
     })
   ]);
   const repoKindSchema = _enum(["project", "personal"]);
@@ -29701,7 +29709,9 @@ ${events}` : prompt;
      * is instead of cloning a second copy (docs/fleet.md, "Adding a removed
      * project back").
      */
-    leftFolder: string().optional()
+    leftFolder: string().optional(),
+    /** The computer and folder a folder on another computer was copied from; the copy is `repo.path`. */
+    copiedFrom: object({ computer: string(), folder: string() }).optional()
   });
   discriminatedUnion("kind", [
     object({ kind: literal("card"), cardId: string().min(1) }),

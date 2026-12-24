@@ -4325,6 +4325,9 @@
 "projectSummaryRepositories" = "Dépôts";
 "projectsAddressDiffers" = "L’app a trouvé dans le dossier de ce projet une adresse différente de celle qu’elle a enregistrée.";
 "projectsAddressKept" = "Tant que vous n’appliquez pas la modification, le projet garde son adresse enregistrée.";
+"projectsFolderHoldsSignIns" = "%1$@ contient les connexions ou les clés propres à l’app, qui ne sont jamais copiées : indique un dossier qui n’en contient pas.";
+"projectsFolderIsFile" = "%1$@ est un fichier, pas un dossier : indique le dossier du projet.";
+"projectsFolderNotBundled" = "%1$@ n’a pas pu être empaqueté : %2$@.";
 "projectsForgeAccountUpdate" = "%1$@ doit être mis à jour avant de pouvoir travailler sur un projet qui utilise l’un de plusieurs comptes sur son hébergeur de code.";
 "projectsHost" = "l’hébergeur du projet";
 "projectsMoveAfterNew" = "Un projet à part (%1$@)";
@@ -4359,6 +4362,9 @@
 "projectsSetupDeliveryDirectPr" = "Demandes de tirage";
 "projectsSetupDeliveryLocalOnly" = "Fusion locale";
 "projectsSetupDeliveryQueuePr" = "Demandes de tirage groupées";
+"projectsSetupFolderElsewhere" = "L’ajouter copie le dossier de %1$@ dans votre dossier de projets : chaque branche et chaque tag, et les fichiers modifiés depuis le dernier commit. Les fichiers que git ignore, comme .env, restent là-bas. Le dossier sur %1$@ reste tel quel et ne reçoit rien du travail de l’équipage.";
+"projectsSetupFolderElsewherePlain" = "L’ajouter copie le dossier de %1$@ dans votre dossier de projets, ses fichiers formant le premier commit de la copie. Seuls les fichiers que nomme son .gitignore restent là-bas. Le dossier sur %1$@ reste tel quel et ne reçoit rien du travail de l’équipage.";
+"projectsSetupFolderOrigin" = "Son origin, %1$@, est un dossier sur %2$@ : la copie le garde donc comme dépôt distant %3$@ et commence en Fusion locale.";
 "projectsSetupLeftFolder" = "Son dossier est encore dans votre dossier de projets, donc l’ajouter lie ce dossier au lieu de cloner le projet une deuxième fois.";
 "projectsSetupWorkLead" = "« Démarrer » ajoute %1$@ à vos projets et un équipier commence le travail. Rien ne change tant que vous n’avez pas cliqué sur « Démarrer ».";
 "projectsSetupWorkLeadInto" = "« Démarrer » ajoute le dépôt %2$@ à %3$@ (clé %1$@) et un équipier commence le travail. Rien ne change tant que vous n’avez pas cliqué sur « Démarrer ».";
@@ -5329,6 +5335,7 @@
 "settingsAddProjectAdd" = "Ajouter";
 "settingsAddProjectAddFolder" = "Ajouter le dossier";
 "settingsAddProjectAdded" = "%1$@ ajouté.";
+"settingsAddProjectAddedCopy" = "%2$@ ajouté : son dossier sur %1$@ est copié dans votre dossier de projets, et le dossier là-bas reste tel quel.";
 "settingsAddProjectAddedGit" = "%1$@ ajouté. Git initialisé dans ce dossier avec un premier commit vide.";
 "settingsAddProjectAddedLeftFolder" = "%1$@ ajouté. Son dossier était encore dans votre dossier de projets, donc ce dossier est lié au lieu de cloner à nouveau le projet.";
 "settingsAddProjectAddedMark" = "ajouté";
@@ -5338,6 +5345,7 @@
 "settingsAddProjectClose" = "Fermer";
 "settingsAddProjectFind" = "Trouver un dépôt";
 "settingsAddProjectFirstmate" = "Migrer une configuration kunchenguid/firstmate";
+"settingsAddProjectFolderCopied" = "L’ajouter copie le dossier dans votre dossier de projets avec chaque branche, chaque tag et chaque modification pas encore commitée. Les fichiers que git ignore restent sur %1$@, et le dossier là-bas reste tel quel.";
 "settingsAddProjectFolderHere" = "Dossier sur cet ordinateur";
 "settingsAddProjectFolderOn" = "Dossier sur %1$@";
 "settingsAddProjectFolderPathOn" = "Le chemin du dossier sur %1$@";

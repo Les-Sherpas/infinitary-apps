@@ -4325,6 +4325,9 @@
 "projectSummaryRepositories" = "Repozitáře";
 "projectsAddressDiffers" = "Aplikace našla ve složce tohoto projektu jinou adresu, než jakou má uloženou.";
 "projectsAddressKept" = "Dokud změnu nepoužijete, projekt si ponechá uloženou adresu.";
+"projectsFolderHoldsSignIns" = "%1$@ obsahuje vlastní přihlášení nebo klíče aplikace, které se nikdy nekopírují: zadejte složku, která je neobsahuje.";
+"projectsFolderIsFile" = "%1$@ je soubor, ne složka: zadejte složku projektu.";
+"projectsFolderNotBundled" = "%1$@ se nepodařilo zabalit: %2$@.";
 "projectsForgeAccountUpdate" = "Počítač %1$@ je třeba aktualizovat, než bude moct pracovat na projektu, který u svého hostitele používá jeden z několika účtů.";
 "projectsHost" = "hostitel projektu";
 "projectsMoveAfterNew" = "Samostatný projekt (%1$@)";
@@ -4359,6 +4362,9 @@
 "projectsSetupDeliveryDirectPr" = "Pull requesty";
 "projectsSetupDeliveryLocalOnly" = "Lokální sloučení";
 "projectsSetupDeliveryQueuePr" = "Hromadné pull requesty";
+"projectsSetupFolderElsewhere" = "Přidáním se složka z počítače %1$@ zkopíruje do vaší složky projektů: každá větev a každý tag a soubory změněné od posledního commitu. Soubory, které git ignoruje, například .env, zůstanou tam. Složka na počítači %1$@ zůstane tak, jak je, a nedostane nic z práce posádky.";
+"projectsSetupFolderElsewherePlain" = "Přidáním se složka z počítače %1$@ zkopíruje do vaší složky projektů a její soubory se stanou prvním commitem kopie. Tam zůstanou jen soubory uvedené v jejím .gitignore. Složka na počítači %1$@ zůstane tak, jak je, a nedostane nic z práce posádky.";
+"projectsSetupFolderOrigin" = "Jeho origin, %1$@, je složka na počítači %2$@, takže si ho kopie ponechá jako vzdálený repozitář %3$@ a začne s Lokálním sloučením.";
 "projectsSetupLeftFolder" = "Jeho složka je stále ve vaší složce projektů, takže se při přidání tato složka propojí, místo aby se klonovala druhá kopie.";
 "projectsSetupWorkLead" = "„Spustit“ přidá %1$@ mezi vaše projekty a člen posádky začne pracovat. Nic se nezmění, dokud nekliknete na „Spustit“.";
 "projectsSetupWorkLeadInto" = "„Spustit“ přidá repozitář %2$@ do projektu %3$@ (zkratka %1$@) a člen posádky začne pracovat. Nic se nezmění, dokud nekliknete na „Spustit“.";
@@ -5329,6 +5335,7 @@
 "settingsAddProjectAdd" = "Přidat";
 "settingsAddProjectAddFolder" = "Přidat složku";
 "settingsAddProjectAdded" = "Přidáno: %1$@.";
+"settingsAddProjectAddedCopy" = "Přidáno: %2$@. Jeho složka z počítače %1$@ je zkopírovaná do vaší složky projektů a složka tam zůstane tak, jak je.";
 "settingsAddProjectAddedGit" = "Přidáno: %1$@. V této složce byl založen git s prázdným prvním commitem.";
 "settingsAddProjectAddedLeftFolder" = "Přidáno: %1$@. Jeho složka byla stále ve vaší složce projektů, takže se tato složka propojila, místo aby se znovu klonovala.";
 "settingsAddProjectAddedMark" = "přidáno";
@@ -5338,6 +5345,7 @@
 "settingsAddProjectClose" = "Zavřít";
 "settingsAddProjectFind" = "Najít repozitář";
 "settingsAddProjectFirstmate" = "Převést nastavení kunchenguid/firstmate";
+"settingsAddProjectFolderCopied" = "Přidáním se složka zkopíruje do vaší složky projektů s každou větví, každým tagem a každou změnou, která ještě nemá commit. Soubory, které git ignoruje, zůstanou na počítači %1$@ a složka tam zůstane tak, jak je.";
 "settingsAddProjectFolderHere" = "Složka na tomto počítači";
 "settingsAddProjectFolderOn" = "Složka na počítači %1$@";
 "settingsAddProjectFolderPathOn" = "Cesta ke složce na počítači %1$@";

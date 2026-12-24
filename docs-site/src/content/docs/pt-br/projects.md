@@ -3,7 +3,7 @@ source:
   start:
     "ffd055e0083c7e6c"
   "#add-a-project":
-    "c5bba8ab6df7d818"
+    "169b0c82936a5163"
   "#your-github-gitlab-or-bitbucket-sign-in":
     "bb876d3cdfb6c2ce"
   "#several-accounts-on-one-host":
@@ -53,6 +53,9 @@ A linha **Adicionar projeto** tem quatro botões:
 1. **Pasta neste computador** adiciona uma pasta que você já tem no computador onde seu imediato mora.
    Em um computador que controla seu imediato, ela nomeia esse computador, como **Pasta em Mac mini**, e recebe o caminho da pasta lá.
    Se a pasta ainda não usa git, o Infinitary inicia o git nela com um primeiro commit vazio.
+   Para cada outro computador que roda trabalho para seu imediato, a linha também tem um botão como **Pasta em Studio Mac**: digite o caminho da pasta lá, e o Infinitary copia a pasta para sua pasta de projetos com cada branch, cada tag e cada mudança ainda sem commit.
+   Arquivos que o git ignora, como `.env`, ficam para trás, e a pasta naquele computador fica como está e não recebe nada do trabalho da sua tripulação; numa janela naquele computador, **Pasta neste computador** faz a mesma cópia pelo seletor de pastas dele.
+   Numa pasta que não usa git, os arquivos dela chegam como o primeiro commit da cópia, e só ficam para trás os arquivos que o `.gitignore` dela nomeia.
 2. **Repositório do GitHub**, **Repositório do GitLab** ou **Repositório do Bitbucket** clona um projeto de onde ele fica.
    Escolha-o em **Seus repositórios do GitHub**, use **Buscar um repositório** para procurar ou cole o link dele.
    Com muitos repositórios, alguns podem não ter sido verificados, e a lista avisa; cole um link para adicionar um que esteja faltando.

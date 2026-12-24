@@ -4325,6 +4325,9 @@
 "projectSummaryRepositories" = "Repositorios";
 "projectsAddressDiffers" = "La app encontró en la carpeta de este proyecto una dirección distinta de la que guardó.";
 "projectsAddressKept" = "Hasta que apliques el cambio, el proyecto conserva su dirección guardada.";
+"projectsFolderHoldsSignIns" = "%1$@ contiene inicios de sesión o claves propios de la app, que nunca se copian: indica una carpeta que no los contenga.";
+"projectsFolderIsFile" = "%1$@ es un archivo, no una carpeta: indica la carpeta del proyecto.";
+"projectsFolderNotBundled" = "No se pudo empaquetar %1$@: %2$@.";
 "projectsForgeAccountUpdate" = "%1$@ debe actualizarse antes de poder trabajar en un proyecto que usa una de varias cuentas en el sitio que aloja su código.";
 "projectsHost" = "el sitio que aloja el proyecto";
 "projectsMoveAfterNew" = "Un proyecto propio (%1$@)";
@@ -4359,6 +4362,9 @@
 "projectsSetupDeliveryDirectPr" = "Solicitudes de incorporación de cambios";
 "projectsSetupDeliveryLocalOnly" = "Fusión local";
 "projectsSetupDeliveryQueuePr" = "Solicitudes de incorporación de cambios por lotes";
+"projectsSetupFolderElsewhere" = "Al agregarlo se copia la carpeta de %1$@ a tu carpeta de proyectos: cada rama y cada tag, y los archivos cambiados desde la última confirmación. Los archivos que git ignora, como .env, se quedan allí. La carpeta en %1$@ se queda como está y no recibe nada del trabajo de la tripulación.";
+"projectsSetupFolderElsewherePlain" = "Al agregarlo se copia la carpeta de %1$@ a tu carpeta de proyectos, con sus archivos como primer commit de la copia. Solo los archivos que nombra su .gitignore se quedan allí. La carpeta en %1$@ queda como está y no recibe nada del trabajo de la tripulación.";
+"projectsSetupFolderOrigin" = "Su origin, %1$@, es una carpeta en %2$@, así que la copia lo conserva como el remoto %3$@ y empieza con Fusión local.";
 "projectsSetupLeftFolder" = "Su carpeta sigue en tu carpeta de proyectos, así que al agregarlo se vincula esa carpeta en lugar de clonar el proyecto otra vez.";
 "projectsSetupWorkLead" = "«Empezar» añade %1$@ a tus proyectos y un tripulante comienza el trabajo. Nada cambia hasta que hagas clic en «Empezar».";
 "projectsSetupWorkLeadInto" = "«Empezar» añade el repositorio %2$@ a %3$@ (clave %1$@) y un tripulante comienza el trabajo. Nada cambia hasta que hagas clic en «Empezar».";
@@ -5329,6 +5335,7 @@
 "settingsAddProjectAdd" = "Agregar";
 "settingsAddProjectAddFolder" = "Agregar carpeta";
 "settingsAddProjectAdded" = "Se agregó %1$@.";
+"settingsAddProjectAddedCopy" = "Se agregó %2$@: su carpeta en %1$@ se copió a tu carpeta de proyectos, y la carpeta de allí se queda como está.";
 "settingsAddProjectAddedGit" = "Se agregó %1$@. Se inició git en esta carpeta con una primera confirmación vacía.";
 "settingsAddProjectAddedLeftFolder" = "Se agregó %1$@. Su carpeta seguía en tu carpeta de proyectos, así que se vinculó esa carpeta en lugar de clonar el proyecto otra vez.";
 "settingsAddProjectAddedMark" = "agregado";
@@ -5338,6 +5345,7 @@
 "settingsAddProjectClose" = "Cerrar";
 "settingsAddProjectFind" = "Buscar un repositorio";
 "settingsAddProjectFirstmate" = "Migrar una configuración de kunchenguid/firstmate";
+"settingsAddProjectFolderCopied" = "Al agregarlo se copia la carpeta a tu carpeta de proyectos con cada rama, cada tag y cada cambio aún sin confirmar. Los archivos que git ignora se quedan en %1$@, y la carpeta de allí se queda como está.";
 "settingsAddProjectFolderHere" = "Carpeta en esta computadora";
 "settingsAddProjectFolderOn" = "Carpeta en %1$@";
 "settingsAddProjectFolderPathOn" = "La ruta de la carpeta en %1$@";

@@ -19,6 +19,7 @@ import { readClaudeWorkSettings, resolvePlacedClaudePolicyFixture } from "./clau
 import { claudeCrewMode } from "./claude/claudePermissionMode";
 import { lateSavedResetCalls, type SavedResets } from "./codex/savedResets";
 import type { Computer, SignInsNow } from "./computers/computers";
+import { FOLDER_BUNDLE_CHANGE, folderComputersOf } from "./computers/folders";
 import { startHomeComputerPort } from "./computers/homeComputerPort";
 import type { CoreServices } from "./coreServices";
 import { CORRECTION_CASES, CORRECTION_QUESTIONS } from "./decisions/correctionConsumer";
@@ -1467,6 +1468,21 @@ export async function createServices(
     homeDevices,
     placedCopies: placed.copies,
     saidPolicies,
+    ownFiles: () => files.own,
+  });
+  // A folder on a computer that runs work, added as a project (docs/fleet.md, "A folder on another computer").
+  const folderComputers = folderComputersOf(computerPort, () => files.computers());
+  repos.bindFolders(folderComputers, (...args) => files.fetchCopy(...args));
+  projectSetups.bindFolders({
+    at: folderComputers,
+    reachable: () =>
+      files
+        .computers()
+        .filter(
+          (computer) =>
+            computer.inReach && computerPort.at(computer.id).supports(FOLDER_BUNDLE_CHANGE),
+        ),
+    homeName,
   });
   if (!options.paused) ticker.start();
   // R2 wakes: the agent through its inbox (origin the `agent` stamp), a crewmate's next turn.

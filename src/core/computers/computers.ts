@@ -34,6 +34,7 @@ import { REMOTE_TIMEOUT_MS } from "../workspace/git";
 import type { WorkspacePaths, WorkspaceService } from "../workspace/workspaceService";
 import type { ComputerCopiesSide } from "./copies";
 import { type DeviceComputerOptions, deviceComputer } from "./deviceComputer";
+import type { ComputerFoldersSide } from "./folders";
 import { type HomeComputerOptions, homeComputer } from "./homeComputer";
 import { type HomeCopiesWorkspace, homeCopies, recordedCopy } from "./homeCopies";
 
@@ -239,6 +240,12 @@ export type Computer = {
   policy: () => ManagedPolicy | null;
   /** Its working copies, retired by one rule on every computer (`./copies.ts`). */
   readonly copies: ComputerCopiesSide;
+  /**
+   * Its folders, read and bundled for adding one as a project from there
+   * (`./folders.ts`); a computer that runs work answers only while it lists
+   * `folder-bundle`.
+   */
+  readonly folders: ComputerFoldersSide;
 };
 
 export class ComputerPort {

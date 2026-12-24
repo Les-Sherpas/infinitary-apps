@@ -4988,6 +4988,9 @@
         <item quantity="one">%1$s task in %2$s now builds locally, without a pull request.</item>
         <item quantity="other">%1$s tasks in %2$s now build locally, without a pull request.</item>
     </plurals>
+    <string name="projectsFolderHoldsSignIns">%1$s holds the app\'s own sign-ins or keys, which are never copied: name a folder that does not hold them.</string>
+    <string name="projectsFolderIsFile">%1$s is a file, not a folder: name the project\'s folder.</string>
+    <string name="projectsFolderNotBundled">%1$s could not be bundled: %2$s.</string>
     <string name="projectsForgeAccountUpdate">%1$s must be updated before it can work on a project that uses one of several accounts on its code host.</string>
     <string name="projectsHost">the project\'s host</string>
     <string name="projectsMoveAfterNew">A project of its own (%1$s)</string>
@@ -5066,6 +5069,9 @@
     <string name="projectsSetupDeliveryDirectPr">Pull requests</string>
     <string name="projectsSetupDeliveryLocalOnly">Local merge</string>
     <string name="projectsSetupDeliveryQueuePr">Batched pull requests</string>
+    <string name="projectsSetupFolderElsewhere">Adding it copies the folder from %1$s into your projects folder: every branch and tag, and the files changed since the last commit. Files git ignores, such as .env, stay there. The folder on %1$s stays as it is and gets none of the crew\'s work.</string>
+    <string name="projectsSetupFolderElsewherePlain">Adding it copies the folder from %1$s into your projects folder, its files as the copy\'s first commit. Only files its .gitignore names stay there. The folder on %1$s stays as it is and gets none of the crew\'s work.</string>
+    <string name="projectsSetupFolderOrigin">Its origin, %1$s, is a folder on %2$s, so the copy keeps it as the remote %3$s and starts with Local merge.</string>
     <string name="projectsSetupLeftFolder">Its folder is still in your projects folder, so adding it links that folder instead of cloning a second copy.</string>
     <plurals name="projectsSetupPanels">
         <item quantity="one">Its files bring %1$s panel, which arrives off; Settings, Panels turns it on.</item>
@@ -6224,6 +6230,7 @@
     <string name="settingsAddProjectAdd">Add</string>
     <string name="settingsAddProjectAddFolder">Add folder</string>
     <string name="settingsAddProjectAdded">Added %1$s.</string>
+    <string name="settingsAddProjectAddedCopy">Added %2$s: its folder on %1$s is copied into your projects folder, and the folder there stays as it is.</string>
     <string name="settingsAddProjectAddedGit">Added %1$s. Started git in this folder with an empty first commit.</string>
     <string name="settingsAddProjectAddedLeftFolder">Added %1$s. Its folder was still in your projects folder, so that folder is linked instead of cloned again.</string>
     <string name="settingsAddProjectAddedMark">added</string>
@@ -6233,6 +6240,7 @@
     <string name="settingsAddProjectClose">Close</string>
     <string name="settingsAddProjectFind">Find a repo</string>
     <string name="settingsAddProjectFirstmate">Migrate a kunchenguid/firstmate setup</string>
+    <string name="settingsAddProjectFolderCopied">Adding it copies the folder into your projects folder with every branch, tag and change not yet committed. Files git ignores stay on %1$s, and the folder there stays as it is.</string>
     <string name="settingsAddProjectFolderHere">Folder on this computer</string>
     <string name="settingsAddProjectFolderOn">Folder on %1$s</string>
     <string name="settingsAddProjectFolderPathOn">The folder\'s path on %1$s</string>

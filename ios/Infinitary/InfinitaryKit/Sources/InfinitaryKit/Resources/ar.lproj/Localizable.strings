@@ -4325,6 +4325,9 @@
 "projectSummaryRepositories" = "المستودعات";
 "projectsAddressDiffers" = "وجد التطبيق في مجلد هذا المشروع عنوانًا مختلفًا عن العنوان الذي حفظه.";
 "projectsAddressKept" = "حتى تطبّق التغيير، يحتفظ المشروع بعنوانه المحفوظ.";
+"projectsFolderHoldsSignIns" = "يحوي %1$@ عمليات تسجيل الدخول أو المفاتيح الخاصة بالتطبيق، وهي لا تُنسخ أبدًا: سمِّ مجلدًا لا يحويها.";
+"projectsFolderIsFile" = "‏%1$@ ملف وليس مجلدًا: سمِّ مجلد المشروع.";
+"projectsFolderNotBundled" = "تعذّر تجميع %1$@: %2$@.";
 "projectsForgeAccountUpdate" = "يجب تحديث %1$@ قبل أن يتمكن من العمل على مشروع يستخدم أحد عدة حسابات على مستضيف الشيفرة الخاص به.";
 "projectsHost" = "مستضيف المشروع";
 "projectsMoveAfterNew" = "مشروع مستقل (%1$@)";
@@ -4359,6 +4362,9 @@
 "projectsSetupDeliveryDirectPr" = "طلبات السحب";
 "projectsSetupDeliveryLocalOnly" = "دمج محلي";
 "projectsSetupDeliveryQueuePr" = "طلبات سحب مجمّعة";
+"projectsSetupFolderElsewhere" = "تنسخ إضافتُه المجلد من %1$@ إلى مجلد مشاريعك: كل فرع وكل وسم، والملفات التي تغيّرت منذ آخر إيداع. الملفات التي يتجاهلها git، مثل .env، تبقى هناك. يبقى المجلد على %1$@ كما هو ولا يصله شيء من عمل الطاقم.";
+"projectsSetupFolderElsewherePlain" = "تنسخ إضافتُه المجلد من %1$@ إلى مجلد مشاريعك، وتصبح ملفاته أول إيداع في النسخة. لا يبقى هناك إلا الملفات التي يسمّيها ملف ‎.gitignore‎ الخاص به. يبقى المجلد على %1$@ كما هو ولا يصله شيء من عمل الطاقم.";
+"projectsSetupFolderOrigin" = "إن origin الخاص به، %1$@، مجلد على %2$@، لذا تحتفظ به النسخة باسم المستودع البعيد %3$@ وتبدأ بوضع دمج محلي.";
 "projectsSetupLeftFolder" = "مجلده لا يزال في مجلد مشاريعك، لذا تربط إضافتُه ذلك المجلد بدل استنساخ المشروع مرة أخرى.";
 "projectsSetupWorkLead" = "يضيف «ابدأ» %1$@ إلى مشاريعك، ويبدأ أحد أفراد الطاقم العمل. لن يتغير شيء حتى تنقر على «ابدأ».";
 "projectsSetupWorkLeadInto" = "يضيف «ابدأ» المستودع %2$@ إلى %3$@ (المفتاح %1$@)، ويبدأ أحد أفراد الطاقم العمل. لن يتغير شيء حتى تنقر على «ابدأ».";
@@ -5329,6 +5335,7 @@
 "settingsAddProjectAdd" = "إضافة";
 "settingsAddProjectAddFolder" = "إضافة مجلد";
 "settingsAddProjectAdded" = "أُضيف %1$@.";
+"settingsAddProjectAddedCopy" = "تمت إضافة %2$@: نُسخ مجلده على %1$@ إلى مجلد مشاريعك، ويبقى المجلد هناك كما هو.";
 "settingsAddProjectAddedGit" = "أُضيف %1$@. بدأ git في هذا المجلد بإيداع أول فارغ.";
 "settingsAddProjectAddedLeftFolder" = "أُضيف %1$@. كان مجلده لا يزال في مجلد مشاريعك، لذا رُبط ذلك المجلد بدل استنساخ المشروع من جديد.";
 "settingsAddProjectAddedMark" = "مضاف";
@@ -5338,6 +5345,7 @@
 "settingsAddProjectClose" = "إغلاق";
 "settingsAddProjectFind" = "البحث عن مستودع";
 "settingsAddProjectFirstmate" = "ترحيل إعداد kunchenguid/firstmate";
+"settingsAddProjectFolderCopied" = "تنسخ إضافتُه المجلد إلى مجلد مشاريعك مع كل فرع ووسم وكل تغيير لم يُودَع بعد. الملفات التي يتجاهلها git تبقى على %1$@، ويبقى المجلد هناك كما هو.";
 "settingsAddProjectFolderHere" = "مجلد على هذا الحاسوب";
 "settingsAddProjectFolderOn" = "مجلد على %1$@";
 "settingsAddProjectFolderPathOn" = "مسار المجلد على %1$@";

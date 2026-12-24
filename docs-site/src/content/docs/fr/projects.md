@@ -3,7 +3,7 @@ source:
   start:
     "ffd055e0083c7e6c"
   "#add-a-project":
-    "c5bba8ab6df7d818"
+    "169b0c82936a5163"
   "#your-github-gitlab-or-bitbucket-sign-in":
     "bb876d3cdfb6c2ce"
   "#several-accounts-on-one-host":
@@ -53,6 +53,9 @@ La ligne **Ajouter un projet** a quatre boutons :
 1. **Dossier sur cet ordinateur** ajoute un dossier que vous avez déjà sur l’ordinateur où vit votre second.
    Sur un ordinateur qui contrôle votre second, l’option nomme l’ordinateur de votre second, comme **Dossier sur Mac mini**, et prend le chemin du dossier là-bas.
    Si le dossier n’utilise pas encore git, Infinitary y initialise git avec un premier commit vide.
+   Pour chaque autre ordinateur qui exécute le travail de votre second, la ligne a aussi un bouton comme **Dossier sur Studio Mac** : tapez le chemin du dossier là-bas, et Infinitary copie le dossier dans votre dossier de projets avec chaque branche, chaque tag et chaque modification pas encore commitée.
+   Les fichiers que git ignore, comme `.env`, restent sur place, et le dossier sur cet ordinateur reste tel quel et ne reçoit rien du travail de votre équipage ; dans une fenêtre sur cet ordinateur, **Dossier sur cet ordinateur** fait la même copie depuis son sélecteur de dossiers.
+   Pour un dossier qui n’utilise pas git, ses fichiers forment le premier commit de la copie, et seuls les fichiers que nomme son `.gitignore` restent sur place.
 2. **Dépôt GitHub**, **Dépôt GitLab** ou **Dépôt Bitbucket** clone un projet depuis l’endroit où il est hébergé.
    Choisissez-le dans **Vos dépôts GitHub**, utilisez **Trouver un dépôt** pour chercher, ou collez son lien.
    Avec beaucoup de dépôts, certains peuvent ne pas avoir été vérifiés, et la liste le signale ; collez un lien pour en ajouter un qui manque.

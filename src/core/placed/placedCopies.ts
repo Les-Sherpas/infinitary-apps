@@ -7,7 +7,7 @@ import { preparedPublicationRemote } from "@shared/contributions";
 import { HERE } from "@shared/deviceNames";
 import { computerForgeName } from "@shared/deviceSetup";
 import type { FmEvent } from "@shared/events";
-import { forgeOf } from "@shared/forge";
+import { forgeOf, withoutSignIn } from "@shared/forge";
 import * as m from "@shared/i18n/messages.generated";
 import { said, saidLine } from "@shared/i18n/said";
 import type { AwayCopy } from "@shared/placement";
@@ -1557,20 +1557,6 @@ async function bundledName(
     .split("\n")
     .map((line) => line.trim().split(/\s+/)[1] ?? "");
   return keptRefsFor(taskId).find((name) => heads.includes(name)) ?? keptRefFor(taskId);
-}
-
-/** An https address with any name or password taken out; any other address as it is. */
-export function withoutSignIn(origin: string): string {
-  try {
-    const url = new URL(origin);
-    if (url.protocol !== "https:" && url.protocol !== "http:") return origin;
-    if (!url.username && !url.password) return origin;
-    url.username = "";
-    url.password = "";
-    return url.toString();
-  } catch {
-    return origin;
-  }
 }
 
 function messageOf(error: unknown): string {

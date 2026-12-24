@@ -5153,6 +5153,9 @@
         <item quantity="many">%1$s tarefas em %2$s agora são feitas localmente, sem solicitação de pull.</item>
         <item quantity="other">%1$s tarefas em %2$s agora são feitas localmente, sem solicitação de pull.</item>
     </plurals>
+    <string name="projectsFolderHoldsSignIns">%1$s contém logins ou chaves do próprio app, que nunca são copiados: indique uma pasta que não os contenha.</string>
+    <string name="projectsFolderIsFile">%1$s é um arquivo, não uma pasta: indique a pasta do projeto.</string>
+    <string name="projectsFolderNotBundled">Não foi possível empacotar %1$s: %2$s.</string>
     <string name="projectsForgeAccountUpdate">%1$s precisa ser atualizado antes de poder trabalhar em um projeto que usa uma de várias contas no host de código dele.</string>
     <string name="projectsHost">o host do projeto</string>
     <string name="projectsMoveAfterNew">Um projeto próprio (%1$s)</string>
@@ -5242,6 +5245,9 @@
     <string name="projectsSetupDeliveryDirectPr">Solicitações de pull</string>
     <string name="projectsSetupDeliveryLocalOnly">Mesclagem local</string>
     <string name="projectsSetupDeliveryQueuePr">Solicitações de pull em lote</string>
+    <string name="projectsSetupFolderElsewhere">Adicioná-lo copia a pasta de %1$s para a sua pasta de projetos: cada branch e cada tag, e os arquivos alterados desde o último commit. Arquivos que o git ignora, como .env, ficam lá. A pasta em %1$s continua como está e não recebe nada do trabalho da tripulação.</string>
+    <string name="projectsSetupFolderElsewherePlain">Adicioná-lo copia a pasta de %1$s para a sua pasta de projetos, com os arquivos dela como o primeiro commit da cópia. Só os arquivos que o .gitignore dela nomeia ficam lá. A pasta em %1$s fica como está e não recebe nada do trabalho da tripulação.</string>
+    <string name="projectsSetupFolderOrigin">A origin dele, %1$s, é uma pasta em %2$s, então a cópia a mantém como o remoto %3$s e começa com Mesclagem local.</string>
     <string name="projectsSetupLeftFolder">A pasta dele ainda está na sua pasta de projetos, então adicioná-lo vincula essa pasta em vez de clonar o projeto de novo.</string>
     <plurals name="projectsSetupPanels">
         <item quantity="one">Os arquivos dele trazem %1$s painel, que chega desativado; ative-o em Ajustes, Painéis.</item>
@@ -6447,6 +6453,7 @@
     <string name="settingsAddProjectAdd">Adicionar</string>
     <string name="settingsAddProjectAddFolder">Adicionar pasta</string>
     <string name="settingsAddProjectAdded">%1$s adicionado.</string>
+    <string name="settingsAddProjectAddedCopy">%2$s adicionado: a pasta dele em %1$s foi copiada para a sua pasta de projetos, e a pasta de lá continua como está.</string>
     <string name="settingsAddProjectAddedGit">%1$s adicionado. O git foi iniciado nesta pasta com um primeiro commit vazio.</string>
     <string name="settingsAddProjectAddedLeftFolder">%1$s adicionado. A pasta dele ainda estava na sua pasta de projetos, então essa pasta foi vinculada em vez de clonar o projeto de novo.</string>
     <string name="settingsAddProjectAddedMark">adicionado</string>
@@ -6456,6 +6463,7 @@
     <string name="settingsAddProjectClose">Fechar</string>
     <string name="settingsAddProjectFind">Buscar um repositório</string>
     <string name="settingsAddProjectFirstmate">Migrar uma configuração do kunchenguid/firstmate</string>
+    <string name="settingsAddProjectFolderCopied">Adicioná-lo copia a pasta para a sua pasta de projetos com cada branch, cada tag e cada alteração ainda sem commit. Arquivos que o git ignora ficam em %1$s, e a pasta de lá continua como está.</string>
     <string name="settingsAddProjectFolderHere">Pasta neste computador</string>
     <string name="settingsAddProjectFolderOn">Pasta em %1$s</string>
     <string name="settingsAddProjectFolderPathOn">O caminho da pasta em %1$s</string>
