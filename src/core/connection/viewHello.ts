@@ -35,6 +35,7 @@ import {
   MCP_OWN_APP_TOKEN_HOST,
   OWN_COLOR_THEMES,
   PACKAGE_INSTALL_ORDER,
+  PACKAGE_INSTALL_ORDER_FIELDS,
   PACKAGE_KEPT_COPY,
   PHONE_TAILSCALE,
   PRIVATE_DETAILS_SHOWN,
@@ -172,8 +173,8 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, DEVICE_ABILITIES_CHANGE) ? [] : ["abilities"]),
     // A computer on its system package, which an older view's strict device list cannot read.
     ...(listsChange(hello.changes, SYSTEM_PACKAGE_HELLO) ? [] : ["systemPackage"]),
-    // A computer's package install order and its line, which an older view's strict device list cannot read.
-    ...(listsChange(hello.changes, PACKAGE_INSTALL_ORDER) ? [] : ["packageOrder", "packageLine"]),
+    // A computer's package install order, its line by hand and that line's Ubuntu guess, which an older view's strict device list cannot read.
+    ...(listsChange(hello.changes, PACKAGE_INSTALL_ORDER) ? [] : PACKAGE_INSTALL_ORDER_FIELDS),
     ...(listsChange(hello.changes, MCP_COMMAND_EDIT) ? [] : ["runsRevision"]),
     // Where an MCP server's row runs, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, INTEGRATION_RUNS_AT) ? [] : ["runsAt"]),
