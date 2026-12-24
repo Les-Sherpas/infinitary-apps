@@ -212,6 +212,8 @@
       "pr_link_share": null,
       "change_effect_share": null,
       "change_stakes_share": null,
+      "oriented_share": null,
+      "next_step_share": null,
       "section_question_share": null,
       "task_verb_share": null,
       "rigor_share_quick": 1,
