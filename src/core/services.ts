@@ -684,6 +684,7 @@ export async function createServices(
   const selfSourceDir = runbookSource;
   const { workflowEvidence, batches, changeDelivery, githubGateway } = startHomeChangeDelivery({
     step,
+    holdUpdates: () => holdUpdates(),
     tasks,
     repos,
     forgeFor,
