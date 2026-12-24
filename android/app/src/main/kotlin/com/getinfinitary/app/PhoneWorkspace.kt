@@ -561,10 +561,8 @@ fun PhoneWorkspace(
         val barStepsAside = (onHome && chrome.barHidden) || (shown == PhoneTab.Panels && chrome.panelsBarHidden)
         val barGone by chromeAside(barStepsAside, "top-bar")
         val barMoves = chromeMoves()
-        val homeReading = onHome && chrome.barHidden
-        SideEffect {
-            chrome.readingBar(homeReading, if (!onHome) 0f else if (barMoves) barGone else if (homeReading) 1f else 0f, TOP_BAR.value)
-        }
+        val barFolded = if (barMoves) barGone else if (barStepsAside) 1f else 0f
+        SideEffect { chrome.readingBar(shown, barStepsAside, barFolded, TOP_BAR.value) }
         // One fraction for the row's room, the pill and the card's end zone, so they move as one.
         val rowAsideState = chromeAside(chrome.hidden && chrome.inRow, "home-row")
         SideEffect { chrome.rowAside = rowAsideState }
@@ -621,7 +619,7 @@ fun PhoneWorkspace(
                     TasksPane(session, focus, findAsked, { findAsked = false }, ::openTask, modifier)
                 }
                 PhoneTab.Activity -> ActivityPane(session, focus, frosted, ::openTask, modifier)
-                PhoneTab.Panels -> PanelsColumn(panels, modifier)
+                PhoneTab.Panels -> PanelsColumn(panels, modifier, readingRoom = TOP_BAR * barFolded + if (barStepsAside) underBar else 0.dp)
                 PhoneTab.Home -> {}
             }
         }
@@ -629,7 +627,7 @@ fun PhoneWorkspace(
         // The keyboard is left to the pages, which place each part above it or under it.
         Column(Modifier.fillMaxSize().hazeSource(haze).windowInsetsPadding(WindowInsets.safeDrawing.exclude(WindowInsets.ime))) {
             // Reading steps the bar aside: its room folds as it slides up, or cuts at once where animations are off.
-            Spacer(Modifier.height(if (barAside) 0.dp else TOP_BAR * (1f - if (barMoves) barGone else if (barStepsAside) 1f else 0f)))
+            Spacer(Modifier.height(if (barAside) 0.dp else TOP_BAR * (1f - barFolded)))
             val homeShown = wide || shown == PhoneTab.Home
             val cardTyping = imeUp && typing.card != null
             val homeWaits = pages is PhonePages.Pages.PanelTyping

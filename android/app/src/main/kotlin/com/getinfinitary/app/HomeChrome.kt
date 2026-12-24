@@ -111,27 +111,52 @@ class HomeChrome {
     /** The room the top bar and the lines under it take while they show, in dp: the words' offset drops by as much as they leave. */
     var topLift = 0f
     /**
-     * How far reading has moved the stage's top in all, in dp, down positive ([readingBar]): the top bar's leaving or
-     * return while the row stands, which the side of the shown card that shows scrolls by, so the words keep their place.
+     * How far reading has moved the page's top in all, in dp, down positive ([readingBar]): the top bar's leaving or
+     * return, which the shown card's side or Panels' column scrolls by ([holdWords]), so the words keep their place.
      */
     var topMoved by mutableFloatStateOf(0f)
         private set
+    private var readingPage: PhoneTab? = null
+    /** The shown page's own reading moved the bar; a bar still returning from the page before moves no words of this one. */
+    private var readingMoves = false
     private var readingAside = false
     private var readingFraction = 0f
 
     /**
-     * Home's top bar as reading moves it: [aside] while the rule holds it aside, when the lines under the bar fold at once,
-     * and [fraction] of the bar's own [barHeight] in dp folded so far. Only these moves scroll the words; a turn, a resized
+     * The top bar as reading [page] moves it: [aside] while its rule holds it aside, when the lines under the bar fold at
+     * once, and [fraction] of the bar's own [barHeight] in dp folded so far. Only these moves scroll the words; a turn, a resized
      * window, a keyboard and the bar's own step aside for a field's keyboard on a phone on its side are new layouts where
      * the card keeps its offset, and measuring the stage's top could not tell them apart: the system bars come back some
      * frames after a keyboard on its side, and scrolling by them took a note's editor out of view.
      */
-    fun readingBar(aside: Boolean, fraction: Float, barHeight: Float) {
+    fun readingBar(page: PhoneTab, aside: Boolean, fraction: Float, barHeight: Float) {
+        if (page != readingPage) {
+            readingPage = page
+            readingMoves = false; readingAside = false; readingFraction = fraction
+        }
+        if (aside) readingMoves = true
         var moved = 0f
         if (aside != readingAside) moved += (topLift - barHeight).coerceAtLeast(0f) * (if (aside) -1f else 1f)
         moved -= (fraction - readingFraction) * barHeight
         readingAside = aside; readingFraction = fraction
-        if (beside && moved != 0f) topMoved += moved
+        if (readingMoves && (beside || panelsReadable) && moved != 0f) topMoved += moved
+    }
+
+    /**
+     * Scrolls the words by the top bar's own moves ([topMoved]) for as long as it is collected, both rules measuring travel
+     * afresh from there; [follows] says whether the words can take one now.
+     */
+    suspend fun holdWords(scroll: ScrollState, density: Float, follows: () -> Boolean = { true }) {
+        var seen = topMoved
+        snapshotFlow { topMoved }.collect { moved ->
+            val by = moved - seen
+            seen = moved
+            if (by != 0f && follows()) {
+                change { rebase() }
+                panels { rebase() }
+                scroll.dispatchRawDelta(by * density)
+            }
+        }
     }
 
     /** The row's room under the card as it folds, 0 to 1, which the workspace animates and every part of the row reads. */
@@ -185,13 +210,19 @@ class HomeChrome {
         if (wasHidden && !hidden) shownRide = wasRide
     }
 
-    private var panelsRoom: Double? = null
+    private var panelsTravel: Double? = null
+    private var panelsOverflow = 0.0
 
-    /** One reading of the Panels column; a reading whose room changed is the bar's own move, not the finger's travel. */
-    fun panelsScrolled(offset: Double, travel: Double, room: Double) {
+    /**
+     * One reading of the Panels column, in dp. As on the card, one whose travel changed is the bar's own move or a panel's
+     * new height, not the finger's, and the overflow is the one with the bar in place: the room its leaving adds would
+     * otherwise bring it straight back over a column that barely overflows.
+     */
+    fun panelsScrolled(offset: Double, travel: Double) {
         if (!panelsReadable) return
-        if (panelsRoom != room) { panelsRoom = room; panelsRule.rebase() }
-        panels { scrolled(PhoneChrome.Reading(offset, travel, travel, 0.0)) }
+        if (panelsTravel != travel) { panelsTravel = travel; panelsRule.rebase() }
+        if (!panelsRule.hidden) panelsOverflow = travel
+        panels { scrolled(PhoneChrome.Reading(offset, travel, panelsOverflow, 0.0, lift = topLift.toDouble())) }
     }
 
     fun panels(block: PhoneChrome.() -> Unit) {

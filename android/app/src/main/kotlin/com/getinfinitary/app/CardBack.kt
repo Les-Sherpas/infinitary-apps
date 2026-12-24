@@ -312,15 +312,7 @@ private fun ThreadScroller(
                 chrome.scrolled(value / px.toDouble(), max / px.toDouble(), 0.0, readerMoves.value)
             }
         }
-        var seen = chrome.topMoved
-        snapshotFlow { chrome.topMoved }.collect { moved ->
-            val by = moved - seen
-            seen = moved
-            if (by != 0f && scroll.value < scroll.maxValue - 1) {
-                chrome.change { rebase() }
-                scroll.dispatchRawDelta(by * px)
-            }
-        }
+        chrome.holdWords(scroll, px) { scroll.value < scroll.maxValue - 1 }
     }
     val scope = rememberCoroutineScope()
     var follows by remember { mutableStateOf(true) }

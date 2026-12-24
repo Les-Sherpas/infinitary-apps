@@ -60,6 +60,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.getinfinitary.kit.PhoneCardFileOpening
@@ -70,21 +71,28 @@ import com.getinfinitary.kit.PhonePanelStatus
 import com.getinfinitary.kit.PhonePanelWords
 import java.time.Instant
 import java.time.format.DateTimeParseException
+import kotlinx.coroutines.launch
 
-/** The Panels tab: every panel under its title, its status mark and an added one's owner word, one under another. */
+/**
+ * The Panels tab: every panel under its title, its status mark and an added one's owner word, one under another.
+ * [readingRoom] is the room the top bar has left the column while it is read.
+ */
 @Composable
-fun PanelsColumn(model: PanelsModel, modifier: Modifier) {
+fun PanelsColumn(model: PanelsModel, modifier: Modifier, readingRoom: Dp = 0.dp) {
     val scroll = rememberScrollState()
     PhoneMotion.Scroll(scroll)
-    // The captain's full-screen reading: the column's scroll steps the top bar aside (`HomeChrome.panelsScrolled`); its
-    // room changes as the bar moves, which starts a new run rather than counting as travel.
+    // The captain's full-screen reading: the column's scroll steps the top bar aside (`HomeChrome.panelsScrolled`),
+    // and the column scrolls by the bar's move, so what is read keeps its place.
     val chrome = LocalHomeChrome.current
     val density = LocalDensity.current.density
     LaunchedEffect(scroll, chrome) {
         if (chrome == null) return@LaunchedEffect
-        snapshotFlow { Triple(scroll.value, scroll.maxValue, scroll.viewportSize) }.collect { (value, max, room) ->
-            chrome.panelsScrolled(value / density.toDouble(), max / density.toDouble(), room / density.toDouble())
+        launch {
+            snapshotFlow { scroll.value to scroll.maxValue }.collect { (value, max) ->
+                chrome.panelsScrolled(value / density.toDouble(), max / density.toDouble())
+            }
         }
+        chrome.holdWords(scroll, density)
     }
     // The column's scroller moves a panel's whole view with the finger, which its page cannot tell: a press it holds
     // does nothing once the column moves.
@@ -92,7 +100,7 @@ fun PanelsColumn(model: PanelsModel, modifier: Modifier) {
         snapshotFlow { scroll.isScrollInProgress }.collect { moving -> if (moving) for (page in model.pages.values) page.pressMoved() }
     }
     BoxWithConstraints(modifier.fillMaxWidth().testTag("panels-list"), contentAlignment = Alignment.TopCenter) {
-        val fillHeight = maxOf(240, (maxHeight.value * 0.7f).toInt())
+        val fillHeight = panelFillHeight(maxHeight, readingRoom)
         Column(
             Modifier.widthIn(max = 576.dp).fillMaxWidth().verticalScroll(scroll)
                 .padding(start = PhoneTheme.space4, end = PhoneTheme.space4, top = PhoneTheme.space2, bottom = PhoneTheme.space5),
@@ -104,6 +112,12 @@ fun PanelsColumn(model: PanelsModel, modifier: Modifier) {
         }
     }
 }
+
+/**
+ * The height in dp of a panel that fills its rail, in a column [room] tall. It takes none of the [readingRoom] the top bar
+ * left while the column is read: growing by it would move every panel below.
+ */
+internal fun panelFillHeight(room: Dp, readingRoom: Dp): Int = maxOf(240, ((room - readingRoom).value * 0.7f).toInt())
 
 /** One panel, as a rail draws it on the computer: its title, its status mark, an added one's maker and a fold, then its body. */
 @Composable

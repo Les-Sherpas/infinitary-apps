@@ -1,5 +1,6 @@
 package com.getinfinitary.app.journeys
 
+import android.graphics.Point
 import android.graphics.Rect
 import android.view.KeyEvent
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -9,6 +10,7 @@ import androidx.test.uiautomator.Direction
 import org.json.JSONObject
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.util.regex.Pattern
 import kotlin.math.abs
 
 /**
@@ -29,7 +31,8 @@ import kotlin.math.abs
  * on Hide; its taps open the seeded task's record and start a message; the self-deciding panel opens the tab only once it
  * says it shows, and its frame reaches neither the message bridge, the network, the parent page's origin nor a socket;
  * the runbook and Automation panels draw with Tasks and Activity left out; the desk's unasked change writes
- * nothing and its tap queues the task naming the panel; Batches' Pause and Resume change the computer's record.
+ * nothing and its tap queues the task naming the panel; Batches' Pause and Resume change the computer's record; on a
+ * phone, reading the column steps the top bar aside and back while the panels' titles move with the finger alone.
  *
  * Where Android departs from the iPhone (docs/android.md, "Panels"): a tablet opens in the wide layout and stays there,
  * so on it every step reads the sidebar's Panels choice (`tabRes`), where the iPad turns to its side for two sidebar
@@ -170,6 +173,7 @@ class PanelsTabJourney : TalkJourney() {
         home("panel-automation-off")
         requireThat(waitForGone(panelsTabSelector(), 30_000), "The tab leaves once no rule is saved")
         verifyPanelPresses()
+        verifyColumnHoldsItsPlace()
     }
 
     /**
@@ -218,6 +222,52 @@ class PanelsTabJourney : TalkJourney() {
         requireThat(resumed.isNull("paused"), "Resume cleared the pause: $resumed")
         home("panel-batches-remove")
         requireThat(waitForGone(panelsTabSelector(), 30_000), "The tab leaves once the Batches runbook is off")
+    }
+
+    /**
+     * The approved full-screen plan's "the words do not move on screen while the edges move", on Panels: a slow drag up
+     * steps the top bar aside and a shorter one back brings it again, and each moves the panels' titles by the finger's
+     * travel alone, not the bar's 56 dp further. A wide window keeps its bar.
+     */
+    private fun verifyColumnHoldsItsPlace() {
+        if (isWide()) return
+        for (panel in listOf("panel-seed", "panel-desk-seed", "panel-runbook-on", "panel-automation-on")) home(panel)
+        requireVisible(panelsTabSelector(), "the Panels tab for four panels", 30_000)
+        pressCtrl(KeyEvent.KEYCODE_4)
+        requireVisible(header("phone-tally"), "the tally's title", 20_000)
+        requireWordsOnPage("Settings granted", "The desk draws under the tally", 60_000)
+        requireWordsOnPage("The calm interface", "The runbook panel draws under the desk", 60_000)
+        picture("panels-reading 1 at rest")
+        dragColumn(-device.displayHeight / 3, barAfter = false)
+        picture("panels-reading 2 the bar aside")
+        dragColumn(device.displayHeight / 6, barAfter = true)
+        picture("panels-reading 3 the bar back")
+    }
+
+    /** Drags the column by `travel` px beside its pages, holding still before the finger lifts so no fling follows. */
+    private fun dragColumn(travel: Int, barAfter: Boolean) {
+        val density = instrumentation.targetContext.resources.displayMetrics.density
+        val bar = By.res("settings-button")
+        requireThat(device.hasObject(bar) != barAfter, "The top bar was ${if (barAfter) "there" else "aside"} before the drag")
+        val before = titles()
+        val x = (8 * density).toInt()
+        val from = device.displayHeight / 2 - travel / 2
+        device.swipe(arrayOf(Point(x, from), Point(x, from + travel), Point(x, from + travel)), 60)
+        requireSoon("The top bar is ${if (barAfter) "back" else "aside"} after the drag") { device.hasObject(bar) == barAfter }
+        var after = titles()
+        requireSoon("The column came to rest") { val now = titles(); (now == after).also { after = now } }
+        val moved = before.keys.intersect(after.keys).associateWith { after.getValue(it) - before.getValue(it) }
+        requireThat(moved.isNotEmpty(), "A panel's title stays in view through the drag: $before, then $after")
+        // Compose takes its few dp of touch slop from the travel; the bar's height is several times that.
+        requireThat(moved.values.all { abs(it - travel) <= 16 * density }, "The titles moved $moved px for the finger's $travel")
+    }
+
+    /** The top in px of each panel title on the screen; one an edge cuts, shorter than its 48 dp, is left out. */
+    private fun titles(): Map<String, Int> {
+        val whole = (47 * instrumentation.targetContext.resources.displayMetrics.density).toInt()
+        return device.findObjects(By.res(Pattern.compile("panel-header-.*"))).mapNotNull { node ->
+            runCatching { node.visibleBounds.takeIf { it.height() >= whole }?.let { node.resourceName to it.top } }.getOrNull()
+        }.toMap()
     }
 
     /**
