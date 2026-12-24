@@ -1,15 +1,15 @@
 import { decode } from "@toon-format/toon";
 import { describe, expect, it } from "vitest";
+import { freshDatabase } from "../../../tests/helpers/database";
 import { SHELL_WHOLE_MAX_CHARACTERS } from "../axi/appToolAnswers";
 import { renderAppToolReply } from "../axi/appToolCommands";
 import { TASK_AXI_COMMAND } from "../axi/appToolRegistry";
-import { openInMemoryDatabase } from "../storage/db";
 import { UsageStore } from "../storage/usageStore";
 import { seedTask } from "../tasks/seedTask";
 import { queryTasksAsync } from "../tasks/taskQuery";
 import { TaskService } from "../tasks/taskService";
 import { createTasksQueryTool } from "./taskTools";
-import { fitsWindowPage } from "./windowPages";
+import { fitsWindowPage, packWindowPage, renderWindowTasks } from "./windowPages";
 
 // INF-16678's approved plan, part review-window-reads: "a window read
 // returns exactly the tasks ... inside it across page boundaries", each
@@ -71,7 +71,7 @@ function newestFirst(shown: string[], updated: Map<string, number>, keyOf: Map<s
 }
 
 function world() {
-  const db = openInMemoryDatabase();
+  const db = freshDatabase();
   let clock = SINCE;
   const tasks = new TaskService({ db, strict: true, now: () => clock });
   tasks.projects.ensureForRepo({ id: "infinitary", name: "Infinitary" }, "INF");
@@ -257,6 +257,34 @@ describe("a review window's task pages", () => {
     } finally {
       db.close();
     }
+  });
+
+  // INF-17247's goal: a window read "holds the main thread under 50 ms per stretch". Each page
+  // tried prints up to 100 rows for both readers, so two never share a turn of the event loop.
+  it("tries each page in a turn of its own", async () => {
+    let turn = 0;
+    let beat = setImmediate(function next() {
+      turn++;
+      beat = setImmediate(next);
+    });
+    const drawn: number[] = [];
+    try {
+      const rows = Array.from({ length: 100 }, (_, index) => ({ key: `INF-${index}` }));
+      const page = await packWindowPage(rows.length, (count) => {
+        drawn.push(turn);
+        return renderWindowTasks({
+          window: { since: SINCE, until: UNTIL },
+          total: 100,
+          from: 0,
+          rows: rows.slice(0, count),
+        });
+      });
+      expect(page.count).toBe(100);
+    } finally {
+      clearImmediate(beat);
+    }
+    expect(drawn.length).toBeGreaterThan(1);
+    expect(new Set(drawn).size).toBe(drawn.length);
   });
 
   it("refuses until without since, and since with a key, saying what passes", async () => {

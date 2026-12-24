@@ -1,3 +1,4 @@
+import { setImmediate as nextTurn } from "node:timers/promises";
 import { inLanguage } from "@shared/i18n/current";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import type { LiveValidation } from "@shared/liveValidation";
@@ -15,7 +16,7 @@ import { currentReceipt } from "../storage/changeProjection";
 import type { TaskEventActor } from "../storage/taskEventStore";
 import type { TaskDelivery, TaskRecord, TaskStatus } from "../storage/taskRecords";
 import type { TaskSelection, TaskSelectionInput } from "../storage/taskSelection";
-import type { WindowUsageRow } from "../storage/usageStore";
+import type { WindowUsage, WindowUsageInput } from "../storage/windowUsage";
 import type { TagReader } from "../workspace/tagReader";
 import { alreadyAllowed } from "./alreadyAllowed";
 import { crewFilingStateOf, queueWaitOf } from "./queueWait";
@@ -135,16 +136,12 @@ export type TaskQueryReach = {
   /**
    * Runs each synchronous part of the read on the main thread as a step of
    * the freeze recorder: the start, and a list's rows built once the
-   * record's thread answers its page (docs/freeze-recorder.md, "Work outside
-   * the pass").
+   * record's thread answers its page, a review window's one row a step
+   * (docs/freeze-recorder.md, "Work outside the pass").
    */
   step?: <T>(run: () => T) => T;
-  /** The usage ledger's rows inside a review window (`UsageStore.windowUsage`). */
-  windowUsage?: (input: {
-    since: number;
-    until: number;
-    taskIds?: string[];
-  }) => Promise<WindowUsageRow[]>;
+  /** A review window's token use from the usage ledger (`windowUsage.ts`). */
+  windowUsage?: (input: WindowUsageInput) => Promise<WindowUsage>;
 };
 
 /** Closing metadata keeps distinct bodies; a body equal to the newest card is not repeated. */
@@ -442,12 +439,12 @@ function matchesStatus(record: TaskRecord, status: TaskQueryInput["status"]): bo
 export async function queryTasksAsync(
   ...args: Parameters<typeof queryTasks>
 ): Promise<ReturnType<typeof queryTasks>> {
-  const [tasks, input, , , , reach] = args;
+  const [tasks, input, repoName, , , reach] = args;
+  const window = windowOf(input);
+  if (window) return windowPage(tasks, input, window, repoName, reach);
   const result = await (reach?.step
     ? reach.step(() => selectAndQuery(...args))
     : selectAndQuery(...args));
-  const window = windowOf(input);
-  if (window) return withWindowUsage(tasks, input, window, result, reach);
   // Only a key read shows first_tag: a list row is compact, so a list's git reads would be thrown away.
   const row = input.key ? result.rows[0] : undefined;
   if (!row || !reach?.projectFolder || !reach.tags) return result;
@@ -464,37 +461,68 @@ function windowOf(input: TaskQueryInput): { since: number; until: number } | und
 }
 
 /**
- * A window page's rows with their token use inside the window, and a
- * list's first page with the window's summary. The ledger read is the
- * window's every row on the first page, which the summary needs anyway,
- * and only the page's tasks on a later one.
+ * A review window's page (docs/axi-commands.md, "Reading a review window"):
+ * its rows with their token use there, and a list's first page with the
+ * window's summary. Each row is built in a turn of its own, since a row
+ * reads its task's graph and history and a page of 100 in one turn held the
+ * main thread for 461 ms on a long record; whatever grows with the window,
+ * its selection and its token use, is the record process's to read.
  */
-async function withWindowUsage(
+async function windowPage(
   tasks: TaskService,
   input: TaskQueryInput,
   window: { since: number; until: number },
-  result: Awaited<ReturnType<typeof selectAndQuery>>,
-  reach: TaskQueryReach | undefined,
-): Promise<Awaited<ReturnType<typeof selectAndQuery>>> {
-  if (!reach?.windowUsage) return result;
-  const first = input.ids === undefined;
-  const ledger = await reach.windowUsage({
-    ...window,
-    ...(first ? {} : { taskIds: result.rows.map((row) => row.task_id) }),
-  });
-  const build = () => {
-    const byTask = windowUsageByTask(ledger);
-    const rows = result.rows.map((row) => {
-      const usage = byTask.get(row.task_id);
-      return usage ? { ...row, usage } : row;
-    });
-    return {
-      ...result,
-      rows,
-      ...(first ? { summary: windowSummary(tasks, window, result.total, ledger) } : {}),
-    };
+  repoName: ((repoId: string) => string | undefined) | undefined,
+  reach: TaskQueryReach = {},
+): Promise<TaskQueryResult> {
+  const step = reach.step ?? (<T>(run: () => T) => run());
+  const asked = input.ids ? undefined : step(() => listSelection(tasks, input));
+  if (!input.ids && !asked) return { rows: [], total: 0 };
+  const selected = asked
+    ? await step(() => (reach.select ? reach.select(asked) : tasks.select(asked)))
+    : undefined;
+  const ids = selected?.ids ?? input.ids?.slice(0, TASK_QUERY_MAX_LIMIT) ?? [];
+  const [usage, rows] = await Promise.all([
+    reach.windowUsage?.({ ...window, taskIds: ids, totals: selected !== undefined }),
+    windowRows(tasks, input, ids, repoName ?? (() => undefined), step),
+  ]);
+  const total = selected?.total ?? rows.length;
+  const byTask = usage && windowUsageByTask(usage.rows);
+  return {
+    rows: rows.map((row) => {
+      const own = byTask?.get(row.task_id);
+      return own ? { ...row, usage: own } : row;
+    }),
+    total,
+    ...(selected?.order ? { order: selected.order } : {}),
+    ...(usage?.totals ? { summary: windowSummary(window, total, usage.totals) } : {}),
   };
-  return reach.step ? reach.step(build) : build();
+}
+
+async function windowRows(
+  tasks: TaskService,
+  input: TaskQueryInput,
+  ids: readonly string[],
+  repoName: (repoId: string) => string | undefined,
+  step: <T>(run: () => T) => T,
+): Promise<TaskQueryRow[]> {
+  const projectKeys = step(
+    () => new Map(tasks.projects.list().map((entry) => [entry.id, entry.key])),
+  );
+  const rows: TaskQueryRow[] = [];
+  for (const id of ids) {
+    await nextTurn();
+    const row = step(() => {
+      const record = tasks.get(id);
+      if (!record) return undefined;
+      return tasks.readProjection(
+        () => windowRow(tasks, record, toRow(tasks, record, projectKeys, repoName), input),
+        [record],
+      );
+    });
+    if (row) rows.push(row);
+  }
+  return rows;
 }
 
 async function withFirstTag(
@@ -520,18 +548,14 @@ function isMergedOrLanded(record: TaskRecord): boolean {
   return record.closedReason === "merged" || record.closedReason === "landed";
 }
 
-async function selectAndQuery(
-  ...args: Parameters<typeof queryTasks>
-): Promise<ReturnType<typeof queryTasks>> {
-  const [tasks, input, , , , reach] = args;
-  if (!reach?.select || input.key || input.ids || input.projects) return queryTasks(...args);
+/** What a list asks the record for; nothing where its project or parent names none. */
+function listSelection(tasks: TaskService, input: TaskQueryInput): TaskSelectionInput | undefined {
   const project = input.project?.trim()
     ? (tasks.projects.byKey(input.project) ?? tasks.projects.get(input.project))
     : undefined;
   const parent = input.parent?.trim() ? tasks.resolve(input.parent) : undefined;
-  if ((input.project?.trim() && !project) || (input.parent?.trim() && !parent))
-    return { rows: [], total: 0 };
-  const selection = await reach.select({
+  if ((input.project?.trim() && !project) || (input.parent?.trim() && !parent)) return undefined;
+  return {
     ...(project ? { projectId: project.id } : {}),
     ...(parent ? { parentId: parent.id } : {}),
     status: input.status,
@@ -541,7 +565,17 @@ async function selectAndQuery(
     snapshot: input.snapshot,
     limit: Math.max(1, Math.min(input.limit ?? TASK_QUERY_DEFAULT_LIMIT, TASK_QUERY_MAX_LIMIT)),
     skip: Math.max(0, Math.floor(input.skip ?? 0)),
-  });
+  };
+}
+
+async function selectAndQuery(
+  ...args: Parameters<typeof queryTasks>
+): Promise<ReturnType<typeof queryTasks>> {
+  const [tasks, input, , , , reach] = args;
+  if (!reach?.select || input.key || input.ids || input.projects) return queryTasks(...args);
+  const asked = listSelection(tasks, input);
+  if (!asked) return { rows: [], total: 0 };
+  const selection = await reach.select(asked);
   const build = () => queryTasks(tasks, input, args[2], args[3], args[4], reach, selection);
   return reach.step ? reach.step(build) : build();
 }

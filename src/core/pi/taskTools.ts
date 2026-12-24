@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { setImmediate as nextTurn } from "node:timers/promises";
 import type { CostLimit } from "@shared/costLimit";
 import { HOME } from "@shared/deviceNames";
 import { HOLD_KINDS, isOverridable, type OverridableHold, overrideRefusal } from "@shared/holds";
@@ -1467,14 +1468,14 @@ function windowParams(params: {
  * One page of a review window's kept cut from `skip`: as many whole rows
  * as fit (`packWindowPage`), and a More line naming the rest's `next`.
  */
-function windowListPage(
+async function windowListPage(
   cut: { id: string; order: string[] },
   skip: number,
   read: number,
   rows: readonly TaskQueryRow[],
   window: ReviewWindow,
   summary?: TaskWindowSummary,
-): string {
+): Promise<string> {
   // The next page starts past the cut ids this page consumed, not past as
   // many ids as it shows: a task gone since the cut was taken shows no row,
   // and counting rows would show the row after it twice.
@@ -1493,8 +1494,13 @@ function windowListPage(
       ...(cut.order.length > after ? { more: morePagesLine(listNext(cut.id, after)) } : {}),
     });
   };
-  const fitted = rows.map((row) => windowRowThatFits(row, (alone) => draw(1, [alone])));
-  return packWindowPage(fitted.length, (count) => draw(count, fitted.slice(0, count))).text;
+  const fitted: unknown[] = [];
+  for (const row of rows) {
+    await nextTurn();
+    fitted.push(windowRowThatFits(row, (alone) => draw(1, [alone])));
+  }
+  const page = await packWindowPage(fitted.length, (count) => draw(count, fitted.slice(0, count)));
+  return page.text;
 }
 
 function tasksQueryRun(
@@ -1598,7 +1604,7 @@ function tasksQueryRun(
             : { rows: [], total: 0 };
         if (cut.filters.since !== undefined)
           return {
-            text: windowListPage(cut, at.skip, ids.length, page.rows, {
+            text: await windowListPage(cut, at.skip, ids.length, page.rows, {
               since: cut.filters.since,
               until: cut.filters.until ?? Date.now(),
             }),
@@ -1636,7 +1642,7 @@ function tasksQueryRun(
         };
         cuts.set(query, cut);
         return {
-          text: windowListPage(cut, 0, first.rows.length, first.rows, window, first.summary),
+          text: await windowListPage(cut, 0, first.rows.length, first.rows, window, first.summary),
         };
       }
       const text = renderTasksList(first);
