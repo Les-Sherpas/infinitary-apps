@@ -8,6 +8,8 @@ import {
   type LoadPlace,
   type LoadRun,
   type LoadSnapshot,
+  type LoadStopCause,
+  type LoadStopped,
   loadOrders,
   loadPriority,
   NORMAL_PRIORITY,
@@ -108,6 +110,52 @@ export const UNCOLLECTED_MS = 2 * 60_000;
  * to read (`peak`), which asks as soon as its program ends. In memory only.
  */
 export const ENDED_KEPT_MS = 2 * 60_000;
+
+// i18n-exempt: served to crewmates in a refused claim and written to the journal, never shown in the window
+const STOP_WORDS: Record<LoadStopCause, string> = {
+  "disk-full": "the disk has no space left",
+  "not-writable": "the app cannot write its load folder",
+  unreadable: "the saved holds file cannot be read",
+  other: "saving them failed",
+};
+
+/**
+ * A save of the holds that did not land. Only this stops the line; any other
+ * error in a pass is logged and the next pass goes on (#1536).
+ */
+class LoadStoreFailure extends Error {
+  constructor(
+    readonly stopCause: LoadStopCause,
+    options: { cause: unknown },
+  ) {
+    super(refusalOf(stopCause), options);
+  }
+}
+
+function refusalOf(cause: LoadStopCause): string {
+  return `The computer's load holds could not be kept: ${STOP_WORDS[cause]}; nothing started.`;
+}
+
+function stopCauseOf(error: unknown): LoadStopCause {
+  switch ((error as NodeJS.ErrnoException | undefined)?.code) {
+    case "ENOSPC":
+    case "EDQUOT":
+      return "disk-full";
+    case "EACCES":
+    case "EPERM":
+    case "EROFS":
+      return "not-writable";
+    default:
+      return "other";
+  }
+}
+
+function messageOf(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+/** A journal line about the whole line, naming no run: it stopped, and why, or it saved again. */
+export type LineJournalEntry = { at: string; event: "stopped" | "resumed"; why: string };
 
 /** One journal line: what the line did, to which run, and what it compared against. */
 export type LoadJournalEntry = {
@@ -317,7 +365,12 @@ export class LoadLine {
   private restored: readonly { id: string; taskId: string; idle: boolean }[] | undefined;
   /** What the line had to give when it last compared the run first in line and it did not fit. */
   private room: { id: string; free: LoadDemand } | undefined;
-  private failure: unknown;
+  /**
+   * Why the line refuses every claim, and since when on the wall clock. A
+   * failed save clears at the first pass whose save lands; an unreadable
+   * saved file at startup never clears while the app runs.
+   */
+  private failure: (LoadStopped & { read: boolean }) | undefined;
   private stopped = false;
   /**
    * The sampler's newest process table and when its reading began, so a
@@ -394,8 +447,9 @@ export class LoadLine {
     try {
       this.held = z.array(heldSchema).parse(JSON.parse(readFileSync(options.stateFile, "utf8")));
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== "ENOENT") this.failure = error;
       this.held = [];
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT")
+        this.fail(new LoadStoreFailure("unreadable", { cause: error }), true);
     }
     this.unkept = new EndedRuns(options.endedFile ?? join(dirname(options.stateFile), ENDED_FILE));
     const places = join(dirname(options.stateFile), RESTART_PLACES_FILE);
@@ -549,7 +603,7 @@ export class LoadLine {
     _window?: ProcessWindow,
     cpuWindow?: CpuWindow,
   ): void {
-    if (this.stopped || this.failure) return;
+    if (this.stopped || !this.recover()) return;
     // A repeated endpoint is not a new interval. Never let an old lifetime or
     // out-of-order reply replace current capacity or advance startup coverage.
     if (cpuWindow) {
@@ -673,7 +727,7 @@ export class LoadLine {
       this.admit();
     } catch (error) {
       // A failed declaration store must not turn the independent Use reading unknown.
-      this.failure = error;
+      this.fail(error);
     }
     // A reading can change a waiting run's reason without changing the saved line.
     this.notify();
@@ -699,11 +753,11 @@ export class LoadLine {
 
   /** The home may refresh recorded overrides without collecting another resource sample. */
   reconsider(): void {
-    if (this.stopped || this.failure) return;
+    if (this.stopped || !this.recover()) return;
     try {
       this.admit();
     } catch (error) {
-      this.failure = error;
+      this.fail(error);
     }
     this.notify();
   }
@@ -721,6 +775,20 @@ export class LoadLine {
 
   snapshot(): LoadSnapshot {
     this.check();
+    return this.lineRuns();
+  }
+
+  /**
+   * The snapshot a computer answers its home with, which a stopped line still
+   * gives, saying why (`load-line-stopped.md`); only a closed line throws.
+   */
+  reading(): LoadSnapshot {
+    if (this.stopped) this.check();
+    const stopped = this.stoppedBy();
+    return stopped ? { ...this.lineRuns(), stopped } : this.lineRuns();
+  }
+
+  private lineRuns(): LoadSnapshot {
     const wall = this.wallNow();
     // A wall clock set back reads as no wait yet, never a negative one.
     const elapsed = (at: number) => Math.max(0, Math.floor(wall - at));
@@ -915,7 +983,7 @@ export class LoadLine {
         this.commit(next);
         this.admit();
       } catch (error) {
-        this.failure = error;
+        this.fail(error);
       }
       this.notify();
     }
@@ -1424,10 +1492,7 @@ export class LoadLine {
     // Saved before the holds, so a quit between the writes loses no place (`RestartPlaces.add`).
     if (restarted.length) next = this.keepRestartPlaces(next, restarted);
     // Persist before a caller can receive a grant. A failed write grants nothing.
-    mkdirSync(dirname(this.options.stateFile), { recursive: true, mode: 0o700 });
-    const temporary = `${this.options.stateFile}.new`;
-    writeFileSync(temporary, JSON.stringify(next), { mode: 0o600 });
-    renameSync(temporary, this.options.stateFile);
+    this.save(next);
     const ended: LineEnded[] = [];
     for (const held of this.held) {
       if (next.some((row) => row.id === held.id)) continue;
@@ -1504,7 +1569,12 @@ export class LoadLine {
     this.leftRuns = this.leftRuns.filter((run) => run.until > now);
     this.held = next;
     for (const held of next) if (!this.roots.has(held.id)) this.track(held);
-    this.options.changed?.();
+    try {
+      this.options.changed?.();
+    } catch (error) {
+      // The holds are saved: a listener's failure, such as the home's task record, is not the line's (#1536).
+      console.warn(`[load-line] a listener failed after a save: ${messageOf(error)}`);
+    }
     this.notify();
   }
 
@@ -1526,7 +1596,7 @@ export class LoadLine {
     this.unkept.kept(ids);
   }
 
-  private journal(entry: Omit<LoadJournalEntry, "at">): void {
+  private journal(entry: Omit<LoadJournalEntry, "at"> | Omit<LineJournalEntry, "at">): void {
     const file = this.options.journalFile ?? join(dirname(this.options.stateFile), JOURNAL_FILE);
     appendJournal(file, { at: new Date(this.wallNow()).toISOString(), ...entry });
   }
@@ -1543,6 +1613,7 @@ export class LoadLine {
   private watch(): void {
     if (this.timer || this.stopped || !this.active) return;
     const pass = () => {
+      if (!this.recover()) return;
       try {
         const exists = this.options.groupExists ?? loadGroupExists;
         this.commit(this.held.filter((held) => exists(held.pid)));
@@ -1552,7 +1623,7 @@ export class LoadLine {
           this.timer = undefined;
         }
       } catch (error) {
-        this.failure = error;
+        this.fail(error);
       }
     };
     this.timer = setInterval(
@@ -1564,8 +1635,60 @@ export class LoadLine {
 
   private check(): void {
     if (this.stopped) throw new Error("The computer's load line is closed; nothing started.");
-    if (this.failure)
-      throw new Error("The computer's load holds could not be kept; nothing started.");
+    if (this.failure) throw new Error(refusalOf(this.failure.cause));
+  }
+
+  /** Why the line refuses every claim and since when, or undefined while it keeps its holds. */
+  stoppedBy(): LoadStopped | undefined {
+    return this.failure && { cause: this.failure.cause, since: this.failure.since };
+  }
+
+  /**
+   * A pass's error: a failed save stops the line, journaled and logged once
+   * per stop; any other error is logged and the line goes on admitting.
+   */
+  private fail(error: unknown, read = false): void {
+    if (!(error instanceof LoadStoreFailure)) {
+      console.warn(`[load-line] a pass failed: ${messageOf(error)}`);
+      return;
+    }
+    if (this.failure) return;
+    const why = `${STOP_WORDS[error.stopCause]}: ${messageOf(error.cause)}`;
+    this.failure = { cause: error.stopCause, since: this.wallNow(), read };
+    console.warn(`[load-line] stopped: ${why}`);
+    this.journal({ event: "stopped", why });
+  }
+
+  /**
+   * While a save failed, saves the holds again: the first save that lands ends
+   * the stop, so the store working again starts runs with no restart (#1536).
+   * Answers whether the line keeps its holds.
+   */
+  private recover(): boolean {
+    if (!this.failure) return true;
+    if (this.failure.read) return false;
+    try {
+      this.save(this.held);
+    } catch {
+      return false;
+    }
+    const cause = this.failure.cause;
+    this.failure = undefined;
+    console.warn("[load-line] resumed: its holds saved again");
+    // i18n-exempt: a journal line for reading later, never shown in the window
+    this.journal({ event: "resumed", why: `saved again after ${STOP_WORDS[cause]}` });
+    return true;
+  }
+
+  private save(next: readonly Held[]): void {
+    try {
+      mkdirSync(dirname(this.options.stateFile), { recursive: true, mode: 0o700 });
+      const temporary = `${this.options.stateFile}.new`;
+      writeFileSync(temporary, JSON.stringify(next), { mode: 0o600 });
+      renameSync(temporary, this.options.stateFile);
+    } catch (error) {
+      throw new LoadStoreFailure(stopCauseOf(error), { cause: error });
+    }
   }
 
   private now(): number {
@@ -1637,7 +1760,7 @@ export function workLoadLine(
       const placed = request.places ? line.takePlaces(request.places) : undefined;
       line.reconsider();
       return {
-        ...line.snapshot(),
+        ...line.reading(),
         ...(line.holdsRun() ? { holds: true as const } : {}),
         ...(request.endedKept ? { ended: line.endedRuns() } : {}),
         ...(placed ? { placed } : {}),

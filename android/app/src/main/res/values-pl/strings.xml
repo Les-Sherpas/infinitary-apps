@@ -2760,6 +2760,10 @@
     <string name="feedHandedToFirstmate">Przekazano twojemu pierwszemu oficerowi, który zrobi to własnymi narzędziami</string>
     <string name="feedLineKeptByDirection">Zostaje tutaj w kolejce ciężkich uruchomień, zgodnie z twoją wytyczną: %1$s</string>
     <string name="feedLineKeptOnCard">Zostaje tutaj w kolejce ciężkich uruchomień zgodnie z twoim wyborem, więc przeniesienie nie będzie już proponowane</string>
+    <string name="feedLoadLineStoppedDiskFull">Ciężkie uruchomienia na %1$s zatrzymane: dysk jest pełny. Ruszą ponownie, gdy zwolni się miejsce.</string>
+    <string name="feedLoadLineStoppedNotWritable">Ciężkie uruchomienia na %1$s zatrzymane: Infinitary nie może zapisywać w swoim folderze danych. Ruszą ponownie, gdy to będzie możliwe.</string>
+    <string name="feedLoadLineStoppedOther">Ciężkie uruchomienia na %1$s zatrzymane: nie udało się zapisać ich kolejki. Ruszą ponownie, gdy się zapisze.</string>
+    <string name="feedLoadLineStoppedUnreadable">Ciężkie uruchomienia na %1$s zatrzymane: zapisanej kolejki ciężkich uruchomień nie da się odczytać.</string>
     <string name="feedMerged">Scalone</string>
     <string name="feedMergesOnItsOwn">scala samodzielnie</string>
     <string name="feedModelCreditsRanOut">ten model wymaga dodatkowego użycia, a ono jest wyczerpane – praca ruszy dalej, gdy dodatkowe użycie znów będzie dostępne albo plan się zresetuje</string>

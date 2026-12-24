@@ -16468,6 +16468,29 @@
                       "type": "string",
                       "const": "off"
                     },
+                    "stopped": {
+                      "type": "object",
+                      "properties": {
+                        "cause": {
+                          "type": "string",
+                          "enum": [
+                            "disk-full",
+                            "not-writable",
+                            "unreadable",
+                            "other"
+                          ]
+                        },
+                        "since": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "cause",
+                        "since"
+                      ]
+                    },
                     "status": {
                       "type": "string",
                       "enum": [
@@ -198978,6 +199001,29 @@
                       "type": "string",
                       "const": "off"
                     },
+                    "stopped": {
+                      "type": "object",
+                      "properties": {
+                        "cause": {
+                          "type": "string",
+                          "enum": [
+                            "disk-full",
+                            "not-writable",
+                            "unreadable",
+                            "other"
+                          ]
+                        },
+                        "since": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "cause",
+                        "since"
+                      ]
+                    },
                     "status": {
                       "type": "string",
                       "enum": [
@@ -222096,6 +222142,29 @@
             "scheduler": {
               "type": "string",
               "const": "off"
+            },
+            "stopped": {
+              "type": "object",
+              "properties": {
+                "cause": {
+                  "type": "string",
+                  "enum": [
+                    "disk-full",
+                    "not-writable",
+                    "unreadable",
+                    "other"
+                  ]
+                },
+                "since": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "cause",
+                "since"
+              ]
             },
             "ended": {
               "type": "array",

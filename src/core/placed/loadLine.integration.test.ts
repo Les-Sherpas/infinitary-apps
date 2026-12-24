@@ -1150,7 +1150,12 @@ describe("the declared heavy-run line through its native command", () => {
       renameSync(stateFile, join(dir, "before.json"));
       mkdirSync(stateFile); // A real failed atomic replacement, confined to this disposable store.
       expect(() => line.observe(reading, null)).not.toThrow();
-      expect(reader.read(null)).toEqual({ ...before, status: "unknown" });
+      // #1536: the unknown reading names why the line stopped; a folder in the file's place is no errno the line names.
+      expect(reader.read(null)).toEqual({
+        ...before,
+        status: "unknown",
+        stopped: { cause: "other", since: expect.any(Number) },
+      });
       const sampler = new ResourceSampler({
         memory: () => reading.memory,
         processes: readProcessPass,

@@ -2211,6 +2211,10 @@
 "feedHandedToFirstmate" = "Entregada a tu primer oficial, que la hace con sus propias herramientas";
 "feedLineKeptByDirection" = "Sigue aquí en la cola de ejecuciones pesadas, como dice tu directriz: %1$@";
 "feedLineKeptOnCard" = "Sigue aquí en la cola de ejecuciones pesadas: lo mantuviste, así que ya no se ofrece moverlo";
+"feedLoadLineStoppedDiskFull" = "Ejecuciones pesadas detenidas en %1$@: su disco está lleno. Vuelven a empezar en cuanto haya espacio.";
+"feedLoadLineStoppedNotWritable" = "Ejecuciones pesadas detenidas en %1$@: Infinitary no puede escribir en su carpeta de datos. Vuelven a empezar en cuanto pueda.";
+"feedLoadLineStoppedOther" = "Ejecuciones pesadas detenidas en %1$@: no se pudo guardar su cola. Vuelven a empezar en cuanto se guarde.";
+"feedLoadLineStoppedUnreadable" = "Ejecuciones pesadas detenidas en %1$@: no se puede leer la cola de ejecuciones pesadas guardada.";
 "feedMerged" = "Fusionada";
 "feedMergesOnItsOwn" = "fusiona por su cuenta";
 "feedModelCreditsRanOut" = "este modelo necesita uso adicional, y está agotado - sigue en cuanto el uso adicional vuelva a tener margen o el plan se restablezca";

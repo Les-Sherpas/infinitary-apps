@@ -2760,6 +2760,10 @@
     <string name="feedHandedToFirstmate">Передано вашему старпому: он сделает это своими инструментами</string>
     <string name="feedLineKeptByDirection">Остаётся здесь в очереди тяжёлых запусков, как говорит ваше указание: %1$s</string>
     <string name="feedLineKeptOnCard">Остаётся здесь в очереди тяжёлых запусков: вы оставили его, поэтому перенос больше не предлагается</string>
+    <string name="feedLoadLineStoppedDiskFull">Тяжёлые запуски на %1$s остановлены: диск заполнен. Они начнутся снова, когда появится место.</string>
+    <string name="feedLoadLineStoppedNotWritable">Тяжёлые запуски на %1$s остановлены: Infinitary не может записать в свою папку данных. Они начнутся снова, когда сможет.</string>
+    <string name="feedLoadLineStoppedOther">Тяжёлые запуски на %1$s остановлены: их очередь не удалось сохранить. Они начнутся снова, когда она сохранится.</string>
+    <string name="feedLoadLineStoppedUnreadable">Тяжёлые запуски на %1$s остановлены: сохранённую очередь тяжёлых запусков не удаётся прочитать.</string>
     <string name="feedMerged">Слита</string>
     <string name="feedMergesOnItsOwn">сливает сам</string>
     <string name="feedModelCreditsRanOut">этой модели нужно дополнительное использование, а оно исчерпано — работа продолжится, когда дополнительное использование снова станет доступно или лимит тарифа обновится</string>

@@ -2760,6 +2760,10 @@
     <string name="feedHandedToFirstmate">Předáno vašemu prvnímu důstojníkovi, který to udělá vlastními nástroji</string>
     <string name="feedLineKeptByDirection">Zůstává tady ve frontě náročných běhů, jak říká vaše zásada: %1$s</string>
     <string name="feedLineKeptOnCard">Zůstává tady ve frontě náročných běhů: ponechán vaší volbou, takže se přesun už znovu nenabízí</string>
+    <string name="feedLoadLineStoppedDiskFull">Náročné běhy na %1$s zastaveny: disk je plný. Znovu začnou, jakmile bude místo.</string>
+    <string name="feedLoadLineStoppedNotWritable">Náročné běhy na %1$s zastaveny: Infinitary nemůže zapisovat do své datové složky. Znovu začnou, jakmile bude moct.</string>
+    <string name="feedLoadLineStoppedOther">Náročné běhy na %1$s zastaveny: jejich frontu se nepodařilo uložit. Znovu začnou, jakmile se uloží.</string>
+    <string name="feedLoadLineStoppedUnreadable">Náročné běhy na %1$s zastaveny: uloženou frontu náročných běhů nelze přečíst.</string>
     <string name="feedMerged">Sloučeno</string>
     <string name="feedMergesOnItsOwn">slučuje sám</string>
     <string name="feedModelCreditsRanOut">tento model potřebuje využití navíc a to je vyčerpané – pokračuje, jakmile bude využití navíc znovu k dispozici nebo se tarif obnoví</string>

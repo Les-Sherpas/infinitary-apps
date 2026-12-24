@@ -89076,6 +89076,150 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Stays in the heavy-run line here: you kept it, so moving it is not offered again`;
   }
+  function feedLoadLineStoppedDiskFull(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقفت التشغيلات الثقيلة على ${computer}: القرص ممتلئ. ستبدأ من جديد عند توفر مساحة.`;
+      case "cs":
+        return `Náročné běhy na ${computer} zastaveny: disk je plný. Znovu začnou, jakmile bude místo.`;
+      case "de":
+        return `Aufwendige Läufe auf ${computer} angehalten: Der Datenträger ist voll. Sie starten wieder, sobald Platz frei ist.`;
+      case "es":
+        return `Ejecuciones pesadas detenidas en ${computer}: su disco está lleno. Vuelven a empezar en cuanto haya espacio.`;
+      case "fr":
+        return `Exécutions lourdes arrêtées sur ${computer} : son disque est plein. Elles reprennent dès qu’il y a de la place.`;
+      case "ja":
+        return `${computer} で重い実行を停止しました：ディスクがいっぱいです。空きができると再び始まります。`;
+      case "ko":
+        return `${computer}에서 무거운 실행이 멈췄습니다: 디스크가 가득 찼습니다. 공간이 생기면 다시 시작합니다.`;
+      case "pl":
+        return `Ciężkie uruchomienia na ${computer} zatrzymane: dysk jest pełny. Ruszą ponownie, gdy zwolni się miejsce.`;
+      case "pt-BR":
+        return `Execuções pesadas paradas em ${computer}: o disco está cheio. Elas voltam a começar assim que houver espaço.`;
+      case "ru":
+        return `Тяжёлые запуски на ${computer} остановлены: диск заполнен. Они начнутся снова, когда появится место.`;
+      case "vi":
+        return `Đã dừng lượt chạy nặng trên ${computer}: ổ đĩa đã đầy. Chúng sẽ chạy lại khi có chỗ trống.`;
+      case "zh-Hans":
+        return `${computer} 上的繁重运行已停止：磁盘已满。有空间后会重新开始。`;
+      case "zh-Hant":
+        return `${computer} 上的繁重執行已停止：磁碟已滿。有空間後會重新開始。`;
+      case "en-XA":
+        return `[Ĥéáṽý ŕûñš šţöþþéð öñ ${computer}: îţš ðîšķ îš ƒûļļ. Ţĥéý šţáŕţ áĝáîñ öñçé ţĥéŕé îš šþáçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Heavy runs stopped on ‬${computer}‮: its disk is full. They start again once there is space.‬`;
+    }
+    return `Heavy runs stopped on ${computer}: its disk is full. They start again once there is space.`;
+  }
+  function feedLoadLineStoppedNotWritable(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقفت التشغيلات الثقيلة على ${computer}: لا يستطيع Infinitary الكتابة في مجلد بياناته. ستبدأ من جديد عندما يستطيع.`;
+      case "cs":
+        return `Náročné běhy na ${computer} zastaveny: Infinitary nemůže zapisovat do své datové složky. Znovu začnou, jakmile bude moct.`;
+      case "de":
+        return `Aufwendige Läufe auf ${computer} angehalten: Infinitary kann seinen Datenordner nicht beschreiben. Sie starten wieder, sobald es das kann.`;
+      case "es":
+        return `Ejecuciones pesadas detenidas en ${computer}: Infinitary no puede escribir en su carpeta de datos. Vuelven a empezar en cuanto pueda.`;
+      case "fr":
+        return `Exécutions lourdes arrêtées sur ${computer} : Infinitary ne peut pas écrire dans son dossier de données. Elles reprennent dès qu’il le peut.`;
+      case "ja":
+        return `${computer} で重い実行を停止しました：Infinitary がデータフォルダーに書き込めません。書き込めるようになると再び始まります。`;
+      case "ko":
+        return `${computer}에서 무거운 실행이 멈췄습니다: Infinitary가 데이터 폴더에 쓸 수 없습니다. 쓸 수 있게 되면 다시 시작합니다.`;
+      case "pl":
+        return `Ciężkie uruchomienia na ${computer} zatrzymane: Infinitary nie może zapisywać w swoim folderze danych. Ruszą ponownie, gdy to będzie możliwe.`;
+      case "pt-BR":
+        return `Execuções pesadas paradas em ${computer}: o Infinitary não consegue gravar na pasta de dados. Elas voltam a começar assim que ele conseguir.`;
+      case "ru":
+        return `Тяжёлые запуски на ${computer} остановлены: Infinitary не может записать в свою папку данных. Они начнутся снова, когда сможет.`;
+      case "vi":
+        return `Đã dừng lượt chạy nặng trên ${computer}: Infinitary không ghi được vào thư mục dữ liệu. Chúng sẽ chạy lại khi ghi được.`;
+      case "zh-Hans":
+        return `${computer} 上的繁重运行已停止：Infinitary 无法写入其数据文件夹。可以写入后会重新开始。`;
+      case "zh-Hant":
+        return `${computer} 上的繁重執行已停止：Infinitary 無法寫入其資料檔案夾。可以寫入後會重新開始。`;
+      case "en-XA":
+        return `[Ĥéáṽý ŕûñš šţöþþéð öñ ${computer}: Îñƒîñîţáŕý çáññöţ ŵŕîţé îţš ðáţá ƒöļðéŕ. Ţĥéý šţáŕţ áĝáîñ öñçé îţ çáñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Heavy runs stopped on ‬${computer}‮: Infinitary cannot write its data folder. They start again once it can.‬`;
+    }
+    return `Heavy runs stopped on ${computer}: Infinitary cannot write its data folder. They start again once it can.`;
+  }
+  function feedLoadLineStoppedOther(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقفت التشغيلات الثقيلة على ${computer}: تعذّر حفظ طابورها. ستبدأ من جديد عند حفظه.`;
+      case "cs":
+        return `Náročné běhy na ${computer} zastaveny: jejich frontu se nepodařilo uložit. Znovu začnou, jakmile se uloží.`;
+      case "de":
+        return `Aufwendige Läufe auf ${computer} angehalten: Ihre Warteschlange ließ sich nicht speichern. Sie starten wieder, sobald sie gespeichert wird.`;
+      case "es":
+        return `Ejecuciones pesadas detenidas en ${computer}: no se pudo guardar su cola. Vuelven a empezar en cuanto se guarde.`;
+      case "fr":
+        return `Exécutions lourdes arrêtées sur ${computer} : leur file n’a pas pu être enregistrée. Elles reprennent dès qu’elle l’est.`;
+      case "ja":
+        return `${computer} で重い実行を停止しました：順番待ちを保存できませんでした。保存できると再び始まります。`;
+      case "ko":
+        return `${computer}에서 무거운 실행이 멈췄습니다: 대기열을 저장하지 못했습니다. 저장되면 다시 시작합니다.`;
+      case "pl":
+        return `Ciężkie uruchomienia na ${computer} zatrzymane: nie udało się zapisać ich kolejki. Ruszą ponownie, gdy się zapisze.`;
+      case "pt-BR":
+        return `Execuções pesadas paradas em ${computer}: não foi possível salvar a fila. Elas voltam a começar assim que ela for salva.`;
+      case "ru":
+        return `Тяжёлые запуски на ${computer} остановлены: их очередь не удалось сохранить. Они начнутся снова, когда она сохранится.`;
+      case "vi":
+        return `Đã dừng lượt chạy nặng trên ${computer}: không lưu được hàng chờ. Chúng sẽ chạy lại khi lưu được.`;
+      case "zh-Hans":
+        return `${computer} 上的繁重运行已停止：排队无法保存。保存成功后会重新开始。`;
+      case "zh-Hant":
+        return `${computer} 上的繁重執行已停止：排隊無法儲存。儲存成功後會重新開始。`;
+      case "en-XA":
+        return `[Ĥéáṽý ŕûñš šţöþþéð öñ ${computer}: ţĥéîŕ ļîñé çöûļð ñöţ ƀé šáṽéð. Ţĥéý šţáŕţ áĝáîñ öñçé îţ šáṽéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Heavy runs stopped on ‬${computer}‮: their line could not be saved. They start again once it saves.‬`;
+    }
+    return `Heavy runs stopped on ${computer}: their line could not be saved. They start again once it saves.`;
+  }
+  function feedLoadLineStoppedUnreadable(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقفت التشغيلات الثقيلة على ${computer}: تعذّرت قراءة طابور التشغيلات الثقيلة المحفوظ.`;
+      case "cs":
+        return `Náročné běhy na ${computer} zastaveny: uloženou frontu náročných běhů nelze přečíst.`;
+      case "de":
+        return `Aufwendige Läufe auf ${computer} angehalten: Die gespeicherte Warteschlange für aufwendige Läufe lässt sich nicht lesen.`;
+      case "es":
+        return `Ejecuciones pesadas detenidas en ${computer}: no se puede leer la cola de ejecuciones pesadas guardada.`;
+      case "fr":
+        return `Exécutions lourdes arrêtées sur ${computer} : la file des exécutions lourdes enregistrée est illisible.`;
+      case "ja":
+        return `${computer} で重い実行を停止しました：保存された重い実行の順番待ちを読み取れません。`;
+      case "ko":
+        return `${computer}에서 무거운 실행이 멈췄습니다: 저장된 무거운 실행 대기열을 읽을 수 없습니다.`;
+      case "pl":
+        return `Ciężkie uruchomienia na ${computer} zatrzymane: zapisanej kolejki ciężkich uruchomień nie da się odczytać.`;
+      case "pt-BR":
+        return `Execuções pesadas paradas em ${computer}: a fila de execuções pesadas salva não pode ser lida.`;
+      case "ru":
+        return `Тяжёлые запуски на ${computer} остановлены: сохранённую очередь тяжёлых запусков не удаётся прочитать.`;
+      case "vi":
+        return `Đã dừng lượt chạy nặng trên ${computer}: không đọc được hàng chờ tác vụ nặng đã lưu.`;
+      case "zh-Hans":
+        return `${computer} 上的繁重运行已停止：无法读取已保存的繁重运行排队。`;
+      case "zh-Hant":
+        return `${computer} 上的繁重執行已停止：無法讀取已儲存的繁重執行排隊。`;
+      case "en-XA":
+        return `[Ĥéáṽý ŕûñš šţöþþéð öñ ${computer}: ţĥé šáṽéð ĥéáṽý-ŕûñ ļîñé çáññöţ ƀé ŕéáð. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Heavy runs stopped on ‬${computer}‮: the saved heavy-run line cannot be read.‬`;
+    }
+    return `Heavy runs stopped on ${computer}: the saved heavy-run line cannot be read.`;
+  }
   function feedMerged() {
     switch (currentLanguage()) {
       case "ar":
@@ -316998,6 +317142,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedHandedToFirstmate,
     feedLineKeptByDirection,
     feedLineKeptOnCard,
+    feedLoadLineStoppedDiskFull,
+    feedLoadLineStoppedNotWritable,
+    feedLoadLineStoppedOther,
+    feedLoadLineStoppedUnreadable,
     feedMerged,
     feedMergesOnItsOwn,
     feedModelCreditsRanOut,
@@ -325024,6 +325172,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedHandedToFirstmate": [],
     "feedLineKeptByDirection": ["direction"],
     "feedLineKeptOnCard": [],
+    "feedLoadLineStoppedDiskFull": ["computer"],
+    "feedLoadLineStoppedNotWritable": ["computer"],
+    "feedLoadLineStoppedOther": ["computer"],
+    "feedLoadLineStoppedUnreadable": ["computer"],
     "feedMerged": [],
     "feedMergesOnItsOwn": [],
     "feedModelCreditsRanOut": [],
@@ -348633,6 +348785,7 @@ ${startersHtml()}`;
     /** Milliseconds since that computer saw it, on its own clock. */
     agoMs: crewBytesSchema
   });
+  const LOAD_STOP_CAUSES = ["disk-full", "not-writable", "unreadable", "other"];
   const loadSnapshotSchema = object({
     runs: array(loadRunSchema),
     /**
@@ -348646,7 +348799,13 @@ ${startersHtml()}`;
      * run at its claim (`load-scheduler.md`). Absent while it is on, and from an
      * older computer, whose line is always on.
      */
-    scheduler: literal("off").optional()
+    scheduler: literal("off").optional(),
+    /**
+     * The line refuses every claim because its saved holds could not be kept,
+     * and since when on that computer's wall clock (`load-line-stopped.md`). Absent
+     * while it keeps them, and from an older computer, whose stopped line answers nothing.
+     */
+    stopped: object({ cause: _enum(LOAD_STOP_CAUSES), since: number().int().nonnegative() }).optional()
   });
   const computerLoadReadingSchema = loadSnapshotSchema.extend({
     status: _enum(["fresh", "unknown"])

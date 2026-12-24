@@ -65,7 +65,7 @@ export class ComputerLoads {
   constructor(
     private readonly options: {
       local: Pick<LoadLine, "snapshot" | "reconsider" | "taskIds"> &
-        Partial<Pick<LoadLine, "endedRuns" | "endedKept" | "takePlaces">>;
+        Partial<Pick<LoadLine, "endedRuns" | "endedKept" | "takePlaces" | "stoppedBy">>;
       work: Pick<WorkDevices, "ask" | "inReach" | "takesCurrentWork" | "onWorkDevice">;
       overrides: (computerId: string) => string[];
       /** Tasks whose move off this computer waits: their waiting runs leave its line. */
@@ -143,7 +143,12 @@ export class ComputerLoads {
         this.localSnapshot = this.options.local.snapshot();
         return { status: "fresh", ...this.localSnapshot };
       } catch {
-        return { status: "unknown", runs: this.localSnapshot?.runs ?? [] };
+        const stopped = this.options.local.stoppedBy?.();
+        return {
+          status: "unknown",
+          runs: this.localSnapshot?.runs ?? [],
+          ...(stopped ? { stopped } : {}),
+        };
       }
     }
     const held = this.held.get(computerId);
@@ -151,7 +156,9 @@ export class ComputerLoads {
     const age = this.now() - held.at;
     return {
       ...held.snapshot,
+      // A stopped line admits nothing, so it reads as this computer's own stopped line does.
       status:
+        !held.snapshot.stopped &&
         held.known &&
         this.options.work.inReach(computerId) &&
         age >= 0 &&
@@ -359,7 +366,11 @@ export class ComputerLoads {
     this.held.set(computerId, { snapshot, at, known });
     this.projection?.delete(computerId);
     // A run's age and its line's free room move on every reading; only runs that moved change the presentation.
-    if (before?.known !== known || loadRunsKey(before.snapshot.runs) !== loadRunsKey(snapshot.runs))
+    if (
+      before?.known !== known ||
+      !before.snapshot.stopped !== !snapshot.stopped ||
+      loadRunsKey(before.snapshot.runs) !== loadRunsKey(snapshot.runs)
+    )
       this.options.changed?.();
     return true;
   }
