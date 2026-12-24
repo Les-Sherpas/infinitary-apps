@@ -22,7 +22,7 @@ import {
 } from "@core/host";
 import { hostEnv } from "@core/hostEnv";
 import { keptBrowserFolder } from "@core/keptProfiles";
-import { hostPlatform } from "@core/platform";
+import { hostPlatform, hostPlatformProfile } from "@core/platform";
 import { systemPolicyIo } from "@core/policy/readPolicy";
 import { settingFrom } from "@shared/envSettings";
 import { KEPT_PARTITION } from "@shared/taskBrowser";
@@ -61,6 +61,7 @@ import {
   protocolState,
   restream,
   screencast,
+  withinCapture,
 } from "./pageProtocol";
 
 /**
@@ -276,7 +277,19 @@ function windowOptions(width: number, height: number): BrowserWindowConstructorO
   };
 }
 
+/**
+ * Linux and Windows draw a task page offscreen, into memory. A window there
+ * that is never shown never presents the frame a screenshot waits for, so
+ * the browser answered every other screenshot only when the next one made
+ * it draw again, with an older frame, half drawn after a scroll (outside
+ * issues #540, #828 and #1606). The live view's picture stream and input
+ * go through the page's protocol either way. A Mac's hidden window answers
+ * every screenshot.
+ */
+const DRAW_OFFSCREEN = ["linux", "windows"].includes(hostPlatformProfile().system ?? "");
+
 const PAGE_PREFERENCES = {
+  offscreen: DRAW_OFFSCREEN,
   contextIsolation: true,
   nodeIntegration: false,
   nodeIntegrationInSubFrames: false,
@@ -775,6 +788,7 @@ async function drivePage(
     leaveSession();
   });
 
+  const commands = protocolCommands(shared, state);
   return {
     cookies: cookieJar(contents.session),
     storage: pageStorage(send, true, (origin) =>
@@ -813,7 +827,8 @@ async function drivePage(
       if (contents.isDestroyed() || !contents.isLoading()) return;
       await nextLoad(contents, SETTLE_MS);
     },
-    ...protocolCommands(shared, state),
+    ...commands,
+    capture: (options) => withinCapture(() => commands.capture(options)),
     watch: (onFrame) => {
       state.watcher = onFrame;
       screencast(send, state);

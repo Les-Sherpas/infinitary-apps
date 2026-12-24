@@ -796,6 +796,35 @@ async function streamPicture(
 }
 
 /**
+ * A screenshot must finish well before the browser command's overall
+ * deadline. A screenshot command the browser never answers would otherwise
+ * hold the page until that deadline, and an answer that came after it, once
+ * the next screenshot made the browser draw again, would be a stale or half
+ * drawn frame (outside issues #540 and #1606).
+ */
+export const CAPTURE_MS = 5_000;
+
+/** Run one picture within `CAPTURE_MS`; its signal aborts once the picture ends either way. */
+export async function withinCapture<T>(action: (signal: AbortSignal) => Promise<T>): Promise<T> {
+  const abort = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      action(abort.signal),
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(
+          () => reject(new Error("the browser window did not answer the screenshot")),
+          CAPTURE_MS,
+        );
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+    abort.abort();
+  }
+}
+
+/**
  * A picture taken from the page's picture stream rather than the browser's
  * screenshot, which Chrome on Linux never answers for a minimized window
  * (docs/task-browser.md, "Installed browser engines"). The visible page is
