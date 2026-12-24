@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "swap-and-take-back-journeys",
+      "reason": "Two end-to-end tests catch up with changes merged beside them: the Claude account swap journey says someone is at the Mac, and the take-back journey's scripted answers find the undo request when the replacement message arrives in the same turn. It changes only how the app is checked."
+    }
+  ]
+}
