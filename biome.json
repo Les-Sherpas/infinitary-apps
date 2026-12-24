@@ -720,6 +720,7 @@
         "!src/core/pi/personalizeTool.test.ts",
         "!src/core/plugins/pluginInstaller.test.ts",
         "!src/core/plugins/installSources.installer.test.ts",
+        "!src/core/plugins/listingCheck.integration.test.ts",
         "!src/core/sql/forkChildProcess.integration.test.ts",
         "!src/core/storage/storageThreads.integration.test.ts",
         "!src/core/threadsEndIdle.integration.test.ts",

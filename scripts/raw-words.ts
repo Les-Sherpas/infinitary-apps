@@ -779,6 +779,9 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/core/placed/windowsProcesses.ts": 12,
   "src/core/plugins/consentWords.ts": 8,
   "src/core/plugins/homePlugins.ts": 1,
+  // Split out of pluginInstaller.ts with its refusals, each now with its fix; read by the agent that adds a panel or runbook and by an author at the listing check, in English.
+  "src/core/plugins/installTree.ts": 40,
+  "src/core/plugins/listingScan.ts": 7,
   "src/core/plugins/mediatedFetch.ts": 1,
   "src/core/plugins/pluginInstaller.ts": 47,
   "src/core/plugins/pluginLint.ts": 10,
@@ -1107,6 +1110,8 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/shared/knowledge.ts": 7,
   "src/shared/leftoverPrograms.ts": 20,
   "src/shared/levelWords.ts": 6,
+  // A listing file's refusals, read by its author at the listing check, in English.
+  "src/shared/listings.ts": 9,
   "src/shared/liveValidation.ts": 35,
   "src/shared/liveValidationSummary.ts": 8,
   "src/shared/load.ts": 6,
