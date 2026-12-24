@@ -173,7 +173,6 @@ class PanelsTabJourney : TalkJourney() {
         home("panel-automation-off")
         requireThat(waitForGone(panelsTabSelector(), 30_000), "The tab leaves once no rule is saved")
         verifyPanelPresses()
-        verifyColumnHoldsItsPlace()
     }
 
     /**
@@ -198,6 +197,7 @@ class PanelsTabJourney : TalkJourney() {
         val queued = home("panel-desk-state", method = "GET")
         requireThat(queued.optString("startPolicy") == "when-ready", "The tap queued the task: $queued")
         requireThat(queued.optString("panel") == "Desk", "The task's record names the panel the tap came from: $queued")
+        if (!isWide()) verifyColumnHoldsItsPlace()
         home("panel-desk-remove")
         requireThat(waitForGone(panelsTabSelector(), 30_000), "The tab leaves with the desk")
 
@@ -227,21 +227,24 @@ class PanelsTabJourney : TalkJourney() {
     /**
      * The approved full-screen plan's "the words do not move on screen while the edges move", on Panels: a slow drag up
      * steps the top bar aside and a shorter one back brings it again, and each moves the panels' titles by the finger's
-     * travel alone, not the bar's 56 dp further. A wide window keeps its bar.
+     * travel alone, not the bar's 56 dp further. A wide window keeps its bar. The desk already shows; the panels added to
+     * make the column longer than the screen leave again.
      */
     private fun verifyColumnHoldsItsPlace() {
-        if (isWide()) return
-        for (panel in listOf("panel-seed", "panel-desk-seed", "panel-runbook-on", "panel-automation-on")) home(panel)
-        requireVisible(panelsTabSelector(), "the Panels tab for four panels", 30_000)
-        pressCtrl(KeyEvent.KEYCODE_4)
-        requireVisible(header("phone-tally"), "the tally's title", 20_000)
-        requireWordsOnPage("Settings granted", "The desk draws under the tally", 60_000)
+        // The tally comes last: it draws above the others, whose pages have their height while they still show.
+        home("panel-automation-on")
+        home("panel-runbook-on")
         requireWordsOnPage("The calm interface", "The runbook panel draws under the desk", 60_000)
+        home("panel-seed")
+        requireVisible(header("phone-tally"), "the tally's title", 20_000)
+        requireWordsOnPage("Add one", "The tally draws above the desk", 60_000)
         picture("panels-reading 1 at rest")
         dragColumn(-device.displayHeight / 3, barAfter = false)
         picture("panels-reading 2 the bar aside")
         dragColumn(device.displayHeight / 6, barAfter = true)
         picture("panels-reading 3 the bar back")
+        for (panel in listOf("panel-automation-off", "panel-runbook-off", "panel-remove")) home(panel)
+        requireThat(waitForGone(header("phone-tally"), 20_000), "The added panels leave the column")
     }
 
     /** Drags the column by `travel` px beside its pages, holding still before the finger lifts so no fling follows. */
