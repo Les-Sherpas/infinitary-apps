@@ -406,12 +406,20 @@ export class TaskClosing {
    * Each synchronous part runs as a named step (`host.step`), so the freeze
    * recorder tags a stall with the part running and times each part
    * (docs/freeze-recorder.md, "A task's close").
+   *
+   * A close waits for its read ahead (`readAhead`) before it changes
+   * anything, as if it had been called a moment later. One that must record
+   * before anything yields (`recordBeforeStop`) does not: its caller awaits
+   * the read ahead before its own last checks.
    */
   async closeTask(
     taskId: string,
     close: TaskClose,
     options: { recordBeforeStop?: boolean } = {},
   ): Promise<void> {
+    const ahead = options.recordBeforeStop ? undefined : this.host.tasks.readAheadOfClose(taskId);
+    // Nothing left to read costs no turn of the event loop.
+    if (ahead) await ahead;
     const step = this.host.step ?? (<T>(_name: string, run: () => T): T => run());
     // A promise this close awaits comes back wrapped, so its step times only
     // the synchronous start and leaves a rejection to this close.
@@ -547,8 +555,20 @@ export class TaskClosing {
       await children;
     }
     // Any close may release a row waiting on this task, or leave one
-    // waiting forever (the ready query and the dead-blocker card, P2).
+    // waiting forever (the ready query and the dead-blocker card, P2). The
+    // board update this close set off is often due by now, and in one turn
+    // with the sweep it holds the main thread for both.
+    if (this.host.ownTurn) await this.host.ownTurn();
     void step("close-gates", () => this.host.sweepGates(this.host.now()));
+  }
+
+  /**
+   * Reads the task's sessions ahead of its close, a slice at a time, so the
+   * close's own write, which keeps where the time went, parses only what was
+   * written since (docs/task-record.md, "A finished task's time, kept").
+   */
+  async readAhead(taskId: string): Promise<void> {
+    await this.host.tasks.readAheadOfClose(taskId);
   }
 
   /**
