@@ -911,6 +911,7 @@ const SEAT_LEFT_WORDS: Record<Exclude<SeatMoveReason, "instructions">, string> =
   refused: "had stopped answering",
   client: `could not run on ${HERE.this}`,
   unavailable: "was no longer available",
+  // i18n-exempt: a wake served to the first mate, never shown to a person
   crew_only: "now runs crewmates only",
 };
 
