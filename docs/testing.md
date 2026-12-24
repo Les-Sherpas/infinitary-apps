@@ -55,7 +55,7 @@ Record the version, selection reasons, files or parts, required platforms or dev
   Genuine signing, Keychain, microphone and quiet-host performance checks retain their own prerequisites and consent.
   Mixed files retain Linux coverage and their Mac-required cases: those prove different platform behavior.
   A check requiring a CI environment uses `platforms=mac` or `both` instead of equivalent local proof, not in addition.
-- Every edited Vitest file runs three total fresh invocations locally, including Linux-eligible files (the captain's INF-2273 override).
+- Every edited Vitest file runs three total fresh invocations locally, including Linux-eligible files (the captain's INF-2273 override), except on a conflict repair ("A conflict repair's gate").
   The pull request's check also runs each one once on Linux ("Notes"), since three changes whose edited tests passed their Mac rounds first failed on Linux in the merge batch (INF-3690's gap 3, the captain's "Yes: start it now"); the three local rounds stay.
   `pnpm test:repeats --base origin/main --workers <declared workers>` uses the existing changed-path reader and stops at the first failed or interrupted round without retries.
   A run where every round passed keeps its pass in the working copy's git folder, never in a commit: the working copy's tree as the run started and the selection that passed (`scripts/unit-repeats-pass.ts`).
@@ -829,7 +829,7 @@ Why: a local `pnpm check:changed` waits in the heavy-run line ("A local heavy ru
 The trade: a lint, type or release notes error shows in the code checks about 5 minutes after the push instead of before it, and takes one more push.
 The adherence lint is the one step of `pnpm check:changed` that a push's code checks do not run; its rules only warn, so it never fails a check, and the swept batch and main's full check run it on every renderer file.
 A branch built on a batch's or a practice version, whose branch check runs `pnpm check` but skips the rest of its code checks, the typecheck included ("A pushed branch"), gets them when it needs them from a plain `ci.yml` request on the branch, made once its branch check has ended ("A conflict repair's gate").
-A push owes the rest of its proof as before: each edited unit file's three local rounds ("This project's rulings on tests"), and the journeys and phone parts its change requests ("What a task branch requests").
+A push owes the rest of its proof as before: each edited unit file's three local rounds ("This project's rulings on tests"), and the journeys and phone parts its change requests ("What a task branch requests"); a conflict repair's push owes its own gate instead ("A conflict repair's gate").
 `tests/push-proof.test.ts` holds a push's code checks to every step of `pnpm check:changed` that can fail, and the adherence lint to warnings.
 
 `pnpm check:changed` (`scripts/check-changed.ts`) is an optional local run of those steps on the branch's changed files, on a CI-mode computer or not, and no push waits for it: Biome on the files its branch changed, the design adherence lint on the changed renderer files, every node script `pnpm check` runs (its project lints and generated-file `--check` scripts, read from `package.json`), the release-notes check once the branch has a commit, the size headroom ("The size check's warning line"), the phone contract flag ("What a pull request runs"), and the whole-project typecheck.
@@ -861,15 +861,23 @@ A break that others' changes bring into a branch file the rebase did not touch, 
 ### A conflict repair's gate
 
 A conflict repair is a rebuild this project's batch line asked for, a change brought up to date on a batch's or practice version or on `main`, declared with `check_change conflictRepair` (`docs/forge.md`, "A change rebuilt while it waits").
-It passes one gate, its branch checks, with focused tests before the push (INF-10875's plan, the captain's pick "Start now" on fix-one-gate).
+It passes one gate, its branch checks (INF-10875's plan, the captain's pick "Start now" on fix-one-gate).
+A rebuild on `main` runs no local tests before the push (the captain's pick "Skip them on main only").
+A rebuild on a batch or practice version runs focused tests first, once each, and none when nothing clashed.
+A rebuild whose `newBase` is a commit `main` already holds is on `main`; any other is on a batch or practice version.
+The gate stands in for everything another push runs locally: a rebuild runs no three rounds of an edited test file, no `@mac-only` case, no journey, no `pnpm check:changed` and no test file the focused tests do not name.
+On `main` too, a clash in a generated file is settled by running its script.
+A check requested on GitHub keeps its earlier proof, or is requested again, as "What a task branch requests" says.
 Repo rule: this is how this repository's crewmates work, and no app behavior reads it.
-Why: the change already passed its code checks before it was approved, and a local heavy run waits in the heavy-run line behind other tasks' runs; in one day four rebuilds waited 30 to 40 minutes there and the batch formed without them, while the branch check of a version built on a batch or practice version runs only its install and `pnpm check` and skips every other step ("A pushed branch").
+Why: the change already passed its code checks before it was approved, and a local heavy run waits in the heavy-run line behind other tasks' runs; in one day four rebuilds waited 30 to 40 minutes there and the batch formed without them.
+Why the gate names the runs it stands in for: crewmates who had read this section still queued the three rounds and a Mac run on top of its focused tests, since the rules that ask for those named no exception.
+Why the base decides: on `main` the branch check runs the typecheck and the tests the change reaches, while on a batch or practice version it runs only its install and `pnpm check` and skips every other step ("A pushed branch").
 The focused tests are `pnpm test` on the test files of the files whose merge clashed, and on the test files that changed on either side of that clash; a clash in a journey, phone or generated file runs the check that owns it ("What a task branch requests") or regenerates the file with its script.
 Run them directly, since a local `pnpm test` takes its own place in the line ("A local heavy run's place").
 Then push, read the branch checks and declare the repair; the batch's own checks run everything else beside the other changes.
 When the resolution edits anything beyond the clashing files, or the repair carries a fix for the change's own failing check, the code checks prove that too before the repair is declared: the branch check's own on a branch rebuilt on `main`, and on a branch rebuilt on a batch's or practice version, whose branch check runs `pnpm check` but skips the typecheck, a plain `ci.yml` request on the branch (`docs/forge.md`, "Verification workflow requests"), which runs the typecheck and the full lint on GitHub but not the size headroom.
 Make that request only once the branch check has ended: both runs share `ci.yml`'s concurrency group for the branch, so the request cancels a branch check still running, and a push made while the request runs cancels the request.
-The trade: a break that the resolution brings into a file no focused test covers shows in the branch check or the batch, so a hold of the batch becomes more likely than with the full gate.
+The trade: on `main` a break that the resolution brings in shows in the branch check, after the push, and costs one more push; on a batch or practice version one that no focused test covers shows only in the batch, so a hold of the batch becomes more likely than with the full gate.
 A held batch's fix and the send-back of a change take the same gate ("A held batch's repair"): the focused tests run directly on the test files of the files the fix or send-back edits, then the push and the branch checks, and the batch's rebuild runs everything else.
 Neither runs a heavy run that waits in the line; INF-16147's repair waited 66.0 minutes and INF-16234's 101.3 minutes in it while the batch stayed held.
 
@@ -880,7 +888,7 @@ Reserve for installs, cold or large typechecks, builds, browser suites and other
 `pnpm check:changed`, `pnpm test:repeats`, `pnpm typecheck`, `pnpm build` and a local `pnpm test` each take their own place in the line, sized to what they will run (below), so a wrapper's declaration around them adds nothing.
 Run local Vitest files with `pnpm test <files>` rather than `pnpm exec vitest run`: `pnpm test` asks the line before Vitest starts and loads no Vitest config just to ask.
 Installs keep their wrappers.
-A rebase alone does not make a check light, carry journey proof or waive test repeats.
+A rebase alone does not make a check light, carry journey proof or waive test repeats; a conflict repair owes no repeats ("A conflict repair's gate").
 
 A local `pnpm test:phone` gate, every local `playwright test` run (repeats included), `pnpm typecheck` (`scripts/typecheck.ts`, `TYPECHECK_NEEDS`), `pnpm build` (`scripts/build.ts`, `BUILD_NEEDS`, after its `prebuild` steps), `pnpm check:changed`, `pnpm test:repeats` (`scripts/unit-repeats.ts --run`), and local `vitest run` take a place before their heavy work (`scripts/heavy-run-place.ts`): the phone gate before it builds, a journey run in the e2e global setup before any test starts, `check:changed` after choosing its scope, `unit-repeats --run` once before its rounds, `pnpm test` (`scripts/vitest-run.ts`) before Vitest starts, sized from the test files its arguments name (any directory, name filter or no filter sizes it at most), and a direct `vitest run` in `tests/helpers/vitestGlobalSetup.ts` before workers start (watch mode is unchanged).
 `check:changed`, `test:repeats`, `typecheck`, `build`, `pnpm test` and a direct `vitest run` ask the line with their own work as the hold's program: the script starts itself again, or `pnpm test` starts Vitest, inside the held process group, and the first process waits for it and exits with its status (`rerun` in `scripts/heavy-run-place.ts`).
@@ -1716,7 +1724,7 @@ The journeys the chooser lists are not requested after the branch check: its `jo
 It runs on every push whose list has no earlier proof, and a crewmate requests those journeys by hand only to prove a version the push did not run.
 Before pushing, run `node scripts/affected-journeys.ts --request --base origin/main` from the committed head you intend to push.
 Its plain output keeps the CI file list on stdout and prints a local Mac command on stderr for each selected file with an `@mac-only` case.
-Run every new or edited `@mac-only` case locally on a Mac at that exact head, before pushing it, and record the head, selected files and result in the push report.
+Run every new or edited `@mac-only` case locally on a Mac at that exact head, before pushing it, and record the head, selected files and result in the push report; a conflict repair runs none ("A conflict repair's gate").
 The local command runs only the tagged cases in the named file; it does not replace CI's `mac_once` round of the edited file's other cases.
 Each other request goes once per task, at the final version, after the branch check's own jobs passed; the journey request's status stays failed until that request passes (below).
 A request that names its version (`ref`) names one a branch of the project holds, the task's pushed branch normally; the workflow refuses any other before anything checks it out (`docs/public-ci.md`, "A check requested by hand").
