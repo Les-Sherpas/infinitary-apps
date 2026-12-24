@@ -246,6 +246,23 @@ Sessions are never pruned automatically.
 The one automatic rewrite is words from outside (next section), which replaces passages and deletes no file.
 A scrub of closed crewmate sessions, if the captain asks for one, rewrites tool results and the Claude client's copies of them, images and thinking in place and never deletes a session file.
 
+## Crew status report files
+
+`crew_status` with a task's id answers with that task's last report, and a report past the excerpt limit (`MESSAGE_EXCERPT_LIMIT`, 10,000 characters) is cut there with a pointer to its whole text in `overflow/`.
+The file is named by the report's own words, `crew-status-report-<32 hexadecimal characters>.txt`, so a report has one file however often it is read (`crewStatusReport` in `src/core/crewReportFiles.ts`).
+The crew's lines, `crew_status` with no id, and the first mate's context show no report, so neither writes a file.
+
+Earlier versions gave each reading a file of its own under eight random characters, and most of those readings showed the report to nobody.
+Once a run, ten minutes after the start, `CrewReportFiles` judges these older files on a thread of its own: it removes each one whose name nothing kept holds, and keeps the rest.
+It looks for the names in every table of the database, in the first mate's conversations (`firstmate/sessions/`, `firstmate/claude/` and a retired `supervision/sessions/`), in the Claude client's own transcripts of them with the outputs it saved beside them, and in every crewmate's `sessions/`.
+Anything it cannot read, other than a file that is gone, ends the pass with nothing removed, and the next run tries again.
+The database is read first, since a waiting message moves from it into a conversation and no conversation is ever pruned.
+It never goes by a conversation's age: moving Infinitary to another computer dates every file anew.
+The pass rests as long as it works, so it uses at most half of one processor core, and one a quit ends starts over in the next run.
+A finished pass keeps its start time in the settings table (`crew-reports-judged-at`), and later runs judge only files written after it, so the files it kept never have the conversations read for them again.
+The Settings purge removes every crew status report file, since it removes the conversations that could name one.
+`src/core/crewReportFiles.test.ts` runs the pass over every set of places that can hold a name.
+
 ## Words from outside
 
 What an integration hands an agent from a kind that fences its words, Google's Gmail, Calendar, Drive, Docs and Sheets today (`google-data`, [Integrations](integrations.md#data-from-outside)), stays in saved conversations only for the days that kind declares (`IntegrationBinding.kept`).

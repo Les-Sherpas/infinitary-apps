@@ -75,6 +75,7 @@ export type CrewStatusEntry = {
    * (docs/helper.md, "Moving a task off a computer that is out of reach").
    */
   away?: string;
+  /** In one task's read only; the crew's lines leave it out. */
   lastReport?: string;
   /** Observed recovery after reopening; reading this never wakes the crewmate. */
   restart?: { at: string; text: string };

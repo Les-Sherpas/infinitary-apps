@@ -23,7 +23,7 @@ import { SESSION_ORDER_ROOM } from "@shared/sessionOrders";
 import { cutText } from "@shared/textCut";
 import { roundLinesWords } from "@shared/vocabulary";
 import { AttachmentUnavailableError, loadImages } from "../attachments";
-import { capWithOverflow } from "../overflow";
+import { crewStatusReport } from "../crewReportFiles";
 import type { CrewStatusEntry } from "../pi/crewTools";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import { INBOX_ATTEMPT_MAX, INBOX_PENDING_LIMIT, type InboxRow } from "../storage/inboxStore";
@@ -857,21 +857,24 @@ export class CrewFacts {
    * a runtime's live state when one exists, else the durable record's own
    * (an idle or interrupted crewmate a previous process left is still
    * steerable, and its last report rides the record across the restart).
-   * Closed rows (done, dropped) are history, not crew.
+   * Closed rows (done, dropped) are history, not crew. Only one task's read
+   * carries its `lastReport`: the crew's lines show none, and a long report's
+   * pointer needs a file (`crewStatusReport`).
    */
   crewStatus(taskId?: string): CrewStatusEntry[] {
     const tasks = this.core.options.tasks;
     return tasks.readProjection(() => {
       const record = taskId ? tasks.get(taskId) : undefined;
-      return this.readCrewStatus(taskId ? (record ? [record] : []) : tasks.listLive(), true);
+      return this.readCrewStatus(
+        taskId ? (record ? [record] : []) : tasks.listLive(),
+        taskId !== undefined,
+      );
     });
   }
 
   /**
    * These started tasks' lines for the first mate's context, which shows no
-   * report, so `lastReport` is left out: a report past the excerpt limit is
-   * written to a file for its pointer (`capWithOverflow`), and a context
-   * built on every turn left one more unread file per such report each time.
+   * report, so `lastReport` is left out, as from the crew's lines above.
    */
   startedCrew(records: readonly TaskRecord[]): CrewStatusEntry[] {
     return this.core.options.tasks.readProjection(() =>
@@ -900,7 +903,7 @@ export class CrewFacts {
       const runtime = this.core.tasks.get(record.id);
       const repo = record.repoId ? this.core.options.repos.get(record.repoId) : undefined;
       const reportText = reports ? runtime?.lastCompleteText || record.outcome || "" : "";
-      const lastReport = reportText ? capWithOverflow(reportText, "crew-status-report") : undefined;
+      const lastReport = reportText ? crewStatusReport(reportText) : undefined;
       const starting = this.core.options.tasks.starts.startAttemptOf(record.id);
       const start =
         !starting && (record.status === "open" || record.backlogSince != null)

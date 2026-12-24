@@ -37,6 +37,10 @@ it("purges every other task, every row and the first mate's transcripts past a f
     mkdirSync(paths.firstmateSessionsDir, { recursive: true });
     const firstmate = join(paths.firstmateSessionsDir, "seat.jsonl");
     writeFileSync(firstmate, `${JSON.stringify({ type: "session", id: "seat" })}\n`);
+    // INF-17317: a crew status report file goes with the conversations that name it.
+    const report = join(paths.overflowDir, "crew-status-report-9585aed0.txt");
+    mkdirSync(paths.overflowDir, { recursive: true });
+    writeFileSync(report, "The rivets are counted.");
 
     await expect(core.dispatch("inf:retention:purge", [])).rejects.toMatchObject({
       code: "EACCES",
@@ -44,6 +48,7 @@ it("purges every other task, every row and the first mate's transcripts past a f
     expect(core.services.tasks.list()).toEqual([]);
     expect(existsSync(join(paths.crewmatesDir, "t-rivets"))).toBe(false);
     expect(existsSync(firstmate)).toBe(false);
+    expect(existsSync(report)).toBe(false);
     expect(existsSync(join(evidence, "footer.png"))).toBe(true);
   } finally {
     if (existsSync(evidence)) chmodSync(evidence, 0o700);

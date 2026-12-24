@@ -176,7 +176,7 @@ parentPort.on("message", ({ id, ask }) => {
  * app.asar, which a thread's `require` cannot load a native module from, so
  * the thread takes the unpacked copy the package ships beside it.
  */
-function sqliteEntry(): string {
+export function sqliteEntry(): string {
   const resolved = createRequire(import.meta.url).resolve("better-sqlite3");
   return unpackedAsarPath(resolved) ?? resolved;
 }

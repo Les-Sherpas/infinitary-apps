@@ -55,6 +55,8 @@ export function capWithOverflow(
     keep?: "head" | "tail";
     force?: boolean;
     onFile?: (path: string) => void;
+    /** Name the file by its text, so capping the same text again writes that one file again. */
+    byContent?: boolean;
     /** Return the text as long as the capped one would be, writing no file. */
     measure?: boolean;
   } = {},
@@ -62,7 +64,12 @@ export function capWithOverflow(
   const { limit = MESSAGE_EXCERPT_LIMIT, keep = "head" } = opts;
   if (text.length <= limit && !opts.force) return text;
   const dir = dirFor();
-  const file = join(dir, `${tag}-${opts.measure ? "00000000" : randomUUID().slice(0, 8)}.txt`);
+  const id = opts.byContent
+    ? createHash("sha256").update(text).digest("hex").slice(0, 32)
+    : opts.measure
+      ? "00000000"
+      : randomUUID().slice(0, 8);
+  const file = join(dir, `${tag}-${id}.txt`);
   if (!opts.measure) {
     mkdirSync(dir, { recursive: true });
     writeFileSync(file, text, { encoding: "utf8", mode: 0o600 });

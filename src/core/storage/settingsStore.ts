@@ -1289,6 +1289,19 @@ export class SettingsStore {
   }
 
   /**
+   * When the last finished pass over earlier versions' crew status report
+   * files began (`CrewReportFiles`): it judged every one written by then.
+   */
+  getCrewReportsJudgedAt(): number | undefined {
+    const parsed = z.number().safeParse(this.get("crew-reports-judged-at"));
+    return parsed.success ? parsed.data : undefined;
+  }
+
+  setCrewReportsJudgedAt(at: number): void {
+    this.set("crew-reports-judged-at", at);
+  }
+
+  /**
    * The purged tasks whose folder a session the purge let go of may still
    * write into (`PurgedFolderHolds`). Each entry is read on its own, and only
    * a task id that names a folder inside `crewmates/` counts, since a start
