@@ -74,9 +74,7 @@ async function armFromView(view: LaunchedApp, shots: string): Promise<Locator> {
     UPDATE_NOTICES.available(OFFERED),
   );
   await runFromSearch(view.app, view.page, "updates.check");
-  await expect(row.locator("[data-home-update-line]")).toContainText(
-    m.updateCheckedNow(),
-  );
+  await expect(row.locator("[data-home-update-line]")).toContainText(m.updateCheckedNow());
   await expect(row.locator(`[data-home-follower-here]`)).toContainText(VIEW);
   // The captain's pick on INF-14651 (others_shown=rows): each computer that
   // follows shows its own step, here connected on the same version.

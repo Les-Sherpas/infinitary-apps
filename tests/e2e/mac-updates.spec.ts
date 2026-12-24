@@ -440,9 +440,7 @@ test("Check for updates finds a release published within the same four hours, by
     const version = page.locator('[data-setting="version"]');
     const button = version.getByRole("button", { name: UPDATE_WORDS.check, exact: true });
     const line = version.locator("[data-update-line]");
-    await expect(line).toHaveText(
-      `${UPDATE_NOTICES.latest("stable")} ${m.updateCheckedNow()}`,
-    );
+    await expect(line).toHaveText(`${UPDATE_NOTICES.latest("stable")} ${m.updateCheckedNow()}`);
     await untilFocused(button);
     expect(await button.evaluate((element) => element.matches(":focus-visible"))).toBe(true);
     // Tab reaches it: away and back again, once the stops before it hold still. The local
