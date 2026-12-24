@@ -799,9 +799,12 @@ it("refuses a comparison sheet whose named client is gone or reports another ver
   expect(existsSync(join(opts.out, "run-sheet.json"))).toBe(false);
 });
 
-// INF-16774: the app's first mate finds where new work goes in its context block's repos table, so the
-// comparison's first mate seat gets that block too, and words naming no project still file in the case's.
-it("serves the first mate seat its case project's repos row and projects read, so words naming no project file there", async () => {
+// The shakedown's Infinitary case, whose words name no project.
+const SHAKEDOWN_WORDS =
+  'our intake round card should default all new tasks to "start now" not "file it for later"';
+
+/** The comparison's first mate seat for the shakedown's Infinitary case, as the runner prepares it. */
+async function shakedownFirstmateSeat() {
   const root = scratchDir("compare-firstmate-");
   const mirror = join(root, "mirror");
   mkdirSync(mirror, { recursive: true });
@@ -828,9 +831,6 @@ it("serves the first mate seat its case project's repos row and projects read, s
   );
   const patch = join(root, "acceptance.patch");
   writeFileSync(patch, "");
-  // The shakedown's Infinitary case, whose words name no project.
-  const words =
-    'our intake round card should default all new tasks to "start now" not "file it for later"';
   const module = comparisonEvaluation(
     {
       scale: "pilot",
@@ -848,8 +848,8 @@ it("serves the first mate seat its case project's repos row and projects read, s
         base: git("rev-parse", "HEAD"),
         install: "true",
         delivery: "queue-pr" as const,
-        words,
-        goal: words,
+        words: SHAKEDOWN_WORDS,
+        goal: SHAKEDOWN_WORDS,
         seen: false,
         acceptance: { patch, command: ["/bin/true"] },
       })),
@@ -867,19 +867,31 @@ it("serves the first mate seat its case project's repos row and projects read, s
     [],
     module.comparison?.cases[index],
   );
+  const project = seat.repos.list().find(({ name }) => name === "infinitary");
+  const command = seat.spec.tools.find(({ name }) => name === SEAT_COMMAND_TOOL_NAME);
+  if (!project || !command) {
+    await seat.close();
+    throw new Error("The seat registered no infinitary project or holds no command tool");
+  }
+  const [context, captain] = parseServedInput(seat.prompt) ?? [];
+  const body = context?.kind === "context" ? context.body : "";
+  const block = decode(body.slice(body.indexOf("\n") + 1)) as {
+    repos?: unknown;
+    open_asks?: { ask_id: string }[];
+  };
+  return { seat, project, command, block, captain };
+}
+
+// INF-16774: the app's first mate finds where new work goes in its context block's repos table, so the
+// comparison's first mate seat gets that block too, and words naming no project still file in the case's.
+it("serves the first mate seat its case project's repos row and projects read, so words naming no project file there", async () => {
+  const { seat, project, command, block, captain } = await shakedownFirstmateSeat();
   try {
-    const project = seat.repos.list().find(({ name }) => name === "infinitary");
-    if (!project) throw new Error("The seat registered no infinitary project");
-    const [context, captain] = parseServedInput(seat.prompt) ?? [];
-    const body = context?.kind === "context" ? context.body : "";
-    const block = decode(body.slice(body.indexOf("\n") + 1)) as { repos?: unknown };
     expect(block.repos).toEqual([
       expect.objectContaining({ name: "infinitary", repo_id: project.id }),
     ]);
     expect(captain?.kind).toBe("user");
-    expect(withoutWordsMarks(captain?.body ?? "")).toContain(words);
-    const command = seat.spec.tools.find(({ name }) => name === SEAT_COMMAND_TOOL_NAME);
-    if (!command) throw new Error("The seat holds no command tool");
+    expect(withoutWordsMarks(captain?.body ?? "")).toContain(SHAKEDOWN_WORDS);
     const projects = await command.run({ command: "infinitary-app-axi state --area projects" });
     const lines = JSON.parse(projects.text.slice(projects.text.indexOf("\n") + 1)) as {
       action: string;
@@ -889,7 +901,40 @@ it("serves the first mate seat its case project's repos row and projects read, s
       expect.objectContaining({ id: project.id, name: "infinitary" }),
     ]);
     await command.run({
-      command: `infinitary-task-axi create --title 'Default new intake tasks to Start now' --repo-id ${project.id} --kind implement --goal 'New tasks on the intake round card default to Start now.' --user-words '${words}'`,
+      command: `infinitary-task-axi create --title 'Default new intake tasks to Start now' --repo-id ${project.id} --kind implement --goal 'New tasks on the intake round card default to Start now.' --user-words '${SHAKEDOWN_WORDS}'`,
+    });
+    expect((seat as WorkspaceHost).finished?.()).toBe(true);
+  } finally {
+    await seat.close();
+  }
+});
+
+// INF-17064: the app's first mate may name the captain's message its running turn read on the work it
+// files, so the comparison's seat holds its served turn as that turn and pays no refused filing call; a
+// message no step has read still waits for its own step, as in the app.
+it("lets the first mate seat name the message its served turn carries, and still refuses one no step read", async () => {
+  const { seat, project, command, block } = await shakedownFirstmateSeat();
+  try {
+    const served = block.open_asks?.map(({ ask_id }) => ask_id) ?? [];
+    expect(served).toHaveLength(1);
+    const unread = seat.tasks.capture.openAsk({
+      id: "b7d41c09",
+      text: "Also rename Keep for later on the intake round card to File for later.",
+    });
+    const create = (askId: string) =>
+      command.run({
+        command: `infinitary-task-axi create --title 'Default new intake tasks to Start now' --short-title 'Intake start now' --repo-id ${project.id} --kind implement --goal 'New tasks on the intake round card default to Start now.' --user-words '${SHAKEDOWN_WORDS}' --ask-id ${askId}`,
+      });
+    await expect(create(unread.id)).rejects.toThrow(
+      "ask_id must name a message a step has read; this one waits for its own step.",
+    );
+    expect(seat.tasks.list().filter(({ kind }) => kind === "work")).toEqual([]);
+    const filed = await create(served[0]!);
+    expect(filed.text).toMatch(/^Planned \S+ "Default new intake tasks to Start now"/);
+    const [task] = seat.tasks.list().filter(({ kind }) => kind === "work");
+    expect(seat.tasks.capture.originAbout(task!.id)).toMatchObject({
+      kind: "asked",
+      text: SHAKEDOWN_WORDS,
     });
     expect((seat as WorkspaceHost).finished?.()).toBe(true);
   } finally {
