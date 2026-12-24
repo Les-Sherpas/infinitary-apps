@@ -134,32 +134,44 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
       console.warn("[integrations] the Discord bots file could not be read; showing none");
       kept = { bots: [], whole: false, present: true };
     }
-    options.changed();
   })();
+  // Apart from the first read, so a view push that throws leaves every later call able to run.
+  loaded
+    .then(() => {
+      if (kept.whole && kept.present) options.changed();
+    })
+    .catch((error: unknown) =>
+      console.warn("[integrations] could not show the saved Discord bots", error),
+    );
   /** Writes in the order they were made, so a later one never lands under an earlier one. */
   let saving: Promise<void> = Promise.resolve();
   const read = (): SavedBot[] => kept.bots;
-  const write = (bots: SavedBot[]): Promise<void> => {
-    if (!kept.whole) throw new Error(m.integrationsDiscordFileUnreadable());
-    kept = { bots, whole: true, present: bots.length > 0 };
+  /**
+   * Change the bots as they stand when the write's turn comes. Memory moves
+   * only once the file is written, so a failed write leaves both as they were.
+   */
+  const write = (change: (bots: SavedBot[]) => SavedBot[]): Promise<void> => {
     const written = saving.then(async () => {
+      if (!kept.whole) throw new Error(m.integrationsDiscordFileUnreadable());
+      const bots = change(kept.bots);
       await mkdir(options.root, { recursive: true, mode: 0o700 });
-      if (bots.length === 0) {
-        await rm(file, { force: true });
-        return;
+      if (bots.length === 0) await rm(file, { force: true });
+      else {
+        const temp = `${file}.${process.pid}.tmp`;
+        await writeFile(temp, `${JSON.stringify({ bots })}\n`, { mode: 0o600 });
+        await rename(temp, file);
       }
-      const temp = `${file}.${process.pid}.tmp`;
-      await writeFile(temp, `${JSON.stringify({ bots })}\n`, { mode: 0o600 });
-      await rename(temp, file);
+      kept = { bots, whole: true, present: bots.length > 0 };
     });
     // The caller's promise carries a failed write; the queue only keeps the order.
     saving = written.catch(() => undefined);
     return written;
   };
-  const update = (id: string, change: (bot: SavedBot) => SavedBot): Promise<void> => {
-    const written = write(read().map((bot) => (bot.id === id ? change(bot) : bot)));
+  const changeOne = (id: string, change: (bot: SavedBot) => SavedBot) => (bots: SavedBot[]) =>
+    bots.map((bot) => (bot.id === id ? change(bot) : bot));
+  const update = async (id: string, change: (bot: SavedBot) => SavedBot): Promise<void> => {
+    await write(changeOne(id, change));
     options.changed();
-    return written;
   };
   const byId = (id: string): SavedBot => {
     const bot = read().find((each) => each.id === id);
@@ -251,7 +263,11 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
     signedOut: (connection) => read().find((bot) => bot.id === connection)?.signedOut === true,
     refused: (connection) => {
       holds.forget(connection);
-      update(connection, (bot) => ({ ...bot, signedOut: true })).catch((error: unknown) =>
+      // Marked in memory at once, so nothing more is sent with the token even if the file write fails.
+      const signOut = changeOne(connection, (bot) => ({ ...bot, signedOut: true }));
+      kept = { ...kept, bots: signOut(kept.bots) };
+      options.changed();
+      write(signOut).catch((error: unknown) =>
         console.warn("[integrations] could not save a Discord bot's refused token", error),
       );
     },
@@ -412,7 +428,13 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
         value: Buffer.from(token, "utf8"),
       });
       if (!ref) throw new Error(m.integrationsDiscordNoSecrets());
-      await write([...read(), { id, token: ref, ...found }]);
+      try {
+        await write((bots) => [...bots, { id, token: ref, ...found }]);
+      } catch (error) {
+        // A forget refused now leaves the entry for Forget on the Secrets page.
+        await options.keys.forgetHidden(ref).catch(() => false);
+        throw error;
+      }
       options.changed();
       return id;
     },
@@ -447,7 +469,7 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
       await loaded;
       const bot = read().find((each) => each.id === id);
       if (!bot) return;
-      await write(read().filter((each) => each.id !== id));
+      await write((bots) => bots.filter((each) => each.id !== id));
       holds.forget(id);
       unreachable.delete(id);
       // A forget refused now leaves the entry for Forget on the Secrets page.

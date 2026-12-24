@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DISCORD_PERMISSIONS, discordInvite, parseDiscordLink } from "@shared/discord";
 import { fencedSpans } from "@shared/outsideData";
@@ -622,6 +622,32 @@ describe("a Discord row", () => {
       ["discord", S.bot.username],
     ]);
     expect(again.saved?.()).toBe(true);
+  });
+
+  // The review of the bots file kept in memory: a failed write changes neither the rows nor Secrets.
+  it("shows no row and keeps no token when Connect cannot write the bots file", async () => {
+    const world = await discordWorld();
+    const blocked = join(world.root, `discord.json.${process.pid}.tmp`);
+    mkdirSync(blocked, { recursive: true });
+    await expect(world.binding.add({ token: world.discord.token })).rejects.toThrow();
+    expect(world.binding.connections()).toEqual([]);
+    expect(world.binding.saved?.()).toBe(false);
+    expect(await world.secrets.entries()).toEqual([]);
+    rmSync(blocked, { recursive: true });
+    expect(await world.binding.add({ token: world.discord.token })).toBe("discord");
+  });
+
+  it("keeps the row and its token when Remove cannot write the bots file", async () => {
+    const world = await discordWorld();
+    await world.binding.add({ token: world.discord.token });
+    await world.binding.add({ token: world.discord.otherToken });
+    const entries = (await world.secrets.entries()).length;
+    const blocked = join(world.root, `discord.json.${process.pid}.tmp`);
+    mkdirSync(blocked, { recursive: true });
+    await expect(world.binding.remove?.("discord")).rejects.toThrow();
+    expect(world.binding.connections().map((row) => row.id)).toEqual(["discord", "discord-2"]);
+    expect((await world.secrets.entries()).length).toBe(entries);
+    expect(readFileSync(join(world.root, "discord.json"), "utf8")).toContain('"id":"discord"');
   });
 
   it("never writes over a bots file it cannot read, and keeps no token for a refused Connect", async () => {
