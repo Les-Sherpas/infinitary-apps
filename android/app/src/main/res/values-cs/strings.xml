@@ -2756,7 +2756,7 @@
     <string name="feedFirstMateSet">První důstojník · %1$s</string>
     <string name="feedFirstmateStepFiled">Zařazeno pro vašeho prvního důstojníka po sloučení změny %1$s, jak uváděla její karta sloučení</string>
     <string name="feedFirstmateStepFiledWhy">Zařazeno pro vašeho prvního důstojníka po sloučení změny %1$s, jak uváděla její karta sloučení: %2$s</string>
-    <string name="feedFirstmateWaitedOnCommand">vlastní příkaz aplikace %1$s neodpověděl včas – váš první důstojník to zkusí znovu sám</string>
+    <string name="feedFirstmateWaitedOnCommand">váš první důstojník to zkusí znovu sám – příkaz aplikace %1$s neodpověděl včas</string>
     <string name="feedGuidanceKeepsPlace">Vaše sloučení úkolu „%1$s“ zůstává naplánované a jeho změna si drží své místo. Sloučí se, jakmile člen posádky uvede, že vaše novější zprávy schválenou práci nemění.</string>
     <string name="feedHandedToFirstmate">Předáno vašemu prvnímu důstojníkovi, který to udělá vlastními nástroji</string>
     <string name="feedLineKeptByDirection">Zůstává tady ve frontě náročných běhů, jak říká vaše zásada: %1$s</string>

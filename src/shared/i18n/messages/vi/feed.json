@@ -122,7 +122,7 @@
   "feedFirstMateSet": "Thuyền phó · {text}",
   "feedFirstmateStepFiled": "Đã chuyển cho thuyền phó của bạn khi {change} được gộp, đúng như thẻ gộp đã liệt kê",
   "feedFirstmateStepFiledWhy": "Đã chuyển cho thuyền phó của bạn khi {change} được gộp, đúng như thẻ gộp đã liệt kê: {why}",
-  "feedFirstmateWaitedOnCommand": "lệnh {command} của chính ứng dụng không trả lời kịp - thuyền phó của bạn sẽ tự thử lại",
+  "feedFirstmateWaitedOnCommand": "thuyền phó của bạn sẽ tự thử lại - lệnh {command} của ứng dụng không trả lời kịp",
   "feedGuidanceKeepsPlace": "Lệnh gộp \"{task}\" của bạn vẫn được giữ, và thay đổi của nó giữ nguyên chỗ. Nó được gộp khi thủy thủ nói rằng lời mới của bạn để nguyên công việc bạn đã duyệt.",
   "feedHandedToFirstmate": "Đã giao cho thuyền phó của bạn để tự thực hiện bằng các công cụ của mình",
   "feedLineKeptByDirection": "Vẫn ở hàng chờ tác vụ nặng tại đây, theo chỉ dẫn của bạn: {direction}",

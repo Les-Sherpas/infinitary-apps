@@ -122,7 +122,7 @@
   "feedFirstMateSet": "大副 · {text}",
   "feedFirstmateStepFiled": "{change} 合併時，依其合併卡片所列，記為大副的任務",
   "feedFirstmateStepFiledWhy": "{change} 合併時，依其合併卡片所列，記為大副的任務：{why}",
-  "feedFirstmateWaitedOnCommand": "應用程式自身的指令 {command} 沒有及時回應，你的大副會自動重試",
+  "feedFirstmateWaitedOnCommand": "你的大副會自動重試，應用程式的指令 {command} 沒有及時回應",
   "feedGuidanceKeepsPlace": "你對「{task}」的合併仍然保留，它的變更也留在原位。等船員說你的新話不改變你核准的工作後，它就會合併。",
   "feedHandedToFirstmate": "已交給大副，由大副用自己的工具完成",
   "feedLineKeptByDirection": "按你的指引，留在這裡繁重執行的排隊中：{direction}",

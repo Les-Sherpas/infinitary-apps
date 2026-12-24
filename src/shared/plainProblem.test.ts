@@ -32,7 +32,7 @@ describe("a turn cut while it waited on an app command", () => {
 
   it("names the command and never says the model ran out of time", () => {
     expect(plainProblem(cut)).toBe(
-      "the app's own command infinitary-app-axi change project-batch-control did not answer in time - your first mate tries again on its own",
+      "your first mate will try again - the app's command infinitary-app-axi change project-batch-control did not answer in time",
     );
   });
 

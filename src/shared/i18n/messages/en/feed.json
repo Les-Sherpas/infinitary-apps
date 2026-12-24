@@ -125,7 +125,7 @@
   "feedFirstMateSet": "First mate · {text}",
   "feedFirstmateStepFiled": "Filed for your first mate when {change} merged, as its merge card listed",
   "feedFirstmateStepFiledWhy": "Filed for your first mate when {change} merged, as its merge card listed: {why}",
-  "feedFirstmateWaitedOnCommand": "the app's own command {command} did not answer in time - your first mate tries again on its own",
+  "feedFirstmateWaitedOnCommand": "your first mate will try again - the app's command {command} did not answer in time",
   "feedGuidanceKeepsPlace": "Your merge of \"{task}\" is kept, and its change keeps its place. It merges once its crewmate says your newer words leave the work you approved as it was.",
   "feedHandedToFirstmate": "Handed to your first mate, which does it with its own tools",
   "feedLineKeptByDirection": "Stays in the heavy-run line here, as your direction says: {direction}",

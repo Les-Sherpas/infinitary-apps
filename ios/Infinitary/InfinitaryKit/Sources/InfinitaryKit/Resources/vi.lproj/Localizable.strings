@@ -2207,7 +2207,7 @@
 "feedFirstMateSet" = "Thuyền phó · %1$@";
 "feedFirstmateStepFiled" = "Đã chuyển cho thuyền phó của bạn khi %1$@ được gộp, đúng như thẻ gộp đã liệt kê";
 "feedFirstmateStepFiledWhy" = "Đã chuyển cho thuyền phó của bạn khi %1$@ được gộp, đúng như thẻ gộp đã liệt kê: %2$@";
-"feedFirstmateWaitedOnCommand" = "lệnh %1$@ của chính ứng dụng không trả lời kịp - thuyền phó của bạn sẽ tự thử lại";
+"feedFirstmateWaitedOnCommand" = "thuyền phó của bạn sẽ tự thử lại - lệnh %1$@ của ứng dụng không trả lời kịp";
 "feedGuidanceKeepsPlace" = "Lệnh gộp \"%1$@\" của bạn vẫn được giữ, và thay đổi của nó giữ nguyên chỗ. Nó được gộp khi thủy thủ nói rằng lời mới của bạn để nguyên công việc bạn đã duyệt.";
 "feedHandedToFirstmate" = "Đã giao cho thuyền phó của bạn để tự thực hiện bằng các công cụ của mình";
 "feedLineKeptByDirection" = "Vẫn ở hàng chờ tác vụ nặng tại đây, theo chỉ dẫn của bạn: %1$@";

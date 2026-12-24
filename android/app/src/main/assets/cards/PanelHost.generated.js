@@ -89205,37 +89205,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const command = input2.command;
     switch (currentLanguage()) {
       case "ar":
-        return `لم يُجب أمر التطبيق نفسه ${command} في الوقت المحدد - يعيد نائب القبطان المحاولة من تلقاء نفسه`;
+        return `سيعيد نائب القبطان المحاولة من تلقاء نفسه - لم يُجب أمر التطبيق ${command} في الوقت المحدد`;
       case "cs":
-        return `vlastní příkaz aplikace ${command} neodpověděl včas – váš první důstojník to zkusí znovu sám`;
+        return `váš první důstojník to zkusí znovu sám – příkaz aplikace ${command} neodpověděl včas`;
       case "de":
-        return `der app-eigene Befehl ${command} hat nicht rechtzeitig geantwortet – dein erster Offizier versucht es von selbst erneut`;
+        return `dein erster Offizier versucht es von selbst erneut – der App-Befehl ${command} hat nicht rechtzeitig geantwortet`;
       case "es":
-        return `el comando propio de la app ${command} no respondió a tiempo: tu primer oficial lo reintenta por su cuenta`;
+        return `tu primer oficial lo reintentará por su cuenta: el comando de la app ${command} no respondió a tiempo`;
       case "fr":
-        return `la commande de l’app ${command} n’a pas répondu à temps – votre second réessaie de lui-même`;
+        return `votre second réessaiera de lui-même – la commande de l’app ${command} n’a pas répondu à temps`;
       case "ja":
-        return `アプリ自身のコマンド ${command} が時間内に応答しませんでした - 一等航海士が自動でもう一度試します`;
+        return `一等航海士が自動でもう一度試します - アプリのコマンド ${command} が時間内に応答しませんでした`;
       case "ko":
-        return `앱 자체 명령 ${command}이(가) 제때 응답하지 않았어요. 일등항해사가 알아서 다시 시도해요`;
+        return `일등항해사가 알아서 다시 시도해요. 앱 명령 ${command}이(가) 제때 응답하지 않았어요`;
       case "pl":
-        return `własne polecenie aplikacji ${command} nie odpowiedziało na czas – twój pierwszy oficer sam spróbuje ponownie`;
+        return `twój pierwszy oficer sam spróbuje ponownie – polecenie aplikacji ${command} nie odpowiedziało na czas`;
       case "pt-BR":
-        return `o comando do próprio app ${command} não respondeu a tempo - seu imediato tenta de novo sozinho`;
+        return `seu imediato vai tentar de novo sozinho - o comando do app ${command} não respondeu a tempo`;
       case "ru":
-        return `собственная команда приложения ${command} не ответила вовремя — ваш старпом сам попробует ещё раз`;
+        return `ваш старпом сам попробует ещё раз — команда приложения ${command} не ответила вовремя`;
       case "vi":
-        return `lệnh ${command} của chính ứng dụng không trả lời kịp - thuyền phó của bạn sẽ tự thử lại`;
+        return `thuyền phó của bạn sẽ tự thử lại - lệnh ${command} của ứng dụng không trả lời kịp`;
       case "zh-Hans":
-        return `应用自身的命令 ${command} 没有及时响应——你的大副会自动重试`;
+        return `你的大副会自动重试——应用的命令 ${command} 没有及时响应`;
       case "zh-Hant":
-        return `應用程式自身的指令 ${command} 沒有及時回應，你的大副會自動重試`;
+        return `你的大副會自動重試，應用程式的指令 ${command} 沒有及時回應`;
       case "en-XA":
-        return `[ţĥé áþþ'š öŵñ çöɱɱáñð ${command} ðîð ñöţ áñšŵéŕ îñ ţîɱé - ýöûŕ ƒîŕšţ ɱáţé ţŕîéš áĝáîñ öñ îţš öŵñ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ýöûŕ ƒîŕšţ ɱáţé ŵîļļ ţŕý áĝáîñ - ţĥé áþþ'š çöɱɱáñð ${command} ðîð ñöţ áñšŵéŕ îñ ţîɱé ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮the app's own command ‬${command}‮ did not answer in time - your first mate tries again on its own‬`;
+        return `‮your first mate will try again - the app's command ‬${command}‮ did not answer in time‬`;
     }
-    return `the app's own command ${command} did not answer in time - your first mate tries again on its own`;
+    return `your first mate will try again - the app's command ${command} did not answer in time`;
   }
   function feedGuidanceKeepsPlace(input2) {
     const task = input2.task;

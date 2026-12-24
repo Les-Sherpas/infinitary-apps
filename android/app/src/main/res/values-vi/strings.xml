@@ -2483,7 +2483,7 @@
     <string name="feedFirstMateSet">Thuyền phó · %1$s</string>
     <string name="feedFirstmateStepFiled">Đã chuyển cho thuyền phó của bạn khi %1$s được gộp, đúng như thẻ gộp đã liệt kê</string>
     <string name="feedFirstmateStepFiledWhy">Đã chuyển cho thuyền phó của bạn khi %1$s được gộp, đúng như thẻ gộp đã liệt kê: %2$s</string>
-    <string name="feedFirstmateWaitedOnCommand">lệnh %1$s của chính ứng dụng không trả lời kịp - thuyền phó của bạn sẽ tự thử lại</string>
+    <string name="feedFirstmateWaitedOnCommand">thuyền phó của bạn sẽ tự thử lại - lệnh %1$s của ứng dụng không trả lời kịp</string>
     <string name="feedGuidanceKeepsPlace">Lệnh gộp \"%1$s\" của bạn vẫn được giữ, và thay đổi của nó giữ nguyên chỗ. Nó được gộp khi thủy thủ nói rằng lời mới của bạn để nguyên công việc bạn đã duyệt.</string>
     <string name="feedHandedToFirstmate">Đã giao cho thuyền phó của bạn để tự thực hiện bằng các công cụ của mình</string>
     <string name="feedLineKeptByDirection">Vẫn ở hàng chờ tác vụ nặng tại đây, theo chỉ dẫn của bạn: %1$s</string>

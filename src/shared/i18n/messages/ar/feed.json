@@ -137,7 +137,7 @@
   "feedFirstMateSet": "نائب القبطان · {text}",
   "feedFirstmateStepFiled": "سُجّلت لنائب القبطان عند دمج {change}، كما ذكرت بطاقة الدمج",
   "feedFirstmateStepFiledWhy": "سُجّلت لنائب القبطان عند دمج {change}، كما ذكرت بطاقة الدمج: {why}",
-  "feedFirstmateWaitedOnCommand": "لم يُجب أمر التطبيق نفسه {command} في الوقت المحدد - يعيد نائب القبطان المحاولة من تلقاء نفسه",
+  "feedFirstmateWaitedOnCommand": "سيعيد نائب القبطان المحاولة من تلقاء نفسه - لم يُجب أمر التطبيق {command} في الوقت المحدد",
   "feedGuidanceKeepsPlace": "دمجك لـ\"{task}\" محفوظ، ويبقى تغييره في مكانه. يُدمج حالما يقول فرد الطاقم إن كلماتك الأحدث تُبقي العمل الذي وافقت عليه كما هو.",
   "feedHandedToFirstmate": "سُلّمت إلى نائب القبطان، الذي ينفّذها بأدواته الخاصة",
   "feedLineKeptByDirection": "يبقى هنا في طابور التشغيلات الثقيلة، كما يقول توجيهك: {direction}",

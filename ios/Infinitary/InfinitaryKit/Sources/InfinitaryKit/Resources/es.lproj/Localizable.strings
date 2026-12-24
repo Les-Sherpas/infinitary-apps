@@ -2207,7 +2207,7 @@
 "feedFirstMateSet" = "Primer oficial · %1$@";
 "feedFirstmateStepFiled" = "Registrada para tu primer oficial cuando se fusionó %1$@, como indicaba su tarjeta de fusión";
 "feedFirstmateStepFiledWhy" = "Registrada para tu primer oficial cuando se fusionó %1$@, como indicaba su tarjeta de fusión: %2$@";
-"feedFirstmateWaitedOnCommand" = "el comando propio de la app %1$@ no respondió a tiempo: tu primer oficial lo reintenta por su cuenta";
+"feedFirstmateWaitedOnCommand" = "tu primer oficial lo reintentará por su cuenta: el comando de la app %1$@ no respondió a tiempo";
 "feedGuidanceKeepsPlace" = "Tu fusión de «%1$@» queda pendiente, y su cambio conserva su lugar. Se fusiona en cuanto su tripulante diga que tus palabras más recientes dejan el trabajo que aprobaste como estaba.";
 "feedHandedToFirstmate" = "Entregada a tu primer oficial, que la hace con sus propias herramientas";
 "feedLineKeptByDirection" = "Sigue aquí en la cola de ejecuciones pesadas, como dice tu directriz: %1$@";

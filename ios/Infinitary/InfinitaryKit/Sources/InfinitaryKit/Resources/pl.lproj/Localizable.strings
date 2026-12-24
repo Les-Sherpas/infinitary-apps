@@ -2207,7 +2207,7 @@
 "feedFirstMateSet" = "Pierwszy oficer · %1$@";
 "feedFirstmateStepFiled" = "Dodano dla twojego pierwszego oficera po scaleniu zmiany %1$@, zgodnie z jej kartą scalenia";
 "feedFirstmateStepFiledWhy" = "Dodano dla twojego pierwszego oficera po scaleniu zmiany %1$@, zgodnie z jej kartą scalenia: %2$@";
-"feedFirstmateWaitedOnCommand" = "własne polecenie aplikacji %1$@ nie odpowiedziało na czas – twój pierwszy oficer sam spróbuje ponownie";
+"feedFirstmateWaitedOnCommand" = "twój pierwszy oficer sam spróbuje ponownie – polecenie aplikacji %1$@ nie odpowiedziało na czas";
 "feedGuidanceKeepsPlace" = "Twoje scalenie zadania „%1$@” pozostaje w mocy, a jego zmiana zachowuje swoje miejsce. Zostanie scalona, gdy członek załogi potwierdzi, że twoje nowsze słowa nie zmieniają zatwierdzonej przez ciebie pracy.";
 "feedHandedToFirstmate" = "Przekazano twojemu pierwszemu oficerowi, który zrobi to własnymi narzędziami";
 "feedLineKeptByDirection" = "Zostaje tutaj w kolejce ciężkich uruchomień, zgodnie z twoją wytyczną: %1$@";

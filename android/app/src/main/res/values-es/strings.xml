@@ -2665,7 +2665,7 @@
     <string name="feedFirstMateSet">Primer oficial · %1$s</string>
     <string name="feedFirstmateStepFiled">Registrada para tu primer oficial cuando se fusionó %1$s, como indicaba su tarjeta de fusión</string>
     <string name="feedFirstmateStepFiledWhy">Registrada para tu primer oficial cuando se fusionó %1$s, como indicaba su tarjeta de fusión: %2$s</string>
-    <string name="feedFirstmateWaitedOnCommand">el comando propio de la app %1$s no respondió a tiempo: tu primer oficial lo reintenta por su cuenta</string>
+    <string name="feedFirstmateWaitedOnCommand">tu primer oficial lo reintentará por su cuenta: el comando de la app %1$s no respondió a tiempo</string>
     <string name="feedGuidanceKeepsPlace">Tu fusión de «%1$s» queda pendiente, y su cambio conserva su lugar. Se fusiona en cuanto su tripulante diga que tus palabras más recientes dejan el trabajo que aprobaste como estaba.</string>
     <string name="feedHandedToFirstmate">Entregada a tu primer oficial, que la hace con sus propias herramientas</string>
     <string name="feedLineKeptByDirection">Sigue aquí en la cola de ejecuciones pesadas, como dice tu directriz: %1$s</string>
