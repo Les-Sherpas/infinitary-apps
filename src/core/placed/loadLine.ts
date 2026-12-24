@@ -58,17 +58,14 @@ import {
   LoadRunCalls,
   PEAK_WAIT_MS,
 } from "./loadRunCalls";
+import { SharedPass } from "./loadSharedPass";
 import { awaitsLinux, memoryUsedBytes } from "./memoryUsed";
-import {
-  type ProcessesByPid,
-  type ProcessReading,
-  processesByPid,
-  readProcesses,
-} from "./processResources";
+import { type ProcessReading, readProcesses } from "./processResources";
 import { processRoots } from "./processRoots";
 import { nextQuietStretch, type QuietStretch } from "./quietStretch";
 import { emptyCapacity, pressureBlocksAdmission, resourceCapacity } from "./resourceCapacity";
 import type { CpuWindow, ProcessWindow } from "./resourceSampler";
+import { SampledProcesses } from "./sampledProcesses";
 import { windowsJobs } from "./windowsProcesses";
 
 export { JOURNAL_FILE, JOURNAL_MAX_BYTES } from "./loadJournal";
@@ -377,20 +374,8 @@ export class LoadLine {
    */
   private failure: (LoadStopped & { read: boolean }) | undefined;
   private stopped = false;
-  /**
-   * The sampler's newest process table and when its reading began, so a
-   * claim verifies a caller it already lists without another listing.
-   */
-  private table: { rows: ProcessReading[]; byPid: ProcessesByPid; at: number } | undefined;
-  /**
-   * The newest admission pass of this event-loop turn, kept only when it changed
-   * nothing: until the turn ends or something it read changes, another pass finds
-   * the same, so every claim asking in the turn shares it and one reading of the
-   * line. When the line's places move, every held claim asks again in one turn,
-   * and a pass for each held the main thread for 111 ms with 153 claims (INF-17257).
-   */
-  private settled: { held: readonly Held[]; runs?: ReadonlyMap<string, LoadRun> } | undefined;
-  private turnEnds = false;
+  private readonly sampled: SampledProcesses;
+  private readonly shared = new SharedPass();
   /** Held claims, each told when the line changes so it can see whether its run did. */
   private readonly listeners = new Set<LoadListener>();
   /** Runs that left the line, oldest first, until the home keeps them (`loadEnded.ts`). */
@@ -469,6 +454,7 @@ export class LoadLine {
       if ((error as NodeJS.ErrnoException).code !== "ENOENT")
         this.fail(new LoadStoreFailure("unreadable", { cause: error }), true);
     }
+    this.sampled = new SampledProcesses(() => this.now(), options.processes);
     this.unkept = new EndedRuns(options.endedFile ?? join(dirname(options.stateFile), ENDED_FILE));
     const places = join(dirname(options.stateFile), RESTART_PLACES_FILE);
     this.away = new RestartPlaces(places, this.wallNow(), options.closed);
@@ -478,7 +464,7 @@ export class LoadLine {
       held: () => this.held,
       commit: (next, why, keep, ending) => this.commit(next, why, keep, ending),
       processes: () => (options.processes ?? readProcesses)(),
-      rowsFor: (pid) => this.rowsFor(pid),
+      rowsFor: (pid) => this.sampled.rowsFor(pid),
       groupExists: (group) => (options.groupExists ?? loadGroupExists)(group),
       stopGroup: () => options.stopGroup ?? stopLoadGroup(this.jobs()),
       cancelling: this.cancelling,
@@ -500,7 +486,7 @@ export class LoadLine {
       watch: () => this.watch(),
       snapshot: () => this.snapshot(),
       runOf: (id) => this.runOf(id),
-      processesFor: (pid) => this.processesFor(pid),
+      processesFor: (pid) => this.sampled.byPidFor(pid),
       most: () => this.most(),
       empty: () => this.empty(),
       scheduled: () => this.scheduled(),
@@ -650,9 +636,7 @@ export class LoadLine {
       this.cpuSequence = observation.sequence;
     }
     this.latest = { observation, at: cpuWindow ? Math.min(started, cpuWindow.end) : started };
-    const byPid = processesByPid(processes ?? []);
-    // An unreadable table leaves no older one to verify callers by.
-    this.table = processes ? { rows: processes, byPid, at: this.latest.at } : undefined;
+    const byPid = this.sampled.take(processes, this.latest.at);
     try {
       if (processes) {
         // A group whose every process has exited holds only zombies a parent outside it has
@@ -919,29 +903,6 @@ export class LoadLine {
     for (const listener of [...this.listeners]) listener(shared);
   }
 
-  /**
-   * The sampler's table when it is fresh and lists the caller; otherwise a
-   * new listing, as for a wrapper born after the sampler's last reading.
-   */
-  private async rowsFor(pid: number): Promise<ProcessReading[] | null> {
-    return this.freshTable(pid)?.rows ?? (this.options.processes ?? readProcesses)();
-  }
-
-  /** `rowsFor` by process number: the sampler's table is indexed once, not once per claim. */
-  private async processesFor(pid: number): Promise<ProcessesByPid | null> {
-    const table = this.freshTable(pid);
-    if (table) return table.byPid;
-    const rows = await (this.options.processes ?? readProcesses)();
-    return rows && processesByPid(rows);
-  }
-
-  private freshTable(pid: number): LoadLine["table"] {
-    const table = this.table;
-    if (!table?.byPid.has(pid)) return undefined;
-    const age = this.now() - table.at;
-    return age >= 0 && age <= RESOURCE_MAX_AGE_MS ? table : undefined;
-  }
-
   /** Takes every moving task's runs that no wrapper was told to start out of the line. */
   private leaveForMoves(): void {
     const moving = this.options.moving?.();
@@ -1089,19 +1050,11 @@ export class LoadLine {
 
   private runOf(id: string): LoadRun {
     this.check();
-    const run = this.runsById().get(id);
+    const run = this.shared.runs(this.held, () => this.lineRuns().runs).get(id);
     if (!run) throw new Error("The requesting process group has ended.");
     // Admission age belongs to observation; a claim can withhold admission from a hold the line already runs.
     const { runningMs: _runningMs, quietMs: _quietMs, ...claim } = run;
     return claim;
-  }
-
-  private runsById(): ReadonlyMap<string, LoadRun> {
-    const settled = this.settledPass();
-    if (settled?.runs) return settled.runs;
-    const runs = new Map(this.lineRuns().runs.map((run) => [run.id, run]));
-    if (settled) settled.runs = runs;
-    return runs;
   }
 
   private observation():
@@ -1169,42 +1122,22 @@ export class LoadLine {
     return this.options.scheduler?.() !== false;
   }
 
-  /** A claim's admission: a pass, unless this turn's last one still stands (`settled`). */
+  /** A claim's admission: a pass, unless this turn's last one still stands (`SharedPass`). */
   private admitForClaim(): void {
     this.check();
     // Asking a task to move asks for no pass, so a claim that shares one looks for moves itself.
-    if (this.settledPass()) this.leaveForMoves();
-    if (!this.settledPass()) this.admit();
-  }
-
-  private settledPass(): LoadLine["settled"] {
-    return this.settled?.held === this.held ? this.settled : undefined;
-  }
-
-  /**
-   * Keeps the pass that just ended for the rest of this turn. The line's own
-   * changes drop it as they happen. A priority or override written in the
-   * same turn is read by the next pass: at once for a priority (`ComputerLoads.follow`),
-   * at the watch's next one for an override.
-   */
-  private settle(): void {
-    this.settled = { held: this.held };
-    if (this.turnEnds) return;
-    this.turnEnds = true;
-    setImmediate(() => {
-      this.turnEnds = false;
-      this.settled = undefined;
-    });
+    if (this.shared.stands(this.held)) this.leaveForMoves();
+    if (!this.shared.stands(this.held)) this.admit();
   }
 
   /** The hold's own wrapper asked, verified: an admission that lapsed uncollected is in line again. */
   private rejoins(id: string): void {
-    if (this.uncollected.delete(id)) this.settled = undefined;
+    if (this.uncollected.delete(id)) this.shared.drop();
   }
 
   private admit(): void {
     this.check();
-    this.settled = undefined;
+    this.shared.drop();
     const before = this.held;
     this.lapseUncollected();
     const overridden = oncePerTask((taskId) => this.options.overridden?.(taskId) === true);
@@ -1420,7 +1353,7 @@ export class LoadLine {
     this.room = room;
     for (const entry of entries) this.journal(entry);
     // A pass that started or took out a run may leave room the next one gives.
-    if (this.held === before) this.settle();
+    if (this.held === before) this.shared.keep(this.held);
   }
 
   /**
