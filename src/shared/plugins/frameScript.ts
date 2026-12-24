@@ -518,8 +518,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
         if (typeof key === "string") { known[key] = true; any = true; }
       });
       keys.known = any ? known : null;
-      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", linkWords, { once: true });
-      else linkWords();
+      rewriteLinks();
     } else if (data.type === "lit") {
       keys.lit = typeof data.key === "string" ? data.key : null;
       markLit();
@@ -533,24 +532,17 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
         }
       });
       entries.known = some ? named : null;
-      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", linkWords, { once: true });
-      else {
-        refreshEntries();
-        linkWords();
-      }
+      if (document.readyState !== "loading") refreshEntries();
+      rewriteLinks();
     } else if (data.type === "keys") {
       caps.pictures = data.pictures === true;
       caps.escape = data.escape === true;
       caps.expand = data.expand === true;
       caps.sound = data.sound === true;
       addresses.on = data.addresses === true;
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", tagPictures, { once: true });
-        if (addresses.on) document.addEventListener("DOMContentLoaded", linkWords, { once: true });
-      } else {
-        tagPictures();
-        if (addresses.on) linkWords();
-      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tagPictures, { once: true });
+      else tagPictures();
+      rewriteLinks();
     } else if (data.type === "expanded") {
       var back = expandable()[data.index];
       var detail;
@@ -1025,4 +1017,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-V536o/KpSml1Ax1hg1Eh3UsV+Y06WM+Jdbh1pGNQtp8=";
+export const FRAME_BRIDGE_SHA256 = "sha256-GkRyrgj16CizZD3L0mo4pal2yb2o3cM+bN4GVFMGv8M=";
