@@ -181,6 +181,8 @@ En una decisión, el trabajo que espera esa decisión sigue detenido hasta que r
 - **Apartar la tarjeta**: ⇧⌘M (Ctrl+Shift+M en Linux y Windows).
 - **Apartar todas las tarjetas o traerlas de vuelta**: ⌥⇧⌘M (Ctrl+Alt+Shift+M en Linux y Windows).
 
+Con un proyecto enfocado, **Apartar todas las tarjetas o traerlas de vuelta** trae de vuelta solo las tarjetas de ese proyecto y las de tu primer oficial; elige **Todos los proyectos** para traer de vuelta todas las tarjetas apartadas.
+
 Para traer de vuelta una tarjeta, haz clic en su tarea en Tareas.
 Tu primer oficial aparta una tarjeta solo cuando se lo pides, y puede traer de vuelta una tarjeta o todas.
 Puedes nombrar la tarjeta con tus propias palabras, incluso una cerrada, que vuelve solo para leer; cuando tus palabras encajan con más de una tarjeta, te pregunta a cuál te refieres.

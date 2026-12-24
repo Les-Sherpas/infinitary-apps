@@ -6213,6 +6213,11 @@
     <string name="refuseFirstMateShownNow">Ele já está sendo exibido</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">O Infinitary não conseguiu confirmar como esta cópia foi instalada</string>
     <string name="refuseNoCallIsOn">Nenhuma ligação em andamento</string>
+    <plurals name="refuseNoCardInThisProjectIsPutAside">
+        <item quantity="one">Nenhum cartão deste projeto foi deixado de lado; %1$s foi deixado de lado em outro projeto</item>
+        <item quantity="many">Nenhum cartão deste projeto foi deixado de lado; %1$s de cartões foram deixados de lado em outros projetos</item>
+        <item quantity="other">Nenhum cartão deste projeto foi deixado de lado; %1$s foram deixados de lado em outros projetos</item>
+    </plurals>
     <string name="refuseNoCardIsShown">Nenhum cartão está sendo mostrado</string>
     <string name="refuseNoCardIsShownOrPutAside">Nenhum cartão está sendo mostrado nem foi deixado de lado</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Nenhuma conversa de cartão está sendo lida acima da última mensagem</string>

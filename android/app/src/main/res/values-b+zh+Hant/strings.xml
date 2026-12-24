@@ -5785,6 +5785,9 @@
     <string name="refuseFirstMateShownNow">已在顯示</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary 無法確認這份程式的安裝方式</string>
     <string name="refuseNoCallIsOn">目前沒有通話</string>
+    <plurals name="refuseNoCardInThisProjectIsPutAside">
+        <item quantity="other">此專案中沒有放到一旁的卡片；其他專案中有 %1$s 張卡片放到一旁</item>
+    </plurals>
     <string name="refuseNoCardIsShown">目前沒有顯示卡片</string>
     <string name="refuseNoCardIsShownOrPutAside">目前沒有顯示或放到一旁的卡片</string>
     <string name="refuseNoCardThreadIsReadAboveIts">沒有卡片討論串停在最新訊息之前</string>

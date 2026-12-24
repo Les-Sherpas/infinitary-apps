@@ -5785,6 +5785,9 @@
     <string name="refuseFirstMateShownNow">すでに表示中です</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary はこのコピーのインストール方法を確認できませんでした</string>
     <string name="refuseNoCallIsOn">通話中ではありません</string>
+    <plurals name="refuseNoCardInThisProjectIsPutAside">
+        <item quantity="other">このプロジェクトで脇に置いたカードはありません。ほかのプロジェクトで%1$s枚を脇に置いています</item>
+    </plurals>
     <string name="refuseNoCardIsShown">カードが表示されていません</string>
     <string name="refuseNoCardIsShownOrPutAside">表示中のカードも脇に置いたカードもありません</string>
     <string name="refuseNoCardThreadIsReadAboveIts">最新メッセージより上を読んでいるカードのスレッドはありません</string>

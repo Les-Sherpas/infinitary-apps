@@ -160792,6 +160792,138 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No call is on`;
   }
+  function refuseNoCardInThisProjectIsPutAside(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: ${count}`;
+          case "one":
+            return `لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: ${count}`;
+          case "two":
+            return `لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: ${count}`;
+          case "few":
+            return `لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: ${count}`;
+          case "many":
+            return `لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: ${count}`;
+          default:
+            return `لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: ${count}`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `V tomto projektu není žádná karta dána stranou; ${count} karta je dána stranou v jiném projektu`;
+          case "few":
+            return `V tomto projektu není žádná karta dána stranou; ${count} karty jsou dány stranou v jiných projektech`;
+          case "many":
+            return `V tomto projektu není žádná karta dána stranou; ${count} karty je dáno stranou v jiných projektech`;
+          default:
+            return `V tomto projektu není žádná karta dána stranou; ${count} karet je dáno stranou v jiných projektech`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `In diesem Projekt liegt keine Karte beiseite; ${count} liegt in einem anderen Projekt beiseite`;
+          default:
+            return `In diesem Projekt liegt keine Karte beiseite; ${count} liegen in anderen Projekten beiseite`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `No hay ninguna tarjeta apartada en este proyecto; ${count} está apartada en otro proyecto`;
+          case "many":
+            return `No hay ninguna tarjeta apartada en este proyecto; ${count} de tarjetas están apartadas en otros proyectos`;
+          default:
+            return `No hay ninguna tarjeta apartada en este proyecto; ${count} están apartadas en otros proyectos`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Aucune carte de ce projet n’est mise de côté ; ${count} est mise de côté dans un autre projet`;
+          case "many":
+            return `Aucune carte de ce projet n’est mise de côté ; ${count} de cartes sont mises de côté dans d’autres projets`;
+          default:
+            return `Aucune carte de ce projet n’est mise de côté ; ${count} sont mises de côté dans d’autres projets`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `このプロジェクトで脇に置いたカードはありません。ほかのプロジェクトで${count}枚を脇に置いています`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `이 프로젝트에는 치워 둔 카드가 없어요. 다른 프로젝트에 ${count}장을 치워 뒀어요`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `W tym projekcie żadna karta nie jest odłożona na bok; ${count} jest odłożona na bok w innym projekcie`;
+          case "few":
+            return `W tym projekcie żadna karta nie jest odłożona na bok; ${count} są odłożone na bok w innych projektach`;
+          case "many":
+            return `W tym projekcie żadna karta nie jest odłożona na bok; ${count} jest odłożonych na bok w innych projektach`;
+          default:
+            return `W tym projekcie żadna karta nie jest odłożona na bok; ${count} karty jest odłożone na bok w innych projektach`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Nenhum cartão deste projeto foi deixado de lado; ${count} foi deixado de lado em outro projeto`;
+          case "many":
+            return `Nenhum cartão deste projeto foi deixado de lado; ${count} de cartões foram deixados de lado em outros projetos`;
+          default:
+            return `Nenhum cartão deste projeto foi deixado de lado; ${count} foram deixados de lado em outros projetos`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `В этом проекте нет убранных в сторону карточек; ${count} карточка убрана в сторону в другом проекте`;
+          case "few":
+            return `В этом проекте нет убранных в сторону карточек; ${count} карточки убраны в сторону в других проектах`;
+          case "many":
+            return `В этом проекте нет убранных в сторону карточек; ${count} карточек убрано в сторону в других проектах`;
+          default:
+            return `В этом проекте нет убранных в сторону карточек; ${count} карточки убрано в сторону в других проектах`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Không có thẻ nào trong dự án này được gác lại; ${count} thẻ đang được gác lại ở các dự án khác`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `此项目中没有放到一边的卡片；其他项目中有 ${count} 张卡片放到了一边`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `此專案中沒有放到一旁的卡片；其他專案中有 ${count} 張卡片放到一旁`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Ñö çáŕð îñ ţĥîš þŕöĵéçţ îš þûţ ášîðé; ${count} îš þûţ ášîðé îñ áñöţĥéŕ þŕöĵéçţ ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Ñö çáŕð îñ ţĥîš þŕöĵéçţ îš þûţ ášîðé; ${count} áŕé þûţ ášîðé îñ öţĥéŕ þŕöĵéçţš ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮No card in this project is put aside; ‬${count}‮ is put aside in another project‬`;
+          default:
+            return `‮No card in this project is put aside; ‬${count}‮ are put aside in other projects‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `No card in this project is put aside; ${count} is put aside in another project`;
+      default:
+        return `No card in this project is put aside; ${count} are put aside in other projects`;
+    }
+  }
   function refuseNoCardIsShown() {
     switch (currentLanguage()) {
       case "ar":
@@ -320484,6 +320616,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseFirstMateShownNow,
     refuseInfinitaryCouldNotConfirmHowThisCopy,
     refuseNoCallIsOn,
+    refuseNoCardInThisProjectIsPutAside,
     refuseNoCardIsShown,
     refuseNoCardIsShownOrPutAside,
     refuseNoCardThreadIsReadAboveIts,
@@ -328540,6 +328673,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseFirstMateShownNow": [],
     "refuseInfinitaryCouldNotConfirmHowThisCopy": [],
     "refuseNoCallIsOn": [],
+    "refuseNoCardInThisProjectIsPutAside": ["count"],
     "refuseNoCardIsShown": [],
     "refuseNoCardIsShownOrPutAside": [],
     "refuseNoCardThreadIsReadAboveIts": [],
