@@ -100,6 +100,7 @@ const NO_OTHER_ACCOUNTS: Pick<LiveVoiceModelsOptions, "bedrock" | "openAi" | "op
 type Converse = Parameters<CallFirstMate["converse"]>[0];
 
 let standIn: VoiceStandIn;
+let grokUrl: string;
 let settings: SettingsStore;
 let models: LiveVoiceModels;
 let usage: { taskId: string; accountId?: string; model: { provider: string; id: string } }[];
@@ -132,17 +133,9 @@ const listener = {
   },
 };
 
-beforeEach(async () => {
-  standIn = new VoiceStandIn();
-  const url = await standIn.start();
-  settings = new SettingsStore(openInMemoryDatabase());
-  usage = [];
-  listeners = [];
-  asked = [];
-  spokenAnswers = [];
-  heard = [];
-  gone = undefined;
-  models = new LiveVoiceModels({
+/** The call's voices on the Grok stand-in, with `extra` options such as a speech detector. */
+function modelsWith(extra: Partial<ConstructorParameters<typeof LiveVoiceModels>[0]>) {
+  return new LiveVoiceModels({
     settings,
     keys: NO_GEMINI_KEY,
     grokAccounts: () => [{ id: "grok-personal", enabled: true, kind: "subscription_oauth" }],
@@ -150,12 +143,26 @@ beforeEach(async () => {
       isUsingOAuth: () => true,
       getAuth: async () => ({ auth: { apiKey: "grok-sign-in-token" } }),
     }),
-    grokUrl: url,
+    grokUrl,
     ...NO_OTHER_ACCOUNTS,
     geminiUrl: "http://127.0.0.1:9",
     recordUsage: (input) => usage.push(input),
     testCallMs: 2_000,
+    ...extra,
   });
+}
+
+beforeEach(async () => {
+  standIn = new VoiceStandIn();
+  grokUrl = await standIn.start();
+  settings = new SettingsStore(openInMemoryDatabase());
+  usage = [];
+  listeners = [];
+  asked = [];
+  spokenAnswers = [];
+  heard = [];
+  gone = undefined;
+  models = modelsWith({});
   let asks = 0;
   calls = new Calls({
     voices: models,
@@ -1133,5 +1140,122 @@ describe("picking a live voice model", () => {
     );
     expect(standIn.urls).toEqual([]);
     expect(settings.getLiveVoice().pick).toBeNull();
+  });
+});
+
+/** A window or phone whose connection lists `call-turns`. */
+const turnsListener = { ...listener, turns: true };
+
+const turnsHeard = () => heard.flatMap((live) => (live.kind === "turn" ? [live.turn] : []));
+
+/**
+ * Part call-turns-core of INF-15922's approved plan: core owns a call's turns
+ * and sends each as it changes to a listener that reads them, "and keeps
+ * today's words pushes so older phones keep their captions"; "each audio
+ * push names its reply"; "each spoken request's message carries its turn".
+ */
+describe("a call's turns", () => {
+  async function spokenRequest(who: typeof listener): Promise<string> {
+    pickGrok();
+    const started = await calls.start({}, who);
+    if (!started.started) throw new Error(`call did not start: ${started.reason}`);
+    standIn.takesTurn("item-1");
+    standIn.hears("Show me the next important card", "item-1");
+    await until(() => heard.find((live) => live.kind === "words"), "the captain's words");
+    standIn.askForWork("Show me the next important card");
+    await until(() => asked[0], "the request reaching the first mate");
+    broadcast({
+      type: "user_turn",
+      text: "Show me the next important card",
+      spoken: true,
+      askId: "ask-1",
+    });
+    broadcast({
+      type: "firstmate_reply",
+      text: "The next card is the release plan.",
+      askId: "ask-1",
+    });
+    await until(() => heard.find((live) => live.kind === "audio"), "the voice saying the answer");
+    return started.callId;
+  }
+
+  it("sends a listener that reads turns one turn from the heard words through the request to the answer, under one key", async () => {
+    const callId = await spokenRequest(turnsListener);
+    const turns = turnsHeard();
+    expect(new Set(turns.map((turn) => turn.key))).toEqual(new Set([`${callId}.1`]));
+    expect(asked[0]?.callTurn).toBe(`${callId}.1`);
+    expect(turns.at(-1)).toMatchObject({
+      words: [{ id: "item-1", text: "Show me the next important card", settled: true, sent: true }],
+      requests: [{ ask: "ask-1", text: "Show me the next important card", open: false }],
+      working: false,
+      answer: "The next card is the release plan.",
+      closed: "answered",
+    });
+    const audio = heard.flatMap((live) => (live.kind === "audio" ? [live] : []));
+    expect(audio.every((live) => live.reply === turns.at(-1)?.voice?.reply)).toBe(true);
+    expect(audio[0]?.reply).toBeDefined();
+    calls.end(callId);
+    expect(turnsHeard().at(-1)).toMatchObject({ key: `${callId}.1`, closed: "answered" });
+  });
+
+  it("opens a turn hearing the captain at their first sound, before the provider writes any words", async () => {
+    // INF-15922, rule 2: a turn opens when the app's own speech detector
+    // hears the captain; the Dec 19 trace's words came 6.2 s after it.
+    const hears = (pcm: Buffer) => Promise.resolve(pcm.readInt16LE(2) === 1);
+    models = modelsWith({ speech: async () => ({ hears }) });
+    calls = new Calls({
+      voices: models,
+      firstMate: { converse: async () => {}, spokenOnCall: () => {} },
+      card: (id) => CARDS.get(id),
+      onEvent: () => () => {},
+      recordUsage: () => {},
+    });
+    pickGrok();
+    const started = await calls.start({}, turnsListener);
+    if (!started.started) throw new Error(`call did not start: ${started.reason}`);
+    const speech = Buffer.alloc(3_200);
+    speech.writeInt16LE(1, 2);
+    calls.audio(started.callId, speech.toString("base64"));
+    const opened = await until(() => turnsHeard()[0], "a turn");
+    expect(opened).toEqual({
+      key: `${started.callId}.1`,
+      words: [],
+      requests: [],
+      presses: [],
+      hearing: true,
+      working: false,
+    });
+    calls.audio(started.callId, Buffer.alloc(3_200).toString("base64"));
+    await until(() => turnsHeard()[1], "the turn after the captain stopped");
+    expect(turnsHeard()[1]).toMatchObject({ key: `${started.callId}.1`, hearing: false });
+    calls.end(started.callId);
+  });
+
+  it("holds a provider's taken item in its turn before its words arrive (rule 5)", async () => {
+    pickGrok();
+    const started = await calls.start({}, turnsListener);
+    if (!started.started) throw new Error(`call did not start: ${started.reason}`);
+    standIn.takesTurn("item-1");
+    const taken = await until(() => turnsHeard()[0], "a turn holding the taken item");
+    expect(taken).toMatchObject({
+      key: `${started.callId}.1`,
+      words: [{ id: "item-1", text: "", settled: false, sent: false }],
+    });
+    calls.end(started.callId);
+  });
+
+  it("sends a listener that does not read turns only today's pushes, with no turn and no reply on its audio", async () => {
+    const callId = await spokenRequest(listener);
+    calls.end(callId);
+    expect([...new Set(heard.map((live) => live.kind))].sort()).toEqual([
+      "audio",
+      "state",
+      "words",
+      "working",
+    ]);
+    expect(heard.filter((live) => live.kind === "audio" && "reply" in live)).toEqual([]);
+    expect(heard.find((live) => live.kind === "words" && live.who === "captain")).toMatchObject({
+      text: "Show me the next important card",
+    });
   });
 });
