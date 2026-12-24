@@ -210,7 +210,11 @@ export const liveVoiceCheckSchema = z.discriminatedUnion("outcome", [
 ]);
 export type LiveVoiceCheck = z.infer<typeof liveVoiceCheckSchema>;
 
-/** The pick as it stands: `ready` while a call can open on it, `unavailable` when its sign-in or key is gone. */
+/**
+ * The pick as it stands: `ready` while a call can open on it, `unavailable`
+ * when its sign-in or key is gone, `none` with nothing picked or a saved pick
+ * on a voice the app stopped offering.
+ */
 export const liveVoicePickStateSchema = z.enum(["none", "ready", "unavailable"]);
 
 export const liveVoiceViewSchema = z.strictObject({

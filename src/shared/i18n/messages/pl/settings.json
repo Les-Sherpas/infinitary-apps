@@ -1736,7 +1736,7 @@
   "settingsLiveVoiceThrough": "{model} przez dostawcę {provider}",
   "settingsLiveVoiceTurnOn": "Włącz",
   "settingsLiveVoiceTurnOnTitle": "Mów przez model {model}",
-  "settingsLiveVoiceUnavailable": "{model} · logowanie lub klucz nie są już dostępne",
+  "settingsLiveVoiceUnavailable": "{model} · niedostępny. Wybierz inny głos.",
   "settingsLiveVoiceUnlockBedrock": "Połącz Amazon Bedrock",
   "settingsLiveVoiceUnlockGrok": "Zaloguj się do Grok",
   "settingsLiveVoiceUnlockOpenai": "Dodaj klucz OpenAI",

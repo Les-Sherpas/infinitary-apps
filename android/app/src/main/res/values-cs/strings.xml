@@ -8447,7 +8447,7 @@
     <string name="settingsLiveVoiceThrough">%1$s přes %2$s</string>
     <string name="settingsLiveVoiceTurnOn">Zapnout</string>
     <string name="settingsLiveVoiceTurnOnTitle">Mluvit přes model %1$s</string>
-    <string name="settingsLiveVoiceUnavailable">%1$s · přihlášení nebo klíč už není k dispozici</string>
+    <string name="settingsLiveVoiceUnavailable">%1$s · nedostupný. Vyberte jiný hlas.</string>
     <string name="settingsLiveVoiceUnlockBedrock">Připojit Amazon Bedrock</string>
     <string name="settingsLiveVoiceUnlockGrok">Přihlásit se ke Groku</string>
     <string name="settingsLiveVoiceUnlockOpenai">Přidat klíč OpenAI</string>

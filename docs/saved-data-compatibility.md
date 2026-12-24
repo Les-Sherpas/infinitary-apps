@@ -1395,6 +1395,12 @@ The Live voice row (`live-voice`) keeps the picked model's ID, and an earlier bu
 The read changes nothing saved: the row keeps `gpt-live-1.1` until the person picks a voice again, so an earlier build still finds the pick it offered.
 Once this build writes `gpt-live-1.2`, an earlier build reads that pick as one it does not list and shows the voice as unavailable until the person picks again there.
 
+## A live voice pick saved on Gemini 2.5 or 3.1
+
+An earlier build offered Google's 2.5 and 3.1 live models, which this build no longer lists (`docs/live-voice.md`, "Settings").
+A pick saved on one stays in the Live voice row (`live-voice`) as saved, with its approval: Settings names it as unavailable, and a call reads it as no voice picked until the person picks another.
+An earlier build still lists that model and calls on it.
+
 ## Merging set at start from a direction
 
 A task the first mate set to merge by itself at its start keeps the direction it cited, with its revision and item, as the optional `autonomyDirection` of its policy edits in `task_policies`, or, when it was set as the task was filed, as the shape's optional `autonomy_direction` beside `autonomy_ask`, kept in `task_routing_requests` (`docs/delivery-rigor.md`, "Merging set at start from a direction").

@@ -8447,7 +8447,7 @@
     <string name="settingsLiveVoiceThrough">Модель %1$s через провайдера %2$s</string>
     <string name="settingsLiveVoiceTurnOn">Включить</string>
     <string name="settingsLiveVoiceTurnOnTitle">Говорить через модель %1$s</string>
-    <string name="settingsLiveVoiceUnavailable">Модель %1$s · её вход или ключ пропал</string>
+    <string name="settingsLiveVoiceUnavailable">Модель %1$s · недоступна. Выберите другой голос.</string>
     <string name="settingsLiveVoiceUnlockBedrock">Подключить Amazon Bedrock</string>
     <string name="settingsLiveVoiceUnlockGrok">Войти в Grok</string>
     <string name="settingsLiveVoiceUnlockOpenai">Добавить ключ OpenAI</string>
