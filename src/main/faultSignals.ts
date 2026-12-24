@@ -12,15 +12,20 @@ const FAULT_SIGNAL = "SIGTRAP";
 
 /**
  * Keeps a fault fatal for the rest of the process: takes away every
- * listener for its signal now, and each one added later, before the turn
- * that added it ends. A process whose fault signal has no listener gets the
- * system's own handling back, and ends.
+ * listener for its signal now, and lets no later one attach. Taking a later
+ * one away again would not do: on Linux the crash file is written by a
+ * handler of Electron's own for this signal, which Node replaces as a
+ * listener attaches and, as the last one goes, swaps for the system's
+ * default, so the app would end with no crash file (docs/crash-file.md).
+ * `once` and `prependOnceListener` attach through these three.
  */
 export function keepFaultSignalsFatal(): void {
   process.removeAllListeners(FAULT_SIGNAL);
-  process.on("newListener", (event: string | symbol, listener: (...args: unknown[]) => void) => {
-    // Added only once this event's own listeners have run: take it away then.
-    if (event === FAULT_SIGNAL)
-      queueMicrotask(() => process.removeListener(FAULT_SIGNAL, listener));
-  });
+  for (const name of ["on", "addListener", "prependListener"] as const) {
+    const attach: (...args: never[]) => NodeJS.Process = process[name];
+    Object.assign(process, {
+      [name]: (...args: [event: string | symbol, listener: () => void]) =>
+        args[0] === FAULT_SIGNAL ? process : Reflect.apply(attach, process, args),
+    });
+  }
 }
