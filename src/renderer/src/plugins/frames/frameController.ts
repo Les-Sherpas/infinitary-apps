@@ -130,8 +130,9 @@ export type FrameMountSpec = {
   /** A new document of the mount was born (its bridge posted `ready`). */
   onBorn?: () => void;
   /**
-   * Each document of the mount rebuilds its accessibility tree once, as it
-   * first draws: `initialize`'s `rebuildAccessibility` (bridge.ts).
+   * Each document of the mount rebuilds its accessibility tree where the
+   * host's engine would keep it stale: `initialize`'s `rebuildAccessibility`
+   * (bridge.ts).
    */
   rebuildsAccessibility?: boolean;
   onInteraction?: () => void;

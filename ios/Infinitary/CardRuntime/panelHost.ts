@@ -101,8 +101,8 @@ type Input = {
    */
   site?: string;
   /**
-   * Set on Android, whose WebView can keep the panel's document as an accessibility service first read it, still empty:
-   * the document has its accessibility tree rebuilt once, as it first draws (docs/android.md, "Panels").
+   * Set on Android, whose WebView can keep an element as an accessibility service first read it, still empty: the
+   * panel's document has its accessibility tree rebuilt as it fills (docs/android.md, "Panels").
    */
   rebuildsAccessibility?: boolean;
 };
