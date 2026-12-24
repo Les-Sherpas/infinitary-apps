@@ -34,6 +34,7 @@ import {
   net,
   type Session,
   type WebContents,
+  type WebPreferences,
 } from "electron";
 import { deferCoreDisposal } from "../lifecycle";
 import {
@@ -45,6 +46,7 @@ import {
 import { readInstalledBrowserPolicy } from "./chrome/chromePolicy";
 import { findInstalledBrowser, ownBrowserArguments } from "./chrome/findChrome";
 import { installedEngineOrder, openInEngine } from "./engineChoice";
+import { inputThroughFrames } from "./offscreenInput";
 import { systemClipboard } from "./pageClipboard";
 import { givePagePrompt } from "./pagePrompt";
 import {
@@ -64,6 +66,7 @@ import {
   streamCapture,
   withinCapture,
 } from "./pageProtocol";
+import type { SessionSend } from "./taskBrowserFrames";
 
 /**
  * The task browser's pages (docs/task-browser.md; docs/architecture.md
@@ -284,9 +287,7 @@ function windowOptions(width: number, height: number): BrowserWindowConstructorO
  * presents the frame the browser's screenshot waits for, so it answered
  * every other screenshot only when the next one made it draw again, with
  * an older frame, half drawn after a scroll (outside issues #540, #828 and
- * #1606). Drawing the page offscreen answers every screenshot too, but an
- * offscreen page never passes a click on to a frame from another site. A
- * Mac's hidden window answers every screenshot.
+ * #1606). A Mac's hidden window answers every screenshot.
  */
 const PICTURES_FROM_STREAM = ["linux", "windows"].includes(hostPlatformProfile().system ?? "");
 
@@ -303,6 +304,19 @@ const PAGE_PREFERENCES = {
   navigateOnDragDrop: false,
   safeDialogs: true,
 } as const;
+
+/**
+ * A Wayland compositor never gives a window that is never shown a frame, so
+ * there no picture, live view or wheel of a hidden page is ever answered: the
+ * page is drawn offscreen instead, into memory. Everywhere else the window
+ * stays an ordinary hidden one, since the browser finds the frame under a
+ * click only in such a window (`inputThroughFrames`). Chromium's own switch
+ * says which it is, set by Electron as it starts.
+ */
+function pagePreferences(): WebPreferences {
+  const wayland = app.commandLine.getSwitchValue("ozone-platform") === "wayland";
+  return { ...PAGE_PREFERENCES, offscreen: wayland };
+}
 
 /**
  * Leave a page's alert and confirm to its protocol alone (docs/task-browser.md,
@@ -509,7 +523,7 @@ async function openKeptPage(input: HostBrowserOpen): Promise<HostBrowserPage> {
   await keptProfileSession(input.proxy);
   const win = new BrowserWindow({
     ...windowOptions(input.viewport.width, input.viewport.height),
-    webPreferences: { partition: KEPT_PARTITION, ...PAGE_PREFERENCES },
+    webPreferences: { partition: KEPT_PARTITION, ...pagePreferences() },
   });
   keptPages.set(win.webContents.id, input);
   const mine = new Set<number>([win.webContents.id]);
@@ -606,7 +620,7 @@ async function openTaskPage(input: HostBrowserOpen): Promise<HostBrowserPage> {
 
   const win = new BrowserWindow({
     ...windowOptions(width, height),
-    webPreferences: { partition, ...PAGE_PREFERENCES },
+    webPreferences: { partition, ...pagePreferences() },
   });
   let ended = false;
   const end = (): void => {
@@ -698,7 +712,7 @@ async function drivePage(
       action: "allow",
       overrideBrowserWindowOptions: {
         ...windowOptions(popup.viewport.width, popup.viewport.height),
-        webPreferences: { ...PAGE_PREFERENCES },
+        webPreferences: pagePreferences(),
       },
     };
   });
@@ -721,13 +735,14 @@ async function drivePage(
   const dialogHeard = leaveDialogsToProtocol(contents);
   const protocol = contents.debugger;
   protocol.attach("1.3");
+  // A frame from another site is a target of its own, reached through its own session.
+  const reach: SessionSend = async <T = Record<string, unknown>>(
+    method: string,
+    params?: Record<string, unknown>,
+    sessionId?: string,
+  ): Promise<T> => (await protocol.sendCommand(method, params, sessionId)) as T;
   const shared: ProtocolPage = {
-    // A frame from another site is a target of its own, reached through its own session.
-    sendTo: async <T = Record<string, unknown>>(
-      method: string,
-      params?: Record<string, unknown>,
-      sessionId?: string,
-    ): Promise<T> => (await protocol.sendCommand(method, params, sessionId)) as T,
+    sendTo: contents.isOffscreen() ? inputThroughFrames(reach, () => state.frames) : reach,
     events,
     onRefused: open.onRefused,
     allow: open.allow,
