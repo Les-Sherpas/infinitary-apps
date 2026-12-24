@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "crew-orbit-split",
-      "reason": "Internal: the crew orbit's canvases, pointer, page buttons and published readings move into their own files, with two more tests over them; nothing a person sees changes."
+      "reason": "Internal: the crew orbit's canvases, pointer, page buttons and published readings move into their own files, with four more tests over them; nothing a person sees changes."
     }
   ]
 }
