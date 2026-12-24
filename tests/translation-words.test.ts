@@ -1,11 +1,15 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, expect, test } from "vitest";
-import { parseParts, pseudoParts } from "../../../scripts/generate-messages.ts";
-import { setCurrentLanguage } from "./current.ts";
-import { languageFormatTag, PSEUDO_LANGUAGES, SOURCE_LANGUAGE } from "./languages.ts";
-import { loadEveryLanguage } from "./load.ts";
-import * as compiled from "./messages.generated.ts";
+import { parseParts, pseudoParts } from "../scripts/generate-messages.ts";
+import { setCurrentLanguage } from "../src/shared/i18n/current.ts";
+import {
+  languageFormatTag,
+  PSEUDO_LANGUAGES,
+  SOURCE_LANGUAGE,
+} from "../src/shared/i18n/languages.ts";
+import { loadEveryLanguage } from "../src/shared/i18n/load.ts";
+import * as compiled from "../src/shared/i18n/messages.generated.ts";
 
 /**
  * The rule the compiled modules keep (docs/i18n.md, "The catalog"), however
@@ -24,7 +28,7 @@ const COUNTS = [0, 1, 2, 3, 5, 11, 21, 22, 101, 1.5, 1000, 1_000_000];
 const given = (name: string) => `<${name} $& {x} \`\${y}\`>`;
 
 function catalog(tag: string): Record<string, Entry> {
-  const folder = join(import.meta.dirname, "messages", tag);
+  const folder = join(import.meta.dirname, "../src/shared/i18n/messages", tag);
   return Object.assign(
     {},
     ...readdirSync(folder).map((file) => JSON.parse(readFileSync(join(folder, file), "utf8"))),
