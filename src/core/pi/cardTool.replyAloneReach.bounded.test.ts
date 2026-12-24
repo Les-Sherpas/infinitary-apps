@@ -20,9 +20,9 @@ import { piToolOf } from "./toolSpec";
  * holds_place, width and asks_again left out; then holds_place left out, false or true, width left
  * out, wide or full, and asks_again left out or given (17 combinations past all three left out),
  * with each of the six earlier fields left out or naming entries (64 combinations). Each is sent
- * on every reply alone shape - answers_message or not, and no mark, signs_off or settles - through
- * each door a first mate calls emit_card by: the shared argument check Claude, Antigravity and
- * commands run, Pi's own, and a command line. A command line's repeated list flag
+ * on every reply alone shape - answers_message or not, and no mark, signs_off, settles or
+ * puts_off - through each door a first mate calls emit_card by: the shared argument check Claude,
+ * Antigravity and commands run, Pi's own, and a command line. A command line's repeated list flag
  * cannot give an empty list, so there an empty reads, sql or files is left out; actions and
  * required_actions are one JSON flag each, which gives an empty list as `[]`.
  */
@@ -30,7 +30,7 @@ import { piToolOf } from "./toolSpec";
 type Reach = "absent" | "empty" | "named";
 type HoldsPlace = "absent" | "false" | "true";
 type Width = "absent" | "wide" | "full";
-type Mark = "none" | "signs_off" | "settles";
+type Mark = "none" | "signs_off" | "settles" | "puts_off";
 type Case = {
   reads: Reach;
   sql: Reach;
@@ -49,6 +49,10 @@ const REPLY = "Both proofs are on the card above; the crew's run log is there to
 const CARD_ID = "card-fm-crew-proof";
 const ASKED = 5897;
 const SETTLED = "Keep the live proof card";
+/** The captain's "show me this tomorrow at 9" on a Pacific-time computer, as the first mate puts it off. */
+const PUTS_OFF = { kind: "date", at: "2026-12-24T09:00:00-08:00" };
+/** That moment as the host keeps it, in milliseconds since 1970. */
+const PUT_OFF_AT = 1798131600000;
 const READS = ["tasks.board", "feed.recent"];
 const SQL = ["v_tasks_v1"];
 const FILES = [
@@ -117,7 +121,7 @@ function laterStates(): Later[] {
 /**
  * Every state of the six earlier fields with the later three left out (486), then every state of
  * the later three (17 besides all left out) with each earlier field left out or naming entries
- * (64), each on all six reply alone shapes.
+ * (64), each on all eight reply alone shapes.
  */
 function cases(): Case[] {
   const fields = [
@@ -128,7 +132,7 @@ function cases(): Case[] {
   ];
   return fields.flatMap((state) =>
     [true, false].flatMap((answersMessage) =>
-      (["none", "signs_off", "settles"] as const).map((mark) => ({
+      (["none", "signs_off", "settles", "puts_off"] as const).map((mark) => ({
         ...state,
         answersMessage,
         mark,
@@ -163,6 +167,7 @@ function argsOf(c: Case): Record<string, unknown> {
     ...(c.answersMessage ? { answers_message: ASKED } : {}),
     ...(c.mark === "signs_off" ? { signs_off: true } : {}),
     ...(c.mark === "settles" ? { settles: SETTLED } : {}),
+    ...(c.mark === "puts_off" ? { puts_off: PUTS_OFF } : {}),
   };
 }
 
@@ -192,6 +197,7 @@ function lineOf(c: Case): string {
     ...(c.answersMessage ? ["--answers-message", String(ASKED)] : []),
     ...(c.mark === "signs_off" ? ["--signs-off"] : []),
     ...(c.mark === "settles" ? ["--settles", bashQuote(SETTLED)] : []),
+    ...(c.mark === "puts_off" ? ["--puts-off", bashQuote(JSON.stringify(PUTS_OFF))] : []),
   ].join(" ");
 }
 
@@ -272,7 +278,7 @@ describe("the first mate's emit_card without a body", () => {
   for (const [name, door] of Object.entries(DOORS)) {
     it(`refuses reads, sql, files, actions, required_actions, validation_request, holds_place, width or asks_again in words and writes its line when it names none, through ${name}`, async () => {
       const all = cases();
-      expect(all).toHaveLength(9444);
+      expect(all).toHaveLength(12592);
       const host = firstmateEmitCard();
       const call = door(host.tool);
       for (const c of all) {
@@ -295,6 +301,7 @@ describe("the first mate's emit_card without a body", () => {
                 ...(c.answersMessage ? { answersMessage: ASKED } : {}),
                 ...(c.mark === "signs_off" ? { signsOff: true } : {}),
                 ...(c.mark === "settles" ? { settles: SETTLED } : {}),
+                ...(c.mark === "puts_off" ? { putsOff: { kind: "date", at: PUT_OFF_AT } } : {}),
               },
             ],
           ]);
