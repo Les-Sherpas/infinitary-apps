@@ -6625,6 +6625,16 @@
         <item quantity="many">Przekazać sekrety %1$s programom?</item>
         <item quantity="other">Przekazać sekrety %1$s programu?</item>
     </plurals>
+    <string name="secretsSealAction">Odzyskaj sekrety</string>
+    <string name="secretsSealCopyLocked">Baza kluczy jest zablokowana. Odblokuj ją, aby Infinitary mogło zaktualizować kopię do odzyskiwania, i spróbuj ponownie.</string>
+    <string name="secretsSealGroup">Inni członkowie grupy tss też mogą je otworzyć.</string>
+    <string name="secretsSealLibraries">Aby otwierać sekrety automatycznie, zainstaluj biblioteki TPM (libtss2 lub tpm2-tss).</string>
+    <string name="secretsSealNoCopy">Moduł TPM nie mógł otworzyć sekretów. Jeśli nie można użyć kopii w bazie kluczy, skorzystaj z kopii zapasowej lub zacznij od nowa w Ustawieniach → Sekrety.</string>
+    <string name="secretsSealRecover">TPM nie może otworzyć sekretów. Infinitary blokuje bazę kluczy, by sprawdzić hasło. Jeśli hasło jest błędne, pozostaje zablokowana. Odzyskiwanie zachowuje wartości, ale resetuje zapisane uprawnienia, „Zawsze dozwolone” i urządzenia zatwierdzające.</string>
+    <string name="secretsSealRestored">Przywrócono sekrety z kopii zapasowej. Uprawnienia i urządzenia zatwierdzające zostały zresetowane.</string>
+    <string name="secretsSealStarted">Lista sekretów jest teraz pusta. Dodaj ponownie każdy sekret.</string>
+    <string name="secretsSealStorage">TPM otwiera sekrety przy uruchamianiu. Od tej chwili programy działające na Twoim koncie mogą je odczytać. Zaszyfruj dysk, by chronić je w razie kradzieży komputera.</string>
+    <string name="secretsSealUnavailable">TPM nie może otworzyć sekretów. Sprawdź TPM i magazyn sekretów, a następnie uruchom ponownie Infinitary.</string>
     <string name="secretsStartOverNote">Zacznij od nowa usuwa zapisane sekrety i decyzje, zatwierdzenia z urządzeń oraz dostęp tymczasowy. Nie można tego cofnąć.</string>
     <string name="secretsWindowAdded">Komputer %1$s dodał sekret %2$s do Sekretów.</string>
     <string name="secretsWindowApprover">Komputer %1$s potwierdził, że urządzenie %2$s zatwierdza użycia sekretów.</string>

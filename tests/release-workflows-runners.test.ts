@@ -655,6 +655,8 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     "claude-managed-tier.yml:tier",
     // The AppImage restart check needs FUSE, which a container has none of.
     "appimage-relaunch.yml:restart",
+    // The Linux Secrets probe requires a disposable VM with KVM and swtpm.
+    "linux-secrets.yml:reboot",
     // Its callers (INF-2441): main.yml, the swept batch and a Linux-only request.
     "linux-startup.yml:runtime-facts",
     // INF-2465: main's wait for the alpha cut, which main.yml alone calls;

@@ -3,7 +3,7 @@ source:
   start:
     "db66a3082a8aaf6b"
   "#where-your-secrets-live":
-    "7c92e24963fa4af1"
+    "004ec17021ff1c10"
   "#keep-a-secret":
     "8e559d5b98643e7a"
   "#when-a-crewmate-needs-one-you-have-not-kept":
@@ -29,7 +29,7 @@ source:
   "#when-your-computer-cannot-confirm-you":
     "c37dafdcde97b615"
   "#when-secrets-cannot-open":
-    "d07749d460084ffb"
+    "a294734523c7b55a"
   "#signed-in-sites":
     "f344ddb68beb9138"
   "#when-your-first-mate-moves":
@@ -55,6 +55,13 @@ Abra **Ajustes** e depois **Segredos**, ou procure **Abrir Segredos** na busca d
 Quando seu imediato mora em um Mac, a linha abaixo da lista nele diz “Guardados neste computador. Sua tripulação os usa, mas nunca os vê, a menos que você copie um.”
 Em um computador que o controla, a linha nomeia esse Mac, como “Guardados em Mac mini, onde vive seu imediato. Sua tripulação os usa, mas nunca os vê.”
 No Linux e no Windows, ela diz que sua tripulação só os usa com a sua aprovação, mas que qualquer programa que você executa pode alcançá-los enquanto o cofre de segredos do seu sistema estiver desbloqueado.
+
+No Linux sem tela ou após uma inicialização com o chaveiro bloqueado, o Infinitary usa o TPM do computador, se disponível, assim que você desbloqueia o chaveiro.
+Se o computador usa o TPM sem armazenamento de segredos, não há cópia no chaveiro.
+O TPM abre os segredos na inicialização.
+A partir daí, os programas executados na sua conta podem lê-los.
+Criptografe o disco para protegê-los em caso de roubo do computador.
+systemd 250–255: Outros membros do grupo tss também podem abri-los.
 
 Os segredos ficam no computador onde seu imediato mora.
 Em um computador que controla seu imediato de outro lugar, **Ajustes** e depois **Segredos** mostra os mesmos segredos.
@@ -281,6 +288,14 @@ Com o GNOME Keyring, digite a senha do chaveiro no cartão, mesmo em outro compu
 Com o KWallet ou o KeePassXC, desbloqueie o armazenamento no próprio computador Linux.
 O cartão desaparece de todas as janelas assim que Segredos abre.
 
+Se o TPM for trocado ou apagado, escolha **Recuperar segredos** no cartão ou em Ajustes → Segredos e digite a senha do GNOME Keyring.
+O Infinitary bloqueia o chaveiro para verificar sua senha.
+Se ela estiver errada, ele permanece bloqueado.
+A recuperação mantém os valores, mas redefine as permissões salvas, “Sempre permitida” e os dispositivos de aprovação.
+Se você esqueceu a senha, usa KWallet ou KeePassXC ou não tem uma cópia válida, restaure um backup ou escolha **Recomeçar** em Ajustes → Segredos. O computador precisa confirmar sua identidade. Recomeçar apaga os valores. Se o computador usa um chaveiro, o Infinitary salva nele uma nova cópia de recuperação. Se ele estiver bloqueado, o Infinitary salva a cópia na próxima vez que ler os segredos com o chaveiro desbloqueado.
+
+Se o TPM abre os segredos mas o chaveiro impede a substituição, escolha **Desbloquear** e tente de novo. Se o TPM falhar em um computador que executa trabalho, entre novamente no serviço de hospedagem de código nesse computador.
+
 Se o cofre de segredos do seu computador estiver bloqueado, Segredos mostra **Armazenamento bloqueado**, com **Desbloquear ou verificar de novo**.
 Os pedidos continuam aguardando até ele abrir.
 
@@ -288,7 +303,7 @@ Se Segredos não conseguiu confirmar se um salvamento foi mantido, ele para até
 Depois de reiniciar, Segredos mantém o salvamento só se o seu cofre de segredos o aceitou.
 
 No Linux, se o armazenamento de segredos ainda não tem chaveiro, Segredos mostra **Sem chaveiro**, com **Configurar chaveiro**: o sistema pede, no próprio computador Linux, a senha do novo chaveiro; escolha sua senha de login para que o chaveiro abra sempre que você entrar.
-Sem nenhum armazenamento de segredos em execução, Segredos mostra **Sem armazenamento de segredos**: instale o GNOME Keyring, ou ative o armazenamento de segredos no KWallet ou no KeePassXC, e pressione **Verificar de novo**.
+Se nem o armazenamento de segredos nem o TPM estiverem disponíveis, Segredos mostra **Sem armazenamento de segredos**: instale o GNOME Keyring, ou ative o armazenamento de segredos no KWallet ou no KeePassXC, e pressione **Verificar de novo**.
 Um cartão que pede para você adicionar um segredo mostra o mesmo passo no lugar de **Salvar segredo**.
 
 Se seu imediato mora em um computador Linux sem tela, o aviso do próprio armazenamento de segredos não tem onde aparecer.

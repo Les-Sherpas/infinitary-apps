@@ -6404,6 +6404,16 @@
         <item quantity="many">Dar segredos a %1$s programas?</item>
         <item quantity="other">Dar segredos a %1$s programas?</item>
     </plurals>
+    <string name="secretsSealAction">Recuperar segredos</string>
+    <string name="secretsSealCopyLocked">O chaveiro está bloqueado. Desbloqueie-o para que o Infinitary atualize a cópia de recuperação e tente novamente.</string>
+    <string name="secretsSealGroup">Outros membros do grupo tss também podem abri-los.</string>
+    <string name="secretsSealLibraries">Para abrir os segredos automaticamente, instale as bibliotecas do TPM (libtss2 ou tpm2-tss).</string>
+    <string name="secretsSealNoCopy">O TPM não conseguiu abrir os segredos. Sem uma cópia utilizável no chaveiro, use um backup ou recomece em Ajustes → Segredos.</string>
+    <string name="secretsSealRecover">O TPM não conseguiu abrir os segredos. O Infinitary bloqueia o chaveiro para verificar sua senha. Se ela estiver errada, ele permanece bloqueado. A recuperação mantém os valores, mas redefine as permissões salvas, “Sempre permitida” e os dispositivos de aprovação.</string>
+    <string name="secretsSealRestored">Segredos restaurados do backup. As permissões e os dispositivos de aprovação foram redefinidos.</string>
+    <string name="secretsSealStarted">A lista de segredos agora está vazia. Adicione cada segredo novamente.</string>
+    <string name="secretsSealStorage">O TPM abre os segredos na inicialização. A partir daí, os programas executados na sua conta podem lê-los. Criptografe o disco para protegê-los em caso de roubo do computador.</string>
+    <string name="secretsSealUnavailable">O TPM não conseguiu abrir os segredos. Verifique o TPM e o armazenamento de segredos e reinicie o Infinitary.</string>
     <string name="secretsStartOverNote">Começar do zero apaga os segredos guardados, as decisões salvas, as aprovações de dispositivos e os acessos temporários. Essa ação não pode ser desfeita.</string>
     <string name="secretsWindowAdded">%1$s adicionou %2$s a Segredos.</string>
     <string name="secretsWindowApprover">%1$s confirmou que %2$s aprova usos de Segredos.</string>

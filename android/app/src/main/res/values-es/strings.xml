@@ -6404,6 +6404,16 @@
         <item quantity="many">¿Dar secretos a %1$s programas?</item>
         <item quantity="other">¿Dar secretos a %1$s programas?</item>
     </plurals>
+    <string name="secretsSealAction">Recuperar secretos</string>
+    <string name="secretsSealCopyLocked">El llavero está bloqueado. Desbloquéalo para que Infinitary pueda actualizar la copia de recuperación y vuelve a intentarlo.</string>
+    <string name="secretsSealGroup">Los demás miembros del grupo tss también pueden abrirlos.</string>
+    <string name="secretsSealLibraries">Para abrir Secretos automáticamente, instala las bibliotecas del TPM (libtss2 o tpm2-tss).</string>
+    <string name="secretsSealNoCopy">El TPM no pudo abrir Secretos. Si no hay una copia utilizable en el llavero, usa una copia de seguridad o empieza de nuevo en Ajustes → Secretos.</string>
+    <string name="secretsSealRecover">El TPM no pudo abrir Secretos. Infinitary bloquea el llavero para comprobar tu contraseña. Si es incorrecta, queda bloqueado. La recuperación conserva los valores, pero restablece los permisos guardados, «Siempre permitida» y los dispositivos de aprobación.</string>
+    <string name="secretsSealRestored">Se restauraron los secretos desde la copia de seguridad. Se restablecieron los permisos y los dispositivos de aprobación.</string>
+    <string name="secretsSealStarted">La lista de secretos está vacía. Vuelve a añadir cada secreto.</string>
+    <string name="secretsSealStorage">El TPM abre Secretos al arrancar. Desde entonces, los programas que se ejecutan con tu cuenta pueden leerlos. Cifra el disco para protegerlos si alguien se lleva el ordenador.</string>
+    <string name="secretsSealUnavailable">El TPM no pudo abrir Secretos. Comprueba el TPM y el almacén de secretos y reinicia Infinitary.</string>
     <string name="secretsStartOverNote">Empezar de nuevo borra tus secretos guardados, las decisiones guardadas, las aprobaciones de dispositivos y el acceso temporal. No puedes deshacerlo.</string>
     <string name="secretsWindowAdded">%1$s añadió %2$s a Secretos.</string>
     <string name="secretsWindowApprover">%1$s confirmó que %2$s aprueba usos de Secretos.</string>

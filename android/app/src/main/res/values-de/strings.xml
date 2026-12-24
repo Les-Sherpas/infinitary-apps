@@ -6183,6 +6183,16 @@
         <item quantity="one">Geheimnisse an %1$s Programm geben?</item>
         <item quantity="other">Geheimnisse an %1$s Programme geben?</item>
     </plurals>
+    <string name="secretsSealAction">Geheimnisse wiederherstellen</string>
+    <string name="secretsSealCopyLocked">Der Schlüsselbund ist gesperrt. Entsperre ihn, damit Infinitary die Wiederherstellungskopie aktualisieren kann, und versuche es erneut.</string>
+    <string name="secretsSealGroup">Auch andere Mitglieder der Gruppe tss können sie öffnen.</string>
+    <string name="secretsSealLibraries">Installiere die TPM-Bibliotheken (libtss2 oder tpm2-tss), damit die Geheimnisse automatisch geöffnet werden.</string>
+    <string name="secretsSealNoCopy">Das TPM konnte die Geheimnisse nicht öffnen. Ohne nutzbare Kopie im Schlüsselbund kannst du unter Einstellungen → Geheimnisse ein Backup verwenden oder neu anfangen.</string>
+    <string name="secretsSealRecover">Das TPM konnte die Geheimnisse nicht öffnen. Infinitary sperrt den Schlüsselbund, um dein Passwort zu prüfen. Bei einem falschen Passwort bleibt er gesperrt. Die Wiederherstellung behält die Werte bei, setzt aber gespeicherte Berechtigungen, „Immer erlaubt“ und bestätigende Geräte zurück.</string>
+    <string name="secretsSealRestored">Geheimnisse aus dem Backup wiederhergestellt. Berechtigungen und bestätigende Geräte wurden zurückgesetzt.</string>
+    <string name="secretsSealStarted">Die Liste der Geheimnisse ist jetzt leer. Füge jedes Geheimnis erneut hinzu.</string>
+    <string name="secretsSealStorage">Das TPM öffnet die Geheimnisse beim Start. Ab dann können Programme, die unter deinem Konto laufen, sie lesen. Verschlüssle die Festplatte, um sie bei einem Diebstahl des Computers zu schützen.</string>
+    <string name="secretsSealUnavailable">Das TPM konnte die Geheimnisse nicht öffnen. Prüfe das TPM und den Geheimnisspeicher und starte Infinitary neu.</string>
     <string name="secretsStartOverNote">Neu beginnen löscht deine gespeicherten Geheimnisse, gespeicherte Entscheidungen, Gerätefreigaben und befristeten Zugriff. Das lässt sich nicht rückgängig machen.</string>
     <string name="secretsWindowAdded">%1$s hat %2$s zu Geheimnisse hinzugefügt.</string>
     <string name="secretsWindowApprover">%1$s hat bestätigt, dass %2$s Nutzungen von Geheimnisse freigibt.</string>

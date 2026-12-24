@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, rm, stat } from "node:fs/promises";
 import { join } from "node:path";
+import { canReplaceSeal } from "@shared/secretSeal";
 import type { PairedCopyAnswer, PairedCopyInput } from "@shared/secrets";
 import { secretAllowsWhere } from "./approvalCard";
 import {
@@ -1634,14 +1635,7 @@ export class ProtectedSecrets implements SecretsBackend {
     );
   }
 
-  /**
-   * Start over where storage needs recovery (docs/secrets.md, "Starting over"):
-   * a fresh root and empty authority, activated by the one native write a
-   * restore makes, with no archive. A removed data folder beside its custody
-   * items reads as tampered, as a rolled-back record does; the owner cannot tell
-   * them apart, so only the captain's confirmed choice replaces that custody.
-   * Values sealed under the old root are left unreadable and history is kept.
-   */
+  /** Starting over keeps history only when the old root can still authenticate it. */
   startOver(
     pause: () => Promise<(() => void) | undefined>,
     window?: RecoveryWindow,
@@ -1650,7 +1644,12 @@ export class ProtectedSecrets implements SecretsBackend {
       if (this.retired) return "unavailable";
       const reading = await this.status();
       if (reading === "available" || reading === "uninitialized") return "unneeded";
-      if (reading === "locked" || reading === "unavailable") return reading;
+      if (
+        reading === "locked" ||
+        (reading === "unavailable" &&
+          (window || !canReplaceSeal(this.options.custody.seal?.state())))
+      )
+        return reading;
       const result = await this.replace({ operation: "start-over", window }, pause);
       return result === "restored" ? "started" : result === "invalid" ? "unavailable" : result;
     });

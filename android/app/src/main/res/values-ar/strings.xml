@@ -7067,6 +7067,16 @@
         <item quantity="many">هل تعطي الأسرار إلى %1$s برنامجًا؟</item>
         <item quantity="other">هل تعطي الأسرار إلى %1$s برنامج؟</item>
     </plurals>
+    <string name="secretsSealAction">استرداد الأسرار</string>
+    <string name="secretsSealCopyLocked">سلسلة المفاتيح مقفلة. افتحها ليتمكن Infinitary من تحديث نسخة الاسترداد، ثم أعد المحاولة.</string>
+    <string name="secretsSealGroup">يمكن أيضًا للأعضاء الآخرين في مجموعة tss فتحها.</string>
+    <string name="secretsSealLibraries">لفتح الأسرار تلقائيًا، ثبّت مكتبات TPM ‏(libtss2 أو tpm2-tss).</string>
+    <string name="secretsSealNoCopy">تعذّر على شريحة TPM فتح الأسرار. إذا لم تتوفر نسخة صالحة في سلسلة المفاتيح، استخدم نسخة احتياطية أو ابدأ من جديد في «الإعدادات»، «الأسرار».</string>
+    <string name="secretsSealRecover">تعذّر على شريحة TPM فتح الأسرار. يقفل Infinitary سلسلة المفاتيح للتحقق من كلمة مرورك. إذا أخطأت تبقى مقفلة. يحتفظ الاسترداد بالقيم لكنه يعيد ضبط الأذونات المحفوظة و«مسموح دائمًا» وأجهزة الموافقة.</string>
+    <string name="secretsSealRestored">تمت استعادة الأسرار من النسخة الاحتياطية وإعادة ضبط الأذونات وأجهزة الموافقة.</string>
+    <string name="secretsSealStarted">بدأت الأسرار من جديد بقائمة فارغة. أضف كل سر من جديد.</string>
+    <string name="secretsSealStorage">تفتح شريحة TPM الأسرار عند بدء التشغيل. منذ ذلك الحين يمكن للبرامج التي تعمل بحسابك قراءتها. شفّر القرص لحمايتها إذا أخذ أحدهم الكمبيوتر.</string>
+    <string name="secretsSealUnavailable">تعذّر على شريحة TPM فتح الأسرار. تحقق من الشريحة ومخزن الأسرار ثم أعد تشغيل Infinitary.</string>
     <string name="secretsStartOverNote">البدء من جديد يمسح أسرارك المخزّنة والقرارات المحفوظة وموافقات الأجهزة والوصول المؤقت. لا يمكنك التراجع عن ذلك.</string>
     <string name="secretsWindowAdded">أضاف %1$s ‏%2$s إلى الأسرار.</string>
     <string name="secretsWindowApprover">أكّد %1$s أن %2$s يوافق على استخدامات الأسرار.</string>

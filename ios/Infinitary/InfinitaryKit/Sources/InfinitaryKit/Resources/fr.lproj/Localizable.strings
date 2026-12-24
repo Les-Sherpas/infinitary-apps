@@ -5296,6 +5296,16 @@
 "secretsRowsOn" = "Sur %1$@";
 "secretsRowsOnce" = "Chaque exécution cochée, cette fois seulement";
 "secretsRowsTicked" = " cochées";
+"secretsSealAction" = "Récupérer les secrets";
+"secretsSealCopyLocked" = "Le trousseau est verrouillé. Déverrouillez-le pour qu’Infinitary puisse mettre à jour la copie de récupération, puis réessayez.";
+"secretsSealGroup" = "Les autres membres du groupe tss peuvent aussi les ouvrir.";
+"secretsSealLibraries" = "Pour ouvrir les secrets automatiquement, installez les bibliothèques TPM (libtss2 ou tpm2-tss).";
+"secretsSealNoCopy" = "Le TPM n’a pas pu ouvrir les secrets. Sans copie utilisable dans le trousseau, utilisez une sauvegarde ou repartez de zéro dans Réglages → Secrets.";
+"secretsSealRecover" = "Le TPM n’a pas pu ouvrir les secrets. Infinitary verrouille le trousseau pour vérifier votre mot de passe. En cas d’erreur, il reste verrouillé. La récupération conserve les valeurs mais réinitialise les autorisations enregistrées, « Toujours autorisée » et les appareils d’approbation.";
+"secretsSealRestored" = "Les secrets ont été restaurés à partir de la sauvegarde. Les autorisations et les appareils d’approbation ont été réinitialisés.";
+"secretsSealStarted" = "La liste des secrets est maintenant vide. Ajoutez à nouveau chaque secret.";
+"secretsSealStorage" = "Le TPM ouvre les secrets au démarrage. Les programmes lancés sous votre compte peuvent alors les lire. Chiffrez le disque pour les protéger en cas de vol de l’ordinateur.";
+"secretsSealUnavailable" = "Le TPM n’a pas pu ouvrir les secrets. Vérifiez le TPM et le stockage des secrets, puis redémarrez Infinitary.";
 "secretsStartOverNote" = "Tout recommencer efface vos secrets stockés, vos décisions enregistrées, les approbations des appareils et les accès temporaires. Cette action est irréversible.";
 "secretsWindowAdded" = "%1$@ a ajouté %2$@ à Secrets.";
 "secretsWindowApprover" = "%1$@ a confirmé que %2$@ approuve les utilisations de Secrets.";

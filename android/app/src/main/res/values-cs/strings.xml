@@ -6625,6 +6625,16 @@
         <item quantity="many">Předat tajné údaje %1$s programu?</item>
         <item quantity="other">Předat tajné údaje %1$s programům?</item>
     </plurals>
+    <string name="secretsSealAction">Obnovit tajné údaje</string>
+    <string name="secretsSealCopyLocked">Klíčenka je zamčená. Odemkněte ji, aby Infinitary mohlo aktualizovat kopii pro obnovení, a zkuste to znovu.</string>
+    <string name="secretsSealGroup">Otevřít je mohou i ostatní členové skupiny tss.</string>
+    <string name="secretsSealLibraries">Pro automatické otevření tajných údajů nainstalujte knihovny TPM (libtss2 nebo tpm2-tss).</string>
+    <string name="secretsSealNoCopy">TPM nedokázal otevřít tajné údaje. Bez použitelné kopie v klíčence použijte zálohu nebo začněte znovu v Nastavení → Tajné údaje.</string>
+    <string name="secretsSealRecover">TPM nemohl otevřít tajné údaje. Infinitary zamkne klíčenku, aby ověřil heslo. Při chybném hesle zůstane zamčená. Obnova zachová hodnoty, ale resetuje uložená oprávnění, „Vždy povoleno“ a schvalující zařízení.</string>
+    <string name="secretsSealRestored">Tajné údaje se obnovily ze zálohy. Oprávnění a schvalující zařízení se resetovaly.</string>
+    <string name="secretsSealStarted">Seznam tajných údajů je teď prázdný. Přidejte každý údaj znovu.</string>
+    <string name="secretsSealStorage">TPM při spuštění otevře tajné údaje. Od té chvíle je mohou číst programy běžící pod vaším účtem. Zašifrujte disk, aby byly chráněné při krádeži počítače.</string>
+    <string name="secretsSealUnavailable">TPM nemohl otevřít tajné údaje. Zkontrolujte TPM a úložiště tajných údajů a restartujte Infinitary.</string>
     <string name="secretsStartOverNote">Začít znovu vymaže uložené tajné údaje, rozhodnutí, schválení ze zařízení a dočasný přístup. Tuto akci nelze vrátit.</string>
     <string name="secretsWindowAdded">Počítač %1$s přidal %2$s do Tajných údajů.</string>
     <string name="secretsWindowApprover">Počítač %1$s potvrdil, že zařízení %2$s schvaluje použití Tajných údajů.</string>

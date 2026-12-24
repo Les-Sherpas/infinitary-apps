@@ -895,6 +895,7 @@ export async function startApp(
           platform: hostPlatform(),
           flavor: userDataChoice.kind === "flavor" ? userDataChoice.flavor : undefined,
           window: confirmationWindow,
+          screen: desktopScreen,
         });
       // This Mac's own approval key, which a move carries to the new home
       // so this computer approves there once it is its window

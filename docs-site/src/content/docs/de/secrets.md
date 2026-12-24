@@ -3,7 +3,7 @@ source:
   start:
     "db66a3082a8aaf6b"
   "#where-your-secrets-live":
-    "7c92e24963fa4af1"
+    "004ec17021ff1c10"
   "#keep-a-secret":
     "8e559d5b98643e7a"
   "#when-a-crewmate-needs-one-you-have-not-kept":
@@ -29,7 +29,7 @@ source:
   "#when-your-computer-cannot-confirm-you":
     "c37dafdcde97b615"
   "#when-secrets-cannot-open":
-    "d07749d460084ffb"
+    "a294734523c7b55a"
   "#signed-in-sites":
     "f344ddb68beb9138"
   "#when-your-first-mate-moves":
@@ -55,6 +55,13 @@ Jeder Wert geht direkt in Geheimnisse auf deinem Computer: Weder der erste Offiz
 Wenn dein erster Offizier auf einem Mac lebt, steht dort in der Zeile unter der Liste: „Auf diesem Computer aufbewahrt. Deine Crew nutzt sie, sieht sie aber nie, außer du kopierst eines.“
 Auf einem Computer, der ihn steuert, nennt die Zeile stattdessen jenen Mac, etwa „Auf Mac mini aufbewahrt, wo dein erster Offizier lebt. Deine Crew nutzt sie, sieht sie aber nie.“
 Unter Linux und Windows steht dort, dass deine Crew sie nur mit deiner Freigabe nutzt, dass aber jedes Programm, das du ausführst, sie erreichen kann, solange der Geheimnisspeicher deines Systems entsperrt ist.
+
+Unter Linux ohne Bildschirm oder nach einem Start mit gesperrtem Schlüsselbund nutzt Infinitary nach dem Entsperren nach Möglichkeit das TPM des Computers.
+Ohne Geheimnisspeicher behält ein Computer mit aktivem TPM keine Kopie im Schlüsselbund.
+Das TPM öffnet die Geheimnisse beim Start.
+Ab dann können Programme, die unter deinem Konto laufen, sie lesen.
+Verschlüssle die Festplatte, um sie bei einem Diebstahl des Computers zu schützen.
+systemd 250–255: Auch andere Mitglieder der Gruppe tss können sie öffnen.
 
 Geheimnisse bleiben auf dem Computer, auf dem dein erster Offizier lebt.
 Auf einem Computer, der deinen ersten Offizier von woanders aus steuert, zeigen **Einstellungen**, dann **Geheimnisse** dieselben Geheimnisse.
@@ -281,6 +288,14 @@ Bei GNOME Keyring gibst du das Schlüsselbund-Passwort auf der Karte ein, auch v
 Bei KWallet oder KeePassXC entsperrst du den Speicher auf dem Linux-Computer selbst.
 Sobald sich die Geheimnisse öffnen, verschwindet die Karte aus allen Fenstern.
 
+Wenn das TPM ausgetauscht oder gelöscht wurde, wähle auf der Karte oder unter Einstellungen → Geheimnisse **Geheimnisse wiederherstellen** und gib dein Passwort für GNOME Keyring ein.
+Infinitary sperrt den Schlüsselbund, um dein Passwort zu prüfen.
+Bei einem falschen Passwort bleibt er gesperrt.
+Die Wiederherstellung behält die Werte bei, setzt aber gespeicherte Berechtigungen, „Immer erlaubt“ und bestätigende Geräte zurück.
+Wenn du das Passwort vergessen hast, KWallet oder KeePassXC nutzt oder keine brauchbare Kopie hast, stelle unter Einstellungen → Geheimnisse ein Backup wieder her oder wähle **Neu anfangen**. Der Computer muss deine Identität bestätigen. Beim Neuanfang gehen die Werte verloren. Wenn dein Computer einen Schlüsselbund nutzt, speichert Infinitary dort eine neue Wiederherstellungskopie. Ist er gesperrt, holt Infinitary das beim nächsten Lesen der Geheimnisse mit entsperrtem Schlüsselbund nach.
+
+Wenn das TPM die Geheimnisse noch öffnet, aber der Schlüsselbund das Ersetzen verhindert, wähle **Entsperren** und versuche es erneut. Melde dich nach einem TPM-Ausfall auf einem Computer, der Arbeit ausführt, dort wieder bei deinem Codehost an.
+
 Wenn der Geheimnisspeicher deines Computers gesperrt ist, zeigt Geheimnisse **Speicher gesperrt** mit **Entsperren oder erneut prüfen**.
 Anfragen warten weiter, bis er sich öffnet.
 
@@ -288,7 +303,7 @@ Wenn Geheimnisse nicht bestätigen konnte, ob ein Speichern behalten wurde, häl
 Nach dem Neustart behält Geheimnisse das Speichern nur, wenn dein Geheimnisspeicher es angenommen hat.
 
 Unter Linux zeigt Geheimnisse **Kein Schlüsselbund** mit **Schlüsselbund einrichten**, wenn der Geheimnisspeicher noch keinen Schlüsselbund hat: Dein System fragt direkt auf dem Linux-Computer nach dem Passwort des neuen Schlüsselbunds; wähle dein Anmeldepasswort, damit sich der Schlüsselbund bei jeder Anmeldung öffnet.
-Läuft kein Geheimnisspeicher, zeigt Geheimnisse **Kein Geheimnisspeicher**: Installiere GNOME Keyring oder schalte den Geheimnisspeicher in KWallet oder KeePassXC ein und drücke dann **Erneut prüfen**.
+Stehen weder ein Geheimnisspeicher noch das TPM zur Verfügung, zeigt Geheimnisse **Kein Geheimnisspeicher**: Installiere GNOME Keyring oder schalte den Geheimnisspeicher in KWallet oder KeePassXC ein und drücke dann **Erneut prüfen**.
 Eine Karte, die dich bittet, ein Geheimnis hinzuzufügen, zeigt denselben Schritt anstelle von **Geheimnis speichern**.
 
 Lebt dein erster Offizier auf einem Linux-Computer ohne Bildschirm, kann sich die Abfrage des Geheimnisspeichers nirgends zeigen.

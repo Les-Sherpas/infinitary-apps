@@ -3537,12 +3537,24 @@
       "name": "the Linux restart card",
       "in": "secrets",
       "about": "One startup lock shared by all controlling windows",
-      "states": ["checking", "locked", "finished"],
+      "states": ["checking", "locked", "seal unavailable", "finished"],
       "moves": [
         {
           "from": "checking",
           "to": "locked",
           "why": "the first silent open finds the Linux store locked",
+          "by": "secrets"
+        },
+        {
+          "from": "checking",
+          "to": "seal unavailable",
+          "why": "the selected TPM store cannot open a credential on the first silent read",
+          "by": "secrets"
+        },
+        {
+          "from": "seal unavailable",
+          "to": "finished",
+          "why": "the seal opens or password recovery, a confirmed restore or Start over activates a fresh home",
           "by": "secrets"
         },
         {

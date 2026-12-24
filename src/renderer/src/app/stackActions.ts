@@ -547,7 +547,9 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
         const current = s.records.find((held) => "restartLock" in held)?.restartLock;
         if (
           !current ||
-          (current.computer === lock.computer && current.takesPassword === lock.takesPassword)
+          (current.computer === lock.computer &&
+            current.takesPassword === lock.takesPassword &&
+            current.seal === lock.seal)
         )
           return s;
         return {

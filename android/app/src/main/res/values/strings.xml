@@ -6183,6 +6183,16 @@
         <item quantity="one">Give secrets to %1$s program?</item>
         <item quantity="other">Give secrets to %1$s programs?</item>
     </plurals>
+    <string name="secretsSealAction">Recover Secrets</string>
+    <string name="secretsSealCopyLocked">The keyring is locked. Unlock it so Infinitary can update the recovery copy, then try again.</string>
+    <string name="secretsSealGroup">Other members of the tss group can also open them.</string>
+    <string name="secretsSealLibraries">To open Secrets automatically, install the TPM libraries (libtss2 or tpm2-tss).</string>
+    <string name="secretsSealNoCopy">The TPM couldn’t open Secrets. Without a usable keyring copy, use a backup or start over in Settings, Secrets.</string>
+    <string name="secretsSealRecover">The TPM couldn’t open Secrets. Infinitary locks the keyring to check your password. A wrong password leaves it locked. Recovery keeps your values but resets saved permissions, Always allowed and approving devices.</string>
+    <string name="secretsSealRestored">Secrets restored from backup. Permissions and approving devices were reset.</string>
+    <string name="secretsSealStarted">Secrets started over with an empty list. Add each secret again.</string>
+    <string name="secretsSealStorage">The TPM opens Secrets at startup. Programs running as you can read them from then on. Encrypt the disk to protect them if someone takes the computer.</string>
+    <string name="secretsSealUnavailable">The TPM couldn’t open Secrets. Check the TPM and the secret store, then restart Infinitary.</string>
     <string name="secretsStartOverNote">Start over clears your stored secrets, saved decisions, device approvals and temporary access. You cannot undo it.</string>
     <string name="secretsWindowAdded">%1$s added %2$s to Secrets.</string>
     <string name="secretsWindowApprover">%1$s confirmed that %2$s approves Secrets uses.</string>

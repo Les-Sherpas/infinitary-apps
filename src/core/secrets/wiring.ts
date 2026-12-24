@@ -14,6 +14,7 @@ import { type SecretBringEnded, SecretBrings } from "./bring";
 import { secretChangeLine } from "./fromAWindow";
 import { ProtectedSecrets } from "./protected";
 import type { WorkingCopy } from "./recipient";
+import { recoverSeal } from "./recoverSeal";
 import type { SecretUseConsent } from "./requesters";
 import type { EndedUseReceipt } from "./requests";
 import { SecretsSettings } from "./settings";
@@ -147,6 +148,7 @@ export function startSecrets(options: {
     !TaskService.isClosed(tasks.get(task) ?? { status: "dropped" });
   const taskTitle = (task: string) => tasks.get(task)?.title;
   const changed = () => emit("inf:secrets:changed", {});
+  const seal = host?.custody.seal;
   const secrets = new SecretsSettings({
     beforeUse: options.beforeUse,
     ...(host
@@ -167,6 +169,16 @@ export function startSecrets(options: {
               initialize,
               standing: () => options.alwaysOff?.() !== true,
             }),
+          ...(seal
+            ? {
+                seal: {
+                  state: seal.state,
+                  copyLocked: seal.copyLocked,
+                  recover: (password: Buffer) =>
+                    recoverSeal(join(userData, "secrets"), seal, password),
+                },
+              }
+            : {}),
           ...(host.unlock ? { unlock: host.unlock } : {}),
           ...(host.keyringPassword ? { keyringPassword: host.keyringPassword } : {}),
           ...(host.screen ? { screen: host.screen } : {}),

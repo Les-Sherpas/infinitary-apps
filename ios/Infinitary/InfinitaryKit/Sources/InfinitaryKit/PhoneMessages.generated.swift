@@ -5522,6 +5522,16 @@ public enum PhoneMessages {
     public static func `secretsRowsOnce`() -> String { PhoneWords.format("secretsRowsOnce", []) }
     public static func `secretsRowsTicked`() -> String { PhoneWords.format("secretsRowsTicked", []) }
     public static func `secretsRowsTitle`(`count`: Int) -> String { PhoneWords.format("secretsRowsTitle", [`count`]) }
+    public static func `secretsSealAction`() -> String { PhoneWords.format("secretsSealAction", []) }
+    public static func `secretsSealCopyLocked`() -> String { PhoneWords.format("secretsSealCopyLocked", []) }
+    public static func `secretsSealGroup`() -> String { PhoneWords.format("secretsSealGroup", []) }
+    public static func `secretsSealLibraries`() -> String { PhoneWords.format("secretsSealLibraries", []) }
+    public static func `secretsSealNoCopy`() -> String { PhoneWords.format("secretsSealNoCopy", []) }
+    public static func `secretsSealRecover`() -> String { PhoneWords.format("secretsSealRecover", []) }
+    public static func `secretsSealRestored`() -> String { PhoneWords.format("secretsSealRestored", []) }
+    public static func `secretsSealStarted`() -> String { PhoneWords.format("secretsSealStarted", []) }
+    public static func `secretsSealStorage`() -> String { PhoneWords.format("secretsSealStorage", []) }
+    public static func `secretsSealUnavailable`() -> String { PhoneWords.format("secretsSealUnavailable", []) }
     public static func `secretsStartOverNote`() -> String { PhoneWords.format("secretsStartOverNote", []) }
     public static func `secretsWindowAdded`(`computer`: String, `secret`: String) -> String { PhoneWords.format("secretsWindowAdded", [`computer`, `secret`]) }
     public static func `secretsWindowApprover`(`computer`: String, `device`: String) -> String { PhoneWords.format("secretsWindowApprover", [`computer`, `device`]) }
@@ -14835,6 +14845,16 @@ extension PhoneWords {
         "secretsRowsOnce": [],
         "secretsRowsTicked": [],
         "secretsRowsTitle": ["count"],
+        "secretsSealAction": [],
+        "secretsSealCopyLocked": [],
+        "secretsSealGroup": [],
+        "secretsSealLibraries": [],
+        "secretsSealNoCopy": [],
+        "secretsSealRecover": [],
+        "secretsSealRestored": [],
+        "secretsSealStarted": [],
+        "secretsSealStorage": [],
+        "secretsSealUnavailable": [],
         "secretsStartOverNote": [],
         "secretsWindowAdded": ["computer", "secret"],
         "secretsWindowApprover": ["computer", "device"],

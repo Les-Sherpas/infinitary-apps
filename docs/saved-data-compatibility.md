@@ -262,6 +262,15 @@ Files written before it read the same.
 An older build reads such a file as unreadable, because it has no token: the row reads "signed in · checking", git gets no answer and fails at once, and the sign-in card asks for GitHub; nothing is rewritten or deleted, so the sign-in works again in a build that knows the way.
 The format revision therefore stays at 1.
 
+## Linux TPM credentials and the keyring copy
+
+Once Linux selects TPM custody, only the sealed credentials select the live home (`docs/secrets.md`, “Linux TPM custody”).
+The keyring root item becomes an `infinitary-secrets-copy/1` recovery copy, with no authority head.
+A build from before TPM custody that shares this flavor's keyring cannot use that item as a root and reports Secrets as lost.
+Its Start over can overwrite the recovery copy, not the sealed credentials.
+To keep the copy, reopen with a build that understands TPM custody instead of starting over in the older build.
+Neither the TPM credentials nor the keyring item is part of the database copy kept before a run from source.
+
 ## A code-host sign-in kept in Secrets
 
 Where Secrets is offered, `forges/<host>/sign-in.json` holds no `token` or `refreshToken`: it names the sign-in's hidden Secrets entry (`secret`) beside its own `id`, the host's user number (`user`) and `renews` for one that renews; on a computer that runs work with a native store it holds the value sealed (`sealed`) instead (`docs/forge.md`, "Where a sign-in is kept").

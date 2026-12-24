@@ -5296,6 +5296,16 @@
 "secretsRowsOn" = "Na počítači %1$@";
 "secretsRowsOnce" = "Každý zaškrtnutý běh, jen tentokrát";
 "secretsRowsTicked" = " zaškrtnuto";
+"secretsSealAction" = "Obnovit tajné údaje";
+"secretsSealCopyLocked" = "Klíčenka je zamčená. Odemkněte ji, aby Infinitary mohlo aktualizovat kopii pro obnovení, a zkuste to znovu.";
+"secretsSealGroup" = "Otevřít je mohou i ostatní členové skupiny tss.";
+"secretsSealLibraries" = "Pro automatické otevření tajných údajů nainstalujte knihovny TPM (libtss2 nebo tpm2-tss).";
+"secretsSealNoCopy" = "TPM nedokázal otevřít tajné údaje. Bez použitelné kopie v klíčence použijte zálohu nebo začněte znovu v Nastavení → Tajné údaje.";
+"secretsSealRecover" = "TPM nemohl otevřít tajné údaje. Infinitary zamkne klíčenku, aby ověřil heslo. Při chybném hesle zůstane zamčená. Obnova zachová hodnoty, ale resetuje uložená oprávnění, „Vždy povoleno“ a schvalující zařízení.";
+"secretsSealRestored" = "Tajné údaje se obnovily ze zálohy. Oprávnění a schvalující zařízení se resetovaly.";
+"secretsSealStarted" = "Seznam tajných údajů je teď prázdný. Přidejte každý údaj znovu.";
+"secretsSealStorage" = "TPM při spuštění otevře tajné údaje. Od té chvíle je mohou číst programy běžící pod vaším účtem. Zašifrujte disk, aby byly chráněné při krádeži počítače.";
+"secretsSealUnavailable" = "TPM nemohl otevřít tajné údaje. Zkontrolujte TPM a úložiště tajných údajů a restartujte Infinitary.";
 "secretsStartOverNote" = "Začít znovu vymaže uložené tajné údaje, rozhodnutí, schválení ze zařízení a dočasný přístup. Tuto akci nelze vrátit.";
 "secretsWindowAdded" = "Počítač %1$@ přidal %2$@ do Tajných údajů.";
 "secretsWindowApprover" = "Počítač %1$@ potvrdil, že zařízení %2$@ schvaluje použití Tajných údajů.";

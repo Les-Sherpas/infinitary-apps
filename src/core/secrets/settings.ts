@@ -10,7 +10,6 @@ import {
   type PairedCopyInput,
   SAVED_DECISION_WORDS,
   SECRET_APPROVAL_CARD_WORDS,
-  SECRET_ASK_CARD_WORDS,
   SECRET_COPY_SECONDS,
   SECRET_COPY_WORDS,
   SECRET_QUESTION_WORDS,
@@ -47,7 +46,6 @@ import type {
 } from "@shared/workSecrets";
 import { askingView, askingViewLists } from "../askedFromAView";
 import type { HostSecretsRecovery } from "../host";
-import { hostPlatform } from "../platform";
 import { answersForRows } from "./answersForRows";
 import { answersForUse } from "./answersForUse";
 import {
@@ -83,9 +81,11 @@ import {
 import { type HistoryItem, lastUseOf } from "./journal";
 import { allowedKept, withoutKept } from "./keptDecisions";
 import {
+  failedSeal,
   keyringPasswordHere,
-  openWithKeyringPassword,
-  unlockWithoutPrompt,
+  lockedCopy,
+  sealReading,
+  unlockStorage,
 } from "./keyringFromAWindow";
 import type { ProtectedSecrets, ProtectedSecretsOptions, RecoveryRestore } from "./protected";
 import { receiptView } from "./receiptView";
@@ -113,7 +113,7 @@ import {
   type UseState,
   validInjection,
 } from "./requests";
-import { SecretsRecovery } from "./settingsRecovery";
+import { type SealHost, SecretsRecovery } from "./settingsRecovery";
 import { identitiesOf, savedIdentities, withUse } from "./settingsUseView";
 import { cardGroupOf, UseCards } from "./useCards";
 
@@ -132,6 +132,7 @@ export type SecretsSettingsOptions = {
   /** Why this computer's own desktop cannot confirm the person (`HostCapabilities["secrets"].desktop`). */
   desktop?: () => Promise<SecretsDesktop | undefined>;
   recovery?: HostSecretsRecovery;
+  seal?: SealHost;
   /** The host's private clipboard writer; absent, no row offers Copy value. */
   clipboard?: SecretClipboard;
   /** How this app was installed, which Settings names as the way out when it cannot confirm the person. */
@@ -468,7 +469,8 @@ export class SecretsSettings {
       // Only Linux supplies the password probe, even when its store answers no.
       if (this.lockedStart === undefined) {
         this.lockedStart =
-          this.options.keyringPassword && opened.protected.availability === "locked"
+          (this.options.keyringPassword && opened.protected.availability === "locked") ||
+          (opened.protected.availability === "unavailable" && failedSeal(this.options))
             ? randomUUID()
             : null;
       } else if (this.lockedStart && opened.protected.availability === "available") {
@@ -579,12 +581,17 @@ export class SecretsSettings {
       ? secretsCrewOff({ availability, allows: await secretAllowsWhere(owner.protected) })
       : false;
     if (this.lockedStart && (availability === "locked" || availability === "unavailable")) {
-      const { keyringPassword, homeName } = this.options;
-      const takesPassword = await keyringPasswordHere(keyringPassword, availability, undefined);
+      const { homeName } = this.options;
+      const seal = sealReading(this.options);
+      const takesPassword =
+        seal === "recover" || (await keyringPasswordHere(this.options, availability, undefined));
       // Another window may have opened Secrets during the bus read.
       if (this.lockedStart) {
         const computer = homeName?.() ?? HOME.the;
-        return { crewOff, restartLock: { id: this.lockedStart, computer, takesPassword } };
+        return {
+          crewOff,
+          restartLock: { id: this.lockedStart, computer, takesPassword, ...(seal ? { seal } : {}) },
+        };
       }
     }
     return { crewOff };
@@ -630,6 +637,8 @@ export class SecretsSettings {
         : undefined;
     const history = owner.protected.history();
     const historyByRequest = new Map(history.map((item) => [item.request, item]));
+    const seal = sealReading(this.options);
+    const copyLocked = await lockedCopy(this.options, seal);
     const snapshot: SecretsView = {
       ...empty,
       availability,
@@ -706,7 +715,9 @@ export class SecretsSettings {
       ...(noPassword ? { noPassword: true as const } : {}),
       ...(setup ? { setup } : {}),
       ...(owner.protected.needsRestart() ? { restart: true as const } : {}),
-      ...((await keyringPasswordHere(this.options.keyringPassword, availability, setup))
+      ...(seal ? { seal } : {}),
+      ...(copyLocked ? { copyLocked: true as const } : {}),
+      ...((await keyringPasswordHere(this.options, availability, setup, copyLocked))
         ? { keyringPassword: true }
         : {}),
     };
@@ -967,32 +978,20 @@ export class SecretsSettings {
           this.message = secretsRestartWords(remote ? there : null);
           break;
         }
-        if (action.password) {
-          this.message = await openWithKeyringPassword(
-            this.options.keyringPassword,
+        if (
+          action.password?.recover &&
+          !action.password.create &&
+          sealReading(this.options) === "recover"
+        )
+          await this.recovery.recoverSeal(owner, action.password.value, there);
+        else
+          this.message = await unlockStorage(
+            this.options,
+            owner.protected,
             action.password,
-            there,
+            { remote, there },
+            () => this.onlyThere(),
           );
-          break;
-        }
-        // Unlock also makes a missing keyring, through the store's own prompt;
-        // with no store at all, Check again only reads it again.
-        const lacking = await owner.protected.setup();
-        const refused = await unlockWithoutPrompt(this.options, { remote, lacking, there }, () =>
-          this.onlyThere(),
-        );
-        if (refused !== undefined) {
-          this.message = refused;
-          break;
-        }
-        const unlocked =
-          lacking === "no-store" ? false : this.options.unlock ? await this.options.unlock() : true;
-        const setup = unlocked ? undefined : await owner.protected.setup();
-        this.message = unlocked
-          ? null
-          : setup
-            ? SECRET_ASK_CARD_WORDS.setup(setup, true).title
-            : SECRET_ASK_CARD_WORDS.stillLocked(hostPlatform() === "darwin");
         break;
       }
       case "review-use": {

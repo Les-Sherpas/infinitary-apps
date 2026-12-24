@@ -442,6 +442,17 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     trigger: "Manual request",
     scenario: { github: { event_name: "workflow_dispatch" } },
   },
+  // The Linux Secrets VM probe runs both before and after a change enters a batch.
+  {
+    file: "linux-secrets.yml",
+    trigger: "Branch push",
+    scenario: { github: { event_name: "push" } },
+  },
+  {
+    file: "linux-secrets.yml",
+    trigger: "Pull request",
+    scenario: { github: { event_name: "pull_request" } },
+  },
   // INF-3759's plan, pieces 2 and 3: a pushed task branch runs a pull
   // request's one job, named for the push.
   { file: "ci.yml", trigger: "Branch push", scenario: { github: { event_name: "push" } } },

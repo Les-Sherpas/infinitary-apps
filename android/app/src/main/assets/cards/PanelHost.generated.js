@@ -167464,6 +167464,356 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `Give secrets to ${count} programs?`;
     }
   }
+  function secretsSealAction() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استرداد الأسرار`;
+      case "cs":
+        return `Obnovit tajné údaje`;
+      case "de":
+        return `Geheimnisse wiederherstellen`;
+      case "es":
+        return `Recuperar secretos`;
+      case "fr":
+        return `Récupérer les secrets`;
+      case "ja":
+        return `シークレットを復元`;
+      case "ko":
+        return `비밀 정보 복구`;
+      case "pl":
+        return `Odzyskaj sekrety`;
+      case "pt-BR":
+        return `Recuperar segredos`;
+      case "ru":
+        return `Восстановить секреты`;
+      case "vi":
+        return `Khôi phục Bí mật`;
+      case "zh-Hans":
+        return `恢复机密`;
+      case "zh-Hant":
+        return `復原機密`;
+      case "en-XA":
+        return `[Ŕéçöṽéŕ Šéçŕéţš ~~~~~]`;
+      case "ar-XB":
+        return `‮Recover Secrets‬`;
+    }
+    return `Recover Secrets`;
+  }
+  function secretsSealCopyLocked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سلسلة المفاتيح مقفلة. افتحها ليتمكن Infinitary من تحديث نسخة الاسترداد، ثم أعد المحاولة.`;
+      case "cs":
+        return `Klíčenka je zamčená. Odemkněte ji, aby Infinitary mohlo aktualizovat kopii pro obnovení, a zkuste to znovu.`;
+      case "de":
+        return `Der Schlüsselbund ist gesperrt. Entsperre ihn, damit Infinitary die Wiederherstellungskopie aktualisieren kann, und versuche es erneut.`;
+      case "es":
+        return `El llavero está bloqueado. Desbloquéalo para que Infinitary pueda actualizar la copia de recuperación y vuelve a intentarlo.`;
+      case "fr":
+        return `Le trousseau est verrouillé. Déverrouillez-le pour qu’Infinitary puisse mettre à jour la copie de récupération, puis réessayez.`;
+      case "ja":
+        return `キーリングがロックされています。Infinitary が復元用のコピーを更新できるようにロックを解除し、もう一度お試しください。`;
+      case "ko":
+        return `키링이 잠겨 있어요. Infinitary가 복구용 사본을 업데이트할 수 있도록 잠금을 해제한 뒤 다시 시도하세요.`;
+      case "pl":
+        return `Baza kluczy jest zablokowana. Odblokuj ją, aby Infinitary mogło zaktualizować kopię do odzyskiwania, i spróbuj ponownie.`;
+      case "pt-BR":
+        return `O chaveiro está bloqueado. Desbloqueie-o para que o Infinitary atualize a cópia de recuperação e tente novamente.`;
+      case "ru":
+        return `Связка ключей заблокирована. Разблокируйте её, чтобы Infinitary мог обновить копию для восстановления, и повторите попытку.`;
+      case "vi":
+        return `Chuỗi khóa đang bị khóa. Hãy mở khóa để Infinitary cập nhật bản sao khôi phục, rồi thử lại.`;
+      case "zh-Hans":
+        return `密钥环已锁定。请先解锁，让 Infinitary 更新恢复副本，然后重试。`;
+      case "zh-Hant":
+        return `金鑰圈已鎖定。請先解鎖，讓 Infinitary 更新復原副本，然後再試一次。`;
+      case "en-XA":
+        return `[Ţĥé ķéýŕîñĝ îš ļöçķéð. Ûñļöçķ îţ šö Îñƒîñîţáŕý çáñ ûþðáţé ţĥé ŕéçöṽéŕý çöþý, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The keyring is locked. Unlock it so Infinitary can update the recovery copy, then try again.‬`;
+    }
+    return `The keyring is locked. Unlock it so Infinitary can update the recovery copy, then try again.`;
+  }
+  function secretsSealGroup() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكن أيضًا للأعضاء الآخرين في مجموعة tss فتحها.`;
+      case "cs":
+        return `Otevřít je mohou i ostatní členové skupiny tss.`;
+      case "de":
+        return `Auch andere Mitglieder der Gruppe tss können sie öffnen.`;
+      case "es":
+        return `Los demás miembros del grupo tss también pueden abrirlos.`;
+      case "fr":
+        return `Les autres membres du groupe tss peuvent aussi les ouvrir.`;
+      case "ja":
+        return `tss グループの他のメンバーも開けます。`;
+      case "ko":
+        return `tss 그룹의 다른 구성원도 열 수 있어요.`;
+      case "pl":
+        return `Inni członkowie grupy tss też mogą je otworzyć.`;
+      case "pt-BR":
+        return `Outros membros do grupo tss também podem abri-los.`;
+      case "ru":
+        return `Другие участники группы tss тоже могут их открыть.`;
+      case "vi":
+        return `Các thành viên khác của nhóm tss cũng có thể mở chúng.`;
+      case "zh-Hans":
+        return `tss 组的其他成员也能打开机密。`;
+      case "zh-Hant":
+        return `tss 群組的其他成員也能開啟機密。`;
+      case "en-XA":
+        return `[Öţĥéŕ ɱéɱƀéŕš öƒ ţĥé ţšš ĝŕöûþ çáñ áļšö öþéñ ţĥéɱ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Other members of the tss group can also open them.‬`;
+    }
+    return `Other members of the tss group can also open them.`;
+  }
+  function secretsSealLibraries() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لفتح الأسرار تلقائيًا، ثبّت مكتبات TPM ‏(libtss2 أو tpm2-tss).`;
+      case "cs":
+        return `Pro automatické otevření tajných údajů nainstalujte knihovny TPM (libtss2 nebo tpm2-tss).`;
+      case "de":
+        return `Installiere die TPM-Bibliotheken (libtss2 oder tpm2-tss), damit die Geheimnisse automatisch geöffnet werden.`;
+      case "es":
+        return `Para abrir Secretos automáticamente, instala las bibliotecas del TPM (libtss2 o tpm2-tss).`;
+      case "fr":
+        return `Pour ouvrir les secrets automatiquement, installez les bibliothèques TPM (libtss2 ou tpm2-tss).`;
+      case "ja":
+        return `シークレットを自動で開くには TPM ライブラリ（libtss2 または tpm2-tss）をインストールしてください。`;
+      case "ko":
+        return `비밀 정보를 자동으로 열려면 TPM 라이브러리(libtss2 또는 tpm2-tss)를 설치하세요.`;
+      case "pl":
+        return `Aby otwierać sekrety automatycznie, zainstaluj biblioteki TPM (libtss2 lub tpm2-tss).`;
+      case "pt-BR":
+        return `Para abrir os segredos automaticamente, instale as bibliotecas do TPM (libtss2 ou tpm2-tss).`;
+      case "ru":
+        return `Чтобы секреты открывались автоматически, установите библиотеки TPM (libtss2 или tpm2-tss).`;
+      case "vi":
+        return `Để tự động mở Bí mật, hãy cài đặt thư viện TPM (libtss2 hoặc tpm2-tss).`;
+      case "zh-Hans":
+        return `要自动打开机密，请安装 TPM 库（libtss2 或 tpm2-tss）。`;
+      case "zh-Hant":
+        return `若要自動開啟機密，請安裝 TPM 函式庫（libtss2 或 tpm2-tss）。`;
+      case "en-XA":
+        return `[Ţö öþéñ Šéçŕéţš áûţöɱáţîçáļļý, îñšţáļļ ţĥé ŢÞṀ ļîƀŕáŕîéš (ļîƀţšš2 öŕ ţþɱ2-ţšš). ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮To open Secrets automatically, install the TPM libraries (libtss2 or tpm2-tss).‬`;
+    }
+    return `To open Secrets automatically, install the TPM libraries (libtss2 or tpm2-tss).`;
+  }
+  function secretsSealNoCopy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على شريحة TPM فتح الأسرار. إذا لم تتوفر نسخة صالحة في سلسلة المفاتيح، استخدم نسخة احتياطية أو ابدأ من جديد في «الإعدادات»، «الأسرار».`;
+      case "cs":
+        return `TPM nedokázal otevřít tajné údaje. Bez použitelné kopie v klíčence použijte zálohu nebo začněte znovu v Nastavení → Tajné údaje.`;
+      case "de":
+        return `Das TPM konnte die Geheimnisse nicht öffnen. Ohne nutzbare Kopie im Schlüsselbund kannst du unter Einstellungen → Geheimnisse ein Backup verwenden oder neu anfangen.`;
+      case "es":
+        return `El TPM no pudo abrir Secretos. Si no hay una copia utilizable en el llavero, usa una copia de seguridad o empieza de nuevo en Ajustes → Secretos.`;
+      case "fr":
+        return `Le TPM n’a pas pu ouvrir les secrets. Sans copie utilisable dans le trousseau, utilisez une sauvegarde ou repartez de zéro dans Réglages → Secrets.`;
+      case "ja":
+        return `TPM でシークレットを開けませんでした。キーリングのコピーを使えない場合は、「設定」→「シークレット」でバックアップを使うか、最初からやり直してください。`;
+      case "ko":
+        return `TPM이 비밀 정보를 열지 못했어요. 키링에 사용할 수 있는 사본이 없으면 설정 → 비밀 정보에서 백업을 사용하거나 처음부터 다시 시작하세요.`;
+      case "pl":
+        return `Moduł TPM nie mógł otworzyć sekretów. Jeśli nie można użyć kopii w bazie kluczy, skorzystaj z kopii zapasowej lub zacznij od nowa w Ustawieniach → Sekrety.`;
+      case "pt-BR":
+        return `O TPM não conseguiu abrir os segredos. Sem uma cópia utilizável no chaveiro, use um backup ou recomece em Ajustes → Segredos.`;
+      case "ru":
+        return `Модуль TPM не смог открыть секреты. Если копию в связке ключей нельзя использовать, восстановите секреты из резервной копии или начните заново в разделе «Настройки» → «Секреты».`;
+      case "vi":
+        return `TPM không thể mở Bí mật. Nếu không dùng được bản sao trong chuỗi khóa, hãy dùng bản sao lưu hoặc bắt đầu lại trong Cài đặt → Bí mật.`;
+      case "zh-Hans":
+        return `TPM 无法打开机密。如果密钥环中没有可用的副本，请在“设置”→“机密”中使用备份或重新开始。`;
+      case "zh-Hant":
+        return `TPM 無法開啟機密。如果金鑰圈中沒有可用的副本，請在「設定」→「機密」中使用備份或重新開始。`;
+      case "en-XA":
+        return `[Ţĥé ŢÞṀ çöûļðñ’ţ öþéñ Šéçŕéţš. Ŵîţĥöûţ á ûšáƀļé ķéýŕîñĝ çöþý, ûšé á ƀáçķûþ öŕ šţáŕţ öṽéŕ îñ Šéţţîñĝš, Šéçŕéţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The TPM couldn’t open Secrets. Without a usable keyring copy, use a backup or start over in Settings, Secrets.‬`;
+    }
+    return `The TPM couldn’t open Secrets. Without a usable keyring copy, use a backup or start over in Settings, Secrets.`;
+  }
+  function secretsSealRecover() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على شريحة TPM فتح الأسرار. يقفل Infinitary سلسلة المفاتيح للتحقق من كلمة مرورك. إذا أخطأت تبقى مقفلة. يحتفظ الاسترداد بالقيم لكنه يعيد ضبط الأذونات المحفوظة و«مسموح دائمًا» وأجهزة الموافقة.`;
+      case "cs":
+        return `TPM nemohl otevřít tajné údaje. Infinitary zamkne klíčenku, aby ověřil heslo. Při chybném hesle zůstane zamčená. Obnova zachová hodnoty, ale resetuje uložená oprávnění, „Vždy povoleno“ a schvalující zařízení.`;
+      case "de":
+        return `Das TPM konnte die Geheimnisse nicht öffnen. Infinitary sperrt den Schlüsselbund, um dein Passwort zu prüfen. Bei einem falschen Passwort bleibt er gesperrt. Die Wiederherstellung behält die Werte bei, setzt aber gespeicherte Berechtigungen, „Immer erlaubt“ und bestätigende Geräte zurück.`;
+      case "es":
+        return `El TPM no pudo abrir Secretos. Infinitary bloquea el llavero para comprobar tu contraseña. Si es incorrecta, queda bloqueado. La recuperación conserva los valores, pero restablece los permisos guardados, «Siempre permitida» y los dispositivos de aprobación.`;
+      case "fr":
+        return `Le TPM n’a pas pu ouvrir les secrets. Infinitary verrouille le trousseau pour vérifier votre mot de passe. En cas d’erreur, il reste verrouillé. La récupération conserve les valeurs mais réinitialise les autorisations enregistrées, « Toujours autorisée » et les appareils d’approbation.`;
+      case "ja":
+        return `TPM がシークレットを開けませんでした。Infinitary はパスワードを確認するためにキーリングをロックします。パスワードが違うとロックされたままになります。復元すると値は残りますが、保存した許可、「常に許可」、承認用デバイスはリセットされます。`;
+      case "ko":
+        return `TPM이 비밀 정보를 열지 못했어요. Infinitary는 비밀번호를 확인하기 위해 키링을 잠가요. 비밀번호가 틀리면 잠긴 상태로 남아요. 복구하면 값은 유지되지만 저장된 권한, “항상 허용”, 승인 기기는 초기화돼요.`;
+      case "pl":
+        return `TPM nie może otworzyć sekretów. Infinitary blokuje bazę kluczy, by sprawdzić hasło. Jeśli hasło jest błędne, pozostaje zablokowana. Odzyskiwanie zachowuje wartości, ale resetuje zapisane uprawnienia, „Zawsze dozwolone” i urządzenia zatwierdzające.`;
+      case "pt-BR":
+        return `O TPM não conseguiu abrir os segredos. O Infinitary bloqueia o chaveiro para verificar sua senha. Se ela estiver errada, ele permanece bloqueado. A recuperação mantém os valores, mas redefine as permissões salvas, “Sempre permitida” e os dispositivos de aprovação.`;
+      case "ru":
+        return `TPM не удалось открыть секреты. Infinitary блокирует связку ключей для проверки пароля. Если пароль неверный, она останется заблокированной. При восстановлении значения сохраняются, но сохранённые разрешения, «Всегда разрешено» и список устройств для подтверждения сбрасываются.`;
+      case "vi":
+        return `TPM không mở được Bí mật. Infinitary khóa chuỗi khóa để kiểm tra mật khẩu của bạn. Nếu mật khẩu sai, chuỗi khóa vẫn bị khóa. Khi khôi phục, các giá trị được giữ lại nhưng quyền đã lưu, “Luôn cho phép” và các thiết bị phê duyệt được đặt lại.`;
+      case "zh-Hans":
+        return `TPM 无法打开机密。Infinitary 会锁定密钥环来验证你的密码。密码错误时，密钥环将保持锁定。恢复会保留机密的值，但会重置已保存的权限、“始终允许”和批准设备。`;
+      case "zh-Hant":
+        return `TPM 無法開啟機密。Infinitary 會鎖定金鑰圈來驗證你的密碼。密碼錯誤時，金鑰圈會維持鎖定。復原會保留機密的值，但會重設已儲存的權限、「一律允許」和核准裝置。`;
+      case "en-XA":
+        return `[Ţĥé ŢÞṀ çöûļðñ’ţ öþéñ Šéçŕéţš. Îñƒîñîţáŕý ļöçķš ţĥé ķéýŕîñĝ ţö çĥéçķ ýöûŕ þáššŵöŕð. Å ŵŕöñĝ þáššŵöŕð ļéáṽéš îţ ļöçķéð. Ŕéçöṽéŕý ķééþš ýöûŕ ṽáļûéš ƀûţ ŕéšéţš šáṽéð þéŕɱîššîöñš, Åļŵáýš áļļöŵéð áñð áþþŕöṽîñĝ ðéṽîçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The TPM couldn’t open Secrets. Infinitary locks the keyring to check your password. A wrong password leaves it locked. Recovery keeps your values but resets saved permissions, Always allowed and approving devices.‬`;
+    }
+    return `The TPM couldn’t open Secrets. Infinitary locks the keyring to check your password. A wrong password leaves it locked. Recovery keeps your values but resets saved permissions, Always allowed and approving devices.`;
+  }
+  function secretsSealRestored() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمت استعادة الأسرار من النسخة الاحتياطية وإعادة ضبط الأذونات وأجهزة الموافقة.`;
+      case "cs":
+        return `Tajné údaje se obnovily ze zálohy. Oprávnění a schvalující zařízení se resetovaly.`;
+      case "de":
+        return `Geheimnisse aus dem Backup wiederhergestellt. Berechtigungen und bestätigende Geräte wurden zurückgesetzt.`;
+      case "es":
+        return `Se restauraron los secretos desde la copia de seguridad. Se restablecieron los permisos y los dispositivos de aprobación.`;
+      case "fr":
+        return `Les secrets ont été restaurés à partir de la sauvegarde. Les autorisations et les appareils d’approbation ont été réinitialisés.`;
+      case "ja":
+        return `バックアップからシークレットを復元しました。権限と承認用デバイスはリセットされました。`;
+      case "ko":
+        return `백업에서 비밀 정보를 복원했습니다. 권한과 승인 기기를 초기화했습니다.`;
+      case "pl":
+        return `Przywrócono sekrety z kopii zapasowej. Uprawnienia i urządzenia zatwierdzające zostały zresetowane.`;
+      case "pt-BR":
+        return `Segredos restaurados do backup. As permissões e os dispositivos de aprovação foram redefinidos.`;
+      case "ru":
+        return `Секреты восстановлены из резервной копии. Разрешения и устройства для подтверждения сброшены.`;
+      case "vi":
+        return `Đã khôi phục bí mật từ bản sao lưu. Các quyền và thiết bị phê duyệt đã được đặt lại.`;
+      case "zh-Hans":
+        return `已从备份恢复机密。权限和审批设备已重置。`;
+      case "zh-Hant":
+        return `已從備份復原機密。權限和核准裝置已重設。`;
+      case "en-XA":
+        return `[Šéçŕéţš ŕéšţöŕéð ƒŕöɱ ƀáçķûþ. Þéŕɱîššîöñš áñð áþþŕöṽîñĝ ðéṽîçéš ŵéŕé ŕéšéţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Secrets restored from backup. Permissions and approving devices were reset.‬`;
+    }
+    return `Secrets restored from backup. Permissions and approving devices were reset.`;
+  }
+  function secretsSealStarted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأت الأسرار من جديد بقائمة فارغة. أضف كل سر من جديد.`;
+      case "cs":
+        return `Seznam tajných údajů je teď prázdný. Přidejte každý údaj znovu.`;
+      case "de":
+        return `Die Liste der Geheimnisse ist jetzt leer. Füge jedes Geheimnis erneut hinzu.`;
+      case "es":
+        return `La lista de secretos está vacía. Vuelve a añadir cada secreto.`;
+      case "fr":
+        return `La liste des secrets est maintenant vide. Ajoutez à nouveau chaque secret.`;
+      case "ja":
+        return `シークレットの一覧が空になりました。各シークレットをもう一度追加してください。`;
+      case "ko":
+        return `비밀 정보 목록이 비었습니다. 각 비밀 정보를 다시 추가하세요.`;
+      case "pl":
+        return `Lista sekretów jest teraz pusta. Dodaj ponownie każdy sekret.`;
+      case "pt-BR":
+        return `A lista de segredos agora está vazia. Adicione cada segredo novamente.`;
+      case "ru":
+        return `Список секретов теперь пуст. Добавьте каждый секрет заново.`;
+      case "vi":
+        return `Danh sách bí mật hiện trống. Hãy thêm lại từng bí mật.`;
+      case "zh-Hans":
+        return `机密列表已清空。请重新添加每项机密。`;
+      case "zh-Hant":
+        return `機密清單已清空。請重新加入每項機密。`;
+      case "en-XA":
+        return `[Šéçŕéţš šţáŕţéð öṽéŕ ŵîţĥ áñ éɱþţý ļîšţ. Åðð éáçĥ šéçŕéţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Secrets started over with an empty list. Add each secret again.‬`;
+    }
+    return `Secrets started over with an empty list. Add each secret again.`;
+  }
+  function secretsSealStorage() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تفتح شريحة TPM الأسرار عند بدء التشغيل. منذ ذلك الحين يمكن للبرامج التي تعمل بحسابك قراءتها. شفّر القرص لحمايتها إذا أخذ أحدهم الكمبيوتر.`;
+      case "cs":
+        return `TPM při spuštění otevře tajné údaje. Od té chvíle je mohou číst programy běžící pod vaším účtem. Zašifrujte disk, aby byly chráněné při krádeži počítače.`;
+      case "de":
+        return `Das TPM öffnet die Geheimnisse beim Start. Ab dann können Programme, die unter deinem Konto laufen, sie lesen. Verschlüssle die Festplatte, um sie bei einem Diebstahl des Computers zu schützen.`;
+      case "es":
+        return `El TPM abre Secretos al arrancar. Desde entonces, los programas que se ejecutan con tu cuenta pueden leerlos. Cifra el disco para protegerlos si alguien se lleva el ordenador.`;
+      case "fr":
+        return `Le TPM ouvre les secrets au démarrage. Les programmes lancés sous votre compte peuvent alors les lire. Chiffrez le disque pour les protéger en cas de vol de l’ordinateur.`;
+      case "ja":
+        return `起動時に TPM がシークレットを開きます。以降はあなたのアカウントで動くプログラムも読み取れます。コンピュータの盗難に備えてディスクを暗号化してください。`;
+      case "ko":
+        return `시작할 때 TPM이 비밀 정보를 열어요. 그때부터 내 계정으로 실행되는 프로그램도 비밀 정보를 읽을 수 있어요. 컴퓨터를 도난당해도 보호할 수 있도록 디스크를 암호화하세요.`;
+      case "pl":
+        return `TPM otwiera sekrety przy uruchamianiu. Od tej chwili programy działające na Twoim koncie mogą je odczytać. Zaszyfruj dysk, by chronić je w razie kradzieży komputera.`;
+      case "pt-BR":
+        return `O TPM abre os segredos na inicialização. A partir daí, os programas executados na sua conta podem lê-los. Criptografe o disco para protegê-los em caso de roubo do computador.`;
+      case "ru":
+        return `TPM открывает секреты при запуске. С этого момента их могут читать программы, работающие от вашего имени. Зашифруйте диск, чтобы защитить их в случае кражи компьютера.`;
+      case "vi":
+        return `TPM mở Bí mật khi khởi động. Từ lúc đó, các chương trình chạy bằng tài khoản của bạn có thể đọc chúng. Hãy mã hóa ổ đĩa để bảo vệ chúng nếu máy tính bị lấy cắp.`;
+      case "zh-Hans":
+        return `TPM 会在启动时打开机密。此后，以你的身份运行的程序都能读取机密。请加密磁盘，以防电脑被盗时机密泄露。`;
+      case "zh-Hant":
+        return `TPM 會在啟動時開啟機密。之後，以你的身分執行的程式都能讀取機密。請加密磁碟，以防電腦遭竊時機密外洩。`;
+      case "en-XA":
+        return `[Ţĥé ŢÞṀ öþéñš Šéçŕéţš áţ šţáŕţûþ. Þŕöĝŕáɱš ŕûññîñĝ áš ýöû çáñ ŕéáð ţĥéɱ ƒŕöɱ ţĥéñ öñ. Éñçŕýþţ ţĥé ðîšķ ţö þŕöţéçţ ţĥéɱ îƒ šöɱéöñé ţáķéš ţĥé çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The TPM opens Secrets at startup. Programs running as you can read them from then on. Encrypt the disk to protect them if someone takes the computer.‬`;
+    }
+    return `The TPM opens Secrets at startup. Programs running as you can read them from then on. Encrypt the disk to protect them if someone takes the computer.`;
+  }
+  function secretsSealUnavailable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر على شريحة TPM فتح الأسرار. تحقق من الشريحة ومخزن الأسرار ثم أعد تشغيل Infinitary.`;
+      case "cs":
+        return `TPM nemohl otevřít tajné údaje. Zkontrolujte TPM a úložiště tajných údajů a restartujte Infinitary.`;
+      case "de":
+        return `Das TPM konnte die Geheimnisse nicht öffnen. Prüfe das TPM und den Geheimnisspeicher und starte Infinitary neu.`;
+      case "es":
+        return `El TPM no pudo abrir Secretos. Comprueba el TPM y el almacén de secretos y reinicia Infinitary.`;
+      case "fr":
+        return `Le TPM n’a pas pu ouvrir les secrets. Vérifiez le TPM et le stockage des secrets, puis redémarrez Infinitary.`;
+      case "ja":
+        return `TPM がシークレットを開けませんでした。TPM とシークレットの保管場所を確認し、Infinitary を再起動してください。`;
+      case "ko":
+        return `TPM이 비밀 정보를 열지 못했어요. TPM과 비밀 정보 저장소를 확인한 후 Infinitary를 다시 시작하세요.`;
+      case "pl":
+        return `TPM nie może otworzyć sekretów. Sprawdź TPM i magazyn sekretów, a następnie uruchom ponownie Infinitary.`;
+      case "pt-BR":
+        return `O TPM não conseguiu abrir os segredos. Verifique o TPM e o armazenamento de segredos e reinicie o Infinitary.`;
+      case "ru":
+        return `TPM не удалось открыть секреты. Проверьте TPM и хранилище секретов, затем перезапустите Infinitary.`;
+      case "vi":
+        return `TPM không mở được Bí mật. Hãy kiểm tra TPM và kho bí mật rồi khởi động lại Infinitary.`;
+      case "zh-Hans":
+        return `TPM 无法打开机密。请检查 TPM 和机密存储，然后重启 Infinitary。`;
+      case "zh-Hant":
+        return `TPM 無法開啟機密。請檢查 TPM 和機密儲存區，然後重新啟動 Infinitary。`;
+      case "en-XA":
+        return `[Ţĥé ŢÞṀ çöûļðñ’ţ öþéñ Šéçŕéţš. Çĥéçķ ţĥé ŢÞṀ áñð ţĥé šéçŕéţ šţöŕé, ţĥéñ ŕéšţáŕţ Îñƒîñîţáŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The TPM couldn’t open Secrets. Check the TPM and the secret store, then restart Infinitary.‬`;
+    }
+    return `The TPM couldn’t open Secrets. Check the TPM and the secret store, then restart Infinitary.`;
+  }
   function secretsStartOverNote() {
     switch (currentLanguage()) {
       case "ar":
@@ -315524,6 +315874,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsRowsOnce,
     secretsRowsTicked,
     secretsRowsTitle,
+    secretsSealAction,
+    secretsSealCopyLocked,
+    secretsSealGroup,
+    secretsSealLibraries,
+    secretsSealNoCopy,
+    secretsSealRecover,
+    secretsSealRestored,
+    secretsSealStarted,
+    secretsSealStorage,
+    secretsSealUnavailable,
     secretsStartOverNote,
     secretsWindowAdded,
     secretsWindowApprover,
@@ -323444,6 +323804,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsRowsOnce": [],
     "secretsRowsTicked": [],
     "secretsRowsTitle": ["count"],
+    "secretsSealAction": [],
+    "secretsSealCopyLocked": [],
+    "secretsSealGroup": [],
+    "secretsSealLibraries": [],
+    "secretsSealNoCopy": [],
+    "secretsSealRecover": [],
+    "secretsSealRestored": [],
+    "secretsSealStarted": [],
+    "secretsSealStorage": [],
+    "secretsSealUnavailable": [],
     "secretsStartOverNote": [],
     "secretsWindowAdded": ["computer", "secret"],
     "secretsWindowApprover": ["computer", "device"],

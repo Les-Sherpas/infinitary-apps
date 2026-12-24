@@ -5296,6 +5296,16 @@
 "secretsRowsOn" = "Na komputerze %1$@";
 "secretsRowsOnce" = "Każde zaznaczone uruchomienie, tylko tym razem";
 "secretsRowsTicked" = " zaznaczono";
+"secretsSealAction" = "Odzyskaj sekrety";
+"secretsSealCopyLocked" = "Baza kluczy jest zablokowana. Odblokuj ją, aby Infinitary mogło zaktualizować kopię do odzyskiwania, i spróbuj ponownie.";
+"secretsSealGroup" = "Inni członkowie grupy tss też mogą je otworzyć.";
+"secretsSealLibraries" = "Aby otwierać sekrety automatycznie, zainstaluj biblioteki TPM (libtss2 lub tpm2-tss).";
+"secretsSealNoCopy" = "Moduł TPM nie mógł otworzyć sekretów. Jeśli nie można użyć kopii w bazie kluczy, skorzystaj z kopii zapasowej lub zacznij od nowa w Ustawieniach → Sekrety.";
+"secretsSealRecover" = "TPM nie może otworzyć sekretów. Infinitary blokuje bazę kluczy, by sprawdzić hasło. Jeśli hasło jest błędne, pozostaje zablokowana. Odzyskiwanie zachowuje wartości, ale resetuje zapisane uprawnienia, „Zawsze dozwolone” i urządzenia zatwierdzające.";
+"secretsSealRestored" = "Przywrócono sekrety z kopii zapasowej. Uprawnienia i urządzenia zatwierdzające zostały zresetowane.";
+"secretsSealStarted" = "Lista sekretów jest teraz pusta. Dodaj ponownie każdy sekret.";
+"secretsSealStorage" = "TPM otwiera sekrety przy uruchamianiu. Od tej chwili programy działające na Twoim koncie mogą je odczytać. Zaszyfruj dysk, by chronić je w razie kradzieży komputera.";
+"secretsSealUnavailable" = "TPM nie może otworzyć sekretów. Sprawdź TPM i magazyn sekretów, a następnie uruchom ponownie Infinitary.";
 "secretsStartOverNote" = "Zacznij od nowa usuwa zapisane sekrety i decyzje, zatwierdzenia z urządzeń oraz dostęp tymczasowy. Nie można tego cofnąć.";
 "secretsWindowAdded" = "Komputer %1$@ dodał sekret %2$@ do Sekretów.";
 "secretsWindowApprover" = "Komputer %1$@ potwierdził, że urządzenie %2$@ zatwierdza użycia sekretów.";

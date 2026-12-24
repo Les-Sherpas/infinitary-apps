@@ -5296,6 +5296,16 @@
 "secretsRowsOn" = "%1$@ で";
 "secretsRowsOnce" = "チェックした各実行を今回だけ";
 "secretsRowsTicked" = " 件チェック済み";
+"secretsSealAction" = "シークレットを復元";
+"secretsSealCopyLocked" = "キーリングがロックされています。Infinitary が復元用のコピーを更新できるようにロックを解除し、もう一度お試しください。";
+"secretsSealGroup" = "tss グループの他のメンバーも開けます。";
+"secretsSealLibraries" = "シークレットを自動で開くには TPM ライブラリ（libtss2 または tpm2-tss）をインストールしてください。";
+"secretsSealNoCopy" = "TPM でシークレットを開けませんでした。キーリングのコピーを使えない場合は、「設定」→「シークレット」でバックアップを使うか、最初からやり直してください。";
+"secretsSealRecover" = "TPM がシークレットを開けませんでした。Infinitary はパスワードを確認するためにキーリングをロックします。パスワードが違うとロックされたままになります。復元すると値は残りますが、保存した許可、「常に許可」、承認用デバイスはリセットされます。";
+"secretsSealRestored" = "バックアップからシークレットを復元しました。権限と承認用デバイスはリセットされました。";
+"secretsSealStarted" = "シークレットの一覧が空になりました。各シークレットをもう一度追加してください。";
+"secretsSealStorage" = "起動時に TPM がシークレットを開きます。以降はあなたのアカウントで動くプログラムも読み取れます。コンピュータの盗難に備えてディスクを暗号化してください。";
+"secretsSealUnavailable" = "TPM がシークレットを開けませんでした。TPM とシークレットの保管場所を確認し、Infinitary を再起動してください。";
 "secretsStartOverNote" = "最初からやり直すと、保管したシークレット、保存済みの判断、デバイスでの承認、一時的なアクセスが消去されます。元に戻すことはできません。";
 "secretsWindowAdded" = "%1$@ がシークレットに %2$@ を追加しました。";
 "secretsWindowApprover" = "%1$@ が、%2$@ でシークレットの使用を承認できるよう確認しました。";

@@ -5296,6 +5296,16 @@
 "secretsRowsOn" = "在 %1$@ 上";
 "secretsRowsOnce" = "每個已勾選的執行，僅此一次";
 "secretsRowsTicked" = " 列已勾選";
+"secretsSealAction" = "復原機密";
+"secretsSealCopyLocked" = "金鑰圈已鎖定。請先解鎖，讓 Infinitary 更新復原副本，然後再試一次。";
+"secretsSealGroup" = "tss 群組的其他成員也能開啟機密。";
+"secretsSealLibraries" = "若要自動開啟機密，請安裝 TPM 函式庫（libtss2 或 tpm2-tss）。";
+"secretsSealNoCopy" = "TPM 無法開啟機密。如果金鑰圈中沒有可用的副本，請在「設定」→「機密」中使用備份或重新開始。";
+"secretsSealRecover" = "TPM 無法開啟機密。Infinitary 會鎖定金鑰圈來驗證你的密碼。密碼錯誤時，金鑰圈會維持鎖定。復原會保留機密的值，但會重設已儲存的權限、「一律允許」和核准裝置。";
+"secretsSealRestored" = "已從備份復原機密。權限和核准裝置已重設。";
+"secretsSealStarted" = "機密清單已清空。請重新加入每項機密。";
+"secretsSealStorage" = "TPM 會在啟動時開啟機密。之後，以你的身分執行的程式都能讀取機密。請加密磁碟，以防電腦遭竊時機密外洩。";
+"secretsSealUnavailable" = "TPM 無法開啟機密。請檢查 TPM 和機密儲存區，然後重新啟動 Infinitary。";
 "secretsStartOverNote" = "重新開始會清除儲存的機密、已儲存的決定、裝置核准和暫時存取權。這項操作無法復原。";
 "secretsWindowAdded" = "%1$@ 在機密中新增了 %2$@。";
 "secretsWindowApprover" = "%1$@ 確認了 %2$@ 可以核准機密的使用。";
