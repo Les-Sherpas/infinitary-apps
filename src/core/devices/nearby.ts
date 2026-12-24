@@ -9,7 +9,7 @@ import {
 } from "@shared/nearbyMacs";
 import { AVAHI_BROWSE_ARGS, readAvahiLine } from "./avahi";
 import { asDeviceName } from "./computerName";
-import type { DnsSdRun } from "./dnsSd";
+import { type DnsSdRun, POLICY_DENIED } from "./dnsSd";
 
 /**
  * Macs nearby (docs/devices.md, "Macs nearby"): while Settings -> Devices
@@ -25,9 +25,6 @@ import type { DnsSdRun } from "./dnsSd";
 
 /** Remote Login's Bonjour service, in the local domain. */
 const SERVICE = ["_ssh._tcp", "local."] as const;
-
-/** Bonjour's answer when macOS does not let the asking app use the local network (TN3179). */
-export const POLICY_DENIED = -65570;
 
 /**
  * Each run of dns-sd ends by itself (`-t`), so a Firstmate that stopped
