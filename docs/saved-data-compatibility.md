@@ -1404,3 +1404,12 @@ A rule saved before it carries none: a watch on a read that asks then looks only
 A watch's cursor lives in the existing `schedules.event_cursor` text, so no migration adds it.
 An older build refuses the profile, because its migration history names a migration it does not know ("Before services start").
 Undoing the migration drops the column, which no published view reads, and removes its history row; each watch on a read that asks then waits for a new Turn on.
+
+## Saved button facts
+
+`CardEvidence` records the app's own button label as `labelSaid` beside its English on the action observation.
+The migration in `migrations.ts` adds the fact to closing note and sign-off presses in `card_observations.payload_json` only for the original action and label pairs, excluding actions the author offered.
+It never rewrites the label, a free note, or an offer.
+Views read no new column.
+The migration history guard refuses an older build.
+Undoing this change requires restoring the pre-upgrade copy, since new observations can also hold the fact.
