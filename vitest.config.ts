@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import react from "@vitejs/plugin-react";
 import { playwright } from "@vitest/browser-playwright";
-import { defineConfig } from "vitest/config";
+import { defineConfig, mergeConfig, type ViteUserConfig } from "vitest/config";
 import { PROBE_FILES } from "./scripts/affected-probes.ts";
 import { writeCompiledMessages } from "./scripts/generate-messages.ts";
 import {
@@ -336,7 +336,10 @@ const withPrograms = integrationWorkers({
   memoryBytes: jobMemory(),
 });
 
-export default defineConfig({
+// What every project runs with. Each project below is merged with it here
+// rather than naming `extends: true`, for which Vitest runs this whole file
+// again for each project, the catalogs' compile above included.
+const shared: ViteUserConfig = {
   // The command process, built once per run outside every worker, for the
   // files that fork it (tests/helpers/axiProcessRunBundle.ts).
   plugins: [axiProcessRunBundle()],
@@ -371,9 +374,20 @@ export default defineConfig({
     // however many files each runs. Published Vitest reads this limit only for
     // its vm pools; patches/vitest@4.1.12.patch holds the forks pool to it too.
     vmMemoryLimit: TEST_PROCESS_MEMORY_BYTES,
+    // The frame stylesheet imports the design tokens as text (`?raw`);
+    // vitest otherwise blanks every .css module, query or not.
+    css: true,
+    // --shard gives each group about the same measured time, not the same count of files.
+    sequence: { sequencer: TimeBalancedSequencer },
+  },
+};
+
+export default defineConfig({
+  ...shared,
+  test: {
+    ...shared.test,
     projects: [
       {
-        extends: true,
         test: {
           name: "pure",
           maxWorkers: inMemory,
@@ -391,7 +405,6 @@ export default defineConfig({
         },
       },
       {
-        extends: true,
         test: {
           name: "unit",
           maxWorkers: inMemory,
@@ -411,7 +424,6 @@ export default defineConfig({
         },
       },
       {
-        extends: true,
         test: {
           name: "unit-isolated",
           maxWorkers: inMemory,
@@ -429,7 +441,6 @@ export default defineConfig({
         },
       },
       {
-        extends: true,
         test: {
           name: "integration",
           // The fence also exempts shared process fixtures; they are helpers,
@@ -460,7 +471,6 @@ export default defineConfig({
         // starts from a fresh page, as each journey was a fresh app: a
         // session runs its files in one page, so its setup clears what an
         // earlier file kept (tests/browser/freshPage.ts).
-        extends: true,
         // Every library the page imports is in Vite's saved bundle before the
         // first test, so Vite never reloads a page in the middle of one.
         plugins: [react(), browserLibraries()],
@@ -474,7 +484,6 @@ export default defineConfig({
           // and the command process's load clock, on which Playwright counts
           // a user event's limit (tests/helpers/browserCommandClock.ts).
           globalSetup: [
-            "./tests/helpers/vitestGlobalSetup.ts",
             "./tests/helpers/browserCommandClock.ts",
             "./tests/helpers/browserFreshHome.ts",
           ],
@@ -514,7 +523,6 @@ export default defineConfig({
         },
       },
       {
-        extends: true,
         test: {
           name: "probe",
           include: [...PROBE_FILES],
@@ -535,10 +543,7 @@ export default defineConfig({
           sequence: { groupOrder: 2 },
         },
       },
-    ],
-    // The frame stylesheet imports the design tokens as text (`?raw`);
-    // vitest otherwise blanks every .css module, query or not.
-    css: true,
+    ].map((project: ViteUserConfig) => mergeConfig(shared, project)),
     // A run that names a file also writes each test file's time there, as the
     // record scripts/shard-timings.ts balances the unit groups by. Naming
     // reporters drops the GitHub one Vitest adds on its own inside GitHub
@@ -553,7 +558,5 @@ export default defineConfig({
           ],
         }
       : {}),
-    // --shard gives each group about the same measured time, not the same count of files.
-    sequence: { sequencer: TimeBalancedSequencer },
   },
 });
