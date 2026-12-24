@@ -670,7 +670,15 @@ export class FirstmateAgent {
       ? await this.sourceRead.forCaptain()
       : undefined;
     if (this.disposed || this.takeBacks.dropped(ask.id)) return;
-    const session = await this.seat.ensureSession();
+    let session = await this.seat.ensureSession();
+    // Read once attached, since opening a session writes where it is and
+    // would void the rows, then attached again: a model change can replace
+    // the conversation while they are read.
+    if (session && this.options.mainThreadTurn) {
+      await this.context.ahead.read(() => this.disposed || this.takeBacks.dropped(ask.id));
+      session = await this.seat.ensureSession();
+      if (this.disposed) return;
+    }
     if (this.takeBacks.dropped(ask.id)) return;
     if (!session && this.seat.pausedAtAttach) {
       // Paused at the attach: the words wait on the inbox like admission's.

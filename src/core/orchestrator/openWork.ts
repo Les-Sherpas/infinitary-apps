@@ -92,7 +92,10 @@ export const IN_TURN = "open: in a turn now, or waiting to be read";
  * the answer-delivery check reads a message only once its turn closes, so
  * its threads leave these out, and a fold's recovery must not.
  */
-export function asksInTurn(tasks: TaskService, threads: AskThread[]): AskRecord[] {
+export function asksInTurn(
+  tasks: TaskService,
+  threads: readonly Pick<AskThread, "ask">[],
+): AskRecord[] {
   const listed = new Set(threads.map((thread) => thread.ask.id));
   return tasks.capture.listOpenAsks().filter((ask) => !listed.has(ask.id));
 }

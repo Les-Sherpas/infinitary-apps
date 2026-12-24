@@ -2,6 +2,7 @@ import type { FmEvent } from "@shared/events";
 import type { AntigravityHome } from "../antigravity/antigravityHome";
 import { appToolCommandsOn } from "../axi/appToolSwitch";
 import type { Batches } from "../batches/batches";
+import { afterDueTimers } from "../bootRecovery";
 import type { CoreServices } from "../coreServices";
 import type { DecisionModels } from "../decisions/decisionModel";
 import type { startCorrections } from "../decisions/startCorrections";
@@ -283,6 +284,7 @@ export function startHomeFirstmate({
     selfSourceFacts: source,
     selfSourceFactsAsync: () => readSelfSourceAsync(sourceLocation),
     selfSourceStamp: () => selfSourceStamp(sourceLocation),
+    mainThreadTurn: afterDueTimers,
     noteCutOff,
     // The orchestrator's own burn is tracked under the conversation surface.
     recordUsage: ({ accountId, model, usage, wokenBy, observed }) =>

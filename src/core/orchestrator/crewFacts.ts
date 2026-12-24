@@ -875,21 +875,32 @@ export class CrewFacts {
    * steerable, and its last report rides the record across the restart).
    * Closed rows (done, dropped) are history, not crew.
    */
-  crewStatus(taskId?: string, options: { startedOnly?: boolean } = {}): CrewStatusEntry[] {
+  crewStatus(taskId?: string): CrewStatusEntry[] {
+    const tasks = this.core.options.tasks;
+    return tasks.readProjection(() => {
+      const record = taskId ? tasks.get(taskId) : undefined;
+      return this.readCrewStatus(taskId ? (record ? [record] : []) : tasks.listLive(), true);
+    });
+  }
+
+  /**
+   * These started tasks' lines for the first mate's context, which shows no
+   * report, so `lastReport` is left out: a report past the excerpt limit is
+   * written to a file for its pointer (`capWithOverflow`), and a context
+   * built on every turn left one more unread file per such report each time.
+   */
+  startedCrew(records: readonly TaskRecord[]): CrewStatusEntry[] {
     return this.core.options.tasks.readProjection(() =>
-      this.readCrewStatus(taskId, options.startedOnly),
+      this.readCrewStatus(
+        records.filter((record) => record.status === "active"),
+        false,
+      ),
     );
   }
 
-  private readCrewStatus(taskId?: string, startedOnly = false): CrewStatusEntry[] {
-    const records = taskId
-      ? [this.core.options.tasks.get(taskId)].flatMap((r) => (r ? [r] : []))
-      : startedOnly
-        ? this.core.options.tasks.listActive()
-        : this.core.options.tasks.listLive();
+  private readCrewStatus(records: readonly TaskRecord[], reports: boolean): CrewStatusEntry[] {
     // A decision row or a host card's row is its card, not crew work.
     const crew = records
-      .filter((record) => !startedOnly || record.status === "active")
       .filter((record) => record.kind !== "decision" && record.kind !== "operation")
       .filter(
         (record) =>
@@ -904,7 +915,7 @@ export class CrewFacts {
     return crew.map((record) => {
       const runtime = this.core.tasks.get(record.id);
       const repo = record.repoId ? this.core.options.repos.get(record.repoId) : undefined;
-      const reportText = runtime?.lastCompleteText || record.outcome || "";
+      const reportText = reports ? runtime?.lastCompleteText || record.outcome || "" : "";
       const lastReport = reportText ? capWithOverflow(reportText, "crew-status-report") : undefined;
       const starting = this.core.options.tasks.starts.startAttemptOf(record.id);
       const start =

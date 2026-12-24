@@ -307,6 +307,7 @@ export function setup(
     /** The agents' query over the record's views (`sql`); absent, the first mate holds none. */
     agentSql?: ConstructorParameters<typeof FirstmateAgent>[0]["agentSql"];
     selfSourceStamp?: ConstructorParameters<typeof FirstmateAgent>[0]["selfSourceStamp"];
+    mainThreadTurn?: ConstructorParameters<typeof FirstmateAgent>[0]["mainThreadTurn"];
     checkCi?: ConstructorParameters<typeof CrewSupervisor>[0]["checkCi"];
     mergeDecision?: ConstructorParameters<typeof CrewSupervisor>[0]["mergeDecision"];
     completionPresentation?: ConstructorParameters<
@@ -522,6 +523,7 @@ export function setup(
         : {}),
       ...(options.agentSql ? { agentSql: options.agentSql } : {}),
       ...(options.selfSourceStamp ? { selfSourceStamp: options.selfSourceStamp } : {}),
+      ...(options.mainThreadTurn ? { mainThreadTurn: options.mainThreadTurn } : {}),
       recordUsage: (input) => usages.push(input),
       ...(options.noteCutOff ? { noteCutOff: options.noteCutOff } : {}),
       ...(options.sayOnCall ? { sayOnCall: options.sayOnCall } : {}),

@@ -229,6 +229,13 @@ export type FirstmateAgentOptions = {
    */
   selfSourceStamp?: () => string;
   /**
+   * Settles on a main-thread turn of its own (`afterDueTimers`): a turn's
+   * crew rows are then read on such turns before the one that serves its
+   * context (`./contextReadAhead`). Without it the context reads everything
+   * in the turn that serves it, and no wait joins turn order.
+   */
+  mainThreadTurn?: () => Promise<void>;
+  /**
    * A typed cut-off the seat's turn observed, recorded on its bound account
    * (`AccountVault.noteCutOff`), the same fact crew turns record.
    */
