@@ -16,6 +16,7 @@ import type { SettingsStore } from "../storage/settingsStore";
 import type { TaskEvent } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { RepoRegistry } from "../workspace/repoRegistry";
+import { CrewTurnSpans } from "./crewTurnSpans";
 import type { startHomeCrewRecords } from "./homeCrewRecords";
 import { TaskProtocol } from "./taskProtocol";
 import type { TaskProtocolOptions } from "./taskProtocolOptions";
@@ -80,7 +81,7 @@ export function startHomeTaskProtocol({
    * The record process, when the host has one: the window's search of earlier
    * work and an agent's by-key read ahead run in it, off this thread.
    */
-  recordReader: Pick<RecordReader, "closed" | "warmTask"> | undefined;
+  recordReader: Pick<RecordReader, "closed" | "sessionTurns" | "warmTask"> | undefined;
   modelLabel: (model: string) => string | undefined;
   step: NonNullable<TaskProtocolOptions["step"]>;
   currentStep?: TaskProtocolOptions["currentStep"];
@@ -91,11 +92,18 @@ export function startHomeTaskProtocol({
 }): {
   taskProtocol: TaskProtocol;
   late: LateTaskFacts;
-  taskTime: (record: TaskRecord, read?: TaskTimeRead) => TaskTime;
-  taskAhead: (record: TaskRecord) => Promise<TaskReadAhead>;
+  /** What an agent's by-key `tasks` read takes from here (`TaskQueryReach.time` and `ahead`). */
+  taskReads: {
+    taskTime: (record: TaskRecord, read?: TaskTimeRead) => TaskTime;
+    taskAhead: (record: TaskRecord) => Promise<TaskReadAhead>;
+  };
 } {
   const late: LateTaskFacts = {};
-  const { timeline, crewActions, crewTranscripts, crewTurns } = crewRecords;
+  const { timeline, crewActions, crewTranscripts } = crewRecords;
+  const crewTurns = new CrewTurnSpans(
+    (record) => crewTranscripts.sessions(record),
+    recordReader && ((path) => recordReader.sessionTurns(path)),
+  );
   // Where a task's time went, from what each owner keeps, read now; the
   // record's Timeline tab and the crew's tasks key read share it, and only a
   // close keeps its totals (docs/task-record.md, "A finished task's time, kept").
@@ -193,14 +201,16 @@ export function startHomeTaskProtocol({
   return {
     taskProtocol,
     late,
-    taskTime: (record, read) => timeOf(record, read?.events, undefined, read?.turns),
-    taskAhead: async (record) => {
-      const [turns] = await Promise.all([
-        crewTurns.ahead(record),
-        // The row reads the same rows itself, so a failure costs only its disk waits.
-        recordReader?.warmTask(record.id).catch(() => undefined),
-      ]);
-      return { turns };
+    taskReads: {
+      taskTime: (record, read) => timeOf(record, read?.events, undefined, read?.turns),
+      taskAhead: async (record) => {
+        const [turns] = await Promise.all([
+          crewTurns.ahead(record),
+          // The row reads the same rows itself, so a failure costs only its disk waits.
+          recordReader?.warmTask(record.id).catch(() => undefined),
+        ]);
+        return { turns };
+      },
     },
   };
 }

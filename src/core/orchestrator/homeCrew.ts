@@ -202,8 +202,8 @@ export function startHomeCrew({
   workspace: WorkspaceService;
   repos: RepoRegistry;
   crewRecords: Pick<ReturnType<typeof startHomeCrewRecords>, "timeline" | "crewTranscripts">;
-  taskTime: ReturnType<typeof startHomeTaskProtocol>["taskTime"];
-  taskAhead: ReturnType<typeof startHomeTaskProtocol>["taskAhead"];
+  taskTime: ReturnType<typeof startHomeTaskProtocol>["taskReads"]["taskTime"];
+  taskAhead: ReturnType<typeof startHomeTaskProtocol>["taskReads"]["taskAhead"];
   cardStore: CardStore;
   knowledge: KnowledgeService;
   agentSql: AgentSql;

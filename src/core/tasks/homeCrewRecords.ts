@@ -5,10 +5,8 @@ import type { AccountVault } from "../pi/accountVault";
 import { CREWMATE_TOOLS } from "../pi/crewmateTaskTools";
 import { GENERATE_IMAGE_TOOL_NAME } from "../pi/generateImageTool";
 import { claudeStoreDirOf } from "../quota/homeQuota";
-import type { RecordReader } from "../recordReads/recordReader";
 import { CrewActions } from "./crewActions";
 import { CrewTranscripts } from "./crewTranscript";
-import { CrewTurnSpans } from "./crewTurnSpans";
 import { TaskTimeline, type TaskTimelineOptions } from "./taskTimeline";
 
 /**
@@ -22,15 +20,12 @@ export function startHomeCrewRecords({
   tasks,
   cards,
   modelLabel,
-  recordReader,
 }: {
   paths: AppPaths;
   vault: AccountVault;
   tasks: TaskTimelineOptions["tasks"];
   cards: NonNullable<TaskTimelineOptions["cards"]>;
   modelLabel: NonNullable<TaskTimelineOptions["modelLabel"]>;
-  /** The record process, where the host runs one: crewmates' turns are read in it. */
-  recordReader?: Pick<RecordReader, "sessionTurns">;
 }) {
   const recordDirOf = (taskId: string) => crewmateSessionsDir(paths, taskId);
   // A crewmate's transcript is its task's record: Pi's is the session file
@@ -63,11 +58,7 @@ export function startHomeCrewRecords({
     currentSession: (record) => crewmateTranscript(record).path,
     keptWordsOf: (taskId) => crewmateCaptainWordsFile(paths, taskId),
   });
-  const crewTurns = new CrewTurnSpans(
-    (record) => crewTranscripts.sessions(record),
-    recordReader && ((path) => recordReader.sessionTurns(path)),
-  );
-  return { crewmateTranscript, crewActions, timeline, crewTranscripts, crewTurns };
+  return { crewmateTranscript, crewActions, timeline, crewTranscripts };
 }
 
 /**
