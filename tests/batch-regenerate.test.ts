@@ -19,6 +19,7 @@ import {
   readCatalogs,
 } from "../scripts/generate-messages.ts";
 import { ORDER_FILE } from "../scripts/migration-order.ts";
+import { WORDING_FILE } from "../scripts/generate-review-fingerprints.ts";
 import { loadYamlFile, workflowString, workflowValue } from "./helpers/releaseWorkflows.ts";
 import { scratchDir } from "./helpers/scratchDirs";
 import { SEAT_TEMPLATES_FILE } from "./helpers/seatTemplates.ts";
@@ -120,6 +121,16 @@ it("regenerates the app parts list before the phone's card bundle, and the proje
 it("regenerates the published contract, and the project marks the file it writes generated", () => {
   expect(BATCH_GENERATORS).toContain("scripts/generate-contract.ts");
   expect(notGenerated(process.cwd(), ["docs/contract.json"])).toEqual([]);
+});
+
+// INF-17300's part batch-fingerprints: the batch computes the review
+// fingerprints two changes both moved, so the app must take what it writes.
+it("regenerates the review fingerprints, and the project marks the files it writes generated", () => {
+  expect(BATCH_GENERATORS).toContain("scripts/generate-review-fingerprints.ts");
+  expect(
+    notGenerated(process.cwd(), [WORDING_FILE, "docs-site/fingerprints/install.md.generated.json"]),
+  ).toEqual([]);
+  expect(notGenerated(process.cwd(), ["docs-site/reviews/a-change.txt"])).toHaveLength(1);
 });
 
 // INF-16913: batch #2550 held 40 minutes because two of its changes each

@@ -1,29 +1,4 @@
 ---
-source:
-  start:
-    "92b4fe206b063c18"
-  "#what-your-first-mate-does":
-    "445bb8c333154838"
-  "#what-it-leaves-to-the-crew":
-    "b5449effe754d86b"
-  "#talking-to-your-first-mate":
-    "112ae9108f936249"
-  "#take-back-a-message":
-    "582900af3a0f234f"
-  "#add-pictures-and-files":
-    "87bff9dba19626ee"
-  "#talk-instead-of-typing":
-    "3adc744187b46873"
-  "#call-your-first-mate":
-    "5a34e28f2c49d511"
-  "#answer-it-on-a-card":
-    "677d2fa50dbf1d37"
-  "#the-whole-conversation":
-    "4b139bdd46dd4da0"
-  "#choosing-its-model":
-    "1c170c380fa1cb10"
-  "#keep-its-computer-on":
-    "08c683de7b7b2fe4"
 title: 大副
 description: 你的大副是誰、會做什麼和不做什麼、怎麼跟它說話，以及怎麼選擇它用來回應的模型。
 ---

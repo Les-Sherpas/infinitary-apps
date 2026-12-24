@@ -1085,6 +1085,22 @@ The confirm covers the Linux test groups only: a failed code check, Mac lane or 
 `tests/release-workflows-main-check.test.ts` holds the trigger, the skipped paths against real merges, the queue, the calls, the outside merge's stop and the phone release's call of every part.
 Beside the wait, its `sort` job reads each push against the swept batch ("The swept batch"): a push whose files are exactly a passed batch's skips the full check once the wait ends, or reruns only the lanes that batch did not pass on its first try when it changed its own check, and only files no batch built get the full check (the captain's pick on INF-3052, "A: keep a fallback full check on main for versions no batch built").
 
+## Review records and fingerprints
+
+A fingerprint of a text proves that someone looked at its current wording: a translated docs page's of each part of its English page (`docs-site/fingerprints/`), and the served card texts' of `CARD_AUTHORING` and `HANDOFF` (`src/core/prompts/wording.generated.json`).
+Both are generated files, so two changes to one text no longer clash on a value in a batch, and neither is edited by hand.
+What says the text was looked at is a record, a file each change adds under `docs-site/reviews/` or `src/core/prompts/wording-records/`, naming the lines it re-read:
+
+```sh
+node scripts/docs-site-languages.ts --stamp <translated page>...
+node scripts/generate-review-fingerprints.ts --record "<what changed and why>"
+```
+
+The generator (`scripts/generate-review-fingerprints.ts`, run bare) writes a new value only when every line that changed since the checkout left `main` is named by a record the changes since then added, or, where none changed, a record read exactly the current words.
+An edit with no record, an edit after its record, and a translation made from English another change then moved past therefore keep their old value and fail.
+`--check`, in `pnpm check` and the batch's first job, also fails a changed text with no record, whatever the generated file says; it reads no record on a checkout without the history to where it left `main`, and compares values only.
+A record names lines, not their place, so an identical sentence added or removed by another change counts for both.
+
 ## The swept batch
 
 This project merges in batches of the person's own (`docs/forge.md`, "Batches of your own"), so each change passes its batch's checks together with every change approved beside it, and an alpha can reuse a desktop sweep that ran (INF-2430's plan, piece 3; INF-2952's plan, piece 3; INF-3759's plan, piece 3).
@@ -1107,13 +1123,14 @@ It runs the seats' call templates generator,
 since two changes that each rewrote `src/core/axi/seatTemplates.generated.txt` from their own base left it out of step with the templates they built together and held a batch (INF-16913);
 `pnpm check` and `src/core/axi/seatCommands.test.ts` still read the committed file on the regenerated version.
 It writes the migrations' order too, as "The migration order" says.
+It runs the review fingerprints' generator last, `scripts/generate-review-fingerprints.ts` (INF-17300's approved plan), which writes a translated page's or a served card text's fingerprint only where each change to it recorded a re-read ("Review records and fingerprints"); the job checks out the whole history for it, without file contents.
 The job keeps its name, and its commit keeps the trailer `Batch-regenerated: phone`, so a batch version made before still reads as one.
 When they change nothing, every other job runs on that version.
 When they change files, all of them marked `linguist-generated` in `.gitattributes`, it hands the difference to `Merge batch · Push the regenerated phone files`, which commits it on the batch's version as one commit carrying the trailer `Batch-regenerated: phone` and pushes it to the batch branch; every other job of that run skips.
 That job runs no code of the project, on GitHub's hosted Ubuntu, and is the one job of the batch with a token that writes (`contents: write`, which `batch-pull-request.yml` grants its call).
 A push with that token starts no run, so the app takes the commit as the batch's version and pushes it again under its own sign-in (`docs/forge.md`, "A generated commit"), and the run that push starts runs every check on it; the push job waits until the branch moves, up to 22 minutes, so the batch shows a running check meanwhile rather than a passed one.
 A version that already carries the trailer is not regenerated again, so its checks read whether the generators agree with it, and a generator that changed a file not marked generated fails the first job, naming the file.
-The same job then runs the catalog check, the Keyboard page check and the docs site's languages check on the regenerated files (`scripts/languages-check.sh`, the captain's pick in the daily velocity review of 2026-12-08: "check languages and messages in the batch's first job"), so a batch whose changes together leave a word, a page or a phone message file out of step in some language fails a few minutes in and every other job skips, rather than failing in the code checks while every lane runs on until the stop; `pnpm check` runs them again in the code checks.
+The same job then runs the catalog check, the Keyboard page check, the docs site's languages check and the review records check on the regenerated files (`scripts/languages-check.sh`, the captain's pick in the daily velocity review of 2026-12-08: "check languages and messages in the batch's first job"), so a batch whose changes together leave a word, a page or a phone message file out of step in some language fails a few minutes in and every other job skips, rather than failing in the code checks while every lane runs on until the stop; `pnpm check` runs them again in the code checks.
 The release notes check counts that commit as no change of its own (`docs/release-notes.md`).
 The path reader skips the desktop sweep, the critical path, the Linux startup fixtures and their retries and confirms when the combined batch changes only Android or iPhone files and their release-note entries or exclusions.
 It uses the phone exclusions from `main.yml`: the shared iPhone font notice still needs the desktop sweep, as does any non-phone file outside the release-note ledger.

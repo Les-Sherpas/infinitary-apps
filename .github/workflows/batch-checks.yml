@@ -91,10 +91,15 @@ jobs:
     outputs:
       changed: ${{ steps.regenerate.outputs.changed }}
     steps:
+      # The review fingerprints' generator reads each changed text as it was
+      # where the batch left main, so this checkout keeps the history, without
+      # the file contents no step reads.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ inputs.head }}
           persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
       - uses: ./.github/actions/pnpm
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:

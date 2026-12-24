@@ -20,13 +20,20 @@ export type ModuleRunner = {
   close: () => Promise<void>;
 };
 
-/** `plugins` change what a module reads as it loads, such as the phone's marked words (`scripts/phone-word-marks.ts`). */
-export async function openModuleRunner(plugins: import("vite").PluginOption[] = []): Promise<ModuleRunner> {
+/**
+ * `plugins` change what a module reads as it loads, such as the phone's marked
+ * words (`scripts/phone-word-marks.ts`); `repo` is another copy of the source
+ * to load from.
+ */
+export async function openModuleRunner(
+  plugins: import("vite").PluginOption[] = [],
+  repo: string = REPO_ROOT,
+): Promise<ModuleRunner> {
   const { createServer, createServerModuleRunner } = await import("vite");
   const server = await createServer({
     plugins,
     configFile: false,
-    root: REPO_ROOT,
+    root: repo,
     logLevel: "error",
     appType: "custom",
     // HMR-off still opens Vite's WebSocket listener; offline imports need
@@ -37,10 +44,10 @@ export async function openModuleRunner(plugins: import("vite").PluginOption[] = 
     optimizeDeps: { noDiscovery: true, entries: [] },
     resolve: {
       alias: {
-        "@core": join(REPO_ROOT, "src", "core"),
-        "@shared": join(REPO_ROOT, "src", "shared"),
+        "@core": join(repo, "src", "core"),
+        "@shared": join(repo, "src", "shared"),
         // The panel library a Tasks panel module reads (src/panels/now/rows.ts), for the phone's recorded readings.
-        "@infinitary/ui": join(REPO_ROOT, "src", "renderer", "src", "design", "index.ts"),
+        "@infinitary/ui": join(repo, "src", "renderer", "src", "design", "index.ts"),
       },
     },
   });
