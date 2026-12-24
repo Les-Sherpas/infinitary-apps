@@ -111,7 +111,7 @@ const THREAD_OWED_WORDS: Record<ThreadOwed, string> = {
 const CARD_EXCERPT_LIMIT = 80;
 
 /** A task line's title and what it waits on after a fold; the whole is one read by key away. */
-const LINE_TITLE = 48;
+const LINE_TITLE = 40;
 const LINE_WAIT = 28;
 
 /** Why the captain's sequences file was not served, in the feed's words. */
@@ -155,6 +155,11 @@ function maybeCardContextLine(card: Card, mark: (words: string) => string): stri
       : `${cutText(excerpt, CARD_EXCERPT_LIMIT).trimEnd()}…`;
   return `${head}: ${mark(clipped)}`;
 }
+
+/** Served with the context after a fold, whose quiet tasks are lines. */
+const CREW_LINES_NOTE =
+  // i18n-exempt: served to the first mate model, not shown to a person
+  "A line in crew_lines only points at a task: it leaves out what its crewmate reported and settled. Before you steer, change, settle or start anything on such a task, read it with the tasks tool by key and act on what that says, however short or clear the captain's ask is. What is open or waits on the captain needs no such read and no open_work, crew_status or tasks list: open_card_lines, open_cards, the open messages and these lines are the whole of it, so answer from them, reading one card by its id when its words matter.";
 
 /** The body digest an open card carries into the context block (WI-12). */
 const OPEN_CARD_DIGEST_CHARS = 200;
@@ -925,6 +930,8 @@ export class FirstmateContext {
         lines: "crew_lines",
         lineId: "key",
       }),
+      // Beside the lines it governs: said only in `delivery`, the model steered from a line.
+      crew_lines_note: whole(compact ? seatWords(CREW_LINES_NOTE) : undefined),
       // Served only while another computer runs work, so one computer pays nothing (INF-992).
       computers: whole(
         this.options.supervisor.placement.computersListed()

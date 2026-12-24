@@ -784,7 +784,17 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
     expect(first.crew.map((row) => row.task_id).sort()).toEqual(["t1", "t2", "t3", "t4", "t5"]);
     fixture.session.emit({ type: "context_compacted" });
     const folded = (await turn(fixture, "after the fold")) as Record<string, unknown>;
-    expect((folded.crew as { task_id: string }[]).map((row) => row.task_id)).toEqual(["t1", "t4"]);
+    const whole4 = first.crew.find((row) => row.task_id === "t4") as Record<string, unknown>;
+    const [row1, row4] = folded.crew as Record<string, unknown>[];
+    expect([row1?.task_id, row4?.task_id]).toEqual(["t1", "t4"]);
+    // The plan's 30,000-token limit: whole rows name their fields once, as one table, and lose none.
+    expect(Object.keys(row1 ?? {})).toEqual(Object.keys(row4 ?? {}));
+    expect(row1?.restart).toBe("");
+    for (const [field, value] of Object.entries(whole4))
+      expect(row4?.[field]).toEqual(typeof value === "object" ? JSON.stringify(value) : value);
+    // Read a quiet task before acting on it (the plan's third point): said beside its line.
+    expect(folded.crew_lines_note).toMatch(/Before you steer.*read it with .*tasks/);
+    expect(first).not.toHaveProperty("crew_lines_note");
     const line = (id: string, title: string, waits_on: string) => ({
       key: tasks.get(id)?.key || id,
       title,
@@ -815,8 +825,9 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
     for (let n = 0; n < OPEN_ASKS_LISTED + 2; n += 1)
       expect(words).toContain(`Keep the meter steady (${n})`);
 
-    // Nothing moved: no line is taken back and no row follows.
+    // Nothing moved: no line is taken back, the note stands and no row follows.
     const still = (await turn(fixture, "and now?")) as Record<string, unknown>;
+    expect(still.removed_sections ?? []).not.toContain("crew_lines_note");
     expect(still).not.toHaveProperty("crew");
     expect(JSON.stringify(still.open_asks ?? {})).not.toMatch(/ask-\d/);
 

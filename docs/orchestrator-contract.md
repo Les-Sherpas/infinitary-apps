@@ -302,13 +302,14 @@ Each input the first mate is served opens with one context, and a context carrie
   `firstmate_tasks` lists each live task assigned to the first mate (`docs/task-graph.md`, "A task assigned to the first mate"), such as an after-merge step a merge left to it: its key, title, goal, where it stands - waiting for its blockers, due at the next sweep, unstarted, or handed to the first mate - what it waits for, for a step its origin's key and why, since when it stood and how it closes.
   It goes whole in each new conversation and after a fold, then as a row joins, changes or closes, and the `backlog` count leaves those tasks out.
 - **A fold serves a compact context.**
-  After a fold, the next context is complete and compact (INF-16820): the same sections as a new conversation's, with most rows as one line each, so it stays under 30,000 tokens on a record of 228 started tasks.
+  After a fold, the next context is complete and compact (INF-16820): the same sections as a new conversation's, with most rows as one line each, kept short because it returns after every fold.
   A new or replacement conversation still gets every row whole (`ContextDelivery.reset`, `completeAs`).
-  `crew` keeps the whole row of each task that is running or flagged, and `crew_lines` holds the rest: key, short title and what the task waits on, or that it sits in the backlog.
+  `crew` keeps the whole row of each task that is running or flagged, those rows sharing one set of fields so the encoder names each field once (`oneTable`), and `crew_lines` holds the rest: key, short title and what the task waits on, or that it sits in the backlog.
   A line stands until its row changes, so it carries no elapsed time, and a wait on the task's open card ends with that card, which no change to the task's row would say.
   `open_card_lines` and `open_ask_lines` hold one line per open card and open message, every message included; `repo_lines` holds each project's repository id, delivery, autonomy and set rigor, whose project `project_scopes` names and whose whole settings `app_state` reads with action `project-settings`; a personal workspace's row stays whole.
   Every other section goes as in a new conversation: directions whole, computers, models, schedules, integrations and the first mate's own tasks among them.
-  The one home of how to read lines is the context's `delivery` words (`DELIVERY_COMPACT`): words in a line are cut short, and the first mate reads a row whole, a task by its key, a card or message by `open_work`, before it acts on one.
+  The one home of how to read lines is the context's `delivery` words (`DELIVERY_COMPACT`): words in a line are cut short, and a card or message is read whole by `open_work`.
+  A task's own rule stands beside its lines (`crew_lines_note`): read it whole by its key before acting on it, and answer what is open from the lines with no list read; said only in `delivery`, a model steered from the line.
   A row held as a line comes whole, once, on its first change after the fold, and takes the line's place; `removed` takes a line away by the same id or by the key it is named by.
   A row the first mate read after the fold from an input built before it also counts as part of a row, so it goes whole again.
   The context carries `recovery` (`FOLD_RECOVERY`): carry on from this context, not from the summary alone, with no list to read first.

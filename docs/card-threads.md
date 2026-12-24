@@ -214,7 +214,7 @@ The card service reads it once (`CardService.place`, `cardPlaceOf` in `src/core/
 
 The words come from `cardPlaceWords` (`src/shared/cardPlace.ts`), each led by the place's name.
 The crew's card read (`tasks card`, `CardService.cardRead`) and the first mate's `open_work` card read always carry `place`; the `open_work` index and overview and the context block's `open_cards` carry it only for a card not on the stack, and the `open_work` reads say a row without it is on the stack.
-After a fold, `open_card_lines` gives every card's place: a line's `state` is the place's name while the card waits on the captain, and otherwise says who it waits on (`docs/orchestrator-contract.md`, "A fold serves a compact context").
+After a fold, a line in `open_card_lines` always carries a `state`: the place's name while the card waits on the captain, and otherwise who it waits on (`docs/orchestrator-contract.md`, "A fold serves a compact context").
 `infinitary-axi card list` lists every open card with a `place` column, each automation card followed by its rows, and ended cards marked; `--place` lists one place.
 `card show` prints the place, and answers for a row's id as for any open card.
 Both read `inf:cards:places`, which carries every card's place and the rows the views' stack leaves out.
