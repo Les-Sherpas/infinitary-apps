@@ -711,10 +711,12 @@ export function carried(
     return [...members, ...inTurn(fixes, memberIds, closed)].map(based);
   }
   const behindOpen = (entry: BatchChange) =>
-    (entry.onBatch?.members ?? []).every((carried) =>
-      open.members.some(
-        (member) => member.taskId === carried.taskId && member.head === carried.head,
-      ),
+    (entry.onBatch?.members ?? []).every(
+      (carried) =>
+        carried.taskId === entry.taskId ||
+        open.members.some(
+          (member) => member.taskId === carried.taskId && member.head === carried.head,
+        ),
     );
   const fixes = line.filter(isFix);
   const joining =
@@ -1529,10 +1531,9 @@ export function rebuildVersions(record: BatchRecord, taskId: string): string[] {
  * a fix was built on. Only versions that carry other changes and none of
  * its own, whichever of these names one: a version carrying an earlier
  * version of the change would hide that change's own files when its
- * difference is read from it. What a marked version carried is known only
- * from a tell or while its batch is open: a batch that closes unmerged
- * takes its versions with it (`reopened`), so a mark on one that carried
- * the change then names it.
+ * difference is read from it. A batch that closes unmerged takes its
+ * versions with it (`reopened`), so from then on only a tell or the mark
+ * itself says what a marked version carried.
  */
 export function builtOnVersions(record: BatchRecord, taskId: string): string[] {
   const told = record.rebuilds?.find((entry) => entry.taskId === taskId);
@@ -1546,17 +1547,17 @@ export function builtOnVersions(record: BatchRecord, taskId: string): string[] {
     })),
     ...openBatchVersions(record),
   ];
-  // An `onBatch` mark leaves the change itself out of its members (`builtOnBatch`) and a fix's
-  // held version names none, so only these lists say a marked version carried the change.
+  const marked = entries.flatMap((entry) => (entry.onBatch ? [entry.onBatch] : []));
+  // A fix's held version names no changes itself, so only these lists say it carried the change.
   const carryingIt = new Set(
-    versions
+    [...versions, ...marked]
       .filter((version) => version.members.some((member) => member.taskId === taskId))
       .map((version) => version.head),
   );
   return [
     ...new Set([
       ...versions.filter((version) => version.members.length > 0).map((version) => version.head),
-      ...entries.flatMap((entry) => (entry.onBatch ? [entry.onBatch.head] : [])),
+      ...marked.map((version) => version.head),
       ...entries.flatMap((entry) => (entry.heldBase ? [entry.heldBase] : [])),
     ]),
   ].filter((head) => !carryingIt.has(head));
@@ -1610,9 +1611,13 @@ export function readingBatchBases(record: BatchRecord, taskId: string): string[]
 /**
  * The batch version a repair declared as its new base, as the line carries
  * it (`BatchChange.onBatch`): the version its crewmate was told to rebuild
- * on, or the open batch's version as it is now, with the changes that
- * version carries other than the task's own. Undefined for any other
- * version, such as a commit of the default branch.
+ * on, or one the open batch's branch carried, with every change that version
+ * carried when it was first saved, in commit order. The change's own earlier
+ * version is among them where the version carried one: its files are under
+ * the change there, so the combine puts them back into what the change
+ * carries (`ownWork`, `./ownEarlier`). Undefined for a version that carried
+ * no other change, and for any other version, such as a commit of the
+ * default branch.
  */
 export function builtOnBatch(
   record: BatchRecord,
@@ -1621,10 +1626,9 @@ export function builtOnBatch(
 ): BatchChange["onBatch"] | undefined {
   const told = record.rebuilds?.find((entry) => entry.taskId === taskId);
   const members =
-    (told?.on === on ? told.members : told?.earlier?.find((entry) => entry.on === on)?.members) ??
-    (record.open?.head === on ? carriedBy(record.open) : undefined);
-  const others = members?.filter((entry) => entry.taskId !== taskId);
-  return others?.length ? { head: on, members: others } : undefined;
+    openBatchVersions(record).find((version) => version.head === on)?.members ??
+    (told?.on === on ? told.members : told?.earlier?.find((entry) => entry.on === on)?.members);
+  return members?.some((entry) => entry.taskId !== taskId) ? { head: on, members } : undefined;
 }
 
 /**

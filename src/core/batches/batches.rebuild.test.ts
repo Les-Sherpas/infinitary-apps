@@ -572,6 +572,30 @@ describe("a change rebuilt while it waits", () => {
     ]);
   });
 
+  // Intent: a bug being fixed: a version approved again on the batch version that carried its
+  // earlier version keeps that version in its mark, and its own earlier version is no change it
+  // waits for or that left the batch.
+  it("tries a version whose batch version carried its own earlier one only once another change it carried left", async () => {
+    const mine = { taskId: LEGEND.taskId, head: LEGEND.head };
+    const others = rebuiltOnPractice.onBatch.members;
+    const on = (members: typeof others) => ({
+      ...rebuiltOnPractice,
+      onBatch: { head: PRACTICE, members },
+    });
+    const standing = rebuildsOver([on([...others.slice(0, 1), mine])], [], undefined, true);
+    await standing.tryLine();
+    expect(standing.tried).toEqual([]);
+
+    const gone = rebuildsOver([on([...others, mine])], [rebuiltOnPractice.head], undefined, true);
+    await gone.tryLine();
+    expect(gone.tried).toEqual([
+      { head: rebuiltOnPractice.head, batch: "1".repeat(40), onBatch: PRACTICE },
+    ]);
+    expect(gone.told).toEqual([
+      { taskId: LEGEND.taskId, reason: LEFT_OUT_WORDS.batchChanged(PRACTICE) },
+    ]);
+  });
+
   // Intent: INF-10344: while practice runs, a version rebuilt on a practice version that carries a
   // change still waiting in line is practice's to judge behind that change, even once another
   // change it carries left the open batch; the open batch's recheck alone would name a version
