@@ -98,6 +98,9 @@ test("the app's own panels' titles read in the window's language, and follow a l
     ),
     "inf:automation:list": { state: "ready", rules: [SAVED_RULE] },
   });
+  // A panel frame's watchdog asks on each one-second tick whether the main
+  // process runs, so a frame that outlives a tick asks; here it runs.
+  bridge.answer("inf:frames:alive", { ok: true });
   await openWindow(bridge);
   const showAll = async () => {
     for (const id of PANELS) {
