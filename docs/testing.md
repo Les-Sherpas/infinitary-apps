@@ -136,6 +136,7 @@ A read made by the chooser itself is credited to nobody, so a test that runs the
 A changed file selects every test that read it; a test file the ledger does not name, which is an added one, selects the tests that list every test file; a new file in a folder selects the tests that listed that folder.
 An owner split out of a module that is its only importer reaches what that module reaches, up to three importers up, so a split needs no row.
 The ledger can be a day old: a read a test gained since is chosen by imports and the rows above until the next rebuild.
+A test that pins what imports alone select passes the chooser an empty ledger (`tests/unit-reach.test.ts`), so a rebuilt ledger never changes its answer.
 A Linux record cannot run a Windows case, so the Windows routing (`scripts/windows-paths.ts`, `scripts/unit-repeats.ts --windows`) keeps its own reading; the hub, three-hop and child-process rows stay because a read through another process is not recorded.
 
 ## Actions artifact retention

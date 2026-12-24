@@ -22,22 +22,26 @@ import { selectLinuxReach } from "../scripts/unit-repeats.ts";
 // direct reach, without a synthetic graph or a transitive dependency sweep.
 const root = resolve(import.meta.dirname, "..");
 describe("local direct unit reach", () => {
+  // The committed ledger is rebuilt daily from what every test read, so a pin of what imports
+  // alone select passes this empty one, or a day's new read would change its answer.
+  const noReads = ledgerFromReports([], undefined, () => true, unitFiles(root));
+
   it("selects relative, aliased, and capped two-hop imports but not unrelated or hub two-hop readers", () => {
     const readers = [
       "tests/generate-self-source.test.ts",
       "tests/phone-order.test.ts",
       "tests/unit-repeats.test.ts",
     ];
-    expect(directUnitReach(["src/shared/ipc.ts"], readers, root)).toEqual([
+    expect(directUnitReach(["src/shared/ipc.ts"], readers, root, "", noReads)).toEqual([
       "tests/generate-self-source.test.ts",
     ]);
     // The phone order test reads the contract's version from its own file, so an edit there selects it.
-    expect(directUnitReach(["src/shared/protocolVersion.ts"], readers, root)).toEqual([
+    expect(directUnitReach(["src/shared/protocolVersion.ts"], readers, root, "", noReads)).toEqual([
       "tests/phone-order.test.ts",
     ]);
     // INF-9437: unit-repeats.test imports unit-repeats (under TWO_HOP_IMPORTER_CAP test importers), which imports unit-reach.
     expect(
-      directUnitReach(["scripts/unit-reach.ts"], ["tests/unit-repeats.test.ts"], root),
+      directUnitReach(["scripts/unit-reach.ts"], ["tests/unit-repeats.test.ts"], root, "", noReads),
     ).toEqual(["tests/unit-repeats.test.ts"]);
     // A middle module with more than TWO_HOP_IMPORTER_CAP test importers (src/core/storage/db.ts)
     // does not select arbitrary two-hop importers that have no explicit contract row.
@@ -47,6 +51,8 @@ describe("local direct unit reach", () => {
         ["src/core/storage/migrations.ts"],
         ["src/core/storage/cardStore.test.ts"],
         root,
+        "",
+        noReads,
       ),
     ).toEqual([]);
   });
