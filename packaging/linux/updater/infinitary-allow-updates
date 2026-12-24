@@ -12,6 +12,7 @@
 # version, which the updater itself checks, and this command's own `off`,
 # with no password, and nothing else. The rule is written beside
 # its place under a name sudo skips (one with a dot), checked with visudo,
+# written again without its requiretty line when visudo refuses it with that line,
 # then moved into place and the whole configuration checked again, so a rule
 # sudo would refuse never stands. `off` removes the account's rule. Removing
 # the package removes every rule this command wrote
@@ -86,19 +87,34 @@ fi
 mkdir -p "$RULES"
 next="$(mktemp "$RULES/.infinitary-XXXXXX")"
 trap 'rm -f "$next"' EXIT
-cat > "$next" <<EOF
+# The rule, with its requiretty line when the first word is tty. A classic sudo
+# set to require a terminal needs that line for the app's `sudo -n` calls,
+# which have none; sudo-rs, Ubuntu 26.04's sudo, never requires one, has no
+# requiretty setting and refuses the whole rule with it (issue #1464).
+write_rule() {
+  chmod 0600 "$next"
+  {
+    cat <<EOF
 $MARK for $user
 # Written by $SELF on $user's yes. It lets $user install the Infinitary
 # version they chose, once published and newer than the installed one,
 # with no password. Turn it off in Infinitary's Settings or with: sudo $SELF off
 # Removing the infinitary package removes it.
-Defaults!$UPDATER !requiretty
-$user ALL=(root) NOPASSWD: $UPDATER check, $UPDATER stable *, $UPDATER alpha *, $SELF off
 EOF
-chmod 0440 "$next"
+    if [ "${1:-}" = tty ]; then
+      echo "Defaults!$UPDATER !requiretty"
+    fi
+    echo "$user ALL=(root) NOPASSWD: $UPDATER check, $UPDATER stable *, $UPDATER alpha *, $SELF off"
+  } > "$next"
+  chmod 0440 "$next"
+}
+write_rule tty
 if ! visudo -c -q -f "$next" >/dev/null 2>&1; then
-  echo "visudo refused the rule, so nothing changed." >&2
-  exit 5
+  write_rule
+  if ! visudo -c -q -f "$next" >/dev/null 2>&1; then
+    echo "visudo refused the rule, so nothing changed." >&2
+    exit 5
+  fi
 fi
 mv -f "$next" "$rule"
 if ! visudo -c -q >/dev/null 2>&1; then
