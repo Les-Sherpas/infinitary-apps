@@ -541,6 +541,7 @@ export class SettleService {
     if (!pull || this.locks.holder(taskId)) return false;
     const lease = this.locks.claim(taskId, "merge-pr");
     try {
+      await this.closing.readAhead(taskId);
       const current = this.host.tasks.get(taskId);
       // A close or a different project/change took over while the read was out.
       if (
@@ -559,8 +560,6 @@ export class SettleService {
       });
       // Another of its pull requests still open keeps the task open (INF-2525).
       const other = await this.otherOpenChange(current, pull.number);
-      if (other === undefined && this.closeDeclaredBy(current, pull))
-        await this.closing.readAhead(taskId);
       const closes = this.closeDeclaredBy(current, pull);
       if (other !== undefined || !closes || this.closeWaits(current, "merge-pr")) {
         // The app's own merge of this version already woke the crewmate
