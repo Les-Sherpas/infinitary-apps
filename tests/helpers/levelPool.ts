@@ -65,6 +65,7 @@ export function levelPoolRouter(db: AppDatabase, left: Map<string, number>): Rou
         POOL_MODELS.filter((model) => offeringKey(model) === named).map(offeringKey),
       namedSlots: (named: string) => PLACED[named] ?? [],
       reasoningChoice: () => undefined,
+      persistentChoice: () => false,
       nameOf: () => undefined,
     } as unknown as ModelSlots,
   });
