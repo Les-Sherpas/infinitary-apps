@@ -740,7 +740,7 @@
   "settingsDevicesMapPrevious": "Précédent",
   "settingsDevicesMapReconnectingSsh": "Reconnexion par SSH",
   "settingsDevicesMapRestarting": "Redémarrage",
-  "settingsDevicesMapSigningIn": "Connexion à Tailscale",
+  "settingsDevicesMapSigningIn": "Authentification",
   "settingsDevicesMapTailscaleCount": "{count} sur {total} sur Tailscale",
   "settingsDevicesMapTrying": "Connexion en cours",
   "settingsDevicesMapUpdating": "Mise à jour",

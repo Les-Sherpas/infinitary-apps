@@ -7241,7 +7241,7 @@
     <string name="settingsDevicesMapPrevious">Précédent</string>
     <string name="settingsDevicesMapReconnectingSsh">Reconnexion par SSH</string>
     <string name="settingsDevicesMapRestarting">Redémarrage</string>
-    <string name="settingsDevicesMapSigningIn">Connexion à Tailscale</string>
+    <string name="settingsDevicesMapSigningIn">Authentification</string>
     <string name="settingsDevicesMapTailscaleCount">%1$s sur %2$s sur Tailscale</string>
     <string name="settingsDevicesMapTrying">Connexion en cours</string>
     <string name="settingsDevicesMapUpdating">Mise à jour</string>
