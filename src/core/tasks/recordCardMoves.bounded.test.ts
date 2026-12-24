@@ -119,13 +119,13 @@ type Change = (w: World, cardId: string, taskId: string) => void;
 const line: Change = ({ cards }, id) =>
   void cards.addMessage(id, "captain", "Which one reads better?");
 const aside: Change = ({ cards }, id) => cards.setMinimized(id, true);
-// A window reports the released update it drew; one from before updates reports the version alone.
+// `inf:cards:seen`, a sighting that names no update, pushes nothing and is not tried: only a view from
+// before CARD_SEEN_UPDATE_SINCE sends it, and VIEW_FLOOR has the home refuse that view's changes.
 const see: Change = ({ cards }, id) => {
   const card = cards.snapshot().find((each) => each.id === id);
   if (card?.lifecycleId && card.currentUpdateId)
     cards.seenUpdate(id, card.lifecycleId, card.currentUpdateId);
 };
-const seeAsBefore: Change = ({ cards }, id) => cards.seen(id, cards.shown(id)?.offerId ?? "");
 const revise: Change = (w, id, taskId) => {
   const more = {
     body: "<p>The linear one fits better.</p>",
@@ -163,11 +163,6 @@ const CHANGES: Record<string, Change> = {
   "another card beside it": (w) =>
     void w.crewCard("chart", { id: "which-color", title: "Which color?" }),
   seen: see,
-  // This report pushes nothing itself: the next card push, whichever card it is for, brings it.
-  "seen by an older window, then another task's card shown": (w, id, taskId) => {
-    seeAsBefore(w, id, taskId);
-    w.crewCard("footer");
-  },
 };
 
 const recordOf = ({ protocol }: World, taskId: string): TaskDetail => protocol.detail(taskId);
