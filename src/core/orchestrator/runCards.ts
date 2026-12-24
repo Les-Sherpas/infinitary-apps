@@ -9,7 +9,7 @@ import {
   type Card,
   type CardAction,
   type CardAnswer,
-  isPreviewBody,
+  isPlayableBody,
   onStage,
 } from "@shared/cards";
 import { formatTime } from "@shared/i18n/format";
@@ -141,12 +141,12 @@ export type RunCardsHost = {
  * first mate declares) and keeps a run; a task the captain started, or the
  * one the first mate kept as a run's answer, keeps its own cards.
  *
- * A merge, a plan, a preview, a validation question, a required action, a
+ * A merge, a plan, a playable preview, a validation question, a required action, a
  * put-off, a browser or a picture keeps its own card: those decide a change
  * or need the card's own frame. A crewmate's decision joins with a body the
  * run card can draw as it is - words, and a question's own choices, ticks,
- * selects and written-in fields under the row's aliases (`rowForm`) - but
- * no script, button, picture or media. Whether it
+ * selects and written-in fields under the row's aliases (`rowForm`), its
+ * own style sheet left out - but no script, button, picture or media. Whether it
  * declared itself a question (`asking`) is not read, since the card store
  * keeps no such column and a restart would put every row back on the stack.
  * The app's own approval card of the task's held calls joins whole, since
@@ -158,7 +158,7 @@ export function takesRow(card: Card, task: TaskRecord | undefined): boolean {
   if (card.actions.length === 0 || card.ended || card.reviewTaskId) return false;
   if (card.requiredActions || card.attachment || card.designOnly || card.answering) return false;
   if ((card.pictures?.length ?? 0) > 0 || (card.files?.length ?? 0) > 0) return false;
-  if (isPreviewBody(card.body)) return false;
+  if (isPlayableBody(card.body)) return false;
   const plain = card.actions.every(
     (action) =>
       !action.until &&

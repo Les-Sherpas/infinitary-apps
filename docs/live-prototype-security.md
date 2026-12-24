@@ -7,8 +7,8 @@ Template mounts share the sandbox, CSP sources, bridge validation, and served-do
 Their script contract differs: a plugin runs only its single `template.script`, while a card mount hash-pins each script its markup runs, each opening with the WebRTC guard.
 Card mounts also use a host and capacity pool of their own.
 
-The `live-prototype` card kind is retired; a working preview is now simply a decision whose body brings its own style sheet, canvas, or a script outside every figure (`docs/card-authoring.md`, "The preview is the decision").
-A script inside a figure only moves that figure, and its body is still prose; it rides the same scripted vehicle.
+The `live-prototype` card kind is retired; a working preview is now simply a decision whose body brings a canvas or a script outside every figure (`docs/card-authoring.md`, "The preview is the decision").
+A script or canvas inside a figure only moves or draws that figure, and its body is still prose, as is a body with its own style sheet; a scripted figure rides the same scripted vehicle.
 Nothing in the containment model moved with it - same sandbox, same CSP, same bridge, same two vehicles - so this review reads "live prototype" as "a card body" throughout.
 
 ## There is no sanitizer

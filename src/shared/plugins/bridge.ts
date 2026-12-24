@@ -819,7 +819,7 @@ export type HostMessage =
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "activate" }
   /**
    * The card's shown size; `maximized` while the card is maximized, saying
-   * whether the host reads its body as prose or as a preview (`isPreviewBody`),
+   * whether the body lays out as prose or as a preview (`isPreviewBody`),
    * where the card stylesheet centers the body in the window (docs/renderer.md,
    * "Maximized cards").
    */

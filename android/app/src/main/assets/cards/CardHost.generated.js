@@ -334023,7 +334023,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     for (const [, raw, close, tag] of body.matchAll(PREVIEW_TAGS)) {
       const name = (raw ?? tag ?? "").toLowerCase();
       if (name === "style") styled = true;
-      if (name === "canvas" && !close || name === "script" && figures === 0) {
+      if (figures === 0 && (name === "canvas" && !close || name === "script")) {
         return { styled, playable: true };
       }
       if (name === "figure") figures = close ? Math.max(0, figures - 1) : figures + 1;

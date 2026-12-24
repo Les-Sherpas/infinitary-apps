@@ -1263,6 +1263,23 @@ describe("FirstmateAgent", () => {
     expect(turn.split("[user]\n")[1]).toBe("looks good");
   });
 
+  // INF-16969, the captain's pick on INF-16680's review: a card with its own
+  // style sheet keeps its excerpt, its sheet left out.
+  it("quotes a styled card's excerpt on the maybe-card line without its style sheet", async () => {
+    const { agent, session, supervisor } = setup();
+    supervisor.addFirstmateCard({
+      title: "Soil sensor",
+      body: "<style>.sync{display:grid;gap:4px 12px}</style><p>It syncs 8 times a day.</p>",
+      actions: [],
+    });
+    const card = supervisor.cards.snapshot()[0];
+    await agent.converse({ text: "looks good", visibleCardId: card?.id });
+    const turn = session.prompts[0] as string;
+    expect(decodeContext(turn).visible_card_hint).toBe(
+      `maybe on screen, a hint only, not necessarily the topic: card ${card?.id} (note) "Soil sensor": <p>It syncs 8 times a day.</p>`,
+    );
+  });
+
   it("broadcasts user_turn when steering a busy session", async () => {
     const { agent, events, tasks } = setup();
     await agent.converse("first");

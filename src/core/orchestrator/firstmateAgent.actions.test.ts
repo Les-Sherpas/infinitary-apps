@@ -611,6 +611,26 @@ describe("FirstmateAgent", () => {
     expect(line()).toContain('"PR 58 is merged": Reverted from main.');
   });
 
+  // INF-16969, the captain's pick on INF-16680's review: a card with its own
+  // style sheet stays in the open cards' lines, its sheet left out.
+  it("digests an open card with its own style sheet from its words alone", async () => {
+    const { agent } = setup({
+      seedTasks: [{ id: "t58", title: "Check if PR 58 merged", status: "idle" }],
+      seedCards: [
+        crewCard(
+          "card-t58-styled",
+          "t58",
+          "PR 58 is merged",
+          '<style>.inf-merged{display:grid;gap:8px}</style><div class="inf-merged"><p>Merged into main after CI went green.</p></div>',
+        ),
+      ],
+    });
+    const cards = decodeContext(agent.buildContextBlock()).open_cards ?? [];
+    expect(cards.find((entry) => entry.card_id === "card-t58-styled")?.line).toBe(
+      'open card card-t58-styled (note, from its crewmate) "PR 58 is merged": Merged into main after CI went green.',
+    );
+  });
+
   // INF-15559: the first mate called a card on the captain's stack that the
   // captain had put aside, since its open cards said nothing of where each was.
   it("names the place of each open card the stack does not draw, and none for one it draws", async () => {
