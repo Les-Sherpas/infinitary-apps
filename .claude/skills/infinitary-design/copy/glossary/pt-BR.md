@@ -11,6 +11,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 
 | English | Portuguese (Brazil) | Note |
 | --- | --- | --- |
+| a count of checks (a reading's tally) | "3 aprovadas", "1 cancelada" | The count leads and the state agrees with "verificação", feminine, singular for 0 and 1, and the verb with the count: "2 puladas", "1 não iniciou", "5 precisam de uma decisão"; a reading of one check names its state alone ("aprovada"). |
 | a panel by <name> | um painel de <nome> | |
 | A phone (the item under Devices) | Um celular |  |
 | a stronger model | um modelo mais forte | |

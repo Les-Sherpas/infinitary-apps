@@ -13,6 +13,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 
 | English | Russian | Note |
 | --- | --- | --- |
+| a count of checks (a reading's tally) | "1 пройдена", "3 пройдены", "5 пройдено" | The state agrees with "проверка" and its count's form: "1 выполняется", "3 выполняются", "5 выполняются", "5 ждут решения"; a reading of one check names its state alone ("пройдена"). |
 | a crewmate's notes | заметки члена экипажа | |
 | a panel by <name> | панель от <имя> | |
 | A phone (the item under Devices) | «Телефон» | Quoted mid-sentence. |

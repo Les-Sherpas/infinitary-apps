@@ -5018,11 +5018,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>échec autorisé : %1$ld</string>
+      <string>%1$ld autorisée à échouer</string>
       <key>many</key>
-      <string>échec autorisé : %1$ld</string>
+      <string>%1$ld autorisées à échouer</string>
       <key>other</key>
-      <string>échec autorisé : %1$ld</string>
+      <string>%1$ld autorisées à échouer</string>
     </dict>
   </dict>
   <key>taskChecksCancelledCount</key>
@@ -5036,11 +5036,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>annulé : %1$ld</string>
+      <string>%1$ld annulée</string>
       <key>many</key>
-      <string>annulé : %1$ld</string>
+      <string>%1$ld annulées</string>
       <key>other</key>
-      <string>annulé : %1$ld</string>
+      <string>%1$ld annulées</string>
     </dict>
   </dict>
   <key>taskChecksDidNotStartCount</key>
@@ -5054,11 +5054,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>non démarrée : %1$ld</string>
+      <string>%1$ld non démarrée</string>
       <key>many</key>
-      <string>non démarrée : %1$ld</string>
+      <string>%1$ld non démarrées</string>
       <key>other</key>
-      <string>non démarrée : %1$ld</string>
+      <string>%1$ld non démarrées</string>
     </dict>
   </dict>
   <key>taskChecksErrorCount</key>
@@ -5072,11 +5072,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>anomalie : %1$ld</string>
+      <string>%1$ld en anomalie</string>
       <key>many</key>
-      <string>anomalie : %1$ld</string>
+      <string>%1$ld en anomalie</string>
       <key>other</key>
-      <string>anomalie : %1$ld</string>
+      <string>%1$ld en anomalie</string>
     </dict>
   </dict>
   <key>taskChecksFailedCount</key>
@@ -5090,11 +5090,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>échoué : %1$ld</string>
+      <string>%1$ld échouée</string>
       <key>many</key>
-      <string>échoué : %1$ld</string>
+      <string>%1$ld échouées</string>
       <key>other</key>
-      <string>échoué : %1$ld</string>
+      <string>%1$ld échouées</string>
     </dict>
   </dict>
   <key>taskChecksNeedsDecisionCount</key>
@@ -5108,11 +5108,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>décision requise : %1$ld</string>
+      <string>%1$ld en attente de décision</string>
       <key>many</key>
-      <string>décision requise : %1$ld</string>
+      <string>%1$ld en attente de décision</string>
       <key>other</key>
-      <string>décision requise : %1$ld</string>
+      <string>%1$ld en attente de décision</string>
     </dict>
   </dict>
   <key>taskChecksNeutralCount</key>
@@ -5126,11 +5126,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>neutre : %1$ld</string>
+      <string>%1$ld neutre</string>
       <key>many</key>
-      <string>neutre : %1$ld</string>
+      <string>%1$ld neutres</string>
       <key>other</key>
-      <string>neutre : %1$ld</string>
+      <string>%1$ld neutres</string>
     </dict>
   </dict>
   <key>taskChecksOutOfDateCount</key>
@@ -5144,11 +5144,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>obsolète : %1$ld</string>
+      <string>%1$ld obsolète</string>
       <key>many</key>
-      <string>obsolète : %1$ld</string>
+      <string>%1$ld obsolètes</string>
       <key>other</key>
-      <string>obsolète : %1$ld</string>
+      <string>%1$ld obsolètes</string>
     </dict>
   </dict>
   <key>taskChecksPassedCount</key>
@@ -5162,11 +5162,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>réussi : %1$ld</string>
+      <string>%1$ld réussie</string>
       <key>many</key>
-      <string>réussi : %1$ld</string>
+      <string>%1$ld réussies</string>
       <key>other</key>
-      <string>réussi : %1$ld</string>
+      <string>%1$ld réussies</string>
     </dict>
   </dict>
   <key>taskChecksRequiredNotReportedCount</key>
@@ -5180,11 +5180,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>obligatoire, non signalée : %1$ld</string>
+      <string>%1$ld obligatoire, non signalée</string>
       <key>many</key>
-      <string>obligatoire, non signalée : %1$ld</string>
+      <string>%1$ld obligatoires, non signalées</string>
       <key>other</key>
-      <string>obligatoire, non signalée : %1$ld</string>
+      <string>%1$ld obligatoires, non signalées</string>
     </dict>
   </dict>
   <key>taskChecksRunningCount</key>
@@ -5198,11 +5198,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>en cours : %1$ld</string>
+      <string>%1$ld en cours</string>
       <key>many</key>
-      <string>en cours : %1$ld</string>
+      <string>%1$ld en cours</string>
       <key>other</key>
-      <string>en cours : %1$ld</string>
+      <string>%1$ld en cours</string>
     </dict>
   </dict>
   <key>taskChecksSkippedCount</key>
@@ -5216,11 +5216,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>ignoré : %1$ld</string>
+      <string>%1$ld ignorée</string>
       <key>many</key>
-      <string>ignoré : %1$ld</string>
+      <string>%1$ld ignorées</string>
       <key>other</key>
-      <string>ignoré : %1$ld</string>
+      <string>%1$ld ignorées</string>
     </dict>
   </dict>
   <key>taskChecksTimedOutCount</key>
@@ -5234,11 +5234,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>délai dépassé : %1$ld</string>
+      <string>%1$ld expirée</string>
       <key>many</key>
-      <string>délai dépassé : %1$ld</string>
+      <string>%1$ld expirées</string>
       <key>other</key>
-      <string>délai dépassé : %1$ld</string>
+      <string>%1$ld expirées</string>
     </dict>
   </dict>
   <key>taskChecksWaitingInQueueCount</key>
@@ -5252,11 +5252,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>en attente dans la file de sa CI : %1$ld</string>
+      <string>%1$ld en attente dans la file de sa CI</string>
       <key>many</key>
-      <string>en attente dans la file de sa CI : %1$ld</string>
+      <string>%1$ld en attente dans la file de sa CI</string>
       <key>other</key>
-      <string>en attente dans la file de sa CI : %1$ld</string>
+      <string>%1$ld en attente dans la file de sa CI</string>
     </dict>
   </dict>
   <key>taskChecksWaitingToStartCount</key>
@@ -5270,11 +5270,11 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>en attente de lancement : %1$ld</string>
+      <string>%1$ld en attente de lancement</string>
       <key>many</key>
-      <string>en attente de lancement : %1$ld</string>
+      <string>%1$ld en attente de lancement</string>
       <key>other</key>
-      <string>en attente de lancement : %1$ld</string>
+      <string>%1$ld en attente de lancement</string>
     </dict>
   </dict>
   <key>taskLeftoversEvidenceAnd</key>
