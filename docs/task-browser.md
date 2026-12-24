@@ -231,6 +231,15 @@ The host reads a frame from the page's own site in the page's own session, and a
 Each element inside such a frame gets a number of its own for the core, its frame's place and the browser's own number in one (`PageFrames.targetOf`), so the core's actions stay the same for every element.
 A frame element's box is measured in its frame and moved by where the frame sits on the page, cut to the part of the frame the page shows; a click lands at that point through the page's own input, and typing goes to the element the frame focused.
 
+The browser finds the frame under a click itself, except on a page drawn offscreen ("The page itself"), where it leaves every pointer input in the page's own document.
+There the host finds the frame and sends the input on that frame's own session, at the same place inside the frame (`inputThroughFrames`, `src/main/host/offscreenInput.ts`).
+It asks the browser what the page shows at that point, so whatever covers a frame takes the click.
+It reads the frame's own four corners, so a moved, turned or scaled frame gets the point the page shows there (`PageFrames.at`).
+A drag stays with the frame its press landed in until the release, as a real mouse's does, and inputs reach the page in the order they were given.
+A page tilted in depth with a CSS perspective is the one placement it does not follow exactly.
+On an offscreen page the browser runs its own drag and drop (`draggable`) only on the page itself.
+Inside such a frame, and into or out of one, nothing is dropped, while a drag a site follows from the pointer's own events works in both.
+
 ## A passkey request
 
 While the crewmate drives, a page that asks for a passkey (`navigator.credentials.get` or `create` with `publicKey`, in the page or any of its frames, or through a window it opened) is told at once that it is not allowed, the way a browser with no passkey answers, so the site offers its other ways, such as a password or a code.
@@ -708,7 +717,8 @@ The captain's inputs reach each page in the order they came, so a release never 
 A right click the page leaves to the browser, one it does not take for its own menu, answers `menu`, and the view shows the window's own Copy, Paste and Select All at the pointer (`inf:window:browser-menu`, `src/main/browserMenu.ts`).
 The guard tells of that right click on the page's own protocol channel, which an input's answer does not wait for, and the page may run a command sent beside an input before the input itself.
 So each press, release and key press answers only after a round trip on that channel begun once the input's own answer came back, which arrives behind whatever the guard told.
-Inside a frame from another site ("Frames"), the guard tells on that frame's own session, in no order with the page's channel, and the host cannot name the frame under the pointer without a hit test of its own, which a turned or covered frame would defeat; so a right click's release, the one answer that reads the menu, also waits for that round trip with every frame from another site the page holds.
+Inside a frame from another site ("Frames"), the guard tells on that frame's own session, in no order with the page's channel, and the host does not know which frame the browser gave the click.
+So a right click's release, the one answer that reads the menu, also waits for that round trip with every frame from another site the page holds.
 Copy and Select All send the page the copy and select-all keys; Paste pastes into the window, which the view hears as its own paste ("Paste" above), so the window never reads the clipboard on its own.
 The view cancels the window's own right click, so the window's menu for selected words and text fields (`docs/keyboard.md`, "Copy with the pointer") never opens over it.
 
@@ -984,8 +994,10 @@ The host makes each page (`src/main/host/taskBrowser.ts`, behind `HostTaskBrowse
   On Linux and Windows the built-in engine takes the page's picture from its picture stream, as the Chrome engine does there (`streamCapture`, below).
   A window there that is never shown never presents the frame the browser's screenshot waits for (outside issues #540, #828 and #1606).
   The browser answered every other screenshot only when the next one made it draw again, with an older frame that was half drawn after a scroll.
-  The page is not drawn offscreen, which answers every screenshot too: on an offscreen page a click inside a frame from another site never reaches that frame.
-  Under a Wayland compositor the stream gives such a window no frame either, so a picture there still fails, now within the screenshot's bound.
+  Where Chromium draws on Wayland, the compositor gives a window that is never shown no frame at all: no picture, no live view, and no answer to the wheel.
+  There, and only there, the host draws its pages offscreen, into memory (`pagePreferences`), and finds the frame under each click itself ("Frames").
+  Everywhere else the page stays an ordinary hidden window, whose clicks the browser places.
+  The host reads which display system Chromium chose from the `ozone-platform` switch Electron sets as it starts, so an app on XWayland counts as X11.
   A Mac's hidden window answers every screenshot, so a Mac takes it as before.
   A screenshot in either engine fails within its own bound, well inside the command's (`withinCapture`, `src/main/host/pageProtocol.ts`).
   So a picture the browser never answers never holds the page and is never saved late.
@@ -1154,6 +1166,13 @@ It walks one order of each pair of the engine's moves that commute, a run and a 
 `tests/e2e/task-browser-frames.spec.ts` drives the real core and Electron host on a page whose form sits in a frame from another site: the frame reads under its site's line, the crewmate types into its field and sends it with Enter, the page believes it is in front, and a passkey request in the frame ends as not allowed before a second passes on the frame's own clock, with its notice.
 `wheelScroll.test.ts` holds that a wheel does not return until that scroller's scroll has ended, and that a page already at that edge does not wait.
 `tests/e2e/task-browser-actions.spec.ts` exercises the real core delegate and Electron host in the hermetic launcher: hover reveals a menu, two fields hold their values, real pointer input drops an item, edge scrolls reach their content, and a crop photographs one element.
+`offscreenInput.test.ts` holds the input on a page drawn offscreen, through the host's own routing against a stand-in protocol.
+Every list of up to three inputs reaches the page in the order given, each in the document under it and a drag in the one it began in, whatever order the browser answers in.
+A click in a frame lands at the same place inside it across 1,000 generated moved, turned, slanted, scaled and flipped frames.
+`tests/e2e/task-browser-offscreen.spec.ts` drives the real core and Electron host as where Chromium draws on Wayland, with only that answer stood in for.
+Clicks and typing reach a frame from another site and one nested in it on a scrolled page.
+Three pictures in a row and one of a second page come back whole and within the bound, and the wheel scrolls the page.
+No check runs under a Wayland compositor itself.
 `tests/e2e/task-browser-pictures.spec.ts` drives the real core and Electron host through several pictures in a row and two after a scroll (outside issue #1606).
 Each is whole and within the screenshot's bound.
 `src/main/host/taskBrowserPictures.windows.integration.test.ts` does the same on Windows in a bare Electron (#540).
