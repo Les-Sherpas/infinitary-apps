@@ -44468,6 +44468,139 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `“${name}”`;
   }
+  function cardRevisionLineNamedNumbered(input2) {
+    const name = input2.name;
+    const number2 = formatNumber(input2.number);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.number)) {
+          case "zero":
+            return `«${name} ${number2}»`;
+          case "one":
+            return `«${name} ${number2}»`;
+          case "two":
+            return `«${name} ${number2}»`;
+          case "few":
+            return `«${name} ${number2}»`;
+          case "many":
+            return `«${name} ${number2}»`;
+          default:
+            return `«${name} ${number2}»`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.number)) {
+          case "one":
+            return `„${name} ${number2}“`;
+          case "few":
+            return `„${name} ${number2}“`;
+          case "many":
+            return `„${name} ${number2}“`;
+          default:
+            return `„${name} ${number2}“`;
+        }
+      case "de":
+        switch (pluralCategory(input2.number)) {
+          case "one":
+            return `„${name} ${number2}“`;
+          default:
+            return `„${name} ${number2}“`;
+        }
+      case "es":
+        switch (pluralCategory(input2.number)) {
+          case "one":
+            return `«${name} ${number2}»`;
+          case "many":
+            return `«${name} ${number2}»`;
+          default:
+            return `«${name} ${number2}»`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.number)) {
+          case "one":
+            return `« ${name} ${number2} »`;
+          case "many":
+            return `« ${name} ${number2} »`;
+          default:
+            return `« ${name} ${number2} »`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.number)) {
+          default:
+            return `「${name} ${number2}」`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.number)) {
+          default:
+            return `‘${name} ${number2}’`;
+        }
+      case "pl":
+        switch (pluralCategory(input2.number)) {
+          case "one":
+            return `„${name} ${number2}”`;
+          case "few":
+            return `„${name} ${number2}”`;
+          case "many":
+            return `„${name} ${number2}”`;
+          default:
+            return `„${name} ${number2}”`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.number)) {
+          case "one":
+            return `“${name} ${number2}”`;
+          case "many":
+            return `“${name} ${number2}”`;
+          default:
+            return `“${name} ${number2}”`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.number)) {
+          case "one":
+            return `«${name} ${number2}»`;
+          case "few":
+            return `«${name} ${number2}»`;
+          case "many":
+            return `«${name} ${number2}»`;
+          default:
+            return `«${name} ${number2}»`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.number)) {
+          default:
+            return `“${name} ${number2}”`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.number)) {
+          default:
+            return `“${name} ${number2}”`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.number)) {
+          default:
+            return `「${name} ${number2}」`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.number, "en")) {
+          case "one":
+            return `[“${name} ${number2}” ~]`;
+          default:
+            return `[“${name} ${number2}” ~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.number, "en")) {
+          case "one":
+            return `‮“‬${name}‮ ‬${number2}‮”‬`;
+          default:
+            return `‮“‬${name}‮ ‬${number2}‮”‬`;
+        }
+    }
+    switch (pluralCategory(input2.number)) {
+      case "one":
+        return `“${name} ${number2}”`;
+      default:
+        return `“${name} ${number2}”`;
+    }
+  }
   function cardRevisionLinePreview() {
     switch (currentLanguage()) {
       case "ar":
@@ -311807,6 +311940,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardRevisionLineChoices,
     cardRevisionLineMoreSections,
     cardRevisionLineNamed,
+    cardRevisionLineNamedNumbered,
     cardRevisionLinePreview,
     cardRevisionLineQuestion,
     cardRevisionLineQuiet,
@@ -319722,6 +319856,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardRevisionLineChoices": [],
     "cardRevisionLineMoreSections": ["count"],
     "cardRevisionLineNamed": ["name"],
+    "cardRevisionLineNamedNumbered": ["name", "number"],
     "cardRevisionLinePreview": [],
     "cardRevisionLineQuestion": [],
     "cardRevisionLineQuiet": ["parts"],
@@ -327393,19 +327528,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     a: record(string(), union([leafFillSchema, saidPartSchema])).optional()
   });
   const SAID_LIST = "[list]";
-  function wordList(fills) {
-    const given = fills ?? {};
-    const items = [];
-    for (let at = 0; at < Object.keys(given).length; at++) {
-      const name = given[String(at)];
-      const item = typeof name === "string" ? wordSaid({ m: name }) : void 0;
-      if (item === void 0) return void 0;
-      items.push(item);
-    }
-    return items.length ? formatList(items) : void 0;
-  }
-  const SAID_TALLY = "[tally]";
-  function wordTally(fills) {
+  function wordNumbered(fills) {
     const given = fills ?? {};
     const items = [];
     for (let at = 0; given[String(at)] !== void 0; at++) {
@@ -327419,7 +327542,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       if (item === void 0) return void 0;
       items.push(item);
     }
-    return items.length ? items.join(" · ") : void 0;
+    return items.length ? items : void 0;
+  }
+  function wordList(fills) {
+    const items = wordNumbered(fills);
+    return items && formatList(items);
+  }
+  const SAID_TALLY = "[tally]";
+  function wordTally(fills) {
+    return wordNumbered(fills)?.join(" · ");
   }
   const SAID_WORDS = "[words]";
   // @__NO_SIDE_EFFECTS__
@@ -328328,6 +328459,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     who: cardMessageWhoSchema,
     /** Prose only - no actions, no script, no figure (captain's Q4 B). */
     text: string(),
+    /**
+     * The fact the host's line was worded from, its `text` the fact's English
+     * (docs/i18n.md, "Saved facts"), such as a revision's line: a view that reads
+     * it words the line in its own language (`thread-line-said.md`).
+     */
+    said: saidSchema.optional(),
     at: number(),
     /**
      * On a captain's reply: the settings and answers the card sent with his

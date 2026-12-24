@@ -1251,6 +1251,9 @@
         <item quantity="other">ほか%1$sセクション</item>
     </plurals>
     <string name="cardRevisionLineNamed">「%1$s」</string>
+    <plurals name="cardRevisionLineNamedNumbered">
+        <item quantity="other">「%1$s %2$s」</item>
+    </plurals>
     <string name="cardRevisionLinePreview">プレビュー</string>
     <string name="cardRevisionLineQuestion">質問</string>
     <string name="cardRevisionLineQuiet">%1$sを変更。質問と選択肢は変わっていません</string>

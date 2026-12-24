@@ -1125,6 +1125,7 @@ public enum PhoneMessages {
     public static func `cardRevisionLineChoices`() -> String { PhoneWords.format("cardRevisionLineChoices", []) }
     public static func `cardRevisionLineMoreSections`(`count`: Int) -> String { PhoneWords.format("cardRevisionLineMoreSections", [`count`]) }
     public static func `cardRevisionLineNamed`(`name`: String) -> String { PhoneWords.format("cardRevisionLineNamed", [`name`]) }
+    public static func `cardRevisionLineNamedNumbered`(`name`: String, `number`: Int) -> String { PhoneWords.format("cardRevisionLineNamedNumbered", [`name`, `number`]) }
     public static func `cardRevisionLinePreview`() -> String { PhoneWords.format("cardRevisionLinePreview", []) }
     public static func `cardRevisionLineQuestion`() -> String { PhoneWords.format("cardRevisionLineQuestion", []) }
     public static func `cardRevisionLineQuiet`(`parts`: String) -> String { PhoneWords.format("cardRevisionLineQuiet", [`parts`]) }
@@ -10433,6 +10434,7 @@ extension PhoneWords {
         "cardRevisionLineChoices": [],
         "cardRevisionLineMoreSections": ["count"],
         "cardRevisionLineNamed": ["name"],
+        "cardRevisionLineNamedNumbered": ["name", "number"],
         "cardRevisionLinePreview": [],
         "cardRevisionLineQuestion": [],
         "cardRevisionLineQuiet": ["parts"],
@@ -18683,6 +18685,7 @@ extension PhoneWords {
         "cardRevisedPartsNew": "count",
         "cardRevisedPartsRemoved": "count",
         "cardRevisionLineMoreSections": "count",
+        "cardRevisionLineNamedNumbered": "number",
         "cardRunFinished": "count",
         "cardRunLead": "count",
         "cardRunWaiting": "count",

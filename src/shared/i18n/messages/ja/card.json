@@ -577,6 +577,10 @@
     "other": "ほか{count}セクション"
   },
   "cardRevisionLineNamed": "「{name}」",
+  "cardRevisionLineNamedNumbered": {
+    "plural": "number",
+    "other": "「{name} {number}」"
+  },
   "cardRevisionLinePreview": "プレビュー",
   "cardRevisionLineQuestion": "質問",
   "cardRevisionLineQuiet": "{parts}を変更。質問と選択肢は変わっていません",

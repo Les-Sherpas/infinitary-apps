@@ -676,6 +676,13 @@
     "other": "jeszcze {count} sekcji"
   },
   "cardRevisionLineNamed": "„{name}”",
+  "cardRevisionLineNamedNumbered": {
+    "plural": "number",
+    "one": "„{name} {number}”",
+    "few": "„{name} {number}”",
+    "many": "„{name} {number}”",
+    "other": "„{name} {number}”"
+  },
   "cardRevisionLinePreview": "podgląd",
   "cardRevisionLineQuestion": "pytanie",
   "cardRevisionLineQuiet": "Zmieniono: {parts}; pytanie i jego opcje pozostały bez zmian",

@@ -1251,6 +1251,9 @@
         <item quantity="other">另外 %1$s 個小節</item>
     </plurals>
     <string name="cardRevisionLineNamed">「%1$s」</string>
+    <plurals name="cardRevisionLineNamedNumbered">
+        <item quantity="other">「%1$s %2$s」</item>
+    </plurals>
     <string name="cardRevisionLinePreview">預覽</string>
     <string name="cardRevisionLineQuestion">問題</string>
     <string name="cardRevisionLineQuiet">修改了%1$s；問題和選項沒有變化</string>

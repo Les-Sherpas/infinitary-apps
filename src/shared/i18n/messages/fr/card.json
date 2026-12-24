@@ -643,6 +643,12 @@
     "other": "{count} autres sections"
   },
   "cardRevisionLineNamed": "« {name} »",
+  "cardRevisionLineNamedNumbered": {
+    "plural": "number",
+    "one": "« {name} {number} »",
+    "many": "« {name} {number} »",
+    "other": "« {name} {number} »"
+  },
   "cardRevisionLinePreview": "l’aperçu",
   "cardRevisionLineQuestion": "la question",
   "cardRevisionLineQuiet": "Modifications : {parts} ; la question et ses choix sont inchangés",

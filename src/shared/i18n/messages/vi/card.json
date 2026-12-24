@@ -577,6 +577,10 @@
     "other": "{count} mục khác"
   },
   "cardRevisionLineNamed": "“{name}”",
+  "cardRevisionLineNamedNumbered": {
+    "plural": "number",
+    "other": "“{name} {number}”"
+  },
   "cardRevisionLinePreview": "bản xem trước",
   "cardRevisionLineQuestion": "câu hỏi",
   "cardRevisionLineQuiet": "Đã sửa {parts}; câu hỏi và các lựa chọn không đổi",

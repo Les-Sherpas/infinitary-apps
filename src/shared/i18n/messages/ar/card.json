@@ -742,6 +742,15 @@
     "other": "{count} قسم آخر"
   },
   "cardRevisionLineNamed": "«{name}»",
+  "cardRevisionLineNamedNumbered": {
+    "plural": "number",
+    "zero": "«{name} {number}»",
+    "one": "«{name} {number}»",
+    "two": "«{name} {number}»",
+    "few": "«{name} {number}»",
+    "many": "«{name} {number}»",
+    "other": "«{name} {number}»"
+  },
   "cardRevisionLinePreview": "المعاينة",
   "cardRevisionLineQuestion": "السؤال",
   "cardRevisionLineQuiet": "عُدِّل: {parts}؛ السؤال وخياراته لم تتغيّر",

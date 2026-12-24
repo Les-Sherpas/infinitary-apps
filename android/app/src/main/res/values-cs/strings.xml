@@ -1443,6 +1443,12 @@
         <item quantity="other">%1$s dalších oddílů</item>
     </plurals>
     <string name="cardRevisionLineNamed">„%1$s“</string>
+    <plurals name="cardRevisionLineNamedNumbered">
+        <item quantity="one">„%1$s %2$s“</item>
+        <item quantity="few">„%1$s %2$s“</item>
+        <item quantity="many">„%1$s %2$s“</item>
+        <item quantity="other">„%1$s %2$s“</item>
+    </plurals>
     <string name="cardRevisionLinePreview">náhled</string>
     <string name="cardRevisionLineQuestion">otázka</string>
     <string name="cardRevisionLineQuiet">Změněno: %1$s; otázka a její volby zůstaly beze změny</string>

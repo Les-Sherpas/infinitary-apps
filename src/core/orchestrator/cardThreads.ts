@@ -29,6 +29,7 @@ import {
   SETTLED_BY_REPLY_ACTION_ID,
 } from "@shared/endedCard";
 import * as m from "@shared/i18n/messages.generated";
+import type { Said } from "@shared/i18n/said";
 import { FIRSTMATE_SESSION_ID } from "@shared/observe";
 import type { PutOffUntil } from "@shared/putOff";
 import type { RequiredActionText } from "@shared/requiredActions";
@@ -65,7 +66,7 @@ import {
 import type { WakeCard } from "./reportWakes";
 import { requiredActionCard, requiredActionProvenance } from "./requiredActionCard";
 import { openReviewQuestions } from "./reviewCard";
-import { revisionLineWords } from "./revisionLine";
+import { revisionLine } from "./revisionLine";
 
 /**
  * A card's thread and every write on someone else's card
@@ -116,6 +117,8 @@ export type MessageFacts = {
   answersMessage?: number;
   clarification?: true;
   responseId?: string;
+  /** The fact the host's English line was worded from, so the window words it in its own language. */
+  said?: Said;
   /**
    * A captain line nobody on the card owes an answer to, such as a
    * /feedback reply the first mate takes as a feedback request
@@ -1093,15 +1096,16 @@ export class CardThreads {
         ...(staged ? { shown: staged } : {}),
       });
       this.stack.cards.set(card.id, updated);
+      const line = revisionLine(card, updated);
       this.stack.addMessage(
         card.id,
         "host",
-        revisionLineWords(card, updated),
+        line.text,
         undefined,
         undefined,
         revisionLinks(card, updated),
         false,
-        { contributor },
+        { contributor, said: line.said },
       );
       if (answer && answerFacts) {
         replyLine = this.stack.addMessage(
@@ -1326,15 +1330,16 @@ export class CardThreads {
           cause: "revise",
         });
         this.stack.cards.set(card.id, card);
+        const line = revisionLine(shown, card);
         this.stack.addMessage(
           card.id,
           "host",
-          revisionLineWords(shown, card),
+          line.text,
           undefined,
           undefined,
           revisionLinks(shown, card),
           false,
-          { contributor },
+          { contributor, said: line.said },
         );
         updated = card;
         return revision;
