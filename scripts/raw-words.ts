@@ -1016,7 +1016,8 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/main/shell.ts": 3,
   "src/main/startAtBoot.ts": 53,
   "src/main/typefaceProbePage.ts": 2,
-  "src/main/view/viewBackend.ts": 2,
+  // Split out of viewBackend.ts with the words it held.
+  "src/main/view/homePages.ts": 2,
   "src/main/view/viewTakeOver.ts": 10,
   "src/main/voice/voiceHelper.ts": 1,
   "src/main/windowsGitSetup.ts": 15,

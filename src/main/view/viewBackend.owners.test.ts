@@ -120,9 +120,9 @@ it("asks the first mate's computer once for a picture and a project font it keep
       : { contentType: "image/png", data: bytes.toString("base64") },
   );
   for (let time = 0; time < 2; time++) {
-    expect(Buffer.from(await view.picture("report.png"))).toEqual(bytes);
-    expect(Buffer.from(await view.typeface("brand.woff2"))).toEqual(bytes);
-    const piece = await view.recordingPiece("demo.mp4", 4_000_000, 4);
+    expect(Buffer.from(await view.pictures.picture("report.png"))).toEqual(bytes);
+    expect(Buffer.from(await view.pictures.typeface("brand.woff2"))).toEqual(bytes);
+    const piece = await view.pictures.recordingPiece("demo.mp4", 4_000_000, 4);
     expect({ ...piece, data: Buffer.from(piece.data) }).toEqual({ data: bytes, size: 9_000_000 });
   }
   expect(asked).toEqual([
@@ -142,10 +142,10 @@ it("lets the oldest pictures go past 64 MB, and keeps none that is larger", asyn
   }));
   const askedAgain = async (name: string) => {
     const before = asked.length;
-    await view.picture(name);
+    await view.pictures.picture(name);
     return asked.length > before;
   };
-  for (const name of ["first.png", "second.png", "third.png"]) await view.picture(name);
+  for (const name of ["first.png", "second.png", "third.png"]) await view.pictures.picture(name);
   expect(await askedAgain("second.png")).toBe(false);
   expect(await askedAgain("third.png")).toBe(false);
   expect(await askedAgain("whole.png")).toBe(true);
@@ -162,13 +162,13 @@ it("lets its pictures go and opens no page while the window shows another first 
     data: "iVBORw==",
   }));
   const port = await claimedPort();
-  await view.picture("report.png");
+  await view.pictures.picture("report.png");
   view.showing(false);
   push("inf:app:open-page", { url: "https://auth.openai.com/oauth/authorize?client_id=app" });
   push("inf:app:sign-in-page", { url: "https://accounts.google.com/o", id: "return-1", port });
   expect(signInReturn()).toBeUndefined();
   view.showing(true);
-  await view.picture("report.png");
+  await view.pictures.picture("report.png");
   expect(asked.filter(({ channel }) => channel === "inf:cards:picture")).toHaveLength(2);
   expect(opened).toEqual([]);
 });
