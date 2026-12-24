@@ -332022,6 +332022,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** The text files it sent, by name and size, never their previews (docs/composer.md, "Files you sent"). */
     files: sentFilesSchema.optional()
   });
+  const LEVELS = ["premium", "high", "medium", "low"];
+  const reviewModelPickSchema = union([
+    strictObject({ model: string().min(1).max(256) }),
+    strictObject({ level: _enum(LEVELS) })
+  ]);
+  const storedReviewModelPickSchema = strictObject({
+    actionId: string().min(1).max(256),
+    pick: reviewModelPickSchema,
+    /** The model's Settings name for a named pick; a level pick names its level by itself. */
+    name: string().max(256).optional(),
+    /** The level a named pick was chosen under, so the menu checks it there. */
+    level: _enum(LEVELS).optional()
+  });
   const putOffUntilSchema = discriminatedUnion("kind", [
     object({ kind: literal("close"), task: string().min(1).max(64) }),
     object({ kind: literal("date"), at: number().int().nonnegative() }),
@@ -332036,7 +332049,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const keptCardDraftSchema = strictObject({
     answers: array(cardAnswerSchema).max(CARD_MAX_ANSWERS),
     words: string().max(CARD_REPLY_MAX_CHARS).optional(),
-    notes: cardNotesSchema.optional()
+    notes: cardNotesSchema.optional(),
+    reviewModel: storedReviewModelPickSchema.optional()
   });
   object({
     action: string().min(1),
