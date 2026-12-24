@@ -1304,6 +1304,15 @@ Without it, iOS 18 to 25 end the app at launch with dyld's "Library missing" (ou
 No phone check launches on an iOS before 26, so `scripts/phone-bundle-loads.ts` reads the built bundle instead: every required, not weak, `@rpath/` load of the app and of each extension must resolve through that binary's own runpaths to a file in the bundle, and a runpath outside it does not count.
 Every phone check's build (`scripts/phone-build.ts`, `scripts/test-phone.ts`) and the TestFlight archive (`scripts/release-phone.sh`, before export) run it and fail naming each load that reaches nothing.
 
+## The main thread's stack
+
+A phone or iPad gives the app's main thread 1,008 KB of stack, and a simulator gives it 8 MB, so a view that needs more than a phone has closes the app on every device and passes on every simulator.
+SwiftUI writes a view's whole content into its type, `some View` properties included, and Swift builds that type by recursion on the main thread as the view first draws.
+0.33.0 closed at launch this way: the card pane's face, back and foot had folded into one type about 50 levels deep, and drawing Home's first card took 1,088 KB (INF-17193).
+So each section of the pane is a view with a name of its own (`PhoneCardSections.swift`), which ends the recursion at that name; a new section of a large view gets a named `View` struct too, never one more `some View` property or a generic wrapper around it.
+`SimulatorTests.xcconfig` links the app every phone journey tests with a phone's stack (`PHONE_TEST_STACK`), so a view that outgrows it ends the app in the first journey that draws it, with Swift's type decoding at the top of the crash log and the view's own name under it.
+The journeys' Debug build needs about 80 KB more for Home's first card than the Release build people run, so they reach the limit first; `PhoneMainStackTests` holds the app under test to a phone's size.
+
 ## TestFlight releases
 
 `.github/workflows/ios-release.yml` is dispatched from merged `main` with a numeric phone `version`, such as `0.1.0`.
