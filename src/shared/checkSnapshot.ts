@@ -207,6 +207,7 @@ export const CHECKS_UNREADABLE_WORDS = "cannot read all checks";
 /** What the checks say when the reading came back incomplete with no reason. */
 export const CHECKS_INCOMPLETE_WORDS = "reading incomplete";
 /** What the checks say of a pull request its host reads as conflicting with its base. */
+// i18n-exempt: the crew's words for a reading; a person reads taskChecksConflict
 export const CHECKS_CONFLICT_WORDS = "conflicts with newer work";
 
 /**

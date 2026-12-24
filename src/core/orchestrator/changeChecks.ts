@@ -1340,6 +1340,7 @@ export function conflictWords(
   // i18n-exempt: a host's name in words served to the crew
   const host = forge.place ?? "the project's host";
   const Host = `${host.charAt(0).toUpperCase()}${host.slice(1)}`;
+  // i18n-exempt: served to the crew
   const onto = base ?? "its base branch";
   // i18n-exempt: served to the crew
   const github =
