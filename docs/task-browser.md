@@ -397,9 +397,31 @@ The crewmate's next answer lists each finished file by its path and size and whe
 The task's timeline gets one line for each finished download.
 A download the captain makes while holding the page is saved and told the same way, since the file is now in the task's folder.
 A download still running when the browser stops is cancelled.
+One the captain starts, or one from a browser that may hold the captain's sign-in, is read for keys before the crewmate has it ("A key in a download").
 An installed browser names only the frame a download came from, so the host matches it to the page that holds that frame, at any depth and whether it runs in the page's process or one of its own, as a frame from another site does (`src/main/host/chrome/pageFrameIds.ts`); a download from a frame it cannot match is told to no task and stays in the browser's temporary download folder until that folder goes with the browser.
-Where an administrator's managed setup takes logs, each download's start and end, with the saved file's SHA-256, goes on the audit stream, except one the captain started while holding the page (`docs/audit-stream.md`).
+Where an administrator's managed setup takes logs, each download's start and end, with the whole saved file's SHA-256, goes on the audit stream, except one the captain started while holding the page (`docs/audit-stream.md`).
 On a computer that runs work, the file lands in the task's evidence folder there, beside its pictures ("On another computer").
+
+### A key in a download
+
+A site may give a key as a file, such as the table a cloud console offers once for a new access key, so a key in a file is kept from the crewmate as one on a page is ("A signed-in page").
+It holds for a download that starts while the captain holds the browser, or once the browser is signed in (`signedIn`); a browser never handed back saves its files as they are.
+
+- The host saves such a file in the evidence folder's hidden `.held-downloads/` (`HELD_DOWNLOADS_DIR`), which no answer names, and the core reads it there before the crewmate hears of it (`handOver`, `src/core/browser/evidenceFiles.ts`).
+- A file with no key found moves to `downloads/` as it is.
+- For a file with one, `downloads/` gets a copy where each key reads `[key hidden]`, and the whole file stays in `.held-downloads/`.
+  The crewmate's answer says so, and what to do: name the copy in its card's files, or ask the captain on a card when the task needs the key itself.
+- A card that names that copy, unchanged, carries the whole file (`heldOriginal`, `keepCardFiles`), so the captain saves a key a site shows only once; a copy the crewmate changed goes on the card as it is, and a change story never carries the whole file.
+- A file that cannot be read for keys is not handed over, and nothing of it is kept.
+- The next answer waits until a finished file has been read, so it says where the file is.
+
+What is a key is the page's rule (`hidePageKeys`), and a file's own ways to label one are added in `src/core/browser/downloadKeys.ts`: a setting's name (`API_SECRET=`, `"client_secret":`), a table's heading for every row under it, a line or cell just before, and a private key block, whose every line is hidden.
+Runs a file publishes on purpose read as they are: a certificate or public key, a public SSH key, a package's integrity hash and data written into an address.
+A key store (`.p12`, `.pfx`, `.jks`, `.keystore`, `.bks`, `.kdbx`) is hidden whole.
+Only text is read, in UTF-8 or UTF-16: a key in a PDF, an archive, a picture or an office document still reaches the crewmate, and an id shaped like a key reads hidden, so this is a floor as the page's shapes are.
+
+The whole file sits in the evidence folder so it crosses with the task when the task moves to another computer; the files command and a card's own path refuse it (`readableAppPath`, `readableWorkPath`).
+A crewmate's shell runs as the captain's own user, so the folder keeps a key out of what the crewmate is given, never out of reach of a shell that goes looking (`docs/secrets.md`).
 
 ## A second page
 
@@ -1175,6 +1197,7 @@ It also holds a listed name and a name under a listed suffix tunnelling to their
 `taskBrowsers.view.test.ts` holds a second page opening, taking the crewmate's commands, each page's refs refused on the other, switching back and closing itself, the two-page cap and a refused popup, the captain's pick of a page and the view following the current page.
 `taskBrowsers.signIns.test.ts` holds a browser handed back keeping only what the task needs: no query, no error words, no typed text the crewmate did not type and no picture of it, while what the crewmate types itself reads back until the captain holds the page again.
 `taskBrowsers.keys.test.ts` holds a key the page shows after a handback reading as `[key hidden]` in a text line, a control's name and description, a full passage, the title and address, the pages list, a dialog, a refused choice's options, a link's address and the network list, never found by a search or a wait, refusing every picture, a link whose host looks like a key still read without its query, and a browser never handed back reading it as it is; and a console's made-up one-time keys under their labels reading hidden in the outline, Point at's names, a dialog and the title, never found or photographed, while the page's other words read, and a key the crewmate typed itself reading as its own, hidden, with a picture refused for the key alone.
+`taskBrowsers.downloadKeys.test.ts` holds a download with a key reaching the crewmate as a copy without it, whether the captain or the returned browser started it, the whole file on a card that names the copy, a file with no key as it was, and nothing handed over of one that could not be read; `downloadKeys.test.ts` holds the files sites give keys in, on made-up keys, and ordinary files read as they are.
 `keyShapes.test.ts` holds the shapes on made-up keys (`tests/helpers/madeUpKeys.ts`): long keys hidden anywhere, a hexadecimal secret only after a label, nearly every made-up key hidden anywhere and all but a few in thousands after a label, every hexadecimal one included, ordinary words, a token's own name and an address's other pieces reading, and how far a label reaches.
 `docs/axi-commands.md` ("Tests") holds the command, its channel and its process; `crewmateTaskTools.test.ts` that no crewmate is served a browser tool, and `cardActions.browser.test.ts` that a task on this Mac gets its own browser's command and prompt line and an app without one gives none.
 `taskBrowsers.view.test.ts` also holds the captain's side: the fact and its action line, pictures to a watcher, the idle stop held while watched, Stop browser and Open again.

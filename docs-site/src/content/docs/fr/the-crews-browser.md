@@ -21,7 +21,7 @@ source:
   "#purchases-and-bookings-are-yours":
     "9ddf67213f52de9a"
   "#files-and-downloads":
-    "e5a532ba7dfc59d5"
+    "044480102d482f39"
   "#on-your-other-computers":
     "3c5b77fe6edff70f"
 title: Le navigateur de l’équipage
@@ -218,6 +218,8 @@ Son bouton nomme votre part, comme « Ouvrir le navigateur et payer », à cô
 ## Fichiers et téléchargements {#files-and-downloads}
 
 Un fichier qu’une page télécharge, y compris un fichier que vous téléchargez pendant que vous avez le contrôle, est enregistré avec les éléments de la tâche, et l’Activité de la tâche note chacun.
+Si un tel fichier contient une clé, comme une clé que vous venez de créer pendant que vous aviez le contrôle, l’équipier reçoit une copie où la clé est masquée et place le fichier entier sur une carte pour que vous l’enregistriez.
+Cela concerne les fichiers texte, comme un tableau de clés ou un fichier de réglages, et les fichiers qui ne contiennent que des clés ; Infinitary ne regarde pas à l’intérieur d’un PDF, d’une archive ou d’une image.
 Quand une page demande un fichier, l’équipier ne peut lui donner qu’un fichier de la copie de travail de la tâche.
 Un fichier qu’il n’a pas est à vous de le donner : il vous le demande sur une carte qui vous confie le navigateur.
 

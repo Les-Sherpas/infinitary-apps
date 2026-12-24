@@ -21,7 +21,7 @@ source:
   "#purchases-and-bookings-are-yours":
     "9ddf67213f52de9a"
   "#files-and-downloads":
-    "e5a532ba7dfc59d5"
+    "044480102d482f39"
   "#on-your-other-computers":
     "3c5b77fe6edff70f"
 title: Der Browser der Crew
@@ -218,6 +218,8 @@ Ihre Schaltfläche nennt deinen Teil, etwa „Open browser and pay“, neben ein
 ## Dateien und Downloads {#files-and-downloads}
 
 Eine Datei, die eine Seite herunterlädt, auch eine, die du herunterlädst, während du die Steuerung hast, wird bei den Nachweisen der Aufgabe gespeichert, und die Aktivität der Aufgabe vermerkt jede einzelne.
+Enthält eine solche Datei einen Schlüssel, etwa einen, den du gerade erstellt hast, während du die Steuerung hattest, bekommt das Crewmitglied eine Kopie mit verborgenem Schlüssel und legt dir die ganze Datei zum Sichern auf eine Karte.
+Das gilt für Textdateien, etwa eine Tabelle mit Schlüsseln oder eine Einstellungsdatei, und für Dateien, die nur Schlüssel enthalten; in ein PDF, ein Archiv oder ein Bild schaut Infinitary nicht hinein.
 Verlangt eine Seite eine Datei, kann das Crewmitglied ihr nur eine Datei aus der Arbeitskopie der Aufgabe geben.
 Eine Datei, die es nicht hat, musst du geben: Es fragt dich auf einer Karte, die dir den Browser übergibt.
 

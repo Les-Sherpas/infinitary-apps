@@ -296,6 +296,7 @@ export class PageNotices {
   readonly downloads: string[] = [];
   /** Downloads still running, by the path they are saved at: the name the site gave. */
   readonly downloading = new Map<string, string>();
+  private readonly read = new Set<Promise<unknown>>();
   /** A download started since the last load began: an address that was a file, not a page. */
   downloaded?: boolean;
   /** Windows a page tried to open past the browser's pages, refused. */
@@ -327,6 +328,16 @@ export class PageNotices {
       return;
     }
     this.downloads.push(text);
+  }
+
+  /** A download being read for keys: the next answer waits for it (`settled`), so it says where the file is. */
+  reading(download: Promise<unknown>): void {
+    this.read.add(download);
+    void download.finally(() => this.read.delete(download));
+  }
+
+  async settled(): Promise<void> {
+    await Promise.all(this.read);
   }
 
   block(host: string, kind: Blocked["kind"]): void {

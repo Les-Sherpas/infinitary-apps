@@ -1266,7 +1266,10 @@ export class TaskBrowsers {
             }
             return undefined;
           }
-          const saved = saveDownload(this.options.evidenceDir(taskId), offer, notices, {
+          // As it starts, too: what the captain starts, and what a page that may
+          // show their account starts, may hold a key ("A key in a download").
+          const mayHoldKey = browser.control === "captain" || signedIn(browser);
+          const saved = saveDownload(this.options.evidenceDir(taskId), offer, mayHoldKey, notices, {
             saved: (line) => this.options.note?.(taskId, line),
             ended: () => {
               if (this.browsers.get(taskId) === browser) this.options.onChange?.(taskId);

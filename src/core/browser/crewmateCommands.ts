@@ -330,6 +330,7 @@ export async function answer(
   const notice = browser.notices.take().trim();
   const entry = browser.current;
   const outline = outlinePage(await entry.page.nodes(), entry.refs, outlineOptions(browser));
+  await browser.notices.settled();
   // A load's words are read once the page is, so a download it became has started by then.
   const lead = typeof leadWords === "function" ? leadWords() : leadWords;
   const window = windowOf(outline.lines, ask);

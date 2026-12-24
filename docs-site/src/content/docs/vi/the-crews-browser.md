@@ -21,7 +21,7 @@ source:
   "#purchases-and-bookings-are-yours":
     "9ddf67213f52de9a"
   "#files-and-downloads":
-    "e5a532ba7dfc59d5"
+    "044480102d482f39"
   "#on-your-other-computers":
     "3c5b77fe6edff70f"
 title: Trình duyệt của thủy thủ đoàn
@@ -218,6 +218,8 @@ Nút của thẻ nêu phần việc của bạn, chẳng hạn “Mở trình du
 ## Tệp và tải xuống {#files-and-downloads}
 
 Một tệp mà trang tải xuống, kể cả tệp bạn tải xuống khi đang điều khiển, được lưu cùng bằng chứng của tác vụ, và Hoạt động của tác vụ ghi lại từng tệp.
+Nếu một tệp như vậy chứa khóa, chẳng hạn khóa bạn vừa tạo khi đang điều khiển, thủy thủ nhận một bản sao đã ẩn khóa và đặt tệp đầy đủ lên một thẻ để bạn lưu.
+Điều này áp dụng cho các tệp văn bản, như bảng khóa hoặc tệp cài đặt, và các tệp chỉ chứa khóa; Infinitary không xem bên trong tệp PDF, tệp nén hay hình ảnh.
 Khi một trang yêu cầu một tệp, thủy thủ chỉ có thể đưa cho trang một tệp từ bản làm việc của tác vụ.
 Một tệp thủy thủ không có là việc bạn đưa: thủy thủ hỏi bạn trên một thẻ trao trình duyệt cho bạn.
 

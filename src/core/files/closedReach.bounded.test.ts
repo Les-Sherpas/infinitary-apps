@@ -70,6 +70,8 @@ const workClosed = [
   "standby",
   "home-arriving",
   "tasks/t1/sessions/antigravity/antigravity-cli",
+  // A download kept whole for the captain because it holds a key (INF-4121's plan, the downloads part).
+  "tasks/t1/evidence/.held-downloads",
 ];
 const appClosed = [
   "logs",
@@ -87,6 +89,7 @@ const appClosed = [
   "sign-in",
   "firstmate.db.old",
   "crewmates/t1/sessions/antigravity/antigravity-cli",
+  "crewmates/t1/evidence/.held-downloads",
   FRESH_PROFILES_FOLDER,
   ...KEPT_PROFILE_FOLDERS,
 ];

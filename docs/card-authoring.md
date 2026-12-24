@@ -279,6 +279,7 @@ A path names a file on one computer, and the captain may be at another.
 The crewmate names each file in emit_card's `files`: an absolute path, or one relative to its working copy, to a regular, non-empty file of at most 1 GB (`CARD_FILES_PARAM`, `src/core/pi/cardTool.ts`).
 The host keeps one checked copy at 0600 in the task's `cards` folder on the computer the crewmate runs on, named by the file's id, `<taskId>-<the first 32 hex of its sha256>.file` (`keepCardFiles`, `src/core/pi/cardFiles.ts`).
 That copy outlives the temporary folder the file came from and goes with the task's other card copies.
+A task browser's download whose key the crewmate was not given is named by its copy, and the card keeps the whole file (`docs/task-browser.md`, "A key in a download").
 Two files of one name, the same file twice, a folder and an empty file are refused, and a refusal names the path, never the content.
 The files command’s closed places are refused on that computer, links and other names followed (`isProtectedFile`, `protectedPlaces`, `src/core/files/fileReach.ts`).
 The card carries only the reference (`cardFileSchema`, `src/shared/cardFiles.ts`): the name, size, sha256 and where the copy is, and the home stamps `computer` with the computer the task runs on, never what the crewmate claimed.

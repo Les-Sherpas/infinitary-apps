@@ -21,7 +21,7 @@ source:
   "#purchases-and-bookings-are-yours":
     "9ddf67213f52de9a"
   "#files-and-downloads":
-    "e5a532ba7dfc59d5"
+    "044480102d482f39"
   "#on-your-other-computers":
     "3c5b77fe6edff70f"
 title: El navegador de la tripulación
@@ -218,6 +218,8 @@ Su botón nombra tu parte, como «Abrir el navegador y pagar», al lado de otro 
 ## Archivos y descargas {#files-and-downloads}
 
 Un archivo que descarga una página, incluido uno que descargas mientras tienes el control, se guarda con las pruebas de la tarea, y la Actividad de la tarea anota cada uno.
+Si un archivo así contiene una clave, como una que acabas de crear mientras tenías el control, el tripulante recibe una copia con la clave oculta y pone el archivo completo en una tarjeta para que lo guardes.
+Esto abarca los archivos de texto, como una tabla de claves o un archivo de configuración, y los archivos que solo contienen claves; Infinitary no mira dentro de un PDF, un archivo comprimido o una imagen.
 Cuando una página pide un archivo, el tripulante solo puede darle un archivo de la copia de trabajo de la tarea.
 Un archivo que no tiene te toca darlo a ti: te pregunta en una tarjeta que te entrega el navegador.
 

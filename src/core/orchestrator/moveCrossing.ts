@@ -581,5 +581,6 @@ export const NOT_A_TASK_STORE = {
   personal: "the first mate's personal instructions and skills, the same for every task",
   "kept-files": "only a closed task's kept working files, and a closed task never moves",
   "home-arriving": "a moving first mate's own files, not a task's",
+  downloads: "a folder inside a task's evidence, which crosses whole",
   standby: "a kept copy of the first mate's record, not a task's",
 } as const satisfies Record<string, string>;

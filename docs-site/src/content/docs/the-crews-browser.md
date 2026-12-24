@@ -193,6 +193,8 @@ Its button names your part, such as "Open browser and pay", beside one such as "
 ## Files and downloads
 
 A file a page downloads, including one you download while you have control, is saved with the task's evidence, and the task's Activity notes each one.
+If such a file holds a key, such as one you just made while you had control, the crewmate gets a copy with the key hidden, and puts the whole file on a card for you to save.
+This covers text files, such as a table of keys or a settings file, and files that hold only keys; Infinitary does not look inside a PDF, an archive or a picture.
 When a page asks for a file, the crewmate can give it only a file from the task's working copy.
 A file it does not have is yours to give: it asks you on a card that hands you the browser.
 

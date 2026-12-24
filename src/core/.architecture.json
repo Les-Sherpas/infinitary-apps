@@ -1126,7 +1126,7 @@
     {
       "from": "pi",
       "to": "browser",
-      "why": "names the browser command and blocked addresses"
+      "why": "names the browser command and blocked addresses, and puts a held download whole on a card"
     },
     {
       "from": "pi",
@@ -2217,6 +2217,11 @@
       "from": "browser",
       "to": "jobs",
       "why": "stops a page start's process group"
+    },
+    {
+      "from": "browser",
+      "to": "tasks",
+      "why": "checks a held download's copy by its hash"
     },
     {
       "from": "browser",
