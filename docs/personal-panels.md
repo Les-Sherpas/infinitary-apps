@@ -405,11 +405,12 @@ The deadline is not the freeze recorder's threshold (`docs/freeze-recorder.md`):
 A stop is written to the record before the process is killed (`PanelStops`, the `panel_stops` table), so an app that ends mid-stop keeps it.
 Its fields follow the freeze record's incident: an `incidentId`, the wall-clock `at` as a label, how long the loop was silent on a monotonic clock, and whether the process was seen to end.
 The owner kills the process, waits `PANEL_KILL_WAIT_MS` for its end, and kills it by its process id when it is still there; `termination` says whether the end was seen.
-A process that ends on its own is stopped the same way, with reason `exited`.
+A process that ends on its own is stopped the same way, with reason `exited`, for the rest of that launch only.
+An app-wide stop, such as a Linux scope stop or an out-of-memory stop of the whole app, can end the panels' processes before the app's own quit reaches them, and reads the same; so the next launch starts each `exited` panel again, and one that ends again is stopped again.
 Every call waiting on it is refused with the stop's words; an unconfirmed outside effect is never replayed.
 
 A stop is keyed by source, panel id, `live` or `draft`, and the code version stopped.
-The live runtime stays stopped at any version: a reload, a restart, a reconnect or the crewmate's next save does not start it.
+The live runtime stays stopped at any version: a reload, a reconnect or the crewmate's next save does not start it, and neither does a restart after an `unresponsive` stop.
 Only the captain's Retry (`inf:plugins:retry`) or the panel's removal clears it.
 A draft is stopped only at its version, so the next save is tried apart.
 The snapshot carries `stopped` (why, when, and which version).
