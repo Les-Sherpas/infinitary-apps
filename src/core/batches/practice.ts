@@ -119,14 +119,14 @@ export type PracticeOwner = {
  * A change rebuilt while it waits (docs/forge.md, "A change rebuilt while it
  * waits"): while approved changes wait in line, each pass practices the next
  * batch's combine at home - the same combine, onto the open batch's version
- * or the default branch, with the whole line in the order the next batch
- * takes it - and the combine itself pushes or checks nothing. Each change
- * it leaves out for a clash has its crewmate told once to rebuild it now: on
- * the default branch for a clash with it while no batch is open, on the open
- * batch's version for a clash with
- * that batch, and otherwise on the practice version just ahead of it, which
- * the app publishes only then, under a ref that is no branch
- * (`PRACTICE_REF_PREFIX`), and deletes once no told rebuild names it.
+ * or the default branch, with the line in the order the next batch takes it,
+ * less each change whose approval does not stand and each that waits for one -
+ * and the combine itself pushes or checks nothing. Each change it leaves out
+ * for a clash has its crewmate told once to rebuild it now: on the default
+ * branch for a clash with it while no batch is open, on the open batch's
+ * version for a clash with that batch, and otherwise on the practice version
+ * just ahead of it, which the app publishes only then, under a ref that is no
+ * branch (`PRACTICE_REF_PREFIX`), and deletes once no told rebuild names it.
  */
 export class BatchPractice {
   /**
@@ -328,8 +328,9 @@ export class BatchPractice {
       } else this.keep(repo.id, snapshotOf(open, trial, heldBack));
       return;
     }
-    // Other changes keep moving while git runs here: the practice goes on while what every
-    // change is built on stands, and each change is told only while it and all it carries do.
+    // The line's own writes wait for this practice, but its tasks keep moving while git runs
+    // here: an approval ends or is read again, a base merges. The practice goes on, and each
+    // change is told only while it and all it carries stand.
     // Read with the line, before the first wait: an approval is no part of `record`, so one lost
     // meanwhile would read as if the line had been chosen without it.
     const batchRead = practiceBatchKey(record);
@@ -671,8 +672,8 @@ export class BatchPractice {
     // A change practiced here that moved meanwhile leaves this reading to the next pass.
     if (!batchStands() || !changesStand(line)) return;
     if (!stacksStand([...onMembers, ...result.members])) return;
-    // One that only joined the line has no reading yet: the others' stands, and the next pass
-    // practices them all.
+    // One approved only since this practice began has no reading yet: the others' stands, and the
+    // next pass practices them all.
     const now = this.host.record(repo.id);
     if (practiceInputsKey(now, reads) === inputsRead) {
       const stackKey = this.key(repo, now);

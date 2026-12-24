@@ -86,7 +86,8 @@ describe("which changes one practice of the waiting line holds back", () => {
   );
 
   // Intent: INF-17168's ask: a change joining the line during a check no longer discards the
-  // check, and the next one practices the change that joined.
+  // check, and the next one practices the change that joined. The app's own joins wait for the
+  // check (`Batches.write`); this holds for the practice alone.
   it("tells a clash found while another change joined the line, and practices that change next", async () => {
     const at = host();
     const first = report(at, "task-first", "'date', 'total', 'tax'", 1_000);
@@ -134,6 +135,39 @@ describe("which changes one practice of the waiting line holds back", () => {
     await home.run();
     expect(home.told.slice(1).map(({ told }) => [told.taskId, told.members])).toEqual([
       ["task-first", [members(checking)]],
+    ]);
+  });
+
+  // Intent: INF-17168's ask, from the captain's words that late rebuilds cause "a lot of rework":
+  // a crewmate already asked to rebuild is not asked again because the approval of a change its new
+  // version carries is read again for a while.
+  it("tells a change once while the approval of one its new version carries is checked again", async () => {
+    const at = host();
+    const title = change(at, {
+      taskId: "task-title",
+      title: "feat(report): title",
+      files: { "src/title.ts": "export const title = 'Report';\n" },
+      approvedAt: 500,
+    });
+    const first = report(at, "task-first", "'date', 'total', 'tax'", 1_000);
+    const second = report(at, "task-second", "'date', 'total', 'fee'", 2_000);
+    let approved = true;
+    const reads: CombineInput[] = [];
+    const home = practiceAt(at, { line: [title, first, second] }, reads, undefined, (taskId) =>
+      taskId === title.taskId ? approved : true,
+    );
+    await home.run();
+    approved = false;
+    await home.run();
+    expect(home.snapshot()?.entries.at(-1)).toMatchObject({
+      taskId: "task-second",
+      state: "rebuilding",
+    });
+    approved = true;
+    await home.run();
+    expect(reads.map((read) => read.changes.length)).toEqual([3, 2, 3]);
+    expect(home.told.map(({ taskId, carries }) => [taskId, carries])).toEqual([
+      ["task-second", ["feat(report): title", "feat(report): task-first"]],
     ]);
   });
 
