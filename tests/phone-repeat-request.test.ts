@@ -349,7 +349,7 @@ describe("a same-head repeat of a whole phone request on any branch", () => {
     GITHUB_SHA: sha,
     GITHUB_RUN_ID: String(runId),
     SELECTION: JSON.stringify(inputs),
-    LEAVE_OUT: "task reason",
+    LEAVE_OUT: "task reason priority",
   });
 
   it("names a request by the mark its replace job uploaded, task and reason left out", () => {
