@@ -44,13 +44,20 @@ export type BatchPassedRefusal =
   | "other-version"
   | "not-checks"
   | "sent-back"
-  | "no-failed-checks";
+  | "no-failed-checks"
+  /** The fix it withdraws in the same answer is not declared on the held batch. */
+  | "no-fix";
 
 /** What `heldAnswers` needs from `Batches`: its serial queue, store and host actions. */
 export interface HeldAnswersOwner {
   repo: (repoId: string) => RepoView | undefined;
   record: (repoId: string) => BatchRecord;
   save: (repoId: string, record: BatchRecord) => BatchRecord;
+  /**
+   * A crewmate's write and turn at the record (`BatchTurns`, kind `crew`): asked inside a
+   * crewmate's request, each rejects unrun, with words saying nothing was recorded, once it
+   * waited too long for its turn or the home gave up on the request.
+   */
   write: (repoId: string, change: (record: BatchRecord) => BatchRecord) => Promise<boolean>;
   serial: <T>(repoId: string, run: () => Promise<T>) => Promise<T>;
   pass: (repoId: string) => Promise<void>;
@@ -197,12 +204,14 @@ export async function declarePassedAnswer(
   owner: HeldAnswersOwner,
   repoId: string,
   head: string,
-  fix?: string,
+  fix?: string | { withdraw: string },
   by?: string,
   at?: string,
 ): Promise<BatchPassedRefusal | undefined> {
+  const declareFix = typeof fix === "string" ? fix : undefined;
+  const withdrawFix = typeof fix === "object" ? fix.withdraw : undefined;
   let refused: BatchPassedRefusal | undefined;
-  await owner.write(repoId, (record) => {
+  const passedOn = (record: BatchRecord): BatchRecord => {
     const open = record.open;
     const rs = record.repairSet;
     const trial = repairTrialOf(record);
@@ -233,7 +242,24 @@ export async function declarePassedAnswer(
     };
     const passed = { ...record, repairSet: nextRs };
     const next = by ? repaired(passed, by) : passed;
-    return fix ? declared(next, fix, at) : next;
+    return declareFix ? declared(next, declareFix, at) : next;
+  };
+  // The withdrawal goes in the same turn, so no pass starts between the two and a slow pass
+  // cannot leave it waiting until it is dropped.
+  await owner.serial(repoId, async () => {
+    const next = passedOn(owner.record(repoId));
+    if (refused) return;
+    if (!withdrawFix) {
+      owner.save(repoId, next);
+      return;
+    }
+    const done = await applyFixWithdrawal(owner, owner.repo(repoId), next, withdrawFix);
+    if (done.refused !== undefined) {
+      refused = "no-fix";
+      return;
+    }
+    owner.save(repoId, done.record);
+    owner.settle([withdrawFix]);
   });
   if (!refused) void owner.pass(repoId);
   return refused;

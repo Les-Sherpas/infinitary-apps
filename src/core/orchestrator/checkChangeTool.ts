@@ -69,6 +69,7 @@ export const BATCH_DECLARATION_WORDS = {
       "Batch declaration refused: the batch waits for a fix after changes were sent back, and its held version still carries them, so it cannot merge as it is.",
     "no-failed-checks":
       "Batch declaration refused: no failed checks are recorded at that version yet, so passed answers nothing. Wait for the check reading before declaring passed.",
+    "no-fix": `Batch declaration refused: ${NO_DECLARED_FIX_REFUSAL}`,
   } satisfies Record<BatchPassedRefusal, string>,
   // i18n-exempt: a tool answer served to the agent, not shown to a person
   passedTrialWithWithdraw:
@@ -663,15 +664,13 @@ export class CheckChangeTool {
     const at = batch.fix === true ? await this.context.ownCommit(record) : undefined;
     if (passed) {
       if (back.length) return BATCH_DECLARATION_WORDS.passedSentBack;
-      // When withdrawing beside `passed`, check the withdrawal precondition before mutating
-      // and withdraw only once `declarePassed` is accepted, reusing `withdrawFix`'s refusal words.
+      // When withdrawing beside `passed`, check the withdrawal precondition before mutating;
+      // `declarePassed` withdraws in its own turn once the declaration is accepted.
       if (
         batch.fix === false &&
         !batches.record(repoId).repairSet?.fixes.some((fix) => fix.taskId === record.id)
-      ) {
-        // i18n-exempt: served to a crewmate, never shown to a person (docs/i18n.md, "What stays English")
-        return `Batch declaration refused: ${NO_DECLARED_FIX_REFUSAL}`;
-      }
+      )
+        return BATCH_DECLARATION_WORDS.passed["no-fix"];
       const beforeRecord = batches.record(repoId);
       const trialBefore = repairTrialOf(beforeRecord);
       // Withdrawing the fix that owns the early run drops that run, so refuse fix false beside
@@ -684,10 +683,12 @@ export class CheckChangeTool {
           );
         if (ownsTrial) return BATCH_DECLARATION_WORDS.passedTrialWithWithdraw;
       }
+      // One turn for the declaration and the withdrawal: the pass the declaration asks for would
+      // start before a second turn, so a slow pass would drop a withdrawal asked after it.
       const refused = await batches.declarePassed(
         repoId,
         passed,
-        batch.fix === true ? record.id : undefined,
+        batch.fix === true ? record.id : batch.fix === false ? { withdraw: record.id } : undefined,
         record.id,
         at,
       );
@@ -700,11 +701,6 @@ export class CheckChangeTool {
           : BATCH_DECLARATION_WORDS.passed["other-version"];
       }
       if (refused) return BATCH_DECLARATION_WORDS.passed[refused];
-      if (batch.fix === false) {
-        const withdrawRefused = await batches.withdrawFix(repoId, record.id);
-        // i18n-exempt: served to a crewmate, never shown to a person (docs/i18n.md, "What stays English")
-        if (withdrawRefused) return `Batch declaration refused: ${withdrawRefused}`;
-      }
       const onTrial = Boolean(trialBefore && trialBefore.head === passed);
       return BATCH_DECLARATION_WORDS.passedRecorded(batch.fix === true, onTrial);
     }
