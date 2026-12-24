@@ -54,6 +54,7 @@ export type PageEntry = {
   lastUrl?: string;
   /** The page's request for a file that its crewmate has not answered yet. */
   chooser?: HostFileChooser;
+  captainChooser?: HostFileChooser;
 };
 
 /**
@@ -140,6 +141,8 @@ export type Browser = {
    * site's asks"): only there can Chrome show the captain a passkey's prompt.
    */
   here?: boolean;
+  picker?: { deviceId: string; ask: import("./captainFiles").FilePicker };
+  releasePicks?: Set<() => void>;
   /** What a page asks the captain now, while the captain holds it: one ask at a time. */
   asking?: PageAsk;
   /**

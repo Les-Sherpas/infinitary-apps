@@ -58,6 +58,7 @@
     <string name="accountsClaudeLoginUnreadable">تعذّر على Infinitary قراءة تسجيل دخول Claude على %1$s، لذا لم يبدأ تسجيل دخول جديدًا فوقه. حاول مرة أخرى، وإذا تكرر ذلك، فأغلق Infinitary وافتحه من شريط Dock.</string>
     <string name="accountsClaudeLoginUnreadableReopen">تعذّر على Infinitary قراءة تسجيل دخول Claude على %1$s، لذا لم يبدأ تسجيل دخول جديدًا فوقه. حاول مرة أخرى، وإذا تكرر ذلك، فأغلق Infinitary وافتحه من جديد.</string>
     <string name="accountsClaudeNotThisAccount">هذا حساب Claude مختلف عن الحساب الذي كان لهذا الاشتراك. سجّل الدخول إلى الحساب نفسه، أو افصل هذا الاشتراك وأضف الحساب الآخر.</string>
+    <string name="accountsClientReady">العميل جاهز.</string>
     <string name="accountsCodeStepCopyAndOpen">نسخ الرمز وفتح %1$s</string>
     <string name="accountsCodeStepEnter">أدخل هذا الرمز على %1$s:</string>
     <string name="accountsCodeStepWaiting">في انتظار %1$s...</string>
@@ -416,7 +417,16 @@
     <string name="accountsCustomApiUseProfileSizes">استخدام هذه الأحجام</string>
     <string name="accountsCustomApiUseProfileSizesFor">استخدام هذه الأحجام لـ %1$s</string>
     <string name="accountsCustomApiUseTitle">استخدام %1$s %2$s</string>
+    <string name="accountsInstallClaude">تثبيت Claude Code</string>
+    <string name="accountsInstallCodex">تثبيت Codex CLI</string>
+    <string name="accountsInstallFailed">تعذر على Infinitary تأكيد التثبيت. حاول مجددًا.</string>
+    <string name="accountsInstalling">جارٍ التثبيت…</string>
+    <string name="accountsLocalNetworkOn">يحتاج %1$s إلى الوصول إلى الشبكة المحلية. اسمح لتطبيق Infinitary بذلك في إعدادات النظام › الخصوصية والأمن › الشبكة المحلية.</string>
+    <string name="accountsMacPromptFailed">راجع الطلب على %1$s وحاول مجددًا.</string>
+    <string name="accountsOpenScreenSharing">فتح مشاركة الشاشة</string>
     <string name="accountsPanelPlace">الحساب %1$s</string>
+    <string name="accountsPrivacyOn">ينتظر macOS ردك على %1$s. اسمح هناك بالوصول إلى بيانات التطبيقات الأخرى أو أوقف هذا الأمر.</string>
+    <string name="accountsPrivacyStopped">أوقفت الأمر من دون السماح بالوصول إلى بيانات التطبيقات الأخرى.</string>
     <string name="accountsQuotaOpenCodeGoNoPlan">لم يجد OpenCode Go خطة Go نشطة لهذا المفتاح.</string>
     <string name="accountsSavedResetBusy">يستخدم Infinitary إعادة تعيين محفوظة على %1$s بالفعل. انتظر حتى ينتهي.</string>
     <string name="accountsSavedResetCodexStopped">توقف Codex عن الرد قبل أن يستخدم أي شيء، لذلك لم تُستخدم أي إعادة تعيين محفوظة. حاول مرة أخرى.</string>
@@ -453,6 +463,7 @@
     <string name="accountsSavedResetUsedAutoChecking">استخدم Infinitary إعادة تعيين محفوظة لـ %1$s كي يستمر العمل المنتظر. يعيد التحقق من الرصيد.</string>
     <string name="accountsSavedResetUsedChecking">استُخدمت إعادة تعيين محفوظة لـ %1$s. يعيد Infinitary التحقق من رصيده.</string>
     <string name="accountsSignInNoAnswer">لم يستجب %1$s خلال دقيقة، لذا لم يبدأ تسجيل الدخول. حاول مرة أخرى.</string>
+    <string name="accountsStopCommand">إيقاف الأمر</string>
     <string name="accountsUseSavedResetsSignInFirst">لم يسجّل Codex الدخول إلى %1$s بعد، لذا يبقى «استخدام إعادات التعيين المحفوظة تلقائيًا» متوقفًا. شغّله من صف الحساب في الإعدادات ليسجّل Codex الدخول.</string>
     <string name="activityMadeAPicture">صنع صورة</string>
     <string name="activityMadePicture">صنع صورة: %1$s</string>
@@ -3834,6 +3845,7 @@
     <string name="knowledgePanelZoomOut">تصغير</string>
     <string name="knowledgePanelZoomSaid">التكبير %1$s%%.</string>
     <string name="localYesAllow">سماح</string>
+    <string name="localYesAllowHelp">يسمح لكمبيوتر ينتظر موافقتك عندما تكون الموافقة المحلية مطلوبة.</string>
     <string name="localYesAsksTo">يطلب</string>
     <string name="localYesCliAllowed">سُمح لـ %1$s. تدوم الموافقة 8 ساعات، أو حتى تنهيها؛ ويسأل التحديث من جديد في كل مرة.</string>
     <string name="localYesCliAsks">يطلب %2$s موافقة هنا: %1$s. شغّل allow للسماح له، أو أجب في نافذة Infinitary.</string>

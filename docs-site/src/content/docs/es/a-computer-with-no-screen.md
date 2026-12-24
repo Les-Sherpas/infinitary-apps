@@ -3,7 +3,7 @@ source:
   start:
     "989446edf4bba757"
   "#what-you-need":
-    "d78ccea7d31cbdb1"
+    "f67ebb61aff5f5ea"
   "#1-install-infinitary":
     "a8986359157edc55"
   "#2-start-it":
@@ -54,7 +54,7 @@ Son cuatro pasos en la computadora sin pantalla y luego dos en tu otra computado
   Si ya configuraste un primer oficial ahí, consulta [Si tu otra computadora ya tiene un primer oficial](#if-your-other-computer-already-has-a-first-mate).
 - **Una suscripción de IA.**
   Inicias sesión en ella desde tu otra computadora al final.
-  Si usas Claude, instala primero Claude Code en la computadora sin pantalla.
+  Puedes instalar Claude Code desde tu otra computadora en Configuración → Inteligencia.
 
 ## 1. Instalar Infinitary {#1-install-infinitary}
 

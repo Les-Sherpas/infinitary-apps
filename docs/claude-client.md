@@ -76,7 +76,10 @@ The same Claude account cannot connect twice: a sign-in whose login (the account
 Disconnecting an account signs its own folder out with the client's `auth logout` and removes the folder; the Terminal's login is never touched.
 
 Every session, the allowance meter and each health read of an account use its folder (`configDirOf`, `claudeStoreDirOf`).
-The meter reads each login live, by its exact Keychain item name only, to ask Anthropic's usage endpoint, through the same trusted read the Terminal's item uses, which accepts only Claude Code's own item names (`isClaudeCodeService`), so no macOS dialog appears.
+The meter asks Anthropic's usage endpoint with the account's own login.
+Keychain reads name its exact item and accept only Claude Code's own item names (`isClaudeCodeService`).
+On a first mate's Mac, paired and unattended reads use only a login the app already holds and can still match to the store.
+Otherwise the installed client reads the allowance when the folder is free (`docs/quota.md`).
 Who is signed in and which plan come from the client's own status of that folder.
 The person's own `~/.claude` still supplies their instructions, skills, plugins and company setup: the app reads those from `~/.claude` itself and serves them, sessions run with `settingSources: []`, and access and company settings are read from `~/.claude/settings.json`, whichever folder holds the login.
 
@@ -137,7 +140,7 @@ The sign-in leg of `claudeLoginProbe.test.ts` is opt-in with `INFINITARY_CLAUDE_
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
 - Every `@anthropic-ai/*` import stays behind `src/core/claude/`, the same fence Pi has (Biome `noRestrictedImports`).
-  The Claude client is the one the person INSTALLED (F14, captain lock 2026-09-20: "assume / require the user has already installed claude code cli"): the app ships no copy and downloads none - `electron-builder.yml` `files` excludes the SDK's platform packages (one ~300 MB binary each), `tests/release-contract.test.ts` pins the exclusion and `scripts/verify-app.sh` fails a bundle that carries one.
+  The Claude client is the one the person INSTALLED (F14, captain lock 2026-09-20: "assume / require the user has already installed claude code cli"): the app ships no copy and never fetches one on sign-in (a separate Install task runs the vendor’s installer only on the person’s click, `docs/subscriptions-tab.md`) - `electron-builder.yml` `files` excludes the SDK's platform packages (one ~300 MB binary each), `tests/release-contract.test.ts` pins the exclusion and `scripts/verify-app.sh` fails a bundle that carries one.
   `resolveClaudeExecutable` (`src/core/claude/claudeCli.ts`) finds the installed client at the installers' known homes (`~/.local/bin/claude` first, the native installer's symlink that survives its own updates, and on Windows `%APPDATA%\npm` and the folders `winget install Anthropic.ClaudeCode` uses), then on `PATH`, in each folder looking also for the client an `npm install -g` keeps under it (`node_modules/@anthropic-ai/claude-code/bin/claude.exe`), since on Windows npm's folder holds only launchers a spawn without a shell cannot start, then, on macOS and Linux, through one bounded login-shell lookup (`primeClaudeExecutable`) - never through the SDK's copy in `node_modules`.
   On Windows the home-relative homes sit under the profile (`%USERPROFILE%`), where Anthropic's PowerShell and CMD installers put `claude.exe`, and then under `HOME` when it names another folder, as Git for Windows, MSYS2 and Cygwin users often set it (`homeFolders`, `src/core/userBin.ts`); the installer folders every child's search path ends with (`installerDirs`) read the same homes.
   WinGet's folders are WinGet's `Links` folder and the package's own folder `Packages\Anthropic.ClaudeCode_<source>`, under `%LOCALAPPDATA%\Microsoft\WinGet` for the person's own install and under `%ProgramFiles%\WinGet` for one with `--scope machine`; WinGet also saves the one it uses to Windows' saved `Path`, and checking them by name finds a WinGet install even where no saved `Path` is read: when Windows will not build it, or in a run whose settings file names its folders (#2133).
@@ -170,7 +173,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
     Any future vendored binary needs the same treatment.
   - **The account's own Claude login is the authority on whether it is signed in, not the client probe.**
     Every way a spawned third-party binary can fail looks identical to `loggedIn: false`, and the vault turns that into a red badge, a sign-in card AND the removal of every one of the provider's models from the routing pool (`availableModelsByAccount` gates non-Pi backends on `connected === true`).
-    `ClaudeAuthBackend.status` and the allowance use the same `readClaudeStore` result (`claudeQuota.ts`): the file in the account's folder or that folder's Keychain item (the bare `Claude Code-credentials` for the Terminal's `~/.claude`), with its token, advisory expiry and current config identity.
+    `ClaudeAuthBackend.status` and the allowance share one store reader (`claudeQuota.ts`): the file in the account's folder or that folder's Keychain item (the bare `Claude Code-credentials` for the Terminal's `~/.claude`), with its token, advisory expiry and current config identity.
     Health reads silently and shares the modification-date cache with allowance; it has no client status poll, proactive renewal, separate evidence, expiry peek or stamp read.
     Only an absent credential is a sign-out; saved access and refresh expiry dates never establish one.
     A file that cannot be read is not absent, but a file that parses and holds no login is, and so is a Keychain item that parses and holds none: Claude Code leaves one behind when its sign-out keeps other entries or a refused renewal blanks its tokens.
