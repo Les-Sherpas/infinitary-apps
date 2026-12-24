@@ -64,10 +64,11 @@ test("the main thread running out of memory while it answers leaves a file namin
     );
     const { version } = await air.invoke(CHANNEL, []);
     // The heap fills inside the write of this one answer, as a large answer's own text fills it.
+    // A home writes an answer's value alone and builds the frame around that text (`resultText`).
     await app.app.evaluate((_electron, told) => {
       const write = JSON.stringify;
-      JSON.stringify = ((value: { t?: string; value?: { version?: string } }, ...rest: []) => {
-        if (value?.t === "result" && value.value?.version === told) {
+      JSON.stringify = ((value: { ok?: boolean; version?: string }, ...rest: []) => {
+        if (value?.ok && value.version === told) {
           const kept: object[] = [];
           for (let i = 0; ; i++) kept.push({ i, text: `entry ${i}` });
         }
