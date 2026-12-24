@@ -3,6 +3,7 @@ import { fakeClockEachTest, setup, tick, toolsOf } from "../../../tests/helpers/
 import { turnTimeoutErrorMessage } from "../session/bounds";
 import { COMMAND_WAIT_MS } from "../session/stillRunning";
 import { ANSWER_MISSING_OPENING } from "./captainWakes";
+import { FIRSTMATE_FAILURE_CARD_ID } from "./hostCards";
 import { FIRSTMATE_TURN_TIMEOUT_MS } from "./seat";
 
 fakeClockEachTest();
@@ -209,6 +210,9 @@ describe("a turn its time limit cut while it waited on a command", () => {
     const said = JSON.stringify(f.events);
     expect(said).toContain("did not answer in time");
     expect(said).not.toContain("the model ran out of time");
+    const card = f.supervisor.cards.get(FIRSTMATE_FAILURE_CARD_ID);
+    expect(card?.body).toContain("own command app_change project-batch-control did not answer");
+    expect(card?.body).not.toContain("timed out");
     await f.agent.converse("are you there?");
     await tick();
     expect(f.session.prompts.at(-1)).toContain("while it waited on your command");
