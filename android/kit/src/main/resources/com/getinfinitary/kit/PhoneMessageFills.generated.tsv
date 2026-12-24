@@ -2290,6 +2290,10 @@ feedGuidanceKeepsPlace	task
 feedHandedToFirstmate		
 feedLineKeptByDirection	direction	
 feedLineKeptOnCard		
+feedLoadLineStoppedDiskFull	computer	
+feedLoadLineStoppedNotWritable	computer	
+feedLoadLineStoppedOther	computer	
+feedLoadLineStoppedUnreadable	computer	
 feedMerged		
 feedMergesOnItsOwn		
 feedModelCreditsRanOut		

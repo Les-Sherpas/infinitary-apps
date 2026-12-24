@@ -95,6 +95,13 @@ export const crewMemoryEventSchema = z.object({
   agoMs: crewBytesSchema,
 });
 export type CrewMemoryEvent = z.infer<typeof crewMemoryEventSchema>;
+/**
+ * Why a line could not keep its saved holds: its disk is full, its folder
+ * cannot be written, the saved file cannot be read, or another save failure.
+ */
+export const LOAD_STOP_CAUSES = ["disk-full", "not-writable", "unreadable", "other"] as const;
+export type LoadStopCause = (typeof LOAD_STOP_CAUSES)[number];
+export type LoadStopped = NonNullable<LoadSnapshot["stopped"]>;
 export const loadSnapshotSchema = z.object({
   runs: z.array(loadRunSchema),
   /**
@@ -111,6 +118,14 @@ export const loadSnapshotSchema = z.object({
    * older computer, whose line is always on.
    */
   scheduler: z.literal("off").optional(),
+  /**
+   * The line refuses every claim because its saved holds could not be kept,
+   * and since when on that computer's wall clock (`load-line-stopped.md`). Absent
+   * while it keeps them, and from an older computer, whose stopped line answers nothing.
+   */
+  stopped: z
+    .object({ cause: z.enum(LOAD_STOP_CAUSES), since: z.number().int().nonnegative() })
+    .optional(),
 });
 export type LoadSnapshot = z.infer<typeof loadSnapshotSchema>;
 /**
