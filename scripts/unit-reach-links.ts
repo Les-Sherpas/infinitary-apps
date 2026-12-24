@@ -60,6 +60,20 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/workspace/workspaceService.test.ts",
     ],
   },
+  // The Chrome engine's probes start it and its connection guard through
+  // tests/helpers/chromeEngineSite.ts, one import too far for what those two import.
+  {
+    owns: (path) =>
+      path === "src/core/browser/addresses.ts" ||
+      path === "src/core/browser/destinations.ts" ||
+      path === "src/main/host/pageProtocol.ts" ||
+      path === "src/shared/envSettings.ts",
+    readers: [
+      "src/main/host/chrome/chromeEngine.integration.test.ts",
+      "src/main/host/chrome/chromeEngine.ownBrowser.integration.test.ts",
+      "src/main/host/chrome/chromeEngine.profiles.integration.test.ts",
+    ],
+  },
   {
     owns: (path) => path === "src/core/workspace/managedCheckout.ts",
     readers: [

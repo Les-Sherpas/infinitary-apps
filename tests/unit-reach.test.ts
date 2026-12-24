@@ -4,7 +4,9 @@ import { join, relative, resolve } from "node:path";
 import { setFlagsFromString } from "node:v8";
 import { runInNewContext } from "node:vm";
 import { afterAll, describe, expect, it } from "vitest";
+import { selectProbes } from "../scripts/affected-probes.ts";
 import { CONTRACTS_PATH } from "../scripts/generate-personal-env.ts";
+import { MAC_UNIT_FILES } from "../scripts/mac-unit-tests.ts";
 import {
   type FileReport,
   ledgerFromReports,
@@ -900,6 +902,35 @@ describe("local direct unit reach", () => {
       expect(directUnitReach([owner], readers, root)).toEqual(readers);
       expect(selectLinuxReach([owner], root).run).toEqual(expect.arrayContaining(readers));
     }
+    expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
+  });
+
+  // docs/testing.md, "The size check's warning line": the split of chromeEngine.integration.test.ts
+  // moved its cases on the person's own browser and on Chrome's starts and profiles into files of
+  // their own, and the site they all open into a test helper. No run loses a case: each file is
+  // still chosen for the code its cases run, and is in the Mac lane, the only unit lane of the
+  // full check whose computers have a display for Chrome's windows.
+  it("keeps the three Chrome engine probes chosen for the code they run, and in the Mac lane", () => {
+    const readers = [
+      "src/main/host/chrome/chromeEngine.integration.test.ts",
+      "src/main/host/chrome/chromeEngine.ownBrowser.integration.test.ts",
+      "src/main/host/chrome/chromeEngine.profiles.integration.test.ts",
+    ];
+    for (const owner of [
+      "src/main/host/chrome/chromePage.ts",
+      "src/main/host/pageProtocol.ts",
+      "src/core/browser/connectionGuard.ts",
+      "src/core/browser/addresses.ts",
+      "src/shared/envSettings.ts",
+      "tests/helpers/chromeEngineSite.ts",
+    ])
+      expect(directUnitReach([owner], readers, root)).toEqual(readers);
+    for (const owner of [
+      "src/main/host/chrome/chromeEngine.ts",
+      "tests/helpers/chromeEngineSite.ts",
+    ])
+      expect([...selectProbes([owner]).keys()]).toEqual(expect.arrayContaining(readers));
+    expect(MAC_UNIT_FILES).toEqual(expect.arrayContaining(readers));
     expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
   });
 
