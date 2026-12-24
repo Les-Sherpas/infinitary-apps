@@ -250,6 +250,10 @@ public struct PhoneTaskFacts: Sendable {
          "blocked": PhoneMessages.phoneReviewBlocked()]
     }
     static var notReadWords: String { PhoneMessages.phoneTaskFactsChecksNotRead() }
+    /// A review's risk level in the words the desktop's feed says it with (`riskWords` in src/core/tasks/taskFeed.ts).
+    static var riskWords: [String: String] {
+        ["low": PhoneMessages.riskLow(), "medium": PhoneMessages.riskMedium(), "high": PhoneMessages.riskHigh()]
+    }
 
     /// The change and its checks while the work is live, and a review's verdict whether or not it is.
     public static func delivery(_ task: PhoneTask) -> Delivery? {
@@ -272,7 +276,7 @@ public struct PhoneTaskFacts: Sendable {
         }
         let review = facts.reviewVerdict.map { verdict in
             Review(dot: reviewDot[verdict] ?? "idle",
-                   words: facts.reviewRisk.map { PhoneMessages.phoneReviewWithRisk(risk: $0, words: reviewWords[verdict] ?? verdict) }
+                   words: facts.reviewRisk.map { PhoneMessages.phoneReviewWithRisk(risk: riskWords[$0] ?? $0, words: reviewWords[verdict] ?? verdict) }
                        ?? reviewWords[verdict] ?? verdict)
         }
         return change != nil || checks != nil || review != nil ? Delivery(change: change, checks: checks, review: review) : nil
