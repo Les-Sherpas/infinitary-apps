@@ -24,8 +24,7 @@ import {
 } from "./review-records.ts";
 
 /**
- * The generator of the review fingerprints (docs/testing.md, "Review records
- * and fingerprints"), which the merge batch runs (scripts/batch-regenerate.ts).
+ * The generator of the review fingerprints (docs/testing/review-fingerprints.md), which the merge batch runs (scripts/batch-regenerate.ts).
  * It writes a new value only for text whose changes since this checkout left
  * main each recorded a re-read, and leaves every other as it was, so the
  * check that compares it still fails.

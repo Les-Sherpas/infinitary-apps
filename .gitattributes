@@ -21,8 +21,7 @@ scripts/phone-card-modules.generated.json linguist-generated
 docs/contract.json linguist-generated
 src/core/axi/seatTemplates.generated.txt linguist-generated
 src/core/storage/migrationOrder.generated.ts linguist-generated
-# The fingerprints of text a person re-read (docs/testing.md, "Review records
-# and fingerprints"); the records beside them stay unmarked.
+# The fingerprints of text a person re-read (docs/testing/review-fingerprints.md); the records beside them stay unmarked.
 docs-site/fingerprints/**/*.generated.json linguist-generated
 src/core/prompts/wording.generated.json linguist-generated
 resources/runbooks/architecture/skills/advanced-architecture/parts/map.html linguist-generated

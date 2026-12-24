@@ -5,7 +5,7 @@ import { join } from "node:path";
 
 /**
  * Review records: what lets a fingerprint be a generated value that a batch
- * may write (docs/testing.md, "Review records and fingerprints"). A
+ * may write (docs/testing/review-fingerprints.md). A
  * fingerprint proves someone looked at a text's current wording, so a
  * generator may not simply recompute it. Each change that re-reads a text
  * adds a line to a file of its own naming the lines it re-read, and a
