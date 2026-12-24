@@ -53,10 +53,11 @@ import { scratchDir } from "./helpers/scratchDirs";
 vi.setConfig({ testTimeout: 25_000 });
 /**
  * The local vitest run starts a whole vitest from cold inside those
- * boundaries - the repository's config, its global setup and a worker - so it
- * has its own budget: five times its fastest run on the Linux check, 17.8 s
- * (docs/test-cohorts.md, "Budgets"). Beside the integration group's other
- * workers that start outgrows the file's budget.
+ * boundaries - the repository's config, its global setup and a worker, twice,
+ * since the first start only sizes the run and waits - so it has its own
+ * budget. Its fastest run on the Linux check is 19.5 s; the budget stays the
+ * 90 s an earlier 17.8 s gave (docs/test-cohorts.md, "Budgets"). Beside the
+ * integration group's other workers that start outgrows the file's budget.
  */
 const COLD_VITEST_BUDGET_MS = 90_000;
 
