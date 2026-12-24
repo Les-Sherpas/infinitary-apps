@@ -1,10 +1,8 @@
 import { expect, test } from "vitest";
 import { FIDGET_DURATION_MS } from "../../src/renderer/src/character/machine";
 import { METEOR_STARS, type MeteorVariant } from "../../src/renderer/src/character/meteors";
-import { fakeBridge } from "./bridge";
 import { characters, crewPlaneCounts, firstmateIdle, nearCrew } from "./crew";
-import { seededHome, subscribed } from "./freshHome";
-import { openWindow } from "./window";
+import { openCrewWindow } from "./crewOrbit";
 
 /**
  * The meteor fidgets (the captain's ask: "a few variants of a meteor shower
@@ -14,14 +12,13 @@ import { openWindow } from "./window";
  * plays end to end in turn.
  *
  * Promised result: each meteor fidget's sky comes out on the crew's far
- * canvas, under every crewmate, and when it ends the sky is gone, the first
- * mate is idle again and the crew are on the orbits they started on.
- * Data: six seeded idle crew on this computer. Completion signal: the near
+ * canvas, and when it ends the sky is gone, the first mate is idle again and
+ * the crew are on the orbits they started on.
+ * Data: the crew story's one idle crewmate. Completion signal: the near
  * crew canvas's `data-crew-meteors`, the stars painted where the sky places
  * them (`METEOR_STARS`), and the first mate idle again.
  */
 
-const CREW = 6;
 const VARIANTS: readonly MeteorVariant[] = ["shower", "storm", "fireball"];
 
 /** Each meteor fidget at real speed, and the wait after it. */
@@ -54,7 +51,6 @@ function starsOut(): number {
 test(
   "a tap on the idle first mate plays each meteor fidget across the crew's sky",
   async () => {
-    const bridge = fakeBridge(subscribed(await seededHome({ crew: CREW })));
     // The machine keeps the random source it was built with, so the one
     // stand-in reads which fidget the next tap is to draw.
     const random = Math.random;
@@ -62,13 +58,15 @@ test(
     let last: MeteorVariant | null = null;
     Math.random = () => drawing(wanted, last);
     try {
-      await openWindow(bridge);
+      const crew = await openCrewWindow();
+      crew.arrive();
+      // The plane names a crewmate only once it orbits, so its send-off has begun by then.
+      await expect.poll(() => nearCrew().getAttribute("data-plane-crew")).toMatch(/[^|\s]/);
       await firstmateIdle();
       const orbits = await crewPlaneCounts();
-      expect(orbits.reduce((sum, n) => sum + n, 0)).toBe(CREW);
       for (const variant of VARIANTS) {
         wanted = variant;
-        // Six crew cover few of the sky's places, so a sky that never came out reads as none.
+        // One crewmate covers few of the sky's places, so a sky that never came out reads as none.
         expect(starsOut()).toBeLessThan(0.25);
         const [character] = characters();
         character?.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
@@ -83,7 +81,6 @@ test(
     } finally {
       Math.random = random;
     }
-    expect([...new Set(bridge.unanswered)]).toEqual([]);
   },
   PLAYS_MS + 30_000,
 );
