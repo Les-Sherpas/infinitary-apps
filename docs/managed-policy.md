@@ -260,6 +260,7 @@ The phone door and `infinitary link` stay while any network kind is allowed, sin
 While no network kind is allowed, `infinitary link` refuses before asking and prints the kinds the organization still allows, as Settings names them (`remotePolicyLine`).
 The home announces itself on the local network for the paired devices the list still lets in over the network, and looks for computers nearby only while `work-computers` is allowed.
 A device's Can control and Can take work switches of a closed kind read off, fixed with the reason `policy`, and Settings → Devices names the allowed kinds and offers only their ways to pair.
+The first launch offers only the choices of where the first mate lives that the allowed kinds leave open, with the organization's line in place of the rest (`docs/first-launch.md`, "What a fresh install shows").
 When the policy changes while the app runs, each connection of a kind no longer allowed closes at once, the work held for that kind is cancelled (`remoteAccessSignal`), and listening follows.
 A computer that runs work reads its own kind from its grant (`workKindsOf`, `src/core/helper/homePlace.ts`), so its run waits while that kind is closed, and before it joins reads the kind from the link's own address (`linkWorkKinds`), refusing a link whose kind is closed before it dials.
 Refusals on the command line name the kinds the organization allows, as Settings → Devices does (`remotePolicyLine`, `src/shared/remoteAccessWords.ts`).
