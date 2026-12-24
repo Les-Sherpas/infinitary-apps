@@ -165,8 +165,8 @@ export type RouteOptions = {
   /**
    * Reviewer placement (delivery rigor phase 3, Q5): the Pi provider
    * that served the builder, which the ladder prefers away from at the
-   * same tier. Recorded as rule R9; the tier still comes from the
-   * shape's own row.
+   * same tier. Recorded as rule R9, unless the shape names a model (R0);
+   * the tier still comes from the shape's own row.
    */
   avoidProvider?: string;
   /**
@@ -595,12 +595,15 @@ export class Router {
     // The shape and the rule lead the record (S2): what the work was taken
     // to be is why this slot was asked for, so a routing decision reads
     // top to bottom without a second table. Reviewer placement (R9) is
-    // recorded as the rule and names the tier row it rode on.
-    const rule: RuleId = options.avoidProvider ? "R9" : tier.rule;
+    // recorded as the rule and names the tier row it rode on, except under
+    // a named model: R0 wins outright, so a review started on a model keeps
+    // R0, the rule Why this model reads as the captain's own choice.
+    const avoided = tier.rule === "R0" ? undefined : options.avoidProvider;
+    const rule: RuleId = avoided ? "R9" : tier.rule;
     decision.reasons.unshift(
       ...shapeReasons(shape),
-      options.avoidProvider
-        ? `rule R9: reviewer placement away from ${options.avoidProvider}; tier from ${tier.reason}`
+      avoided
+        ? `rule R9: reviewer placement away from ${avoided}; tier from ${tier.reason}`
         : tier.reason,
       ...(options.pool ? [`routed among ${options.pool.note}`] : []),
       ...(without ? [`left out ${without}, the provider the task moved off`] : []),
