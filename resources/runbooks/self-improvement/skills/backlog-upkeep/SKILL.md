@@ -32,4 +32,4 @@ Never recommend again a start or a drop the person declined on an earlier card u
 Show one decision card as the `review-card` skill says: the findings are one table, a row per task with its few-word reason and a pick of Start, Drop or Keep, your recommendation outlined; the glance numbers are the tasks read and how many you recommend to start, drop and keep.
 With no task to start or drop, the card is a note.
 Before you report, rewrite your automation notes: which tasks you read and why each was kept, so the next run reads only what changed.
-When the person picks, report their picks word for word, so the first mate starts, drops or keeps each task; then report finished.
+When the person picks, report their picks word for word, so the first mate starts, drops or keeps each task; then {{tool:report}} finished.

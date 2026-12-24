@@ -37,4 +37,4 @@ Never propose again what the person declined on an earlier card unless the new e
 Show one decision card as the `review-card` skill says, with these glance numbers: changes landed, the waiting nobody owns, the window's estimated spend, and the largest spender's share; draw where the spend went.
 With nothing worth a pick, the card is a note.
 Before you report, rewrite your automation notes: the window's measures, what you proposed, the person's picks once they come, and what each fix should change by the next run.
-When the person picks, report their picks word for word, so the first mate starts or files each one; then report finished.
+When the person picks, report their picks word for word, so the first mate starts or files each one; then {{tool:report}} finished.

@@ -31,4 +31,4 @@ Never propose again what they declined on an earlier card unless the new evidenc
 Show one decision card as the `review-card` skill says, with these glance numbers: choices made, the cards that always got the same answer, tasks redone or dropped, and frictions in Infinitary.
 With nothing worth a pick, the card is a note.
 Before you report, rewrite your automation notes: what you proposed, the person's picks once they come, and what each pick should change by the next run, so the next run can say whether it did.
-When the person picks, report their picks word for word, each with the exact words to save or the work to start, so the first mate carries them out; then report finished.
+When the person picks, report their picks word for word, each with the exact words to save or the work to start, so the first mate carries them out; then {{tool:report}} finished.

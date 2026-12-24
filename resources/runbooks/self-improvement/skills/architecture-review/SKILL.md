@@ -36,4 +36,4 @@ Never propose again what the person declined on an earlier card unless the new e
 Show one decision card as the `review-card` skill says, with these glance numbers: changes read, repeat fixes, causes found and changes proposed; draw the costliest areas.
 With nothing worth a pick, the card is a note.
 Before you report, rewrite your automation notes: each proposal's area, its measures now and the saving it predicts, and the person's picks once they come.
-When the person picks, report their picks word for word, so the first mate starts or files each one; then report finished.
+When the person picks, report their picks word for word, so the first mate starts or files each one; then {{tool:report}} finished.
