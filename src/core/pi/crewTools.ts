@@ -913,8 +913,8 @@ export function createCrewTools(delegate: CrewDelegate) {
       "Send guidance, feedback or a follow-up to a crewmate's running or idle task. " +
       "Messages expect a correlated response by default; guidance-only response_mode needs none. Responses wake you at once.",
     parameters: Type.Object({
-      task_id: Type.String({ description: "Task id or key from context or spawn" }),
-      message: Type.String({ description: "What the crewmate should know or do next" }),
+      task_id: Type.String(),
+      message: Type.String(),
       // Its default and guidance-only behavior are in the tool description.
       response_mode: Type.Optional(stringEnum(["expected", "guidance-only"])),
       response_context: Type.Optional(
@@ -1034,21 +1034,18 @@ export function createCrewTools(delegate: CrewDelegate) {
       "if already merged and no question or other pull request is open; on Bitbucket it only closes an already-merged one, and a new merge needs the merge card's approval, even with autonomy on. land merges locally, never for direct-PR. " +
       "discard removes unwanted work unmerged; never discard results. done closes it and names why: answered " +
       "(an answer reported or handed on), finished (verified work with nothing to merge), released (you independently " +
-      "verified its delivery through an external release; evidence names it), carried_on (carried_by) or merged (delivered_in: any pull request in its project, or a commit on main). " +
+      "verified its delivery through an external release; evidence names it), carried_on (carried_by: the task doing its work) or merged (delivered_in: any pull request in its project, or a commit on main). " +
       "Every close stops its crewmate and keeps its work. done leaves its pull request open and records it; " +
       "carried_on closes it. Closing on your own, done holds for open decisions, parts, waits and delivery proof: " +
       "a report, its pull request closed or merged, and its work merged or named elsewhere. " +
       "captain_words passes them all. Use crew_status to pick the task id; never guess among several matches.",
     parameters: Type.Object({
-      task_id: Type.String({ description: "Task id" }),
+      task_id: Type.String(),
       mode: stringEnum(["merge-pr", "land", "discard", "done"]),
       why: Type.Optional(stringEnum([...DONE_WHYS])),
-      carried_by: Type.Optional(
-        Type.String({ description: "For carried_on: task (key or id) carrying its work" }),
-      ),
-      delivered_in: Type.Optional(
-        Type.String({ description: "For merged: pull request number or commit id" }),
-      ),
+      // The description says which close each goes with and what it names.
+      carried_by: Type.Optional(Type.String()),
+      delivered_in: Type.Optional(Type.String()),
       evidence: Type.Optional(
         Type.String({ description: "For done: release or result; required for released" }),
       ),

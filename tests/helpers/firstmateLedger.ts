@@ -132,6 +132,17 @@ export const WAKES = {
     inputId: 1,
     source: { key: "ask:source-one", kind: "composer", askId: "source-one", at: 1_000 },
   },
+  // This wake alone says whose card asks what update_task captain_part records.
+  "next move": {
+    kind: "next-move",
+    task: BUILDER,
+    key: "FI3-8",
+    stands: "on-request",
+    begun: { why: "part", task: { id: "p1", key: "FI3-7", title: "Steady the pins" } },
+    standingMs: 3_600_000,
+    wake: 1,
+    repeatMs: 1_800_000,
+  },
 } satisfies Record<string, WakeFacts>;
 
 /**

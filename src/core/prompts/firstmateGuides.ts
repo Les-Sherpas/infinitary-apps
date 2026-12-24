@@ -15,6 +15,7 @@ import {
   STEP_TERMINAL_FIELD,
   STEP_WAITS,
 } from "./requiredActionWords";
+import { SCHEDULE_SOONER } from "./scheduleWords";
 
 /**
  * The first mate's own guides (INF-10098, docs/orchestrator-contract.md,
@@ -79,6 +80,13 @@ const START_PLAN_CHANGES =
 /** A required action's fields, waits, card and first check beyond the names emit_card's required_actions keeps; read before declaring one. */
 const REQUIRED_ACTIONS_GUIDE = `${STEP_CHECK_FIRST} A required action also takes ${STEP_TERMINAL_FIELD}, and ${STEP_SITE_FIELD}. ${STEP_WAITS} ${STEP_OWN_CARD}`;
 
+/** When a clock is the wrong rule and what a rule's runs do, beyond the kinds and fields schedule_prompt keeps; read before calling it. */
+const SCHEDULES_GUIDE = `Every clock run is a turn of yours even when nothing changed, so keep clocks for jobs that need judgment each run. ${SCHEDULE_SOONER} A started task's wait on a time is update_task hold, not a schedule. Runs while the app does; missed runs fold. Closing words are its found line. event_waits_for: with the event screen on, an event plainly not that skips your turn and is listed in the rule's history. Omit to act on all. runbook: the rule goes when that runbook is turned off.`;
+
+/** What a standing direction's copies and place ask; the prompt keeps when one is retired and that its trigger or its rule starts no work. */
+const DIRECTIONS_GUIDE =
+  "Same-worded directions kept for several projects: offer once on a card to keep them as one everywhere direction, retiring the copies. A crewmate puts project practices in AGENTS.md/CLAUDE.md; fleet rules stay directions.";
+
 export const FIRSTMATE_GUIDES = {
   plans: FIRSTMATE_PLANS_GUIDE,
   "start-plan": START_PLAN_CHANGES,
@@ -92,6 +100,8 @@ export const FIRSTMATE_GUIDES = {
   "task-settings": TASK_SETTINGS_GUIDE,
   "outside-actions": `${FIRSTMATE_OUTSIDE_ACTIONS_GUIDE}\n${OUTSIDE_ACTIONS_FIELDS}`,
   "required-actions": REQUIRED_ACTIONS_GUIDE,
+  schedules: SCHEDULES_GUIDE,
+  directions: DIRECTIONS_GUIDE,
 } as const satisfies Record<string, string>;
 
 export type FirstmateGuideName = keyof typeof FIRSTMATE_GUIDES;

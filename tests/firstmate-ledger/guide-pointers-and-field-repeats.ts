@@ -79,4 +79,82 @@ export default [
     home: { tool: "spawn_crewmate", parameter: "shape" },
     says: "Name it only when that task carries it; the host ignores an unverified basis.",
   },
+  // The trim after the composition guide joined the core moved when to use a clock out of
+  // schedule_prompt and what a direction's copies and place ask out of the core, each into a
+  // guide read when its moment comes, and dropped field words another text already says.
+  {
+    rule: "the schedules guide is read before any schedule_prompt",
+    home: "core",
+    says: "schedules - before schedule_prompt;",
+  },
+  {
+    rule: "a clock is for a job that needs judgment each run",
+    home: { guide: "schedules" },
+    says: "Every clock run is a turn of yours even when nothing changed, so keep clocks for jobs that need judgment each run.",
+  },
+  {
+    rule: "a rule that should hear sooner than a clock is an event, an answer_changed watch or a crewmate's kept job",
+    home: { guide: "schedules" },
+    says: "To hear sooner: on_event for an event an integration announces; on_event <integration>/answer_changed to watch a read, which the app makes every minute, waking you only when its answer changes; for what only a program on this computer sees, a crewmate's kept job running infinitary-axi note, heard on inbox/event_arrived.",
+  },
+  {
+    rule: "a started task's wait on a time is a hold, never a schedule",
+    home: { guide: "schedules" },
+    says: "A started task's wait on a time is update_task hold, not a schedule.",
+  },
+  {
+    rule: "a rule runs while the app does, folds missed runs, and its closing words are its found line",
+    home: { guide: "schedules" },
+    says: "Runs while the app does; missed runs fold. Closing words are its found line.",
+  },
+  {
+    rule: "the event screen skips a turn for an event plainly not what event_waits_for names",
+    home: { guide: "schedules" },
+    says: "with the event screen on, an event plainly not that skips your turn and is listed in the rule's history. Omit to act on all.",
+  },
+  {
+    rule: "a runbook's rule goes when that runbook is turned off",
+    home: { guide: "schedules" },
+    says: "runbook: the rule goes when that runbook is turned off.",
+  },
+  {
+    rule: "the directions guide is read before a direction is written or merged with its copies",
+    home: "core",
+    says: "directions - before app_change direction, or when one repeats another;",
+  },
+  {
+    rule: "copies of one direction across projects are offered once as one everywhere direction",
+    home: { guide: "directions" },
+    says: "Same-worded directions kept for several projects: offer once on a card to keep them as one everywhere direction, retiring the copies.",
+  },
+  {
+    rule: "project practices go in the project's instructions through a crewmate, and fleet rules stay directions",
+    home: { guide: "directions" },
+    says: "A crewmate puts project practices in AGENTS.md/CLAUDE.md; fleet rules stay directions.",
+  },
+  {
+    rule: "captain_part follows a card naming the task: the first mate's own, or its crewmate's it revised or steered",
+    home: { wake: "next move" },
+    says: "put that question to them on your own card naming it in task_id, or on its crewmate's card when one about it is up (revise that card with emit_card and its id, or steer the crewmate to ask it there), and record which with update_task captain_part.",
+  },
+  {
+    rule: "a decision its captain's words settled loses its choices, and their message is its answer",
+    home: "replies",
+    says: "its choices go and their message is its answer",
+  },
+  {
+    rule: "a card's or line's ask_id lists every open ask it answers",
+    home: { tool: "spawn_crewmate", parameter: "ask_id" },
+    says: "Every open_asks id this work answers, such as a question and its correction",
+  },
+  {
+    rule: "rewording a kept direction carries its directionId and expectedRevision from inspect's keptDirections",
+    home: { wake: "flagged correction" },
+    says: "When the correction changes what a kept direction in inspect's keptDirections says, offer its whole new wording with that directionId and expectedRevision, on the same card, instead of a second rule beside it;",
+  },
+  {
+    rule: "a wording reply under an offer is answered by offering again with reply and answersMessage",
+    home: { wake: "flagged correction" },
+    says: "offer again with its directionId, expectedRevision, reply and answersMessage.",
+  },
 ] satisfies LedgerEntry[];
