@@ -272,6 +272,7 @@ The captain's calls of 2026-10-06 (FI3-1124, on a reviewed plan) and 2026-10-12:
   An empty outline a panel wide and 88 px tall, above Activity, with a plus over "Create your own panel" and "Tell your first mate what this should show", and a small Hide in its corner.
   It is the app's own chrome, not a panel: no title row, chevron or attribution, no rail slot, no manifest (`src/renderer/src/plugins/CreatePanelSlot.tsx`; its look is the design skill's `components/panel/Panel.prompt.md`).
   It docks the left rail as a panel does, and reserves card room as an expanded panel does, so a wide card never covers it.
+  A maximized card keeps no room for it: with no panel expanded the rails fold under the card and it takes the window (`ShellLayout.panelsWidth`, `docs/renderer.md`).
 - **When it shows.**
   While four typed facts hold (`showsCreatePanelSlot`, `src/shared/createPanelSlot.ts`): three of the captain's crewmates have finished their tasks, their panels are on, no panel of their own exists, and they have not hidden it.
   An installed panel, by someone else, is not one of their own.
