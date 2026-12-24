@@ -1,5 +1,5 @@
 import type { Card, CardAction } from "@shared/cards";
-import { offeringKey, providerLabel, type Slot } from "@shared/modelSlots";
+import { offeringKey, parseOfferingKey, providerLabel, type Slot } from "@shared/modelSlots";
 import type { SwitchLevel, SwitchMiss } from "@shared/modelSwitch";
 import { PLAN_CRITIQUE_SOURCE } from "@shared/planCritique";
 import { hasModelMenu, type ReviewModelPick, type ReviewModels } from "@shared/reviewModels";
@@ -67,7 +67,7 @@ export class ReviewModelMenu {
     const subject = this.subject(card, action);
     const read = subject ? await this.menu(subject) : undefined;
     const model = read?.models.find((each) => offeringKey(each.ref) === pick.model);
-    const name = model ? this.name(model.ref) : pick.model;
+    const name = this.name(model?.ref ?? parseOfferingKey(pick.model));
     if (!model)
       // i18n-exempt: routing's English for the record, as `preferenceMiss` words it
       return { miss: "unserved", why: "no sign-in serves it here", name };
