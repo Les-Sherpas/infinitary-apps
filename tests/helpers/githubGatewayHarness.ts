@@ -8,6 +8,7 @@ import { createHash } from "node:crypto";
 import { createServer, type IncomingMessage } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
+import { hostOfSignInKey } from "@shared/forgeAccounts";
 import type { ValidationForgeWrite } from "@shared/liveValidation";
 import type { ForgeWriteAsk } from "@shared/writeAsk";
 import { vi } from "vitest";
@@ -728,14 +729,18 @@ export async function fixture(
     tasks,
     repos,
     forgeFor: () => forge,
-    accountForge: (host = "github.com") =>
-      new GitHubForge(
-        { kind: "github", host, dir: "" },
+    accountForge: (signIn = "github.com") => {
+      const account = new GitHubForge(
+        { kind: "github", host: hostOfSignInKey(signIn), dir: "" },
         {
           apiBaseUrl: base,
           token: async () => "gho_fixture_owned_by_app",
         },
-      ),
+      );
+      // As the home's forges name the account that sends (`createHomeForges`).
+      Object.assign(account, { signInKey: () => signIn });
+      return account;
+    },
     readChecks,
     beforeValidationWrite: options.beforeValidationWrite,
     ...(options.watchRun ? { watchRun: options.watchRun } : {}),

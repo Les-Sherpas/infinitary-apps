@@ -117,6 +117,8 @@ export function forgeHostIntegration(
       await binding(id).remove?.(id);
     },
     call: (id, action, input, caller) => binding(id).call(id, action, input, caller),
+    insteadOfAsking: async (id, action, input, taskId) =>
+      binding(id).insteadOfAsking?.(id, action, input, taskId),
     look: async (id, event, cursor, filter) => {
       const look = binding(id).look;
       if (!look) throw new Error("This host tells no events.");

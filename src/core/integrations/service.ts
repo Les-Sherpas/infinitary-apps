@@ -487,7 +487,11 @@ export class IntegrationsService {
       "screen" in covered && covered.screen && caller.kind === "task"
         ? await this.insideJob(caller.taskId, row, view.name, spec, parsed, reason)
         : undefined;
-    if (!runs && !placed) return audit(asks(), checked, "none", "asked");
+    if (!runs && !placed) {
+      const instead = await this.consent.insteadOfAsking(caller, row, spec, parsed);
+      if (instead) return audit(instead, checked, "none", "refused");
+      return audit(asks(), checked, "none", "asked");
+    }
     const at = placed ?? { row, view, spec };
     const { answer, unknown } = await this.run(at.row, at.view.name, at.spec.name, parsed, caller);
     audit(answer, at, yes ?? "job", callOutcome(answer, unknown));
@@ -689,6 +693,8 @@ export class IntegrationsService {
         // Under Ask first no yes lets a change or send go, so none is kept ahead.
         if ("once" in covered)
           return { refused: { text: AHEAD_WORDS.askFirst, refused: "refused" } };
+        const instead = await this.consent.insteadOfAsking(caller, row, spec, parsed);
+        if (instead) return { refused: instead };
         return { call: this.asked(caller, row, view.name, spec, parsed) };
       },
     });

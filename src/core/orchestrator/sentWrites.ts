@@ -303,6 +303,8 @@ export const KIND_REST: Record<
     retryNamesRun: boolean;
     /** A write that sends a comment, a reply or a review on a change, kept so its own words never wake it. */
     commentWrite?: RegExp;
+    /** Where the host publishes releases and their files; absent where it has none. */
+    releases?: RegExp;
     numberedProject?: { path: RegExp; hint: string };
   }
 > = {
@@ -313,6 +315,7 @@ export const KIND_REST: Record<
     retryNamesRun: false,
     commentWrite:
       /^(?:issues\/\d+\/comments|pulls\/\d+\/comments(?:\/\d+\/replies)?|pulls\/\d+\/reviews)$/,
+    releases: /^releases(?:\/|$)/,
   },
   gitlab: {
     opensChange: "merge_requests",
@@ -320,6 +323,7 @@ export const KIND_REST: Record<
     description: { path: /^merge_requests\/(\d+)$/, method: "PUT", fields: ["description"] },
     startsPipeline: "pipeline",
     retryNamesRun: true,
+    releases: /^releases(?:\/|$)/,
     numberedProject: {
       path: /^\/projects\/\d+(?:\/|$)/,
       hint: "name it by its URL-encoded path instead",
@@ -338,6 +342,7 @@ export const KIND_REST: Record<
     startedRun: "build_number",
     retryNamesRun: false,
     commentWrite: /^pullrequests\/\d+\/comments$/,
+    releases: /^downloads(?:\/|$)/,
     numberedProject: {
       path: /^\/repositories\/(?:%7B|\{)/i,
       // i18n-exempt: served to the crewmate in the kept ask's answer
@@ -363,6 +368,12 @@ export function startsRun(forge: Forge, route: ApiRoute): boolean {
   if (!route.own || route.method !== "POST") return false;
   const rest = route.rest.split("/").map(decodeURIComponent).join("/");
   return isDispatch(forge, rest) || isPipelineStart(forge, rest) || route.rerun;
+}
+
+/** A write to where its host publishes releases and their files. */
+export function publishesRelease(forge: Forge, route: ApiRoute): boolean {
+  const kind = apiDialectAt(forge.kind, forge.host);
+  return kind !== undefined && KIND_REST[kind].releases?.test(restOf(route)) === true;
 }
 
 function restOf(route: ApiRoute): string {

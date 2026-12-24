@@ -39,6 +39,16 @@ export type GithubIntegrationGateway = {
     input: GithubWriteInput,
     through: "account" | { host: string },
   ) => Promise<string>;
+  /**
+   * The github_write call that sends a task's own-project write at once, or
+   * why no host could take its path, which answers it in place of an approval card
+   * (`IntegrationBinding.insteadOfAsking`); without it every such write asks.
+   */
+  ownProjectCall?: (
+    taskId: string,
+    input: GithubWriteInput,
+    through: "account" | { host: string },
+  ) => Promise<string | undefined>;
   /** The first mate's read: it has no task, so its calls count as the seat's own. */
   readAsSeat: (input: GithubReadInput, signIn?: string) => Promise<string>;
   /**
@@ -298,6 +308,14 @@ export function githubIntegration(
       : {}),
     check: (connection) => options.signIns.checkNow(keyOf(connection)),
     remove: (connection) => options.signIns.signOut(keyOf(connection)),
+    insteadOfAsking: async (connection, action, input, taskId) =>
+      action === "write"
+        ? options.gateway.ownProjectCall?.(
+            taskId,
+            input as GithubWriteInput,
+            through(keyOf(connection)),
+          )
+        : undefined,
     call: async (connection, action, input, caller) => {
       if (!api) throw new Error(`${label} offers no actions yet.`);
       const key = keyOf(connection);

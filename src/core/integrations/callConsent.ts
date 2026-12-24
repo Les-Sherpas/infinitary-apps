@@ -7,7 +7,7 @@ import {
   cover,
   type OutsideCaller,
 } from "../yeses/outsideYeses";
-import type { IntegrationActionSpec, IntegrationCaller } from "./binding";
+import type { IntegrationActionSpec, IntegrationAnswer, IntegrationCaller } from "./binding";
 import { INTEGRATIONS_COMMAND } from "./commandWords";
 import type { IntegrationRow as Row } from "./connectionNames";
 import { placeAsks } from "./placeAsks";
@@ -87,6 +87,24 @@ export class CallConsent {
     input: unknown,
   ): ActionCover {
     return cover(this.write(row, spec, input), this.outside(caller), "allow");
+  }
+
+  /**
+   * A crewmate's call that would ask, answered with the call its own tool
+   * sends at once (`IntegrationBinding.insteadOfAsking`). Under Ask first and
+   * Automatic review it asks as those modes say, naming no way around them.
+   */
+  async insteadOfAsking(
+    caller: IntegrationCaller,
+    row: Row,
+    spec: IntegrationActionSpec,
+    input: unknown,
+  ): Promise<IntegrationAnswer | undefined> {
+    if (caller.kind !== "task" || this.isReader(caller) || this.mode(caller.taskId) !== "full")
+      return undefined;
+    const { binding, connection } = row;
+    const text = await binding.insteadOfAsking?.(connection.id, spec.name, input, caller.taskId);
+    return text === undefined ? undefined : { text, refused: "refused" };
   }
 
   /**

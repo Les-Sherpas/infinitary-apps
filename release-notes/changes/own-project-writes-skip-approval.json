@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "own-project-writes-skip-approval",
+      "kind": "fix",
+      "area": "cards",
+      "title": "Starting a check on a task's own project no longer asks you",
+      "body": "When a crewmate building a change started one of its own project's checks, or made another change there it may make at once, it could raise an Allow a change card, because it wrote the project's path the way the documents do or went through the integration instead of its own command. Now that path means the task's own project, and the integration answers with the command to use, so no card comes up. Changes to other projects, removals, releases and anything under Ask first or Automatic review still ask you as before.",
+      "noPicture": "A card that should not have come up no longer does, so there is nothing new to see.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
