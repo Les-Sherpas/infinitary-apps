@@ -240,9 +240,20 @@ The Timeline tab draws it (`docs/task-card-tabs.md`, "The Timeline tab"), and th
 ### What a by-key read reads ahead
 
 An agent's by-key `tasks` read reads the slow parts in the record process before the main thread builds its row (`TaskQueryReach.ahead`, `startHomeTaskProtocol`'s `taskAhead`; INF-17246).
-The crewmate's turns come from its session files a step of 16 MB at a time (`SessionTurnsReader`, `src/core/storage/sessionTurns.ts`); each file keeps its place there, so a session that grew costs only its new lines, and a session of any length holds neither the main thread nor the reader's other callers for long.
-The task's own rows and those of the tasks beside it are read there too (`warmTaskRows`, `src/core/recordReads/warmTask.ts`) and answer nothing: the main thread reads its rows again itself, and finds them in memory rather than waiting for the disk.
-A host with no record process, or one whose process failed, reads the turns on its main thread instead, 4 MB at a time with other work between the steps, and a failed read of the rows costs only that wait.
+The crewmate's turns come from its session files a step of 16 MB at a time (`SessionTurnsReader`,
+`src/core/storage/sessionTurns.ts`);
+each file keeps its place there,
+so a session that grew costs only its new lines,
+and a session of any length holds neither the main thread nor the reader's other callers for long.
+The task's own rows and those of the tasks beside it are read there too (`warmTaskRows`,
+`src/core/recordReads/warmTask.ts`) and answer nothing:
+the main thread reads its rows again itself,
+and finds them in memory rather than waiting for the disk.
+A host with no record process,
+or one whose process failed,
+reads the turns on its main thread instead,
+4 MB at a time with other work between the steps,
+and a failed read of the rows costs only that wait.
 The row reads the task's history once for all its fields.
 The record's Timeline tab and the totals kept at a close still read the sessions on the main thread, and find a file kept when either way read it as it stands.
 
@@ -916,7 +927,9 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   That process orders the matches and returns only the requested page of ids, its total and an explicitly requested snapshot order; the main process composes full records only for that page.
   The first mate's card search (`searchCards`, `src/core/storage/cardSearch.ts`) reads there too, 2,000 cards a read, and the main process keeps the newest matches of all the reads: a card's title sits beside its long body, so a record not yet in the system's cache takes seconds to read through, and one read that long would hold back the starts and searches waiting behind it and could pass the process's answer limit.
   The record process starts on the first read and goes once it has had nothing to read for a minute (`RECORD_READER_TIMEOUTS.idleMs`), so an app at rest holds no memory for it; the next read starts it again and waits for it to start and open the record.
-  By-key reads, saved-id pages and project lists retain their existing owners and do not scan the task record; a by-key read's slow parts are read ahead in this process ("What a by-key read reads ahead").
+  By-key reads,
+  saved-id pages and project lists retain their existing owners and do not scan the task record;
+  a by-key read's slow parts are read ahead in this process ("What a by-key read reads ahead").
   Flags (`blocked`, `held`, `needsYou`, `ready`) and `waitingCardId` are derived on read from links, gates and the open card stack.
   The feed is a VIEW since P3: `inf:feed:recent` merges `task_events` (feed=1, line authored by `src/core/tasks/taskFeed.ts` from event + record, keyed by `taskKey`) with the task-less `activity_events`; `feedLineFrom` no longer authors the task-bound runtime events (`task_started`, `task_report`, `task_landed`, `task_finished`, a crewmate's `turn_failed` - those FmEvents still flow for the character, Observe and the strip), and `broadcastEvent` never persists a `task_event` line (it already lives in the timeline).
   The `task_event` FmEvent's `text` is the feed line when `feed` is true, else the timeline text.
