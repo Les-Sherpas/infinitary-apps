@@ -59,7 +59,7 @@ function home() {
     broadcastEvent: () => {},
     emit: () => {},
   });
-  seedTask(tasks, { id: "harbour", title: "Chart the harbour", status: "idle" });
+  seedTask(tasks, { id: "harbour", title: "Chart the harbour", status: "idle", createdAt: T0 });
   const dir = crewmateSessionsDir(paths, "harbour");
   mkdirSync(dir, { recursive: true });
   const session = join(dir, "2026-11-02T17-00-00-000Z_pi-harbour.jsonl");

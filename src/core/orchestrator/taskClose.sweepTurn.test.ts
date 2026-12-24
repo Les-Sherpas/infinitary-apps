@@ -38,6 +38,6 @@ describe("the sweep after a task's close", () => {
     const world = settleWorld({ swept: (state) => sweeps.push(state) });
     await world.settle.settleTask(TASK, "merge-pr", undefined, "captain");
     expect(world.tasks.get(TASK)?.status).toBe("done");
-    expect(sweeps).toEqual(["done/consumed"]);
+    expect(sweeps).toEqual(["done/none"]);
   });
 });
