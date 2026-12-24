@@ -16,6 +16,7 @@ import { type HeldAccount, hostOfSignInKey, isForgeSignInKey } from "@shared/for
 import { type CommitIdentity, commitIdentitySchema } from "@shared/forges";
 import type { HostCommitNames } from "../workspace/commitName";
 import { isGitHubCliPath } from "./githubCli";
+import { KeptReads } from "./keptReads";
 import type { KeptSignIn } from "./signInValues";
 
 /**
@@ -66,6 +67,15 @@ export type ForgeSignInRecord = {
 };
 
 /**
+ * What a sign-in's file says beside the values it signs in with. The store
+ * keeps these between asks and never the values, which `read` reads from the
+ * file each time one is needed.
+ */
+export type ForgeSignInFacts = Readonly<
+  Omit<ForgeSignInRecord, "token" | "refreshToken" | "secret" | "sealed">
+>;
+
+/**
  * The key this store keeps one sign-in under: the one name both a connection
  * that calls through the sign-in (`IntegrationConnection.forgeSignIn`) and
  * the gateway, naming the sign-in that would send a write, give it, so the
@@ -86,15 +96,15 @@ export const HEALTH_LOG_MAX_BYTES = 64 * 1024;
 /** A short-lived sign-in renews this long before it runs out: ten of the tick's minutes. */
 export const RENEW_LEAD_MS = 10 * 60_000;
 
-export function attributionGeneration(record: ForgeSignInRecord): string {
+export function attributionGeneration(record: ForgeSignInFacts): string {
   return record.attributionGeneration ?? generation(record);
 }
 
-export function generation(record: ForgeSignInRecord): string {
+export function generation(record: ForgeSignInFacts): string {
   return record.generation ?? `legacy:${record.createdAt}`;
 }
 
-export function commitIdentityRevision(record: ForgeSignInRecord): string {
+export function commitIdentityRevision(record: ForgeSignInFacts): string {
   return createHash("sha256")
     .update(JSON.stringify([generation(record), record.login]))
     .digest("hex");
@@ -102,7 +112,17 @@ export function commitIdentityRevision(record: ForgeSignInRecord): string {
 
 /** A host’s private directory owns both its sign-in and optional attribution. */
 export class ForgeSignInStore {
-  constructor(readonly root: string) {}
+  private readonly keptKeys: KeptReads<readonly string[]>;
+  private readonly keptFacts: KeptReads<ForgeSignInFacts | "unreadable" | undefined>;
+
+  /** `settledMs` is for a test that cannot wait out the default (`keptReads.ts`). */
+  constructor(
+    readonly root: string,
+    settledMs?: number,
+  ) {
+    this.keptKeys = new KeptReads(settledMs);
+    this.keptFacts = new KeptReads(settledMs);
+  }
 
   dirFor(key: string): string {
     if (!isForgeSignInKey(key)) throw new Error(`not a sign-in key: ${key}`);
@@ -110,12 +130,15 @@ export class ForgeSignInStore {
   }
 
   /** The sign-in keys with a directory, whatever state their file is in. */
-  keys(): string[] {
-    if (!existsSync(this.root)) return [];
+  keys(): readonly string[] {
+    // A folder's own stat changes with each entry added, removed or renamed in it.
+    return this.keptKeys.of(this.root, () => (existsSync(this.root) ? this.listed().sort() : []));
+  }
+
+  private listed(): string[] {
     return readdirSync(this.root, { withFileTypes: true })
       .filter((entry) => entry.isDirectory() && isForgeSignInKey(entry.name))
-      .map((entry) => entry.name)
-      .sort();
+      .map((entry) => entry.name);
   }
 
   /**
@@ -127,13 +150,12 @@ export class ForgeSignInStore {
     return this.keys()
       .filter((key) => hostOfSignInKey(key) === host)
       .map((key) => {
-        const record = this.read(key);
-        const readable = record && record !== "unreadable" ? record : undefined;
+        const facts = this.readable(key);
         return {
           key,
           host,
-          ...(readable?.user ? { user: readable.user } : {}),
-          createdAt: readable?.createdAt ?? 0,
+          ...(facts?.user ? { user: facts.user } : {}),
+          createdAt: facts?.createdAt ?? 0,
         };
       });
   }
@@ -143,7 +165,34 @@ export class ForgeSignInStore {
     return [...new Set(this.keys().map(hostOfSignInKey))].sort();
   }
 
-  /** The sign-in, nothing when there is none, `unreadable` when the file is there but broken. */
+  /**
+   * What a sign-in's file says beside its values: nothing when there is
+   * none, `unreadable` when the file is there but broken.
+   */
+  facts(key: string): ForgeSignInFacts | "unreadable" | undefined {
+    return this.keptFacts.of(
+      join(this.dirFor(key), SIGN_IN_FILE),
+      () => {
+        const record = this.read(key);
+        if (!record || record === "unreadable") return record;
+        const { token: _t, refreshToken: _r, secret: _k, sealed: _s, ...facts } = record;
+        return facts;
+      },
+      // A read can fail for the moment, such as with too many files open, and the file's stat never says when that ends.
+      (facts) => typeof facts === "object",
+    );
+  }
+
+  /** `facts` of a sign-in whose file reads, else nothing. */
+  readable(key: string): ForgeSignInFacts | undefined {
+    const facts = this.facts(key);
+    return facts === "unreadable" ? undefined : facts;
+  }
+
+  /**
+   * The whole sign-in, its values included, read from its file now: nothing
+   * when there is none, `unreadable` when the file is there but broken.
+   */
   read(host: string): ForgeSignInRecord | "unreadable" | undefined {
     const file = join(this.dirFor(host), SIGN_IN_FILE);
     if (!existsSync(file)) return undefined;
@@ -198,14 +247,13 @@ export class ForgeSignInStore {
     }
   }
 
-  commitIdentity(host: string, current?: ForgeSignInRecord): CommitIdentity | null {
+  commitIdentity(host: string, current?: ForgeSignInFacts): CommitIdentity | null {
     try {
       const saved = JSON.parse(
         readFileSync(join(this.dirFor(host), "commit-identity.json"), "utf8"),
       );
-      const record = current ?? this.read(host);
-      if (!record || record === "unreadable" || typeof saved.generation !== "string")
-        throw new Error();
+      const record = current ?? this.readable(host);
+      if (!record || typeof saved.generation !== "string") throw new Error();
       if (attributionGeneration(record) !== saved.generation) return null;
       return commitIdentitySchema.parse(saved.identity);
     } catch (error) {
@@ -220,8 +268,7 @@ export class ForgeSignInStore {
    * private address, none for GitHub CLI's sign-in or an unreadable file.
    */
   accountAddress(key: string): CommitIdentity | null {
-    const record = this.read(key);
-    return record && record !== "unreadable" ? (record.address ?? null) : null;
+    return this.readable(key)?.address ?? null;
   }
 
   /** Both names an account gives a crew commit (`sessionCommitName`). */
@@ -275,10 +322,7 @@ export class ForgeSignInStore {
   presentHosts(): string[] | null {
     try {
       if (statSync(this.root, { throwIfNoEntry: false }) === undefined) return [];
-      return readdirSync(this.root, { withFileTypes: true })
-        .filter((entry) => entry.isDirectory() && isForgeSignInKey(entry.name))
-        .map((entry) => entry.name)
-        .filter((key) => this.present(key));
+      return this.listed().filter((key) => this.present(key));
     } catch {
       return null;
     }
@@ -315,9 +359,8 @@ export class ForgeSignInStore {
    */
   loginOfUser(host: string, user: string): string | undefined {
     for (const key of this.keys().filter((each) => hostOfSignInKey(each) === host)) {
-      const record = this.read(key);
-      if (record && record !== "unreadable" && record.user === user && record.login)
-        return record.login;
+      const facts = this.readable(key);
+      if (facts?.user === user && facts.login) return facts.login;
     }
     return this.signedOut()[`${host}#${user}`];
   }

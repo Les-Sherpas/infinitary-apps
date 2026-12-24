@@ -140,12 +140,8 @@ export function computerGitSource(options: {
   const store = new ForgeSignInStore(computerForgesDir(options.dataDir));
   const providers = forgeSignInProviders({ packaged: options.packaged });
   const servers = forgeSignInServers({ packaged: options.packaged });
-  const readable = (key: string) => {
-    const record = store.read(key);
-    return record !== undefined && record !== "unreadable" ? record : undefined;
-  };
   const held = (host: string) => store.accounts(host);
-  const signedIn = (host: string) => held(host).some((account) => readable(account.key));
+  const signedIn = (host: string) => held(host).some((account) => store.readable(account.key));
   return {
     gitHosts: () => forgeGitHosts({ store, providers, servers }, { servers: false }),
     routedGitHosts: (hosts = []) => hosts.filter(signedIn),

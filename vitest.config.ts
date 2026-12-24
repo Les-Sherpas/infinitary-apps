@@ -63,6 +63,7 @@ const isolatedUnit = [
   "src/core/runbooks/runbooks.scanReads.test.ts",
   "src/core/tasks/keptJobs.reads.test.ts",
   "src/core/userBin.keptLookup.test.ts",
+  "src/core/forge/signInStore.test.ts",
   // Autospies node:fs, whose spies stay on Node's own fs objects for the rest
   // of a shared worker and leave its read streams unopened (tests/helpers/pureProject.ts).
   "src/core/integrations/savedOutsideData.test.ts",
