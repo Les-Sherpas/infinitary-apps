@@ -112,7 +112,7 @@ it.concurrent.each(Object.entries(NOT_ANSWERING))(
   },
 );
 
-it.concurrent.runIf(POSIX)("leaves a server a person stopped with a signal stopped", async () => {
+it.runIf(POSIX).concurrent("leaves a server a person stopped with a signal stopped", async () => {
   const server = await guarded();
   server.child.kill("SIGSTOP");
   await sleep(PAST_THE_END);
