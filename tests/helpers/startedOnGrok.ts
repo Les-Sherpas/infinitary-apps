@@ -1,3 +1,4 @@
+import type { AccountAttachment } from "@core/orchestrator/crewSupervisorOptions";
 import type { AccountServeability } from "@core/orchestrator/idleAccountHolds";
 import type { ModelSession, SessionSpec } from "@core/session/session";
 import { offeringKey } from "@shared/modelSlots";
@@ -34,6 +35,8 @@ export async function startedOnGrok(
       model: string,
     ) => string | undefined;
     allowsTask?: (accountId: string, taskId: string) => boolean;
+    /** The account surface itself, in place of the stand-in the two above shape. */
+    accounts?: AccountAttachment;
   } = {},
 ) {
   const left = new Map([
@@ -57,7 +60,7 @@ export async function startedOnGrok(
   const h = setup(fakeCrewmate(), {
     realRouter: (db) => levelPoolRouter(db, left),
     open,
-    accounts: {
+    accounts: extras.accounts ?? {
       selectForSpawn: (_taskId, provider) =>
         provider === grok.provider ? "acct-grok" : `acct-${provider}`,
       reselectForResume: (_taskId, accountId) => ({

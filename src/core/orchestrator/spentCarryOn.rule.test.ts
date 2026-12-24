@@ -3,23 +3,28 @@
  * for #657; docs/inbox.md, "A lane on a withheld account"):
  *
  *   `unstick` move, given no provider's refusal, takes a started task only
- *   while a spent allowance holds its lane or the lane itself is held after a
- *   crash; any other started task is refused and nothing of it changes.
+ *   while a spent allowance holds its lane, or the lane itself is held after a
+ *   crash or by its provider's refusals; any other started task is refused and
+ *   nothing of it changes.
  *
  *   The model a spent allowance's wake names for a task is the model `unstick`
- *   move then carries it on with, on the task's own level and never below it;
- *   when the wake names none, the move changes nothing.
+ *   move then carries it on with, on the task's own level and never below it,
+ *   and never one the account that takes it holds; when the wake names none,
+ *   the move changes nothing.
  *
- * A bounded check: every mix of what holds the lane (nothing, a spent
- * account, one spent model of it, a signed-out account), a crash hold or
- * none, another account with room or none, and room or none at each of the
- * two other models of the level, with a lower level always open, runs on the
- * real supervisor, router and wake. The expected answer comes from the mix,
- * never from the code. A lane the provider kept refusing rests on
- * crewTurns.stuck.test.ts.
+ * A bounded check: every mix of what holds the account (nothing, a spent
+ * account, one spent model of it, a lost sign-in), what holds the lane itself
+ * (nothing, a crash, its provider's refusals), no other account of the
+ * provider, one with room or one that holds the same model, one other model of
+ * the level with room, with none or held on its own account, and room or none
+ * at the last, with a lower level always open, runs on the real supervisor,
+ * router, account selector and wake. The expected answer comes from the mix,
+ * never from the code.
  */
+import type { AccountView } from "@shared/accounts";
 import { offeringKey } from "@shared/modelSlots";
 import { describe, expect, it, vi } from "vitest";
+import { computerSelectors, homeAttachment } from "../../../tests/helpers/accountSelectors";
 import {
   endTurn,
   type FakeCrewmate,
@@ -28,17 +33,17 @@ import {
 } from "../../../tests/helpers/crewHarness";
 import { grok, slotsOf, sol, sonnet } from "../../../tests/helpers/levelPool";
 import { startedOnGrok } from "../../../tests/helpers/startedOnGrok";
-import type { AccountServeability } from "./idleAccountHolds";
 
 fakeCrewTimersEachTest();
 
 const HOLDS = ["none", "spent-account", "spent-model", "signed-out"] as const;
-const BOTH = [false, true] as const;
+const LANES = ["free", "crashed", "refused"] as const;
+const PLACES = ["none", "room", "held"] as const;
 const MIXES = HOLDS.flatMap((hold) =>
-  BOTH.flatMap((crashed) =>
-    BOTH.flatMap((otherAccount) =>
-      BOTH.flatMap((solRoom) =>
-        BOTH.map((sonnetRoom) => ({ hold, crashed, otherAccount, solRoom, sonnetRoom })),
+  LANES.flatMap((lane) =>
+    PLACES.flatMap((otherAccount) =>
+      PLACES.flatMap((solAt) =>
+        [false, true].map((sonnetRoom) => ({ hold, lane, otherAccount, solAt, sonnetRoom })),
       ),
     ),
   ),
@@ -47,39 +52,68 @@ type Mix = (typeof MIXES)[number];
 
 const RESET_AWAY = 7 * 24 * 60 * 60 * 1000;
 
+/** The sign-ins of the mix, as this computer's own rows say them; `begun` is when its holds began. */
+function rowsOf(mix: Mix, begun: number | undefined): AccountView[] {
+  const spent = begun === undefined ? undefined : { since: begun, resetsAt: begun + RESET_AWAY };
+  const heldOn = (model: { id: string }) =>
+    spent ? { modelHolds: [{ model: model.id, ...spent }] } : {};
+  const row = (
+    id: string,
+    model: { provider: string },
+    holds: Partial<AccountView> = {},
+  ): AccountView => ({
+    id,
+    label: id,
+    providerId: model.provider,
+    kind: "subscription_oauth",
+    enabled: true,
+    connected: true,
+    pinned: false,
+    createdAt: 1,
+    ...holds,
+  });
+  const own = (): Partial<AccountView> => {
+    if (!spent) return {};
+    if (mix.hold === "spent-account") return { cutOff: { class: "no_headroom", ...spent } };
+    if (mix.hold === "spent-model") return heldOn(grok);
+    return mix.hold === "signed-out" ? { cutOff: { class: "signed_out", since: spent.since } } : {};
+  };
+  return [
+    row("acct-grok", grok, { pinned: true, ...own() }),
+    ...(mix.otherAccount === "none"
+      ? []
+      : [row("acct-grok-2", grok, mix.otherAccount === "held" ? heldOn(grok) : {})]),
+    row("acct-sol", sol, mix.solAt === "held" ? heldOn(sol) : {}),
+    row("acct-sonnet", sonnet),
+  ];
+}
+
 async function held(mix: Mix) {
   let begun: number | undefined;
-  const serveability: AccountServeability = {
-    cutOff: (accountId) => {
-      if (begun === undefined || accountId !== "acct-grok") return undefined;
-      if (mix.hold === "spent-account")
-        return { class: "no_headroom", since: begun, resetsAt: begun + RESET_AWAY };
-      return mix.hold === "signed-out" ? { class: "signed_out", since: begun } : undefined;
-    },
-    modelHeld: (accountId, model) =>
-      begun !== undefined &&
-      mix.hold === "spent-model" &&
-      accountId === "acct-grok" &&
-      model === grok.id
-        ? { since: begun, resetsAt: begun + RESET_AWAY }
-        : undefined,
-    providerName: () => "Grok",
-  };
+  const rows = () => rowsOf(mix, begun);
+  const row = (accountId: string) => rows().find((account) => account.id === accountId);
   const h = await startedOnGrok({
-    serveability,
-    ...(mix.otherAccount ? { runOutTarget: () => "acct-grok-2" } : {}),
+    accounts: homeAttachment(
+      computerSelectors(() => null, {
+        home: () => ({ accounts: rows(), quota: null, served: [] }),
+      }),
+    ),
+    serveability: {
+      cutOff: (accountId) => row(accountId)?.cutOff,
+      modelHeld: (accountId, model) =>
+        row(accountId)?.modelHolds?.find((hold) => hold.model === model),
+      providerName: () => "Grok",
+    },
   });
   await endTurn(h.opened[0] as FakeCrewmate, h.taskId, "Started on the meter.");
-  // The hold comes before the reading that shows it, so Grok's own still shows room.
+  // A hold comes before the reading that shows it, so a held model still reads as room.
   h.left.set(offeringKey(grok), 90);
-  h.left.set(offeringKey(sol), mix.solRoom ? 60 : 0);
+  h.left.set(offeringKey(sol), mix.solAt === "none" ? 0 : 60);
   h.left.set(offeringKey(sonnet), mix.sonnetRoom ? 40 : 0);
-  if (mix.crashed) {
-    const row = h.inbox.enqueue(h.taskId, "Run the release checklist.");
-    for (let end = 0; end < 2; end += 1) {
-      h.inbox.markDelivered([row]);
-      h.inbox.releaseCut([row], { unexpected: true });
-    }
+  if (mix.lane !== "free") {
+    h.inbox.enqueue(h.taskId, "Run the release checklist.");
+    h.inbox.holdStuck(h.taskId, ...(mix.lane === "crashed" ? [2] : []));
+    expect(h.inbox.stuck(h.taskId)?.crashes).toBe(mix.lane === "crashed" ? 2 : undefined);
   }
   begun = Date.now();
   return h;
@@ -109,7 +143,7 @@ const placeOf = (h: Held) => {
 
 describe("unstick move and a spent allowance's wake, over every mix of holds and room", () => {
   it.each(MIXES)(
-    "$hold, crashed $crashed, other account $otherAccount, room $solRoom $sonnetRoom",
+    "$hold, lane $lane, other account $otherAccount, sol $solAt, sonnet $sonnetRoom",
     async (mix) => {
       const h = await held(mix);
       const spent = mix.hold === "spent-account" || mix.hold === "spent-model";
@@ -120,13 +154,13 @@ describe("unstick move and a spent allowance's wake, over every mix of holds and
       await tick();
 
       if (!spent) {
-        expect(answer.ok).toBe(mix.crashed);
-        if (mix.crashed) return;
+        expect(answer.ok).toBe(mix.lane !== "free");
+        if (mix.lane !== "free") return;
         expect(answer.text).toContain("held by a spent allowance, which this one is not");
         expect(placeOf(h)).toEqual(before);
         return;
       }
-      const room = mix.otherAccount || mix.solRoom || mix.sonnetRoom;
+      const room = mix.otherAccount === "room" || mix.solAt === "room" || mix.sonnetRoom;
       expect(named !== undefined).toBe(room);
       expect(answer.ok).toBe(room);
       if (!room) {
@@ -137,11 +171,11 @@ describe("unstick move and a spent allowance's wake, over every mix of holds and
       const after = placeOf(h);
       const moved = [grok, sol, sonnet].find((model) => offeringKey(model) === after.model);
       expect(moved && slotsOf(moved)).toEqual(["high"]);
-      if (mix.otherAccount) {
+      if (mix.otherAccount === "room") {
         expect(after).toEqual({ model: offeringKey(grok), accountId: "acct-grok-2" });
         expect(named).toBe(`${h.supervisor.turns.modelName(grok)} on another account`);
       } else {
-        expect(moved).not.toBe(grok);
+        expect(moved).toBe(mix.solAt === "room" ? sol : sonnet);
         expect(named).toBe(moved && h.supervisor.turns.modelName(moved));
       }
     },

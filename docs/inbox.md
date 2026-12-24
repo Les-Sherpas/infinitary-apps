@@ -124,7 +124,8 @@ The same provider refusal in a row is no outage that waiting ends: the retry wou
 - The first mate is told once (`provider-stuck`), with the provider's words, how many times and since when, and only the ways that can work:
   - a steer, which unsticks the lane so its kept rows go with the new words (`CrewSteer`, `InboxStore.unstick`);
   - `update_task unstick restart`, which lets the conversation go and opens a fresh one on the restart path the context limit uses, told why (`CrewmateRestart` `refused`), serving its brief and the kept rows (`CrewRenewals.unstick`); it also replaces a conversation the context limit filled twice (`changed: "context"`);
-  - `update_task unstick move`, named only when the app has another model to move it to, which moves it in place to the app's pick with the refusing provider left out, even while a spent allowance holds the lane too (`TaskMoves.requestMove`, "Moving a started task to another provider" in `docs/task-record.md`).
+  - `update_task unstick move`, named only when the app has another model to move it to, which moves it in place to the app's pick with the refusing provider left out (`TaskMoves.requestMove`, "Moving a started task to another provider" in `docs/task-record.md`).
+    While a spent allowance holds the lane too, it carries the task on at its own level instead ("A lane on a withheld account" below).
     A model the first mate names itself still takes the captain's words.
 - An answer keeps the same-words count, so an answer that meets the same refusal again makes the lane stuck at once and tells the first mate again.
 - While nobody answers, the lane holds nothing deliverable, so the task counts as idle and the idle ladder's reminders and then the stall card follow.
@@ -378,8 +379,8 @@ The cut-off contract on crew lanes (W1 S8; `docs/quota.md`, "Typed cut-offs"): a
   Each task in the wake's facts carries its `key`, its `level`, `moveTo` (the model, "on another account" when it keeps its own; absent when no model at its level can take it), `captainWaits` (the captain chose Wait on the card a spent allowance raised for that level, `SpentStarts.waitChosen`, kept until the reset or a restart of the app) and `captainModel` (the model the captain named for the task), and `waitMs` is how long the reset was away when the wake went out.
   Its words give the goal, that the work goes on, and what weighs on it: a long wait against a short one, and the captain's own choices first.
   No length of wait is written in code: how long is too long depends on the work, so it is the first mate's judgment (`docs/principles.md`, "Build the agent's reach, never its verdicts").
-- **`unstick move` takes a lane a spent allowance holds**, on its whole account or on its one model there, held after a crash or not (`CrewRenewals.unstickMove`, the one rule the answer and every wake read).
-  A lane its provider kept refusing still moves off that provider.
+- **`unstick move` takes a lane a spent allowance holds**, on its whole account or on its one model there, held after a crash or by its provider's refusals too or not (`CrewRenewals.unstickMove`, the one rule the answer and every wake read).
+  The spent allowance is read first, since a move off the provider keeps no level; a lane its provider kept refusing, or a crash holds, with no spent allowance on it moves off that provider.
   A started task nothing holds is refused in words that name what passes, and `unstick restart` on a spent allowance is refused naming the move, since a new conversation would meet the same allowance.
   The one move the host makes by itself keeps the model: a task on a spent Claude account moves to another Claude account whose Use on allows its project (`ClaudeRunoutMoves`).
 

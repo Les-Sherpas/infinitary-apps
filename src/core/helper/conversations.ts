@@ -175,6 +175,7 @@ async function pickHere(
           withheldReason: (id) => vault.withheldReason(id),
           markSelected: (id) => vault.markSelected(id),
           heldSpent: (id) => vault.heldSpent(id),
+          heldModels: (id) => vault.heldModels(id),
         }
       : vault;
   const selector = new AccountSelector({

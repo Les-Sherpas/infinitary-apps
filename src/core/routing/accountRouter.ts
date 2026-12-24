@@ -57,6 +57,13 @@ export type AccountPool = {
    * reading still shows room.
    */
   heldSpent?(accountId: string): boolean;
+  /**
+   * The models of the account a spent allowance holds now (docs/quota.md,
+   * "A hold on one model"), by the hold that also holds a crew lane on one
+   * (`AccountServeability.modelHeld`): no reading shows it, and the
+   * account's other models serve on.
+   */
+  heldModels?(accountId: string): readonly string[];
 };
 
 export type AccountSelectorOptions = {
@@ -117,7 +124,7 @@ export class AccountSelector {
   /**
    * What a pick reads of the accounts, as one comparable string
    * (`AccountAttachment.servingState`), on whichever computer the pool is
-   * of: each account's state, held spent allowance and Use on, the models
+   * of: each account's state, held spent allowances and Use on, the models
    * it lists, and whether each of its own allowance scopes is spent and
    * whether it answers on credits as read now (`spentScopes`), so a reset
    * that passes changes it with no new reading, and its Use on, so a task
@@ -139,6 +146,7 @@ export class AccountSelector {
           pool.withheldReason(account.id) ?? null,
           pool.limitedToSync?.(account.id) ?? null,
           pool.heldSpent?.(account.id) ?? null,
+          pool.heldModels?.(account.id) ?? [],
           rows
             .filter((row) => row.accountId === account.id)
             .map((row) => [row.provider, spentScopes(row, now)]),
@@ -458,7 +466,8 @@ export class AccountSelector {
    * one that serves `model` now and whose Use on allows the work's
    * `project`, ranked by room alone (`compareRunOutRoom`). An account a
    * spent allowance still holds whatever its reading says reads as no room
-   * (`AccountPool.heldSpent`), so work never moves onto it only to move
+   * (`AccountPool.heldSpent`), and so does one holding this one model
+   * (`AccountPool.heldModels`), so work never moves onto it only to move
    * again. Records nothing.
    */
   runOutTarget(
@@ -558,6 +567,29 @@ export class AccountSelector {
       this.options.pool.heldSpent?.(accountId) === true &&
       this.servingButSpent(accountId) &&
       this.allows(accountId, this.projectOf(taskId))
+    );
+  }
+
+  /**
+   * Whether a hold on `model` is what leaves it no account for the task's
+   * work now: an account that would serve it holds it, and no other has
+   * room. A pick of it would bind an account that holds its lane at once.
+   */
+  onlyHeld(piProviderId: string, model: string, taskId?: string): boolean {
+    const serving = this.candidatesFor(
+      piProviderId,
+      model,
+      undefined,
+      this.projectOf(taskId),
+    ).filter((row) => this.servingButSpent(row.accountId));
+    return (
+      serving.some((row) => this.holdsModel(row.accountId, model)) && serving.every(isExhausted)
+    );
+  }
+
+  private holdsModel(accountId: string, model: string | undefined): boolean {
+    return (
+      model !== undefined && this.options.pool.heldModels?.(accountId)?.includes(model) === true
     );
   }
 
@@ -681,8 +713,10 @@ export class AccountSelector {
       const connected = this.options.pool.connectedSync(account.id);
       const withheld = this.options.pool.withheldReason(account.id);
       const useOn = this.options.pool.limitedToSync?.(account.id);
-      // A held spent allowance reads as no room left, whatever the reading says.
-      const held = this.options.pool.heldSpent?.(account.id) === true;
+      // A held spent allowance, on the account or on this one model of it,
+      // reads as no room left, whatever the reading says.
+      const held =
+        this.options.pool.heldSpent?.(account.id) === true || this.holdsModel(account.id, model);
       return {
         ...(useOn ? { useOn } : {}),
         accountId: account.id,

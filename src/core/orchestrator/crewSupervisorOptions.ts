@@ -251,6 +251,12 @@ export type AccountAttachment = {
     fromAccountKey: string,
     model: string,
   ): string | undefined;
+  /**
+   * Whether a hold on `model` is what leaves it no account for the task on
+   * the computer it runs on (absent or null, this Mac)
+   * (`AccountSelector.onlyHeld`). Absent, no model is held.
+   */
+  onlyHeld?(taskId: string, piProviderId: string, model: string, deviceId?: string | null): boolean;
   /** An account's label, on the computer the task runs on (absent or null, this Mac). */
   labelOf(accountId: string, deviceId?: string | null): string | undefined;
   /** An account's provider id, on the computer the task runs on (absent or null, this Mac). */

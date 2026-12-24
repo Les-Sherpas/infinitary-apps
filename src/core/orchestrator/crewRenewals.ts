@@ -110,17 +110,16 @@ export class CrewRenewals {
 
   /**
    * Which move `unstick` move runs for a held task, the one rule its answer
-   * and every wake that offers it read: a lane its provider kept refusing
-   * moves off that provider; a lane a spent allowance holds, held after a
-   * crash or not, carries on at its own level where it runs; a crash hold
-   * with allowance left moves off its provider. Undefined while nothing
+   * and every wake that offers it read: a lane a spent allowance holds, also
+   * held after a crash or by its provider's refusals or not, carries on at
+   * its own level where it runs; any other lane its provider kept refusing,
+   * or a crash holds, moves off its provider. Undefined while nothing
    * `unstick` answers holds the lane.
    */
   private unstickMove(taskId: string): "off-provider" | "carry-on" | undefined {
-    const stuck = this.core.options.inbox.stuck(taskId);
-    if (stuck && stuck.crashes === undefined) return "off-provider";
+    // The spent hold first: moving off the provider keeps no level.
     if (this.core.facts.spentHold(taskId)) return "carry-on";
-    return stuck ? "off-provider" : undefined;
+    return this.core.options.inbox.stuck(taskId) ? "off-provider" : undefined;
   }
 
   /** What a stuck or crash-held lane's wake says `unstick` move would do; empty when no move can work. */

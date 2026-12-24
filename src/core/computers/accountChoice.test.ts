@@ -167,6 +167,27 @@ describe("where work waiting on a spent account there could move", () => {
     );
   });
 
+  // docs/quota.md, "A hold on one model": the held model's lane waits on its account, so no move lands there.
+  it("passes over an account there that holds the work's own model, until the hold ends", () => {
+    const holding = (resetsAt: number) =>
+      claude("seat", { modelHolds: [{ model: OPUS, since: NOW - 60_000, resetsAt }] });
+    const over = (accounts: AccountView[]) =>
+      selectorsAttachment(selectorsFor(there(accounts, { max: 0, seat: 95, pro: 40 })).selectors);
+    const target = (accounts: AccountView[]) =>
+      over(accounts).runOutTarget?.("task-home", PROVIDER, `max@${DEVICE}`, OPUS);
+    const held = holding(NOW + 3_600_000);
+
+    expect(target([spent, held, claude("pro")])).toBe(`pro@${DEVICE}`);
+    expect(target([spent, held])).toBeUndefined();
+    expect(target([spent, holding(NOW - 1)])).toBe(`seat@${DEVICE}`);
+
+    const onlyHeld = (accounts: AccountView[], model = OPUS) =>
+      over(accounts).onlyHeld?.("task-home", PROVIDER, model, DEVICE);
+    expect(onlyHeld([spent, held])).toBe(true);
+    expect(onlyHeld([spent, held, claude("pro")])).toBe(false);
+    expect(onlyHeld([spent])).toBe(false);
+  });
+
   it("offers nothing when no other account there serves with allowance left", () => {
     const signIns = there([spent, claude("pro"), claude("off", { enabled: false })], {
       max: 0,

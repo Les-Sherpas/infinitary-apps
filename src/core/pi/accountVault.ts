@@ -782,6 +782,11 @@ export class AccountVault {
     return this.cutOff(accountId)?.class === "no_headroom";
   }
 
+  /** The models of the account a spent allowance holds now (`AccountPool.heldModels`). */
+  heldModels(accountId: string): string[] {
+    return this.modelHolds.standing(accountId).map((hold) => hold.model);
+  }
+
   cutOff(accountId: string): AccountCutOff | undefined {
     const account = this.registry.accounts.find((entry) => entry.id === accountId);
     const standing = account?.cutOff;

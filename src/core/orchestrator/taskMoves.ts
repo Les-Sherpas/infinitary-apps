@@ -582,6 +582,11 @@ export class TaskMoves {
     // The hold is the fact: the model it holds never takes the task again,
     // whatever its account's reading still shows or its one model's limit is.
     const held = routed && this.host.spentHold(taskId) ? offeringKey(routed.model) : undefined;
+    // Routing reads no hold on one model, so a carry-on passes over each model
+    // whose accounts hold it: its lane would be held again at once.
+    const free = (model: { provider: string; id: string }) =>
+      offeringKey(model) !== held &&
+      this.options.accounts?.onlyHeld?.(taskId, model.provider, model.id, record.deviceId) !== true;
     if (carryOn && router && !kept)
       return {
         // i18n-exempt: the first mate's tool answer, which stays English; Activity shows `said` (docs/i18n.md, "What stays English")
@@ -597,7 +602,7 @@ export class TaskMoves {
         ? router.preview(record.prompt, switchedShape(shape, asked), {
             ...prepared,
             ...(routes || !from ? {} : { withoutProvider: from }),
-            ...(held ? { only: (model) => offeringKey(model) !== held } : {}),
+            ...(carryOn ? { only: free } : {}),
           })
         : undefined;
     if (!preview) return { refused: AUTO_OFF };
