@@ -906,5 +906,6 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // and a side-effect task name waits_for for an outside event, following a standing direction that says which.
   // The approved conditional handoff adds the owner, merge prerequisite and verdict rules to the plans guide.
   // INF-16227's approved plan (part card-rules-rewrite) has a plan's part or step that can stop at a check say what follows a miss and who decides.
-  expect(hash(HANDOFF)).toBe("b132616edfc8c61b09d09576480b88e6841535a71c90b2ca2eef80e095b28cbc");
+  // The captain's "reword" choice on the on-request wait fix narrows the plans guide's explicit hold to a hold the captain stated.
+  expect(hash(HANDOFF)).toBe("e001de91ce37bbce6da5f1c0d89f3f142a3a0f71075417d35e038ab621c3938d");
 });
