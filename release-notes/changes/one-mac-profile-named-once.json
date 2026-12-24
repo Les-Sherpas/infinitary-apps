@@ -9,7 +9,7 @@
       "picture": {
         "dark": "one-mac-profile-named-once-dark.webp",
         "light": "one-mac-profile-named-once-light.webp",
-        "alt": "Settings rows for Task browsers and Connections from other devices, each Off and set from the configuration profile alone."
+        "alt": "Settings rows set by your organization for Task browsers, Connections from other devices, A yes on this computer and MCP servers on this computer, each saying From the configuration profile alone; a bar hides the network address in the last row, as the window does for every numbered address."
       },
       "noDocsSite": "The docs site's page for administrators says where a Mac profile is read and does not show how Settings names it.",
       "provenance": { "origin": "change" }
