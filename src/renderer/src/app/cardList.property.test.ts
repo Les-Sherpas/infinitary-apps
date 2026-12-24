@@ -86,7 +86,6 @@ afterEach(resetShell);
 
 // The approved first mate switch: a changed look lands where pressing the switch would.
 it("follows a changed card view like the switch, without writing it back", async () => {
-  const { appearanceSlice } = await import("./appearance");
   const next = seededRandom(16229);
   const write = lookSaves();
   const result = () => {
@@ -97,7 +96,6 @@ it("follows a changed card view like the switch, without writing it back", async
   try {
     for (let run = 0; run < CASES; run++) {
       resetShell();
-      useShellStore.setState(appearanceSlice(useShellStore.setState, useShellStore.getState));
       const cards = stackCards(next, Math.floor(next() * 10));
       const records = heldViews(next, cards);
       const from = pickFrom(next, ["stack", "list"] as const);
