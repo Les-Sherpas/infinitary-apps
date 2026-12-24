@@ -556,6 +556,14 @@ case "$SYSTEM" in
     echo "$APP" > "$EVIDENCE/nix-store-path.txt"
     # The wrapper's git comes from the store, whatever this runner has.
     grep -q '/nix/store/[^/]*-git-[^/]*/bin' "$APP" || fail "the Nix package does not put its git on the search path"
+    # The voice helper opens the loader beside the executable first; only
+    # nixpkgs' finds NixOS's drivers under /run/opengl-driver (#1614).
+    VULKAN="$(readlink -f "$(dirname "$(dirname "$APP")")/lib/infinitary/libvulkan.so.1")"
+    echo "$VULKAN" > "$EVIDENCE/nix-libvulkan.txt"
+    case "$VULKAN" in
+      /nix/store/*-vulkan-loader-*/lib/libvulkan.so.1*) ;;
+      *) fail "the Nix package's libvulkan.so.1 is $VULKAN, not nixpkgs' vulkan-loader" ;;
+    esac
     INFINITARY_INSTALLED_APP="$APP" INFINITARY_INSTALLED_VERSION="$VERSION" \
       INFINITARY_INSTALLED_EVIDENCE="$EVIDENCE" \
       INFINITARY_INSTALLED_SECRET_POLICY="$(dirname "$(dirname "$APP")")/share/polkit-1/actions/$(basename "$SECRET_POLICY")" \
