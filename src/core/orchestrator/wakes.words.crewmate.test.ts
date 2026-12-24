@@ -1658,6 +1658,14 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
         'Nothing new has arrived; this message only keeps your conversation ready. You still wait for the first mate\'s hold: "after the batch", and the app wakes you in about 70 minutes, when the hold ends. End this turn now with no tool call.',
     },
   ],
+  "task-priority-changed": [
+    {
+      name: "a waiting crewmate's task raised from normal to urgent (INF-17214)",
+      wake: { facts: { kind: "task-priority-changed", from: 2, to: 0 } },
+      words:
+        "Your task's priority changed from normal (P2) to urgent (P0). If something you asked for at the old priority still waits its turn, such as a check that has not started, ask for it again at the new one, and leave what has started. This notice ends nothing you wait for and changes neither your scope nor your instructions. When nothing needs asking again, it needs no tool call and no report; when asking again changes what you wait for, report that.",
+    },
+  ],
   "named-task-changed": [
     {
       name: "a task the card names started a day after its last revision (INF-16227, the PR #2043 card)",
