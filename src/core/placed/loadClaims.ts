@@ -91,7 +91,7 @@ export type LoadClaimHost = {
   keptPlace: (
     taskId: string,
     demand: LoadDemand,
-  ) => { joined?: number; since?: number } | undefined;
+  ) => { joined?: number; recorded?: number; since?: number } | undefined;
   priorityOf: (taskId: string) => number;
   /** How many waiting runs in line start ahead of `run`. */
   aheadOf: (run: Held) => number;
