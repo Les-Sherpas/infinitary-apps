@@ -6354,13 +6354,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld ukończony</string>
+      <string>%1$ld ukończ.</string>
       <key>few</key>
-      <string>%1$ld ukończone</string>
+      <string>%1$ld ukończ.</string>
       <key>many</key>
-      <string>%1$ld ukończonych</string>
+      <string>%1$ld ukończ.</string>
       <key>other</key>
-      <string>%1$ld ukończonego</string>
+      <string>%1$ld ukończ.</string>
     </dict>
   </dict>
   <key>uiTaskFactsFoldedMore</key>
@@ -6374,13 +6374,13 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>jeszcze %1$ld</string>
+      <string>%1$ld więcej</string>
       <key>few</key>
-      <string>jeszcze %1$ld</string>
+      <string>%1$ld więcej</string>
       <key>many</key>
-      <string>jeszcze %1$ld</string>
+      <string>%1$ld więcej</string>
       <key>other</key>
-      <string>jeszcze %1$ld</string>
+      <string>%1$ld więcej</string>
     </dict>
   </dict>
   <key>uiTaskFactsPlanSkipped</key>

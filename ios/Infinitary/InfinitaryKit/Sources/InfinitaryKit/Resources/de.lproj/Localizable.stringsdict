@@ -5086,9 +5086,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld erledigt</string>
+      <string>%1$ld fertig</string>
       <key>other</key>
-      <string>%1$ld erledigt</string>
+      <string>%1$ld fertig</string>
     </dict>
   </dict>
   <key>uiTaskFactsFoldedMore</key>
@@ -5102,9 +5102,9 @@
       <key>NSStringFormatValueTypeKey</key>
       <string>ld</string>
       <key>one</key>
-      <string>%1$ld weiterer</string>
+      <string>noch %1$ld</string>
       <key>other</key>
-      <string>%1$ld weitere</string>
+      <string>noch %1$ld</string>
     </dict>
   </dict>
   <key>uiTaskFactsPlanSkipped</key>
