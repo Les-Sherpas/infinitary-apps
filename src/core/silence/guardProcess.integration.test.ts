@@ -13,9 +13,11 @@ import { serverProcess } from "./serverProcess";
 /**
  * INF-17278's approved plan, builder's spec 2, on this system's own pause,
  * processor time and kill: a server paused by the system "is woken by a
- * guard outside its process", one that stays paused is ended once, and "a
- * stuck main thread and a busy one must never be restarted". The guard and
- * the server are real programs; the guard counts ten times as fast.
+ * guard outside its process", except on Linux, which pauses no single
+ * program (tests/helpers/pausedProcess.ts), one that stays paused is ended
+ * once, and "a stuck main thread and a busy one must never be restarted".
+ * The guard and the server are real programs; the guard counts ten times as
+ * fast.
  */
 
 // Each case waits out the guard's five minutes, which take half a minute here.

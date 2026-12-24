@@ -8,7 +8,7 @@ import { SILENCE_RECORD_FILE } from "../../src/core/silence/record";
 import { silenceTimesAt } from "../../src/core/silence/rule";
 import { RUN_MARKER, RunMarkerSchema } from "../../src/main/runCommand";
 import { runLabelOf } from "../../src/shared/codeNames";
-import { canPause, pausesOf, WAKE_LIFTS_A_PAUSE } from "../helpers/pausedProcess";
+import { canPause, pausesOf } from "../helpers/pausedProcess";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
 import { endCommands, run, runEnv } from "./commandRun";
@@ -28,15 +28,17 @@ import {
   type ServiceManagerStandIn,
   serviceManagerStandIn,
 } from "./serviceManagerStandIn";
+import { MAC_ONLY_TAG } from "./tags";
 
 /**
  * The guard outside a server (docs/run.md, "When the system pauses it";
  * INF-17278's approved plan, part "Wake or restart a first mate that goes
- * silent"): a server the system pauses whole is woken with its work going
- * on, one that stays paused is ended once and started again by its service
+ * silent"): a server a Mac pauses whole is woken with its work going on,
+ * one that stays paused is ended once and started again by its service
  * manager, and "a stuck main thread and a busy one must never be
- * restarted". The server is the built app's own run, the pause is this
- * system's own (tests/helpers/pausedProcess.ts), the service manager a
+ * restarted". The server is the built app's own run, the pause is a Mac's
+ * own, or on Linux a frozen control group standing in for a server in which
+ * nothing runs (tests/helpers/pausedProcess.ts), the service manager a
  * stand-in, and the guard counts ten times as fast.
  */
 
@@ -128,7 +130,7 @@ async function picture(page: Page, name: string) {
   await test.info().attach(name, { path, contentType: "image/png" });
 }
 
-test("a first mate the system pauses is woken with its turn still going, and one that stays paused is restarted once", async () => {
+test("a first mate that stays paused is restarted once, and not again within the hour", async () => {
   test.skip(!canPause(), "freezing a control group takes an administrator, which this one lacks");
   test.setTimeout(180_000 + 12 * TIMES.endAfter);
   const provider = await startMockProvider({ scenarios: [heldMoveTurn] });
@@ -177,7 +179,7 @@ test("a first mate the system pauses is woken with its turn still going, and one
         await picture(page, "restarted-in-activity");
       });
 
-      await test.step("paused again within the hour, it is only woken", async () => {
+      await test.step("paused again within the hour, it is not restarted", async () => {
         pauses = await pausesOfRun(2);
         pauses.held();
         await sleep(PAST_THE_END);
@@ -200,8 +202,13 @@ test("a first mate the system pauses is woken with its turn still going, and one
   }
 });
 
-test("a first mate the system pauses once goes on in the same process with the turn it was in", async () => {
-  test.skip(!WAKE_LIFTS_A_PAUSE, "Linux pauses no single program, so no wake there lifts a pause");
+test("a first mate the system pauses once goes on in the same process with the turn it was in", {
+  tag: MAC_ONLY_TAG,
+}, async () => {
+  test.skip(
+    process.platform !== "darwin",
+    "Linux pauses no single program, so no wake there lifts a pause",
+  );
   test.setTimeout(240_000 + 4 * TIMES.wakeAfter);
   const provider = await startMockProvider({ scenarios: [heldMoveTurn] });
   try {
@@ -301,7 +308,7 @@ test("a first mate whose main thread is stuck or busy is never restarted, and on
   ]);
 });
 
-test("a computer that runs work is restarted once by its background when it stays paused, only woken when started by hand, and the home's Activity names it", async () => {
+test("a computer that runs work is restarted once by its background when it stays paused, left running when started by hand, and the home's Activity names it", async () => {
   test.skip(!canPause(), "freezing a control group takes an administrator, which this one lacks");
   test.setTimeout(240_000 + 6 * TIMES.endAfter);
   const launched = await launchApp({ withMockProvider: true });
@@ -352,7 +359,7 @@ test("a computer that runs work is restarted once by its background when it stay
     next.child.kill("SIGTERM");
     await next.exited;
 
-    await test.step("one started by hand is woken and left running", async () => {
+    await test.step("one started by hand is left running", async () => {
       const byHand = await begin([]);
       byHand.pauses.held();
       let goesOn = false;
