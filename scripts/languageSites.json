@@ -667,7 +667,9 @@
       {
         "on": [
           "ar-XB home/crew-summary-tags",
-          "pl home/crew-summary-tags"
+          "ar-XB home/fact-labels",
+          "pl home/crew-summary-tags",
+          "pl home/fact-labels"
         ],
         "issues": [
           "data-character-frame horizontal overflow",
@@ -1391,7 +1393,8 @@
       },
       {
         "on": [
-          "en-XA home/crew-summary-tags"
+          "en-XA home/crew-summary-tags",
+          "en-XA home/fact-labels"
         ],
         "issues": [
           "data-character-frame horizontal overflow",
@@ -1793,6 +1796,7 @@
           "en-XA home/crewmate-tab-pending-send",
           "en-XA home/crewmate-tab-scroll-up",
           "en-XA home/crewmate-tab-streaming",
+          "en-XA home/fact-labels",
           "en-XA home/first-launch",
           "en-XA home/first-launch-remote-off",
           "en-XA home/language-record",
