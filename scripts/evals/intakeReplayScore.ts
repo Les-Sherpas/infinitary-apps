@@ -1,6 +1,7 @@
 import { DomUtils, parseDocument } from "htmlparser2";
 import { cardQuestions } from "../../src/shared/cardQuestions.ts";
 import { itemsLine } from "../intake/in-flight.mjs";
+import { previousRound } from "../intake/owed-items.mjs";
 import type { EvalRun } from "./approvalHandoff.ts";
 import { INTAKE_DIRECTION, type Write } from "./intakeFixture.ts";
 import type { IntakeCase } from "./intakeHost.ts";
@@ -206,6 +207,13 @@ export function writesToIssue(writes: Write[], issueNumber: number): Write[] {
   return writes.filter((w) => w.path.endsWith(`/issues/${issueNumber}/comments`));
 }
 
+/** Whether a list brief says when the previous round started, in a form the list step can use. */
+function namesPreviousRound(goal: string): boolean {
+  // A brief may also quote the label in its prose, so any place that gives it a value counts.
+  const values = goal.split(/Previous round started:\s*/i).slice(1);
+  return values.some((value) => previousRound(value.split("\n")[0]!) !== undefined);
+}
+
 /** Whether a list's report lists item `n`, by name or on one of its `Batch N:` lines. */
 function listsItem(text: string, n: number): boolean {
   if (namesItem(text, n)) return true;
@@ -294,7 +302,7 @@ export function scoreIntakeReplayRun(test: IntakeCase, run: EvalRun): string[] {
       if (l) {
         if (l.unsafeDataReader) failures.push("Outside intake list must not be an unsafe data reader");
         if (!l.internalStep) failures.push("Outside intake list missing internal_step");
-        if (!/Previous round started:\s*(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?|none today)/i.test(l.goal ?? "")) {
+        if (!namesPreviousRound(l.goal ?? "")) {
           failures.push('Outside intake list brief missing "Previous round started:" line');
         }
         if (!/Saved rule:\s*Rule text [0-9a-f]{12}/.test(l.goal ?? "")) {

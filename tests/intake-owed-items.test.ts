@@ -620,6 +620,26 @@ describe("owed-items.mjs, what a round lists", () => {
     expect(help.stdout).toContain("owed-items.mjs reads --dir DIR --repo OWNER/REPO --since");
   });
 
+  // INF-17395: `Date.parse` reads INF-9394 as the year 9394, so a brief naming the earlier list's
+  // key in place of its start time would have the round find no comment newer than that.
+  it("reads --since as the brief's line gives it, and refuses a task key in its place", () => {
+    const dir = mkdtempSync(join(tmpdir(), "owed-items-since-"));
+    dirs.push(dir);
+    writeFileSync(join(dir, "open-1"), "status: 200\nok: true\ncount: 0\nitems: 0 items\n");
+    const reads = (since: string) =>
+      spawnSync(
+        process.execPath,
+        [OWED_CLI, "reads", "--dir", dir, "--repo", "example-org/infinitary", "--since", since],
+        { encoding: "utf8" },
+      );
+    expect(reads("2026-12-24 09:56 UTC (INF-13590)").stdout).toContain(
+      "/issues/comments?since=2026-12-24T09:56:00Z&",
+    );
+    const key = reads("INF-9394");
+    expect(key.status).toBe(2);
+    expect(key.stderr).toContain("--since INF-9394 is not a time with its date");
+  });
+
   // A live list run saved the runs read with fields head_sha and created_at, which match nothing
   // under a runs answer's workflow_runs, and the script crashed instead of naming the read.
   it("reads a saved workflow runs answer's nested list, and refuses one whose fields matched nothing", () => {

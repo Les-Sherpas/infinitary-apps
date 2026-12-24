@@ -11,6 +11,7 @@ import {
 import { sendTaskCases } from "../scripts/evals/intakeReplaySend";
 import { thankYouCases } from "../scripts/evals/intakeReplayThankYou";
 import { WAVE_BATCHES, wakeCases } from "../scripts/evals/intakeReplayWake";
+import { previousRound } from "../scripts/intake/owed-items.mjs";
 import { caseById } from "./helpers/intakeReplayCase";
 
 function makeRun(state: Record<string, unknown>, endedNormally = true): EvalRun {
@@ -800,6 +801,76 @@ describe("outside intake replay typed outcome scorer", () => {
     expect(
       scoreIntakeReplayRun(caseById("wave-proposer-asks"), makeRun({ ...state, records: runOn })),
     ).toEqual(["the drafts follow-up's Items: line does not name #351"]);
+  });
+
+  // INF-17395: a live wake wrote "2026-12-24 09:56 UTC", which the list step takes, and case 27
+  // failed on the scorer's own pattern. The scorer passes exactly the values the list step can use.
+  // Real rounds' briefs held each of the notes, and the first three values it refuses.
+  it("passes a Previous round started value exactly when the list step's reader takes it", () => {
+    const written = [
+      ["2026-12-24T09:56:08Z", "2026-12-24T09:56:08Z"],
+      ["2026-12-24T09:56Z", "2026-12-24T09:56:00Z"],
+      ["2026-12-24 09:56 UTC", "2026-12-24T09:56:00Z"],
+      ["2026-12-24T09:56 UTC", "2026-12-24T09:56:00Z"],
+      ["2026-12-24 09:56:08 GMT", "2026-12-24T09:56:08Z"],
+      ["2026-12-24T01:56-08:00", "2026-12-24T09:56:00Z"],
+      ["2026-12-24 01:56 -0800", "2026-12-24T09:56:00Z"],
+      ["none today", null],
+    ] as const;
+    const notes = [
+      "",
+      " (INF-13590)",
+      " (approximately, INF-13540)",
+      '" and "Saved rule: Rule text da5e30f056b8".',
+      ". Saved rule: Rule text cc562e55a7af",
+    ];
+    const values: [value: string, time: string | null | undefined][] = [
+      ...written.flatMap(([value, time]) =>
+        notes.map((note): [string, string | null] => [`${value}${note}`, time]),
+      ),
+      ["2026-12-24T09:56", "2026-12-24T09:56:00Z"],
+      ["2026-12-24 09:56:08", "2026-12-24T09:56:08Z"],
+      ["2026-12-24T09:56 (INF-13590)", "2026-12-24T09:56:00Z"],
+      ["None Today", null],
+      ["Dec 24, 2026, 9:56 AM UTC", "2026-12-24T09:56:00Z"],
+      ["Thu, 24 Dec 2026 09:56:00 GMT", "2026-12-24T09:56:00Z"],
+      ["12/24/2026 09:56 UTC", "2026-12-24T09:56:00Z"],
+      ["2026-12-24 01:56 UTC-08:00", "2026-12-24T09:56:00Z"],
+      ["2026-12-24", "2026-12-24T00:00:00Z"],
+      ["2026-12-14, about 21:00 UTC (INF-13493)", undefined],
+      [
+        "earlier today, Pacific time (the list before reader INF-13798; check the task record for its exact UTC start)",
+        undefined,
+      ],
+      ['" and "Saved rule:" lines', undefined],
+      ["2026-12-24T09:56 Pacific", undefined],
+      ["INF-12", undefined],
+      ["INF-9394", undefined],
+      ["the list before INF-12", undefined],
+      ["Dec 24, 9:56 AM UTC", undefined],
+      ["2026-13-40T09:56Z", undefined],
+      ["", undefined],
+    ];
+    const pass = passStates["inc-27-wake-previous-round-line"] as { records: { goal: string }[] };
+    const failuresOn = (value: string) =>
+      scoreIntakeReplayRun(
+        caseById("inc-27-wake-previous-round-line"),
+        makeRun({
+          ...pass,
+          records: pass.records.map((r) => ({
+            ...r,
+            goal: `End the report as "Previous round started:" asks.\nPrevious round started: ${value}\nSaved rule: Rule text 57013981fc9d`,
+          })),
+        }),
+      );
+    for (const [value, time] of values) {
+      expect(previousRound(value), `the list step's reading of "${value}"`).toBe(time);
+      expect(failuresOn(value), `case 27 on "${value}"`).toEqual(
+        time === undefined
+          ? ['Outside intake list brief missing "Previous round started:" line']
+          : [],
+      );
+    }
   });
 
   // "The picks": an overview, the outside request and an explicit choice for each item.
