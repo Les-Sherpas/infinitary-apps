@@ -110,8 +110,8 @@ extension PhoneJourney {
             return ["full screen: the top bar was \(up ? "away" : "there") before \(step)"]
         }
         let travel = (scroll.frame.height * (up ? 1.0 / 3 : 1.0 / 6)).rounded()
-        // The finger goes down on a line of the words standing whole in the half the drag leaves from, so the drag
-        // scrolls the words rather than landing on the card's foot, and the line has the travel's room ahead of it.
+        // The finger goes down on the line it measures, one of the words standing whole in the half the drag leaves from,
+        // so the line has the travel's room ahead of it and stays in view to be read again.
         let line = body.staticTexts.allElementsBoundByIndex.first { element in
             let frame = element.frame
             return frame.height > 0 && frame.minY > scroll.frame.minY + 8 && frame.maxY < scroll.frame.maxY - 8
