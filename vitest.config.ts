@@ -82,6 +82,9 @@ const isolatedUnit = [
   // Draws change ids in falling order by mocking node:crypto, which a shared
   // worker may already hold through another file's import.
   "src/core/storage/changeStore.ownFirst.test.ts",
+  // Stands in for node:fs and node:net under the display claim, which a shared worker may already
+  // hold with the computer's own /tmp through work.test.ts's import.
+  "src/main/ownDisplay.bounded.test.ts",
   // Stands in for a sandbox probe that passes by mocking node:child_process,
   // which a shared worker may already hold through packageCopy's other importers.
   "src/core/helper/packageCopy.test.ts",
