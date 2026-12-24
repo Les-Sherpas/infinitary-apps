@@ -1,6 +1,7 @@
 import { Worker } from "node:worker_threads";
 import { settingFrom } from "@shared/envSettings";
 import { isAlphaVersion } from "@shared/semver";
+import { READ_NATIVE_STACK, SAMPLE_MAIN_THREAD } from "./nativeSample";
 import { RECORD_FILE_SOURCE } from "./recordFile";
 
 /**
@@ -18,6 +19,12 @@ const LATE_NAMES_MS = 1_000;
  * starts one short sysctl on the watchdog's thread, never the main one.
  */
 const SYSTEM_READING_MS = 5_000;
+/**
+ * How long a stall lasts with no JavaScript frame read before the watchdog
+ * samples the main thread's native stack. Its stacks are all taken about two
+ * seconds later, so a stall of four to five seconds is long enough to name.
+ */
+const NATIVE_SAMPLE_AFTER_MS = 2_000;
 /**
  * How long arming waits for the watchdog to start and connect to the main
  * thread. A physical bound, not a judgment: armed before the app's code
@@ -74,19 +81,24 @@ export function isFreezeRecorderEnabled(build: {
  * time the computer slept, seen as its wall clock running on past the
  * monotonic one, which stops in sleep, and the newest reading of the whole
  * computer's memory pressure and swap, read here every few seconds and again
- * as each stall begins. A watchdog look that came the line or more past its
- * due time, its own work aside, means the whole process or computer paused,
- * such as for sleep, and the main thread's silence until then is no freeze.
+ * as each stall begins. A stall that goes on for seconds with no JavaScript
+ * frame read is a wait or a call outside JavaScript, so on macOS the watchdog
+ * then samples the main thread's native stack (./nativeSample.ts), beside the
+ * stall's own line whichever of the two ends first. A watchdog look that came
+ * the line or more past its due time, its own work aside, means the whole
+ * process or computer paused, such as for sleep, and the main thread's silence
+ * until then is no freeze.
  */
-const WATCHDOG_SOURCE = String.raw`
+export const WATCHDOG_SOURCE = String.raw`
 const { parentPort, workerData } = require("node:worker_threads");
 const inspector = require("node:inspector");
 const fs = require("node:fs");
 const os = require("node:os");
 const { randomUUID } = require("node:crypto");
 const { execFile } = require("node:child_process");
-const { lateMs, systemMs, armed } = workerData;
+const { lateMs, systemMs, nativeAfterMs, armed } = workerData;
 ${RECORD_FILE_SOURCE}
+${READ_NATIVE_STACK}${SAMPLE_MAIN_THREAD}
 
 // Milliseconds on the process's monotonic clock, which every thread reads
 // alike and which stops while the computer sleeps. The main thread stamps
@@ -159,6 +171,9 @@ let tickWall = Date.now();
 let lastSleep = null;
 let stall = null;
 let capturing = null;
+// Whether a native sample is being taken or named: one at a time, so a run of
+// long stalls on a struggling computer never piles samplers on it.
+let sampling = false;
 // The whole computer's memory state, newest first read (./systemMemory.ts).
 let systemMemory = null;
 let systemReading = false;
@@ -379,6 +394,8 @@ function readScheduling() {
 // What the main thread's heartbeats said about the windows and its speed
 // just before a stall, and the speed in the heartbeat that ended it.
 function noteContext(line, target) {
+  if (target.nativeRequestedAt !== undefined) line.nativeRequestedAt = new Date(target.nativeRequestedAt).toISOString();
+  if (target.native) line.native = target.native;
   if (target.window) line.window = target.window;
   if (target.step) line.step = { ...target.step };
   if (target.ran && target.ran.length) {
@@ -489,6 +506,7 @@ function write(done) {
   if (done.capturedAt !== undefined) line.capturedAt = new Date(done.capturedAt).toISOString();
   if (uncertain) line.uncertain = uncertain;
   noteContext(line, done);
+  done.line = line;
   persist(line);
   parentPort.postMessage(line);
 }
@@ -524,6 +542,31 @@ function capture(target) {
     if (target.endedAt === undefined) persistStarted(target);
     else write(target);
   });
+}
+
+// Samples the main thread's native stack beside a stall still going on. Naming
+// it can outlast the stall, so a sample joins the line the stall has by then:
+// its start, which a process that dies stuck leaves behind, or its completion,
+// which the tally already counted and hears again as sampled.
+function sampleNative(target) {
+  if (process.platform !== "darwin" || sampling || target.nativeRequestedAt !== undefined) return;
+  if (target.frames && target.frames.length) return;
+  sampling = true;
+  target.nativeRequestedAt = Date.now();
+  const stillStalled = () => target.endedAt === undefined && heard() <= target.startedAt;
+  sampleMainThread(record.childEnv || {}, stillStalled, (native) => {
+    sampling = false;
+    if (!native) return;
+    target.native = native;
+    if (!target.line) {
+      persistStarted(target);
+      return;
+    }
+    target.line.native = native;
+    persist(target.line);
+    parentPort.postMessage({ sampled: target.line });
+  });
+  persistStarted(target);
 }
 
 // Ends a stall at the heartbeat that ended it, whose stamp is at.
@@ -637,7 +680,7 @@ function watch() {
     const silentMs = now - since;
     if (silentMs >= record.thresholdMs) begin(since);
     else next = Math.ceil(record.thresholdMs - silentMs);
-  }
+  } else if (stall && now - stall.startedAt >= nativeAfterMs) sampleNative(stall);
   dueAt = now + next;
   setTimeout(watch, next);
 }
@@ -681,6 +724,7 @@ function startWatchdog(wait: boolean): Worker | undefined {
       workerData: {
         lateMs: LATE_NAMES_MS,
         systemMs: SYSTEM_READING_MS,
+        nativeAfterMs: NATIVE_SAMPLE_AFTER_MS,
         armed: state,
       },
     });

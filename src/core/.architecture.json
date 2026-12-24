@@ -1614,6 +1614,11 @@
       "why": "reads the source identity and recognizes an alpha build"
     },
     {
+      "from": "freeze",
+      "to": "the system",
+      "why": "samples a stuck main thread's native stack with macOS's own tool, and reads the computer's memory and the process's priority"
+    },
+    {
       "from": "helper",
       "to": "shared",
       "why": "reads device and provider shapes"
