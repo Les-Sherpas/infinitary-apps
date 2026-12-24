@@ -23,7 +23,11 @@ import InfinitaryKit
         let meter = meter
         // Headphones coming or going stop the engine; the keeper starts it again at the new route's rate.
         // Headphones coming or going also move the voice, which the keeper keeps off the earpiece.
-        do { try await keeper.open(make: { try CallEngine(hear: { feed.yield($0) }, meter: meter) }, lost: lost, played: played) }
+        do {
+            try await keeper.open(make: { [keeper] in
+                try CallEngine(hear: { feed.yield($0) }, meter: meter, later: { [weak keeper] work in keeper?.use { _ in work() } })
+            }, lost: lost, played: played)
+        }
         catch { feed.finish(); throw error }
         heard = Task { for await piece in pieces { if Task.isCancelled { return }; hear(piece) } }
         let centre = NotificationCenter.default
@@ -71,13 +75,14 @@ private final class CallMeter: @unchecked Sendable {
 
 /// The audio engine behind `PhoneCallSound`, which its keeper calls on one queue off the main thread, in the order asked.
 private final class CallEngine: PhoneCallSoundEngine {
-    private let engine = AVAudioEngine(), player = AVAudioPlayerNode()
+    private let engine = AVAudioEngine(), voice: PhoneCallVoice
     private let hear: @Sendable ([Float]) -> Void
     private let meter: CallMeter
 
     /// Opens the phone's sound for a call. Turning voice processing on makes iOS post a change of the engine, so it is
-    /// turned on here, once, and never when the engine listens again.
-    init(hear: @escaping @Sendable ([Float]) -> Void, meter: CallMeter) throws {
+    /// turned on here, once, and never when the engine listens again. `later` runs what it is given on the keeper's queue.
+    init(hear: @escaping @Sendable ([Float]) -> Void, meter: CallMeter,
+         later: @escaping @Sendable (@escaping @Sendable () -> Void) -> Void) throws {
         self.hear = hear; self.meter = meter
         let session = AVAudioSession.sharedInstance()
         do {
@@ -90,9 +95,8 @@ private final class CallEngine: PhoneCallSoundEngine {
             try? session.setActive(false, options: .notifyOthersOnDeactivation)
             throw error
         }
-        engine.attach(player)
-        engine.connect(player, to: engine.mainMixerNode, format: Self.voice)
-        player.installTap(onBus: 0, bufferSize: 1024, format: Self.voice) { buffer, _ in
+        voice = PhoneCallVoice(on: engine, format: Self.speech, later: later)
+        voice.player.installTap(onBus: 0, bufferSize: 1024, format: Self.speech) { buffer, _ in
             guard let samples = buffer.floatChannelData?[0] else { return }
             meter.level = PhoneSpeechGate.loudness(UnsafeBufferPointer(start: samples, count: Int(buffer.frameLength)))
         }
@@ -114,34 +118,32 @@ private final class CallEngine: PhoneCallSoundEngine {
         }
         engine.prepare()
         try engine.start()
-        player.play()
+        voice.begin()
     }
 
     func halt() {
         engine.inputNode.removeTap(onBus: 0)
-        player.removeTap(onBus: 0)
-        player.stop(); engine.stop()
+        voice.player.removeTap(onBus: 0)
+        engine.stop(); voice.cut()
         meter.level = 0
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 
     func play(_ pcm: Data) {
         guard let piece = Self.floats(pcm) else { return }
-        player.scheduleBuffer(piece)
+        voice.say(piece)
     }
 
-    /// A player started on a stopped engine throws, and the engine is stopped from the moment iOS stops it until the keeper
-    /// starts it again.
-    func cut() { player.stop(); if engine.isRunning { player.play() } }
+    func cut() { voice.cut() }
 
     /// A tenth of a second of silence. `.dataPlayedBack` calls back once the output has played it, its latency counted.
     func sound(playedOut: @escaping @Sendable () -> Void) {
         let frames = AVAudioFrameCount(PhoneContract.callAudioOutRate / 10)
-        guard let silence = AVAudioPCMBuffer(pcmFormat: Self.voice, frameCapacity: frames),
+        guard let silence = AVAudioPCMBuffer(pcmFormat: Self.speech, frameCapacity: frames),
               let samples = silence.floatChannelData?[0] else { return }
         silence.frameLength = frames
         samples.update(repeating: 0, count: Int(frames))
-        player.scheduleBuffer(silence, completionCallbackType: .dataPlayedBack) { _ in playedOut() }
+        voice.player.scheduleBuffer(silence, completionCallbackType: .dataPlayedBack) { _ in playedOut() }
     }
 
     var output: PhoneCallOutput {
@@ -155,11 +157,11 @@ private final class CallEngine: PhoneCallSoundEngine {
         }
     }
 
-    /// `.defaultToSpeaker` alone may leave a call's first reply on the earpiece under voice processing: on one traced
-    /// iPhone call (INF-16277) only the second reply reached the microphone loudly. So the keeper asks for it itself.
+    /// `.defaultToSpeaker` alone may leave a call on the earpiece under voice processing, so the keeper asks for the
+    /// loudspeaker itself.
     func toLoudspeaker() throws { try AVAudioSession.sharedInstance().overrideOutputAudioPort(.speaker) }
 
-    private static let voice = AVAudioFormat(standardFormatWithSampleRate: Double(PhoneContract.callAudioOutRate), channels: 1)!
+    private static let speech = AVAudioFormat(standardFormatWithSampleRate: Double(PhoneContract.callAudioOutRate), channels: 1)!
     private static let microphone = AVAudioFormat(standardFormatWithSampleRate: Double(PhoneContract.callAudioInRate), channels: 1)!
 
     /// The first channel at 16 kHz: with voice processing on, some phones give the microphone more channels than one.
@@ -183,7 +185,7 @@ private final class CallEngine: PhoneCallSoundEngine {
     /// 16-bit little-endian speech as a buffer the player takes.
     private static func floats(_ pcm: Data) -> AVAudioPCMBuffer? {
         let count = pcm.count / 2
-        guard count > 0, let buffer = AVAudioPCMBuffer(pcmFormat: voice, frameCapacity: AVAudioFrameCount(count)),
+        guard count > 0, let buffer = AVAudioPCMBuffer(pcmFormat: speech, frameCapacity: AVAudioFrameCount(count)),
               let samples = buffer.floatChannelData?[0] else { return nil }
         buffer.frameLength = AVAudioFrameCount(count)
         pcm.withUnsafeBytes { bytes in
