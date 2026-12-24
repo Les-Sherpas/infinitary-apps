@@ -11,8 +11,10 @@ import {
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { deferred } from "../../../tests/helpers/deferred";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { statementsDuring } from "../../../tests/helpers/statementRuns";
 import type { WorkDeviceContact, WorkDeviceVersion } from "../connection/connection";
 import { openDatabase } from "../storage/db";
+import { KeptTaskRecords } from "../storage/keptTaskRecords";
 import { keptLoadRunOf } from "../tasks/keptLoadRuns";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
@@ -596,7 +598,14 @@ describe("a computer's line ranked by the home's priorities", () => {
     seeded("urgent-closed-here", "mini", 0);
     tasks.close("urgent-closed-here", { status: "dropped", reason: "cancelled", actor: "host" });
     seeded("urgent-elsewhere", "studio", 0);
-    expect(placedPriorities(tasks.listLive(), "mini")).toEqual({ "urgent-here": 0, "low-here": 3 });
+    expect(placedPriorities(tasks, "mini")).toEqual({ "urgent-here": 0, "low-here": 3 });
+    // INF-17248: every task change asks this, so it reads no other computer's task, also after
+    // another connection's commit dropped every kept record.
+    KeptTaskRecords.of(db).forgetAll();
+    const { runs } = statementsDuring(db, () => placedPriorities(tasks, "mini"));
+    const read = JSON.stringify(runs.map((run) => run.rows));
+    expect(read).toContain("urgent-here");
+    expect(read).not.toContain("urgent-elsewhere");
   });
 
   it("follows a priority written to the task record: waiting runs reorder, a running run keeps running", async () => {
