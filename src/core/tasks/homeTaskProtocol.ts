@@ -19,7 +19,7 @@ import type { startHomeCrewRecords } from "./homeCrewRecords";
 import { TaskProtocol } from "./taskProtocol";
 import type { TaskProtocolOptions } from "./taskProtocolOptions";
 import type { TaskService } from "./taskService";
-import { taskTimeFrom } from "./taskTimeRead";
+import { TIME_EVENT_KINDS, taskTimeFrom } from "./taskTimeRead";
 
 /**
  * What the task protocol reads from work built after it: each is filled in
@@ -92,7 +92,7 @@ export function startHomeTaskProtocol({
   // close keeps its totals (docs/task-record.md, "A finished task's time, kept").
   const timeOf = (
     record: TaskRecord,
-    events: readonly TaskEvent[] = tasks.timeline(record.id),
+    events: readonly TaskEvent[] = tasks.eventsOfKinds(record.id, TIME_EVENT_KINDS),
     observations: readonly CardObservation[] = cardStore.observationsForTask(record.id),
   ) =>
     taskTimeFrom({
@@ -105,8 +105,12 @@ export function startHomeTaskProtocol({
       runningTurnFrom: late.turnStartedAt?.(record) ?? null,
       now: Date.now(),
     });
-  // Each close keeps the totals of the same read, once, in its own commit.
-  tasks.keepTimeAtClose((record) => timeOf(record));
+  // Each close keeps the totals of the same read, once, in its own commit;
+  // its crewmate's sessions, the long part of it, can be read ahead.
+  tasks.keepTimeAtClose(
+    (record) => timeOf(record),
+    (record) => crewTurns.readAhead(record),
+  );
   const taskProtocol = new TaskProtocol({
     tasks,
     timeline: {

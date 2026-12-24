@@ -467,6 +467,7 @@ export class SettleService {
     // Something else on the task is still open (INF-2525): the merge went
     // through and the task stays, for its crewmate to judge what is next.
     const merged = record.delivery?.prNumber;
+    if (after !== "continue") await this.closing.readAhead(taskId);
     const stillOpen = await this.stillOpen(record, merged, after);
     if (stillOpen) {
       const head = result.receipt?.head ?? record.delivery?.headSha;
@@ -558,6 +559,8 @@ export class SettleService {
       });
       // Another of its pull requests still open keeps the task open (INF-2525).
       const other = await this.otherOpenChange(current, pull.number);
+      if (other === undefined && this.closeDeclaredBy(current, pull))
+        await this.closing.readAhead(taskId);
       const closes = this.closeDeclaredBy(current, pull);
       if (other !== undefined || !closes || this.closeWaits(current, "merge-pr")) {
         // The app's own merge of this version already woke the crewmate
@@ -642,6 +645,7 @@ export class SettleService {
     if (!head || head !== offered?.headSha || this.locks.holder(taskId)) return false;
     const lease = this.locks.claim(taskId, "land");
     try {
+      await this.closing.readAhead(taskId);
       const current = this.host.tasks.get(taskId);
       if (
         !current ||
@@ -955,6 +959,7 @@ export class SettleService {
     after: "close" | "continue",
     actor: MergeActor,
   ): Promise<SettleOutcome & { continued?: boolean }> {
+    if (after === "close") await this.closing.readAhead(taskId);
     const record = this.host.tasks.get(taskId);
     const stillOpen =
       after === "close" && record

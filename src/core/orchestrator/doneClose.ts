@@ -245,7 +245,10 @@ export class DoneClose {
 
     const lease = this.locks.claim(record.id, "a close as done");
     try {
-      const read = await this.readFacts(record, named, carrier, why, evidence);
+      const [read] = await Promise.all([
+        this.readFacts(record, named, carrier, why, evidence),
+        this.closing.readAhead(record.id),
+      ]);
       if (!words) {
         // The reads yield: a turn may have started, a card gone up or a
         // wait begun meanwhile, so the holds are read again.

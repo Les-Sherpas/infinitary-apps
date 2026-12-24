@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "short-turn-ends-and-closes",
+      "kind": "improvement",
+      "area": "tasks",
+      "title": "Smoother typing and scrolling as crewmates finish",
+      "body": "On a long record, the app could stop responding for a moment each time a crewmate finished a turn or a task closed. It now reads a closing task's conversation a little at a time and saves a finished turn in one go, so those moments are much shorter.",
+      "noPicture": "This changes how long the app pauses, not how any screen looks.",
+      "noDocsSite": "The docs site does not describe how a finished turn or a closed task is saved, so no page needs to change.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -1,0 +1,70 @@
+import { describe, expect, it, vi } from "vitest";
+import { finish, retries, states } from "../../../tests/helpers/firstmateDeliveryHarness";
+import { fakeClockEachTest, setup, tick, toolsOf } from "../../../tests/helpers/firstmateHarness";
+
+// This file chains real git and is not about the utility-QoS clamp, so what
+// the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
+vi.mock("../utilityQos", async (importOriginal) =>
+  (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
+);
+
+fakeClockEachTest();
+
+/**
+ * The first mate's answer check after a change (INF-17250): how each of the
+ * captain's messages stands is read soon after a task's close, not inside
+ * it, so the close does not hold the main thread for every open message too.
+ */
+describe("the answer check after a task's close", () => {
+  const TITLE = "Build personal panels in isolation";
+
+  /** A message whose work runs on, its first mate's turn over. */
+  async function atWork() {
+    const f = setup({ silent: true });
+    await f.agent.converse("build the personal panels in isolation");
+    await toolsOf(f.specs).get("spawn_crewmate")?.execute("spawn", {
+      title: TITLE,
+      goal: "Build the panels in isolation",
+      user_words: "build the personal panels in isolation",
+    });
+    await vi.waitFor(() => expect(f.crewSpecs).toHaveLength(1));
+    await finish(f, "Started the panels.");
+    expect(states(f)).toEqual(["covered"]);
+    const task = f.tasks.list().find((row) => row.title === TITLE);
+    if (!task) throw new Error("no task for the message");
+    const close = async () => {
+      await f.supervisor.settling.settle.settleTask(task.id, "discard");
+      expect(f.tasks.get(task.id)?.status).toBe("dropped");
+    };
+    return { f, close };
+  }
+
+  it("leaves the messages as they stand while the close runs, and reads them soon after", async () => {
+    const { f, close } = await atWork();
+    await close();
+    expect(states(f)).toEqual(["covered"]);
+    await vi.waitFor(() => expect(states(f)).toEqual(["retrying"]));
+    await vi.waitFor(() => expect(retries(f)).toHaveLength(1));
+  });
+
+  it("leaves them to the running turn's own end", async () => {
+    const { f, close } = await atWork();
+    await f.agent.converse("and what is two plus two?");
+    await close();
+    await tick();
+    await tick();
+    await tick();
+    expect(states(f)[0]).toBe("covered");
+    await finish(f);
+    expect(states(f)[0]).toBe("retrying");
+  });
+
+  it("reads nothing once the app is quitting", async () => {
+    const { f, close } = await atWork();
+    await close();
+    await f.agent.dispose();
+    await tick();
+    await tick();
+    expect(states(f)).toEqual(["covered"]);
+  });
+});
