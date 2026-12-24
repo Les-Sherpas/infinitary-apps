@@ -875,5 +875,6 @@
   "cardUseSavedResets": "Usar restablecimientos guardados por sí solo",
   "cardWhyOnlyYou": "Por qué solo tú: {reason}",
   "cardWordingAfter": "Redacción propuesta",
-  "cardWordingBefore": "Redacción actual"
+  "cardWordingBefore": "Redacción actual",
+  "cardWorkingCueLabel": "Tripulante trabajando, mostrar sus notas"
 }

@@ -1524,6 +1524,7 @@
     <string name="cardWhyOnlyYou">Warum nur du: %1$s</string>
     <string name="cardWordingAfter">Vorgeschlagene Formulierung</string>
     <string name="cardWordingBefore">Aktuelle Formulierung</string>
+    <string name="cardWorkingCueLabel">Crewmitglied arbeitet, seine Unterhaltung anzeigen</string>
     <string name="closeYourFirstMate">Dein erster Offizier: „%1$s“</string>
     <string name="closedDropped">%1$s aufgegeben</string>
     <string name="closedFinished">%1$s abgeschlossen</string>

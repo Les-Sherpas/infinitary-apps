@@ -1524,6 +1524,7 @@
     <string name="cardWhyOnlyYou">Why only you: %1$s</string>
     <string name="cardWordingAfter">Proposed wording</string>
     <string name="cardWordingBefore">Current wording</string>
+    <string name="cardWorkingCueLabel">Crewmate working, show its conversation</string>
     <string name="closeYourFirstMate">Your first mate: “%1$s”</string>
     <string name="closedDropped">%1$s dropped</string>
     <string name="closedFinished">%1$s finished</string>

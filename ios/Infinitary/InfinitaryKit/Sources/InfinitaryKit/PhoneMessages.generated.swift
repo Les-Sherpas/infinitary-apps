@@ -1298,6 +1298,7 @@ public enum PhoneMessages {
     public static func `cardWhyOnlyYou`(`reason`: String) -> String { PhoneWords.format("cardWhyOnlyYou", [`reason`]) }
     public static func `cardWordingAfter`() -> String { PhoneWords.format("cardWordingAfter", []) }
     public static func `cardWordingBefore`() -> String { PhoneWords.format("cardWordingBefore", []) }
+    public static func `cardWorkingCueLabel`() -> String { PhoneWords.format("cardWorkingCueLabel", []) }
     public static func `closeYourFirstMate`(`sentence`: String) -> String { PhoneWords.format("closeYourFirstMate", [`sentence`]) }
     public static func `closedDropped`(`key`: String) -> String { PhoneWords.format("closedDropped", [`key`]) }
     public static func `closedFinished`(`key`: String) -> String { PhoneWords.format("closedFinished", [`key`]) }
@@ -10164,6 +10165,7 @@ extension PhoneWords {
         "cardWhyOnlyYou": ["reason"],
         "cardWordingAfter": [],
         "cardWordingBefore": [],
+        "cardWorkingCueLabel": [],
         "closeYourFirstMate": ["sentence"],
         "closedDropped": ["key"],
         "closedFinished": ["key"],

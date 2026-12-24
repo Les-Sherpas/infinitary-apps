@@ -785,5 +785,6 @@
   "cardUseSavedResets": "저장된 재설정 자동 사용",
   "cardWhyOnlyYou": "선장님만 할 수 있는 이유: {reason}",
   "cardWordingAfter": "제안하는 문구",
-  "cardWordingBefore": "현재 문구"
+  "cardWordingBefore": "현재 문구",
+  "cardWorkingCueLabel": "선원 작업 중, 선원의 대화 보기"
 }

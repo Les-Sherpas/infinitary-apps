@@ -1217,6 +1217,7 @@
 "cardWhyOnlyYou" = "Por qué solo tú: %1$@";
 "cardWordingAfter" = "Redacción propuesta";
 "cardWordingBefore" = "Redacción actual";
+"cardWorkingCueLabel" = "Tripulante trabajando, mostrar sus notas";
 "closeYourFirstMate" = "Tu primer oficial: «%1$@»";
 "closedDropped" = "%1$@ abandonada";
 "closedFinished" = "%1$@ terminada";

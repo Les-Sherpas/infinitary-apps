@@ -1600,6 +1600,7 @@
     <string name="cardWhyOnlyYou">Por que só você: %1$s</string>
     <string name="cardWordingAfter">Redação proposta</string>
     <string name="cardWordingBefore">Redação atual</string>
+    <string name="cardWorkingCueLabel">Tripulante trabalhando, mostrar a conversa dele</string>
     <string name="closeYourFirstMate">Seu imediato: “%1$s”</string>
     <string name="closedDropped">%1$s abandonada</string>
     <string name="closedFinished">%1$s concluída</string>

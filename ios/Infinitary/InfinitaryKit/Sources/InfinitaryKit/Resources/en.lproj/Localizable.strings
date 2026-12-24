@@ -1217,6 +1217,7 @@
 "cardWhyOnlyYou" = "Why only you: %1$@";
 "cardWordingAfter" = "Proposed wording";
 "cardWordingBefore" = "Current wording";
+"cardWorkingCueLabel" = "Crewmate working, show its conversation";
 "closeYourFirstMate" = "Your first mate: “%1$@”";
 "closedDropped" = "%1$@ dropped";
 "closedFinished" = "%1$@ finished";

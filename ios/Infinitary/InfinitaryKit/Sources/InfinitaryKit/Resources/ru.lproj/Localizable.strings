@@ -1217,6 +1217,7 @@
 "cardWhyOnlyYou" = "Почему только вы: %1$@";
 "cardWordingAfter" = "Предлагаемая формулировка";
 "cardWordingBefore" = "Текущая формулировка";
+"cardWorkingCueLabel" = "Член экипажа работает, показать его разговор";
 "closeYourFirstMate" = "Ваш старпом: «%1$@»";
 "closedDropped" = "Задача %1$@ снята";
 "closedFinished" = "Задача %1$@ завершена";

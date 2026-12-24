@@ -1217,6 +1217,7 @@
 "cardWhyOnlyYou" = "Warum nur du: %1$@";
 "cardWordingAfter" = "Vorgeschlagene Formulierung";
 "cardWordingBefore" = "Aktuelle Formulierung";
+"cardWorkingCueLabel" = "Crewmitglied arbeitet, seine Unterhaltung anzeigen";
 "closeYourFirstMate" = "Dein erster Offizier: „%1$@“";
 "closedDropped" = "%1$@ aufgegeben";
 "closedFinished" = "%1$@ abgeschlossen";
