@@ -276,6 +276,8 @@ describe("a computer coming back with many tasks", () => {
     expect(events.tasks("prompt")).toEqual([]);
     world.contact("in-reach");
     await opens.land(TASKS.length);
+    // The next read of the connection, with most of the answers still to be taken.
+    await new Promise((resolve) => setImmediate(resolve));
     const taken = Promise.all(
       TASKS.map(async (task) => {
         await placed.answer(THERE, "inf:work:events", {
