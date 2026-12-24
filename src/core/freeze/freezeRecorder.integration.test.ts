@@ -129,8 +129,20 @@ function watchHeartbeatStamps(): unknown[] {
   return stamps;
 }
 
-/** Keeps back all the main thread posts until the answer is called, as a watchdog that starts only then hears it. */
-function keepFromWatchdog(): () => void {
+/** The two stamps a heartbeat posted late carries, its own and that of the one before it. */
+function lateHeartbeat(value: unknown): { at: bigint; before: bigint } | undefined {
+  if (!value || typeof value !== "object" || !("at" in value) || !("before" in value)) return;
+  const { at, before } = value as { at: unknown; before: { at?: unknown } };
+  if (typeof at === "bigint" && typeof before.at === "bigint") return { at, before: before.at };
+}
+
+/**
+ * Keeps back all the main thread posts until `hear`, as a watchdog that starts
+ * only then hears it. `gaps` are the kept heartbeats' gaps past the line, in
+ * milliseconds, and the watchdog records one line for each, in their order.
+ */
+function keepFromWatchdog(): { gaps: number[]; hear: () => void } {
+  const gaps: number[] = [];
   const kept: (() => void)[] = [];
   const post = Worker.prototype.postMessage;
   const keeping = vi.spyOn(Worker.prototype, "postMessage").mockImplementation(function (
@@ -138,31 +150,32 @@ function keepFromWatchdog(): () => void {
     value: unknown,
     transferList?: Parameters<Worker["postMessage"]>[1],
   ) {
+    const late = lateHeartbeat(value);
+    const gap = late ? Number(late.at - late.before) / 1_000_000 : 0;
+    if (gap >= FREEZE_THRESHOLD_MS) gaps.push(gap);
     kept.push(() => post.call(this, value, transferList));
   });
-  return () => {
+  const hear = () => {
     keeping.mockRestore();
     for (const send of kept) send();
   };
+  return { gaps, hear };
 }
 
 /** Each heartbeat posted with the stamp of the one before it: the late ones. */
 function watchLateHeartbeats(): { at: bigint; before: bigint }[] {
-  const late: { at: bigint; before: bigint }[] = [];
+  const posted: { at: bigint; before: bigint }[] = [];
   const post = Worker.prototype.postMessage;
   vi.spyOn(Worker.prototype, "postMessage").mockImplementation(function (
     this: Worker,
     value: unknown,
     transferList?: Parameters<Worker["postMessage"]>[1],
   ) {
-    if (value && typeof value === "object" && "at" in value && "before" in value) {
-      const { at, before } = value as { at: unknown; before: { at?: unknown } };
-      if (typeof at === "bigint" && typeof before.at === "bigint")
-        late.push({ at, before: before.at });
-    }
+    const late = lateHeartbeat(value);
+    if (late) posted.push(late);
     post.call(this, value, transferList);
   });
-  return late;
+  return posted;
 }
 
 /**
@@ -972,18 +985,25 @@ describe("the freeze recorder", () => {
     }
   });
 
-  // INF-7493: a gap that falls while the watchdog cannot look, here because its
-  // thread is still starting, is recorded once its ending heartbeat arrives, at
-  // its real length and with no names. The watchdog first looks a line's length
-  // after it has started, and the hold outlasts the line by only 5 ms.
+  // INF-7493: a gap that falls while the watchdog cannot look, here because it
+  // hears of the recorder only once the gap is over, is recorded from its
+  // ending heartbeat, at its real length and with no names.
   it("records a gap the watchdog could not see while it lasted", async () => {
-    const stamps = watchHeartbeatStamps();
+    const beats = watchBeats();
     const recordPath = join(scratchDir("infinitary-freeze-unseen-"), "freezes.jsonl");
-    const seen = await recordStall(recordPath, () => walkEveryRow(FREEZE_THRESHOLD_MS + 5), {
-      arm: false,
+    const { gaps, hear } = keepFromWatchdog();
+    const lines = startRecording(recordPath);
+    walkEveryRow(FREEZE_THRESHOLD_MS + 5);
+    await beats.next();
+    const [gap] = gaps;
+    hear();
+    const seen = await vi.waitFor(() => {
+      const [line] = lines;
+      assert(line, "Expected the gap's line");
+      return line;
     });
 
-    const gap = firstHeartbeatGapMs(stamps);
+    assert(gap !== undefined, "Expected the hold's gap among the kept heartbeats");
     expect(Math.abs(seen.wallMs - gap)).toBeLessThanOrEqual(2);
     expect(seen.frames).toEqual([]);
     expect(seen).not.toHaveProperty("captureRequestedAt");
@@ -1088,15 +1108,17 @@ describe("the freeze recorder", () => {
   it("counts only the processor time after the heartbeat before a gap the watchdog could not see", async () => {
     const beats = watchBeats();
     const recordPath = join(scratchDir("infinitary-freeze-unseen-cpu-"), "freezes.jsonl");
-    const hear = keepFromWatchdog();
+    const { gaps, hear } = keepFromWatchdog();
     const lines = startRecording(recordPath);
     walkEveryRow(FREEZE_THRESHOLD_MS - 20);
     await beats.next();
     walkEveryRow(FREEZE_THRESHOLD_MS + 5);
     await beats.next();
+    // A busy computer can stretch the first hold past the line too, so the second's is the last.
+    const last = gaps.length - 1;
     hear();
     const seen = await vi.waitFor(() => {
-      const [line] = lines;
+      const line = lines[last];
       assert(line, "Expected the gap's line");
       return line;
     });
