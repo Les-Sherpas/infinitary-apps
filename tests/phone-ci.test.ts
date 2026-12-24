@@ -1334,14 +1334,37 @@ describe("a phone request's priority", () => {
     expect(placed({ priority }, false)).toBe(phone);
     expect(placed({ priority }, true)).toBe(small);
   });
-  it("keeps the ordinary queues for a request with no priority, and for every priority no queue is named for", () => {
-    expect(placed({}, false)).toBe("mini-mac-phone");
-    expect(placed({}, true)).toBe("mini-mac-phone-small");
-    const { phone, phone_small } = queues;
-    for (const priority of ["urgent", "high", "low"]) {
-      expect(placed({ priority }, false, { phone, phone_small })).toBe("mini-mac-phone");
-      expect(placed({ priority }, true, { phone, phone_small })).toBe("mini-mac-phone-small");
+  // Every set of named queues that holds the required phone queue, with every request and the release's call.
+  it("never sends a job to another priority's queue, and falls back to the ordinary one, whichever queues are named", () => {
+    const optional = Object.entries(queues).filter(([kind]) => kind !== "phone");
+    let cases = 0;
+    for (let set = 0; set < 2 ** optional.length; set++) {
+      const named: Record<string, string> = {
+        phone: queues.phone,
+        ...Object.fromEntries(optional.filter((_, at) => set & (2 ** at))),
+      };
+      for (const small of [true, false])
+        for (const inputs of [
+          {},
+          ...["urgent", "high", "normal", "low"].map((priority) => ({ priority })),
+          { release: true },
+        ] as { priority?: string; release?: boolean }[]) {
+          const own = inputs.priority && inputs.priority !== "normal" ? inputs.priority : undefined;
+          const order = [
+            ...(inputs.release ? ["mini-mac-release-phone"] : []),
+            ...(small && own ? [`mini-mac-phone-small-${own}`] : []),
+            ...(small ? ["mini-mac-phone-small"] : []),
+            ...(own ? [`mini-mac-phone-${own}`] : []),
+            "mini-mac-phone",
+          ];
+          const served = Object.values(named);
+          expect(placed(inputs, small, named), JSON.stringify({ inputs, small, named })).toBe(
+            order.find((label) => served.includes(label)),
+          );
+          cases++;
+        }
     }
+    expect(cases).toBe(3072);
   });
   it("offers a request the four priorities, normal unless it names one, and a call none", () => {
     expect(workflow.on.workflow_dispatch.inputs.priority).toMatchObject({
