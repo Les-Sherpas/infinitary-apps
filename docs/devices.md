@@ -1332,7 +1332,10 @@ The record still has one writer, the first mate on its home, and nothing here ho
 Each named computer first takes one full copy, then every change right after the home saves it, in one numbered stream that every copy follows at its own pace.
 The home starts a new stream each time it starts, and a copy on another stream takes a full copy.
 A change of a database the home writes in WAL mode, the record's database and knowledge, is the pages its commit wrote, read from the database's log as plain bytes (`readWal`, `src/core/standby/wal.ts`).
-While any computer is named the home folds the log back itself, right after reading it to its end in the same turn, once as many pages gathered as SQLite's own threshold; SQLite would otherwise fold it and begin it again at any write, and pages not yet read would be lost.
+While any computer is named the home decides when the log is folded back (`StandbyLogs`, `src/core/standby/logs.ts`): only as far as it was read, once as many pages gathered as SQLite's own threshold; SQLite would otherwise fold it and begin it again at any write, and pages not yet read would be lost.
+The database thread folds it, as it folds the record's log when no computer is named (`docs/architecture.md`, "The record's log").
+A read of the database, begun in the turn that read the log to its end and held open until the fold ends, keeps the pages written meanwhile: SQLite folds nothing past an open read's end and begins no log again under one.
+A fold the thread failed runs on the main thread instead, right after the next read of the log in the same turn.
 A log that began again unread anyway starts a new stream.
 So does a change the home cannot keep on its disk, or a turn that could not read the record's changes: every copy then takes a full copy rather than miss one.
 Any other file of the record is a change when the watch on the record's folders names it, or when the look over the whole record, a minute after the last one ended, finds it changed: a file that only grew sends what it added, any other its whole content, and another database its own consistent copy, taken with SQLite's backup.

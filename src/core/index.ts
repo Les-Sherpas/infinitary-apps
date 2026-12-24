@@ -29,6 +29,7 @@ import { createServices } from "./services";
 import { SIGN_IN_RETURN, SIGN_IN_RETURN_WORDS, SignInReturns } from "./signInReturns";
 import { type Standbys, standbyCopies } from "./standby/wiring";
 import { giveCacheBackAtRest } from "./storage/cacheAtRest";
+import { foldLogOffThread } from "./storage/logFold";
 import { schedulePendingQueryIndexes } from "./storage/queryIndexes";
 import { recordStartAtLogin } from "./storage/startAtLoginRecord";
 import { homeViewWindows } from "./viewWindows";
@@ -348,6 +349,10 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
         if (!savedWork.signal.aborted) console.warn("[workspace] saved work was not read:", caught);
       })
       .finally(letCleanupsRun);
+  const stopLogFold = foldLogOffThread(services.recordDatabase, {
+    repeat: restClock.every,
+    log: (line) => console.warn(line),
+  });
   // Build any new or changed optional query indexes after the core starts
   // running so first starts after updates never stall database open (INF-9443, INF-9464).
   const cancelDeferredIndexes = paused
@@ -379,6 +384,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       services.runNote.end();
       cancelDeferredIndexes();
       stopCacheRest();
+      const logFolded = stopLogFold();
       savedWork.abort();
       letCleanupsRun();
       // The health log dates the quit and the sign-in on file first, so a
@@ -440,6 +446,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
         records,
         catalog,
         usageSent,
+        logFolded,
         freezeStopped,
       ]).then(() => services.stopGitRoute());
     },
