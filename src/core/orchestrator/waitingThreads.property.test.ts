@@ -287,7 +287,7 @@ function play(seed: number, keeps: boolean) {
       const open = [...up.values()].filter((card) => cards.includes(card.id));
       if (open.length === 0) return;
       const card = pickFrom(next, open);
-      show({ ...card, answering: chance(0.5) });
+      show({ ...card, answering: chance(0.5) || undefined });
     }),
     ...Array.from({ length: 3 }, () => () => {
       const open = [...up.values()].filter((card) => cards.includes(card.id));
