@@ -1,9 +1,9 @@
 import { decode } from "@toon-format/toon";
 import { describe, expect, it } from "vitest";
+import { freshDatabase } from "../../../tests/helpers/database";
 import { SHELL_WHOLE_MAX_CHARACTERS } from "../axi/appToolAnswers";
 import { renderAppToolReply } from "../axi/appToolCommands";
 import { TASK_AXI_COMMAND } from "../axi/appToolRegistry";
-import { openInMemoryDatabase } from "../storage/db";
 import { UsageStore } from "../storage/usageStore";
 import { seedTask } from "../tasks/seedTask";
 import { queryTasksAsync } from "../tasks/taskQuery";
@@ -71,7 +71,7 @@ function newestFirst(shown: string[], updated: Map<string, number>, keyOf: Map<s
 }
 
 function world() {
-  const db = openInMemoryDatabase();
+  const db = freshDatabase();
   let clock = SINCE;
   const tasks = new TaskService({ db, strict: true, now: () => clock });
   tasks.projects.ensureForRepo({ id: "infinitary", name: "Infinitary" }, "INF");

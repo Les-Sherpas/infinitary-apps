@@ -1,6 +1,6 @@
 import type { WorkShape } from "@shared/routingPolicy";
 import { describe, expect, it } from "vitest";
-import { openInMemoryDatabase } from "../storage/db";
+import { freshDatabase } from "../../../tests/helpers/database";
 import { FIRSTMATE_USAGE_TASK_ID, UsageStore } from "../storage/usageStore";
 import { seedTask } from "./seedTask";
 import { queryTasksAsync, type TaskQueryResult } from "./taskQuery";
@@ -91,7 +91,7 @@ const tokensOf = (row: WindowTokens): WindowTokens => ({
 });
 
 function world() {
-  const db = openInMemoryDatabase();
+  const db = freshDatabase();
   let clock = SINCE + HOUR;
   const tasks = new TaskService({ db, strict: true, now: () => clock });
   tasks.projects.ensureForRepo({ id: "infinitary", name: "Infinitary" }, "INF");

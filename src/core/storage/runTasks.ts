@@ -86,7 +86,8 @@ export function runTaskIds(
  * as `TaskCapture.automationRunKept` answers it for one: its first run note,
  * else, for a program's part, its program's. One statement seeks the run
  * notes and the parts' parent edges, so a review window's thousands of tasks
- * build no record (`windowUsage.ts`).
+ * build no record (`windowUsage.ts`). CROSS JOIN keeps the tasks asked for
+ * as the outer loop: left to choose, SQLite walks every run note there is.
  */
 export function firstRunsOf(
   db: AppDatabase,
@@ -102,7 +103,7 @@ export function firstRunsOf(
         AND ${noEarlierRunNote(order, "t.id")}
     )
     SELECT origin.id, ${RUN_RULE} AS ruleId, ${runField("name")} AS name
-    FROM origin JOIN task_events e ${order} ON e.task_id = origin.task
+    FROM origin CROSS JOIN task_events e ${order} ON e.task_id = origin.task
     WHERE ${RUN_EVENT} AND ${noEarlierRunNote(order, "e.task_id", "e")}`;
   const rows = prepared(db, sql).all(JSON.stringify(taskIds)) as {
     id: string;
