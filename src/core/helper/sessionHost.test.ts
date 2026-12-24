@@ -735,6 +735,36 @@ describe("a conversation held on a computer that runs work", () => {
     expect(asked()).toEqual(heard);
   });
 
+  // src/shared/contract-changes/persistent-reasoning.md: that computer asks its home for the task's
+  // Persistent before each request, and tells the home what each request sent.
+  it("asks the home whether a request goes at Persistent, and tells the home what it sent", async () => {
+    const at = await placed();
+    const until = Date.UTC(2026, 11, 24, 18);
+    at.home.answer("inf:work:persistent", { until });
+    at.home.answer("inf:work:persistent-note", { ok: true });
+    await at.order("inf:session:open", [
+      { orderId: `open:${TASK}:1`, task: TASK, spec: { ...at.spec, persistent: true } },
+    ]);
+    const persistent = at.opened[0]?.persistent;
+    const sol = { provider: "openai-codex", id: "gpt-6.1-sol" };
+    expect(await persistent?.ask(sol)).toEqual({ until });
+    persistent?.record(sol, { sent: "persistent", until });
+    await expect
+      .poll(() =>
+        at.home.effects
+          .filter(({ channel }) => channel.startsWith("inf:work:persistent"))
+          .map(({ channel, request: { model, selection } }) => ({ channel, model, selection })),
+      )
+      .toEqual([
+        { channel: "inf:work:persistent", model: sol, selection: undefined },
+        {
+          channel: "inf:work:persistent-note",
+          model: sol,
+          selection: { sent: "persistent", until },
+        },
+      ]);
+  });
+
   // docs/secrets.md, "On a computer that runs work": that computer binds the run, its home decides
   // the use and is asked once for its values, and the task's receipt there keeps the home's answer.
   it("asks the home to decide a Secrets use and for its values, and keeps how it ended for the task", async () => {
