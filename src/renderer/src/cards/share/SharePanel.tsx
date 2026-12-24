@@ -467,10 +467,12 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
             )}
             {allowance ? (
               <p data-share-allowance="" style={QUIET}>
-                {m.cardShareAllowance({
-                  inUse: formatNumber(allowance.inUse),
-                  links: formatNumber(allowance.links),
-                })}{" "}
+                {allowance.unlimited
+                  ? m.cardShareAllowanceUnlimited({ count: allowance.inUse })
+                  : m.cardShareAllowance({
+                      inUse: formatNumber(allowance.inUse),
+                      links: formatNumber(allowance.links),
+                    })}{" "}
                 {allowance.links < CARD_LINK_ALLOWANCE.links
                   ? allowance.grows
                     ? m.cardShareFirstWeekGrows({

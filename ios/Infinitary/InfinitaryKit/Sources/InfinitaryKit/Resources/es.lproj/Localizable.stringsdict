@@ -1245,6 +1245,24 @@
       <string>%1$@ tiene %2$ld restablecimientos guardados que puedes usar ahora para renovar su asignación.</string>
     </dict>
   </dict>
+  <key>cardShareAllowanceUnlimited</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld enlace gratuito en uso, sin límite.</string>
+      <key>many</key>
+      <string>%1$ld de enlaces gratuitos en uso, sin límite.</string>
+      <key>other</key>
+      <string>%1$ld enlaces gratuitos en uso, sin límite.</string>
+    </dict>
+  </dict>
   <key>cardShareDayCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

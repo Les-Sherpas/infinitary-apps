@@ -1301,6 +1301,9 @@
     </plurals>
     <string name="cardSavedResetsOpenPage">%1$s の使用量ページを開く</string>
     <string name="cardShareAllowance">無料リンク：%2$s件中%1$s件を使用中。</string>
+    <plurals name="cardShareAllowanceUnlimited">
+        <item quantity="other">無料リンク：%1$s件を使用中。件数に上限はありません。</item>
+    </plurals>
     <string name="cardShareChanged">共有した後にカードが変わりました。「リンクを更新」を押すと、このバージョンが送信されます。</string>
     <string name="cardShareClose">閉じる</string>
     <string name="cardShareClosed">リンクでの共有は現在受け付けていません</string>

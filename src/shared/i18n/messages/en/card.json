@@ -659,6 +659,11 @@
   },
   "cardSavedResetsOpenPage": "Open the usage page on {site}",
   "cardShareAllowance": "{inUse} of {links} free links in use.",
+  "cardShareAllowanceUnlimited": {
+    "plural": "count",
+    "one": "{count} free link in use, without a limit.",
+    "other": "{count} free links in use, without a limit."
+  },
   "cardShareChanged": "The card changed since you shared it, and Update link sends this version.",
   "cardShareClose": "Close",
   "cardShareClosed": "Sharing links is closed for now",

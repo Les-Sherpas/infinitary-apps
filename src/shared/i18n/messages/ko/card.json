@@ -621,6 +621,10 @@
   },
   "cardSavedResetsOpenPage": "{site}에서 사용량 페이지 열기",
   "cardShareAllowance": "무료 링크 {links}개 중 {inUse}개 사용 중이에요.",
+  "cardShareAllowanceUnlimited": {
+    "plural": "count",
+    "other": "무료 링크 {count}개 사용 중이에요. 개수 제한은 없어요."
+  },
   "cardShareChanged": "공유한 뒤 카드가 바뀌었어요. “링크 업데이트”를 누르면 이 버전을 보내요.",
   "cardShareClose": "닫기",
   "cardShareClosed": "지금은 링크 공유가 닫혀 있어요",

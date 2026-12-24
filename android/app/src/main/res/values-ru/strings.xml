@@ -1508,6 +1508,12 @@
     </plurals>
     <string name="cardSavedResetsOpenPage">Открыть страницу использования на %1$s</string>
     <string name="cardShareAllowance">Используется бесплатных ссылок: %1$s из %2$s.</string>
+    <plurals name="cardShareAllowanceUnlimited">
+        <item quantity="one">Используется %1$s бесплатная ссылка, без ограничений.</item>
+        <item quantity="few">Используются %1$s бесплатные ссылки, без ограничений.</item>
+        <item quantity="many">Используется %1$s бесплатных ссылок, без ограничений.</item>
+        <item quantity="other">Используется %1$s бесплатной ссылки, без ограничений.</item>
+    </plurals>
     <string name="cardShareChanged">Карточка изменилась с тех пор, как вы ею поделились, и «Обновить ссылку» отправит эту версию.</string>
     <string name="cardShareClose">Закрыть</string>
     <string name="cardShareClosed">Делиться ссылками пока нельзя</string>

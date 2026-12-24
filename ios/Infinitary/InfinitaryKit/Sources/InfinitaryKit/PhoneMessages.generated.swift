@@ -1165,6 +1165,7 @@ public enum PhoneMessages {
     public static func `cardSavedResetsNow`(`account`: String, `count`: Int) -> String { PhoneWords.format("cardSavedResetsNow", [`account`, `count`]) }
     public static func `cardSavedResetsOpenPage`(`site`: String) -> String { PhoneWords.format("cardSavedResetsOpenPage", [`site`]) }
     public static func `cardShareAllowance`(`inUse`: String, `links`: String) -> String { PhoneWords.format("cardShareAllowance", [`inUse`, `links`]) }
+    public static func `cardShareAllowanceUnlimited`(`count`: Int) -> String { PhoneWords.format("cardShareAllowanceUnlimited", [`count`]) }
     public static func `cardShareChanged`() -> String { PhoneWords.format("cardShareChanged", []) }
     public static func `cardShareClose`() -> String { PhoneWords.format("cardShareClose", []) }
     public static func `cardShareClosed`() -> String { PhoneWords.format("cardShareClosed", []) }
@@ -10601,6 +10602,7 @@ extension PhoneWords {
         "cardSavedResetsNow": ["account", "count"],
         "cardSavedResetsOpenPage": ["site"],
         "cardShareAllowance": ["inUse", "links"],
+        "cardShareAllowanceUnlimited": ["count"],
         "cardShareChanged": [],
         "cardShareClose": [],
         "cardShareClosed": [],
@@ -18944,6 +18946,7 @@ extension PhoneWords {
         "cardRunLead": "count",
         "cardRunWaiting": "count",
         "cardSavedResetsNow": "count",
+        "cardShareAllowanceUnlimited": "count",
         "cardShareDayCount": "count",
         "cardShareDayCountAfterFirstWeek": "count",
         "cardShareDayCountFrom": "count",

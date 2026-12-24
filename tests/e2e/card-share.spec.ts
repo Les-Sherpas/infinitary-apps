@@ -3,10 +3,17 @@ import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
+import { CardLinkStore } from "../../src/core/cardLinks/cardLinkStore";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import * as m from "../../src/shared/i18n/messages.generated";
-import { fromBase64url, shareKeys, unseal } from "../../src/shared/share/sealing";
+import {
+  base64url,
+  fromBase64url,
+  newShareKey,
+  shareKeys,
+  unseal,
+} from "../../src/shared/share/sealing";
 import { scratchDir } from "../helpers/scratchDirs";
 import { ShareStandIn } from "../share-page/standIn";
 import { bodyIn } from "./frames";
@@ -37,6 +44,7 @@ type Sent = { method: string; path: string };
 
 /** The share service's stand-in on a loopback port, with every request it heard and a switch for closed. */
 async function shareService(): Promise<{
+  standIn: ShareStandIn;
   address: string;
   sent: Sent[];
   close: () => Promise<void>;
@@ -56,6 +64,7 @@ async function shareService(): Promise<{
   });
   await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
   return {
+    standIn,
     address: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
     sent,
     closed,
@@ -132,6 +141,44 @@ function seedCards(userDataDir: string): void {
       ],
     });
     cards.resolve("card-ship", "one");
+  } finally {
+    db.close();
+  }
+}
+
+/** Links of earlier cards, open at the service and kept as the app keeps them; the first was made 20 days ago. */
+async function seedOpenLinks(userDataDir: string, address: string, count: number): Promise<void> {
+  const db = openDatabase(userDataDir);
+  try {
+    const links = new CardLinkStore(db);
+    const day = 86_400_000;
+    const at = Date.now();
+    links.keepFingerprint(base64url(newShareKey()));
+    links.firstLinkMade(at - 20 * day);
+    for (let index = 0; index < count; index++) {
+      const made = await fetch(`${address}/v1/links`, { method: "POST", body: "sealed" });
+      const { id, owner, expires } = (await made.json()) as {
+        id: string;
+        owner: string;
+        expires: number;
+      };
+      links.add({
+        id,
+        cardId: `earlier-${index}`,
+        owner,
+        linkKey: base64url(newShareKey()),
+        title: `Earlier card ${index + 1}`,
+        choices: { show: [], hide: [], leaveOut: [], days: 30 },
+        sharedDigest: "earlier",
+        createdAt: at - 3 * day,
+        updatedAt: at - 3 * day,
+        expiresAt: expires,
+        version: 1,
+        showDecision: false,
+        decided: null,
+        decidePending: false,
+      });
+    }
   } finally {
     db.close();
   }
@@ -387,6 +434,53 @@ test("Share opens the panel from the card's menu and the command, and Create lin
       await showCard(page, RAISED);
       await stageAtRest(page);
       await expect(shownEntry(page).locator("[data-card-share]")).toHaveCount(0);
+    });
+  } finally {
+    await close();
+    await service.close();
+  }
+});
+
+// INF-17263, the captain's ask "can we grandfather my own first mate instance in, to have unlimited card shares?".
+test("Create link goes past ten open links once the service says it counts none", async () => {
+  test.setTimeout(3 * 60_000);
+  const service = await shareService();
+  service.standIn.openLinks = null;
+  const userDataDir = scratchDir("infinitary-card-share-count-");
+  seedCards(userDataDir);
+  await seedOpenLinks(userDataDir, service.address, 9);
+  const { page, close } = await launchApp({
+    userDataDir,
+    withMockProvider: true,
+    env: { INFINITARY_SHARE_SERVICE_URL: service.address },
+  });
+  const openPanel = async (title: string) => {
+    await showCard(page, title);
+    await stageAtRest(page);
+    await openCardMenu(page);
+    await page.getByRole("menuitem", { name: m.cardShareOpen() }).click();
+    await expect(panel(page).locator("[data-share-preview]")).toBeVisible();
+  };
+  const allowance = panel(page).locator("[data-share-allowance]");
+  const link = panel(page).locator("[data-share-link-url]");
+  try {
+    await test.step("the tenth link is made, and the panel then names no number", async () => {
+      await openPanel(DECISION);
+      await expect(allowance).toHaveText(m.cardShareAllowance({ inUse: "9", links: "10" }));
+      await panel(page).locator("[data-share-create]").click();
+      await expect(link).toBeVisible();
+      await expect(allowance).toHaveText(m.cardShareAllowanceUnlimited({ count: 10 }));
+      await panel(page).getByRole("button", { name: m.cardShareClose(), exact: true }).click();
+    });
+
+    await test.step("the eleventh is made too, where the app's own count stopped it before", async () => {
+      await openPanel(SCRIPTED);
+      await expect(allowance).toHaveText(m.cardShareAllowanceUnlimited({ count: 10 }));
+      await panel(page).locator("[data-share-create]").click();
+      await expect(link).toBeVisible();
+      await expect(allowance).toHaveText(m.cardShareAllowanceUnlimited({ count: 11 }));
+      const url = (await link.textContent()) ?? "";
+      expect((await served(service.address, url)).card?.title).toBe(SCRIPTED);
     });
   } finally {
     await close();

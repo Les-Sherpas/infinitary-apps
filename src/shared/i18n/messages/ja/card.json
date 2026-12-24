@@ -621,6 +621,10 @@
   },
   "cardSavedResetsOpenPage": "{site} の使用量ページを開く",
   "cardShareAllowance": "無料リンク：{links}件中{inUse}件を使用中。",
+  "cardShareAllowanceUnlimited": {
+    "plural": "count",
+    "other": "無料リンク：{count}件を使用中。件数に上限はありません。"
+  },
   "cardShareChanged": "共有した後にカードが変わりました。「リンクを更新」を押すと、このバージョンが送信されます。",
   "cardShareClose": "閉じる",
   "cardShareClosed": "リンクでの共有は現在受け付けていません",

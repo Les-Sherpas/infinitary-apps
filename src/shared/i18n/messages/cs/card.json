@@ -735,6 +735,13 @@
   },
   "cardSavedResetsOpenPage": "Otevřít stránku využití na webu {site}",
   "cardShareAllowance": "Používané bezplatné odkazy: {inUse} z {links}.",
+  "cardShareAllowanceUnlimited": {
+    "plural": "count",
+    "one": "Používá se {count} bezplatný odkaz, bez omezení počtu.",
+    "few": "Používají se {count} bezplatné odkazy, bez omezení počtu.",
+    "many": "Používá se {count} bezplatného odkazu, bez omezení počtu.",
+    "other": "Používá se {count} bezplatných odkazů, bez omezení počtu."
+  },
   "cardShareChanged": "Karta se od sdílení změnila a „Aktualizovat odkaz“ odešle tuto verzi.",
   "cardShareClose": "Zavřít",
   "cardShareClosed": "Sdílení přes odkaz je zatím uzavřené",

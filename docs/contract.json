@@ -50508,6 +50508,9 @@
               },
               "grows": {
                 "type": "number"
+              },
+              "unlimited": {
+                "type": "boolean"
               }
             },
             "required": [
@@ -50877,6 +50880,9 @@
                       },
                       "grows": {
                         "type": "number"
+                      },
+                      "unlimited": {
+                        "type": "boolean"
                       }
                     },
                     "required": [
@@ -196149,6 +196155,9 @@
               },
               "grows": {
                 "type": "number"
+              },
+              "unlimited": {
+                "type": "boolean"
               }
             },
             "required": [

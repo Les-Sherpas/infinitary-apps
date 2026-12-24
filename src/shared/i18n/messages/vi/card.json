@@ -621,6 +621,10 @@
   },
   "cardSavedResetsOpenPage": "Mở trang sử dụng trên {site}",
   "cardShareAllowance": "Đang dùng {inUse}/{links} liên kết miễn phí.",
+  "cardShareAllowanceUnlimited": {
+    "plural": "count",
+    "other": "Đang dùng {count} liên kết miễn phí, không giới hạn số lượng."
+  },
   "cardShareChanged": "Thẻ đã thay đổi kể từ khi bạn chia sẻ, và “Cập nhật liên kết” sẽ gửi phiên bản này.",
   "cardShareClose": "Đóng",
   "cardShareClosed": "Hiện tạm đóng việc chia sẻ liên kết",

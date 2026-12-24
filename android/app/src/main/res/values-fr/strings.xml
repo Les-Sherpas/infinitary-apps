@@ -1439,6 +1439,11 @@
     </plurals>
     <string name="cardSavedResetsOpenPage">Ouvrir la page d’utilisation sur %1$s</string>
     <string name="cardShareAllowance">%1$s liens gratuits utilisés sur %2$s.</string>
+    <plurals name="cardShareAllowanceUnlimited">
+        <item quantity="one">%1$s lien gratuit utilisé, sans limite.</item>
+        <item quantity="many">%1$s de liens gratuits utilisés, sans limite.</item>
+        <item quantity="other">%1$s liens gratuits utilisés, sans limite.</item>
+    </plurals>
     <string name="cardShareChanged">La carte a changé depuis que vous l’avez partagée, et « Mettre à jour le lien » envoie cette version.</string>
     <string name="cardShareClose">Fermer</string>
     <string name="cardShareClosed">Le partage par lien est fermé pour le moment</string>

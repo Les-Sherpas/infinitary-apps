@@ -1245,6 +1245,24 @@
       <string>%1$@ a %2$ld réinitialisations enregistrées que vous pouvez utiliser maintenant pour renouveler son allocation.</string>
     </dict>
   </dict>
+  <key>cardShareAllowanceUnlimited</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld lien gratuit utilisé, sans limite.</string>
+      <key>many</key>
+      <string>%1$ld de liens gratuits utilisés, sans limite.</string>
+      <key>other</key>
+      <string>%1$ld liens gratuits utilisés, sans limite.</string>
+    </dict>
+  </dict>
   <key>cardShareDayCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

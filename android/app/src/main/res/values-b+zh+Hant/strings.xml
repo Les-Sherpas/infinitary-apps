@@ -1301,6 +1301,9 @@
     </plurals>
     <string name="cardSavedResetsOpenPage">在 %1$s 開啟用量頁面</string>
     <string name="cardShareAllowance">已使用 %1$s 個免費連結，共 %2$s 個。</string>
+    <plurals name="cardShareAllowanceUnlimited">
+        <item quantity="other">已使用 %1$s 個免費連結，數量不限。</item>
+    </plurals>
     <string name="cardShareChanged">你分享之後卡片有了變化，按下「更新連結」會送出這個版本。</string>
     <string name="cardShareClose">關閉</string>
     <string name="cardShareClosed">連結分享暫時關閉</string>

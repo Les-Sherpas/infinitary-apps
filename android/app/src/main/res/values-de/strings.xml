@@ -1370,6 +1370,10 @@
     </plurals>
     <string name="cardSavedResetsOpenPage">Nutzungsseite auf %1$s öffnen</string>
     <string name="cardShareAllowance">%1$s von %2$s kostenlosen Links in Gebrauch.</string>
+    <plurals name="cardShareAllowanceUnlimited">
+        <item quantity="one">%1$s kostenloser Link in Gebrauch, ohne Begrenzung.</item>
+        <item quantity="other">%1$s kostenlose Links in Gebrauch, ohne Begrenzung.</item>
+    </plurals>
     <string name="cardShareChanged">Die Karte hat sich geändert, seit du sie geteilt hast, und „Link aktualisieren“ sendet diese Version.</string>
     <string name="cardShareClose">Schließen</string>
     <string name="cardShareClosed">Das Teilen per Link ist gerade geschlossen</string>
