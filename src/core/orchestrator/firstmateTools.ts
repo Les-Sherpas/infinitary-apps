@@ -771,6 +771,10 @@ export function buildFirstmateTools(
     // and related (contract v2.0, INF-2714).
     emitCardTool,
     createCloseCardTool((input) => {
+      // Closing a card that is already closed does nothing, so it delivers
+      // nothing for the captain's messages this turn has read.
+      if (supervisor.cards.alreadyClosed(input.cardId))
+        return supervisor.closeCard(input.cardId, { kind: "firstmate" }, input.reason);
       // The messages a step has read that wait on this card, before the close (INF-2664).
       const ending = supervisor.askEnding;
       const waiting = ending.openThreads(true).filter((thread) => {
