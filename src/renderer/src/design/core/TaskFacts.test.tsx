@@ -301,7 +301,8 @@ describe("one task's facts on the crew summary and the task record", () => {
           modelName,
         );
       setCurrentLanguage("de");
-      expect(agesOf(renderToStaticMarkup(<TaskFactRows facts={finished(0)} />))).toEqual([
+      // The record draws its strip apart from its rows.
+      expect(agesOf(renderToStaticMarkup(<TaskFactRows facts={finished(0)} omitStrip />))).toEqual([
         "2 Min.",
         "5 Min.",
       ]);
