@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { CALLS, CARDS } from "../scripts/live-voice/calls.ts";
 import { CARD_NOTE_CHARS, cardNoteOf } from "../src/core/call/cardNote.ts";
 import { cardSchema } from "../src/shared/cards.ts";
-import { CALLS, CARDS } from "../scripts/live-voice/calls.ts";
 
 /**
  * INF-17106: the call replay asks about a card longer than the note a voice

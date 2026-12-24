@@ -1,10 +1,6 @@
 import { cardSchema } from "@shared/cards";
 import { describe, expect, it } from "vitest";
-import {
-  CALL_SETUP,
-  MARKING_INSTRUCTIONS,
-  MOVING_CALL_SETUP,
-} from "../prompts/liveVoiceCall";
+import { CALL_SETUP, MARKING_INSTRUCTIONS, MOVING_CALL_SETUP } from "../prompts/liveVoiceCall";
 import { CARD_NOTE_CHARS, cardNoteOf } from "./cardNote";
 
 /**
