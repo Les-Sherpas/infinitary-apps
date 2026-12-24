@@ -190,10 +190,10 @@ The product feeling: **calm, peaceful, confident, futuristic, a bit of space-tra
   An inline `<script>` (never `src`) may add behavior - draw a `<canvas>` in token colors read from the frame's computed style, toggle a view, raise a declared action with `inf.action`, move a figure - and can load nothing.
   A `<button data-inf-draft="words">` needs no script: the captain's own press puts its one line of words at the start of the message box, caret after them, sending nothing.
   Text the captain takes out of the app as written - a drafted email, a reply to paste, a command - sits whole in one block marked `data-inf-copy`: a `--line-1` / `--radius-m` box on `--bg-1`, with the bridge's own Copy floated into its top-right corner as a `--text-xs` button on `--bg-2` that reads Copied in `--ok` for 1.5 s; a press copies the block's shown text as plain text (`docs/card-authoring.md`, "Text to take out").
-  A figure plays only when a press shows what one still drawing cannot hold - the same thing in two places or more states than panels would fit - and a figure with one value the reader would vary takes one control.
+  A figure moves only when motion shows what one still drawing cannot hold - the same thing in two places or more states than panels would fit - and a figure with one value the reader would vary takes one control.
   Every other figure stays still, including timelines, charts, numbered steps and flows; a cursor or highlight sweeping a drawing that already shows every state adds nothing.
   Previews are exempt: they draw something that does not exist yet.
-  A moving figure moves only on a press or a drag, one pass, its script inside its `<figure>`, so the card stays prose (`components/viz/Viz.prompt.md`, Motion).
+  A moving figure may start on arrival, a press or a drag, and may play once or loop, resting on its resting markup under reduced motion, its script inside its `<figure>`, so the card stays prose (`components/viz/Viz.prompt.md`, Motion); the captain's ask for a card's look, layout, motion or interaction overrides these defaults.
   A card whose script stops answering is replaced by one quiet line in the body (`--fg-3`, `--text-sm`: "This card stopped responding.") with a secondary small "Retry" Button beside it; the card chrome stays.
 
 ## VISUAL FOUNDATIONS

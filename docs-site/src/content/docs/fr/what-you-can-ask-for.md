@@ -7,7 +7,7 @@ source:
   "#a-question-answered":
     "874d102d02fd1a48"
   "#a-plan-before-building":
-    "5e49c9f051684600"
+    "548101b25bfd36c2"
   "#research":
     "906ba319089d713f"
   "#a-schedule":
@@ -67,6 +67,7 @@ Une carte qui recommande un changement ou le déconseille dit à côté de sa re
 
 Demandez un prototype ou une maquette, et la carte contient un aperçu que vous pouvez essayer et ajuster avant que rien ne soit construit.
 Pour comparer, demandez plusieurs prototypes côte à côte, et nommez le modèle de chacun si vous le souhaitez : « Montre-moi deux versions de la page d’inscription, une de Claude et une de Codex. »
+Toute carte peut prendre la forme que vous demandez : demandez à votre second ou à un équipier une carte qui bouge, réagit à vos clics ou suit l’apparence que vous décrivez, et il construit toute la carte ainsi.
 Votre second planifie aussi d’abord de lui-même quand une demande n’est pas claire ou touche plusieurs écrans.
 
 ## Une recherche {#research}

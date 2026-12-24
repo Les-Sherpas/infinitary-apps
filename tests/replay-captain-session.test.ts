@@ -23,6 +23,7 @@ import {
   run,
 } from "../scripts/replay-captain-session.ts";
 import { CardActions } from "../src/core/orchestrator/cardActions.ts";
+import { CardEmits } from "../src/core/orchestrator/cardEmit.ts";
 import { CardService } from "../src/core/orchestrator/cardService.ts";
 import { FirstmateContext } from "../src/core/orchestrator/firstmateContext.ts";
 import { IntakeReviews } from "../src/core/orchestrator/intakeReviews.ts";
@@ -61,6 +62,7 @@ let oct22Program: SessionReport;
 let answerFinding: SessionReport;
 let planNeeds: SessionReport;
 let radarCare: SessionReport;
+let askedForm: SessionReport;
 
 function fixture(name: string) {
   const found = discoverFixtures(FIXTURES).find((sources) => sources.name === name);
@@ -91,6 +93,7 @@ beforeAll(async () => {
   answerFinding = await replaySession(fixture("answer-finding"));
   planNeeds = await replaySession(fixture("plan-needs"));
   radarCare = await replaySession(fixture("radar-care"));
+  askedForm = await replaySession(fixture("asked-form"));
 }, 240_000);
 
 describe("the fixtures replay against the current code", () => {
@@ -224,6 +227,7 @@ describe("the fixtures replay against the current code", () => {
         "answer-finding": answerFinding.metrics,
         "plan-needs": planNeeds.metrics,
         "radar-care": radarCare.metrics,
+        "asked-form": askedForm.metrics,
       },
       readBaseline(BASELINE).sessions,
     );
@@ -375,6 +379,45 @@ describe("a plan's part needs", () => {
       ]);
     } finally {
       declared.mockRestore();
+    }
+  }, 60_000);
+});
+
+/**
+ * INF-16652's plan, part cards-take-asked-form: the captain's words, "I can
+ * ask for whatever I want, without us resorting to a few prescribed
+ * primitives". The authored recording (`tests/fixtures/replay/README.md`,
+ * `asked-form`) holds the first mate's card that animates on arrival in a
+ * loop on a canvas with its own style, and a crewmate's answer with its own
+ * style and a slider its script drives, each asked for in the captain's words.
+ */
+describe("cards the captain asks to take a free form", () => {
+  it("shows the first mate's and a crewmate's card with their own style, canvas and script", async () => {
+    const firstmate = vi.spyOn(CardEmits.prototype, "addFirstmateCard");
+    const crewmate = vi.spyOn(CardEmits.prototype, "emitCrewmateCard");
+    try {
+      const report = await replaySession(fixture("asked-form"));
+      expect(report.fidelity).toMatchObject({
+        recorded_captain_turns: 2,
+        replayed_captain_turns: 2,
+        played_crewmate_turns: 1,
+        missing_tools: [],
+        settle_timeouts: 0,
+      });
+      expect(report.details.unplayed_crewmate_turns).toEqual([]);
+      expect(firstmate.mock.calls.map(([input]) => input.title)).toEqual([
+        "The watering schedule visits each bed once an hour",
+      ]);
+      const sweep = firstmate.mock.calls[0]?.[0].body ?? "";
+      expect(sweep).toMatch(/<style>[\s\S]*<canvas[\s\S]*requestAnimationFrame\(draw\)/);
+      expect(firstmate.mock.results[0]).toMatchObject({ type: "return" });
+      const shown = crewmate.mock.calls.map(([, input]) => input);
+      expect(shown.map((input) => input.title)).toEqual(["The soil sensor syncs every 3 hours"]);
+      expect(shown[0]?.body).toMatch(/<style>[\s\S]*type="range"[\s\S]*<script>/);
+      expect(crewmate.mock.results[0]).toMatchObject({ type: "return" });
+    } finally {
+      firstmate.mockRestore();
+      crewmate.mockRestore();
     }
   }, 60_000);
 });
@@ -860,6 +903,7 @@ describe("the CLI", () => {
       answerFinding,
       planNeeds,
       radarCare,
+      askedForm,
     ];
     const unchanged = structuredClone(replayed);
     const replay = vi.fn<Engine["replaySession"]>(async (sources) => {
@@ -876,6 +920,7 @@ describe("the CLI", () => {
     // one has a baseline row.
     expect(report.sessions.map((session) => session.session)).toEqual([
       "answer-finding",
+      "asked-form",
       "fleet-captain-only",
       "fleet-mixed",
       "handoff-approval",
