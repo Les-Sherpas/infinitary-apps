@@ -3,7 +3,8 @@
  * (docs/outside-intake.md, "On GitHub, in shadow"): start-check.mjs and agent.mjs against a stand-in
  * Claude Code, and the workflow's own shell steps that skip a batch. The intent is INF-17236: run
  * 51522606652 counted 25 batches though Claude Code could not start, 18 of its 25 readers crashed on
- * the broken pipe with no reason or usage record, and every later job failed on a missing file.
+ * the broken pipe with no reason or usage record, and every draft and check job failed on a
+ * missing file.
  */
 
 import { spawnSync } from "node:child_process";
