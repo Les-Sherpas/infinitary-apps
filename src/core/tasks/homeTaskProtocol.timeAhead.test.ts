@@ -50,7 +50,8 @@ function home() {
     searchClosed: undefined,
     modelLabel: () => undefined,
     step: (name, run) => {
-      ran.push(name);
+      // The task the test adds sets off a board update, whose steps come due on their own timers.
+      if (name === "close-ahead") ran.push(name);
       return run();
     },
     ownTurn: async () => {
