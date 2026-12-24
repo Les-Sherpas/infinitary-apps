@@ -138,7 +138,7 @@ function workComputerWorld() {
       status: "idle",
       deviceId: THERE,
       sessionFile: `/there/${id}.jsonl`,
-      model: `${MODEL.provider}/${MODEL.id}`,
+      model: MODEL,
     });
   const events = journal();
   const opens = together();
@@ -230,6 +230,15 @@ function workComputerWorld() {
     events,
     opens,
     contact: (contact: "in-reach" | "gone") => hear({ deviceId: THERE, contact }),
+    /** That computer in reach, every task's conversation open and at rest. */
+    connected: async () => {
+      hear({ deviceId: THERE, contact: "in-reach" });
+      // A task's folder there is known once what that computer holds is read.
+      await placed.settled();
+      const adopted = Promise.all(TASKS.map((task) => supervisor.adoptPlaced(task)));
+      await opens.land(TASKS.length);
+      await adopted;
+    },
     restart: () => {
       holds = false;
     },
@@ -237,13 +246,27 @@ function workComputerWorld() {
 }
 
 describe("a computer coming back with many tasks", () => {
+  it("hands on each lane's words on a turn of its own when it held every conversation open", async () => {
+    const world = workComputerWorld();
+    const { h, supervisor, events } = world;
+    await world.connected();
+
+    world.contact("gone");
+    for (const task of TASKS) await supervisor.steer.steerCrewmate(task, `Now shelf ${task}`);
+    expect(events.tasks("prompt")).toEqual([]);
+    world.contact("in-reach");
+    await vi.waitFor(() => expect(events.tasks("prompt")).toHaveLength(TASKS.length));
+
+    eachOnItsOwnTurn(events.turns("prompt"));
+    expect(events.tasks("prompt").toSorted()).toEqual(TASKS.toSorted());
+    await supervisor.disposeAll();
+    await h.supervisor.disposeAll();
+  });
+
   it("takes each conversation it reopened and hands on each lane's words on a turn of its own, an event sent behind a reopen's answer after it", async () => {
     const world = workComputerWorld();
     const { h, supervisor, placed, events, opens } = world;
-    world.contact("in-reach");
-    const adopted = Promise.all(TASKS.map((task) => supervisor.adoptPlaced(task)));
-    await opens.land(TASKS.length);
-    await adopted;
+    await world.connected();
 
     world.contact("gone");
     world.restart();
