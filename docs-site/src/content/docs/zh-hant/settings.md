@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "b0a1fffc37c8f8a3"
+    "abc9ece81fe48be8"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -68,6 +68,7 @@ description: 設定的每個部分裡有什麼；這裡說明「一般」和「�
   指向灰色條可看到它隱藏的內容，按一下它或在它上面按 Return 即可顯示；按 Esc 再次隱藏。
   ⌥⌘S（在 Linux 和 Windows 上為 Ctrl+Alt+S）可開啟或關閉此開關。
   圖片保持原樣，大副和船員讀到的內容不會改變。
+  通知以及 Touch ID、密碼或 Windows Hello 的確認框會改寫為 [已隱藏的電子郵件地址] 等字樣。
 - **Hook** 會在每次船員呼叫前後執行你自己的 Claude Code Hook，在 Claude、Pi 和 Antigravity 模型上都一樣。
   它一開始是關閉的；開啟後，它會列出你的 Claude Code 使用者設定、專案的 `.claude` 設定中的每個 Hook，以及你在這裡新增的 Hook，並附上確切的指令和它執行的檔案。
   在你按下某個 Hook 的 **開啟** 之前，它都不會執行；Hook 可以停止一次呼叫，或把它的結果判為失敗。

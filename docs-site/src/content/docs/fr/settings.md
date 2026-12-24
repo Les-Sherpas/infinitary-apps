@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "b0a1fffc37c8f8a3"
+    "abc9ece81fe48be8"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -68,6 +68,7 @@ Voir [Vos autres ordinateurs](/fr/your-other-computers/).
   Pointe une barre pour voir ce qu’elle masque, puis clique dessus, ou appuie sur Retour dessus, pour l’afficher ; Échap la masque à nouveau.
   ⌥⌘S (Ctrl+Alt+S sous Linux et Windows) active ou désactive l’interrupteur.
   Les images restent telles qu’elles sont dessinées, et rien de ce que lisent ton second et ton équipage ne change.
+  Les notifications et les demandes de Touch ID, de mot de passe ou de Windows Hello disent [adresse e-mail masquée] et autres à leur place.
 - **Hooks** exécute vos propres hooks Claude Code avant et après chaque appel d’un équipier, sur les modèles Claude, Pi et Antigravity sans distinction.
   Il est désactivé au départ ; une fois activé, il liste chaque hook de vos réglages utilisateur Claude Code, des réglages `.claude` de vos projets et ceux que vous y ajoutez, avec sa commande exacte et les fichiers qu’il exécute.
   Aucun ne s’exécute tant que vous n’appuyez pas sur son **Activer**, et un hook peut arrêter un appel ou faire échouer son résultat.

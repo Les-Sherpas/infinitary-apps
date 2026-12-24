@@ -4205,6 +4205,9 @@
 "privateDetailsFocusAddress" = "Địa chỉ mạng đã ẩn. Nhấn %1$@ để hiện.";
 "privateDetailsFocusEmail" = "Email đã ẩn. Nhấn %1$@ để hiện.";
 "privateDetailsFocusKey" = "Khóa đã ẩn. Nhấn %1$@ để hiện.";
+"privateDetailsOutsideAddress" = "[địa chỉ mạng đã ẩn]";
+"privateDetailsOutsideEmail" = "[email đã ẩn]";
+"privateDetailsOutsideKey" = "[khóa đã ẩn]";
 "privateDetailsPointAddress" = "Địa chỉ mạng đã ẩn. Bấm để hiện.";
 "privateDetailsPointEmail" = "Email đã ẩn. Bấm để hiện.";
 "privateDetailsPointKey" = "Khóa đã ẩn. Bấm để hiện.";

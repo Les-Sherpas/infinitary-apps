@@ -51,6 +51,7 @@ See [Your other computers](/your-other-computers/).
   Point at a bar to see what it hides, and click it, or press Return on it, to show it; Esc hides it again.
   ⌥⌘S (Ctrl+Alt+S on Linux and Windows) turns the switch on or off.
   Pictures stay as drawn, and nothing your first mate and crew read changes.
+  Notifications, and the Touch ID, password or Windows Hello prompts, say [hidden email address] and the like in their place.
 - **Hooks** runs your own Claude Code hooks before and after each crewmate call, on Claude, Pi and Antigravity models alike.
   It is off at first; turned on, it lists each hook from your Claude Code user settings, your projects' `.claude` settings and the ones you add there, with its exact command and the files it runs.
   None runs until you press its **Turn on**, and a hook can stop a call or fail its result.

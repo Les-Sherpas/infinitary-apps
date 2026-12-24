@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "08a7ecd211af637e"
   "#general":
-    "b0a1fffc37c8f8a3"
+    "abc9ece81fe48be8"
   "#appearance":
     "639faa02c09bcb75"
   "#fonts":
@@ -69,6 +69,7 @@ description: 설정의 각 항목에 무엇이 있는지 알려 주고, 일반�
   막대를 가리키면 무엇을 숨기는지 알 수 있고, 클릭하거나 그 위에서 Return 키를 누르면 표시됩니다. Esc를 누르면 다시 숨겨집니다.
   ⌥⌘S(Linux와 Windows에서는 Ctrl+Alt+S)로 스위치를 켜거나 끕니다.
   이미지는 그려진 그대로이고, 일등항해사와 크루가 읽는 내용은 바뀌지 않습니다.
+  알림과 Touch ID, 암호, Windows Hello 확인 창에는 그 자리에 [숨겨진 이메일 주소] 같은 말이 표시됩니다.
 - **훅**은 선원의 각 호출 전후에 직접 만든 Claude Code 훅을 실행해요.
   Claude, Pi, Antigravity 모델 모두 똑같아요.
   처음에는 꺼져 있고, 켜면 Claude Code 사용자 설정, 프로젝트의 `.claude` 설정, 여기에서 추가한 훅을 정확한 명령과 실행하는 파일과 함께 보여 줘요.
