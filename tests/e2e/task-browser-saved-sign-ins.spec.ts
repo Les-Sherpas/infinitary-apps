@@ -107,6 +107,18 @@ function savedCardRegion(): Locator {
   return shownCard(launched.page, MOCK_SAVED_CARD_TITLE);
 }
 
+/**
+ * Presses the request's saved sign-in on its label's last word. The label names the site by its address, and a click
+ * on an address the window hides shows it and presses nothing (docs/private-details.md, "Showing a detail"). A plain
+ * click aims at the button's middle, a few pixels from that address, which a card still sliding in carries under it.
+ */
+async function pressSavedSignIn(site: string): Promise<void> {
+  const button = savedCardRegion().getByRole("button", { name: savedSignInLabel(site) });
+  const box = await button.boundingBox();
+  if (!box) throw new Error("The request draws no saved sign-in to press");
+  await button.click({ position: { x: box.width * 0.75, y: box.height / 2 } });
+}
+
 function crewmateCalls(title: string): string[] {
   return (launched.mockProvider?.requestBodies() ?? []).filter((body) =>
     isTaskRequest(body, title),
@@ -349,9 +361,7 @@ test("a sign-in kept in this computer's profile signs in a later task on the cap
       });
 
     await test.step("one click opens its page in the kept profile, signed in with nothing copied, and the crewmate carries on", async () => {
-      await savedCardRegion()
-        .getByRole("button", { name: savedSignInLabel(site) })
-        .click();
+      await pressSavedSignIn(site);
       await expect(view(page, b.id)).toBeVisible();
       await expect
         .poll(async () => (await detailTitled(second))?.outcome ?? "", { timeout: 60_000 })
@@ -659,9 +669,7 @@ test("a kept sign-in the site turned away is marked by the crewmate, and the nex
             name: "card-saved-sign-in-before",
             dir: evidence,
           });
-        await savedCardRegion()
-          .getByRole("button", { name: savedSignInLabel(site) })
-          .click();
+        await pressSavedSignIn(site);
         await expect
           .poll(async () => (await detailTitled(second))?.outcome ?? "", { timeout: 60_000 })
           .toContain(MOCK_SAVED_FAILED_REPORT);
