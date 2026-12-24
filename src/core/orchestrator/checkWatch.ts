@@ -11,6 +11,7 @@ import {
   keptApprovalLine,
   waitsOnRulesAt,
 } from "./mergeAuthorization";
+import type { ReadingTurns } from "./readingTurns";
 import type { TypedWake, WakeFacts } from "./wakes";
 import { queueAfter, watchTimedOut } from "./watchQueue";
 
@@ -198,6 +199,13 @@ export type CheckWatcherHost = {
     own: { head?: string; run?: number },
     now: number,
   ): Promise<boolean>;
+  /**
+   * The line the minute's readings take (`ChangeChecks.turns`). `read` hands
+   * its own answer on in a turn; the watches waiting on one read of the
+   * project's runs take theirs here, or they would all write at once.
+   * Absent = a reading goes on as soon as its answer lands.
+   */
+  turns?: Pick<ReadingTurns, "after">;
   /**
    * Run the task's kept merge approval (INF-4018): the passed checks at a
    * version it covers send the crewmate no wake, so no turn's end runs it;
@@ -594,6 +602,10 @@ export class CheckWatcher {
       .catch((caught: unknown) => console.warn("[crew] check observation not forwarded:", caught));
   }
 
+  private inTurn<T>(answer: Promise<T>): Promise<T> {
+    return this.host.turns?.after({}, answer) ?? answer;
+  }
+
   private async pollTask(taskId: string, now: number, afterTurn: boolean): Promise<void> {
     const watch = this.watchOf(taskId);
     if (!watch) return;
@@ -623,8 +635,8 @@ export class CheckWatcher {
     // project runs meanwhile: only then is the wait not the watch's to count.
     const waiting = read.kind === "pending" && waitsInItsQueue(read);
     const held =
-      waiting && read.kind === "pending"
-        ? ((await this.host.othersRunning?.(taskId, { head: read.head }, now)) ?? false)
+      waiting && read.kind === "pending" && this.host.othersRunning
+        ? await this.inTurn(this.host.othersRunning(taskId, { head: read.head }, now))
         : false;
     // The task closed while the read was out: nothing wakes a closed task.
     const after = this.host.tasks.get(taskId);
