@@ -6,6 +6,7 @@ import { isRepairAssessment } from "@shared/checkRepair";
 import { reportSummary } from "@shared/feed";
 import { englishOf, said, saidLine } from "@shared/i18n/said";
 import {
+  isConnectionFailure,
   isProviderRefusal,
   refusalWords,
   type TypedFailure,
@@ -29,6 +30,7 @@ import { gitFailure } from "../workspace/git";
 import { installSaid } from "../workspace/installText";
 import type { DependencyInstall } from "../workspace/workspaceService";
 import { AccountRefusals } from "./accountRefusals";
+import { computerOfTask, openTasksOn, tellConnectionBack } from "./crewConnection";
 import type { CrewCore } from "./crewCore";
 import { servesDirections } from "./crewDirections";
 import { isStandingNotice } from "./crewFacts";
@@ -44,7 +46,7 @@ import { HeldWords } from "./heldWords";
 import { JOB_BOUND_MS } from "./idleLadder";
 import { type BriefPart, briefText } from "./intentBrief";
 import { checkBackAsk, checkBackAskOnce } from "./jobWakes";
-import { outageFailedWake } from "./outageWakes";
+import { outageFailedWake, type SameComputer } from "./outageWakes";
 import { PlanCritiques } from "./planCritiques";
 import {
   BACKLOG_STEER_LINE,
@@ -1109,8 +1111,34 @@ export class CrewTurns {
             ...(stuck ? { stuck: true as const } : {}),
           }
         : undefined;
-    if (!providerError && !paused && !cut && outage.failures > 0)
-      this.core.ladder.endOutage(task, outage.failures, outage.since);
+    // A lost connection is told once per computer (docs/inbox.md, "A
+    // computer that cannot reach the provider"), and so is its end: the
+    // first turn there that goes through.
+    const machine = computerOfTask(this.core, task.id);
+    const outages = this.core.ladder.computerOutages;
+    const answeredThere = !providerError && !paused && !cut;
+    const connectionBack = answeredThere ? outages.answered(machine, task.id) : undefined;
+    // Only a lane the host retries joins the computer's outage: its back
+    // wake sends every failed crewmate's guidance again.
+    const computerOutage =
+      retrying && !cutOff && !recoverContext && isConnectionFailure(providerError)
+        ? outages.failed(machine, task.id)
+        : undefined;
+    const computer = this.core.moves.computerName(machine);
+    const sameComputer: SameComputer | undefined = computerOutage?.first
+      ? {
+          computer,
+          tasks: openTasksOn(this.core, machine).filter((other) => other.id !== task.id),
+        }
+      : undefined;
+    if (answeredThere && outage.failures > 0)
+      this.core.ladder.endOutage(
+        task,
+        outage.failures,
+        outage.since,
+        connectionBack?.spokenFor === true,
+      );
+    if (connectionBack?.ended) tellConnectionBack(this.core, task, computer, connectionBack.ended);
     // A refusal is told once per account and words (docs/inbox.md, "The
     // same refusal on one account"); a turn that went through ends that.
     // A model's typed refusal belongs to its conversation, never the
@@ -1281,7 +1309,7 @@ export class CrewTurns {
           deviceId: this.core.options.tasks.get(task.id)?.deviceId ?? null,
         });
       const failedOp: TypedWake = retrying
-        ? outageFailedWake(task, error, keptReport, sameAccount, serverReason)
+        ? outageFailedWake(task, error, keptReport, sameAccount, serverReason, sameComputer)
         : {
             facts: {
               kind: "turn-failed",
@@ -1322,7 +1350,11 @@ export class CrewTurns {
           released?.refusals ?? 0,
           serverReason,
         );
-      } else if (firstFailure && !accountTells && !toldForAccount) {
+      } else if (
+        (computerOutage ? computerOutage.first : firstFailure) &&
+        !accountTells &&
+        !toldForAccount
+      ) {
         this.core.routeCrewEvent(task.id, failedOp, "agent");
       }
     } else if (options.interrupted) {
