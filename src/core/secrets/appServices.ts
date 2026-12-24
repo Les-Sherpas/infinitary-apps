@@ -21,7 +21,7 @@ export type AppServicesHost = {
   track: (owner: Owner, receipt: UseReceipt, task: string) => void;
   /** Raises a waiting use's approval card. */
   offerUse: (owner: Owner, request: string) => Promise<void>;
-  /** Each card choice still running, by its card's group (`SecretsSettings.decide`). */
+  /** Each card choice still running, by its card's group (`SecretOffers.deciding`). */
   deciding: ReadonlyMap<string, Promise<void>>;
 };
 

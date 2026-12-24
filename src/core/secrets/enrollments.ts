@@ -25,7 +25,7 @@ export type EnrollHost = {
   owner: () => Promise<ProtectedSecrets | undefined>;
   /** Whether a pass of this card group is still unspent. */
   offering: (group: string) => boolean;
-  /** Raises a host card whose answers are spent through its chrome (`SecretsSettings.offer`). */
+  /** Raises a host card whose answers are spent through its chrome (`SecretOffers.offer`). */
   offer: (
     group: string,
     title: string,
