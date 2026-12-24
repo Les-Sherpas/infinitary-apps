@@ -26,8 +26,12 @@ const BROWSERS = (["chrome", "edge"] as const).flatMap((browser) => {
   return browser === "edge" || executable ? [{ browser, executable }] : [];
 });
 
-/** The page's own colour, which the picture's middle pixel must carry. */
-const PAGE = `<!doctype html><title>Pictures</title><style>html,body{margin:0;height:100%;background:rgb(229,72,77)}</style><h1>Pictures</h1>`;
+/**
+ * One colour the picture's middle pixel must carry, exactly the page's size,
+ * so a whole-page picture is 1280x800 too: a heading's own margin would
+ * collapse through the body and make the document 821 rows tall.
+ */
+const PAGE = `<!doctype html><title>Pictures</title><style>html,body{margin:0;height:100%;background:rgb(229,72,77)}h1{margin:0}</style><h1>Pictures</h1>`;
 
 const site = { server: undefined as Server | undefined, port: 0 };
 const engines: ChromeEngine[] = [];
