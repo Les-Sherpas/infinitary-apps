@@ -105,3 +105,47 @@ export const APP_PANEL_COMMAND_WORDS: Readonly<
     words: m.commandPanelBatchesPanelStopWords,
   },
 };
+
+/**
+ * The app's own panels' header buttons' labels in the app's words, keyed
+ * `<panel>/<button>` by the ids the panel's manifest gives them, which keeps
+ * their English (docs/i18n.md, "The app's own panels"). A button that does
+ * what a command does reads that command's words, so its label on rest and
+ * the command search row name it alike in every language; Search tasks
+ * reads as the phone's own search does. `appPanelWords.test.ts` holds every
+ * app panel folder's header buttons to this table, their English included.
+ */
+export const APP_PANEL_HEADER_WORDS: Readonly<Record<string, () => string>> = {
+  "now/search": m.panelHeaderSearchTasks,
+  "now/group": m.commandPanelNowGroup,
+  "now/board": m.commandPanelNowBoard,
+  "knowledge/open": m.commandPanelKnowledgeOpen,
+  "automation/open": m.commandSettingsAutomation,
+  "batches-panel/open": m.commandPanelBatchesPanelOpen,
+};
+
+/**
+ * The titles of the cards the app's own panels name in their manifests,
+ * keyed `<panel>/<card>`: each is its panel opened wide, so it reads as the
+ * panel's title does (`APP_PANEL_TITLE_WORDS`). `appPanelWords.test.ts`
+ * holds every named card to this table, its English included.
+ */
+export const APP_PANEL_CARD_TITLE_WORDS: Readonly<Record<string, () => string>> = {
+  "now/board": APP_PANEL_TITLE_WORDS.now,
+  "knowledge/browser": APP_PANEL_TITLE_WORDS.knowledge,
+  "batches-panel/details": APP_PANEL_TITLE_WORDS["batches-panel"],
+};
+
+/** The words of one of the app's own panels' header button labels; none for any other panel's. */
+export function appPanelHeaderWords(panel: string, button: string): (() => string) | undefined {
+  const key = `${panel}/${button}`;
+  return Object.hasOwn(APP_PANEL_HEADER_WORDS, key) ? APP_PANEL_HEADER_WORDS[key] : undefined;
+}
+
+/** The words of the title of a card one of the app's own panels names; none for any other card. */
+export function appPanelCardTitleWords(panel: string, card: string): (() => string) | undefined {
+  const key = `${panel}/${card}`;
+  return Object.hasOwn(APP_PANEL_CARD_TITLE_WORDS, key)
+    ? APP_PANEL_CARD_TITLE_WORDS[key]
+    : undefined;
+}

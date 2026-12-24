@@ -3232,6 +3232,7 @@
 "panelFailingHeading" = "后台读取一直失败";
 "panelFailingLooking" = "大副正在查看。";
 "panelFailingStillShows" = "面板仍显示它上次读取的内容。";
+"panelHeaderSearchTasks" = "搜索任务";
 "panelHide" = "隐藏";
 "panelIntegrationAskAgain" = "再次请求";
 "panelIntegrationAsking" = "这个面板请求在 %2$@ 上执行“%1$@”。它的批准卡片已弹出。";

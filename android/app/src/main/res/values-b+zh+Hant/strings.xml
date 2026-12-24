@@ -3625,6 +3625,7 @@
         <item quantity="other">從 %2$s 讀取自 %3$s 起一直失敗，已連續 %1$s 次。</item>
     </plurals>
     <string name="panelFailingStillShows">面板仍顯示它上次讀取的內容。</string>
+    <string name="panelHeaderSearchTasks">搜尋任務</string>
     <string name="panelHide">隱藏</string>
     <string name="panelIntegrationAskAgain">再問一次</string>
     <string name="panelIntegrationAsking">這個面板要求在 %2$s 上%1$s。它的核准卡片已顯示。</string>

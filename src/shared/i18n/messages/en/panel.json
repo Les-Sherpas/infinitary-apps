@@ -106,6 +106,7 @@
     "other": "Reads from {place} have failed since {time}, {count} tries in a row."
   },
   "panelFailingStillShows": "The panel still shows what it last read.",
+  "panelHeaderSearchTasks": "Search tasks",
   "panelHide": "Hide",
   "panelIntegrationAskAgain": "Ask again",
   "panelIntegrationAsking": "This panel asks to {action} on {place}. Its approval card is up.",

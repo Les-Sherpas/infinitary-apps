@@ -104,6 +104,7 @@
     "other": "{place} からの読み込みが {time} から失敗しています（{count} 回連続）。"
   },
   "panelFailingStillShows": "パネルには最後に読み込んだ内容が表示されたままです。",
+  "panelHeaderSearchTasks": "タスクを検索",
   "panelHide": "隠す",
   "panelIntegrationAskAgain": "もう一度尋ねる",
   "panelIntegrationAsking": "このパネルが {place} で「{action}」の許可を求めています。承認カードが表示されています。",

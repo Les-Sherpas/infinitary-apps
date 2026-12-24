@@ -3232,6 +3232,7 @@
 "panelFailingHeading" = "Lesen im Hintergrund schlägt fehl";
 "panelFailingLooking" = "Der erste Offizier sieht es sich an.";
 "panelFailingStillShows" = "Das Panel zeigt weiter, was es zuletzt gelesen hat.";
+"panelHeaderSearchTasks" = "Aufgaben durchsuchen";
 "panelHide" = "Ausblenden";
 "panelIntegrationAskAgain" = "Erneut fragen";
 "panelIntegrationAsking" = "Dieses Panel bittet um Erlaubnis für „%1$@“ auf %2$@. Seine Freigabekarte ist offen.";

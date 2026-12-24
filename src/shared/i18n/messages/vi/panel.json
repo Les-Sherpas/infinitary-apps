@@ -104,6 +104,7 @@
     "other": "Các lần đọc từ {place} đã thất bại từ {time}, liên tiếp {count} lần thử."
   },
   "panelFailingStillShows": "Bảng vẫn hiển thị dữ liệu lần đọc gần nhất.",
+  "panelHeaderSearchTasks": "Tìm kiếm tác vụ",
   "panelHide": "Ẩn",
   "panelIntegrationAskAgain": "Hỏi lại",
   "panelIntegrationAsking": "Bảng này xin phép {action} trên {place}. Thẻ phê duyệt đang mở.",

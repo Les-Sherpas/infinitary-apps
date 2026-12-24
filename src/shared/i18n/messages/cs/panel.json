@@ -110,6 +110,7 @@
     "other": "Načítání ze služby {place} selhává od {time}, {count} pokusů za sebou."
   },
   "panelFailingStillShows": "Panel dál ukazuje, co naposledy načetl.",
+  "panelHeaderSearchTasks": "Hledat úkoly",
   "panelHide": "Skrýt",
   "panelIntegrationAskAgain": "Zeptat se znovu",
   "panelIntegrationAsking": "Tento panel žádá o svolení {action} ve službě {place}. Jeho karta ke schválení je zobrazená.",

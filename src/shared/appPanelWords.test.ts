@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  APP_PANEL_CARD_TITLE_WORDS,
   APP_PANEL_COMMAND_WORDS,
+  APP_PANEL_HEADER_WORDS,
   APP_PANEL_TITLE_WORDS,
+  appPanelCardTitleWords,
+  appPanelHeaderWords,
   appPanelTitleWords,
 } from "./appPanelWords.ts";
 import { inLanguage } from "./i18n/current.ts";
@@ -89,5 +93,64 @@ describe("the app's own panels' titles", () => {
     expect(inLanguage("ja", () => appPanelTitleWords("now")?.())).toBe("タスク");
     expect(appPanelTitleWords("notes")).toBeUndefined();
     expect(appPanelTitleWords("constructor")).toBeUndefined();
+  });
+});
+
+/**
+ * The header buttons' names and the cards they put up read English in a
+ * German window beside the panel's German title (INF-16921, found while
+ * wording the titles): each comes from the catalog now, its English the
+ * manifest's.
+ */
+describe("the app's own panels' header buttons and named cards", () => {
+  const buttons = APP_PANEL_FOLDERS.flatMap((folder) =>
+    (folder.manifest.header ?? []).map((button) => ({ panel: folder.id, ...button })),
+  );
+  const cards = APP_PANEL_FOLDERS.flatMap((folder) =>
+    Object.entries(folder.manifest.cards ?? {}).map(([name, card]) => ({
+      panel: folder.id,
+      name,
+      title: card.title,
+    })),
+  );
+
+  it("word every header button's label from the catalog, its English the manifest's", () => {
+    expect(buttons.length).toBeGreaterThan(0);
+    for (const button of buttons) {
+      const words = appPanelHeaderWords(button.panel, button.id);
+      if (!words) throw new Error(`no words for ${button.panel}/${button.id}`);
+      expect(inLanguage(SOURCE_LANGUAGE, words), `${button.panel}/${button.id}`).toBe(button.label);
+      expect(inLanguage("de", words), `${button.panel}/${button.id}`).not.toBe(button.label);
+    }
+    const named = new Set(buttons.map((button) => `${button.panel}/${button.id}`));
+    expect(Object.keys(APP_PANEL_HEADER_WORDS).filter((key) => !named.has(key))).toEqual([]);
+  });
+
+  it("word every named card's title from the catalog, its English the manifest's", () => {
+    expect(cards.length).toBeGreaterThan(0);
+    for (const card of cards) {
+      const words = appPanelCardTitleWords(card.panel, card.name);
+      if (!words) throw new Error(`no words for ${card.panel}/${card.name}`);
+      expect(inLanguage(SOURCE_LANGUAGE, words), `${card.panel}/${card.name}`).toBe(card.title);
+      expect(inLanguage("de", words), `${card.panel}/${card.name}`).not.toBe(card.title);
+    }
+    const named = new Set(cards.map((card) => `${card.panel}/${card.name}`));
+    expect(Object.keys(APP_PANEL_CARD_TITLE_WORDS).filter((key) => !named.has(key))).toEqual([]);
+  });
+
+  it("read in the language of the moment, and name no other panel's", () => {
+    expect(inLanguage("de", () => appPanelHeaderWords("now", "search")?.())).toBe(
+      "Aufgaben durchsuchen",
+    );
+    expect(inLanguage("ja", () => appPanelHeaderWords("now", "board")?.())).toBe(
+      "タスクボードを開く",
+    );
+    expect(inLanguage("de", () => appPanelCardTitleWords("now", "board")?.())).toBe("Aufgaben");
+    expect(inLanguage("ja", () => appPanelCardTitleWords("knowledge", "browser")?.())).toBe(
+      "ナレッジ",
+    );
+    expect(appPanelHeaderWords("notes", "open")).toBeUndefined();
+    expect(appPanelHeaderWords("now", "constructor")).toBeUndefined();
+    expect(appPanelCardTitleWords("notes", "board")).toBeUndefined();
   });
 });

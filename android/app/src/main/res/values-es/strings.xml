@@ -3885,6 +3885,7 @@
         <item quantity="other">Las lecturas de %2$s fallan desde las %3$s, %1$s intentos seguidos.</item>
     </plurals>
     <string name="panelFailingStillShows">El panel sigue mostrando lo último que leyó.</string>
+    <string name="panelHeaderSearchTasks">Buscar tareas</string>
     <string name="panelHide">Ocultar</string>
     <string name="panelIntegrationAskAgain">Volver a preguntar</string>
     <string name="panelIntegrationAsking">Este panel pide permiso para %1$s en %2$s. Su tarjeta de aprobación está abierta.</string>

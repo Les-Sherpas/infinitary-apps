@@ -3625,6 +3625,7 @@
         <item quantity="other">%2$s からの読み込みが %3$s から失敗しています（%1$s 回連続）。</item>
     </plurals>
     <string name="panelFailingStillShows">パネルには最後に読み込んだ内容が表示されたままです。</string>
+    <string name="panelHeaderSearchTasks">タスクを検索</string>
     <string name="panelHide">隠す</string>
     <string name="panelIntegrationAskAgain">もう一度尋ねる</string>
     <string name="panelIntegrationAsking">このパネルが %2$s で「%1$s」の許可を求めています。承認カードが表示されています。</string>

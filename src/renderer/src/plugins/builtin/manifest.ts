@@ -1,4 +1,8 @@
-import { appPanelTitleWords } from "@shared/appPanelWords";
+import {
+  appPanelCardTitleWords,
+  appPanelHeaderWords,
+  appPanelTitleWords,
+} from "@shared/appPanelWords";
 import * as m from "@shared/i18n/messages.generated";
 import { BUILTIN_PLUGIN_ID, GATED_PLUGIN_ID } from "@shared/plugins/appPlugin";
 import { type PluginManifest, parsePluginManifest } from "@shared/plugins/manifest";
@@ -104,20 +108,30 @@ function wordSectionLabels(manifest: PluginManifest): PluginManifest {
 }
 
 /**
- * Each app panel's title in the app's words (`APP_PANEL_TITLE_WORDS`). The
- * parse holds the manifest's English; each title then becomes a getter that
- * words it when it is read, as the tab labels are, so the panel's header,
- * its name on the rail and in Settings follow a language change.
+ * Each app panel's title, header buttons' labels and named cards' titles in
+ * the app's words (`APP_PANEL_TITLE_WORDS`, `APP_PANEL_HEADER_WORDS`,
+ * `APP_PANEL_CARD_TITLE_WORDS`). The parse holds the manifest's English;
+ * each then becomes a getter that words it when it is read, as the tab
+ * labels are, so the panel's header, its name on the rail and in Settings,
+ * its buttons' names and the card a button puts up follow a language change.
  */
-function wordPanelTitles(manifest: PluginManifest): PluginManifest {
+function wordAppPanels(manifest: PluginManifest): PluginManifest {
   for (const panel of manifest.contributes.sidePanels) {
     const word = appPanelTitleWords(panel.id);
     if (word) Object.defineProperty(panel, "title", { get: word, enumerable: true });
+    for (const button of panel.header ?? []) {
+      const label = appPanelHeaderWords(panel.id, button.id);
+      if (label) Object.defineProperty(button, "label", { get: label, enumerable: true });
+    }
+    for (const [name, card] of Object.entries(panel.cards ?? {})) {
+      const title = appPanelCardTitleWords(panel.id, name);
+      if (title) Object.defineProperty(card, "title", { get: title, enumerable: true });
+    }
   }
   return manifest;
 }
 
-export const builtinManifest: PluginManifest = wordPanelTitles(
+export const builtinManifest: PluginManifest = wordAppPanels(
   wordSectionLabels(
     parsePluginManifest({
       id: BUILTIN_PLUGIN_ID,
@@ -190,7 +204,7 @@ export const builtinManifest: PluginManifest = wordPanelTitles(
 export function gatedManifest(gate: AppPanelGate): PluginManifest | null {
   const folders = APP_PANEL_FOLDERS.filter((folder) => folder.gate === gate);
   if (folders.length === 0) return null;
-  return wordPanelTitles(
+  return wordAppPanels(
     parsePluginManifest({
       id: gatedPluginId(gate),
       name: "Infinitary",
