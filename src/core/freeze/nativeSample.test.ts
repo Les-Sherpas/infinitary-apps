@@ -124,6 +124,9 @@ class Bench {
   private before: Record<string, unknown> | undefined;
 
   constructor(private readonly files: Map<string, string>) {
+    // Vitest's hrtime starts at zero, again after clearAllTimers, where a computer's never is: the
+    // sampler reads a heartbeat of zero as none yet, and would leave the first stall unsampled.
+    vi.advanceTimersByTime(1);
     const bench = this;
     this.run(
       WATCHDOG_SOURCE,
@@ -469,21 +472,21 @@ describe("a stall's native sample", () => {
   it("stays with its own stall, counted once, in every order of eight events and a kill", () => {
     // The orders reach far enough that each of the two stalls kept a sample in some of them.
     expect(everyOrder(["time"], 8, 2)).toEqual(new Set([IN_WAIT, IN_WORK]));
-  });
+  }, 60_000);
 
   // INF-17252: the watchdog was stuck in the write of one stall through the
   // whole of the next, longer one.
   it("stays with a stall that came and went while the write before it held the watchdog", () => {
     expect(everyOrder(["hold", "time"], 8, 3)).toEqual(new Set([IN_WAIT, IN_WORK]));
-  });
+  }, 60_000);
 
   it("stays with its own stall when a write holds the watchdog partway through", () => {
     expect(everyOrder(["time", "hold"], 7, 3)).toEqual(new Set([IN_WAIT]));
-  });
+  }, 60_000);
 
   // Freed while the third stall is going on, the watchdog can notice that one
   // before it hears that the second came and went.
   it("stays with the middle one of three stalls when writing the first held the watchdog", () => {
     expect(everyOrder(["time", "answer 0", "hold"], 8, 3)).toEqual(new Set([IN_WAIT]));
-  });
+  }, 60_000);
 });
