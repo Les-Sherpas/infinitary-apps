@@ -40459,6 +40459,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `أجرِ مكالمتك الأولى من نافذة Infinitary، حيث يطلب macOS استخدام الميكروفون.`;
+      case "cs":
+        return `První hovor zahajte v okně aplikace Infinitary, kde se macOS zeptá na použití mikrofonu.`;
       case "de":
         return `Führ deinen ersten Anruf im Fenster von Infinitary, wo macOS nach dem Mikrofon fragt.`;
       case "es":
@@ -40492,6 +40494,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `اختيار نموذج الصوت المباشر يفتح نافذة Infinitary، فاختره هناك.`;
+      case "cs":
+        return `Výběr modelu živého hlasu otevře okno aplikace Infinitary, proto ho vyberte tam.`;
       case "de":
         return `Ein Live-Sprachmodell zu wählen öffnet das Fenster von Infinitary, wähl es also dort.`;
       case "es":
@@ -220810,6 +220814,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `كتم صوت المكالمة من أي تطبيق`;
+      case "cs":
+        return `Ztlumit hovor z libovolné aplikace`;
       case "de":
         return `Anruf aus jeder App stumm schalten`;
       case "es":
@@ -220843,6 +220849,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تغيير المفتاح الذي يكتم صوت المكالمة من أي تطبيق`;
+      case "cs":
+        return `Změnit klávesu, která ztlumí hovor z libovolné aplikace`;
       case "de":
         return `Taste ändern, die einen Anruf aus jeder App stumm schaltet`;
       case "es":
@@ -220877,6 +220885,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `أثناء المكالمة، اضغط ${key} في أي تطبيق، حتى في لعبة بملء الشاشة، لكتم الميكروفون أو إعادة تشغيله. يعمل ما دام إظهار البطاقات فوق التطبيقات الأخرى مفعّلًا.`;
+      case "cs":
+        return `Během hovoru stiskněte ${key} v libovolné aplikaci, i ve hře na celou obrazovku, a ztlumíte mikrofon nebo zrušíte jeho ztlumení. Funguje to, když jsou karty nad jinými aplikacemi zapnuté.`;
       case "de":
         return `Drück während eines Anrufs ${key} in jeder App, auch in einem Spiel im Vollbild, um dein Mikrofon stumm oder wieder laut zu schalten. Das geht, solange Karten über anderen Apps an sind.`;
       case "es":
@@ -220913,6 +220923,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لم يقبل ${system} ${key}. تحتفظ المكالمات بـ ${kept}.`;
+      case "cs":
+        return `Systém ${system} klávesu ${key} nepřijal. Hovory dál používají ${kept}.`;
       case "de":
         return `${system} hat ${key} nicht angenommen. Anrufe behalten ${kept}.`;
       case "es":
@@ -220947,6 +220959,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لا يمكن لـ ${key} كتم صوت المكالمة: اختر مفتاحًا مع Control أو Option أو Command، غير Esc وTab وReturn والمسافة وDelete.`;
+      case "cs":
+        return `Klávesou ${key} hovor ztlumit nelze: vyberte klávesu s Control, Option nebo Command, kromě kláves Esc, Tab, Return, Delete a mezerníku.`;
       case "de":
         return `${key} kann keinen Anruf stumm schalten: Wähl eine Taste mit Control, Option oder Command, außer Esc, Tab, Return, Leertaste oder Löschen.`;
       case "es":
@@ -220981,6 +220995,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لا يمكن لـ ${key} كتم صوت المكالمة: اختر مفتاحًا مع Ctrl أو Alt، غير Esc وTab وEnter والمسافة وBackspace.`;
+      case "cs":
+        return `Klávesou ${key} hovor ztlumit nelze: vyberte klávesu s Ctrl nebo Alt, kromě kláves Esc, Tab, Enter, Backspace a mezerníku.`;
       case "de":
         return `${key} kann keinen Anruf stumm schalten: Wähl eine Taste mit Ctrl oder Alt, außer Esc, Tab, Enter, Leertaste oder Rücktaste.`;
       case "es":
@@ -221014,6 +221030,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `جارٍ تسجيل مفتاح لكتم صوت المكالمة`;
+      case "cs":
+        return `Nahrává se klávesa pro ztlumení hovoru`;
       case "de":
         return `Taste zum Stummschalten eines Anrufs wird aufgenommen`;
       case "es":
@@ -221048,6 +221066,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `${key} يُظهر البطاقات بالفعل. اختر مفتاحًا آخر.`;
+      case "cs":
+        return `Klávesa ${key} už zobrazuje karty. Vyberte jinou klávesu.`;
       case "de":
         return `${key} zeigt schon die Karten. Wähl eine andere Taste.`;
       case "es":
@@ -221084,6 +221104,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يستخدم ${system} المفتاح ${key} لأحد اختصاراته. تحتفظ المكالمات بـ ${kept}.`;
+      case "cs":
+        return `Systém ${system} používá ${key} pro jednu ze svých klávesových zkratek. Hovory dál používají ${kept}.`;
       case "de":
         return `${system} nutzt ${key} für eines seiner eigenen Kürzel. Anrufe behalten ${kept}.`;
       case "es":
@@ -221119,6 +221141,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لم يقبل ${system} ${key} لهذه المكالمة، لذا لا يفعل شيئًا الآن. اختر مفتاحًا آخر.`;
+      case "cs":
+        return `Systém ${system} klávesu ${key} pro tento hovor nepřijal, takže teď nic nedělá. Vyberte jinou klávesu.`;
       case "de":
         return `${system} hat ${key} für diesen Anruf nicht angenommen, daher tut die Taste gerade nichts. Wähl eine andere Taste.`;
       case "es":
@@ -221615,6 +221639,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `${key} يكتم صوت المكالمة بالفعل. اختر مفتاحًا آخر.`;
+      case "cs":
+        return `Klávesa ${key} už ztlumuje hovor. Vyberte jinou klávesu.`;
       case "de":
         return `${key} schaltet schon einen Anruf stumm. Wähl eine andere Taste.`;
       case "es":

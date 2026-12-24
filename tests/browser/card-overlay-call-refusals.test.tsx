@@ -24,10 +24,11 @@ test("with no live voice model, Call in the overlay says so and keeps Infinitary
   expect(bridge.requests("inf:call:start")).toHaveLength(1);
   const notice = document.querySelector('[data-call-notice="no-model"]') as HTMLElement;
   expect(notice.textContent).toBe(
-    "Picking a live voice model opens Infinitary’s window, so pick one there.Open settings",
+    "Picking a live voice model opens Infinitary’s window, so pick one there.DismissOpen settings",
   );
-  const open = notice.querySelector("button") as HTMLButtonElement;
-  expect(open.textContent).toBe("Open settings");
+  const open = [...notice.querySelectorAll("button")].find(
+    (b) => b.textContent === "Open settings",
+  ) as HTMLButtonElement;
   expect(open.getAttribute("aria-disabled")).toBe("true");
   expect(open.getAttribute("aria-description")).toBe(
     "This choice opens Infinitary’s window, so make it there.",

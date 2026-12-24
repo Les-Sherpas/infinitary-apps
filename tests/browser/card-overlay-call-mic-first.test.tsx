@@ -22,7 +22,7 @@ test("before macOS has asked about the microphone, Call in the overlay starts no
 
   await expect.poll(() => document.querySelector('[data-call-notice="mic-first"]')).not.toBeNull();
   const notice = document.querySelector('[data-call-notice="mic-first"]') as HTMLElement;
-  expect(notice.querySelector("button")).toBeNull();
+  expect([...notice.querySelectorAll("button")].map((b) => b.textContent)).toEqual(["Dismiss"]);
   expect(bridge.requests("inf:call:start")).toEqual([]);
   expect(document.querySelector("[data-call-row]")).toBeNull();
 });

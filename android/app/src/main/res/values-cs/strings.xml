@@ -1311,6 +1311,8 @@
     <string name="cardNoteToolBox">Rámeček nebo bod</string>
     <string name="cardNoteToolLine">Čára od ruky</string>
     <string name="cardNoteUnavailable">Tuto část nelze v tomto zobrazení ukázat</string>
+    <string name="cardOverlayCallMicFirst">První hovor zahajte v okně aplikace Infinitary, kde se macOS zeptá na použití mikrofonu.</string>
+    <string name="cardOverlayCallNoModel">Výběr modelu živého hlasu otevře okno aplikace Infinitary, proto ho vyberte tam.</string>
     <string name="cardOverlayHide">Skrýt karty</string>
     <string name="cardOverlayNothing">Žádné karty nečekají</string>
     <string name="cardOverlayOpensWindow">Tato volba otevře okno aplikace Infinitary, proto ji proveďte tam.</string>
@@ -8214,6 +8216,16 @@
     <string name="settingsKeepHomeWaits">Slučování, pushování a použití tajných údajů počká, dokud jednoho neponecháte. Ten, kterého neponecháte, přestane spouštět vašeho prvního důstojníka a ponechá si kopii toho druhého.</string>
     <string name="settingsKeyboardAddBeside">Přidat k ostatním</string>
     <string name="settingsKeyboardAnywhere">Kdekoli</string>
+    <string name="settingsKeyboardCallMute">Ztlumit hovor z libovolné aplikace</string>
+    <string name="settingsKeyboardCallMuteChangeLabel">Změnit klávesu, která ztlumí hovor z libovolné aplikace</string>
+    <string name="settingsKeyboardCallMuteDescription">Během hovoru stiskněte %1$s v libovolné aplikaci, i ve hře na celou obrazovku, a ztlumíte mikrofon nebo zrušíte jeho ztlumení. Funguje to, když jsou karty nad jinými aplikacemi zapnuté.</string>
+    <string name="settingsKeyboardCallMuteKept">Systém %3$s klávesu %2$s nepřijal. Hovory dál používají %1$s.</string>
+    <string name="settingsKeyboardCallMuteNotAllowed">Klávesou %1$s hovor ztlumit nelze: vyberte klávesu s Control, Option nebo Command, kromě kláves Esc, Tab, Return, Delete a mezerníku.</string>
+    <string name="settingsKeyboardCallMuteNotAllowedWindows">Klávesou %1$s hovor ztlumit nelze: vyberte klávesu s Ctrl nebo Alt, kromě kláves Esc, Tab, Enter, Backspace a mezerníku.</string>
+    <string name="settingsKeyboardCallMuteRecording">Nahrává se klávesa pro ztlumení hovoru</string>
+    <string name="settingsKeyboardCallMuteSame">Klávesa %1$s už zobrazuje karty. Vyberte jinou klávesu.</string>
+    <string name="settingsKeyboardCallMuteSystem">Systém %3$s používá %2$s pro jednu ze svých klávesových zkratek. Hovory dál používají %1$s.</string>
+    <string name="settingsKeyboardCallMuteTaken">Systém %2$s klávesu %1$s pro tento hovor nepřijal, takže teď nic nedělá. Vyberte jinou klávesu.</string>
     <string name="settingsKeyboardCancel">Zrušit</string>
     <string name="settingsKeyboardCardOverlay">Zobrazovat karty nad jinými aplikacemi</string>
     <string name="settingsKeyboardCardOverlayArm">Karty nad jinými aplikacemi zatím na počítačích s Windows na Arm nefungují, proto tento přepínač zůstává vypnutý.</string>
@@ -8227,6 +8239,7 @@
     <string name="settingsKeyboardCardOverlayPress">Stiskněte klávesu s Control, Option nebo Command. Esc ruší.</string>
     <string name="settingsKeyboardCardOverlayPressWindows">Stiskněte klávesu s Ctrl nebo Alt. Esc ruší.</string>
     <string name="settingsKeyboardCardOverlayRecording">Nahrává se klávesa pro karty nad jinými aplikacemi</string>
+    <string name="settingsKeyboardCardOverlaySame">Klávesa %1$s už ztlumuje hovor. Vyberte jinou klávesu.</string>
     <string name="settingsKeyboardCardOverlaySystem">Systém %2$s používá %1$s pro jednu ze svých klávesových zkratek. Vyberte jinou klávesu.</string>
     <string name="settingsKeyboardCardOverlaySystemKept">Systém %3$s používá %2$s pro jednu ze svých klávesových zkratek. Karty dál používají %1$s.</string>
     <string name="settingsKeyboardCardOverlayTaken">Systém %2$s klávesu %1$s nepřijal, takže teď nic nedělá. Vyberte jinou klávesu.</string>

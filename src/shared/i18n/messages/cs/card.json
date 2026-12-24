@@ -528,6 +528,8 @@
   "cardNoteToolBox": "Rámeček nebo bod",
   "cardNoteToolLine": "Čára od ruky",
   "cardNoteUnavailable": "Tuto část nelze v tomto zobrazení ukázat",
+  "cardOverlayCallMicFirst": "První hovor zahajte v okně aplikace Infinitary, kde se macOS zeptá na použití mikrofonu.",
+  "cardOverlayCallNoModel": "Výběr modelu živého hlasu otevře okno aplikace Infinitary, proto ho vyberte tam.",
   "cardOverlayHide": "Skrýt karty",
   "cardOverlayNothing": "Žádné karty nečekají",
   "cardOverlayOpensWindow": "Tato volba otevře okno aplikace Infinitary, proto ji proveďte tam.",

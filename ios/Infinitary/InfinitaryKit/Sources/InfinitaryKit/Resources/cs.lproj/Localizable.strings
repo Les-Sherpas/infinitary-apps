@@ -954,6 +954,8 @@
 "cardNoteToolBox" = "Rámeček nebo bod";
 "cardNoteToolLine" = "Čára od ruky";
 "cardNoteUnavailable" = "Tuto část nelze v tomto zobrazení ukázat";
+"cardOverlayCallMicFirst" = "První hovor zahajte v okně aplikace Infinitary, kde se macOS zeptá na použití mikrofonu.";
+"cardOverlayCallNoModel" = "Výběr modelu živého hlasu otevře okno aplikace Infinitary, proto ho vyberte tam.";
 "cardOverlayHide" = "Skrýt karty";
 "cardOverlayNothing" = "Žádné karty nečekají";
 "cardOverlayOpensWindow" = "Tato volba otevře okno aplikace Infinitary, proto ji proveďte tam.";
@@ -6663,6 +6665,16 @@
 "settingsKeepHomeWaits" = "Slučování, pushování a použití tajných údajů počká, dokud jednoho neponecháte. Ten, kterého neponecháte, přestane spouštět vašeho prvního důstojníka a ponechá si kopii toho druhého.";
 "settingsKeyboardAddBeside" = "Přidat k ostatním";
 "settingsKeyboardAnywhere" = "Kdekoli";
+"settingsKeyboardCallMute" = "Ztlumit hovor z libovolné aplikace";
+"settingsKeyboardCallMuteChangeLabel" = "Změnit klávesu, která ztlumí hovor z libovolné aplikace";
+"settingsKeyboardCallMuteDescription" = "Během hovoru stiskněte %1$@ v libovolné aplikaci, i ve hře na celou obrazovku, a ztlumíte mikrofon nebo zrušíte jeho ztlumení. Funguje to, když jsou karty nad jinými aplikacemi zapnuté.";
+"settingsKeyboardCallMuteKept" = "Systém %3$@ klávesu %2$@ nepřijal. Hovory dál používají %1$@.";
+"settingsKeyboardCallMuteNotAllowed" = "Klávesou %1$@ hovor ztlumit nelze: vyberte klávesu s Control, Option nebo Command, kromě kláves Esc, Tab, Return, Delete a mezerníku.";
+"settingsKeyboardCallMuteNotAllowedWindows" = "Klávesou %1$@ hovor ztlumit nelze: vyberte klávesu s Ctrl nebo Alt, kromě kláves Esc, Tab, Enter, Backspace a mezerníku.";
+"settingsKeyboardCallMuteRecording" = "Nahrává se klávesa pro ztlumení hovoru";
+"settingsKeyboardCallMuteSame" = "Klávesa %1$@ už zobrazuje karty. Vyberte jinou klávesu.";
+"settingsKeyboardCallMuteSystem" = "Systém %3$@ používá %2$@ pro jednu ze svých klávesových zkratek. Hovory dál používají %1$@.";
+"settingsKeyboardCallMuteTaken" = "Systém %2$@ klávesu %1$@ pro tento hovor nepřijal, takže teď nic nedělá. Vyberte jinou klávesu.";
 "settingsKeyboardCancel" = "Zrušit";
 "settingsKeyboardCardOverlay" = "Zobrazovat karty nad jinými aplikacemi";
 "settingsKeyboardCardOverlayArm" = "Karty nad jinými aplikacemi zatím na počítačích s Windows na Arm nefungují, proto tento přepínač zůstává vypnutý.";
@@ -6676,6 +6688,7 @@
 "settingsKeyboardCardOverlayPress" = "Stiskněte klávesu s Control, Option nebo Command. Esc ruší.";
 "settingsKeyboardCardOverlayPressWindows" = "Stiskněte klávesu s Ctrl nebo Alt. Esc ruší.";
 "settingsKeyboardCardOverlayRecording" = "Nahrává se klávesa pro karty nad jinými aplikacemi";
+"settingsKeyboardCardOverlaySame" = "Klávesa %1$@ už ztlumuje hovor. Vyberte jinou klávesu.";
 "settingsKeyboardCardOverlaySystem" = "Systém %2$@ používá %1$@ pro jednu ze svých klávesových zkratek. Vyberte jinou klávesu.";
 "settingsKeyboardCardOverlaySystemKept" = "Systém %3$@ používá %2$@ pro jednu ze svých klávesových zkratek. Karty dál používají %1$@.";
 "settingsKeyboardCardOverlayTaken" = "Systém %2$@ klávesu %1$@ nepřijal, takže teď nic nedělá. Vyberte jinou klávesu.";
