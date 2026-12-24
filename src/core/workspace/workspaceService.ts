@@ -1231,9 +1231,9 @@ export class WorkspaceService {
   /**
    * What removing the worktree would lose, by the one reading every
    * computer uses (`unmergedWork`): edits the kept commit does not hold,
-   * and commits of its checkout and its branch that neither landed (its
-   * repository's checked-out HEAD or a tracked integration ref,
-   * `trackedIntegrationRefs`) nor are in `kept`. Without `strict`, a
+   * and commits of its branch, and those its checkout made, that neither
+   * landed (its repository's checked-out HEAD or a tracked integration
+   * ref, `trackedIntegrationRefs`) nor are in `kept`. Without `strict`, a
    * missing worktree or branch counts as nothing to lose, so a discard can
    * still clean up the bookkeeping.
    */

@@ -795,6 +795,7 @@
         "!src/core/workspace/worktreeSeeds.integration.test.ts",
         "!src/core/workspace/takeBackCopy.bounded.test.ts",
         "!src/core/workspace/detachedReviewCopy.bounded.test.ts",
+        "!src/core/workspace/unmergedWork.bounded.test.ts",
         "!src/core/workspace/unmarkedBranch.bounded.test.ts",
         "!src/core/workspace/workMove.test.ts",
         "!src/main/host/darwinKeychain.scratch.test.ts",

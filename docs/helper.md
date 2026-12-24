@@ -1256,7 +1256,8 @@ A task runs in a working copy of its own on the computer that runs it, made from
 **One rule on every computer.**
 The home's own working copies and each computer's that runs work go by the same code:
 
-- **What a copy holds that never merged** has one reading (`unmergedWork`, `src/core/workspace/unmergedWork.ts`): its uncommitted edits, tracked or untracked, and the commits of its checkout and of its task branch that are on neither the main line nor in the commit its work was kept in.
+- **What a copy holds that never merged** has one reading (`unmergedWork`, `src/core/workspace/unmergedWork.ts`): its uncommitted edits, tracked or untracked, and the commits of its task branch and those its checkout made that are on neither the main line nor in the commit its work was kept in.
+  A commit its checkout only took in, one a checkout or a reset moved it to that its HEAD log never shows it making, such as a pull request's head or another branch it read, is someone else's and never counts (#1600); the save before a removal still keeps it (`keepUnlandedWork`), and the pool clears a copy's HEAD log before it hands the copy to the next task.
   The home's close, a discard's warning, `inf:working-copy:status` and `retire`, the leftover rules and uninstalling a computer that runs work all read it there (`holdsUnmergedWork`).
 - **A copy's shape** is one typed reading built by one function on every computer (`copyShapeOf`, `src/core/computers/copies.ts`) and read through the port's copies side (`shape`): its folder, null for a task branch left with no folder, what it holds unmerged, whether its task closed and it is still there, kept after a failed save, and that leftover branch.
   A task branch whose folder a removal cut short left behind is a copy on every computer: the home's side reads its record's branch, and a computer that runs work finds such branches in its repositories each time it starts and lists them in its roster as working copies.
