@@ -27,7 +27,7 @@ it("names the ask just raised while an earlier ask's card is still listed", asyn
       }),
     raise: (card) => {
       clock += 1000;
-      cards.push({ ...card, author: "host", priority: 0, status: "open", createdAt: clock });
+      cards.push({ ...card, author: "host", priority: 0, status: "ready", createdAt: clock });
     },
     withdraw: () => {},
     changed: () => {},
