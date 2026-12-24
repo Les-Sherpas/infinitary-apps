@@ -1,4 +1,10 @@
-import { type BatchChange, repairFixesOf, repairTrialOf, waitingUntilWords } from "@shared/batches";
+import {
+  type BatchChange,
+  type BatchRecord,
+  repairFixesOf,
+  repairTrialOf,
+  waitingUntilWords,
+} from "@shared/batches";
 import { describe, expect, it } from "vitest";
 import { failed, id, passed, REPO, running, setup } from "../../../tests/helpers/batchesHarness";
 import { BATCH_WORDS } from "./batches";
@@ -285,6 +291,45 @@ describe("a held batch's early run with its declared fix", () => {
       expect.arrayContaining([held.head, run]),
     );
     expect(builtOnVersions(home.record(), FIX.taskId)).not.toContain(run);
+  });
+
+  // The independent review of INF-17016: the version a change was carried in was kept without
+  // that change once it left the batch, and then named as the change's own base.
+  it("keeps a version with every change it carried once one leaves the batch, and never names it as that change's own base", async () => {
+    const home = setup();
+    home.approve(PARSER);
+    home.approve(EXPORT);
+    await home.pass();
+    // Each approval asks for a pass of its own: this one ends after the last of them.
+    await home.pass();
+    const first = home.open().head;
+    const carried = {
+      head: first,
+      members: [
+        { taskId: PARSER.taskId, head: PARSER.head },
+        { taskId: EXPORT.taskId, head: EXPORT.head },
+      ],
+    };
+
+    // The export's next version is built on the batch that carries its first one: its approval
+    // takes the first out, and the batch stands on that version until it is combined again.
+    const exportAgain = { ...EXPORT, head: "e7d6c5b4a39281706f5e4d3c2b1a09f8e7d6c5b4" };
+    home.builtOn.set(exportAgain.head, first);
+    let left: BatchRecord | undefined;
+    home.whileCombining(() => {
+      left = home.record();
+    });
+    await home.approve(exportAgain);
+    await home.pass();
+
+    expect(left?.open).toMatchObject({ head: first, stale: true, earlier: [carried] });
+    expect(left?.open?.members.map((member) => member.taskId)).toEqual(["t-parser"]);
+    expect(home.open().head).not.toBe(first);
+    expect(home.open().earlier).toEqual([carried]);
+    for (const record of [left as BatchRecord, home.record()]) {
+      expect(builtOnVersions(record, EXPORT.taskId)).not.toContain(first);
+      expect(builtOnVersions(record, LEGEND.taskId)).toContain(first);
+    }
   });
 
   it("keeps the hold when the run fails, tells the fix's crewmate once, and stays held when that version is approved anyway", async () => {
