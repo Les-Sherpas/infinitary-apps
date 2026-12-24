@@ -3,9 +3,9 @@ import { once } from "node:events";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import koffi from "koffi";
-import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { bundleGuard } from "../../../tests/helpers/guardBundle";
-import { canPause, MAC_PAUSES_ITSELF, pausesOf } from "../../../tests/helpers/pausedProcess";
+import { canPause, pausesOf } from "../../../tests/helpers/pausedProcess";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { silenceTimesAt } from "./rule";
 import { serverProcess } from "./serverProcess";
@@ -15,13 +15,13 @@ import { serverProcess } from "./serverProcess";
  * processor time and kill: a server paused by the system "is woken by a
  * guard outside its process", one that stays paused is ended once, and "a
  * stuck main thread and a busy one must never be restarted". The guard and
- * the server are real programs; the guard counts twenty times as fast.
+ * the server are real programs; the guard counts ten times as fast.
  */
 
-// Each case waits out the guard's five minutes, which take fifteen seconds here.
-vi.setConfig({ testTimeout: 120_000, hookTimeout: 120_000 });
+// Each case waits out the guard's five minutes, which take half a minute here.
+vi.setConfig({ testTimeout: 300_000, hookTimeout: 120_000 });
 
-const SPEED = 20;
+const SPEED = 10;
 const TIMES = silenceTimesAt(SPEED);
 /** Past the end of a paused server by half as long again. */
 const PAST_THE_END = 1.5 * TIMES.endAfter;
@@ -34,7 +34,7 @@ beforeAll(async () => {
 });
 
 const servers: ChildProcess[] = [];
-afterEach(() => {
+afterAll(() => {
   for (const server of servers.splice(0)) server.kill("SIGKILL");
 });
 
@@ -46,6 +46,8 @@ async function guarded(dataDir = scratchDir("infinitary-guarded-")) {
     if (message.outcome) lines.push(message as (typeof lines)[number]);
   });
   await once(child, "message");
+  const answers: unknown[] = [];
+  child.on("message", (message: { answer?: unknown }) => answers.push(message.answer));
   // Its guard sees it run before anything goes wrong.
   await sleep(6 * TIMES.beat);
   const pid = child.pid ?? -1;
@@ -57,12 +59,11 @@ async function guarded(dataDir = scratchDir("infinitary-guarded-")) {
     lines,
     noted: () => (existsSync(note) ? readFileSync(note, "utf8") : ""),
     running: () => child.exitCode === null && child.signalCode === null,
+    pauses: () => pausesOf(pid, (source) => child.send(source)),
+    /** Whether it still runs what it is sent, once it does. */
     answers: async () => {
       child.send("7 * 6");
-      for (;;) {
-        const [message] = await once(child, "message");
-        if (message.answer === 42) return true;
-      }
+      await expect.poll(() => answers, { timeout: 60_000 }).toContain(42);
     },
   };
 }
@@ -70,31 +71,28 @@ async function guarded(dataDir = scratchDir("infinitary-guarded-")) {
 describe.runIf(canPause())("a server the system pauses", () => {
   it("is woken in the same process and says how long it was silent", async () => {
     const server = await guarded();
-    const { once: pause } = pausesOf(server.pid);
-    if (pause) pause();
-    else server.child.send(MAC_PAUSES_ITSELF);
+    server.pauses().once();
     await expect.poll(() => server.lines, { timeout: 60_000 }).toHaveLength(1);
     expect(server.lines[0]?.outcome).toBe("woken");
     expect(server.lines[0]?.silentMs).toBeGreaterThanOrEqual(TIMES.wakeAfter);
-    expect(await server.answers()).toBe(true);
+    await server.answers();
     expect(server.running()).toBe(true);
   });
 
   it("is ended once when no wake brings it back, and the next one within the hour is not", async () => {
     const first = await guarded();
-    pausesOf(first.pid).held();
-    await expect.poll(first.running, { timeout: 90_000 }).toBe(false);
+    first.pauses().held();
+    await expect.poll(first.running, { timeout: 180_000 }).toBe(false);
     if (POSIX) expect(first.child.signalCode).toBe("SIGKILL");
     expect(first.noted().match(/is woken/g)?.length).toBeGreaterThanOrEqual(3);
 
     const next = await guarded(first.dataDir);
     await expect.poll(() => next.lines).toMatchObject([{ outcome: "restarted" }]);
-    const pauses = pausesOf(next.pid);
+    const pauses = next.pauses();
     pauses.held();
     await sleep(PAST_THE_END);
     expect(next.running()).toBe(true);
-    pauses.letGo();
-    expect(await next.answers()).toBe(true);
+    if (pauses.letGo()) await next.answers();
   });
 });
 
@@ -103,22 +101,25 @@ const NOT_ANSWERING = {
   "a main thread stuck in a wait": `Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ${PAST_THE_END})`,
   "a busy main thread": `{ const until = Date.now() + ${PAST_THE_END}; while (Date.now() < until); }`,
 };
-it.each(Object.entries(NOT_ANSWERING))("never ends a server with %s", async (_what, source) => {
-  const server = await guarded();
-  server.child.send(source);
-  await sleep(PAST_THE_END);
-  expect(await server.answers()).toBe(true);
-  expect(server.noted()).not.toMatch(/is ended/);
-});
+it.concurrent.each(Object.entries(NOT_ANSWERING))(
+  "never ends a server with %s",
+  async (_what, source) => {
+    const server = await guarded();
+    server.child.send(source);
+    await sleep(PAST_THE_END);
+    await server.answers();
+    expect(server.noted()).not.toMatch(/is ended/);
+  },
+);
 
-it.runIf(POSIX)("leaves a server a person stopped with a signal stopped", async () => {
+it.concurrent.runIf(POSIX)("leaves a server a person stopped with a signal stopped", async () => {
   const server = await guarded();
   server.child.kill("SIGSTOP");
   await sleep(PAST_THE_END);
   expect(server.noted()).toBe("");
   expect(await (await serverProcess(server.pid))?.read()).toMatchObject({ held: true });
   server.child.kill("SIGCONT");
-  expect(await server.answers()).toBe(true);
+  await server.answers();
 });
 
 it.runIf(!POSIX)("reads a program a debugger holds as held", async () => {

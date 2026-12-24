@@ -748,8 +748,8 @@ test("the Windows installer installs for this person, offers Git, starts the com
     // The guard trusts only a server it has seen use processor time.
     await new Promise((resolve) => setTimeout(resolve, 30_000));
     const earlier = guardNotes().length;
-    const suspended = pausesOf(guarded.pid);
-    suspended.once?.();
+    const suspended = pausesOf(guarded.pid, () => {});
+    suspended.once();
     await expect
       .poll(() => guardNotes().slice(earlier), { timeout: 150_000 })
       .toContain("the server answers again");

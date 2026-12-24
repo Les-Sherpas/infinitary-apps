@@ -8,7 +8,7 @@ import { SILENCE_RECORD_FILE } from "../../src/core/silence/record";
 import { silenceTimesAt } from "../../src/core/silence/rule";
 import { RUN_MARKER, RunMarkerSchema } from "../../src/main/runCommand";
 import { runLabelOf } from "../../src/shared/codeNames";
-import { canPause, MAC_PAUSES_ITSELF, pausesOf } from "../helpers/pausedProcess";
+import { canPause, pausesOf } from "../helpers/pausedProcess";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
 import { endCommands, run, runEnv } from "./commandRun";
@@ -64,10 +64,14 @@ test.afterEach(async () => {
   }
 });
 
-/** Runs `source` in the main process of a run started with `--inspect=0`; what it answers, once it does. */
-async function insideOf(ran: ReturnType<typeof run>) {
-  await expect.poll(ran.error, { timeout: 60_000 }).toMatch(/Debugger listening on ws:\/\//);
-  const socket = new WebSocket(/Debugger listening on (ws:\S+)/.exec(ran.error())?.[1] ?? "");
+/**
+ * Runs `source` in the main process of a run started with `--inspect=0`; what it answers, once it
+ * does. `said` holds the output of every run so far, of which this is the `nth`.
+ */
+async function insideOf(said: () => string, nth = 1) {
+  const addresses = () => [...said().matchAll(/Debugger listening on (ws:\S+)/g)];
+  await expect.poll(() => addresses().length, { timeout: 60_000 }).toBeGreaterThanOrEqual(nth);
+  const socket = new WebSocket(addresses()[nth - 1]?.[1] ?? "");
   await new Promise((resolve, reject) => {
     socket.onopen = resolve;
     socket.onerror = reject;
@@ -129,6 +133,7 @@ test("a first mate the system pauses is woken with its turn still going, and one
     seedMockModelCatalog(userDataDir, mockModelsJson(provider.port));
     const homeDir = scratchDir("infinitary-silence-guard-home-");
     standIn = serviceManagerStandIn(homeDir);
+    standIn.switches(LABEL, ["--inspect=0"]);
     const opened = await launchApp({
       userDataDir,
       homeDir,
@@ -138,6 +143,8 @@ test("a first mate the system pauses is woken with its turn still going, and one
     const manager = standIn;
     const holder = () =>
       RunMarkerSchema.parse(JSON.parse(readFileSync(join(userDataDir, RUN_MARKER), "utf8"))).pid;
+    const pausesOfRun = async (nth: number) =>
+      pausesOf(holder(), await insideOf(() => manager.said(LABEL), nth));
     let pauses: ReturnType<typeof pausesOf> | undefined;
     try {
       await test.step("a crewmate's turn is going as the first mate is paused", async () => {
@@ -147,10 +154,9 @@ test("a first mate the system pauses is woken with its turn still going, and one
         await input.press("Enter");
         await expect.poll(() => provider.heldRequests(), { timeout: 60_000 }).toBe(1);
       });
-      const first = holder();
 
       await test.step("paused past every wake, it is ended once and started again", async () => {
-        pauses = pausesOf(first);
+        pauses = await pausesOfRun(1);
         pauses.held();
         await expect
           .poll(() => manager.runs(LABEL).length, { timeout: 60_000 + 2 * TIMES.endAfter })
@@ -167,12 +173,14 @@ test("a first mate the system pauses is woken with its turn still going, and one
       });
 
       await test.step("paused again within the hour, it is only woken", async () => {
-        pauses = pausesOf(holder());
+        pauses = await pausesOfRun(2);
         pauses.held();
         await sleep(PAST_THE_END);
         expect(manager.runs(LABEL)).toHaveLength(2);
-        pauses.letGo();
+        expect(guardLog(userDataDir).match(/is ended/g)).toHaveLength(1);
+        const goesOn = pauses.letGo();
         pauses = undefined;
+        if (!goesOn) return;
         await expect
           .poll(() => silentLines(page).catch(() => []), { timeout: 60_000 })
           .toHaveLength(2);
@@ -196,7 +204,7 @@ test("a first mate the system pauses once goes on in the same process with the t
     seedMockModelCatalog(userDataDir, mockModelsJson(provider.port));
     const ran = run(await runEnv(userDataDir, GUARD), [], ["--inspect=0"]);
     await ran.started();
-    const inside = await insideOf(ran);
+    const inside = await insideOf(ran.error);
     const opened = await launchApp({ userDataDir });
     try {
       const { page } = opened;
@@ -208,9 +216,7 @@ test("a first mate the system pauses once goes on in the same process with the t
       await expect.poll(() => provider.heldRequests(), { timeout: 60_000 }).toBe(1);
 
       const pausedAt = Date.now();
-      const pause = pausesOf(ran.child.pid ?? -1).once;
-      if (pause) pause();
-      else void inside(MAC_PAUSES_ITSELF);
+      pausesOf(ran.child.pid ?? -1, inside).once();
       expect(await inside("6 * 7")).toBe(42);
       expect(Date.now() - pausedAt).toBeGreaterThanOrEqual(TIMES.wakeAfter - TIMES.beat);
 
@@ -258,7 +264,7 @@ test("a first mate whose main thread is stuck or busy is never restarted, and on
     });
     const ran = run(env, [], ["--inspect=0"]);
     await ran.started();
-    const inside = await insideOf(ran);
+    const inside = await insideOf(ran.error);
     // Its guard sees it run before anything goes wrong.
     await sleep(6 * TIMES.beat);
     return { ran, inside, userDataDir };
@@ -314,14 +320,15 @@ test("a computer that runs work is restarted once by its background when it stay
         )
         .toBe(true);
     const begin = async (args: string[]) => {
-      const running = work(["run", ...args], { ...me.env, ...GUARD });
+      const running = work(["run", ...args], { ...me.env, ...GUARD }, "", false, ["--inspect=0"]);
+      const pauses = pausesOf(running.child.pid ?? -1, await insideOf(running.error));
       await inReach();
       await sleep(6 * TIMES.beat);
-      return running;
+      return { ...running, pauses };
     };
 
     const first = await begin(["--background"]);
-    pausesOf(first.child.pid ?? -1).held();
+    first.pauses.held();
     await Promise.race([first.exited, sleep(60_000 + 2 * TIMES.endAfter)]);
     expect(first.child.signalCode).toBe("SIGKILL");
     // The background starts it again, as launchd and systemd do.
@@ -334,15 +341,16 @@ test("a computer that runs work is restarted once by its background when it stay
 
     await test.step("one started by hand is woken and left running", async () => {
       const byHand = await begin([]);
-      const pauses = pausesOf(byHand.child.pid ?? -1);
-      pauses.held();
+      byHand.pauses.held();
+      let goesOn = false;
       try {
         await sleep(PAST_THE_END);
         expect(byHand.child.exitCode).toBeNull();
         expect(byHand.child.signalCode).toBeNull();
       } finally {
-        pauses.letGo();
+        goesOn = byHand.pauses.letGo();
       }
+      if (!goesOn) return;
       await expect.poll(() => silentLines(page), { timeout: 60_000 }).toHaveLength(2);
       expect((await silentLines(page))[1]).toBe(lineOf("woken", COMPUTER));
     });

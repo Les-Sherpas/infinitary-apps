@@ -8,30 +8,33 @@ import koffi from "koffi";
  * A real program paused whole by its system, as macOS paused the first mate
  * (docs/run.md, "When the system pauses it"), with nothing a signal's stop
  * leaves behind: its state still reads running and its processor time stands
- * still. `once` is a pause one wake lifts; `held` stays through every wake
- * until `letGo`, or until the program is killed.
+ * still.
  */
 export type Pauses = {
-  /** Null where only the program can pause itself so: it runs `MAC_PAUSES_ITSELF`. */
-  once: (() => void) | null;
+  /** A pause one wake lifts. */
+  once: () => void;
+  /** A pause that stays through every wake, until `letGo` or until the program is killed. */
   held: () => void;
-  letGo: () => void;
+  /** False where the system lets no other program lift it, as macOS for Electron: only a kill ends that pause. */
+  letGo: () => boolean;
 };
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const CGROUPS = "/sys/fs/cgroup";
 
-/**
- * What a program on a Mac runs to pause itself as the system does, one count
- * a continue signal lifts. macOS gives no other program its task port.
- */
-export const MAC_PAUSES_ITSELF = `(() => {
+/** What a program on a Mac runs to make one system call on itself, which macOS lets no other program make on Electron. */
+const macCall = (call: string) => `(() => {
   const { createRequire } = process.getBuiltinModule("node:module");
   const koffi = createRequire(${JSON.stringify(join(ROOT, "package.json"))})("koffi");
   const system = koffi.load("/usr/lib/libSystem.B.dylib");
-  const self = koffi.decode(system.symbol("mach_task_self_"), "uint32");
-  system.func("int task_suspend(uint32_t task)")(self);
+  ${call};
 })()`;
+/** One count, which a continue signal lifts. */
+const MAC_ONCE = macCall(
+  'system.func("int task_suspend(uint32_t task)")(koffi.decode(system.symbol("mach_task_self_"), "uint32"))',
+);
+/** The system's own pause of one program, which no continue signal lifts. */
+const MAC_HELD = macCall('system.func("int pid_suspend(int pid)")(process.pid)');
 
 /** Linux freezes only a control group, and making one takes an administrator, as a hosted runner's account is. */
 export function canPause(): boolean {
@@ -45,17 +48,16 @@ export function canPause(): boolean {
   }
 }
 
-export function pausesOf(pid: number): Pauses {
-  if (process.platform === "darwin") return macPauses(pid);
+/** `inside` runs a script in the program itself, which is how it is paused on a Mac. */
+export function pausesOf(pid: number, inside: (source: string) => unknown): Pauses {
+  if (process.platform === "darwin")
+    return {
+      once: () => void inside(MAC_ONCE),
+      held: () => void inside(MAC_HELD),
+      letGo: () =>
+        koffi.load("/usr/lib/libSystem.B.dylib").func("int pid_resume(int pid)")(pid) === 0,
+    };
   return process.platform === "win32" ? windowsPauses(pid) : linuxPauses(pid);
-}
-
-function macPauses(pid: number): Pauses {
-  const system = koffi.load("/usr/lib/libSystem.B.dylib");
-  const call = (name: string) => {
-    if (system.func(`int ${name}(int pid)`)(pid) !== 0) throw new Error(`${name} refused ${pid}`);
-  };
-  return { once: null, held: () => call("pid_suspend"), letGo: () => call("pid_resume") };
 }
 
 /** Each resume lifts one count, so a held pause has more than any test's wakes. */
@@ -82,7 +84,10 @@ function windowsPauses(pid: number): Pauses {
   return {
     once: () => each("NtSuspendProcess", 1),
     held: () => each("NtSuspendProcess", HELD_COUNTS),
-    letGo: () => each("NtResumeProcess", HELD_COUNTS),
+    letGo: () => {
+      each("NtResumeProcess", HELD_COUNTS);
+      return true;
+    },
   };
 }
 
@@ -105,6 +110,9 @@ function linuxPauses(pid: number): Pauses {
   return {
     once: () => writeFileSync(join(own, "cgroup.freeze"), "1"),
     held: () => write(join(outer, "cgroup.freeze"), "1"),
-    letGo: () => write(join(outer, "cgroup.freeze"), "0"),
+    letGo: () => {
+      write(join(outer, "cgroup.freeze"), "0");
+      return true;
+    },
   };
 }
