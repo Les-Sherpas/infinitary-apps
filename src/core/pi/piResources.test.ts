@@ -854,7 +854,7 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // #660's approved plan (plain http to listed private sites) has a crewmate link a page its computer serves by a name the captain's devices resolve, listening only where they reach it.
   const hash = (text: string) => createHash("sha256").update(text).digest("hex");
   expect(hash(CARD_AUTHORING)).toBe(
-    "59167a624acde3d7ea028ebe968a6c89d3cfbefdff38e64bbcb3004fc0e9c671",
+    "7d13095f2ae91b674c65cfb4a8bb1ce8f981e23ed870bd859789b219d99113d7",
   );
   // INF-416 piece H drops HANDOFF's restatement of reading the saved plan by key; the core still says it.
   // INF-976 widens the first mate's check before a start to filing, read off the built-on work.
