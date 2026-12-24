@@ -189,7 +189,9 @@ A check that needs the Ubuntu package under WSL 2 requests `wsl.yml` (`docs/linu
 
 `vitest.config.ts` sets `expect.requireAssertions`, so a Vitest test that finishes without running an `expect` fails with "expected any number of assertion, but got none".
 A test cannot pass merely by finishing, and a case whose every check sits behind a branch that never runs fails instead of passing empty.
-The setting sits at the config's root, which every project inherits through `extends: true`; a command-line flag does not reach the projects.
+The setting sits in `shared`, the settings `vitest.config.ts` merges into every project; a command-line flag does not reach the projects.
+A project never names `extends: true`: Vitest then runs the whole config file again for it, which compiles every language's catalog once more.
+`tests/heavy-run-place.test.ts` counts one run of the config for each start of Vitest.
 It counts `expect` calls wherever they run, inside a helper too, and `expect.soft`, `expect.poll`, `.resolves`, `.rejects` and `toThrow`; Node's `assert` and chai's `assert` do not count, and neither does an `expect` in an `afterEach` hook or a setup file.
 A type-only `expectTypeOf` does not count either: a test that holds a type equal to a runtime list also checks that list's behavior.
 A test that once passed by finishing states the outcome it waits for: what came back, which calls were made, or that a promise resolved.
