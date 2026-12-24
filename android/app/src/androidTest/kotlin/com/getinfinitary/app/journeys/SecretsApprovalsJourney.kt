@@ -170,6 +170,9 @@ class SecretsApprovalsJourney : SecretsJourney() {
         press("approval-allow", "Only this time")
         answerScreenLock()
         cardGone(title, 30_000)
+        // Revealing Only this time can scroll the card's title off the screen too, so the title's absence can come before
+        // the computer has run the allowed use; the computer's own end of the use is what its completion is read from.
+        home("secrets-request-ended")
         picture("secrets-allowed")
         var state = secretsState()
         val allowed = ended(state, first.getString("request"))
