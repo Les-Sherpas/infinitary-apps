@@ -4,9 +4,9 @@ How the app controls the first mate on another Mac: it joins with a link pasted 
 That Mac serves it over the connection (`docs/connection.md`) as a paired Mac's view (`docs/devices.md`); a Mac it joins as also runs that Mac's work (below, "A Mac that runs work").
 How it looks and reads is the design skill's `components/devices/JoinAnotherMac` and `RemoteControl`.
 
-When the administrator sets `disableRemoteAccess`, this computer cannot become a view or connect to another first mate.
+When the administrator sets `disableRemoteAccess`, this computer cannot become a view or connect to another first mate, and its first launch offers only This computer (`docs/first-launch.md`).
 Turning it on closes a remote view already connected; this computer’s own window remains available.
-An `allowRemoteAccess` list without `computer-windows` does the same for windows alone: another computer's window cannot control this first mate, this computer cannot become a view, and Settings → Devices offers no other first mate to add (`docs/managed-policy.md`, "Remote access by kind").
+An `allowRemoteAccess` list without `computer-windows` does the same for windows alone: another computer's window cannot control this first mate, this computer cannot become a view, its first launch offers neither Another computer nor One already running, and Settings → Devices offers no other first mate to add (`docs/managed-policy.md`, "Remote access by kind").
 
 ## What this app is
 
