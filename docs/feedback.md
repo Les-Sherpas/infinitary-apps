@@ -68,7 +68,7 @@ The crewmate's words, then a folded block of typed facts (`FeedbackDiagnostics`,
 
 - this computer's app version, update channel, kind of installation and language, and its system, the system's version as the system names it (the kernel's, marked as such, where that is all that is known) and chip, on lines labeled "(this computer)", since the report is drafted on the computer that holds the first mate, which need not be the one the problem is about;
 - the other computers by system and the app version their work or open app runs now, read from the live computers list (`Computers.list`), which alone holds versions, whether or not a computer runs this computer's version; the phones by app version;
-- model connections by provider kind, and project hosts by kind;
+- model connections by provider kind, and project hosts by kind; a Custom API connection is "custom API", since its provider identifier (`fm-custom-…`) is that one connection's own;
 - on a Mac, how this computer's background first mate last started, a normal start included: whether it ran in the end, its run count and whether a direct start was asked (`MacStartFacts`, `docs/run.md`, "The window starts it");
 - with `--task`, that task's kind, state, how it closed, care and delivery, its pull request's check summary and each check's state (never a check's name, which can name the project), and its steps as minute and kind; the earliest go first when the issue would pass GitHub's 65,536 characters, or the link its 8,000.
 
@@ -77,6 +77,7 @@ Each fact is a short code word or version; anything else prints as "unknown", so
 ## The guard
 
 Before anything is kept, the host refuses a title or body that holds an identifier it knows about the person (`src/core/feedback/guard.ts`): the account name, the home folder, the computer and device names (for one the person renamed, its chosen name and its own; `docs/devices.md`, "A name the person chooses"), every sign-in, each project's name, folder and repository, secret names and connection names.
+Connection names are each integration's chosen name and each Custom API connection's chosen name and provider identifier.
 It refuses closed patterns too: an email address, a home-folder path, a network address and a key in a known format, the emails, addresses and keys from the one list the screen hides (`docs/private-details.md`).
 It compares curly and straight apostrophes and quotes as the same, and holds a computer's network name (name.local) bare as well.
 The words `similar` searches with pass the same guard, since that search reaches GitHub before the click.
