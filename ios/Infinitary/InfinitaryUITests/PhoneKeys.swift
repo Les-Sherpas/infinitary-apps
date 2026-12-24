@@ -125,10 +125,16 @@ let englishPhone = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
     tapOnPhone("\(toggle)", steady: toggle) { toggle.press(forDuration: 0.4) }
 }
 
-/// An outside tap that closes a popover is held past SpringBoard's decision too. In phone run 51446109313 SpringBoard
-/// handled a 0.05 s tap's lift 46 ms after XCTest had taken its touch screen away, and the popover stayed open.
-@MainActor func holdOnPhone(_ point: XCUICoordinate) {
-    tapOnPhone("\(point)", steady: point.referencedElement) { point.press(forDuration: 0.4) }
+/// The tap outside a popover that closes it, sent as a 20-point drag that rests before the lift. SpringBoard hands a still
+/// touch to the iPad app only as it handles the lift, however long the touch is held, and XCTest takes its touch screen
+/// away a tenth of a second after the lift: in phone run 51446109313 SpringBoard handled a tap's lift 156 ms late, and the
+/// popover stayed open. With SpringBoard paused across the lift, presses held still for 0.4 s left the popover open (phone
+/// run 51515720740) and this drag closed it, since SpringBoard lets a touch go as it moves (phone run 51518313658).
+@MainActor func tapOutsidePopoverOnPhone(_ point: XCUICoordinate) {
+    tapOnPhone("\(point)", steady: point.referencedElement) {
+        point.press(forDuration: 0.05, thenDragTo: point.withOffset(CGVector(dx: 20, dy: 0)),
+                    withVelocity: XCUIGestureVelocity(rawValue: 150), thenHoldForDuration: 0.3)
+    }
 }
 
 @MainActor private func tapOnPhone(_ target: String, steady: XCUIElement?, repeatDiscarded: Bool = true, _ tap: () -> Void) {
