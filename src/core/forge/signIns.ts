@@ -54,6 +54,7 @@ import {
 } from "./signInReadings";
 import {
   commitIdentityRevision,
+  type ForgeSignInFacts,
   type ForgeSignInRecord,
   type ForgeSignInStore,
   keptKey,
@@ -357,11 +358,8 @@ export class ForgeSignIns {
       now: () => this.now(),
     });
     for (const host of this.signedInHosts()) {
-      const record = options.store.read(host);
-      this.health.set(host, {
-        state: "unknown",
-        login: record && record !== "unreadable" ? record.login : null,
-      });
+      const login = options.store.readable(host)?.login ?? null;
+      this.health.set(host, { state: "unknown", login });
     }
     // The view's GitHub CLI line follows a program installed or removed while the app runs.
     options.cli?.onFound?.(() => this.pushView());
@@ -380,7 +378,7 @@ export class ForgeSignIns {
     this.pushView();
   }
 
-  private identityView(host: string, record: ForgeSignInRecord) {
+  private identityView(host: string, record: ForgeSignInFacts) {
     try {
       return this.options.store.commitIdentity(host, record);
     } catch {
@@ -391,7 +389,7 @@ export class ForgeSignIns {
   view(): ForgesView {
     const signIns = this.signedInHosts().map((key) => {
       const host = hostOfSignInKey(key);
-      const record = this.options.store.read(key);
+      const record = this.options.store.facts(key);
       const health = this.health.get(key);
       return {
         host,
@@ -459,7 +457,7 @@ export class ForgeSignIns {
     return {
       options: this.options,
       keys: () => this.signedInHosts(),
-      usable: (key) => this.usable(key),
+      readable: (key) => this.options.store.readable(key),
       checkHost: (key) => this.checkHost(key),
       nameOf: (key) => this.nameOf(key),
     };
@@ -491,7 +489,7 @@ export class ForgeSignIns {
 
   /** The permanent number of the account a sign-in holds, where the host named one. */
   userOf(key: string): string | undefined {
-    return this.usable(key)?.user;
+    return this.options.store.readable(key)?.user;
   }
 
   /**
@@ -555,7 +553,7 @@ export class ForgeSignIns {
   ): { name: string; login: string | null; state: ForgeSignInState } | null | undefined {
     const name = this.nameOf(host);
     if (!name) return undefined;
-    const record = this.options.store.read(host);
+    const record = this.options.store.facts(host);
     if (record === undefined) return null;
     const health = this.health.get(host);
     return {
@@ -612,13 +610,13 @@ export class ForgeSignIns {
   async gitSignIn(host: string): Promise<{ user: string; token: string } | undefined> {
     const token = await this.token(host);
     if (!token) return undefined;
-    return { user: this.usable(host)?.gitUser ?? "x-access-token", token };
+    return { user: this.options.store.readable(host)?.gitUser ?? "x-access-token", token };
   }
 
   /** The hosts git reaches through the endpoint: each of `gitHosts` with a readable sign-in here. */
   routedGitHosts(hosts: readonly string[] = this.gitHosts()): string[] {
     return hosts.filter((host) =>
-      this.accounts(host).some((account) => this.usable(account.key) !== undefined),
+      this.accounts(host).some((account) => this.options.store.readable(account.key)),
     );
   }
 
@@ -842,7 +840,7 @@ export class ForgeSignIns {
 
   /** How a host's sign-in on file is made: GitHub CLI's, or the app's own. */
   wayOf(host: string): "cli" | undefined {
-    return this.usable(host)?.way;
+    return this.options.store.readable(host)?.way;
   }
 
   /** The person's Cancel: the code stops being asked about. */
@@ -1226,7 +1224,7 @@ export class ForgeSignIns {
     this.options.onHealthChange?.({
       host: hostOfSignInKey(host),
       key: host,
-      login: this.usable(host)?.login ?? this.health.get(host)?.login ?? null,
+      login: this.options.store.readable(host)?.login ?? this.health.get(host)?.login ?? null,
       name: this.provider(host)?.name ?? hostOfSignInKey(host),
       from,
       to,
@@ -1249,7 +1247,7 @@ export class ForgeSignIns {
 
   /** Every sign-in on file by its key, readable or not. */
   private signedInHosts(): string[] {
-    return this.options.store.keys().filter((key) => this.options.store.read(key) !== undefined);
+    return this.options.store.keys().filter((key) => this.options.store.facts(key) !== undefined);
   }
 
   /**
@@ -1268,8 +1266,8 @@ export class ForgeSignIns {
     const server = kind ? this.serverFor(kind) : undefined;
     if (!server) return undefined;
     // Each account renews through the application it signed in with.
-    const record = this.usable(key);
-    const provider = server.signIn(host, record?.applicationId);
+    const facts = this.options.store.readable(key);
+    const provider = server.signIn(host, facts?.applicationId);
     this.onServers.set(key, provider);
     return provider;
   }
