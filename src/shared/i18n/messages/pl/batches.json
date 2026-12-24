@@ -19,8 +19,10 @@
     "other": "Pakiet #{number} · {count} zmiany"
   },
   "batchesPanelChangeClashesTrial": "Koliduje na wczesnym przebiegu pakietu #{number}",
+  "batchesPanelChangeClashesWith": "Koliduje z gałęzią {branch}",
   "batchesPanelChangeFits": "Pasuje",
   "batchesPanelChangeFix": "Poprawka wstrzymanego pakietu",
+  "batchesPanelChangeMoved": "Zmieniona od zatwierdzenia",
   "batchesPanelChangeRebuilding": "Przebudowa",
   "batchesPanelChangeRebuildingAhead": "Przebudowa, kolidowała z zadaniem {key}",
   "batchesPanelChangeUnchecked": "Jeszcze niesprawdzona",
@@ -69,6 +71,7 @@
   "batchesPanelHours": "{hours} godz. {minutes} min",
   "batchesPanelInQueue": "w kolejce scalania",
   "batchesPanelJoinsAfterBatch": "Po pakiecie #{number}",
+  "batchesPanelJoinsApproved": "Po ponownym zatwierdzeniu",
   "batchesPanelJoinsBehind": "Zaraz za zadaniem {key}",
   "batchesPanelJoinsChecked": "Po sprawdzeniu",
   "batchesPanelJoinsHeld": "Do wstrzymanego pakietu",
@@ -138,12 +141,20 @@
   "batchesPanelPausedFor": "na pauzie {duration}",
   "batchesPanelPausedHeading": "Nowe pakiety na pauzie",
   "batchesPanelPausedLine": "Nowe pakiety zapauzowano o {time}.",
+  "batchesPanelPracticeCheckedAgo": "sprawdzono {duration} temu",
   "batchesPanelPracticeClashes": {
     "plural": "count",
     "one": "{count} koliduje",
     "few": "{count} kolidują",
     "many": "{count} koliduje",
     "other": "{count} koliduje"
+  },
+  "batchesPanelPracticeClashesWith": {
+    "plural": "count",
+    "one": "{count} koliduje z gałęzią {branch}",
+    "few": "{count} kolidują z gałęzią {branch}",
+    "many": "{count} koliduje z gałęzią {branch}",
+    "other": "{count} koliduje z gałęzią {branch}"
   },
   "batchesPanelPracticeFits": {
     "plural": "count",
@@ -153,6 +164,13 @@
     "other": "{count} pasuje"
   },
   "batchesPanelPracticeHeldNote": "Sprawdzono na migawce wstrzymanego pakietu #{number}. Oczekujące zmiany nie biorą udziału w jego naprawie.",
+  "batchesPanelPracticeMoved": {
+    "plural": "count",
+    "one": "{count} zmieniona od zatwierdzenia",
+    "few": "{count} zmienione od zatwierdzenia",
+    "many": "{count} zmienionych od zatwierdzenia",
+    "other": "{count} zmienionej od zatwierdzenia"
+  },
   "batchesPanelPracticeOnHeld": "na migawce wstrzymanego pakietu",
   "batchesPanelPracticeOnTrial": "na wczesnym przebiegu",
   "batchesPanelPracticeRebuilding": {

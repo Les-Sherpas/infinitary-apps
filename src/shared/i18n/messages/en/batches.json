@@ -17,8 +17,10 @@
     "other": "Batch #{number} · {count} changes"
   },
   "batchesPanelChangeClashesTrial": "Clashes on #{number}’s early run",
+  "batchesPanelChangeClashesWith": "Clashes with {branch}",
   "batchesPanelChangeFits": "Fits",
   "batchesPanelChangeFix": "Fix for the held batch",
+  "batchesPanelChangeMoved": "Changed since approval",
   "batchesPanelChangeRebuilding": "Rebuilding",
   "batchesPanelChangeRebuildingAhead": "Rebuilding, clashed with {key}",
   "batchesPanelChangeUnchecked": "Not checked yet",
@@ -67,6 +69,7 @@
   "batchesPanelHours": "{hours}h {minutes}m",
   "batchesPanelInQueue": "in merge queue",
   "batchesPanelJoinsAfterBatch": "After #{number}",
+  "batchesPanelJoinsApproved": "Once approved again",
   "batchesPanelJoinsBehind": "Right behind {key}",
   "batchesPanelJoinsChecked": "Once checked",
   "batchesPanelJoinsHeld": "The held batch",
@@ -130,10 +133,16 @@
   "batchesPanelPausedFor": "paused {duration}",
   "batchesPanelPausedHeading": "New batches paused",
   "batchesPanelPausedLine": "You paused new batches at {time}.",
+  "batchesPanelPracticeCheckedAgo": "checked {duration} ago",
   "batchesPanelPracticeClashes": {
     "plural": "count",
     "one": "{count} clashes",
     "other": "{count} clash"
+  },
+  "batchesPanelPracticeClashesWith": {
+    "plural": "count",
+    "one": "{count} clashes with {branch}",
+    "other": "{count} clash with {branch}"
   },
   "batchesPanelPracticeFits": {
     "plural": "count",
@@ -141,6 +150,11 @@
     "other": "{count} fit"
   },
   "batchesPanelPracticeHeldNote": "Checked on a snapshot of held #{number}. Waiting changes stay out of its repair.",
+  "batchesPanelPracticeMoved": {
+    "plural": "count",
+    "one": "{count} changed since approval",
+    "other": "{count} changed since approval"
+  },
   "batchesPanelPracticeOnHeld": "on held snapshot",
   "batchesPanelPracticeOnTrial": "on early run",
   "batchesPanelPracticeRebuilding": {

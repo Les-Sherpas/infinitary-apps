@@ -21,8 +21,10 @@
     "other": "الدفعة #{number} · التغييرات: {count}"
   },
   "batchesPanelChangeClashesTrial": "يتعارض على التشغيل المبكر لـ #{number}",
+  "batchesPanelChangeClashesWith": "يتعارض مع {branch}",
   "batchesPanelChangeFits": "جاهز",
   "batchesPanelChangeFix": "تصحيح للدفعة المعلّقة",
+  "batchesPanelChangeMoved": "تغيّر منذ الموافقة",
   "batchesPanelChangeRebuilding": "قيد إعادة البناء",
   "batchesPanelChangeRebuildingAhead": "قيد إعادة البناء، تعارض مع {key}",
   "batchesPanelChangeUnchecked": "لم يُفحص بعد",
@@ -71,6 +73,7 @@
   "batchesPanelHours": "{hours} س {minutes} د",
   "batchesPanelInQueue": "في قائمة انتظار الدمج",
   "batchesPanelJoinsAfterBatch": "بعد #{number}",
+  "batchesPanelJoinsApproved": "بعد الموافقة عليه مجددًا",
   "batchesPanelJoinsBehind": "مباشرةً بعد {key}",
   "batchesPanelJoinsChecked": "بعد فحصه",
   "batchesPanelJoinsHeld": "الدفعة المعلّقة",
@@ -146,6 +149,7 @@
   "batchesPanelPausedFor": "متوقفة مؤقتًا منذ {duration}",
   "batchesPanelPausedHeading": "الدفعات الجديدة متوقفة مؤقتًا",
   "batchesPanelPausedLine": "أوقفت الدفعات الجديدة مؤقتًا عند {time}.",
+  "batchesPanelPracticeCheckedAgo": "فُحصت قبل {duration}",
   "batchesPanelPracticeClashes": {
     "plural": "count",
     "zero": "{count} متعارضة",
@@ -154,6 +158,15 @@
     "few": "{count} متعارضة",
     "many": "{count} متعارضاً",
     "other": "{count} متعارضة"
+  },
+  "batchesPanelPracticeClashesWith": {
+    "plural": "count",
+    "zero": "{count} متعارضة مع {branch}",
+    "one": "{count} متعارض مع {branch}",
+    "two": "{count} متعارضان مع {branch}",
+    "few": "{count} متعارضة مع {branch}",
+    "many": "{count} متعارضاً مع {branch}",
+    "other": "{count} متعارضة مع {branch}"
   },
   "batchesPanelPracticeFits": {
     "plural": "count",
@@ -165,6 +178,15 @@
     "other": "{count} جاهزة"
   },
   "batchesPanelPracticeHeldNote": "تم التحقق على لقطة من الدفعة المعلّقة #{number}. التغييرات المنتظرة تبقى خارج إصلاحها.",
+  "batchesPanelPracticeMoved": {
+    "plural": "count",
+    "zero": "{count} تغيّرت منذ الموافقة",
+    "one": "{count} تغيّر منذ الموافقة",
+    "two": "{count} تغيّرا منذ الموافقة",
+    "few": "{count} تغيّرت منذ الموافقة",
+    "many": "{count} تغيّر منذ الموافقة",
+    "other": "{count} تغيّرت منذ الموافقة"
+  },
   "batchesPanelPracticeOnHeld": "على لقطة معلّقة",
   "batchesPanelPracticeOnTrial": "على التشغيل المبكر",
   "batchesPanelPracticeRebuilding": {

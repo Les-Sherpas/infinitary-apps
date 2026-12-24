@@ -17,8 +17,10 @@
     "other": "Bündel #{number} · {count} Änderungen"
   },
   "batchesPanelChangeClashesTrial": "Kollidiert auf dem frühen Lauf von #{number}",
+  "batchesPanelChangeClashesWith": "Kollidiert mit {branch}",
   "batchesPanelChangeFits": "Passt",
   "batchesPanelChangeFix": "Korrektur für das angehaltene Bündel",
+  "batchesPanelChangeMoved": "Seit der Freigabe geändert",
   "batchesPanelChangeRebuilding": "Wird neu gebaut",
   "batchesPanelChangeRebuildingAhead": "Wird neu gebaut, Konflikt mit {key}",
   "batchesPanelChangeUnchecked": "Noch nicht geprüft",
@@ -67,6 +69,7 @@
   "batchesPanelHours": "{hours} Std. {minutes} Min.",
   "batchesPanelInQueue": "in der Merge-Warteschlange",
   "batchesPanelJoinsAfterBatch": "Nach #{number}",
+  "batchesPanelJoinsApproved": "Sobald erneut freigegeben",
   "batchesPanelJoinsBehind": "Direkt hinter {key}",
   "batchesPanelJoinsChecked": "Sobald geprüft",
   "batchesPanelJoinsHeld": "Ins angehaltene Bündel",
@@ -130,10 +133,16 @@
   "batchesPanelPausedFor": "pausiert seit {duration}",
   "batchesPanelPausedHeading": "Neue Bündel pausiert",
   "batchesPanelPausedLine": "Du hast neue Bündel um {time} pausiert.",
+  "batchesPanelPracticeCheckedAgo": "vor {duration} geprüft",
   "batchesPanelPracticeClashes": {
     "plural": "count",
     "one": "{count} kollidiert",
     "other": "{count} kollidieren"
+  },
+  "batchesPanelPracticeClashesWith": {
+    "plural": "count",
+    "one": "{count} kollidiert mit {branch}",
+    "other": "{count} kollidieren mit {branch}"
   },
   "batchesPanelPracticeFits": {
     "plural": "count",
@@ -141,6 +150,11 @@
     "other": "{count} passen"
   },
   "batchesPanelPracticeHeldNote": "Auf einem Schnappschuss von angehaltenem #{number} geprüft. Wartende Änderungen bleiben außerhalb der Reparatur.",
+  "batchesPanelPracticeMoved": {
+    "plural": "count",
+    "one": "{count} seit der Freigabe geändert",
+    "other": "{count} seit der Freigabe geändert"
+  },
   "batchesPanelPracticeOnHeld": "auf angehaltenem Stand",
   "batchesPanelPracticeOnTrial": "auf frühem Lauf",
   "batchesPanelPracticeRebuilding": {

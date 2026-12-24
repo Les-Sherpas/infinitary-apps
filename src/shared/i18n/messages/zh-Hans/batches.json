@@ -16,8 +16,10 @@
     "other": "第 #{number} 批 · {count} 个改动"
   },
   "batchesPanelChangeClashesTrial": "在 #{number} 的提前运行上冲突",
+  "batchesPanelChangeClashesWith": "与 {branch} 冲突",
   "batchesPanelChangeFits": "可加入",
   "batchesPanelChangeFix": "暂缓的这批改动的修复",
+  "batchesPanelChangeMoved": "批准后有改动",
   "batchesPanelChangeRebuilding": "正在重建",
   "batchesPanelChangeRebuildingAhead": "正在重建（与 {key} 冲突）",
   "batchesPanelChangeUnchecked": "尚未检查",
@@ -66,6 +68,7 @@
   "batchesPanelHours": "{hours} 小时 {minutes} 分",
   "batchesPanelInQueue": "在合并队列中",
   "batchesPanelJoinsAfterBatch": "#{number} 之后",
+  "batchesPanelJoinsApproved": "重新批准之后",
   "batchesPanelJoinsBehind": "紧跟 {key} 之后",
   "batchesPanelJoinsChecked": "检查之后",
   "batchesPanelJoinsHeld": "暂缓的这批改动",
@@ -126,15 +129,24 @@
   "batchesPanelPausedFor": "已暂停 {duration}",
   "batchesPanelPausedHeading": "新的一批已暂停",
   "batchesPanelPausedLine": "你在 {time} 暂停了新的一批。",
+  "batchesPanelPracticeCheckedAgo": "{duration}前检查",
   "batchesPanelPracticeClashes": {
     "plural": "count",
     "other": "{count} 项冲突"
+  },
+  "batchesPanelPracticeClashesWith": {
+    "plural": "count",
+    "other": "{count} 项与 {branch} 冲突"
   },
   "batchesPanelPracticeFits": {
     "plural": "count",
     "other": "{count} 项可合入"
   },
   "batchesPanelPracticeHeldNote": "已基于暂缓批次 #{number} 的快照预检。等待中的变更不会混入其修复。",
+  "batchesPanelPracticeMoved": {
+    "plural": "count",
+    "other": "{count} 项批准后有改动"
+  },
   "batchesPanelPracticeOnHeld": "基于暂缓快照",
   "batchesPanelPracticeOnTrial": "基于提前运行",
   "batchesPanelPracticeRebuilding": {

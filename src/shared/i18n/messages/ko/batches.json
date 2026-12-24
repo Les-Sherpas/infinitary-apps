@@ -16,8 +16,10 @@
     "other": "일괄 끌어오기 요청 #{number} · 변경 {count}개"
   },
   "batchesPanelChangeClashesTrial": "#{number}의 조기 실행에서 충돌",
+  "batchesPanelChangeClashesWith": "{branch}와(과) 충돌",
   "batchesPanelChangeFits": "들어갈 수 있음",
   "batchesPanelChangeFix": "보류된 일괄 끌어오기 요청의 수정",
+  "batchesPanelChangeMoved": "승인 후 변경됨",
   "batchesPanelChangeRebuilding": "재구성 중",
   "batchesPanelChangeRebuildingAhead": "재구성 중 ({key}와 충돌)",
   "batchesPanelChangeUnchecked": "아직 확인 전",
@@ -66,6 +68,7 @@
   "batchesPanelHours": "{hours}시간 {minutes}분",
   "batchesPanelInQueue": "병합 대기열에 있음",
   "batchesPanelJoinsAfterBatch": "#{number} 다음",
+  "batchesPanelJoinsApproved": "다시 승인한 뒤",
   "batchesPanelJoinsBehind": "{key} 바로 뒤",
   "batchesPanelJoinsChecked": "확인한 뒤",
   "batchesPanelJoinsHeld": "보류된 일괄 끌어오기 요청",
@@ -126,15 +129,24 @@
   "batchesPanelPausedFor": "일시 정지 {duration}",
   "batchesPanelPausedHeading": "새 일괄 끌어오기 요청 일시 정지됨",
   "batchesPanelPausedLine": "{time}에 새 일괄 끌어오기 요청을 일시 정지했어요.",
+  "batchesPanelPracticeCheckedAgo": "{duration} 전에 확인",
   "batchesPanelPracticeClashes": {
     "plural": "count",
     "other": "{count}개 충돌"
+  },
+  "batchesPanelPracticeClashesWith": {
+    "plural": "count",
+    "other": "{count}개 {branch}와(과) 충돌"
   },
   "batchesPanelPracticeFits": {
     "plural": "count",
     "other": "{count}개 적합"
   },
   "batchesPanelPracticeHeldNote": "보류된 #{number}의 스냅샷에서 확인했습니다. 대기 중인 변경은 복구에 포함되지 않습니다.",
+  "batchesPanelPracticeMoved": {
+    "plural": "count",
+    "other": "{count}개 승인 후 변경됨"
+  },
   "batchesPanelPracticeOnHeld": "보류 스냅샷 기준",
   "batchesPanelPracticeOnTrial": "조기 실행 기준",
   "batchesPanelPracticeRebuilding": {

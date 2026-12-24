@@ -18,8 +18,10 @@
     "other": "Lote #{number} · {count} alterações"
   },
   "batchesPanelChangeClashesTrial": "Em conflito na execução antecipada de #{number}",
+  "batchesPanelChangeClashesWith": "Em conflito com {branch}",
   "batchesPanelChangeFits": "Encaixa",
   "batchesPanelChangeFix": "Correção do lote retido",
+  "batchesPanelChangeMoved": "Alterada desde a aprovação",
   "batchesPanelChangeRebuilding": "Reconstruindo",
   "batchesPanelChangeRebuildingAhead": "Reconstruindo, conflito com {key}",
   "batchesPanelChangeUnchecked": "Ainda não verificada",
@@ -68,6 +70,7 @@
   "batchesPanelHours": "{hours} h {minutes} min",
   "batchesPanelInQueue": "na fila de mesclagem",
   "batchesPanelJoinsAfterBatch": "Depois do #{number}",
+  "batchesPanelJoinsApproved": "Depois de aprovada de novo",
   "batchesPanelJoinsBehind": "Logo depois de {key}",
   "batchesPanelJoinsChecked": "Depois de verificada",
   "batchesPanelJoinsHeld": "No lote retido",
@@ -134,11 +137,18 @@
   "batchesPanelPausedFor": "pausado há {duration}",
   "batchesPanelPausedHeading": "Novos lotes pausados",
   "batchesPanelPausedLine": "Você pausou novos lotes às {time}.",
+  "batchesPanelPracticeCheckedAgo": "verificado há {duration}",
   "batchesPanelPracticeClashes": {
     "plural": "count",
     "one": "{count} em conflito",
     "many": "{count} em conflito",
     "other": "{count} em conflito"
+  },
+  "batchesPanelPracticeClashesWith": {
+    "plural": "count",
+    "one": "{count} em conflito com {branch}",
+    "many": "{count} em conflito com {branch}",
+    "other": "{count} em conflito com {branch}"
   },
   "batchesPanelPracticeFits": {
     "plural": "count",
@@ -147,6 +157,12 @@
     "other": "{count} encaixam"
   },
   "batchesPanelPracticeHeldNote": "Verificado em um retrato do lote retido #{number}. As mudanças em espera ficam fora do reparo.",
+  "batchesPanelPracticeMoved": {
+    "plural": "count",
+    "one": "{count} alterada desde a aprovação",
+    "many": "{count} alteradas desde a aprovação",
+    "other": "{count} alteradas desde a aprovação"
+  },
   "batchesPanelPracticeOnHeld": "em retrato retido",
   "batchesPanelPracticeOnTrial": "na execução antecipada",
   "batchesPanelPracticeRebuilding": {

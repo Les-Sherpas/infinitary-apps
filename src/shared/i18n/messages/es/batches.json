@@ -18,8 +18,10 @@
     "other": "Lote #{number} · {count} cambios"
   },
   "batchesPanelChangeClashesTrial": "Choca en la ejecución anticipada de #{number}",
+  "batchesPanelChangeClashesWith": "Choca con {branch}",
   "batchesPanelChangeFits": "Encaja",
   "batchesPanelChangeFix": "Corrección del lote retenido",
+  "batchesPanelChangeMoved": "Cambió desde la aprobación",
   "batchesPanelChangeRebuilding": "Reconstruyendo",
   "batchesPanelChangeRebuildingAhead": "Reconstruyendo, conflicto con {key}",
   "batchesPanelChangeUnchecked": "Sin comprobar aún",
@@ -68,6 +70,7 @@
   "batchesPanelHours": "{hours} h {minutes} min",
   "batchesPanelInQueue": "en la cola de fusión",
   "batchesPanelJoinsAfterBatch": "Después del #{number}",
+  "batchesPanelJoinsApproved": "Al aprobarse de nuevo",
   "batchesPanelJoinsBehind": "Justo detrás de {key}",
   "batchesPanelJoinsChecked": "Al comprobarse",
   "batchesPanelJoinsHeld": "En el lote retenido",
@@ -134,11 +137,18 @@
   "batchesPanelPausedFor": "en pausa {duration}",
   "batchesPanelPausedHeading": "Lotes nuevos en pausa",
   "batchesPanelPausedLine": "Pausaste los lotes nuevos a las {time}.",
+  "batchesPanelPracticeCheckedAgo": "comprobado hace {duration}",
   "batchesPanelPracticeClashes": {
     "plural": "count",
     "one": "{count} choca",
     "many": "{count} chocan",
     "other": "{count} chocan"
+  },
+  "batchesPanelPracticeClashesWith": {
+    "plural": "count",
+    "one": "{count} choca con {branch}",
+    "many": "{count} chocan con {branch}",
+    "other": "{count} chocan con {branch}"
   },
   "batchesPanelPracticeFits": {
     "plural": "count",
@@ -147,6 +157,12 @@
     "other": "{count} encajan"
   },
   "batchesPanelPracticeHeldNote": "Comprobado en una instantánea del lote detenido #{number}. Los cambios en espera quedan fuera de su reparación.",
+  "batchesPanelPracticeMoved": {
+    "plural": "count",
+    "one": "{count} cambió desde la aprobación",
+    "many": "{count} cambiaron desde la aprobación",
+    "other": "{count} cambiaron desde la aprobación"
+  },
   "batchesPanelPracticeOnHeld": "en instantánea detenida",
   "batchesPanelPracticeOnTrial": "en ejecución anticipada",
   "batchesPanelPracticeRebuilding": {

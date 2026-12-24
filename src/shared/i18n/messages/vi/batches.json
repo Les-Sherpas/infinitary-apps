@@ -16,8 +16,10 @@
     "other": "Lô #{number} · {count} thay đổi"
   },
   "batchesPanelChangeClashesTrial": "Xung đột trên lượt chạy sớm của #{number}",
+  "batchesPanelChangeClashesWith": "Xung đột với {branch}",
   "batchesPanelChangeFits": "Khớp",
   "batchesPanelChangeFix": "Bản sửa cho lô đang tạm giữ",
+  "batchesPanelChangeMoved": "Đã thay đổi sau khi phê duyệt",
   "batchesPanelChangeRebuilding": "Đang xây dựng lại",
   "batchesPanelChangeRebuildingAhead": "Đang xây dựng lại, xung đột với {key}",
   "batchesPanelChangeUnchecked": "Chưa kiểm tra",
@@ -66,6 +68,7 @@
   "batchesPanelHours": "{hours} giờ {minutes} phút",
   "batchesPanelInQueue": "trong hàng chờ gộp",
   "batchesPanelJoinsAfterBatch": "Sau #{number}",
+  "batchesPanelJoinsApproved": "Sau khi được phê duyệt lại",
   "batchesPanelJoinsBehind": "Ngay sau {key}",
   "batchesPanelJoinsChecked": "Sau khi kiểm tra",
   "batchesPanelJoinsHeld": "Lô đang tạm giữ",
@@ -126,15 +129,24 @@
   "batchesPanelPausedFor": "tạm dừng {duration}",
   "batchesPanelPausedHeading": "Các lô mới đang tạm dừng",
   "batchesPanelPausedLine": "Bạn đã tạm dừng các lô mới lúc {time}.",
+  "batchesPanelPracticeCheckedAgo": "đã kiểm tra {duration} trước",
   "batchesPanelPracticeClashes": {
     "plural": "count",
     "other": "{count} xung đột"
+  },
+  "batchesPanelPracticeClashesWith": {
+    "plural": "count",
+    "other": "{count} xung đột với {branch}"
   },
   "batchesPanelPracticeFits": {
     "plural": "count",
     "other": "{count} khớp"
   },
   "batchesPanelPracticeHeldNote": "Đã kiểm tra trên ảnh chụp của lô đang tạm giữ #{number}. Các thay đổi đang chờ vẫn nằm ngoài bản sửa của lô đó.",
+  "batchesPanelPracticeMoved": {
+    "plural": "count",
+    "other": "{count} đã thay đổi sau khi phê duyệt"
+  },
   "batchesPanelPracticeOnHeld": "trên ảnh chụp lô đang tạm giữ",
   "batchesPanelPracticeOnTrial": "trên lượt chạy sớm",
   "batchesPanelPracticeRebuilding": {

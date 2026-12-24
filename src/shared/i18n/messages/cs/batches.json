@@ -19,8 +19,10 @@
     "other": "Dávka #{number} · {count} změn"
   },
   "batchesPanelChangeClashesTrial": "Koliduje v předběžném běhu dávky #{number}",
+  "batchesPanelChangeClashesWith": "Koliduje s větví {branch}",
   "batchesPanelChangeFits": "Zapadá",
   "batchesPanelChangeFix": "Úprava zadržené dávky",
+  "batchesPanelChangeMoved": "Změněno od schválení",
   "batchesPanelChangeRebuilding": "Znovu se sestavuje",
   "batchesPanelChangeRebuildingAhead": "Znovu se sestavuje – kolidovala s úkolem {key}",
   "batchesPanelChangeUnchecked": "Zatím nezkontrolováno",
@@ -69,6 +71,7 @@
   "batchesPanelHours": "{hours} h {minutes} min",
   "batchesPanelInQueue": "ve frontě sloučení",
   "batchesPanelJoinsAfterBatch": "Po dávce #{number}",
+  "batchesPanelJoinsApproved": "Po novém schválení",
   "batchesPanelJoinsBehind": "Hned za úkolem {key}",
   "batchesPanelJoinsChecked": "Po kontrole",
   "batchesPanelJoinsHeld": "Do zadržené dávky",
@@ -138,12 +141,20 @@
   "batchesPanelPausedFor": "pozastaveno {duration}",
   "batchesPanelPausedHeading": "Nové dávky pozastaveny",
   "batchesPanelPausedLine": "Nové dávky jsou na váš pokyn pozastavené od {time}.",
+  "batchesPanelPracticeCheckedAgo": "zkontrolováno před {duration}",
   "batchesPanelPracticeClashes": {
     "plural": "count",
     "one": "{count} koliduje",
     "few": "{count} kolidují",
     "many": "{count} koliduje",
     "other": "{count} koliduje"
+  },
+  "batchesPanelPracticeClashesWith": {
+    "plural": "count",
+    "one": "{count} koliduje s větví {branch}",
+    "few": "{count} kolidují s větví {branch}",
+    "many": "{count} koliduje s větví {branch}",
+    "other": "{count} koliduje s větví {branch}"
   },
   "batchesPanelPracticeFits": {
     "plural": "count",
@@ -153,6 +164,13 @@
     "other": "{count} zapadá"
   },
   "batchesPanelPracticeHeldNote": "Zkontrolováno na snímku zadržené dávky #{number}. Čekající změny zůstávají mimo její opravu.",
+  "batchesPanelPracticeMoved": {
+    "plural": "count",
+    "one": "{count} změněná od schválení",
+    "few": "{count} změněné od schválení",
+    "many": "{count} změněné od schválení",
+    "other": "{count} změněných od schválení"
+  },
   "batchesPanelPracticeOnHeld": "na snímku zadržené dávky",
   "batchesPanelPracticeOnTrial": "v předběžném běhu",
   "batchesPanelPracticeRebuilding": {
