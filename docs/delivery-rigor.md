@@ -860,7 +860,7 @@ A first mate merge on project autonomy reads no guidance mark: the hold is the k
 `Router.decide` takes `avoidProvider` on a review task - the Pi provider the builder's newest `routing_decisions` row chose (`Router.servedProvider`) - and the ladder prefers another signed-in provider at the same tier, falling back to the builder's with the reason on the record when none can serve.
 The one exception is allowance (INF-9161): when every other provider's model at that tier is at or below the near-floor or on credits while a builder-provider model there is above it, the review stays on the builder's provider, on its models above the floor, and the routing row's `selection.reviewer` records it (`docs/routing.md`, "Choosing a model").
 It never descends a tier for it, and a pin still wins.
-The decision is recorded with rule `R9` (`ruleIdSchema`), its reasons naming the tier row it rode on (`review -> high`, R2).
+The decision is recorded with rule `R9` (`ruleIdSchema`), its reasons naming the tier row it rode on (`review -> high`, R2); a review started on a named model keeps that model's rule `R0` instead.
 
 Observe's crewmate header renders the rigor beside the tier, a builder's review verdict with its risk, and on a review task the builder it reads (`docs/dev-observe.md`); the dispatch corpus carries `rigor`, `review_of`, `review_verdict` and `review_risk` on every task join, null where the record carries none (`docs/dispatch-extractor.md`); a pre-phase-2 database exports exactly as before.
 
