@@ -1090,8 +1090,8 @@ struct PhoneCardPane: View {
 
     var body: some View {
         ZStack(alignment: .top) {
-            front.modifier(PhoneCardTurn(angle: turnAngle, back: false))
-            if backMounted && hasBack { back.modifier(PhoneCardTurn(angle: turnAngle, back: true)) }
+            PhoneCardFace(pane: self).modifier(PhoneCardTurn(angle: turnAngle, back: false))
+            if backMounted && hasBack { PhoneCardBack(pane: self).modifier(PhoneCardTurn(angle: turnAngle, back: true)) }
         }
         // A container identifier can replace the face’s card-frame or card-scroll. Keep the journey marker
         // beside the face, outside its measurements and out of VoiceOver’s focus order.
@@ -1351,15 +1351,15 @@ struct PhoneCardPane: View {
         // rest of the head and the body scroll under it in this one native scroller, the choices at the frame's foot when
         // they fit (shapeFrame). The body's web view never scrolls on its own.
         return VStack(alignment: .leading, spacing: 0) {
-            if barStays { measuredBar }
+            if barStays { PhoneCardBar(pane: self) }
             ScrollViewReader { scroller in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
-                        if !barStays { measuredBar }
-                        headRest
-                        content.padding([.horizontal], PhoneTheme.space4).padding(.bottom, PhoneTheme.space4)
+                        if !barStays { PhoneCardBar(pane: self) }
+                        PhoneCardHeadRest(pane: self)
+                        PhoneCardContent(pane: self).padding([.horizontal], PhoneTheme.space4).padding(.bottom, PhoneTheme.space4)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                        if hasFoot && !pinsFrame { measuredFoot }
+                        if hasFoot && !pinsFrame { PhoneCardFoot(pane: self) }
                         Color.clear.frame(height: 0).id(Self.contentEnd)
                         // INF-3468: the reply, or a text box at the body's foot, sits a little less than the margin above
                         // the end of the card's content, so while a card's box types in a card that runs past its scroller,
@@ -1410,7 +1410,7 @@ struct PhoneCardPane: View {
                     if !pinsFrame { scroller.scrollTo(restsWithChoices ? Self.contentEnd : Self.replyRest, anchor: .bottom) }
                 }
             }
-            if hasFoot && pinsFrame { measuredFoot }
+            if hasFoot && pinsFrame { PhoneCardFoot(pane: self) }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .clipShape(shape)
@@ -1479,7 +1479,7 @@ struct PhoneCardPane: View {
                                 onNote: card.isPast ? nil : { note in await revealNote(note) })
                 .frame(maxHeight: threadHeight > 0 ? threadHeight : nil)
             Spacer(minLength: 0)
-            backFoot.fixedSize(horizontal: false, vertical: true)
+            PhoneCardBackFoot(pane: self).fixedSize(horizontal: false, vertical: true)
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { backFootHeight = $0 }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -1495,9 +1495,9 @@ struct PhoneCardPane: View {
     var backFoot: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space2) {
             if let problem { Text(problem).foregroundStyle(PhoneTheme.warning) }
-            if takesReply { replyField(.back) }
+            if takesReply { PhoneCardReplyField(pane: self, side: .back) }
             PhoneCarryLine(carry: carry)
-            choiceRow(back: true)
+            PhoneCardChoices(pane: self, back: true)
         }
         .padding(.horizontal, PhoneTheme.space4).padding(.top, PhoneTheme.space2).padding(.bottom, PhoneTheme.space3)
         .frame(maxWidth: .infinity, alignment: .leading)
