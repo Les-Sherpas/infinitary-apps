@@ -6,7 +6,7 @@ import {
   cardMessageText,
   cardPresentation,
   cardWord,
-  isPreviewBody,
+  isPlayableBody,
 } from "@shared/cards";
 import { HOME } from "@shared/deviceNames";
 import { forgePlace } from "@shared/forge";
@@ -113,6 +113,13 @@ const THREAD_OWED_WORDS: Record<ThreadOwed, string> = {
 
 const CARD_EXCERPT_LIMIT = 80;
 
+/**
+ * A body's scripts and style sheets, an unclosed one running to the end as
+ * the browser reads it: code, not copy, so no excerpt of the body quotes
+ * them, and a card with its own style sheet still reads from its words.
+ */
+const CODE_ELEMENTS = /<(script|style)\b[\s\S]*?(?:<\/\1\s*>|$)/gi;
+
 /** Why the captain's sequences file was not served, in the feed's words. */
 const SEQUENCES_FALLBACK_WORDS: Record<SequencesFallback, string> = {
   unreadable: "the file could not be read",
@@ -143,10 +150,10 @@ export const FOLD_RECOVERY =
  */
 function maybeCardContextLine(card: Card, mark: (words: string) => string): string {
   const head = `maybe on screen, a hint only, not necessarily the topic: card ${card.id} (${cardPresentation(card)}) "${mark(card.title)}"`;
-  // A preview's body is markup, not copy: an 80-character excerpt of it is
-  // noise in the prompt, so the line stops at the title (isPreviewBody).
-  if (isPreviewBody(card.body)) return head;
-  const excerpt = card.body.replace(/\s+/g, " ").trim();
+  // A playable preview's body is markup, not copy: an 80-character excerpt of
+  // it is noise in the prompt, so the line stops at the title (isPlayableBody).
+  if (isPlayableBody(card.body)) return head;
+  const excerpt = card.body.replace(CODE_ELEMENTS, " ").replace(/\s+/g, " ").trim();
   if (!excerpt) return head;
   const clipped =
     excerpt.length <= CARD_EXCERPT_LIMIT
@@ -214,12 +221,12 @@ const AUTOMATIC_READS_NO_HOURS =
 
 /**
  * The first 200 characters of a card body's visible text, unmarked; a
- * preview's body is markup, not copy, and gives none.
+ * playable preview's body is markup, not copy, and gives none.
  */
 function openCardDigest(body: string): string {
-  if (isPreviewBody(body)) return "";
+  if (isPlayableBody(body)) return "";
   const text = body
-    .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " ")
+    .replace(CODE_ELEMENTS, " ")
     .replace(/<[^>]*>/g, " ")
     .replace(/&nbsp;/g, " ")
     .replace(/\s+/g, " ")

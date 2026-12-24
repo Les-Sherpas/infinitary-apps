@@ -62,7 +62,7 @@ describe("revision destinations", () => {
       ),
     ).toEqual(["Checks 1", "Checks 2"]);
     expect(links("<p>A</p>", "<p>B</p><p>C</p><p>D</p>").targets[0]?.label).toBe("Whole card");
-    expect(links(steady, `${steady}<style>p{color:red}</style>`).targets[0]?.label).toBe(
+    expect(links(steady, `${steady}<canvas width="40"></canvas>`).targets[0]?.label).toBe(
       "Preview updated",
     );
     expect(links(steady, `${steady}${"<p>Same</p>".repeat(513)}`).targets).toHaveLength(1);

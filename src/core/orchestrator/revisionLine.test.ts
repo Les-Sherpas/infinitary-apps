@@ -111,6 +111,28 @@ describe("revisionLine", () => {
     );
   });
 
+  // INF-16969, the captain's pick on INF-16680's review: a card with its own
+  // style sheet, or a figure drawn on its own canvas, is compared as prose.
+  it("names the section a styled card's recheck changed and compares its question", () => {
+    const styled = (checked: string, asked = question) =>
+      "<style>.inf-review h2{letter-spacing:.02em}</style>" +
+      `<div class="inf-review">${review("The export skips empty rows.", checked, asked)}</div>` +
+      '<figure aria-label="Rows exported"><canvas width="510" height="40"></canvas><script>draw()</script></figure>';
+    expect(
+      savedEnglish(
+        card(styled("Reviewed at 3d60118.")),
+        card(styled("Reviewed again at 96c7082.")),
+      ),
+    ).toBe("Changed “Checked”; the question and its choices are unchanged");
+    const narrower = question.replace("Something else", "Ask me again");
+    expect(
+      savedEnglish(
+        card(styled("Reviewed at 3d60118.")),
+        card(styled("Reviewed at 3d60118.", narrower)),
+      ),
+    ).toBe("Changed the question and “Checked”");
+  });
+
   it("calls a change under no heading the text", () => {
     expect(
       savedEnglish(
