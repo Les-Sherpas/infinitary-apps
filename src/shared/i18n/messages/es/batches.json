@@ -255,5 +255,6 @@
   "batchesPanelWhoSentBack": "{key} sacó los cambios que fallaron y está corrigiendo el resto.",
   "batchesPanelWhoStalled": "Nada está moviendo este lote: {key} se detuvo y no hay comprobaciones en curso.",
   "batchesPanelWhoUnconfirmed": "Donde se aloja tu proyecto, no se confirmó la fusión. No se volvió a enviar nada: Volver a intentar envía una fusión nueva.",
-  "batchesReadWords": "tus lotes de cambios aprobados"
+  "batchesReadWords": "tus lotes de cambios aprobados",
+  "batchesRetryApprovalEnded": "{label} no se combinó de nuevo, así que no se envió nada: la aprobación de {keys} terminó mientras el lote estaba retenido en {head}. Vuelve a aprobar {keys} en esa versión o devuelve el cambio cuya aprobación terminó; una versión aprobada después espera en la fila para el siguiente lote."
 }

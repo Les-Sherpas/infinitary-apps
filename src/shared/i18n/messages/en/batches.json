@@ -238,5 +238,6 @@
   "batchesPanelWhoSentBack": "{key} took out the changes that failed and is fixing the rest.",
   "batchesPanelWhoStalled": "Nothing is moving this batch: {key} stopped and no checks are running.",
   "batchesPanelWhoUnconfirmed": "Where your project lives, the merge was not confirmed. Nothing was sent again: Try again sends a new merge.",
-  "batchesReadWords": "your batches of approved changes"
+  "batchesReadWords": "your batches of approved changes",
+  "batchesRetryApprovalEnded": "{label} was not combined again and nothing was pushed, because the approval of {keys} ended while the batch was held at {head}. Approve {keys} again at that version, or send back the change whose approval ended; a version approved later waits in line for the next batch."
 }

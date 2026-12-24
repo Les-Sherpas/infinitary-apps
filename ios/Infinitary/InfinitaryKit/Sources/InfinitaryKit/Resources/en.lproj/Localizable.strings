@@ -598,6 +598,7 @@
 "batchesPanelWhoStalled" = "Nothing is moving this batch: %1$@ stopped and no checks are running.";
 "batchesPanelWhoUnconfirmed" = "Where your project lives, the merge was not confirmed. Nothing was sent again: Try again sends a new merge.";
 "batchesReadWords" = "your batches of approved changes";
+"batchesRetryApprovalEnded" = "%3$@ was not combined again and nothing was pushed, because the approval of %2$@ ended while the batch was held at %1$@. Approve %2$@ again at that version, or send back the change whose approval ended; a version approved later waits in line for the next batch.";
 "bedrockAddressInvalid" = "That address cannot be used: write it whole, starting with https://, with no sign-in, query or # in it.";
 "bedrockAddressMoved" = "%1$@ now points somewhere other than when you approved it. Sign in to Amazon Bedrock again to approve it.";
 "bedrockAddressNotFound" = "%1$@ could not be found.";

@@ -598,6 +598,7 @@
 "batchesPanelWhoStalled" = "Tuto dávku nic neposouvá dál: úkol %1$@ se zastavil a neběží žádné kontroly.";
 "batchesPanelWhoUnconfirmed" = "Hostitel vašeho projektu sloučení nepotvrdil. Nic se znovu neodeslalo: „Zkusit znovu“ odešle nové sloučení.";
 "batchesReadWords" = "vaše dávky schválených změn";
+"batchesRetryApprovalEnded" = "Dávka %3$@ se znovu nesestavila, takže nic nebylo pushnuto: schválení úkolu %2$@ skončilo, zatímco byla dávka zadržena na %1$@. Schvalte %2$@ znovu v této verzi, nebo vraťte změnu, jejíž schválení skončilo; verze schválená později čeká ve frontě na další dávku.";
 "bedrockAddressInvalid" = "Tuto adresu nelze použít: napište ji celou, začínající https://, bez přihlašovacích údajů, dotazu a znaku #.";
 "bedrockAddressMoved" = "Adresa %1$@ teď vede jinam než v době, kdy byla schválena. Pro schválení se znovu přihlaste k Amazon Bedrock.";
 "bedrockAddressNotFound" = "Adresu %1$@ se nepodařilo najít.";

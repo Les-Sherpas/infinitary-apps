@@ -634,6 +634,7 @@ object PhoneMessages {
     fun `batchesPanelWhoStalled`(`key`: String): String = PhoneWords.format("batchesPanelWhoStalled", listOf(`key`))
     fun `batchesPanelWhoUnconfirmed`(): String = PhoneWords.format("batchesPanelWhoUnconfirmed", listOf())
     fun `batchesReadWords`(): String = PhoneWords.format("batchesReadWords", listOf())
+    fun `batchesRetryApprovalEnded`(`head`: String, `keys`: String, `label`: String): String = PhoneWords.format("batchesRetryApprovalEnded", listOf(`head`, `keys`, `label`))
     fun `bedrockAddressInvalid`(): String = PhoneWords.format("bedrockAddressInvalid", listOf())
     fun `bedrockAddressMoved`(`host`: String): String = PhoneWords.format("bedrockAddressMoved", listOf(`host`))
     fun `bedrockAddressNotFound`(`host`: String): String = PhoneWords.format("bedrockAddressNotFound", listOf(`host`))

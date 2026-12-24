@@ -238,5 +238,6 @@
   "batchesPanelWhoSentBack": "{key} hat die fehlgeschlagenen Änderungen herausgenommen und korrigiert den Rest.",
   "batchesPanelWhoStalled": "Nichts bringt dieses Bündel voran: {key} hat angehalten, und keine Überprüfungen laufen.",
   "batchesPanelWhoUnconfirmed": "Dort, wo dein Projekt liegt, wurde das Zusammenführen nicht bestätigt. Nichts wurde erneut gesendet: Erneut versuchen sendet ein neues Zusammenführen.",
-  "batchesReadWords": "deine Bündel freigegebener Änderungen"
+  "batchesReadWords": "deine Bündel freigegebener Änderungen",
+  "batchesRetryApprovalEnded": "{label} wurde nicht neu zusammengestellt, also wurde nichts gesendet: Die Freigabe von {keys} endete, während das Bündel bei {head} angehalten war. Gib {keys} bei dieser Version erneut frei oder schicke die Änderung zurück, deren Freigabe endete; eine später freigegebene Version wartet in der Reihe auf das nächste Bündel."
 }

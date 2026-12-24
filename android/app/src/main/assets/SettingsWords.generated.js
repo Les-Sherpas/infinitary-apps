@@ -25857,6 +25857,11 @@ ${events}` : prompt;
   const batchSendBackSchema = object({
     taskId: string(),
     head: string(),
+    /**
+     * The change's title as its batch held it, so a batch that closes once its changes were sent
+     * back still names them among the batches that ended. Absent from an older home.
+     */
+    title: string().optional(),
     reason: string(),
     at: number(),
     number: number().int().positive().optional(),

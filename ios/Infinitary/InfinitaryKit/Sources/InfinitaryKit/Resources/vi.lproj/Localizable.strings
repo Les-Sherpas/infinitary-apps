@@ -598,6 +598,7 @@
 "batchesPanelWhoStalled" = "Không có gì đang xử lý lô này: %1$@ đã dừng và không có kiểm tra nào đang chạy.";
 "batchesPanelWhoUnconfirmed" = "Tại nơi lưu trữ dự án, lệnh gộp chưa được xác nhận. Không có gì được gửi lại: nhấn Thử lại để gửi một lần gộp mới.";
 "batchesReadWords" = "các lô thay đổi đã duyệt của bạn";
+"batchesRetryApprovalEnded" = "%3$@ không được gom lại nên không có gì được đẩy lên: phê duyệt của %2$@ đã hết trong khi lô đang tạm giữ ở %1$@. Hãy phê duyệt lại %2$@ ở phiên bản đó, hoặc gửi trả lại thay đổi đã hết phê duyệt; phiên bản được phê duyệt sau sẽ chờ trong hàng cho lô tiếp theo.";
 "bedrockAddressInvalid" = "Không thể dùng địa chỉ đó: hãy nhập đầy đủ, bắt đầu bằng https://, không có thông tin đăng nhập, chuỗi truy vấn hay dấu #.";
 "bedrockAddressMoved" = "%1$@ hiện trỏ đến một nơi khác với lúc bạn phê duyệt. Hãy đăng nhập lại vào Amazon Bedrock để phê duyệt.";
 "bedrockAddressNotFound" = "Không tìm thấy %1$@.";

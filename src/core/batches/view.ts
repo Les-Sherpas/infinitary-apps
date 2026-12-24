@@ -11,7 +11,6 @@ import {
 } from "@shared/batches";
 import type { RepoView } from "@shared/repos";
 import {
-  awaitedJoins,
   declarationsOf,
   finishedWithin,
   loopNoteWords,
@@ -21,7 +20,7 @@ import {
   standingRebuild,
 } from "./line";
 import type { BatchPracticeSnapshot } from "./practice";
-import { trialStands } from "./repairSet";
+import { fixJoinsNext, trialStands } from "./repairSet";
 
 /** What the view reads of the app's own records for one repository. */
 export type BatchesViewSources = {
@@ -209,7 +208,7 @@ function repoView(
           ...(record.repairSet?.passed?.head === open.head
             ? { passedChecks: record.repairSet.passed.checks }
             : {}),
-          fixJoins: Boolean(open.hold) && awaitedJoins(record),
+          fixJoins: fixJoinsNext(record),
           checkingFix:
             trial && !trial.failed ? taskOf(trial.task, trial.members.at(-1)?.title) : null,
           fixRun: trial

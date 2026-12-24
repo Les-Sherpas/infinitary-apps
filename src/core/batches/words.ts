@@ -74,6 +74,16 @@ export const BATCH_WORDS = {
   fixClosed: (project: string, label: string): Said =>
     said("feedBatchFixClosed", { project, label }),
   retried: (project: string, label: string): Said => said("feedBatchRetried", { project, label }),
+  /**
+   * Try again pushed nothing because a held member's approval ended (`docs/forge.md`, "A held
+   * batch"): the members by key, the held version, and the answers that let it go on.
+   */
+  retryApprovalEnded: (label: string, members: readonly string[], head: string): Said =>
+    said("batchesRetryApprovalEnded", {
+      label,
+      keys: formatList(members),
+      head: head.slice(0, 7),
+    }),
   /** The host refused to cancel a stopped batch's runs; the stop stands. */
   checksNotCancelled: (project: string, label: string, detail: string): Said =>
     said("feedBatchChecksNotCancelled", { project, label, detail }),

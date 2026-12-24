@@ -221,5 +221,6 @@
   "batchesPanelWhoSentBack": "{key} đã rút các thay đổi thất bại ra và đang sửa phần còn lại.",
   "batchesPanelWhoStalled": "Không có gì đang xử lý lô này: {key} đã dừng và không có kiểm tra nào đang chạy.",
   "batchesPanelWhoUnconfirmed": "Tại nơi lưu trữ dự án, lệnh gộp chưa được xác nhận. Không có gì được gửi lại: nhấn Thử lại để gửi một lần gộp mới.",
-  "batchesReadWords": "các lô thay đổi đã duyệt của bạn"
+  "batchesReadWords": "các lô thay đổi đã duyệt của bạn",
+  "batchesRetryApprovalEnded": "{label} không được gom lại nên không có gì được đẩy lên: phê duyệt của {keys} đã hết trong khi lô đang tạm giữ ở {head}. Hãy phê duyệt lại {keys} ở phiên bản đó, hoặc gửi trả lại thay đổi đã hết phê duyệt; phiên bản được phê duyệt sau sẽ chờ trong hàng cho lô tiếp theo."
 }

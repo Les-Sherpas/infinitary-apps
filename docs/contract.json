@@ -5839,6 +5839,9 @@
                       "head": {
                         "type": "string"
                       },
+                      "title": {
+                        "type": "string"
+                      },
                       "reason": {
                         "type": "string"
                       },
@@ -8443,6 +8446,9 @@
                           "type": "string"
                         },
                         "head": {
+                          "type": "string"
+                        },
+                        "title": {
                           "type": "string"
                         },
                         "reason": {
@@ -11428,6 +11434,9 @@
                     "head": {
                       "type": "string"
                     },
+                    "title": {
+                      "type": "string"
+                    },
                     "reason": {
                       "type": "string"
                     },
@@ -13900,6 +13909,9 @@
                       "type": "string"
                     },
                     "head": {
+                      "type": "string"
+                    },
+                    "title": {
                       "type": "string"
                     },
                     "reason": {
@@ -27832,6 +27844,9 @@
                       "type": "string"
                     },
                     "head": {
+                      "type": "string"
+                    },
+                    "title": {
                       "type": "string"
                     },
                     "reason": {
