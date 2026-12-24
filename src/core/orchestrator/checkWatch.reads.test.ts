@@ -31,6 +31,7 @@ import { FakeForge } from "../../../tests/helpers/prCiHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { type StatementRun, statementsDuring } from "../../../tests/helpers/statementRuns";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
+import { ForgeError } from "../forge/forge";
 import type { StepRunner } from "../freeze/passSteps";
 import { appPathsFor } from "../paths";
 import { CardStore } from "../storage/cardStore";
@@ -144,9 +145,18 @@ function world(
       ],
     });
   }
+  // The project's running runs, answered once every watch waits on that one read.
+  let answerRuns = () => {};
+  const askedRuns = new Promise<void>((resolve) => {
+    answerRuns = resolve;
+  });
+  let waitingOnRuns = 0;
   const forge = Object.assign(new FakeForge(), {
     branchHead: async (branch: string) => pushed.get(branch.replace("fm/task-", "")) ?? "",
-    runsRunning: async () => [{ id: 900, head: head(900) }],
+    runsRunning: async () => {
+      await askedRuns;
+      return [{ id: 900, head: head(900) }];
+    },
     ...(ci === "queued"
       ? {
           checks: async () => ({
@@ -155,7 +165,7 @@ function world(
         }
       : {}),
   });
-  const down = new Error("The host did not answer.");
+  const down = new ForgeError("transient", "The host did not answer.");
   if (ci === "down") forge.fail.checks = down;
   const readRun = async (taskId: string, runId: number): Promise<RunReading> => {
     if (ci === "down") throw down;
@@ -170,7 +180,20 @@ function world(
         conclusion: null,
         url: `https://github.com/acme/meter/actions/runs/${runId}`,
       },
-      list: { jobs: [], total: 0, complete: true },
+      list: {
+        // A run reads as going only once one of its jobs does.
+        jobs: [
+          {
+            id: runId * 10,
+            name: "journeys (1)",
+            status: ci === "queued" ? "queued" : "in_progress",
+            conclusion: null,
+            failedAt: null,
+          },
+        ],
+        total: 1,
+        complete: true,
+      },
     };
   };
   forge.change = null;
@@ -212,7 +235,11 @@ function world(
     broadcastEvent: () => {},
     broadcastCards: () => {},
     readCheckWatch: (taskId, afterTurn) => delivery.checks.readWatched(taskId, afterTurn),
-    othersRunning: (taskId, own, at) => delivery.checks.othersRunning(taskId, own, at),
+    othersRunning: (taskId, own, at) => {
+      waitingOnRuns += 1;
+      if (waitingOnRuns === 2 * watched) answerRuns();
+      return delivery.checks.othersRunning(taskId, own, at);
+    },
     readRunWatch: readRun,
     readingTurns: delivery.checks.turns,
   });
