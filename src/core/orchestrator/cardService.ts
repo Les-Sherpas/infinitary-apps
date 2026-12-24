@@ -134,6 +134,7 @@ export const WITHDRAWN_UNCHOSEN =
  * something still to do, and agents retried it, refused again each time.
  */
 export const alreadyClosedAnswer = (id: string): string =>
+  // i18n-exempt: close_card's answer served to the card's author, never shown to a person
   `Card "${id}" is already closed, so nothing more is needed to close it.`;
 
 export class CardService {
