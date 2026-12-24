@@ -750,7 +750,7 @@ Logic-only signing tests use the stand-in `security` and `codesign` commands und
 ## A crash on purpose
 
 A crewmate never crashes an app on purpose on a Mac someone uses.
-macOS raises an alert for each crashed app on that Mac's screen and queues them: closing one brings up the next, so a run of planned crashes leaves the person a pile to click through.
+For each crashed app, macOS raises an alert on that Mac's screen and queues them: closing one brings up the next, so a run of planned crashes leaves the person a pile to click through.
 
 - Run the crash on Linux first, through `journeys.yml` with `platforms=linux`.
 - When it needs macOS, use `journeys.yml` with `platforms=mac`, or a virtual Mac on the Mac mini through `borrow-virtual-mac` ("A virtual Mac as a runner").
