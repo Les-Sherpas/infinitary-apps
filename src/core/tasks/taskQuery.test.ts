@@ -503,6 +503,28 @@ describe("the tasks query's steps", () => {
     expect(answered[0]).toBeInstanceOf(Promise);
     expect(answered[1]).toEqual(found);
   });
+
+  // INF-17326: a key read parsed the task's whole conversation inside its answer.
+  it("takes a task's sessions in ahead of the key read that times it, and of no list", async () => {
+    const { tasks } = setup();
+    seedTask(tasks, { id: "gauge", title: "Calibrate the gauge", status: "running" });
+    const order: string[] = [];
+    const reach = {
+      timeAhead: async (record: { id: string }) => {
+        await new Promise((resolve) => setImmediate(resolve));
+        order.push(`ahead ${record.id}`);
+      },
+      step: <T>(run: () => T) => {
+        order.push("read");
+        return run();
+      },
+    };
+    const query = (input: Parameters<typeof queryTasksAsync>[1]) =>
+      queryTasksAsync(tasks, input, undefined, undefined, undefined, reach);
+    await query({ key: "gauge" });
+    await query({ status: "live" });
+    expect(order).toEqual(["ahead gauge", "read", "read"]);
+  });
 });
 
 // INF-1607: a reader that collects done tasks page by page sees each one once,

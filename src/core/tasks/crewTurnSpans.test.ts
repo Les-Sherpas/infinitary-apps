@@ -1,4 +1,12 @@
-import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
+import {
+  appendFileSync,
+  closeSync,
+  mkdirSync,
+  openSync,
+  readFileSync,
+  writeFileSync,
+  writeSync,
+} from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -144,4 +152,76 @@ describe("a crewmate's turns", () => {
     expect(turns.of(harbourTask)).toEqual([span(0, 120), span(600, 660)]);
     expect(reads).toEqual([harbour]);
   });
+
+  // INF-17326, from INF-17279: with more crewmates than the transcript reader follows, each one's
+  // growing session was parsed again from its first byte at every read of its time.
+  it("reads only the lines a session gained, however many other sessions were read since", () => {
+    const { transcripts, write } = crewOf("infinitary-crew-turns-grown-");
+    const turns = new CrewTurnSpans((task) => transcripts.sessions(task));
+    const harbour = write("harbour", [
+      sent(0, "Chart the harbour's soundings."),
+      said(120, "Done."),
+    ]);
+    expect(turns.of(record("harbour"))).toEqual([span(0, 120)]);
+    for (let berth = 0; berth < 60; berth += 1) {
+      write(`berth-${berth}`, [sent(0, "Moor here.")]);
+      turns.of(record(`berth-${berth}`));
+    }
+    blankOut(harbour);
+    appendFileSync(harbour, `${JSON.stringify(said(700, "Carrying on."))}\n`);
+    expect(turns.of(record("harbour"))).toEqual([span(0, 700)]);
+  });
+
+  // INF-17326: a crewmate's read of a task's record parsed a long conversation whole before it
+  // answered, and the app stood still meanwhile.
+  it("takes a long session in over several turns of the event loop before the read that needs it", async () => {
+    const { transcripts, write } = crewOf("infinitary-crew-turns-ahead-");
+    const page = "Sounding at low water, lead line eleven fathoms. ".repeat(400);
+    const harbour = write("harbour", [
+      ...Array.from({ length: 150 }, (_, index) => sent(index, page)),
+    ]);
+    let others = 0;
+    let done = false;
+    const beside = () => {
+      others += 1;
+      if (!done) setImmediate(beside);
+    };
+    setImmediate(beside);
+    await transcripts.turnsAhead(record("harbour"));
+    done = true;
+    // Nearly 3 MB in stretches of half a megabyte.
+    expect(others).toBeGreaterThanOrEqual(4);
+    blankOut(harbour);
+    const turns = new CrewTurnSpans((task) => transcripts.sessions(task));
+    expect(turns.of(record("harbour"))).toEqual(
+      Array.from({ length: 150 }, (_, index) => span(index, index)),
+    );
+  });
 });
+
+const record = (id: string) => ({ id }) as TaskRecord;
+
+function crewOf(prefix: string) {
+  const root = scratchDir(prefix);
+  const write = (id: string, lines: Record<string, unknown>[]) => {
+    const dir = join(root, id, "sessions");
+    mkdirSync(dir, { recursive: true });
+    const path = join(dir, `2026-11-02T17-00-00-000Z_pi-${id}.jsonl`);
+    const header = { type: "session", version: 3, id: `pi-${id}`, cwd: `/work/${id}` };
+    writeFileSync(path, `${[header, ...lines].map((line) => JSON.stringify(line)).join("\n")}\n`);
+    return path;
+  };
+  return {
+    transcripts: new CrewTranscripts({ recordDirOf: (id) => join(root, id, "sessions") }),
+    write,
+  };
+}
+
+/** Spoils every line but the first in place, so a read from the start could not answer as before. */
+function blankOut(path: string) {
+  const text = readFileSync(path);
+  const from = text.indexOf(0x0a) + 1;
+  const file = openSync(path, "r+");
+  writeSync(file, Buffer.alloc(text.length - from - 1, " "), 0, text.length - from - 1, from);
+  closeSync(file);
+}

@@ -133,6 +133,12 @@ export type TaskQueryReach = {
   /** Where a task's time went, as its record's Timeline tab reads it (`taskTimeFrom`). */
   time?: (record: TaskRecord) => TaskTime;
   /**
+   * Takes in, in short stretches, the sessions `time` reads, so a long
+   * conversation not read yet since the app started never holds the main
+   * thread whole.
+   */
+  timeAhead?: (record: TaskRecord) => Promise<void>;
+  /**
    * Runs each synchronous part of the read on the main thread as a step of
    * the freeze recorder: the start, and a list's rows built once the
    * record's thread answers its page (docs/freeze-recorder.md, "Work outside
@@ -437,6 +443,8 @@ export async function queryTasksAsync(
   ...args: Parameters<typeof queryTasks>
 ): Promise<ReturnType<typeof queryTasks>> {
   const [tasks, input, , , , reach] = args;
+  const asked = reach?.timeAhead && input.key?.trim() ? tasks.resolve(input.key) : undefined;
+  if (asked) await reach?.timeAhead?.(asked);
   const result = await (reach?.step
     ? reach.step(() => selectAndQuery(...args))
     : selectAndQuery(...args));

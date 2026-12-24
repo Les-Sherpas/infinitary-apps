@@ -1,5 +1,4 @@
 import { createHash } from "node:crypto";
-import { statSync } from "node:fs";
 import { basename } from "node:path";
 import { sentFilesOf, sentPicturesOf, wordsWithFiles } from "@shared/attachments";
 import {
@@ -23,6 +22,7 @@ import {
 import type { FmEvent } from "@shared/events";
 import { userTextOf, withoutWordsMarks } from "@shared/servedFrame";
 import { planItemStateSchema } from "@shared/taskPlan";
+import type { TaskTimeSpan } from "@shared/taskTime";
 import { cutText, cutTextEnd } from "@shared/textCut";
 import { bridgedToolFromShellCommand } from "../axi/appToolRegistry";
 import { APP_COMMAND_TOOL_NAME, runsTaskCommand, taskCommandShown } from "../axi/names";
@@ -34,14 +34,21 @@ import { steerPictures } from "../storage/sentPictureRead";
 import {
   CLIENT_INTERRUPT_NOTICE,
   CLIENT_NOTICE,
-  type FollowerRead,
+  type FoldRead,
   SessionFollower,
   sessionFilesIn,
 } from "../storage/sessionReader";
 import type { TaskEvent } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { actionText } from "./crewActions";
+import {
+  entryTimeOf,
+  SessionFolds,
+  type SessionPrompts,
+  sessionPromptsFold,
+} from "./crewSessionFolds";
 import { TranscriptTails } from "./crewTranscriptTails";
+import { turnSpansFold } from "./crewTurnSpans";
 
 type JsonRecord = Record<string, unknown>;
 
@@ -70,13 +77,12 @@ export type CrewTranscriptsOptions = {
 };
 
 /**
- * A session file of a task, and a read of it through this reader's follower,
- * taken only when called, so a reader that already holds what it needs from
- * an unchanged file neither parses it nor moves the followers' order.
+ * A session file of a task, and a read of the crewmate's turns in it, taken
+ * only when called: it parses only the lines added since the last.
  */
 export type FollowedSession = {
   path: string;
-  read: () => FollowerRead;
+  read: () => Pick<FoldRead<TaskTimeSpan[]>, "value" | "file">;
 };
 
 /** How many session files the reader follows at once, the least recently read let go first. */
@@ -86,6 +92,14 @@ const FOLLOWED_MAX = 16;
  * first: words alone, never a session's entries, so many more than the transcripts it keeps.
  */
 const CAPTAIN_SENT_MAX = 256;
+/**
+ * How many session files' turns are followed: each is a few numbers a turn, and one let go is
+ * parsed whole at its next read.
+ */
+const TURNS_FOLLOWED_MAX = 2048;
+/** How many session files' prompts are followed, and how many characters of them in all. */
+const PROMPTS_FOLLOWED_MAX = 512;
+const PROMPTS_HELD_MAX = 32_000_000;
 
 /**
  * A crewmate's sessions read as its Crewmate tab's transcript, at each read
@@ -102,6 +116,12 @@ export class CrewTranscripts {
   private readonly built = new Map<string, CrewTranscript>();
   private readonly captain = new Map<string, { revision: string; sent: readonly string[] }>();
   private readonly tails = new TranscriptTails();
+  private readonly turns = new SessionFolds(turnSpansFold, { files: TURNS_FOLLOWED_MAX });
+  private readonly prompts = new SessionFolds<SessionPrompts>(sessionPromptsFold, {
+    files: PROMPTS_FOLLOWED_MAX,
+    weigh: (prompts) => prompts.size,
+    weight: PROMPTS_HELD_MAX,
+  });
 
   constructor(private readonly options: CrewTranscriptsOptions) {}
 
@@ -126,11 +146,7 @@ export class CrewTranscripts {
     ].join("|");
     const held = this.built.get(task.id);
     if (held?.revision === revision) return held;
-    const ordered = [...sessions].sort(
-      (a, b) =>
-        (startOf(a.entries) ?? Number.POSITIVE_INFINITY) -
-          (startOf(b.entries) ?? Number.POSITIVE_INFINITY) || a.path.localeCompare(b.path),
-    );
+    const ordered = oldestFirst(sessions, (session) => startOf(session.entries));
     const lines = transcriptLines(
       ordered.map((session) => ({ file: basename(session.path), entries: session.entries })),
       task.worktreeDir,
@@ -163,27 +179,50 @@ export class CrewTranscripts {
   }
 
   /**
-   * The words of each line the captain sent in the transcript `of` reads, oldest first, kept per
-   * task against each session file as it stands on disk and the record's own marks, never against
-   * a follower. A reader that needs only these - the merge question's current answer, read for
-   * every approved change on each pass over a project's batch - then reads and redacts no session
-   * while none moved, however many other tasks' transcripts pushed this one out of the followers
-   * and transcripts this reader keeps.
+   * The words of each line the captain sent in the transcript `of` reads, oldest first, without
+   * reading that transcript: each session is followed through its prompts alone
+   * (`sessionPromptsFold`), kept for far more tasks than `of`'s sessions are, so a session that
+   * grew costs its new lines however many other tasks were read since, and the bound on what one
+   * transcript carries across (`CREW_TRANSCRIPT_LINES_MAX`) leaves none out. The words are worked out
+   * again only when a prompt, an earlier session or the record's own marks moved.
    */
   captainSent(task: TaskRecord, events: readonly TaskEvent[], closed: boolean): readonly string[] {
-    const marks = this.files(task).map(fileMark);
+    const sessions = oldestFirst(
+      this.files(task).map((path) => ({ path, ...this.prompts.read(path) })),
+      (session) => session.value.start,
+    );
+    const { steers, stops } = recordParts(events);
+    const revision = [
+      ...sessions.map(({ path, value, generation, began }, index) => {
+        if (index < sessions.length - 1) return `${path}:${generation}`;
+        // The lines after the last prompt only decide which steers are placed before them.
+        const { tail } = value;
+        const before = tail === null ? "-" : steers.filter((steer) => steer.at < tail).length;
+        return `${path}:${began}:${value.prompts}:${before}`;
+      }),
+      ...recordMarks(steers, stops, closed),
+    ].join("|");
     const held = this.captain.get(task.id);
     this.captain.delete(task.id);
-    // A file gone from under its name reads as whatever its follower still holds, which no mark
-    // can name: `of` answers for it each time.
-    if (marks.some((mark) => mark === undefined))
-      return captainSentWords(this.of(task, events, closed).lines);
-    const { steers, stops } = recordParts(events);
-    const revision = [...marks, ...recordMarks(steers, stops, closed)].join("|");
     const sent =
       held?.revision === revision
         ? held.sent
-        : captainSentWords(this.of(task, events, closed).lines);
+        : captainSentWords(
+            transcriptLines(
+              sessions.map(({ path, header, value }) => ({
+                file: basename(path),
+                entries: [...(header ? [header] : []), ...value.entries()],
+              })),
+              task.worktreeDir,
+              steers,
+              stops,
+              closed,
+              briefOf(
+                events.find((event) => event.kind === "briefed"),
+                (receipt) => receipt.text,
+              ),
+            ),
+          );
     this.captain.set(task.id, { revision, sent });
     if (this.captain.size > CAPTAIN_SENT_MAX) {
       const oldest = this.captain.keys().next().value;
@@ -242,12 +281,17 @@ export class CrewTranscripts {
   }
 
   /**
-   * The task's session files, each read on call through this reader's
-   * followers under their cap, for another reading of the same entries
-   * (`CrewTurnSpans`) that keeps none of them.
+   * The task's session files, each read on call through a fold that keeps
+   * only its turns (`turnSpansFold`), never through the followers, whose cap
+   * is far below the crew's size (`CrewTurnSpans`).
    */
   sessions(task: TaskRecord): FollowedSession[] {
-    return this.files(task).map((path) => ({ path, read: () => this.follower(path).read() }));
+    return this.files(task).map((path) => ({ path, read: () => this.turns.read(path) }));
+  }
+
+  /** Takes in the task's sessions for `sessions` in short stretches, so its reads find little left to parse. */
+  async turnsAhead(task: TaskRecord): Promise<void> {
+    for (const path of this.files(task)) await this.turns.readAhead(path);
   }
 
   private files(task: TaskRecord): string[] {
@@ -300,20 +344,6 @@ function recordMarks(
     `i${stops.length}`,
     closed ? "closed" : "open",
   ];
-}
-
-/**
- * A session file as it stands on disk, read without opening it: which file it is, how long and
- * when it was last written, so any line added or another file in its place moves it; undefined
- * when it cannot be read.
- */
-function fileMark(path: string): string | undefined {
-  try {
-    const { ino, size, mtimeMs } = statSync(path);
-    return `${path}:${ino}:${size}:${mtimeMs}`;
-  } catch {
-    return undefined;
-  }
 }
 
 /**
@@ -410,7 +440,7 @@ export function transcriptLines(
     // An entry id Pi or Antigravity gives is unique only within its session, which its read names.
     const session = entries.find((entry) => entry.type === "session")?.id;
     entries.forEach((entry, index) => {
-      const at = timeOf(entry) ?? clock;
+      const at = entryTimeOf(entry) ?? clock;
       clock = Math.max(clock, at);
       const id = `${file}#${entryIdOf(entry, index)}`;
       if (entry.type === "compaction") {
@@ -1038,9 +1068,21 @@ function hunkOf(before: string, after: string): CrewDiffLine[] {
   ];
 }
 
+/** A task's sessions by when each began, one with no time last. */
+function oldestFirst<S extends { path: string }>(
+  sessions: readonly S[],
+  start: (session: S) => number | null,
+): S[] {
+  return [...sessions].sort(
+    (a, b) =>
+      (start(a) ?? Number.POSITIVE_INFINITY) - (start(b) ?? Number.POSITIVE_INFINITY) ||
+      a.path.localeCompare(b.path),
+  );
+}
+
 function startOf(entries: readonly JsonRecord[]): number | null {
   for (const entry of entries) {
-    const at = timeOf(entry);
+    const at = entryTimeOf(entry);
     if (at !== null) return at;
   }
   return null;
@@ -1061,16 +1103,6 @@ function textOf(content: unknown): string {
     )
     .filter(Boolean)
     .join("\n");
-}
-
-function timeOf(entry: JsonRecord): number | null {
-  const value = entry.timestamp ?? (entry.message as JsonRecord | undefined)?.timestamp;
-  if (typeof value === "number" && Number.isFinite(value)) return value;
-  if (typeof value === "string") {
-    const parsed = Date.parse(value);
-    return Number.isFinite(parsed) ? parsed : null;
-  }
-  return null;
 }
 
 function stringOf(value: unknown): string {

@@ -282,7 +282,7 @@ It reaches, on this computer:
 - a rule's runs, their prompts and event summaries (`ScheduleStore.rewriteRuns`), and the first mate's messages that no turn was handed yet (`InboxStore.rewritePending`).
 
 The app's copy of a Claude transcript is rewritten the same way as the client's, so it stays a byte prefix of the original and keeps being copied.
-A reader that follows a file by its offset starts over when the file was replaced (`SessionFollower`, `SessionRecordStore`).
+A reader that follows a file by its offset starts over when the file was replaced (`SessionFollower`, `FoldedSession`, `SessionRecordStore`).
 
 A crewmate's conversation on a computer that runs work is replaced there, by that computer (`inf:session:delete-outside`, `PlacedSessions.deleteOutside`; [Helper](helper.md#words-from-outside)).
 That computer reads its record under `tasks/<taskId>/sessions/` and its own Claude client's files for it, only between turns and with nothing of its client's own running, and answers `waiting` otherwise.

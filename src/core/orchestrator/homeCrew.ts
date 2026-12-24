@@ -404,6 +404,7 @@ export function startHomeCrew({
     tasks,
     taskTimeline: crewRecords.timeline,
     taskTime,
+    taskTimeAhead: (record) => crewRecords.crewTranscripts.turnsAhead(record),
     cardStore,
     knowledge,
     inbox,

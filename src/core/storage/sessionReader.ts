@@ -330,15 +330,39 @@ class ClaudeSessionMapper {
   }
 
   entries(): JsonRecord[] {
-    if (this.sessionId === null) return this.out;
-    return [
-      {
-        type: "session",
-        id: this.sessionId,
-        ...(this.startedAt !== undefined ? { timestamp: this.startedAt } : {}),
-      },
-      ...this.out,
-    ];
+    const header = this.header();
+    return header ? [header, ...this.out] : this.out;
+  }
+
+  /** The `session` entry the conversation opens with; none before a line names its session. */
+  header(): JsonRecord | undefined {
+    if (this.sessionId === null) return undefined;
+    return {
+      type: "session",
+      id: this.sessionId,
+      ...(this.startedAt !== undefined ? { timestamp: this.startedAt } : {}),
+    };
+  }
+
+  /**
+   * Maps one line and hands over each entry it added, or the message it
+   * joined with only the new blocks, holding none of their content after:
+   * a reader that needs a few facts of each entry then costs no copy of the
+   * conversation. A prompt lets go of the messages before it, since the
+   * client writes every line of a message before the next prompt.
+   */
+  pass(line: JsonRecord, each: (entry: JsonRecord, joined: boolean) => void): void {
+    const joined = this.push(line);
+    const touched = joined ? [joined] : this.out.splice(0);
+    for (const entry of touched) {
+      each(entry, joined !== undefined);
+      const held = entry.message as JsonRecord | undefined;
+      if (held?.role === "assistant") held.content = [];
+      if (held?.role === "user") {
+        this.assistants.clear();
+        this.toolNames.clear();
+      }
+    }
   }
 
   private openTurn(entry: JsonRecord, servedUuid: unknown, content: unknown, commandMode?: string) {
@@ -366,7 +390,8 @@ class ClaudeSessionMapper {
     });
   }
 
-  push(entry: JsonRecord): void {
+  /** Maps one line; answers the message it joined, when it was a later line of one already held. */
+  push(entry: JsonRecord): JsonRecord | undefined {
     if (this.sessionId === null && typeof entry.sessionId === "string") {
       this.sessionId = entry.sessionId;
     }
@@ -434,7 +459,7 @@ class ClaudeSessionMapper {
       held.content = [...(held.content as JsonRecord[]), ...blocks];
       if (typeof body.stop_reason === "string") held.stopReason = stopReasonOf(body.stop_reason);
       if (usage) held.usage = { ...(held.usage as JsonRecord | undefined), ...usage };
-      return;
+      return existing;
     }
     const record = message(entry, {
       role: "assistant",
@@ -490,10 +515,7 @@ export type FollowerRead = {
  * this (docs/task-card-tabs.md, "The Crewmate tab").
  */
 export class SessionFollower {
-  private dialect: SessionDialect | null = null;
-  /** The byte just past the last whole line read. */
-  private offset = 0;
-  private ino = 0;
+  private readonly lines: SessionLines;
   private pi: JsonRecord[] = [];
   private claude: ClaudeSessionMapper | null = null;
   /**
@@ -509,6 +531,7 @@ export class SessionFollower {
   // load this file through Node's type stripping, which has none.
   constructor(path: string) {
     this.path = path;
+    this.lines = new SessionLines(path);
   }
 
   /**
@@ -516,44 +539,178 @@ export class SessionFollower {
    * change, which no other follower's entries ever carry.
    */
   read(): FollowerRead {
-    let size: number;
-    let ino: number;
-    try {
-      ({ size, ino } = statSync(this.path));
-    } catch {
-      return { entries: this.entries(), generation: this.generation, file: null };
+    const taken = this.lines.take();
+    if (taken.restarted) {
+      this.pi = [];
+      this.claude = null;
     }
-    if (size < this.offset || ino !== this.ino || this.dialect === null) this.reset();
-    this.ino = ino;
-    if (this.dialect === null) {
-      this.dialect = sessionDialectAt(this.path);
-      if (this.dialect === null) return { entries: [], generation: this.generation, file: null };
-      if (this.dialect === "claude") this.claude = new ClaudeSessionMapper([]);
+    if (taken.restarted || taken.bytes > 0) this.generation = ++lastGeneration;
+    if (taken.dialect === "claude") this.claude ??= new ClaudeSessionMapper([]);
+    for (const entry of taken.lines) {
+      if (this.claude) this.claude.push(entry);
+      else this.pi.push(entry);
     }
-    if (size > this.offset) {
-      const appended = wholeLinesBetween(this.path, this.offset, size);
-      if (appended.bytes > 0) {
-        this.offset += appended.bytes;
-        this.generation = ++lastGeneration;
-        for (const entry of parseLines(appended.text)) {
-          if (this.claude) this.claude.push(entry);
-          else this.pi.push(entry);
-        }
-      }
-    }
-    return { entries: this.entries(), generation: this.generation, file: { ino, size } };
+    return { entries: this.entries(), generation: this.generation, file: taken.file };
   }
 
   private entries(): readonly JsonRecord[] {
     return this.claude ? this.claude.entries() : this.pi;
   }
+}
 
-  private reset(): void {
-    if (this.offset > 0) this.generation = ++lastGeneration;
-    this.dialect = null;
-    this.offset = 0;
-    this.pi = [];
-    this.claude = null;
+/** What one `SessionLines.take` found. */
+type TakenLines = {
+  dialect: SessionDialect | null;
+  /** The new whole lines that parse, oldest first. */
+  lines: JsonRecord[];
+  /** How far those lines reach, unreadable ones included. */
+  bytes: number;
+  /** The file was another one, or shorter, so everything taken before no longer stands. */
+  restarted: boolean;
+  /** A bounded take stopped before the end of the file it found. */
+  more: boolean;
+  file: FollowerRead["file"];
+};
+
+/** Where a reader stands in a growing session file: each `take` answers the whole lines added since the last. */
+class SessionLines {
+  private dialect: SessionDialect | null = null;
+  /** The byte just past the last whole line read. */
+  private offset = 0;
+  private ino = 0;
+  private readonly path: string;
+
+  constructor(path: string) {
+    this.path = path;
+  }
+
+  /** Reads to the file's end, or about `limit` bytes on, and always at least one whole line. */
+  take(limit = Number.POSITIVE_INFINITY): TakenLines {
+    const none = { lines: [], bytes: 0, more: false };
+    let size: number;
+    let ino: number;
+    try {
+      ({ size, ino } = statSync(this.path));
+    } catch {
+      return { ...none, dialect: this.dialect, restarted: false, file: null };
+    }
+    let restarted = false;
+    if (size < this.offset || ino !== this.ino || this.dialect === null) {
+      restarted = this.offset > 0;
+      this.offset = 0;
+      this.dialect = null;
+    }
+    this.ino = ino;
+    this.dialect ??= sessionDialectAt(this.path);
+    const dialect = this.dialect;
+    if (dialect === null) return { ...none, dialect, restarted, file: null };
+    const file = { ino, size };
+    if (size <= this.offset) return { ...none, dialect, restarted, file };
+    let to = Math.min(size, this.offset + limit);
+    let appended = wholeLinesBetween(this.path, this.offset, to);
+    // One line longer than the stretch: reach further until it closes.
+    while (appended.bytes === 0 && to < size) {
+      to = Math.min(size, this.offset + (to - this.offset) * 2);
+      appended = wholeLinesBetween(this.path, this.offset, to);
+    }
+    this.offset += appended.bytes;
+    return {
+      dialect,
+      lines: parseLines(appended.text),
+      bytes: appended.bytes,
+      restarted,
+      more: to < size,
+      file,
+    };
+  }
+}
+
+/** A reading of a session's entries, in order, that keeps only what it answers from. */
+export type EntryFold<T> = {
+  /**
+   * The next entry, or, `joined`, a later line of the assistant message
+   * handed over last under the same time, holding only its new blocks.
+   */
+  add: (entry: JsonRecord, joined: boolean) => void;
+  value: () => T;
+};
+
+export type FoldRead<T> = {
+  value: T;
+  /** The session's opening entry, once read. */
+  header: JsonRecord | undefined;
+  /** Moves whenever lines were taken in, and no other session's ever equals it (`FollowerRead`). */
+  generation: number;
+  /** The generation this reading of the file began at: it moves only when the file is read from its start. */
+  began: number;
+  file: FollowerRead["file"];
+};
+
+/** How much of a session one stretch of a read ahead takes in: a few milliseconds of parsing. */
+const STRETCH_BYTES = 512 * 1024;
+
+/**
+ * A session followed as it grows, as `SessionFollower` follows it, through a
+ * fold that keeps a few facts instead of its entries. It is small enough to
+ * keep for every crewmate, so a session that grew costs only its new lines
+ * however many others were read since, where a follower let go under its cap
+ * parses the whole conversation again.
+ */
+export class FoldedSession<T> {
+  private readonly lines: SessionLines;
+  private readonly begin: () => EntryFold<T>;
+  private fold: EntryFold<T>;
+  private claude: ClaudeSessionMapper | null = null;
+  private piHeader: JsonRecord | undefined;
+  private generation = 0;
+  private began = 0;
+
+  constructor(path: string, begin: () => EntryFold<T>) {
+    this.lines = new SessionLines(path);
+    this.begin = begin;
+    this.fold = begin();
+  }
+
+  read(): FoldRead<T> {
+    const { file } = this.advance();
+    return {
+      value: this.fold.value(),
+      header: this.claude ? this.claude.header() : this.piHeader,
+      generation: this.generation,
+      began: this.began,
+      file,
+    };
+  }
+
+  /**
+   * Takes in what the file holds a stretch at a time, letting the event loop
+   * turn between stretches, so the next `read` finds little left to parse.
+   * A `read` between two stretches takes in the rest itself.
+   */
+  async readAhead(): Promise<void> {
+    while (this.advance(STRETCH_BYTES).more)
+      await new Promise<void>((resolve) => setImmediate(resolve));
+  }
+
+  private advance(limit?: number): TakenLines {
+    const taken = this.lines.take(limit);
+    if (taken.restarted) {
+      this.fold = this.begin();
+      this.claude = null;
+      this.piHeader = undefined;
+      this.began = 0;
+    }
+    if (taken.restarted || taken.bytes > 0) this.generation = ++lastGeneration;
+    if (this.began === 0) this.began = this.generation;
+    if (taken.dialect === "claude") this.claude ??= new ClaudeSessionMapper([]);
+    for (const line of taken.lines) {
+      if (this.claude) this.claude.pass(line, (entry, joined) => this.fold.add(entry, joined));
+      else {
+        if (line.type === "session") this.piHeader ??= line;
+        this.fold.add(line, false);
+      }
+    }
+    return taken;
   }
 }
 

@@ -1,4 +1,4 @@
-import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { appendFileSync, closeSync, mkdirSync, openSync, writeFileSync, writeSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { CrewLine } from "@shared/crewTranscript";
 import type { KnowledgeDirectionRow } from "@shared/knowledge";
@@ -1468,27 +1468,53 @@ describe("the Crewmate tab's transcript", () => {
     expect(transcripts.captainSent(task(), [typed], false)).toEqual([TYPED]);
     expect(read).not.toHaveBeenCalled();
 
-    // The transcript the one read since the last look built: its captain's lines and whether each is queued.
-    const reread = () => {
-      expect(read).toHaveBeenCalledTimes(1);
-      const built = read.mock.results[0]?.value.lines ?? [];
+    // The transcript's own captain's lines and whether each is queued, which the words were read without.
+    const shown = (events: TaskEvent[]) => {
+      expect(read).not.toHaveBeenCalled();
+      const { lines } = transcripts.of(task(), events, false);
       read.mockClear();
-      return ofKind(built, "sent").map(({ text, queued }) => ({ text, queued }));
+      return ofKind(lines, "sent").map(({ text, queued }) => ({ text, queued }));
     };
     // A new line the captain sent reads queued from the record alone, then sent once the session holds it.
     const menu = "Put the toggle in the menu bar as well";
     const later = steer(2, 30, typedLine(menu), "crewmate-tab");
     expect(transcripts.captainSent(task(), [typed, later], false)).toEqual([TYPED, menu]);
-    expect(reread()).toEqual([
+    expect(shown([typed, later])).toEqual([
       { text: TYPED, queued: false },
       { text: menu, queued: true },
     ]);
     appendFileSync(file, jsonl([claude.prompt(31, later.text)]));
     expect(transcripts.captainSent(task(), [typed, later], false)).toEqual([TYPED, menu]);
-    expect(reread()).toEqual([
+    expect(shown([typed, later])).toEqual([
       { text: TYPED, queued: false },
       { text: menu, queued: false },
     ]);
+  });
+
+  // INF-17326, from INF-17279: each approved change's session that grew was parsed again from its
+  // first byte whenever other crewmates' reads had pushed it out.
+  it("reads the captain's lines of a session that grew from its new lines alone", () => {
+    const { dir, transcripts } = setup();
+    const file = join(dir, `${SESSION}.jsonl`);
+    const menu = "Put the toggle in the menu bar as well";
+    const typed = steer(1, 20, typedLine(TYPED), "crewmate-tab");
+    const later = steer(2, 30, typedLine(menu), "crewmate-tab");
+    // Sent again after a turn's end took it back, so it reads twice only from both its prompts.
+    const start = [claude.prompt(1, BRIEF), claude.prompt(21, typed.text)];
+    writeFileSync(file, jsonl([...start, claude.prompt(25, typed.text)]));
+    expect(transcripts.captainSent(task(), [typed], false)).toEqual([TYPED, TYPED]);
+    for (let n = 0; n < 60; n += 1) {
+      const other = join(dirname(dirname(dir)), `o${n}`, "sessions", `${SESSION}.jsonl`);
+      mkdirSync(dirname(other), { recursive: true });
+      writeFileSync(other, jsonl([claude.prompt(1, `${BRIEF} (${n})`)]));
+      transcripts.captainSent(task(`o${n}`), [], false);
+    }
+    // Spoiled in place, which only a read from the start would see.
+    const spoiled = openSync(file, "r+");
+    writeSync(spoiled, " ".repeat(jsonl(start).length - 1), 0);
+    closeSync(spoiled);
+    appendFileSync(file, jsonl([claude.prompt(31, later.text)]));
+    expect(transcripts.captainSent(task(), [typed, later], false)).toEqual([TYPED, TYPED, menu]);
   });
 
   it("names the app's own tools it draws as blocks by the names the tools give themselves", () => {

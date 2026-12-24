@@ -514,6 +514,8 @@ export type CrewSupervisorOptions = {
   taskTimeline?: import("../tasks/taskTimeline").TaskTimeline;
   /** Where a task's time went, as its record's Timeline tab reads it (`startHomeTaskProtocol`). */
   taskTime?: (record: TaskRecord) => TaskTime;
+  /** Takes in the sessions `taskTime` reads in short stretches (`CrewTranscripts.turnsAhead`). */
+  taskTimeAhead?: (record: TaskRecord) => Promise<void>;
   cardStore: CardStore;
   /**
    * Knowledge (docs/knowledge.md): present in every build. Applicable

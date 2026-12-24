@@ -954,6 +954,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     CAPTAIN_SENT_MAX: physical("the least recently read task's captain's words are let go and read again from its transcript at its next read"),
     FOLLOWED_MAX: physical("the least recently read is let go and rebuilt at its next read"),
     LIVE_TEXT_MAX: physical("keeps the newest text; the session has it all after the next call"),
+    PROMPTS_FOLLOWED_MAX: physical("the least recently read session's prompts are let go and read again from its file at its next read"),
+    PROMPTS_HELD_MAX: physical("the least recently read session's prompts are let go and read again from its file at its next read"),
+    TURNS_FOLLOWED_MAX: physical("the least recently read session's turns are let go and read again from its file at its next read"),
   },
   "src/core/tasks/crewTurnSpans.ts": {
     SPANS_KEPT_MAX: physical("the least recently read file's turns are let go and worked out again at its next read"),

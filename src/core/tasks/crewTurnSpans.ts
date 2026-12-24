@@ -1,18 +1,18 @@
 import { statSync } from "node:fs";
 import { userTextOf } from "@shared/servedFrame";
 import type { TaskTimeSpan } from "@shared/taskTime";
-import { CLIENT_INTERRUPT_NOTICE, type FollowerRead, timeOf } from "../storage/sessionReader";
+import {
+  CLIENT_INTERRUPT_NOTICE,
+  type EntryFold,
+  type FollowerRead,
+  timeOf,
+} from "../storage/sessionReader";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { FollowedSession } from "./crewTranscript";
 
 type JsonRecord = Record<string, unknown>;
 
-/**
- * How many session files' turns are kept at once, the least recently read let
- * go first. Far more than the transcript reader's followers: a file's turns
- * are a few numbers each, while its follower holds every entry, and a file
- * whose turns were let go is parsed whole again at its next read.
- */
+/** How many session files' turns are kept at once, the least recently read let go first. */
 const SPANS_KEPT_MAX = 2048;
 
 /**
@@ -21,47 +21,49 @@ const SPANS_KEPT_MAX = 2048;
  * message the crewmate was sent to the last line of the conversation before
  * the next one. The client's interrupt notice is nobody's message, so it
  * starts no turn. A line with no time of its own takes the newest time read
- * before it.
+ * before it. It keeps the turns alone, so a session is followed through it
+ * without its entries.
  */
-export function turnSpansOf(entries: readonly JsonRecord[]): TaskTimeSpan[] {
+export function turnSpansFold(): EntryFold<TaskTimeSpan[]> {
   const spans: TaskTimeSpan[] = [];
-  let open: TaskTimeSpan | null = null;
   let clock = 0;
-  for (const entry of entries) {
-    const at = timeOf(entry) ?? clock;
-    clock = Math.max(clock, at);
-    if (entry.type === "compaction") {
-      if (open) open.to = Math.max(open.to, at);
-      continue;
-    }
-    if (entry.type !== "message") continue;
-    const message = entry.message as JsonRecord | undefined;
-    if (!message) continue;
-    if (message.role === "user") {
-      const text = userTextOf(message.content).trim();
-      if (CLIENT_INTERRUPT_NOTICE.test(text)) {
-        if (open) open.to = Math.max(open.to, at);
-        continue;
-      }
-      if (open) spans.push(open);
-      open = { from: at, to: at };
-      continue;
-    }
+  const reach = (at: number) => {
+    const open = spans.at(-1);
     if (open) open.to = Math.max(open.to, at);
-  }
-  if (open) spans.push(open);
-  return spans.filter((span) => span.from > 0);
+  };
+  return {
+    add: (entry, joined) => {
+      // The message it joined already gave its time.
+      if (joined) return;
+      const at = timeOf(entry) ?? clock;
+      clock = Math.max(clock, at);
+      if (entry.type === "compaction") return reach(at);
+      if (entry.type !== "message") return;
+      const message = entry.message as JsonRecord | undefined;
+      if (!message) return;
+      const notice =
+        message.role === "user" && CLIENT_INTERRUPT_NOTICE.test(userTextOf(message.content).trim());
+      if (message.role !== "user" || notice) return reach(at);
+      spans.push({ from: at, to: at });
+    },
+    // Copies: the last turn still grows.
+    value: () => spans.filter((span) => span.from > 0).map((span) => ({ ...span })),
+  };
+}
+
+/** The turns of a session already read whole. */
+export function turnSpansOf(entries: readonly JsonRecord[]): TaskTimeSpan[] {
+  const fold = turnSpansFold();
+  for (const entry of entries) fold.add(entry, false);
+  return fold.value();
 }
 
 /**
  * Every turn a task's crewmate took, across its kept sessions, oldest first.
- * The sessions are read through the transcript reader's followers
- * (`CrewTranscripts.sessions`), so no second copy of their entries is held;
- * only each file's turns are kept, with the inode and size its follower read
- * them at. A file still at that inode and size is not read again, even after
- * its follower was let go under the followers' cap; one that moved is read
- * through its follower, which parses only the lines added while it is held,
- * and its turns are worked out again when the follower's generation moved.
+ * Each session is followed through a fold that keeps only its turns
+ * (`CrewTranscripts.sessions`), so one that grew costs its new lines. Each
+ * file's turns are kept with the inode and size they were read at, and a
+ * file still there is not opened again.
  */
 export class CrewTurnSpans {
   private readonly kept = new Map<string, KeptSpans>();
@@ -78,11 +80,8 @@ export class CrewTurnSpans {
     let kept = this.kept.get(session.path);
     if (kept) this.kept.delete(session.path);
     if (!kept || !sameFile(kept.file, fileAt(session.path))) {
-      const { entries, generation, file } = session.read();
-      kept =
-        kept?.generation === generation
-          ? { ...kept, file }
-          : { generation, file, spans: turnSpansOf(entries) };
+      const { value, file } = session.read();
+      kept = { file, spans: value };
     }
     this.kept.set(session.path, kept);
     if (this.kept.size > SPANS_KEPT_MAX) {
@@ -95,7 +94,7 @@ export class CrewTurnSpans {
 
 type FileAt = FollowerRead["file"];
 
-type KeptSpans = { generation: number; file: FileAt; spans: TaskTimeSpan[] };
+type KeptSpans = { file: FileAt; spans: TaskTimeSpan[] };
 
 function fileAt(path: string): FileAt {
   try {

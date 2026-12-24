@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "long-conversations-read-once",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Fewer short freezes while many crewmates work",
+      "body": "Infinitary no longer reads a crewmate's whole conversation again each time it works out a task's time or finds your messages in it. With many crewmates at work, the app stops for a moment less often.",
+      "noPicture": "This shortens waits without changing any view or control.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
