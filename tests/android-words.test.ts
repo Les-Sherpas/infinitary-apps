@@ -78,14 +78,35 @@ describe("a regenerated Android words file", () => {
     expect(androidWordsReach(diff, after, sources, ANDROID_MESSAGES)).toEqual(every);
   });
 
+  it("follows a function reference to a message, and still reaches no part for one the file never names", () => {
+    // INF-17295: PhoneTaskFacts.kt hands each checks count over as PhoneMessages::name, which gave every words change
+    // every part. It never names the sample photo card's title.
+    const facts = "android/kit/src/main/kotlin/com/getinfinitary/kit/PhoneTaskFacts.kt";
+    const sources = new Map([[facts, readFileSync(facts, "utf8")]]);
+    const after = readFileSync(ANDROID_MESSAGES, "utf8");
+    const reach = (message: string) => {
+      const at = after.split("\n").findIndex((line) => line.includes(`fun \`${message}\`(`));
+      expect(at, message).toBeGreaterThan(-1);
+      return androidWordsReach(rewritten(after, at + 1), after, sources, ANDROID_MESSAGES);
+    };
+    expect(reach("taskChecksPassedCount")).toEqual(every);
+    expect(reach("phoneSampleCardPhotoTitle")).toEqual([]);
+  });
+
   it("keeps the file's own reach for a source it cannot follow, a line naming no message or an unreadable diff", () => {
     const { each, sources } = words("fb209d7d2ed");
     const { diff, after } = each.generated[ANDROID_MESSAGES]!;
-    const passed = new Map([
-      ...sources,
-      ["android/app/src/main/kotlin/com/getinfinitary/app/Words.kt", "val words = PhoneMessages\n"],
-    ]);
-    expect(androidWordsReach(diff, texts[after], passed, ANDROID_MESSAGES)).toBeUndefined();
+    // The object passed along, and its class, whose members Kotlin can look up by name at run time.
+    for (const unread of ["val words = PhoneMessages\n", "val words = PhoneMessages::class\n"]) {
+      const passed = new Map([
+        ...sources,
+        ["android/app/src/main/kotlin/com/getinfinitary/app/Words.kt", unread],
+      ]);
+      expect(
+        androidWordsReach(diff, texts[after], passed, ANDROID_MESSAGES),
+        unread,
+      ).toBeUndefined();
+    }
     const object = texts[after]!.split("\n").indexOf("object PhoneMessages {") + 1;
     expect(
       androidWordsReach(rewritten(texts[after]!, object), texts[after], sources, ANDROID_MESSAGES),
