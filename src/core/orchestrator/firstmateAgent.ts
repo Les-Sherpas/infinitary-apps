@@ -26,7 +26,6 @@ import { FIRSTMATE_CONTRACT_VERSION, firstmatePromptSha } from "../pi/piResource
 import type { ModelSession } from "../session/session";
 import { type AskRecord, askReceipt, FEEDBACK_FROM_APP_VIA } from "../storage/askStore";
 import { FIRSTMATE_RECIPIENT, INBOX_ATTEMPT_MAX } from "../storage/inboxStore";
-import { onTurnAfterTimers } from "../tasks/taskProtocol";
 import type { DeliveryNote } from "./answerDelivery";
 import { AnswerDeliveryCheck, cardLookups } from "./answerDeliveryCheck";
 import { AskCapture } from "./askCapture";
@@ -1039,9 +1038,10 @@ export class FirstmateAgent {
       (this.options.step ?? unstepped)("answer-check", () => this.delivery.sweep());
       void this.drainInbox();
     };
-    // On a busy computer the board update and this wait come due together.
+    const { ownTurn } = this.options;
     const timer = setTimeout(() => {
-      this.cancelAnswerCheck = onTurnAfterTimers(check);
+      if (ownTurn) this.cancelAnswerCheck = ownTurn(check);
+      else check();
     }, ANSWER_CHECK_WAIT_MS);
     timer.unref?.();
     this.cancelAnswerCheck = () => clearTimeout(timer);

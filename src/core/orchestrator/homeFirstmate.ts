@@ -37,6 +37,7 @@ import type { HomeUsage } from "../storage/homeUsage";
 import type { InboxStore } from "../storage/inboxStore";
 import type { SettingsStore } from "../storage/settingsStore";
 import type { KeptJobs } from "../tasks/keptJobs";
+import { onTurnAfterTimers } from "../tasks/taskProtocol";
 import type { TaskService } from "../tasks/taskService";
 import type { ProjectChanges } from "../workspace/projectChanges";
 import type { ProjectSetups } from "../workspace/projectSetups";
@@ -185,6 +186,7 @@ export function startHomeFirstmate({
 }): FirstmateAgent {
   const firstmate = new FirstmateAgent({
     step,
+    ownTurn: onTurnAfterTimers,
     captainThinking: readFirstmateEffort(paths.userData),
     correctionCase: (request) => corrections.cases.handle(request),
     computerVersions: () =>

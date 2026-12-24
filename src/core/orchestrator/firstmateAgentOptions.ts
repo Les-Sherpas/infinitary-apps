@@ -38,6 +38,12 @@ export type FirstmateAgentOptions = {
    * (docs/freeze-recorder.md, "Work outside the pass"); absent, it only runs.
    */
   step?: StepRunner;
+  /**
+   * Run the answer check on a turn past the timers due with its wait
+   * (`onTurnAfterTimers`), which a busy computer makes late together, the
+   * board update among them; absent, it runs from the wait's own timer.
+   */
+  ownTurn?: (run: () => void) => () => void;
   /** Live running app versions; null means not known, never the available update. */
   computerVersions?: () => RunningComputerVersion[];
   /**
