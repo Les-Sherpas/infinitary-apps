@@ -165,11 +165,10 @@ export class ReviewReads {
     // provider failure, takes the builder's newer commit like any later
     // turn (INF-3141). A head that cannot be read then keeps the prepared one.
     const firstAssignment = keepsFirstAssignment(review);
-    // The builder can begin opening again after the lane let this turn go.
-    if (this.awaitsBuilder(review)) throw new BuilderNotTakenUp(builder.id);
     const facts = await this.host.reviewFacts(builder, read?.head).catch((caught: unknown) => {
       if (firstAssignment) return undefined;
-      // The computer went mid-read. One still in reach is no wait: the turn would only repeat.
+      // The builder began opening again after the lane let this turn go, or its computer
+      // went mid-read. A loss with the builder ready is no wait: the turn would only repeat.
       if (lostComputer(caught) && this.awaitsBuilder(review))
         throw new BuilderNotTakenUp(builder.id, caught);
       throw caught;
