@@ -263,6 +263,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | standing reply (your words kept on a task, which pass its holds) | stała odpowiedź | |
 | start | uruchomić | |
 | starter | podpowiedź | A button that begins a sentence in the message box. |
+| Startup disk | Dysk startowy | The system volume, not a user-chosen disk name. |
 | Steer (button) | Pokieruj | |
 | stop | zatrzymać | |
 | stop (a batch) | przerwać | "Przerwij pakiet", "przerwany przez ciebie"; kept apart from "wstrzymany", a held batch; a task is still "zatrzymać". |

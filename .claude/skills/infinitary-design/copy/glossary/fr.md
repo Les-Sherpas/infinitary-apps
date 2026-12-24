@@ -240,6 +240,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | standing reply (your words kept on a task, which pass its holds) | réponse permanente | Feminine. |
 | start | démarrer | "Démarrée", "Démarrer un nouveau projet". |
 | starter | amorce | A sentence start the person finishes ("appuyez sur une amorce"). |
+| Startup disk | Disque de démarrage | The system volume, not a user-chosen disk name. |
 | Steer (button) | Orienter |  |
 | stop | arrêter | |
 | story (a change's) | récit | |

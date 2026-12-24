@@ -2241,6 +2241,7 @@
     <string name="devicesSourceTooOld">%1$s đang chạy phiên bản Infinitary quá cũ để biên dịch mã của máy tính này.</string>
     <string name="devicesSourceTooOldNext">Hãy cài đặt bản phát hành Infinitary mới nhất ở đó, sau đó chọn Khớp lại.</string>
     <string name="devicesSourceWentBack">%1$s đã quay lại bản sao đã chạy trước đó, vì bản dựng từ mã của máy tính này không kịp liên lạc với máy tính này.</string>
+    <string name="devicesStartupDisk">Ổ đĩa khởi động</string>
     <string name="devicesTakesNoWork">%1$s không nhận công việc. Bật Có thể nhận công việc cho máy này trong Cài đặt → Thiết bị.</string>
     <string name="devicesTerminalControlOnly">Máy này có thể điều khiển thuyền phó của bạn từ Infinitary mở trên %1$s, và không nhận công việc.</string>
     <string name="devicesTerminalJoinNotSaved">%1$s không thể lưu những gì lệnh đó cung cấp, và lệnh đã được dùng. Hãy tạo một lệnh mới trên %2$s.</string>

@@ -80145,6 +80145,41 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${device} went back to the copy it ran before, because its build of this computer's code did not reach this computer in time.`;
   }
+  function devicesStartupDisk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قرص بدء التشغيل`;
+      case "cs":
+        return `Spouštěcí disk`;
+      case "de":
+        return `Startvolume`;
+      case "es":
+        return `Disco de arranque`;
+      case "fr":
+        return `Disque de démarrage`;
+      case "ja":
+        return `起動ディスク`;
+      case "ko":
+        return `시동 디스크`;
+      case "pl":
+        return `Dysk startowy`;
+      case "pt-BR":
+        return `Disco de inicialização`;
+      case "ru":
+        return `Загрузочный диск`;
+      case "vi":
+        return `Ổ đĩa khởi động`;
+      case "zh-Hans":
+        return `启动磁盘`;
+      case "zh-Hant":
+        return `啟動磁碟`;
+      case "en-XA":
+        return `[Šţáŕţûþ ðîšķ ~~~~]`;
+      case "ar-XB":
+        return `‮Startup disk‬`;
+    }
+    return `Startup disk`;
+  }
   function devicesTakesNoWork(input2) {
     const device = input2.device;
     switch (currentLanguage()) {
@@ -292851,6 +292886,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesSourceTooOld,
     devicesSourceTooOldNext,
     devicesSourceWentBack,
+    devicesStartupDisk,
     devicesTakesNoWork,
     devicesTerminalControlOnly,
     devicesTerminalJoinNotSaved,
@@ -300255,6 +300291,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesSourceTooOld": ["device"],
     "devicesSourceTooOldNext": [],
     "devicesSourceWentBack": ["device"],
+    "devicesStartupDisk": [],
     "devicesTakesNoWork": ["device"],
     "devicesTerminalControlOnly": ["here"],
     "devicesTerminalJoinNotSaved": ["here", "home"],
@@ -323542,9 +323579,15 @@ ${startersHtml()}`;
     volumes: array(number().int().positive()),
     pauses: array(uuid()).max(32).optional()
   });
+  const diskNameSchema = string().min(1).max(255).regex(/^(?![A-Za-z]:|\.{1,2}$)[^\\/\0]+$/);
   const volume = object({
     id: number().int().positive(),
     location: location.optional(),
+    /** Only for a current startup or working-copy volume, never retained warning evidence. */
+    panelDisk: discriminatedUnion("kind", [
+      object({ kind: literal("startup") }),
+      object({ kind: literal("named"), name: diskNameSchema })
+    ]).optional(),
     volumeIdentity: string().regex(/^[a-f0-9]{64}$/).optional(),
     freeBytes: bytes$1,
     totalBytes: bytes$1.positive(),
@@ -323939,7 +323982,15 @@ ${startersHtml()}`;
        * Absent when the reading has no figure. At most `totalBytes`
        * (`validMemoryUsedBytes`).
        */
-      memoryUsedBytes: bytes.optional()
+      memoryUsedBytes: bytes.optional(),
+      disks: array(
+        object({
+          startup: literal(true).optional(),
+          name: diskNameSchema,
+          freeBytes: bytes,
+          totalBytes: bytes.positive()
+        })
+      ).optional()
     }),
     object({
       status: literal("unknown"),
@@ -324007,6 +324058,13 @@ ${startersHtml()}`;
     return {
       status: "fresh",
       ageMs: reading.ageMs,
+      ...reading.disks ? {
+        disks: reading.disks.map(({ startup, name, freeBytes, totalBytes }) => ({
+          name: startup ? devicesStartupDisk() : name,
+          freeBytes,
+          totalBytes
+        }))
+      } : {},
       ...reading.memoryUsedBytes === void 0 ? {} : { memoryUsedBytes: reading.memoryUsedBytes },
       observation: {
         status: "sampled",
@@ -331314,7 +331372,7 @@ ${startersHtml()}`;
         // Renew the shared core source's demand lease, never sample per subscription.
         pollMs: RESOURCE_DEMAND_RENEW_MS
       },
-      description: "Current CPU and memory readings for the computers that run work, with age or why unavailable."
+      description: "Current CPU, memory and disk space readings for the computers that run work, with age or why unavailable."
     }),
     "observe.sessions": entry({
       channel: "inf:observe:sessions",

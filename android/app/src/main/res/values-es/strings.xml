@@ -2415,6 +2415,7 @@
     <string name="devicesSourceTooOld">%1$s tiene un Infinitary demasiado antiguo para compilar el código de este ordenador.</string>
     <string name="devicesSourceTooOldNext">Instala allí la versión más reciente de Infinitary y vuelve a elegir Igualar.</string>
     <string name="devicesSourceWentBack">%1$s volvió a la copia que usaba antes, porque su compilación del código de este ordenador no llegó a tiempo a este ordenador.</string>
+    <string name="devicesStartupDisk">Disco de arranque</string>
     <string name="devicesTakesNoWork">%1$s no acepta trabajo. Activa Puede aceptar trabajo para él en Configuración → Dispositivos.</string>
     <string name="devicesTerminalControlOnly">Puede controlar a tu primer oficial desde Infinitary abierto en %1$s y no acepta trabajo.</string>
     <string name="devicesTerminalJoinNotSaved">%1$s no pudo guardar lo que le dio ese comando, y el comando ya está usado. Crea uno nuevo en %2$s.</string>

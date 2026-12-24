@@ -268,6 +268,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | standing reply (your words kept on a task, which pass its holds) | постоянный ответ | |
 | start | запустить | |
 | starter | заготовка | A button that begins a sentence in the message box. |
+| Startup disk | Загрузочный диск | The system volume, not a user-chosen disk name. |
 | Steer (button) | Направить | |
 | stop | остановить | |
 | story (a change's) | история | |

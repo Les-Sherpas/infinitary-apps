@@ -241,6 +241,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | standing reply (your words kept on a task, which pass its holds) | stehende Antwort | |
 | start | starten | |
 | starter | Einstieg | A button that begins a sentence in the message box. |
+| Startup disk | Startvolume | The system volume, not a user-chosen disk name. |
 | Steer (button) | Lenken |  |
 | stop | stoppen | |
 | story (a change's) | Geschichte | |

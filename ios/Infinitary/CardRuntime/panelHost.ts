@@ -1,3 +1,4 @@
+import { setCurrentLanguage } from "../../../src/shared/i18n/current";
 import {
   INSTALLED_PLUGIN_PREFIX,
   PERSONAL_PLUGIN_PREFIX,
@@ -73,6 +74,7 @@ declare global {
 
 /** What native code hands the page: the panel as the computer lists it, and the pins of every file it may load. */
 type Input = {
+  language?: string;
   mount: string;
   theme: FrameTheme;
   /** The phone's color theme on that base (`phoneThemeRule`). */
@@ -289,6 +291,7 @@ window.addEventListener("message", (event: MessageEvent) => {
 
 window.phonePanel = {
   async mount(value) {
+    setCurrentLanguage(value.language ?? "en");
     input = value;
     changes = phonePanelChanges(value.panel, tapped, ask);
     focusedProjectId = value.focusedProjectId ?? null;

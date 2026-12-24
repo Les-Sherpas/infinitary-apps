@@ -1977,6 +1977,7 @@
 "devicesSourceTooOld" = "Na komputerze %1$@ działa Infinitary zbyt stare, aby zbudować kod tego komputera.";
 "devicesSourceTooOldNext" = "Zainstaluj tam najnowsze wydanie Infinitary, a potem ponownie wybierz „Wyrównaj wersję”.";
 "devicesSourceWentBack" = "Komputer %1$@ wrócił do kopii, która działała na nim wcześniej, bo jego kompilacja kodu tego komputera nie połączyła się z tym komputerem na czas.";
+"devicesStartupDisk" = "Dysk startowy";
 "devicesTakesNoWork" = "Komputer %1$@ nie przyjmuje pracy. Włącz dla niego „Może przyjmować pracę” w sekcji Ustawienia → Urządzenia.";
 "devicesTerminalControlOnly" = "Może sterować twoim pierwszym oficerem z Infinitary otwartego na komputerze %1$@ i nie przyjmuje pracy.";
 "devicesTerminalJoinNotSaved" = "Komputer %1$@ nie mógł zapisać tego, co dało mu to polecenie, a polecenie zostało już użyte. Utwórz nowe na komputerze %2$@.";
