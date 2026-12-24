@@ -141,9 +141,13 @@ describe("the freeze recorder's memory reading", () => {
       });
       recorder.heardSystem(at("critical"));
       await recorder.read();
-      const [line] = readMemoryRecord(recordPath);
-      expect(line?.system?.pressure).toBe("critical");
-      expect(line?.largestPrograms).toBeUndefined();
+      // The line the pressure asked for, then the one this test did.
+      expect(
+        readMemoryRecord(recordPath).map((line) => [line.system?.pressure, line.largestPrograms]),
+      ).toEqual([
+        ["critical", undefined],
+        ["critical", undefined],
+      ]);
     });
   });
 
