@@ -91,6 +91,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/orchestrator/idleLadder.served.test.ts",
       "src/core/orchestrator/idleLadder.waits.test.ts",
       "src/core/orchestrator/modelSwitch.test.ts",
+      "src/core/orchestrator/persistentAsk.test.ts",
       "src/core/orchestrator/restingBuilder.test.ts",
       "src/core/orchestrator/settleOwners.autonomy.test.ts",
       "src/core/orchestrator/spentStarts.rule.test.ts",

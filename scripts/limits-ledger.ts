@@ -66,6 +66,13 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "a hook's output past 64 KiB per stream is not read; its exit code still decides, and the hook writes its answer first",
     ),
   },
+  "src/shared/reasoning.ts": {
+    // The captain picked a 24-hour Persistent time budget on its live check.
+    PERSISTENT_BUDGET_MS: {
+      rests: "consent",
+      way: "past it the crewmate carries on at Max and the record says so; the captain names another effort for the task, or names Persistent anew after one, which starts a new budget",
+    },
+  },
   "src/shared/planParts.ts": {
     PLAN_PART_GOAL_MAX: record(
       "shorten the part's goal to 2,000 characters or fewer, named in emit_card's parts description and its refusal",

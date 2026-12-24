@@ -751,6 +751,10 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("inf:models:reasoning:set", () =>
           invoke("inf:models:reasoning:set", key, slot, level),
         ),
+      setPersistentReasoning: (key, slot) =>
+        readableRequest("inf:models:reasoning:persistent:set", () =>
+          invoke("inf:models:reasoning:persistent:set", key, slot),
+        ),
       resetSlots: (providerId) =>
         readableRequest("inf:models:slots:reset", () =>
           providerId === undefined

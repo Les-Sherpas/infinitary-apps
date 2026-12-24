@@ -91,6 +91,7 @@ import { conversationHostedTools } from "./besideHosted";
 import { homeActionGate, homeCrewHooks } from "./homeActionGate";
 import { jobEndForHome } from "./jobEndForHome";
 import { heldAccountLeavesOut, LEFT_OUT_HERE } from "./ownAccounts";
+import { persistentThere } from "./persistentThere";
 import { keepOrdered } from "./personalCopy";
 import { SecretUsesThere } from "./secretUses";
 import type { SessionHostOptions } from "./sessionHostOptions";
@@ -984,6 +985,14 @@ export class SessionHost {
             );
           },
         },
+        ...(spec.persistent
+          ? {
+              persistent: persistentThere(
+                (channel, fields) => this.call(held, channel, fields),
+                (line) => this.log(line),
+              ),
+            }
+          : {}),
         thinking: {
           level: spec.thinking.level,
           ...(spec.thinking.quick ? { quick: true } : {}),

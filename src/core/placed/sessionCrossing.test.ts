@@ -36,6 +36,9 @@ const SET: { [K in keyof SessionSpec]?: Partial<HeldSpec> } = {
   binding: { binding: { backend: "pi", accountId: "acct_codex" } as HeldSpec["binding"] },
   model: { model: STARTER },
   speed: { speed: { requested: () => "fast", record: () => undefined } },
+  persistent: {
+    persistent: { ask: () => ({ until: 1_766_600_000_000 }), record: () => undefined },
+  },
   thinking: { thinking: { level: "high", quick: true } },
   instructions: { instructions: { base: "Fix the footer and its test." } },
   fenced: { fenced: true },

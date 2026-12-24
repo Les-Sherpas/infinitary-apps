@@ -279,6 +279,34 @@ describe("the Codex and Grok account lists", () => {
     });
   });
 
+  // A ChatGPT account's own Codex list row for GPT-6.3 Astra on 2026-12-23
+  // (asked as 0.177.3), trimmed to what the reader keeps; its levels name
+  // OpenAI's Persistent (INF-16713's approved plan, part persistent-level,
+  // item 1: "a model whose list names persistent offers it").
+  const PERSISTENT_ROW = JSON.parse(
+    readFileSync(join(__dirname, "fixtures", "codexListPersistent.json"), "utf8"),
+  ).models[0] as { supported_reasoning_levels: { effort: string }[] };
+
+  it("offers Persistent on a row whose reasoning levels name it, and only there", () => {
+    const without = {
+      ...PERSISTENT_ROW,
+      slug: "gpt-6.1-sol",
+      display_name: "GPT-6.1-Sol",
+      supported_reasoning_levels: PERSISTENT_ROW.supported_reasoning_levels.filter(
+        (level) => level.effort !== "persistent",
+      ),
+    };
+    expect(parseCodexModelList({ models: [PERSISTENT_ROW, without] })).toEqual([
+      {
+        id: "gpt-6.3-astra",
+        name: "GPT-6.3-Astra",
+        speeds: ["standard", "fast"],
+        persistent: true,
+      },
+      { id: "gpt-6.1-sol", name: "GPT-6.1-Sol", speeds: ["standard", "fast"] },
+    ]);
+  });
+
   it("treats a shape it does not know as unrecognised - no filter", async () => {
     expect(parseCodexModelList({ data: [] })).toBeUndefined();
     expect(parseCodexModelList({ models: [{ id: "no-slug" }] })).toBeUndefined();

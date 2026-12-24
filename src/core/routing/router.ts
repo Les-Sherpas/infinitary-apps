@@ -286,6 +286,11 @@ export class Router {
     return this.options.slots?.reasoningChoice(ref, slot);
   }
 
+  /** Whether that choice is Persistent (`ModelSlots.persistentChoice`). */
+  persistentChoice(ref: PiModelRef, slot: Slot): boolean {
+    return this.options.slots?.persistentChoice(ref, slot) === true;
+  }
+
   /** The reasoning a session on `ref` asked for `requested` opens at (`ModelSlots.servedReasoning`). */
   servedReasoning(ref: PiModelRef, requested: ReasoningChoice, quick: boolean) {
     return this.options.slots?.servedReasoning(ref, requested, quick);

@@ -34,6 +34,14 @@ A captain reply reaches the original card, the planner revises that card and rep
 The second starts one on-request builder grounded in that plan, and the builder plays its first recorded turn.
 Both choices are labeled in `tests/fixtures/approval-labels/labels.jsonl` so the gate distinguishes the miss from the start.
 
+## The Persistent recording: `dec23-persistent`
+
+`dec23-persistent/` is two first mate turns written by hand for INF-16723, like `oct22-program`: the captain asks for long, hard work on a fictional ledger's schema move, then says it will take most of the day, and never names Persistent reasoning.
+The first mate answers with one `spawn_crewmate` and one `update_task`, neither naming an effort, as the served guide asks, since only the captain chooses Persistent.
+The tool answers are written in the live host's words with a made-up key and id, and its tables are empty.
+`tests/replay-captain-session.test.ts` replays it and checks that the task holds no named effort; it has a baseline row like the others.
+It shows the host keeps what the guide serves; it is not evidence that a live model writes it.
+
 ## The finished-answer recording: `answer-finding`
 
 `answer-finding/` is an independently authored recording about a fictional docs project, written by hand for INF-8358.

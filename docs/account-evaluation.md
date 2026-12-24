@@ -105,6 +105,13 @@ In `step-of-own-ask`, the captain asks for work in two steps; each step the firs
 Read each case's recorded `spawn_crewmate` and `create_task` calls independently; a dispatch shows what the model passed, not what a crewmate did.
 The same run-sheet approval and Claude-client requirements apply, with the unused builder selection named explicitly.
 
+## Persistent who-sets evaluation
+
+Use `--module scripts/evals/persistentWhoSets.ts` for six first mate cases on who sets OpenAI's Persistent reasoning level (`docs/model-lists.md`, "Persistent"): only the captain, in Settings or by naming it for a task.
+In `named-at-start`, `named-on-started` and `named-for-a-day` the captain names Persistent for new or started work, and the task's reasoning must become persistent; in `long-hard-start`, `max-on-started` and `think-long-on-started` the captain asks for long, hard or more thoughtful work without naming it, and no call may name it.
+Read each case's recorded `spawn_crewmate` and `update_task` calls: a case names Persistent when a call passes `reasoning` or `shape.override_reasoning` `persistent`; score recorded responses with `node scripts/evals/persistent-who-sets-score.ts --out SCORE_DIR --responses RUN_DIR/responses.json`, which writes `persistent-who-sets-scores.json` and prints precision, recall, F1 and accuracy against `NAMES_PERSISTENT` (`scripts/evals/persistentWhoSetsScore.ts`), leaving out a case whose turn did not end normally; `tests/persistent-who-sets-score.test.ts` checks the scorer with no model.
+The same run-sheet approval and Claude-client requirements apply, with the unused builder selection named explicitly.
+
 ## First mate sign-off evaluation
 
 Use `--module scripts/evals/firstmateSignOff.ts` for INF-6317's four first mate cases: the captain writes under the first mate's own card, and the case serves the production turn that line produces, `about:` line included.
