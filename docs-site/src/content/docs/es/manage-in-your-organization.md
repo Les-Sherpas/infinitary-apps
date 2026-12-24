@@ -7,7 +7,7 @@ source:
   "#allow-only-some-kinds-of-remote-connection":
     "b459c032b5882e9b"
   "#ask-the-person-before-another-device-drives-a-computer":
-    "afd182ab4ca0e4e3"
+    "4dde439a38c0c61b"
   "#approval-modes-and-automatic-review":
     "74c2ed780ebd2606"
   "#the-reviewers-rules":
@@ -132,6 +132,7 @@ En una computadora cuya propia directiva lo pone en `true`, ningún otro disposi
 - una ventana en otra computadora, o un teléfono o una tableta, que controla al primer oficial que vive allí.
 
 La persona responde en la ventana de Infinitary en esa computadora, en una notificación del sistema con **Permitir** y **Ahora no**, o, en una computadora sin pantalla, con `work allow` y `work end` en una terminal.
+Para permitir que una ventana o un teléfono controle a un primer oficial sin pantalla, ejecuta `infinitary allow` en una terminal en la computadora del primer oficial.
 Un programa que inició la tripulación no puede responder.
 Un permiso nombra el dispositivo que lo pidió y dura 8 horas, salvo que la persona lo retire antes en Configuración o con `work end`.
 Una actualización pregunta cada vez, y nombra la versión que hay allí y la versión a la que pasaría.

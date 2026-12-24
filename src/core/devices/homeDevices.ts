@@ -64,7 +64,7 @@ import { LoadLine } from "../placed/loadLine";
 import { placesDueOn, placesHeld, takesPlaces } from "../placed/movedPlaces";
 import type { PlacedSessions } from "../placed/placedSessions";
 import { physicalComputerId } from "../placed/placementFacts";
-import { readProcessPass } from "../placed/processResources";
+import { readProcessPass, readReceiptProcess } from "../placed/processResources";
 import { ResourceSampler } from "../placed/resourceSampler";
 import { SCHEDULER_FILE, SchedulerSwitches } from "../placed/schedulerSwitches";
 import { stayOn } from "../placed/stays";
@@ -745,6 +745,7 @@ export async function startHomeDevices(options: {
   const avahiBrowse =
     !dnsSd && hostPlatform() === "linux" ? findOnPath("avahi-browse", hostEnv()) : undefined;
   const nearbyMacs = new NearbyMacs({
+    macPermission: Boolean(dnsSd),
     remoteAccessDisabled: workClosed,
     run: dnsSd ? runDnsSd(dnsSd) : hostPlatform() === "win32" ? runWindowsDnsSd() : null,
     avahi: avahiBrowse ? runDnsSd(avahiBrowse) : null,
@@ -838,6 +839,7 @@ export async function startHomeDevices(options: {
   const privacyWatch = privacyLog
     ? new AppDataWatch({
         run: runPrivacyLog(privacyLog),
+        processOf: readReceiptProcess,
         self: process.pid,
         findTask: (pid) =>
           taskOfProcess(pid, {

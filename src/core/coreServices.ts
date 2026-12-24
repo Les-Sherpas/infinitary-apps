@@ -123,6 +123,16 @@ import type { ProjectSetups } from "./workspace/projectSetups";
 import type { RepoRegistry } from "./workspace/repoRegistry";
 import type { WorkspaceService } from "./workspace/workspaceService";
 
+export type CoreServiceOptions = {
+  computerLanguage?: string;
+  /** A home stopped mid-move starts no timer, recovery or quota reading (docs/devices.md, "The stop"). */
+  paused?: boolean;
+  /** Called once the saved data is accepted, before anything starts; it may throw to start nothing. */
+  accepted?: () => void;
+  progress?: (step: import("@shared/startStep").StartStep) => void;
+  policy?: ManagedPolicyOwner;
+};
+
 /**
  * The services the app wiring hands the shell (`createServices` in
  * src/core/services.ts): everything a client-facing dispatcher can reach.

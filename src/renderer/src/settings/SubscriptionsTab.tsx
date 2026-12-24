@@ -833,7 +833,7 @@ export function SubscriptionsTab() {
                       : {}),
                     ...(modelChecks[account.id] ? { modelCheck: modelChecks[account.id] } : {}),
                   })}
-                  foot={{ providers }}
+                  foot={{ providers, setup: { onInstalled: refresh } }}
                   inviteRename={inviteRename}
                   framed={!tabbed}
                 />

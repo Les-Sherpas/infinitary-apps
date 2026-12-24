@@ -374,6 +374,8 @@ describe("ipc contract", () => {
       "inf:composer:keep",
       "inf:composer:lent",
       "inf:composer:take-kept",
+      // The controlling computer owns the file picker (docs/task-browser.md).
+      "inf:devices:browser-files",
       // A move from a controlling window: only that computer's program may confirm the transfer of Secrets.
       "inf:devices:confirm-move",
       // Control it from here, once a home turned this computer's control back on: the window follows that grant, switching only itself (docs/view.md, "A computer that cannot control").
@@ -397,6 +399,7 @@ describe("ipc contract", () => {
       "inf:devices:reach",
       // Try it under the Controlling row while out of reach (docs/view.md, "Out of reach: another address").
       "inf:devices:reach-at",
+      "inf:devices:screen-sharing",
       "inf:devices:secret-recovery",
       "inf:devices:set-up-here",
       // Try again on a Mac whose work could not be set up (docs/view.md, "A Mac that runs work").
@@ -547,6 +550,8 @@ describe("ipc contract", () => {
       "inf:app:healthcheck",
       "inf:app:reset-scope",
       "inf:auth:cancel",
+      "inf:auth:install-client",
+      "inf:auth:missing-clients",
       "inf:auth:prompt-reply",
       "inf:auth:providers",
       "inf:automation:apply",
@@ -662,6 +667,7 @@ describe("ipc contract", () => {
       "inf:devices:invite",
       "inf:devices:keep",
       "inf:devices:list",
+      "inf:devices:mac-prompt",
       "inf:devices:nearby",
       "inf:devices:own-name",
       "inf:devices:phone-tailscale",
@@ -679,6 +685,7 @@ describe("ipc contract", () => {
       "inf:devices:sign-ins",
       "inf:devices:sign-out",
       "inf:devices:stop",
+      "inf:devices:stop-command",
       "inf:devices:tailscale:devices",
       "inf:devices:tailscale:get",
       "inf:devices:tailscale:logout",
