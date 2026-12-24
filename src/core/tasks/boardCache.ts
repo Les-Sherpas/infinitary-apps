@@ -1,4 +1,5 @@
 import type { Card } from "@shared/cards";
+import { currentLanguage } from "@shared/i18n/current";
 import type { Slot } from "@shared/modelSlots";
 import { pinnedPastWeek } from "@shared/taskPin";
 import {
@@ -61,8 +62,12 @@ export type BoardReads = {
   liveFacts(record: TaskRecord): LiveFacts;
 };
 
-/** A shown row's view, with the live facts and card facts it was built from. */
-export type CachedView = { view: TaskView; facts: string; cards: string };
+/**
+ * A shown row's view, with the live facts and card facts it was built from,
+ * and the language the core spoke as it worded the row's lines (a queued
+ * row's wait and since date among them).
+ */
+export type CachedView = { view: TaskView; facts: string; cards: string; language: string };
 
 /**
  * What the last board was built from, kept between reads so one change
@@ -343,15 +348,17 @@ export function refresh(
     cards,
     closed,
   );
-  // The kept rows whose card facts moved, whose wait now stops elsewhere (a
-  // hold or a wait several links away, INF-5578), or whose live facts moved
-  // after a host fact did.
+  // The kept rows worded in another language, whose card facts moved, whose
+  // wait now stops elsewhere (a hold or a wait several links away, INF-5578),
+  // or whose live facts moved after a host fact did.
+  const language = currentLanguage();
   for (const id of shown) {
     if (rebuild.has(id)) continue;
     const cached = cache.views.get(id);
     const record = records.get(id) as TaskRecord;
     if (
       !cached ||
+      cached.language !== language ||
       cached.cards !== cardFactsOf(record, graph) ||
       (touched.length > 0 &&
         !sameWaitChain(cached.view.waitChain, waitChainIn(reads.options, record, graph))) ||
@@ -515,6 +522,7 @@ function cachedView(
     view: viewOf(reads.options, record, graph, tiers, facts),
     facts: factsKey(facts),
     cards: cardFactsOf(record, graph),
+    language: currentLanguage(),
   };
 }
 

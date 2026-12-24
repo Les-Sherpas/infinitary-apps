@@ -29,10 +29,11 @@ import { compactTimeline } from "./timelineCompaction";
 /**
  * Who invalidated the presentation (`TaskService.invalidatePresentation`):
  * a computer's declared runs as the home reads them, this computer's own
- * heavy-run line, the card stack, or the projects the board names. The
+ * heavy-run line, the card stack, the projects the board names, or the
+ * language the core words the board in. The
  * freeze recorder's pass record names the board push it sets off by it.
  */
-export type PresentationSource = "computer-loads" | "load-line" | "cards" | "projects";
+export type PresentationSource = "computer-loads" | "load-line" | "cards" | "projects" | "language";
 
 /**
  * One committed mutation, as the protocol sees it: the board sequence it

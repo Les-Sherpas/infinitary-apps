@@ -8,6 +8,7 @@ import {
   emptyTranscript,
 } from "@shared/crewTranscript";
 import type { FmEvent } from "@shared/events";
+import { onLanguageChange } from "@shared/i18n/current";
 import { foldForSearch } from "@shared/searchText";
 import {
   BOARD_RECENT_MS,
@@ -140,8 +141,9 @@ export function taskChangeTriggers(change: TaskChange): string[] {
  * shown row's facts too ran that work twice, and made the update after a
  * card change cost three times one after a task write on a long record
  * (INF-12309). A project's change moves the repository name on closed rows
- * as well, which the pass never reads, and an unnamed change may move
- * anything, so those keep the board update's re-read.
+ * as well, which the pass never reads, a language change moves the words of
+ * every row, and an unnamed change may move anything, so those keep the
+ * board update's re-read.
  */
 export function presentationForPass(change: TaskChange): boolean {
   const by = change.presentationBy;
@@ -149,7 +151,7 @@ export function presentationForPass(change: TaskChange): boolean {
     change.presentation === true &&
     by !== undefined &&
     by.length > 0 &&
-    by.every((source) => source !== "projects")
+    by.every((source) => source !== "projects" && source !== "language")
   );
 }
 
@@ -257,7 +259,18 @@ export class TaskProtocol {
     };
     // Read without composing a record: every task, at each start.
     for (const [id, status] of options.tasks.statuses()) this.statuses.set(id, status);
-    this.detach = options.tasks.onChange((change) => this.onChange(change));
+    const stopTasks = options.tasks.onChange((change) => this.onChange(change));
+    // The core words a row's lines as it views the row (a queued row's wait
+    // and its since date), so a language change rewords every shown row
+    // (`refresh` compares each kept view's language) and pushes the board
+    // under a new sequence, which a client's delta needs to apply.
+    const stopLanguage = options.followLanguage
+      ? onLanguageChange(() => options.tasks.invalidatePresentation("language"))
+      : () => {};
+    this.detach = () => {
+      stopTasks();
+      stopLanguage();
+    };
   }
 
   /**

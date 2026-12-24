@@ -77,6 +77,8 @@ export function taskProtocolFixture(
     boardPage?: number;
     /** Whether a record's read carries its timeline, as the home's does (`TaskTimeline.history`). */
     timeline?: boolean;
+    /** Whether the board follows a language change, as the home's does (`followLanguage`). */
+    followLanguage?: boolean;
   } = {},
 ): TaskProtocolFixture {
   const db = openInMemoryDatabase();
@@ -128,6 +130,7 @@ export function taskProtocolFixture(
     ...(options.modelLabel ? { modelLabel: options.modelLabel } : {}),
     ...(options.actions ? { actions: options.actions } : {}),
     ...(options.timeline ? { timeline: new TaskTimeline({ tasks }) } : {}),
+    ...(options.followLanguage ? { followLanguage: true } : {}),
   };
   const protocol = new TaskProtocol({
     ...protocolOptions,
