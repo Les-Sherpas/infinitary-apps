@@ -1,8 +1,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { strictestOf } from "@shared/managedPolicy";
 import { describe, expect, it } from "vitest";
 import { LIST_RULES } from "../../../tests/fixtures/policyListRules";
 import { NOT_STARTED, TIMED_OUT } from "../../../tests/fixtures/policyProgramAnswers";
+import { SAMPLE_VALUES } from "../../../tests/fixtures/policySamples";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   POLICY_REGISTRY_KEY,
@@ -706,6 +708,112 @@ describe("where each system reads", () => {
     expect(places.folders).toEqual(["/scratch/policy"]);
     expect(places.profiles?.folder).toBe(join("/scratch/policy", "Managed Preferences"));
     expect(places.registry).toBeUndefined();
+  });
+});
+
+// One profile installed for the whole computer is one source
+// (docs/managed-policy.md, "Sources"): macOS 26 also copies it into each
+// account's own Managed Preferences folder, and Settings named that copy as
+// a second profile, the account's, on every row the sample profile locks.
+describe("a computer profile and the copy macOS keeps for this account", () => {
+  const FOLDER = "/Library/Managed Preferences";
+  const ACCOUNT = "admin";
+  const COMPUTER_FILE = join(FOLDER, "com.getinfinitary.infinitary.plist");
+  const ACCOUNT_FILE = join(FOLDER, ACCOUNT, "com.getinfinitary.infinitary.plist");
+
+  /**
+   * The admin guide's sample profile as macOS 26.6.2 left it, in both
+   * folders, once installed for the computer: its settings payload's keys,
+   * its PayloadUUID, and macOS's own mark for a profile installed by hand.
+   */
+  const INSTALLED: Record<string, unknown> = {
+    _manualProfile: true,
+    ...SAMPLE_VALUES,
+    PayloadUUID: "EFD7980E-C6AB-42AA-B0DB-FCC3134E27B2",
+  };
+
+  /** One key's value changed: a switch turned the other way, a list or set of lists one shorter, another profile's PayloadUUID. */
+  const changed = (value: unknown): unknown => {
+    if (typeof value === "boolean") return !value;
+    if (typeof value === "string") return "3C9E1F2A-5B7D-4E8F-A1B2-C3D4E5F60718";
+    if (Array.isArray(value)) return value.slice(1);
+    return Object.fromEntries(Object.entries(value as object).slice(1));
+  };
+
+  /**
+   * A file in one folder: absent, unreadable, or what it holds; `holds`
+   * names its contents, so two files hold the same when it is the same.
+   */
+  type File = { name: string; held: Record<string, unknown> | "unreadable" | null; holds?: string };
+  const FILES: File[] = [
+    { name: "absent", held: null },
+    { name: "unreadable", held: "unreadable" },
+    { name: "the sample", held: INSTALLED, holds: "the sample" },
+    {
+      name: "the sample in reverse key order",
+      held: Object.fromEntries(Object.entries(INSTALLED).reverse()),
+      holds: "the sample",
+    },
+    ...Object.keys(INSTALLED).flatMap((key): File[] => {
+      const { [key]: value, ...rest } = INSTALLED;
+      return [
+        { name: `without ${key}`, held: rest, holds: `without ${key}` },
+        {
+          name: `${key} changed`,
+          held: { ...INSTALLED, [key]: changed(value) },
+          holds: `${key} changed`,
+        },
+      ];
+    }),
+    {
+      name: "with updateChannel added",
+      held: { ...INSTALLED, updateChannel: "stable" },
+      holds: "with updateChannel added",
+    },
+  ];
+
+  /** plutil as the reader runs it: a file's JSON, or exit 1 for a file it cannot convert. */
+  function profileIo(files: Record<string, File["held"]>): PolicyIo {
+    return {
+      readText: async (path) => (files[path] == null ? null : ""),
+      list: async () => null,
+      run: async (_program, args) => {
+        const held = files[args.at(-1) ?? ""];
+        return held && held !== "unreadable"
+          ? { code: 0, stdout: `${JSON.stringify(held, null, 2)}\n` }
+          : { code: 1, stdout: "" };
+      },
+      plutil: "/usr/bin/plutil",
+      reg: "C:\\Windows\\System32\\reg.exe",
+      powershell: "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    };
+  }
+
+  it("reads the account's file as a second source only when it holds something else, and the strictest policy is the same either way", async () => {
+    const wrong: unknown[] = [];
+    for (const computer of FILES)
+      for (const account of FILES) {
+        const io = profileIo({ [COMPUTER_FILE]: computer.held, [ACCOUNT_FILE]: account.held });
+        const read = await readPolicySources({ profiles: { folder: FOLDER, user: ACCOUNT } }, io);
+        // Each file as a source of its own, read without the other beside it.
+        const [computerAlone] = await readPolicySources({ profiles: { folder: FOLDER } }, io);
+        const [accountAlone] = await readPolicySources(
+          { profiles: { folder: join(FOLDER, ACCOUNT) } },
+          io,
+        );
+        const copy = computer.holds !== undefined && computer.holds === account.holds;
+        const expected = [
+          ...(computerAlone ? [computerAlone] : []),
+          ...(accountAlone && !copy ? [{ ...accountAlone, kind: "mac-profile-user" }] : []),
+        ];
+        const bothRead = [computerAlone, accountAlone].filter((source) => source !== undefined);
+        if (
+          JSON.stringify(read) !== JSON.stringify(expected) ||
+          JSON.stringify(strictestOf(read)) !== JSON.stringify(strictestOf(bothRead))
+        )
+          wrong.push({ computer: computer.name, account: account.name, read, expected });
+      }
+    expect(wrong.slice(0, 3)).toEqual([]);
   });
 });
 

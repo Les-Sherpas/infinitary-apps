@@ -77,6 +77,8 @@ A source that is added can only turn more off, because the strictest value wins,
 | Every system | `managed-policy.json` in `/Library/Application Support/Infinitary`, `C:\ProgramData\Infinitary` or `/etc/infinitary` | `file` |
 | Every system | Each `.json` file of `managed-policy.d` beside it, read in name order | `drop-in` |
 
+macOS also copies a profile installed for the whole computer into each account's own folder, so an account's file that holds exactly what the computer's file holds, its `PayloadUUID` included, is that one profile and is not read as a `mac-profile-user` source; an account's file that differs in anything is (`profileSources`, `src/core/policy/readPolicy.ts`).
+Leaving the copy out cannot loosen the policy, since the strictest of a source and its exact copy is the source's own value.
 A source on the computer may also name a policy address, which is read and merged as one more source ("A policy address").
 
 ## How each source holds a value
