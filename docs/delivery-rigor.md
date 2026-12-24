@@ -741,7 +741,8 @@ A failed batch still needs a repair.
   Generated files count among those paths, so the crewmate diffs the two heads before it declares.
   The ORIGINAL approved change is read from the version its approved head was built on (`approvedChangeBase` over `approvedBaseCandidates`):
   the nearest of the versions the record names that the approved head holds - the part it was built on and that task's pushed versions,
-  and each batch or practice version that carries only other changes (`builtOnVersions`):
+  and each batch or practice version that carries only other changes,
+  as far as the record still says what it carried (`builtOnVersions`):
   one the change was told to rebuild on or sat on in line,
   and every version the open batch's branch carried while it stayed open,
   its own and its early runs',
