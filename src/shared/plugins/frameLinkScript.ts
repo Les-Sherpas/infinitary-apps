@@ -49,8 +49,8 @@
  * (`ADDRESS_MAX`), becomes `<a href data-inf-address>` with the address as
  * written for its words, its trailing punctuation left outside. An address
  * longer than that stays words, and a link the author already wrote with
- * such an address is unwrapped to its words, so a press never posts a
- * message the bridge drops. Addresses
+ * such an address is unwrapped to its words once the document is parsed, so
+ * a press never posts a message the bridge drops. Addresses
  * link first, so a key inside an address stays part of it, and where keys do
  * (the same skip list, a choice's label included), at load and again whenever
  * the document changes. A press on one is any link's: the bridge's click
@@ -227,8 +227,9 @@ export const FRAME_LINK_SCRIPT = `  function keyLink(target) {
     resize();
   }
   // An author link longer than the bridge can carry becomes its own words, so it never looks openable.
+  // Only once the parser is done: it keeps filling a link it has open, and words added to one taken out are lost.
   function flattenLongLinks() {
-    if (!document.body) return false;
+    if (!document.body || document.readyState === "loading") return false;
     var changed = false;
     document.querySelectorAll("a[href]").forEach(function (link) {
       var href = link.getAttribute("href") || "";

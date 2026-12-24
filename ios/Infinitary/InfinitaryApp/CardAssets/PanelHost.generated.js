@@ -314289,8 +314289,9 @@ ${FRAME_TAG_SCRIPT}
     resize();
   }
   // An author link longer than the bridge can carry becomes its own words, so it never looks openable.
+  // Only once the parser is done: it keeps filling a link it has open, and words added to one taken out are lost.
   function flattenLongLinks() {
-    if (!document.body) return false;
+    if (!document.body || document.readyState === "loading") return false;
     var changed = false;
     document.querySelectorAll("a[href]").forEach(function (link) {
       var href = link.getAttribute("href") || "";
@@ -316807,7 +316808,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-V536o/KpSml1Ax1hg1Eh3UsV+Y06WM+Jdbh1pGNQtp8=";
+  const FRAME_BRIDGE_SHA256 = "sha256-ZoEwD3S2aAHT8QPedDZwAR9wW4xC/PfDKpgUCe3I7W0=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;

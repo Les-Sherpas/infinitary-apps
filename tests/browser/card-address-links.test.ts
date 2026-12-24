@@ -182,6 +182,63 @@ test("an address longer than the bridge can carry stays words (issue #699)", asy
   );
 });
 
+/**
+ * Issue #699 asked that a link too long to open read as its words. The
+ * browser's parser may stop anywhere in a card's markup and let the bridge
+ * run, so the words must survive every such stop. Each paragraph here is one
+ * stop: the parser is fed up to it, the bridge's observer runs, a press lands
+ * on the half-read link, and the rest follows. The frame has no sandbox, so
+ * the test can feed its parser with `document.write`.
+ */
+test("a link too long to open keeps its words wherever the parser stops in it", async () => {
+  const words = "Open the <b>long</b> report";
+  const open = `<a href="https://e.test/${"a".repeat(FRAME_LINK_HREF_MAX)}">`;
+  const markup = `${open}${words}</a></p>`;
+  const stops = Array.from(
+    { length: markup.length - open.length + 1 },
+    (_, index) => open.length + index,
+  );
+  const [before, after, ...more] = buildFrameDocument({
+    csp: frameCsp([]),
+    theme: "dark",
+    style: "",
+    html: '<main></main><p><a id="short" href="https://example.com/short">Open the short report</a></p>',
+  }).split("<main></main>");
+  if (before === undefined || after === undefined || more.length > 0)
+    throw new Error("The frame document must hold its body once");
+  const frame = document.createElement("iframe");
+  document.body.replaceChildren(frame);
+  const heard: Heard[] = [];
+  addEventListener("message", (event) => {
+    if (event.source === frame.contentWindow) heard.push(event.data as Heard);
+  });
+  const parsed = frame.contentDocument;
+  if (!parsed) throw new Error("The frame has no document to write");
+  parsed.open();
+  parsed.write(before);
+  for (const stop of stops) {
+    parsed.write(`<p id="stop-${stop}">${markup.slice(0, stop)}`);
+    // The write queued the observer's microtask before this one, so the bridge has run once it resolves.
+    await Promise.resolve();
+    expect(parsed.readyState).toBe("loading");
+    parsed.querySelector<HTMLElement>(`#stop-${stop} a`)?.click();
+    parsed.write(markup.slice(stop));
+  }
+  parsed.write(after);
+  // The observer runs on the last of the markup too, so the document's end brings it nothing new.
+  await Promise.resolve();
+  parsed.close();
+  await expect.poll(() => parsed.readyState).toBe("complete");
+  expect(stops.map((stop) => parsed.getElementById(`stop-${stop}`)?.innerHTML)).toEqual(
+    stops.map(() => words),
+  );
+  // Messages arrive in the order posted: a press on a long link would be heard before the short one's.
+  parsed.getElementById("short")?.click();
+  await expect
+    .poll(() => heard.filter((message) => message.type === "link").map((message) => message.href))
+    .toEqual(["https://example.com/short"]);
+});
+
 test("a panel's mount, which says no addresses, leaves its addresses as words", async () => {
   await mount("addresses-panel", false);
   await expect

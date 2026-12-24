@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "long-link-keeps-its-words-as-card-loads",
+      "kind": "fix",
+      "area": "cards",
+      "title": "A link too long to open no longer loses its words as a card loads",
+      "body": "When a crewmate writes a link whose address is too long to open, the card shows only its words. At times those words went missing while the card loaded. They now always show, and pressing them still opens nothing.",
+      "noPicture": "The card looks as a card with such a link already did; what changed is that its words no longer go missing at times.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
