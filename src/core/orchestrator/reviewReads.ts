@@ -47,6 +47,7 @@ export interface ReviewReadsHost {
   reviewFacts: Reviews["reviewFacts"];
   claimRepair: Reviews["claimRepair"];
   taskDelivery: CrewFacts["taskDelivery"];
+  outOfReach: CrewFacts["outOfReach"];
 }
 
 /** The review still has the assignment its commission prepared, and never reported on it. */
@@ -120,17 +121,16 @@ export class ReviewReads {
 
   /**
    * Whether a review's next turn must wait for its builder: the turn reads the
-   * builder on the computer both run on, which is away or has not caught up
-   * with the builder's conversation, though it may have with the review's own.
+   * builder on the builder's computer, which is away or has not caught up with
+   * the builder's conversation, though it may have with the review's own.
    * A first assignment is already prepared and reads without it, and a closed
    * builder may never catch up, so neither waits.
    */
   awaitsBuilder(review: TaskRecord | undefined): boolean {
-    if (!review?.deviceId || keepsFirstAssignment(review)) return false;
+    if (!review || keepsFirstAssignment(review)) return false;
     const builder = this.reviewBuilderOf(review);
-    if (!builder || TaskService.isClosed(builder) || builder.deviceId !== review.deviceId)
-      return false;
-    return this.host.options.machines?.ready(review.deviceId, builder.id) !== true;
+    if (!builder || TaskService.isClosed(builder)) return false;
+    return this.host.outOfReach(builder.id);
   }
 
   /**

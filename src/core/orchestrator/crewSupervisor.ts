@@ -240,6 +240,7 @@ export class CrewSupervisor {
       claimRepair: (builderId, reviewId, head) =>
         this.reviews.claimRepair(builderId, reviewId, head),
       taskDelivery: (taskId) => this.facts.taskDelivery(taskId),
+      outOfReach: (taskId) => this.facts.outOfReach(taskId),
     });
     this.storyNotes = new StoryNoteReads({
       options,
