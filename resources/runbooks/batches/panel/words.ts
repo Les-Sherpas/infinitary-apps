@@ -510,6 +510,22 @@ function waitedBatch(repo: PanelBatchRepo): { number: string; held: boolean } | 
 }
 
 /**
+ * Whether a declared fix in line waits for the next batch: the held batch's version passed its
+ * checks and a rule or the project's allowed merges hold it, so the home answers that no fix
+ * joins it (`fixJoins`). A batch that waits for another repair's fix (`awaitsFix`) answers the
+ * same, yet takes every approved fix with that one.
+ */
+function fixGoesNext(open: PanelBatchRepo["open"]): boolean {
+  return (
+    open?.number != null &&
+    open.hold != null &&
+    open.hold.reason !== "checks" &&
+    !open.awaitsFix &&
+    open.fixJoins === false
+  );
+}
+
+/**
  * One change in line as the details card's columns say it: how it stands for the next batch, with
  * its dot (`kind` names it for the row's hook), and when it joins a batch. A stacked change joins
  * right behind the change it is built on, which is all its column says, as the open batch's
@@ -532,8 +548,22 @@ export type WaitCells = {
 };
 
 export function waitCells(repo: PanelBatchRepo, change: PanelBatchRepo["line"][number]): WaitCells {
+  const joins = change.afterKey
+    ? m.batchesPanelJoinsBehind({ key: change.afterKey })
+    : repo.paused != null
+      ? m.batchesPanelJoinsPaused()
+      : repo.open?.number
+        ? m.batchesPanelJoinsAfterBatch({ number: String(repo.open.number) })
+        : repo.nextBatchAt !== null
+          ? clock(repo.nextBatchAt)
+          : m.batchesPanelJoinsNext();
   if (change.fix)
-    return { kind: "fix", state: m.batchesPanelChangeFix(), tone: "ok", joins: m.batchesPanelJoinsHeld() };
+    return {
+      kind: "fix",
+      state: m.batchesPanelChangeFix(),
+      tone: "ok",
+      joins: fixGoesNext(repo.open) ? joins : m.batchesPanelJoinsHeld(),
+    };
   if (!change.practice && change.practiceWaitsKey)
     return {
       kind: "waits-for",
@@ -558,15 +588,6 @@ export function waitCells(repo: PanelBatchRepo, change: PanelBatchRepo["line"][n
       tone: "idle",
       joins: m.batchesPanelJoinsChecked(),
     };
-  const joins = change.afterKey
-    ? m.batchesPanelJoinsBehind({ key: change.afterKey })
-    : repo.paused != null
-      ? m.batchesPanelJoinsPaused()
-      : repo.open?.number
-        ? m.batchesPanelJoinsAfterBatch({ number: String(repo.open.number) })
-        : repo.nextBatchAt !== null
-          ? clock(repo.nextBatchAt)
-          : m.batchesPanelJoinsNext();
   const ahead = change.practiceAheadKey;
   switch (change.practice) {
     case "fits":

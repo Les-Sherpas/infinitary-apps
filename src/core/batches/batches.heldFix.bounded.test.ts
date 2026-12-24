@@ -1,6 +1,13 @@
 import type { BatchChange } from "@shared/batches";
 import { describe, expect, it, vi } from "vitest";
-import { failed, passed, REPO, running, setup } from "../../../tests/helpers/batchesHarness";
+import {
+  EVERY_WAY,
+  failed,
+  passed,
+  REPO,
+  running,
+  setup,
+} from "../../../tests/helpers/batchesHarness";
 
 // Intent: two bugs being fixed, both a held batch running checks certain to fail because its
 // repair was missing (docs/forge.md, "A held batch"). A send-back beside the fix during the
@@ -18,9 +25,14 @@ import { failed, passed, REPO, running, setup } from "../../../tests/helpers/bat
 //
 // 3. Once the held version is declared passed, that version is the one on its batch's branch and
 //    the one that merges, whatever the fix's early run was doing and whether the declaration
-//    keeps the fix or withdraws it - while its members and the default branch stand as they were,
-//    no check the declaration did not answer fails, and the host lets it merge. Where one of
-//    these does not hold, the batch may be combined again.
+//    keeps the fix or withdraws it, and however long a rule of the default branch or the
+//    project's allowed merges hold it after its checks passed - while its members and the default
+//    branch stand as they were, no check the declaration did not answer fails, the host has not
+//    refused its merge and no one presses Try again. Where one of these does not hold, the batch
+//    may be combined again. A fix approved meanwhile goes to the next batch.
+//
+// The last part of that rule is a fourth bug (docs/forge.md, "A held batch"): a passed version
+// that a branch rule held was combined again with the fix as soon as the fix was approved.
 //
 // Bounded check: every combination of the events named below, each followed by a pass, run on
 // the real Batches over its stand-in host (`batchesHarness.ts`).
@@ -146,7 +158,24 @@ const PASS_DECLARED = [
   "declaring the fix beside it",
   "withdrawing the fix beside it",
 ] as const;
-const AFTER_THE_PASS = ["another pass", "the fix is approved", "the app restarts"] as const;
+const AFTER_THE_PASS = [
+  ["another pass"],
+  ["the fix is approved"],
+  ["the app restarts"],
+  ["the fix is approved", "the app restarts"],
+] as const;
+/** What keeps the version from merging as those events come, each ended by the host alone. */
+const KEPT_FROM_MERGING = [
+  "a check that still runs",
+  "a rule of the default branch",
+  "a project that allows only squash merges",
+] as const;
+/** The hold each leaves on the batch once its answered checks are read. */
+const HELD_FOR = {
+  "a check that still runs": undefined,
+  "a rule of the default branch": "rules",
+  "a project that allows only squash merges": "merge-way",
+} as const;
 
 const JOINED_EVENTS = [
   "the fix's approval moves to its next version",
@@ -215,53 +244,73 @@ describe("a held batch's repair (bounded check)", () => {
     expect(broken).toEqual([]);
   }, 120_000);
 
-  it("merges the held version once it is declared passed, for every state of the fix's early run, every way to declare it and each next event", async () => {
-    vi.spyOn(console, "warn").mockImplementation(() => {});
-    const broken: string[] = [];
-    let cases = 0;
-    for (const run of EARLY_RUN_AT)
-      for (const declared of PASS_DECLARED)
-        for (const then of AFTER_THE_PASS) {
-          cases++;
-          const at = `early run ${run} / declared ${declared} / ${then}`;
-          const failedAt: Failed = new Map();
-          const { home, held } = await heldWithEarlyRun(failedAt);
-          const branch = home.open().branch;
-          if (run === "passed") home.host.report([passed("build"), passed("unit-tests")]);
-          if (run === "failed") reportFailed(home, failedAt);
-          await home.pass();
-          if (home.host.branches.get(branch) === held) {
-            broken.push(`${at}: no early run sat on the branch`);
-            continue;
+  it.each(KEPT_FROM_MERGING)(
+    "merges the held version once it is declared passed and %s kept it, for every state of the fix's early run, every way to declare it and each next event",
+    async (kept) => {
+      vi.spyOn(console, "warn").mockImplementation(() => {});
+      const broken: string[] = [];
+      let cases = 0;
+      for (const run of EARLY_RUN_AT)
+        for (const declared of PASS_DECLARED)
+          for (const then of AFTER_THE_PASS) {
+            cases++;
+            const at = `early run ${run} / declared ${declared} / ${then}`;
+            const failedAt: Failed = new Map();
+            const { home, held } = await heldWithEarlyRun(failedAt);
+            const branch = home.open().branch;
+            if (run === "passed") home.host.report([passed("build"), passed("unit-tests")]);
+            if (run === "failed") reportFailed(home, failedAt);
+            await home.pass();
+            if (home.host.branches.get(branch) === held) {
+              broken.push(`${at}: no early run sat on the branch`);
+              continue;
+            }
+            const fix =
+              declared === "declaring the fix beside it"
+                ? FIX.taskId
+                : declared === "withdrawing the fix beside it"
+                  ? { withdraw: FIX.taskId }
+                  : undefined;
+            const answered = [passed("build"), failed("unit-tests")];
+            const checksDone = [...answered, passed("journeys")];
+            const stillRuns = kept === "a check that still runs";
+            home.host.checks.set(held, stillRuns ? [...answered, running("journeys")] : checksDone);
+            home.host.ready(kept === "a rule of the default branch" ? "blocked" : "clean");
+            if (kept === "a project that allows only squash merges")
+              home.host.ways = { squash: true, rebase: false, merge: false };
+            const refused = await home.batches.declarePassed(REPO, held, fix, FIX.taskId);
+            if (refused) broken.push(`${at}: refused as ${refused}`);
+            // The pass that reads it passed holds it for the rule or the setting, so the events
+            // below meet a hold that is no longer for its checks.
+            await home.pass();
+            const reason = home.open().hold?.reason;
+            if (reason !== HELD_FOR[kept]) broken.push(`${at}: held for ${reason}`);
+            for (const event of then) {
+              await earlyRunEvent(home, held, event, failedAt);
+              const on = home.host.branches.get(branch);
+              if (on !== held) broken.push(`${at}: the branch holds ${on} after ${event}`);
+            }
+            home.host.checks.set(held, checksDone);
+            home.host.ready("clean");
+            home.host.ways = EVERY_WAY;
+            await home.pass();
+            await home.pass();
+            const merged = home.host.merges.map((merge) => merge.head);
+            if (merged.length !== 1 || merged[0] !== held)
+              broken.push(`${at}: merged ${merged.join(", ") || "nothing"}`);
+            const approved = then.some((event) => event === "the fix is approved");
+            const next = [...(home.record().open?.members ?? []), ...home.record().line].map(
+              (change) => change.taskId,
+            );
+            if (next.includes(FIX.taskId) !== approved)
+              broken.push(`${at}: the next batch and line carry ${next.join(", ") || "nothing"}`);
           }
-          const fix =
-            declared === "declaring the fix beside it"
-              ? FIX.taskId
-              : declared === "withdrawing the fix beside it"
-                ? { withdraw: FIX.taskId }
-                : undefined;
-          // One check still runs at the held version, so the next event comes before the merge.
-          // The host reads clean: a batch its branch rules block takes a fix approved meanwhile,
-          // which is outside rule 3.
-          const answered = [passed("build"), failed("unit-tests")];
-          home.host.checks.set(held, [...answered, running("journeys")]);
-          home.host.ready("clean");
-          const refused = await home.batches.declarePassed(REPO, held, fix, FIX.taskId);
-          if (refused) broken.push(`${at}: refused as ${refused}`);
-          await earlyRunEvent(home, held, then, failedAt);
-          const on = home.host.branches.get(branch);
-          if (on !== held) broken.push(`${at}: the branch holds ${on}`);
-          home.host.checks.set(held, [...answered, passed("journeys")]);
-          await home.pass();
-          await home.pass();
-          const merged = home.host.merges.map((merge) => merge.head);
-          if (merged.length !== 1 || merged[0] !== held)
-            broken.push(`${at}: merged ${merged.join(", ") || "nothing"}`);
-        }
-    vi.restoreAllMocks();
-    expect(cases).toBe(27);
-    expect(broken).toEqual([]);
-  }, 120_000);
+      vi.restoreAllMocks();
+      expect(cases).toBe(36);
+      expect(broken).toEqual([]);
+    },
+    120_000,
+  );
 
   it("carries the joined fix in every later push of its batch, over every sequence of two events", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
