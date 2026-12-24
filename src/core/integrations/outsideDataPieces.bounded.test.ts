@@ -1,7 +1,7 @@
 import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { open } from "node:fs/promises";
 import { join } from "node:path";
-import { fenced, fencedAnswer } from "@shared/outsideData";
+import { fenced } from "@shared/outsideData";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { ClearedFiles, type DueKind, dueRule, PIECE_BYTES, rewrite } from "./outsideDataFiles";
@@ -18,7 +18,8 @@ import { ClearedFiles, type DueKind, dueRule, PIECE_BYTES, rewrite } from "./out
  *    Bound: the files below, with every read cut at each length from one
  *    byte to the whole file.
  * 2. A visit tried again finds something due in a file whenever the file
- *    holds a passage that is due by then.
+ *    holds a passage that is due by then, and reads no other file but one
+ *    written since a visit last read it.
  *    Bound: two files, and every sequence of up to five events that ends
  *    in a visit tried again, among: a passage is written to either, another
  *    line is written to the first, an hour passes, the captain deletes
@@ -36,7 +37,7 @@ const kinds = (until: number): DueKind[] => [{ label: "google-data", until, note
 
 const words = "Ça va, Ada? 請求書 2214 🧾 is attached.\n\nLena";
 const fence = (at: number) => ({ label: "google-data", value: "6b1f0c9e2a4d7385", at });
-const whole = fencedAnswer(words, fence(READ));
+const whole = fenced(words, fence(READ));
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -152,17 +153,21 @@ describe("trying a visit again", () => {
     return everyOrder(length - 1).flatMap((head) => EVENTS.map((event) => [...head, event]));
   }
 
-  it("finds every file that holds a passage due by then, after every sequence of events", async () => {
+  it("finds every file that holds a passage due by then, and reads no file it need not, after every sequence of events", async () => {
     const dir = scratchDir("fm-again-");
     const reads = await watchReads();
-    let skipped = 0;
     for (const [sequence, events] of sequences.entries()) {
       const files = ["a", "b"].map((name) => join(dir, `${sequence}-${name}.jsonl`));
       /** When each file's passages were read, kept by the test. */
       const read: number[][] = [[READ], [READ + HOUR]];
+      /** Whether each file was read with nothing due in it, and not written since. */
+      const clear = [false, false];
       let now = READ + 30 * DAY - 1;
       let deleted = Number.NEGATIVE_INFINITY;
-      const write = (at: number, line: string) => appendFileSync(files[at] ?? "", `${line}\n`);
+      const write = (index: number, line: string) => {
+        appendFileSync(files[index] ?? "", `${line}\n`);
+        clear[index] = false;
+      };
       for (const [index, [at = 0]] of read.entries())
         write(index, result("c0", fenced("Invoice 2214", fence(at))));
       const cleared = new ClearedFiles();
@@ -179,19 +184,20 @@ describe("trying a visit again", () => {
           reads.mockClear();
           const found = await cleared.dueIn(files, { kinds: kinds(until), legacy: LEGACY }, 0);
           const begun = reads.mock.calls.filter(([, , , position]) => position === 0);
-          skipped += files.length - begun.length;
-          const due = files.filter((_, index) => read[index]?.some((at) => at <= until));
+          const due = read.map((times) => times.some((at) => at <= until));
           expect(
-            found.map(({ file }) => file),
+            { found: found.map(({ file }) => file), read: begun.length },
             events.join(", "),
-          ).toEqual(due);
+          ).toEqual({
+            found: files.filter((_, index) => due[index]),
+            read: files.filter((_, index) => due[index] || !clear[index]).length,
+          });
+          for (const index of files.keys()) clear[index] = !due[index];
         }
         // A tick of the app's clock, so words written after a delete are newer than it.
         now += 1;
       }
     }
     expect(sequences).toHaveLength(6 + 36 + 216 + 1296 - (5 + 25 + 125 + 625));
-    // The memory is what is under check: a visit that read every file each time would pass trivially.
-    expect(skipped).toBeGreaterThan(500);
   }, 60_000);
 });
