@@ -5,7 +5,7 @@
       "kind": "fix",
       "area": "cards",
       "title": "A card thread's change links read in your language",
-      "body": "When a card's author revises it, the links under the thread's revised line, such as Title, Buttons, Whole card, Preview updated and Change 1, now read in the language you chose for Infinitary, on threads saved before too. A revised line saved before revisions said what they changed, which reads revised: and the card's title, follows your language as well. The headings a link names stay in their author's words.",
+      "body": "When a card's author revises it, the links under the thread's revised line, such as Title, Buttons, Whole card, Preview updated and Change 1, now read in the language you chose for Infinitary. On threads saved before, they follow it too, except a numbered link such as Change 1, which stays in English. A revised line saved before revisions said what they changed, which reads revised: and the card's title, follows your language as well. The headings a link names stay in their author's words.",
       "picture": {
         "dark": "thread-change-links-language-dark.webp",
         "light": "thread-change-links-language-light.webp",
