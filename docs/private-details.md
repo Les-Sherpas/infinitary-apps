@@ -9,7 +9,9 @@ Names, computer names, user names, a user name at a computer's local name (`sam@
 `src/shared/privateDetails.ts` is the one list of private details the app finds, read by every part that needs one:
 
 - `PrivateDetailFinder` finds what a shared card's page hides (`docs/card-links.md`, "The Share panel"): paths, emails, network addresses, local network names and the first mate's computers' names, and keys by `KEY_FORMATS` (`src/shared/keyFormats.ts`).
-- `onScreenDetails` finds what the screen hides, from `ON_SCREEN_PATTERNS`: keys first, then emails, then numbered addresses, an earlier pattern winning where two overlap, then the longer find.
+- `onScreenDetails` finds what the screen hides, from `ON_SCREEN_PATTERNS`: keys, emails and numbered addresses.
+  Finds that overlap are hidden as one that covers them all, named by the longest: `xai-team@example.com` is an email, though its name reads as a key.
+  A shared card joins an email and a key the same way and calls the two a key, since its author can show an email again but never a key.
   Paths are not among them, so an email inside a path is hidden while the rest of the path stays drawn.
   `ON_SCREEN_HINT` names a character run every pattern needs, so text without one is skipped unread.
 - The `/feedback` guard (`docs/feedback.md`, "The guard") refuses what `onScreenDetails` finds, a user name at a local computer (`SSH_ADDRESS`) and home-folder paths.

@@ -78,6 +78,31 @@ export type FoundDetail = {
   text: string;
 };
 
+/**
+ * `finds`, in the order they appear, with those that overlap as one that covers them all, so no part of an address or
+ * a key stays readable beside the other. The longest find names the kind: `xai-team@example.com` is an email, though
+ * its name reads as a key. Of two as long, the one listed first does.
+ */
+function joinOverlaps<K extends string>(
+  text: string,
+  finds: readonly { kind: K; start: number; end: number }[],
+): { kind: K; start: number; end: number; text: string }[] {
+  const joined: { kind: K; start: number; end: number; longest: number }[] = [];
+  for (const { kind, start, end } of [...finds].sort((a, b) => a.start - b.start)) {
+    const last = joined.at(-1);
+    if (!last || start >= last.end) {
+      joined.push({ kind, start, end, longest: end - start });
+      continue;
+    }
+    last.end = Math.max(last.end, end);
+    if (end - start > last.longest) {
+      last.kind = kind;
+      last.longest = end - start;
+    }
+  }
+  return joined.map(({ kind, start, end }) => ({ kind, start, end, text: text.slice(start, end) }));
+}
+
 /** Earlier kinds win where two finds overlap: a key inside a path is a key. */
 const RANK: Record<PrivateDetailKind, number> = {
   key: 0,
@@ -105,7 +130,11 @@ export class PrivateDetailFinder {
         : undefined;
   }
 
-  /** Every private detail in `text`, earlier kinds first where two overlap, in the order they appear. */
+  /**
+   * Every private detail in `text`, earlier kinds first where two overlap, in the order they appear. An email and a
+   * key that overlap are one find covering both, and always a key: the Share panel lets its author show an email
+   * again, never a key.
+   */
   find(text: string): FoundDetail[] {
     const all: FoundDetail[] = [];
     const add = (kind: PrivateDetailKind, pattern: RegExp) => {
@@ -113,8 +142,15 @@ export class PrivateDetailFinder {
         all.push({ kind, start: match.index, end: match.index + match[0].length, text: match[0] });
     };
     for (const pattern of Object.values(KEY_FORMATS)) add("key", pattern);
-    for (const pattern of PATHS) add("path", pattern);
+    const keys = [...all];
     add("email", EMAIL);
+    const joined = joinOverlaps(text, all).map((found) =>
+      keys.some((key) => key.start < found.end && found.start < key.end)
+        ? { ...found, kind: "key" as const }
+        : found,
+    );
+    all.splice(0, all.length, ...joined);
+    for (const pattern of PATHS) add("path", pattern);
     for (const pattern of NUMBERED_ADDRESSES) add("address", pattern);
     add("address", LOCAL_NAMES);
     if (this.computers) add("computer", this.computers);
@@ -137,8 +173,8 @@ export type OnScreenKind = "email" | "address" | "key";
 export type OnScreenDetail = { kind: OnScreenKind; start: number; end: number; text: string };
 
 /**
- * The patterns the screen hides, earlier ones winning where two overlap, then the longer find, as `onScreenDetails`
- * reads them; a card's page reads the same sources in its bridge (`FRAME_PRIVATE_SCRIPT`). Paths are not among them,
+ * The patterns the screen hides, as `onScreenDetails` reads them, finds that overlap hidden as one; a card's page reads
+ * the same sources in its bridge (`FRAME_PRIVATE_SCRIPT`). Paths are not among them,
  * so an email or a key inside a path is hidden while the rest of the path stays drawn.
  */
 export const ON_SCREEN_PATTERNS: ReadonlyArray<{ kind: OnScreenKind; pattern: RegExp }> = [
@@ -158,19 +194,14 @@ export const ON_SCREEN_HINT =
 /** The details the screen hides in `text`, in the order they appear, none overlapping. */
 export function onScreenDetails(text: string): OnScreenDetail[] {
   if (!ON_SCREEN_HINT.test(text)) return [];
-  const all: { found: OnScreenDetail; rank: number }[] = [];
-  ON_SCREEN_PATTERNS.forEach(({ kind, pattern }, rank) => {
-    for (const match of text.matchAll(pattern))
-      all.push({
-        found: { kind, start: match.index, end: match.index + match[0].length, text: match[0] },
-        rank,
-      });
-  });
-  all.sort(
-    (a, b) => a.rank - b.rank || b.found.end - b.found.start - (a.found.end - a.found.start),
+  return joinOverlaps(
+    text,
+    ON_SCREEN_PATTERNS.flatMap(({ kind, pattern }) =>
+      Array.from(text.matchAll(pattern), (match) => ({
+        kind,
+        start: match.index,
+        end: match.index + match[0].length,
+      })),
+    ),
   );
-  const kept: OnScreenDetail[] = [];
-  for (const { found } of all)
-    if (!kept.some((other) => found.start < other.end && other.start < found.end)) kept.push(found);
-  return kept.sort((a, b) => a.start - b.start);
 }

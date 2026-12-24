@@ -312425,31 +312425,38 @@ ${FRAME_TAG_SCRIPT}
   const PATTERNS = JSON.stringify(
     ON_SCREEN_PATTERNS.map(({ kind, pattern }) => [kind, pattern.source, pattern.flags])
   );
-  const FRAME_PRIVATE_SCRIPT = `
-  var privacy = { on: document.documentElement.hasAttribute("${FRAME_PRIVATE_ATTRIBUTE}"), words: null, found: new Map(), revealed: new Set(), showing: false, elsewhere: false, hidden: null, figures: new Set(), label: null, pointing: null, queued: false, x: 0, y: 0 };
+  const FRAME_PRIVATE_FINDER = `
   var PRIVATE_PATTERNS = ${PATTERNS}.map(function (each) { return { kind: each[0], pattern: new RegExp(each[1], each[2]) }; });
   var PRIVATE_HINT = new RegExp(${JSON.stringify(ON_SCREEN_HINT.source)});
-  // Never read: code, and parts a person types in; text fields draw dots (PRIVATE_FIELDS), a list box and an editable region draw neither (docs/private-details.md).
-  var PRIVATE_SKIP = "script,style,noscript,template,textarea,input,select,[contenteditable]";
-  var PRIVATE_FIELDS = "textarea,input:not([type]),input[type=text],input[type=email],input[type=search],input[type=url]";
   function privateDetails(text) {
     if (!PRIVATE_HINT.test(text)) return [];
     var all = [];
-    PRIVATE_PATTERNS.forEach(function (each, rank) {
+    PRIVATE_PATTERNS.forEach(function (each) {
       each.pattern.lastIndex = 0;
       var match;
       while ((match = each.pattern.exec(text))) {
         if (!match[0]) { each.pattern.lastIndex++; continue; }
-        all.push({ kind: each.kind, start: match.index, end: match.index + match[0].length, text: match[0], rank: rank });
+        all.push({ kind: each.kind, start: match.index, end: match.index + match[0].length });
       }
     });
-    all.sort(function (a, b) { return a.rank - b.rank || (b.end - b.start) - (a.end - a.start); });
-    var kept = [];
+    all.sort(function (a, b) { return a.start - b.start; });
+    var joined = [];
     all.forEach(function (found) {
-      if (!kept.some(function (other) { return found.start < other.end && other.start < found.end; })) kept.push(found);
+      var last = joined[joined.length - 1];
+      var length = found.end - found.start;
+      if (!last || found.start >= last.end) { found.longest = length; joined.push(found); return; }
+      last.end = Math.max(last.end, found.end);
+      if (length > last.longest) { last.kind = found.kind; last.longest = length; }
     });
-    return kept.sort(function (a, b) { return a.start - b.start; });
+    return joined.map(function (found) { return { kind: found.kind, start: found.start, end: found.end, text: text.slice(found.start, found.end) }; });
   }
+`;
+  const FRAME_PRIVATE_SCRIPT = `
+  var privacy = { on: document.documentElement.hasAttribute("${FRAME_PRIVATE_ATTRIBUTE}"), words: null, found: new Map(), revealed: new Set(), showing: false, elsewhere: false, hidden: null, figures: new Set(), label: null, pointing: null, queued: false, x: 0, y: 0 };
+${FRAME_PRIVATE_FINDER}
+  // Never read: code, and parts a person types in; text fields draw dots (PRIVATE_FIELDS), a list box and an editable region draw neither (docs/private-details.md).
+  var PRIVATE_SKIP = "script,style,noscript,template,textarea,input,select,[contenteditable]";
+  var PRIVATE_FIELDS = "textarea,input:not([type]),input[type=text],input[type=email],input[type=search],input[type=url]";
   function privateReadNode(node, checked) {
     var parent = node.parentElement;
     if (!parent || (!checked && parent.closest(PRIVATE_SKIP))) { privacy.found.delete(node); return; }
@@ -314364,7 +314371,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-gUy47cKxGvX3l2vdeQqDAyFog0WnhBkYrRUInJJJZ6s=";
+  const FRAME_BRIDGE_SHA256 = "sha256-npBIGclU3ZGOBjo49Yw+FNHDPojOhwwag3YnyNRGBr8=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
