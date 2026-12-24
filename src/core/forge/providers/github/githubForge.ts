@@ -18,6 +18,7 @@ import {
   type Forge,
   ForgeAllowanceSpent,
   ForgeBaseMoved,
+  ForgeBranchMissing,
   type ForgeChange,
   type ForgeChecks,
   type ForgeComment,
@@ -48,7 +49,7 @@ import { CODEOWNERS_PATHS, codeOwnersFor, parseCodeOwners } from "./codeOwners";
 import { readCommitFiles, readOwnComments, readPullComments } from "./comments";
 import { GitHubContributions } from "./contributions";
 import { GitHubDownloads } from "./downloads";
-import { failureOf, retryAfterSecondsOf } from "./failures";
+import { answerFailureOf, failureOf, retryAfterSecondsOf } from "./failures";
 import { EXPLAINED_OPEN_REFUSALS, readOpenRefusalFacts } from "./openRefusal";
 import { checksReadRecord } from "./recordChecks";
 import { GitHubReleaseUploads, githubUploadOrigin } from "./releaseUploads";
@@ -515,15 +516,10 @@ export class GitHubForge implements Forge {
   }
 
   private async readBranchHead(branch: string, project: string): Promise<string> {
-    const answer = await this.apiCall(
-      "GET",
-      `${project}/git/ref/heads/${encodeURIComponent(branch)}`,
-    );
-    if (answer.status !== 200)
-      throw new ForgeError(
-        "refused",
-        "The story's branch has not been confirmed on GitHub. Push the reviewed version first.",
-      );
+    const path = `${project}/git/ref/heads/${encodeURIComponent(branch)}`;
+    const answer = await this.apiCall("GET", path);
+    if (answer.status === 404) throw new ForgeBranchMissing(this.place);
+    if (answer.status !== 200) throw answerFailureOf(answer, "GET", path, this.place);
     const value = JSON.parse(answer.body) as { object?: { type?: string; sha?: string } };
     if (value.object?.type !== "commit" || !/^[0-9a-f]{40,64}$/.test(value.object.sha ?? ""))
       throw new ForgeError("refused", "GitHub did not confirm the branch's code version.");

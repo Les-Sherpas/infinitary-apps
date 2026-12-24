@@ -123,6 +123,14 @@ export function hostChecks<T extends { items: ForgeCheck[] }>(reading: T): T {
 
 export class ChangeChecks {
   private readonly options: ChangeDeliveryOptions;
+  /**
+   * Watched branches with no pull request whose last branch read said the
+   * branch is not there. The watch ends as gone on the second such read with
+   * no found branch between: thirteen watches once ended within one tick
+   * while their branches stood, and the host's answer was not kept (INF-17480).
+   * A restart forgets it, which costs one more read.
+   */
+  private readonly missingOnce = new Set<string>();
   /** Whether another run of a task's project runs, for watches whose run waits in its CI's queue. */
   private readonly projectRuns = new ProjectRuns((taskId) => {
     const located = this.context.locate(taskId);
@@ -206,12 +214,38 @@ export class ChangeChecks {
     const shared = <T>(run: () => T): T => this.options.repos.readProjection(run);
     const reading = {};
     const inTurn = <T>(answer: Promise<T>): Promise<T> => this.turns.after(reading, answer);
+    const batches = branch === record.branch && this.context.ownBatch(taskId) !== undefined;
+    // A change that never had a pull request is named as the branch it is.
+    const branchOnly =
+      batches && current.number === undefined
+        ? // i18n-exempt: a wake served to the crewmate, never shown to a person
+          { change: `the pushed branch ${branch}`, branch: true as const }
+        : {};
+    let readingBranch = false;
     try {
       let change = await inTurn(this.checkChange(record, branch, forge, located.repo));
-      if (!change && branch === record.branch && this.context.ownBatch(taskId))
+      if (!change && batches) {
+        readingBranch = true;
         change = await inTurn(
           this.context.pushedBranch(forge, branch, record.delivery, located.repo?.workingBranch),
         );
+        readingBranch = false;
+        if (change) this.missingOnce.delete(taskId);
+        else if (
+          current.number === undefined &&
+          record.delivery?.ciWatch &&
+          !this.missingOnce.has(taskId)
+        ) {
+          this.missingOnce.add(taskId);
+          return {
+            kind: "failed",
+            transient: true,
+            // i18n-exempt: a wake served to the crewmate, never shown to a person
+            problem: "the host answered once that the branch is not there",
+            ...branchOnly,
+          };
+        }
+      }
       if (!change) {
         const pull = await inTurn(this.namedPull(forge, current.number));
         this.assertCheckTarget(record);
@@ -219,7 +253,8 @@ export class ChangeChecks {
         this.record(record.id, pull?.merged ? "merged" : "no-pr");
         if (pull?.merged)
           this.options.tasks.delivery.recordChangeEvidence(record.id, { headSha: pull.headSha });
-        return { kind: "gone" };
+        this.missingOnce.delete(taskId);
+        return { kind: "gone", ...branchOnly };
       }
       change = await this.readiness.readyPrerequisite(taskId, forge, change);
       const batched = this.batchOf(record, branch);
@@ -296,6 +331,7 @@ export class ChangeChecks {
             problem: checks.problem,
             observationId,
             recorded: true,
+            ...branchOnly,
           };
         if (this.checksPending(record, { change, forge, ...project }, checks)) {
           const failing = named(checks.items.filter((check) => isRedCheckState(check.state)));
@@ -344,15 +380,19 @@ export class ChangeChecks {
             this.context.signInFact(forge, located.repo?.id ?? record.repoId),
           ),
           signIn: true,
+          ...branchOnly,
         };
       }
       // A spent allowance is a wait until the host's reset (INF-2149).
       const retryAt = allowanceResetOf(caught);
       return {
         kind: "failed",
-        transient: isTransientForgeFailure(caught) || retryAt !== undefined,
+        // Only the host's word that the branch is not there says anything about
+        // it (`pushedBranch`): any other failed read of it is read again.
+        transient: readingBranch || isTransientForgeFailure(caught) || retryAt !== undefined,
         problem: caught instanceof Error ? caught.message : String(caught),
         ...(retryAt !== undefined ? { retryAt } : {}),
+        ...branchOnly,
       };
     }
   }

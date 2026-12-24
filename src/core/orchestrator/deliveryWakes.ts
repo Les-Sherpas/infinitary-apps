@@ -277,7 +277,7 @@ export type DeliveryFacts =
       notStarted?: true;
       /** timed-out with no check started: none reported, or every one skipped. */
       noneStarted?: boolean;
-      /** timed-out on a pushed branch with no pull request of its own, which joins a batch. */
+      /** timed-out, gone or unreadable: a pushed branch with no pull request of its own, which joins a batch. */
       branch?: true;
       /** timed-out on a version waiting in the project's batch: what the app knows of that batch. */
       batch?: string;
@@ -928,6 +928,9 @@ function renderChecksSettled(facts: ChecksSettledFacts): string {
         return `The checks on ${change}${head} have not started after ${formatDurationShort(facts.waitedMs ?? 0)}: ${queueWords(facts.waitedMs ?? 0, facts.queuedMs ?? 0)}${named ? `; ${named}` : ""}.${facts.batch ? ` ${facts.batch}` : ""} The app stopped watching them: read the project's runs and runners with ${appTool("read_workflow")}, and report a blocker if no machine takes them.`;
       return `The checks on ${change}${head} are still running after ${formatDurationShort(facts.waitedMs ?? 0)}${facts.queuedMs ? ` (${queueWords(facts.waitedMs ?? 0, facts.queuedMs)})` : ""}${named ? `: ${named}` : ""}.${facts.batch ? ` ${facts.batch}` : ""} The app stopped watching them: read them with ${appTool("check_change")}, and report a blocker if they never finish.`;
     case "gone":
+      if (facts.branch)
+        // i18n-exempt: a wake served to the crewmate, never shown to a person
+        return `${change.charAt(0).toUpperCase()}${change.slice(1)} is no longer where the project lives, so the app stopped watching its checks. Read it with ${appTool("check_change")} and carry on.`;
       return `${change.charAt(0).toUpperCase()}${change.slice(1)} is no longer open where the project lives, so the app stopped watching its checks. Read it with ${appTool("check_change")} and carry on.`;
     case "unreadable":
       return `The app could not read the checks on ${change}, so it stopped watching them: ${(facts.problem ?? "the host did not answer").replace(/\.$/, "")}.${

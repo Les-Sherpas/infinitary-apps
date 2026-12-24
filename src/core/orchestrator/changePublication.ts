@@ -16,6 +16,7 @@ import { appTool } from "../axi/appToolWords";
 import { BatchTurnDropped } from "../batches/turns";
 import {
   AttachmentUploadError,
+  allowanceResetOf,
   CONTRIBUTION_DELIVERY_WORDS,
   changeTitle,
   contributionCredit,
@@ -1375,7 +1376,12 @@ export class ChangePublication {
     // Ahead of the 403 words: a sign-in held at a limit needs no write access to contribute.
     const limited = openLimitWords(place, message, facts);
     if (limited) return limited;
-    if (caught instanceof ForgeError && caught.failure === "permission") {
+    // A spent allowance is a wait the host named, not missing write access.
+    if (
+      caught instanceof ForgeError &&
+      caught.failure === "permission" &&
+      allowanceResetOf(caught) === undefined
+    ) {
       this.options.onNote?.(
         `${place} did not allow the change on ${repo?.name ?? record.title} - ask its owner for write access.`,
         record.id,
