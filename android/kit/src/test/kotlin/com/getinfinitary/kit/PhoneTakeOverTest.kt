@@ -83,6 +83,7 @@ class PhoneTakeOverTest {
         override suspend fun receive(): String = inbox.receive()
         override val pings = 0
         override val pongs = 0
+        override val unsent = 0L
         override val closeCode: Int? = null
         override fun cancel(code: Int) { cancelled = true }
     }

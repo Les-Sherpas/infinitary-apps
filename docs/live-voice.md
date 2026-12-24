@@ -444,7 +444,11 @@ On Android the recorder and player keep running when the route changes and the a
 `PhoneCallOpeningTest` checks that a route with a long buffer opens, that a timestamp that comes late or stands still opens nothing until the output plays, that a route with none, or one that never moves, opens after its second, that a phone that plays nothing or stops, or a hang-up, ends the wait, and that a headset is waited for until it joins, its time runs out or the person hangs up; `PhoneCallSoundTest` checks on Android's own recorder that what is said while the sound opens is handed over then, that a hang-up then turns the microphone off at once, and that a call waits for its Bluetooth headset and then says it plays there.
 The `call` part also opens the app's own player on the emulator and checks that Android's output has played by the time the sound counts as open.
 Each phone tells the home where the voice plays, by kind alone, once its sound opens and on each change (`inf:call:output`), only to a home that lists `call-output`; the home keeps it only in the call trace ("The call trace").
-Speech leaves in pieces of 100 ms; past two seconds of pieces the home has not answered, new speech is dropped rather than heard late.
+Speech leaves in pieces of 100 ms; past two seconds of pieces the home neither answered nor is known to have, new speech is dropped rather than heard late.
+A late answer alone does not mean late speech: the home ends a long answer it began, such as the card list, before it answers any speech, and speech goes the other way meanwhile.
+So on iOS, while an earlier piece waits, the phone sends a ping after the newest one, and the pong, which passes between a long answer's parts, counts every piece sent before that ping as arrived (`PhoneSpeechArrivals.swift`).
+OkHttp offers no ping of the app's own, so on Android a piece counts once it left the app's queue by the time part of a long answer comes (`speechArrived`, `PhoneSession.kt`); that shows it left the app, not that the home has it, so on a link slow both ways it may be heard late while a long answer comes.
+`PhoneSpeechArrivalsTests` and `PhoneCallTest` check every order of up to seven and six events, and the `weak-link` part speaks for six seconds while a card list of a megabyte arrives.
 
 **Mute.**
 While muted the phone sends one second of silence, so the voice answers what was said just before, and then nothing.

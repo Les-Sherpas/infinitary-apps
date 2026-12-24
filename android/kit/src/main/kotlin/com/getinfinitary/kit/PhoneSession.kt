@@ -385,6 +385,8 @@ class PhoneSession(
     private val ready = mutableSetOf<String>()
     private val owed = mutableSetOf<String>()
     private val calls = mutableMapOf<Int, Pair<Boolean, CancellableContinuation<JsonElement>>>()
+    /** A call's speech still unanswered on this connection. */
+    private val speech = mutableSetOf<Int>()
     private var refused = 0
     private var removed = false
     private var generation = 0
@@ -708,7 +710,7 @@ class PhoneSession(
                 // it is this phone's home, so neither are its parts.
                 val whole = parts.read(text)
                 if (whole == null) {
-                    if (welcomed) { hear(); framed = now() }
+                    if (welcomed) { hear(); framed = now(); speechArrived(socket) }
                     continue
                 }
                 val frame = PhoneFrame.decode(whole, pending.toMap(), decoding, _mac.value.name)
@@ -1066,7 +1068,7 @@ class PhoneSession(
         val frame = decoded.frame
         val id = frame["id"].whole ?: throw PhoneError.InvalidReply
         calls.remove(id)?.let { (_, continuation) ->
-            waitingSince.remove(id)
+            waitingSince.remove(id); speech.remove(id)
             val value = frame["value"]
             if (frame["ok"].flag && value != null) continuation.resume(value)
             else continuation.resumeWithException(PhoneError.Refused(
@@ -1631,6 +1633,7 @@ class PhoneSession(
         return suspendCancellableCoroutine { continuation ->
             calls[id] = changes to continuation
             if (waits) waitingSince[id] = now()
+            if (channel == PhoneRequest.`callAudio`.raw) speech += id
             // A cancelled read stops waiting at once and its late answer finds no call; a change keeps waiting, since
             // its outcome is the computer's to report.
             continuation.invokeOnCancellation { if (!changes) { calls.remove(id); waitingSince.remove(id) } }
@@ -1638,7 +1641,19 @@ class PhoneSession(
         }
     }
 
+    /**
+     * Part of a longer answer came, such as the card list, which the computer's answers to speech wait behind though the
+     * speech itself arrives (docs/live-voice.md, "From a phone"). Speech that left the phone's queue by then counts as
+     * arrived. OkHttp offers no ping of the app's own, whose pong would show the arrival as the iPhone's does.
+     */
+    private fun speechArrived(socket: PhoneSocket) {
+        if (speech.isEmpty() || socket.unsent > 0) return
+        speech.forEach { calls.remove(it)?.second?.resume(JsonNull) }
+        speech.clear()
+    }
+
     private fun failCall(id: Int) {
+        speech.remove(id)
         val (changes, continuation) = calls.remove(id) ?: return
         waitingSince.remove(id)
         if (changes) {

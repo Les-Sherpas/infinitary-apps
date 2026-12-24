@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "call-words-while-cards-arrive",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "Phone calls keep hearing you while cards load",
+      "body": "On a call from an iPhone, iPad or Android phone, a second or more of what you said could be lost while your computer was sending a long list of cards or tasks to the phone. The phone now keeps sending your words while that list arrives.",
+      "noPicture": "The call looks the same; only what the first mate hears changes.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

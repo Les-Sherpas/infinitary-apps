@@ -259,6 +259,7 @@ class PhoneSampleSocket internal constructor(private val home: PhoneSampleHome) 
     // phone and always answers, as the iPhone's sample answers each ping at once, so every look finds one more pong.
     override val pings: Int get() = looked
     override val pongs: Int get() = ++looked
+    override val unsent: Long get() = 0
 
     override val closeCode: Int? get() = null
 
