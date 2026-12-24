@@ -526,9 +526,14 @@ async function windowPage(
     ? await step(() => (reach.select ? reach.select(asked) : tasks.select(asked)))
     : undefined;
   const ids = selected?.ids ?? input.ids?.slice(0, TASK_QUERY_MAX_LIMIT) ?? [];
+  const text = input.text?.trim();
+  const matches =
+    selected || !text
+      ? (selected?.matches ?? {})
+      : await step(() => (reach.matches ?? tasks.matches.bind(tasks))({ ids, text }));
   const [usage, rows] = await Promise.all([
     reach.windowUsage?.({ ...window, taskIds: ids, totals: selected !== undefined }),
-    windowRows(tasks, input, ids, repoName ?? (() => undefined), step),
+    windowRows(tasks, input, ids, matches, repoName ?? (() => undefined), reach, step),
   ]);
   const total = selected?.total ?? rows.length;
   const byTask = usage && windowUsageByTask(usage.rows);
@@ -547,7 +552,9 @@ async function windowRows(
   tasks: TaskService,
   input: TaskQueryInput,
   ids: readonly string[],
+  matches: Record<string, TaskMatch>,
   repoName: (repoId: string) => string | undefined,
+  reach: TaskQueryReach,
   step: <T>(run: () => T) => T,
 ): Promise<TaskQueryRow[]> {
   const projectKeys = step(
@@ -559,10 +566,11 @@ async function windowRows(
     const row = step(() => {
       const record = tasks.get(id);
       if (!record) return undefined;
-      return tasks.readProjection(
-        () => windowRow(tasks, record, toRow(tasks, record, projectKeys, repoName), input),
-        [record],
-      );
+      return tasks.readProjection(() => {
+        const match = servedMatch(tasks, record, matches[id], reach.timeline);
+        const row = windowRow(tasks, record, toRow(tasks, record, projectKeys, repoName), input);
+        return { ...row, ...(match ? { match } : {}) };
+      }, [record]);
     });
     if (row) rows.push(row);
   }

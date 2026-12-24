@@ -332,6 +332,21 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
         new Set(["inside-0", "inside-1", "inside-2"].map((id) => keyOf.get(id))),
       );
       for (const row of rows.slice(1)) expect(row.match?.in, row.key).toBe("report");
+
+      // A later page of the same window reads its matches for the rows it kept.
+      const first = (
+        await w.tool.run({ text: "parquet", since: new Date(since).toISOString(), limit: 2 })
+      ).text;
+      const next = /More: read with next "([^"]*)"/.exec(first)?.[1];
+      const later = shapeAppToolAnswer(
+        TASK_AXI_COMMAND,
+        "tasks",
+        "tasks",
+        {},
+        (await w.tool.run({ next })).text,
+      ).data as { tasks: ListedRow[] };
+      expect(later.tasks).toHaveLength(2);
+      for (const row of later.tasks) expect(row.match?.snippet, row.key).toContain("parquet");
     } finally {
       w.db.close();
     }
