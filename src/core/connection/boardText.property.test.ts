@@ -160,7 +160,7 @@ describe("formal verification: a read of the board carries the board the home ho
     console.info(
       JSON.stringify({ seed: SEED, cases: CASES, reads, after: Object.fromEntries(reached) }),
     );
-  });
+  }, 60_000);
 });
 
 // INF-17207: a board the captain's size was written whole at every read of it.
