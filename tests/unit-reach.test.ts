@@ -329,6 +329,8 @@ describe("local direct unit reach", () => {
       [
         "src/core/orchestrator/changeCutover.test.ts",
         "src/core/orchestrator/changePublication.stories.test.ts",
+        "src/core/orchestrator/mergeReviews.contributor.test.ts",
+        "src/core/orchestrator/mergeReviews.skipRules.test.ts",
         "src/core/orchestrator/mergeReviews.test.ts",
       ],
     ],
@@ -896,6 +898,28 @@ describe("local direct unit reach", () => {
       "src/shared/liveValidation.ts",
       "src/core/axi/appToolWords.ts",
       "tests/helpers/keyboardCloseValidation.ts",
+    ]) {
+      expect(directUnitReach([owner], readers, root)).toEqual(readers);
+      expect(selectLinuxReach([owner], root).run).toEqual(expect.arrayContaining(readers));
+    }
+    expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
+  });
+
+  // docs/testing.md, "The split tasks": the size warning's split of mergeReviews.test.ts moved its
+  // contributor cases and its merges past the branch rules into files of their own, and loses no
+  // test a change to the merge review code they all run ran in the one file.
+  it("keeps every part of the merge review test selected for the code they run", () => {
+    const readers = [
+      "src/core/orchestrator/mergeReviews.contributor.test.ts",
+      "src/core/orchestrator/mergeReviews.skipRules.test.ts",
+      "src/core/orchestrator/mergeReviews.test.ts",
+    ];
+    for (const owner of [
+      "src/core/orchestrator/mergeReviews.ts",
+      "src/core/orchestrator/changeMerge.ts",
+      "src/core/forge/sendMerge.ts",
+      "src/shared/batches.ts",
+      "tests/helpers/mergeReviewsHarness.ts",
     ]) {
       expect(directUnitReach([owner], readers, root)).toEqual(readers);
       expect(selectLinuxReach([owner], root).run).toEqual(expect.arrayContaining(readers));

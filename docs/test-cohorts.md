@@ -210,6 +210,8 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/orchestrator/changePublication.deliveryMove.test.ts` | real git at the run's own priority | 5 s default (Mac fastest of five 0.95 s) |
 | `src/core/orchestrator/reportIntake.publication.test.ts` | a real `git init` for the task's working copy, read by the intake's own git, at the run's own priority | 5 s default (Mac slowest case 0.57 s) |
 | `src/core/orchestrator/mergeReviews.test.ts` | a real `git init` per project, at the run's own priority | 5 s default (Mac slowest case 0.6 s) |
+| `src/core/orchestrator/mergeReviews.contributor.test.ts` | a real `git init` per project | 5 s default (Mac slowest case at most 0.6 s) |
+| `src/core/orchestrator/mergeReviews.skipRules.test.ts` | a real `git init` per project | 5 s default (Mac slowest case at most 0.6 s) |
 | `src/core/orchestrator/mergeReviews.forkUpdate.test.ts` | real git: a bare origin keeping a pull request's head as GitHub does, the project's folder and a clone standing in for the working copy on a computer that runs work, at the run's own priority | 15 s (Mac whole file 2.6 s) |
 | `src/core/orchestrator/mergeRefreshRace.test.ts` | real git: a bare origin, a project folder with a linked worktree, and an upload-pack stand-in that runs the worktree's fetch inside the merge's refresh, at the run's own priority | 10 s (Mac slowest case 1.4 s) |
 | `tests/gitlabMergeReview.test.ts` | a real `git init` for the task's project, at the run's own priority, and the GitLab stand-in on a local port | 5 s default (Mac fastest of five 0.45 s) |

@@ -243,6 +243,29 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     readers: [
       "src/core/orchestrator/changeCutover.test.ts",
       "src/core/orchestrator/changePublication.stories.test.ts",
+      "src/core/orchestrator/mergeReviews.contributor.test.ts",
+      "src/core/orchestrator/mergeReviews.skipRules.test.ts",
+      "src/core/orchestrator/mergeReviews.test.ts",
+    ],
+  },
+  // The merge review tests reach MergeReviews only through changeDelivery.ts, three
+  // hops away behind tests/helpers/prCiHarness.ts, a hub over TWO_HOP_IMPORTER_CAP.
+  {
+    owns: (path) => path === "src/core/orchestrator/mergeReviews.ts",
+    readers: [
+      "src/core/orchestrator/mergeReviews.contributor.test.ts",
+      "src/core/orchestrator/mergeReviews.forkUpdate.test.ts",
+      "src/core/orchestrator/mergeReviews.outside.test.ts",
+      "src/core/orchestrator/mergeReviews.skipRules.test.ts",
+      "src/core/orchestrator/mergeReviews.test.ts",
+    ],
+  },
+  // changeChecks.ts drops the batch check's name from every reading these cases make.
+  // Of the merge review tests split out of one file, only the contributor cases import it.
+  {
+    owns: (path) => path === "src/shared/batches.ts",
+    readers: [
+      "src/core/orchestrator/mergeReviews.skipRules.test.ts",
       "src/core/orchestrator/mergeReviews.test.ts",
     ],
   },
