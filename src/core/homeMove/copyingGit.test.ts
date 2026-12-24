@@ -59,8 +59,7 @@ describe("when the destination's app stops while git copies a project", () => {
     { timeout: 30_000 },
     async ({ git: command, takeOver }) => {
       const old = oldHome();
-      // A project whose files take twenty seconds to write out, as a large one's do.
-      for (let n = 0; n < 400; n++) writeFileSync(join(old.project, `page-${n}.html`), `${n}\n`);
+      for (let n = 0; n < 3; n++) writeFileSync(join(old.project, `page-${n}.html`), `${n}\n`);
       writeFileSync(join(old.project, ".gitattributes"), "*.html filter=slow\n");
       sh(old.project, "add", ".");
       sh(old.project, "commit", "-q", "-m", "pages");
@@ -99,11 +98,15 @@ describe("when the destination's app stops while git copies a project", () => {
         arrive.manifestSha256 = createHash("sha256").update(text).digest("hex");
       }
 
-      // `clone` writes each page slowly; for `fetch`, git itself starts late instead.
+      // `clone` waits inside its second page, since one that goes on writing ends by itself once its
+      // folder is gone, whether or not the undo ended it; `fetch` waits before git itself starts.
       const tools = scratchDir("infinitary-slow-git-");
       const config = join(tools, "gitconfig");
       if (command === "clone")
-        writeFileSync(config, '[filter "slow"]\n\tsmudge = "sleep 0.05; cat"\n');
+        writeFileSync(
+          config,
+          '[filter "slow"]\n\tsmudge = "case %f in page-1.html) sleep 20 ;; esac; cat"\n',
+        );
       else {
         writeFileSync(config, "");
         const real = execFileSync("sh", ["-c", "command -v git"], { encoding: "utf8" }).trim();
