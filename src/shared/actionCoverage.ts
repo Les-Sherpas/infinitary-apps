@@ -887,6 +887,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
     "destructive",
     "Starts the app as this computer's own first mate after the command it followed stopped",
   ],
+  "inf:app:start-details": [
+    "window",
+    "Copies startup details or opens a public issue draft only from the window's notice",
+  ],
   "inf:app:restart-command": [
     "destructive",
     "Ends by force and starts again the command whose first mate does not answer, the first mate's own run included",

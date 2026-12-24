@@ -1455,11 +1455,41 @@ public enum PhoneMessages {
     public static func `commandMoveRightWords`() -> String { PhoneWords.format("commandMoveRightWords", []) }
     public static func `commandMoveUp`() -> String { PhoneWords.format("commandMoveUp", []) }
     public static func `commandMoveUpWords`() -> String { PhoneWords.format("commandMoveUpWords", []) }
+    public static func `commandNoticeCopy`() -> String { PhoneWords.format("commandNoticeCopy", []) }
     public static func `commandNoticeMacLogUnreadable`() -> String { PhoneWords.format("commandNoticeMacLogUnreadable", []) }
     public static func `commandNoticeMacNeverRan`() -> String { PhoneWords.format("commandNoticeMacNeverRan", []) }
     public static func `commandNoticeMacReason`(`reason`: String) -> String { PhoneWords.format("commandNoticeMacReason", [`reason`]) }
     public static func `commandNoticeNotAnsweringRetry`() -> String { PhoneWords.format("commandNoticeNotAnsweringRetry", []) }
+    public static func `commandNoticePrivacy`() -> String { PhoneWords.format("commandNoticePrivacy", []) }
+    public static func `commandNoticeRepeat`() -> String { PhoneWords.format("commandNoticeRepeat", []) }
+    public static func `commandNoticeReport`() -> String { PhoneWords.format("commandNoticeReport", []) }
+    public static func `commandNoticeRestart`() -> String { PhoneWords.format("commandNoticeRestart", []) }
+    public static func `commandNoticeStartHere`() -> String { PhoneWords.format("commandNoticeStartHere", []) }
+    public static func `commandNoticeStarting`() -> String { PhoneWords.format("commandNoticeStarting", []) }
+    public static func `commandNoticeStep`(`count`: String, `index`: String, `step`: String) -> String { PhoneWords.format("commandNoticeStep", [`count`, `index`, `step`]) }
+    public static func `commandNoticeStepAccountWarm`() -> String { PhoneWords.format("commandNoticeStepAccountWarm", []) }
+    public static func `commandNoticeStepConnected`() -> String { PhoneWords.format("commandNoticeStepConnected", []) }
+    public static func `commandNoticeStepCrewPlugins`() -> String { PhoneWords.format("commandNoticeStepCrewPlugins", []) }
+    public static func `commandNoticeStepDatabaseOpen`() -> String { PhoneWords.format("commandNoticeStepDatabaseOpen", []) }
+    public static func `commandNoticeStepDevices`() -> String { PhoneWords.format("commandNoticeStepDevices", []) }
+    public static func `commandNoticeStepDoor`() -> String { PhoneWords.format("commandNoticeStepDoor", []) }
+    public static func `commandNoticeStepFirstmateWiring`() -> String { PhoneWords.format("commandNoticeStepFirstmateWiring", []) }
+    public static func `commandNoticeStepForges`() -> String { PhoneWords.format("commandNoticeStepForges", []) }
+    public static func `commandNoticeStepLaunch`() -> String { PhoneWords.format("commandNoticeStepLaunch", []) }
+    public static func `commandNoticeStepLocalOrchestrator`() -> String { PhoneWords.format("commandNoticeStepLocalOrchestrator", []) }
+    public static func `commandNoticeStepPersonalWorkspace`() -> String { PhoneWords.format("commandNoticeStepPersonalWorkspace", []) }
+    public static func `commandNoticeStepPiAccounts`() -> String { PhoneWords.format("commandNoticeStepPiAccounts", []) }
+    public static func `commandNoticeStepProjects`() -> String { PhoneWords.format("commandNoticeStepProjects", []) }
+    public static func `commandNoticeStepSavedDataCheck`() -> String { PhoneWords.format("commandNoticeStepSavedDataCheck", []) }
+    public static func `commandNoticeStepSettingsRunbooks`() -> String { PhoneWords.format("commandNoticeStepSettingsRunbooks", []) }
+    public static func `commandNoticeStepShellPath`() -> String { PhoneWords.format("commandNoticeStepShellPath", []) }
+    public static func `commandNoticeStepStoresQuota`() -> String { PhoneWords.format("commandNoticeStepStoresQuota", []) }
+    public static func `commandNoticeStepTaskChannel`() -> String { PhoneWords.format("commandNoticeStepTaskChannel", []) }
     public static func `commandNoticeStopping`() -> String { PhoneWords.format("commandNoticeStopping", []) }
+    public static func `commandNoticeTime`(`seconds`: String, `total`: String) -> String { PhoneWords.format("commandNoticeTime", [`seconds`, `total`]) }
+    public static func `commandNoticeTitle`() -> String { PhoneWords.format("commandNoticeTitle", []) }
+    public static func `commandNoticeUnreachable`() -> String { PhoneWords.format("commandNoticeUnreachable", []) }
+    public static func `commandNoticeWait`() -> String { PhoneWords.format("commandNoticeWait", []) }
     public static func `commandNoticeWindowCrashed`() -> String { PhoneWords.format("commandNoticeWindowCrashed", []) }
     public static func `commandNoticeWindowNotAnswering`() -> String { PhoneWords.format("commandNoticeWindowNotAnswering", []) }
     public static func `commandNoticeWindowRestarting`() -> String { PhoneWords.format("commandNoticeWindowRestarting", []) }
@@ -10732,11 +10762,41 @@ extension PhoneWords {
         "commandMoveRightWords": [],
         "commandMoveUp": [],
         "commandMoveUpWords": [],
+        "commandNoticeCopy": [],
         "commandNoticeMacLogUnreadable": [],
         "commandNoticeMacNeverRan": [],
         "commandNoticeMacReason": ["reason"],
         "commandNoticeNotAnsweringRetry": [],
+        "commandNoticePrivacy": [],
+        "commandNoticeRepeat": [],
+        "commandNoticeReport": [],
+        "commandNoticeRestart": [],
+        "commandNoticeStartHere": [],
+        "commandNoticeStarting": [],
+        "commandNoticeStep": ["count", "index", "step"],
+        "commandNoticeStepAccountWarm": [],
+        "commandNoticeStepConnected": [],
+        "commandNoticeStepCrewPlugins": [],
+        "commandNoticeStepDatabaseOpen": [],
+        "commandNoticeStepDevices": [],
+        "commandNoticeStepDoor": [],
+        "commandNoticeStepFirstmateWiring": [],
+        "commandNoticeStepForges": [],
+        "commandNoticeStepLaunch": [],
+        "commandNoticeStepLocalOrchestrator": [],
+        "commandNoticeStepPersonalWorkspace": [],
+        "commandNoticeStepPiAccounts": [],
+        "commandNoticeStepProjects": [],
+        "commandNoticeStepSavedDataCheck": [],
+        "commandNoticeStepSettingsRunbooks": [],
+        "commandNoticeStepShellPath": [],
+        "commandNoticeStepStoresQuota": [],
+        "commandNoticeStepTaskChannel": [],
         "commandNoticeStopping": [],
+        "commandNoticeTime": ["seconds", "total"],
+        "commandNoticeTitle": [],
+        "commandNoticeUnreachable": [],
+        "commandNoticeWait": [],
         "commandNoticeWindowCrashed": [],
         "commandNoticeWindowNotAnswering": [],
         "commandNoticeWindowRestarting": [],

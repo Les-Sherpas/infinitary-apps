@@ -433,6 +433,12 @@ export class Shell {
     return this.mode?.kind === "beside" ? this.mode.beside.startHere() : false;
   }
 
+  commandDetails() {
+    return this.mode?.kind === "beside" && !this.shownView()
+      ? this.mode.beside.commandDetails()
+      : null;
+  }
+
   /**
    * Restart it, on the notice over the window opened beside a command that
    * runs and does not answer (docs/run.md, "A command that runs and does
