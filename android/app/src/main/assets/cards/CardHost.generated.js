@@ -8309,6 +8309,78 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `install Claude Code first`;
   }
+  function accountsClaudeLoginCrashed(input2) {
+    const error2 = input2.error;
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقّف Claude Code على هذا الحاسوب بسبب خطأ قبل أن يتمكّن من تسجيل الدخول (${error2}). أعِد تثبيت Claude Code أو حدّثه على هذا الحاسوب، ثم حاول مرة أخرى.`;
+      case "cs":
+        return `Claude Code na tomto počítači skončil s chybou dřív, než se stihl přihlásit (${error2}). Přeinstalujte nebo aktualizujte Claude Code na tomto počítači a zkuste to znovu.`;
+      case "de":
+        return `Claude Code auf diesem Computer wurde mit einem Fehler beendet, bevor es sich anmelden konnte (${error2}). Installiere Claude Code hier neu oder aktualisiere es und versuch es dann noch einmal.`;
+      case "es":
+        return `Claude Code se detuvo en esta computadora con un error antes de poder iniciar sesión (${error2}). Reinstala o actualiza Claude Code aquí y vuelve a intentarlo.`;
+      case "fr":
+        return `Claude Code s’est arrêté sur une erreur sur cet ordinateur avant de pouvoir se connecter (${error2}). Réinstallez ou mettez à jour Claude Code sur cet ordinateur, puis réessayez.`;
+      case "ja":
+        return `このコンピューターの Claude Code がサインインする前にエラーで停止しました（${error2}）。このコンピューターで Claude Code を再インストールまたは更新してから、もう一度お試しください。`;
+      case "ko":
+        return `이 컴퓨터의 Claude Code가 로그인하기 전에 오류로 멈췄어요(${error2}). 이 컴퓨터에서 Claude Code를 다시 설치하거나 업데이트한 다음 다시 시도해 주세요.`;
+      case "pl":
+        return `Claude Code na tym komputerze zatrzymał się z błędem, zanim zdążył się zalogować (${error2}). Zainstaluj ponownie lub zaktualizuj Claude Code na tym komputerze, a potem spróbuj ponownie.`;
+      case "pt-BR":
+        return `O Claude Code neste computador parou com um erro antes de conseguir fazer login (${error2}). Reinstale ou atualize o Claude Code neste computador e tente de novo.`;
+      case "ru":
+        return `Claude Code на этом компьютере завершился с ошибкой, не успев выполнить вход (${error2}). Переустановите или обновите Claude Code на этом компьютере, затем попробуйте снова.`;
+      case "vi":
+        return `Claude Code trên máy tính này đã dừng do lỗi trước khi kịp đăng nhập (${error2}). Hãy cài đặt lại hoặc cập nhật Claude Code trên máy tính này, rồi thử lại.`;
+      case "zh-Hans":
+        return `这台电脑上的 Claude Code 在登录前因错误停止（${error2}）。请在这台电脑上重新安装或更新 Claude Code，然后再试一次。`;
+      case "zh-Hant":
+        return `這台電腦上的 Claude Code 在登入前因錯誤停止（${error2}）。請在這台電腦上重新安裝或更新 Claude Code，然後再試一次。`;
+      case "en-XA":
+        return `[Çļáûðé Çöðé öñ ţĥîš çöɱþûţéŕ šţöþþéð ŵîţĥ áñ éŕŕöŕ ƀéƒöŕé îţ çöûļð šîĝñ îñ (${error2}). Ŕéîñšţáļļ öŕ ûþðáţé Çļáûðé Çöðé ĥéŕé, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Claude Code on this computer stopped with an error before it could sign in (‬${error2}‮). Reinstall or update Claude Code here, then try again.‬`;
+    }
+    return `Claude Code on this computer stopped with an error before it could sign in (${error2}). Reinstall or update Claude Code here, then try again.`;
+  }
+  function accountsClaudeLoginCrashedThere(input2) {
+    const error2 = input2.error;
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقّف Claude Code على ذلك الحاسوب بسبب خطأ قبل أن يتمكّن من تسجيل الدخول (${error2}). أعِد تثبيت Claude Code أو حدّثه على ذلك الحاسوب، ثم حاول مرة أخرى.`;
+      case "cs":
+        return `Claude Code na tamtom počítači skončil s chybou dřív, než se stihl přihlásit (${error2}). Přeinstalujte nebo aktualizujte Claude Code na tamtom počítači a zkuste to znovu.`;
+      case "de":
+        return `Claude Code auf dem anderen Computer wurde mit einem Fehler beendet, bevor es sich anmelden konnte (${error2}). Installiere Claude Code dort neu oder aktualisiere es und versuch es dann noch einmal.`;
+      case "es":
+        return `Claude Code se detuvo en esa computadora con un error antes de poder iniciar sesión (${error2}). Reinstala o actualiza Claude Code allí y vuelve a intentarlo.`;
+      case "fr":
+        return `Claude Code s’est arrêté sur une erreur sur cet autre ordinateur avant de pouvoir se connecter (${error2}). Réinstallez ou mettez à jour Claude Code sur cet ordinateur-là, puis réessayez.`;
+      case "ja":
+        return `そのコンピューターの Claude Code がサインインする前にエラーで停止しました（${error2}）。そのコンピューターで Claude Code を再インストールまたは更新してから、もう一度お試しください。`;
+      case "ko":
+        return `그 컴퓨터의 Claude Code가 로그인하기 전에 오류로 멈췄어요(${error2}). 그 컴퓨터에서 Claude Code를 다시 설치하거나 업데이트한 다음 다시 시도해 주세요.`;
+      case "pl":
+        return `Claude Code na tamtym komputerze zatrzymał się z błędem, zanim zdążył się zalogować (${error2}). Zainstaluj ponownie lub zaktualizuj Claude Code na tamtym komputerze, a potem spróbuj ponownie.`;
+      case "pt-BR":
+        return `O Claude Code naquele computador parou com um erro antes de conseguir fazer login (${error2}). Reinstale ou atualize o Claude Code naquele computador e tente de novo.`;
+      case "ru":
+        return `Claude Code на том компьютере завершился с ошибкой, не успев выполнить вход (${error2}). Переустановите или обновите Claude Code на том компьютере, затем попробуйте снова.`;
+      case "vi":
+        return `Claude Code trên máy tính đó đã dừng do lỗi trước khi kịp đăng nhập (${error2}). Hãy cài đặt lại hoặc cập nhật Claude Code trên máy tính đó, rồi thử lại.`;
+      case "zh-Hans":
+        return `那台电脑上的 Claude Code 在登录前因错误停止（${error2}）。请在那台电脑上重新安装或更新 Claude Code，然后再试一次。`;
+      case "zh-Hant":
+        return `那台電腦上的 Claude Code 在登入前因錯誤停止（${error2}）。請在那台電腦上重新安裝或更新 Claude Code，然後再試一次。`;
+      case "en-XA":
+        return `[Çļáûðé Çöðé ţĥéŕé šţöþþéð ŵîţĥ áñ éŕŕöŕ ƀéƒöŕé îţ çöûļð šîĝñ îñ (${error2}). Ŕéîñšţáļļ öŕ ûþðáţé Çļáûðé Çöðé ţĥéŕé, ţĥéñ ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Claude Code there stopped with an error before it could sign in (‬${error2}‮). Reinstall or update Claude Code there, then try again.‬`;
+    }
+    return `Claude Code there stopped with an error before it could sign in (${error2}). Reinstall or update Claude Code there, then try again.`;
+  }
   function accountsClaudeLoginSilent() {
     switch (currentLanguage()) {
       case "ar":
@@ -294309,6 +294381,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsClaudeAlreadyConnected,
     accountsClaudeChecking,
     accountsClaudeInstallFirst,
+    accountsClaudeLoginCrashed,
+    accountsClaudeLoginCrashedThere,
     accountsClaudeLoginSilent,
     accountsClaudeLoginUnfinished,
     accountsClaudeLoginUnreadable,
@@ -301795,6 +301869,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsClaudeAlreadyConnected": [],
     "accountsClaudeChecking": [],
     "accountsClaudeInstallFirst": [],
+    "accountsClaudeLoginCrashed": ["error"],
+    "accountsClaudeLoginCrashedThere": ["error"],
     "accountsClaudeLoginSilent": [],
     "accountsClaudeLoginUnfinished": ["here"],
     "accountsClaudeLoginUnreadable": ["here"],
