@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
 import { describe, expect, it } from "vitest";
@@ -144,17 +144,22 @@ const ARRIVE: Fact[] = [
   },
 ];
 
+function sent(at: Left, move: string): void {
+  const staging = join(at.homeData, HOME_MOVING);
+  mkdirSync(staging, { recursive: true, mode: 0o700 });
+  writePendingMove(staging, pending(move));
+}
 const PENDING: Fact[] = [
   nothing("no move sent"),
   {
     says: "this move sent, not answered",
     needs: true,
-    write: (at) => writePendingMove(join(at.homeData, HOME_MOVING), pending(MOVE)),
+    write: (at) => sent(at, MOVE),
   },
   {
     says: "another move sent, not answered",
     needs: false,
-    write: (at) => writePendingMove(join(at.homeData, HOME_MOVING), pending(OTHER)),
+    write: (at) => sent(at, OTHER),
   },
   {
     says: "a sent move's mark cut short",
@@ -234,6 +239,8 @@ function besideItsService(): string {
   // No HEAD, so the look finds no repository in it and runs no git.
   put(join(workDir, "repos", "acme", "objects", "pack", "pack-1.pack"), "objects");
   put(join(workDir, "crewmates", "t1", "sessions", "conv-1.jsonl"), "{}\n");
+  // As the app makes it, and as an undone join makes it again.
+  chmodSync(workDir, 0o700);
   return homeData;
 }
 
