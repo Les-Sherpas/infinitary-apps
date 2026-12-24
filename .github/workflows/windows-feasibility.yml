@@ -28,9 +28,9 @@ jobs:
         uses: ./.github/actions/linux-desktop
       - run: |
           export LAB_EVIDENCE="$PWD/lab-evidence"; mkdir -p "$LAB_EVIDENCE"
-          for f in 0 1; do lab/run.sh $f 0 || true; done
-          if [ "$RUNNER_OS" = Linux ]; then lab/run.sh 0 1 || true; lab/run.sh 1 1 || true; fi
-          tail -n 20 "$LAB_EVIDENCE"/*.stderr.txt
+          bad=0; for f in 0 1; do lab/run.sh $f 0 || bad=1; done
+          if [ "$RUNNER_OS" = Linux ]; then lab/run.sh 0 1 || bad=1; lab/run.sh 1 1 || bad=1; fi
+          tail -n 20 "$LAB_EVIDENCE"/*.stderr.txt; exit $bad
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
