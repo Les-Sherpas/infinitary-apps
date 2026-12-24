@@ -1,4 +1,12 @@
 import { z } from "zod";
+import {
+  ANYTHING_ELSE_ANSWER,
+  CARD_MAX_ANSWERS,
+  CARD_REPLY_MAX_CHARS,
+  type CardAnswer,
+  cardAnswerSchema,
+} from "./cardAnswers.ts";
+import { cardNotesSchema } from "./cardNotes.ts";
 
 /**
  * When a put-off choice comes back (INF-3846 piece 3, docs/card-authoring.md
@@ -21,6 +29,38 @@ export const putOffUntilSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("word") }),
 ]);
 export type PutOffUntil = z.infer<typeof putOffUntilSchema>;
+
+/**
+ * What the captain left on a card when it was put off, given back when it
+ * comes back (INF-13176 part put-off-keeps-picks, docs/card-authoring.md
+ * "Not until"): the body's picks by question, the words in the card's own
+ * field and its queued notes, as its draft held them
+ * (`@shared/cardDrafts`), or a Not until click's sent answers. It lives
+ * here rather than beside the draft's own schema because `./cards` reads
+ * this module.
+ */
+export const keptCardDraftSchema = z.strictObject({
+  answers: z.array(cardAnswerSchema).max(CARD_MAX_ANSWERS),
+  words: z.string().max(CARD_REPLY_MAX_CHARS).optional(),
+  notes: cardNotesSchema.optional(),
+});
+export type KeptCardDraft = z.infer<typeof keptCardDraftSchema>;
+
+/**
+ * A Not until click's sent answers, as the draft its card comes back with:
+ * the body's answers the captain sent with the click. The field's words
+ * (`anything_else`) went to the author with the click, and a skipped
+ * question sent only the card's own Default, so neither comes back as a
+ * pick. Undefined when nothing is left.
+ */
+export function keptDraftOfAnswers(
+  answers: readonly CardAnswer[] | undefined,
+): KeptCardDraft | undefined {
+  const kept = (answers ?? []).filter(
+    (answer) => answer.name !== ANYTHING_ELSE_ANSWER && answer.skipped !== true,
+  );
+  return kept.length > 0 ? { answers: kept } : undefined;
+}
 
 /**
  * A put-off the host keeps on a closed card's row (`cards.put_off_json`):
@@ -48,5 +88,7 @@ export const keptPutOffSchema = z.object({
    * longer holds the task.
    */
   moved: z.number().int().nonnegative().optional(),
+  /** What the captain left on the card, absent when it held nothing (`keptCardDraftSchema`). */
+  draft: keptCardDraftSchema.optional(),
 });
 export type KeptPutOff = z.infer<typeof keptPutOffSchema>;

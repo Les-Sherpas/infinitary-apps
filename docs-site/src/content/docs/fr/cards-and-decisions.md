@@ -17,7 +17,7 @@ source:
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
-    "6e2d904686531417"
+    "67b0cfee6769e562"
   "#pointing-at-part-of-a-card":
     "17ae29046cff3be6"
   "#pointing-at-a-picture":
@@ -171,6 +171,7 @@ Vos mots sont gardés comme réponse de la carte, si bien que la même question 
 
 Quand vos mots dans le fil demandent à revoir une carte plus tard, par exemple dans deux heures, demain matin ou une fois un autre travail terminé, son auteur peut la reporter jusque-là.
 La carte quitte En attente de vous, et la même carte revient d’elle-même à ce moment avec ses choix.
+Vos choix et tout ce que vous aviez tapé reviennent avec elle.
 Si vous l’aviez vue, elle reste devant vous, marquée « Reportée par votre réponse jusqu’à 16:30 », ou ce qui la fait revenir, avec un seul **Fermer**.
 
 ## Désigner une partie d’une carte {#pointing-at-part-of-a-card}

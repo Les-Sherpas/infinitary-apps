@@ -17,7 +17,7 @@ source:
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
-    "6e2d904686531417"
+    "67b0cfee6769e562"
   "#pointing-at-part-of-a-card":
     "17ae29046cff3be6"
   "#pointing-at-a-picture":
@@ -171,6 +171,7 @@ Deine Worte bleiben als Antwort der Karte erhalten, sodass dieselbe Frage nicht 
 
 Wenn deine Worte im Verlauf darum bitten, eine Karte später wiederzusehen, etwa in zwei Stunden, morgen früh oder sobald andere Arbeit erledigt ist, kann ihr Verfasser die Karte bis dahin verschieben.
 Die Karte verlässt „Wartet auf dich“, und dieselbe Karte kommt zu diesem Zeitpunkt von selbst mit ihren Wahlmöglichkeiten zurück.
+Deine Auswahl und alles, was du getippt hast, kommen mit ihr zurück.
 Hattest du sie gesehen, bleibt sie vor dir, markiert mit „Durch deine Antwort verschoben bis 16:30“ oder dem, was sie zurückbringt, und einem **Schließen**.
 
 ## Auf einen Teil einer Karte zeigen {#pointing-at-part-of-a-card}
