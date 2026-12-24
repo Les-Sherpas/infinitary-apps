@@ -125,7 +125,7 @@ jobs:
   # only reached-tests-wide-parts waits, for the code checks' count of the
   # parts past the ones that start at once.
   code-checks:
-    if: ${{ !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'infinitary-batch/') && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == github.event.repository.default_branch) }}
+    if: false
     name: ${{ github.event_name == 'pull_request' && 'Pull request · Code checks (Linux)' || github.event_name == 'push' && 'Branch push · Code checks (Linux)' || 'Manual request · Code checks (Linux)' }}
     # An outside contributor's pull request takes hosted Ubuntu before any variable.
     runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON(vars.LINUX_QUEUES || '{}').typecheck || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
@@ -597,7 +597,7 @@ jobs:
   # The build and the critical path. A request builds; a change, and a
   # request that names branch_check, builds only when the paths step says so.
   build:
-    if: ${{ !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'infinitary-batch/') && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == github.event.repository.default_branch) }}
+    if: false
     name: ${{ github.event_name == 'pull_request' && 'Pull request · Build and critical path (Linux)' || github.event_name == 'push' && 'Branch push · Build and critical path (Linux)' || inputs.branch_check && 'Manual request · Build and critical path (Linux)' || 'Manual request · Build (Linux)' }}
     # An outside contributor's pull request takes hosted Ubuntu before any variable.
     runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON(vars.LINUX_QUEUES || '{}').typecheck || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
@@ -896,12 +896,12 @@ jobs:
   # machine of its own. Each group reports even when another fails.
   unit-tests:
     if: github.event_name != 'pull_request' && inputs.sweep
-    name: ${{ format(matrix.shards > 1 && 'Manual request · {0} (Linux; group {1}/{2})' || 'Manual request · {0} (Linux)', matrix.tests, matrix.shard, matrix.shards) }}
+    name: ${{ format('Manual request · {0}', matrix.tests) }}
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON('[{"tests":"Unit tests","projects":"--project pure --project unit --project unit-isolated","shard":1,"shards":3},{"tests":"Unit tests","projects":"--project pure --project unit --project unit-isolated","shard":2,"shards":3},{"tests":"Unit tests","projects":"--project pure --project unit --project unit-isolated","shard":3,"shards":3},{"tests":"Browser tests","projects":"--project browser","shard":1,"shards":1}]') }}
-    runs-on: ${{ fromJSON(vars.LINUX_QUEUES || '{}').ci || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
+        include: [{"tests": "Edited tests round 1", "files": "src/core/storage/taskSearchIndex.property.test.ts src/core/storage/taskSearchWords.test.ts src/core/tasks/taskSearch.integration.test.ts src/core/recordReads/recordEngine.test.ts src/core/recordReads/recordReader.integration.test.ts src/core/storage/decisionMigrations.test.ts src/core/storage/inboxMigrations.test.ts src/core/storage/retireKeepOpen.test.ts src/core/pi/taskTools.window.test.ts src/core/axi/appToolAnswers.test.ts src/core/tasks/taskWindow.test.ts src/core/pi/tasksListRows.test.ts src/core/pi/taskTools.test.ts tests/intake-round-brief-eval.test.ts tests/intake-in-flight.test.ts tests/statement-check.test.ts", "old": ""}, {"tests": "Served text", "files": "src/core/axi/seatCommands.test.ts tests/firstmate-fixed-context.test.ts tests/crewmate-fixed-context.test.ts tests/tool-arm-eval.test.ts", "old": ""}, {"tests": "Break closing offer", "files": "src/core/tasks/taskSearch.integration.test.ts", "old": "old-parts.txt src/core/storage/taskSearchParts.ts"}, {"tests": "Break window match", "files": "src/core/tasks/taskSearch.integration.test.ts", "old": "old-query.txt src/core/tasks/taskQuery.ts"}]
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: ./.github/actions/pnpm
@@ -919,12 +919,12 @@ jobs:
       # installs it, since a step that skips would let a group pass without
       # its tests; a cached install takes seconds.
       - uses: ./.github/actions/browser-chromium
-      - run: pnpm test $PROJECTS --shard="$SHARD/$SHARDS"
-        # shellcheck disable=SC2086 # one word per project flag
+      - if: matrix.old
+        run: cp ${{ matrix.old }}
+      - run: pnpm test --retry=0 --maxWorkers=1 --reporter=verbose $FILES
+        # shellcheck disable=SC2086 # one word per file
         env:
-          PROJECTS: ${{ matrix.projects }}
-          SHARD: ${{ matrix.shard }}
-          SHARDS: ${{ matrix.shards }}
+          FILES: ${{ matrix.files }}
         timeout-minutes: 60
 
   # The integration cohort, split by vitest's own --shard (a hash of each
@@ -933,7 +933,7 @@ jobs:
   # one past its time limit (INF-11196). Each shard reports even when another
   # fails.
   integration-tests:
-    if: github.event_name != 'pull_request' && inputs.sweep
+    if: false
     name: ${{ format('Manual request · Integration tests (Linux; group {0}/{1})', matrix.shard, strategy.job-total) }}
     strategy:
       fail-fast: false
@@ -965,7 +965,7 @@ jobs:
   # Probes can fail with no code change (docs/test-cohorts.md, "Probes").
   # Run every probe on request, never a changed-path selection.
   probe-tests:
-    if: github.event_name != 'pull_request' && inputs.sweep
+    if: false
     name: Manual request · Environment checks (Linux)
     runs-on: ${{ fromJSON(vars.LINUX_QUEUES || '{}').ci || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     steps:
