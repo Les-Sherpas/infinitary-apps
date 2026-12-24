@@ -150,13 +150,19 @@
    waiting as an outline - and each running part's key, which takes a
    press as a blocker key does, with the computer it runs on. */
 .fm-crew-summary .parts {
+  display: grid;
+  grid-template-columns: subgrid;
   margin: -4px 0 10px;
+}
+.fm-crew-summary .parts > .row {
+  grid-column: 1 / -1;
 }
 .fm-crew-summary .parts-bar {
   display: flex;
   gap: 2px;
   height: 3px;
-  margin: 5px 0 0 76px;
+  grid-column: 2;
+  margin-top: 5px;
 }
 .fm-crew-summary .parts-bar i {
   flex-basis: 0;

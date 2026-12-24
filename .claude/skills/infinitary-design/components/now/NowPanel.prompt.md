@@ -253,7 +253,9 @@ A smaller surface shows fewer of them, never different ones; the Tasks row stays
   Where its words name the task's pull request, the record links them (`../cards/TaskRecord.prompt.md`, "Pull request links"); the summary keeps them plain.
   Absent when the record has no row; a crewmate that did nothing since a message reads its last doing at its true age.
 - **Progress** (FI3-734, the captain's Build it on the steps-view preview) is the plan the crewmate reported last with a progress note: a short, high-level list of what the task takes, each item done, current, next or skipped, as declared.
-  Its label is `Progress`, so the side label column is 66px on both surfaces.
+  Its label is `Progress`, so the side label column is at least 66px on both surfaces.
+  A panel has one label column, as wide as the longest word of its labels in the language on screen (German `Fortschritt`): a label breaks between words and never inside one, so it shows whole, and every value starts at one edge.
+  The width of `Progress` is held before the plan arrives, so no value moves sideways when it does.
   A note that carries a list replaces it whole; one that omits it leaves the last list standing.
   The words are the crewmate's, of any length and count: the surfaces cut what they cannot hold, and the record lists every item whole.
   The line’s right edge shows the newest list note’s short age, in Now’s mono `--text-xs` / `--fg-3` style, with its absolute time on hover.
