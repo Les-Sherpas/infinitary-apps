@@ -87,27 +87,10 @@ export type Held = OutboxTask & {
 
 /** What this computer kept of the task in its folder, with no conversation open. */
 export function heldFrom(tasks: PlacedTasks, task: string, now: () => number): Held {
-  const state = tasks.state(task);
-  const outbox = tasks.outbox(task, state.kept);
-  const seq = Math.max(state.seq, outbox.at(-1)?.seq ?? 0, state.kept);
-  // A closed conversation with nothing left past its `kept` has no event
-  // that can still go: an earlier run let its refused ones go without
-  // moving `kept` (`letGoOfEvents`), and a save waiting on them would never
-  // answer (INF-11578).
-  const kept = state.closed && outbox.length === 0 ? seq : state.kept;
-  // Older folders have the boundaries in their outbox but no state flag yet.
-  const continuing = outbox.reduce(
-    (active, { event }) =>
-      event.type === "continuation_started"
-        ? true
-        : event.type === "continuation_ended"
-          ? false
-          : active,
-    state.continuing === true,
-  );
+  const { state, outbox } = tasks.recovered(task);
   const held: Held = {
     task,
-    state: { ...state, seq, kept, continuing: continuing ? true : undefined },
+    state,
     session: null,
     speed: false,
     backend: null,
@@ -123,8 +106,8 @@ export function heldFrom(tasks: PlacedTasks, task: string, now: () => number): H
     orders: tasks.orders(task),
     outbox,
     unwritten: [],
-    synced: seq,
-    through: kept,
+    synced: state.seq,
+    through: state.kept,
     sending: false,
     refused: false,
     flushes: [],

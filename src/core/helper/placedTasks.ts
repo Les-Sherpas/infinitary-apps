@@ -397,6 +397,38 @@ export class PlacedTasks {
   }
 
   /**
+   * The state a run starts from, and the events the home does not keep yet.
+   * The outbox's thread writes an event before the state that counts it, so
+   * a run killed between the two leaves a `state.json` older than its
+   * outbox: every event past it is counted here, or the next run would end a
+   * turn a second time, or give a prompt a turn number the home has had.
+   */
+  recovered(task: string): { state: PlacedTaskState; outbox: PlacedEventRecord[] } {
+    const saved = this.state(task);
+    const outbox = this.outbox(task, saved.kept);
+    const state = { ...saved, seq: Math.max(saved.seq, saved.kept) };
+    for (const { seq, event } of outbox) {
+      // Older folders have the boundaries in their outbox but no state flag yet.
+      if (event.type === "continuation_started") state.continuing = true;
+      else if (event.type === "continuation_ended") state.continuing = undefined;
+      if (seq <= saved.seq) continue;
+      state.seq = Math.max(state.seq, seq);
+      if (event.type === "turn_started") {
+        state.turn = event.turn;
+        state.running = { turn: event.turn, orderId: event.orderId };
+      } else if (event.type === "turn_failed" && state.running)
+        state.running = { ...state.running, failure: event };
+      else if (event.type === "turn_ended") state.running = undefined;
+    }
+    // A closed conversation with nothing left past its `kept` has no event
+    // that can still go: an earlier run let its refused ones go without
+    // moving `kept` (`letGoOfEvents`), and a save waiting on them would never
+    // answer (INF-11578).
+    if (state.closed && outbox.length === 0) state.kept = state.seq;
+    return { state, outbox };
+  }
+
+  /**
    * Saved on the outbox's thread after every event asked of it before, so
    * `state.json` never names an event its outbox does not hold yet; read
    * back at once by `state`. Only a task whose state nothing else writes
