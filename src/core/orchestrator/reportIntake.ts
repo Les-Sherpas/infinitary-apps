@@ -108,7 +108,7 @@ export type ReportIntakeHost = {
  * validation records with the write a validation request approved. The
  * report is sorted when the turn ends, not here, except a relay
  * (`needs_firstmate`), which wakes the first mate when it is made
- * (`CrewTurns.relayNow`). The crew supervisor
+ * (`ReportSorting.relayNow`). The crew supervisor
  * composes it and its callers reach it as `CrewSupervisor.reportIntake`.
  */
 export class ReportIntake {
