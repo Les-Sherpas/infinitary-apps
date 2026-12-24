@@ -84,7 +84,8 @@ const ruleWords = (card: Card) => `Show the card "${cutText(card.title, 80)}" ag
 /**
  * The put-offs the host keeps (INF-3846 piece 3, docs/card-authoring.md
  * "Not until"): a choice its author offered with `until`, which the captain
- * clicked. The card closes like any choice and its author hears it; the
+ * clicked, or its author's reply putting it off on the captain's words in
+ * its thread (`CardThreads.putOff`). The card closes like any choice; the
  * host keeps the put-off on the card's row and makes an Automation rule
  * that raises the same card again when its moment comes, so the moment is
  * whatever Automation can wait for and nothing here is a sweep of its own.
@@ -113,8 +114,9 @@ export class PutOffs {
   }
 
   /**
-   * Keep the captain's put-off, in the transaction that records the choice,
-   * with the rule that brings the card back.
+   * Keep a put-off, from the captain's click or their words, in the
+   * transaction that records the choice, with the rule that brings the card
+   * back.
    */
   keep(card: Card, action: string, until: PutOffUntil): void {
     const now = this.host.now();
@@ -163,12 +165,12 @@ export class PutOffs {
 
   /**
    * The task's put-offs that still hold it as the captain's (outside report
-   * #346): each until the task moves on its own after its click. A move of
-   * its own is a check-back its crewmate reported, a steer that carried no
-   * put-off card's choice or reply (the first mate's, the captain's on a
-   * card not put off, a check-back's time coming, a turn that ended with its
-   * job still running), or another lane row that reached the task since
-   * (`moved`). The turns that hear the put-off choices themselves move
+   * #346): each until the task moves on its own after the click or the
+   * reply that put it off. A move of its own is a check-back its crewmate
+   * reported, a steer that carried no put-off card's choice or reply (the
+   * first mate's, the captain's on a card not put off, a check-back's time
+   * coming, a turn that ended with its job still running), or another lane
+   * row that reached the task since (`moved`). The turns that hear the put-off choices themselves move
    * nothing, so a crewmate that only answers them leaves the put-offs
    * holding. A put-off that stops holding is still kept: its card comes
    * back at its moment.
@@ -187,7 +189,7 @@ export class PutOffs {
    * card's own choice or a thread reply under one, a standing notice, or a
    * row carrying on an earlier turn or conversation - so a job's end, a
    * batch's or a pull request's news, another's steer - is a move of the
-   * task's own, kept on each of the task's put-offs clicked before now,
+   * task's own, kept on each of the task's put-offs made before now,
    * since a row no steer sent leaves nothing else on the record.
    */
   noteRowsOut(taskId: string, rows: readonly InboxRow[]): void {

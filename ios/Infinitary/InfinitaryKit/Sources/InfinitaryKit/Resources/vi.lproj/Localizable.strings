@@ -826,6 +826,10 @@
 "cardEndedLineCrewmateReason" = "Thủy thủ đã kết thúc thẻ này: %1$@. Không có gì trên thẻ này đang chờ bạn.";
 "cardEndedLineFirstmate" = "Thuyền phó của bạn đã kết thúc thẻ này. Không có gì trên thẻ này đang chờ bạn.";
 "cardEndedLineFirstmateReason" = "Thuyền phó của bạn đã kết thúc thẻ này: %1$@. Không có gì trên thẻ này đang chờ bạn.";
+"cardEndedPutOffCloseLine" = "Đã hoãn theo trả lời của bạn cho đến khi %1$@ đóng. Thẻ sẽ quay lại lúc đó.";
+"cardEndedPutOffEventLine" = "Đã hoãn theo trả lời của bạn cho đến khi có sự kiện từ %1$@. Thẻ sẽ quay lại lúc đó.";
+"cardEndedPutOffTimeLine" = "Đã hoãn theo trả lời của bạn đến %1$@. Thẻ sẽ quay lại lúc đó.";
+"cardEndedPutOffWordLine" = "Đã hoãn theo trả lời của bạn cho đến khi có lời bạn. Thuyền phó đưa thẻ trở lại khi bạn yêu cầu.";
 "cardEndedSettledLine" = "Đã chốt theo trả lời của bạn: %1$@. Không có gì trên thẻ này đang chờ bạn.";
 "cardFileInChange" = "trong thay đổi";
 "cardFileInFolder" = "đã lưu trong thư mục %1$@";
@@ -3296,6 +3300,7 @@
 "pastEndingDuplicate" = "Đã đóng do trùng lặp";
 "pastEndingFirstmateChose" = "Thuyền phó của bạn đã chọn %1$@";
 "pastEndingHostWithdrawal" = "Ứng dụng đã gỡ xuống";
+"pastEndingPutOffByReply" = "Đã hoãn theo trả lời của bạn";
 "pastEndingSettledByReply" = "Đã chốt theo trả lời của bạn";
 "pastEndingTaskRetired" = "Đã gỡ xuống khi tác vụ kết thúc";
 "pastEndingUnknown" = "Đã đóng";

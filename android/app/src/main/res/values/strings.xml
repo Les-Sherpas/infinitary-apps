@@ -1025,6 +1025,10 @@
     <string name="cardEndedLineCrewmateReason">Its crewmate ended this card: %1$s. Nothing on it waits on you.</string>
     <string name="cardEndedLineFirstmate">Your first mate ended this card. Nothing on it waits on you.</string>
     <string name="cardEndedLineFirstmateReason">Your first mate ended this card: %1$s. Nothing on it waits on you.</string>
+    <string name="cardEndedPutOffCloseLine">Put off until %1$s closes by your reply. It comes back then.</string>
+    <string name="cardEndedPutOffEventLine">Put off until an event from %1$s by your reply. It comes back then.</string>
+    <string name="cardEndedPutOffTimeLine">Put off until %1$s by your reply. It comes back then.</string>
+    <string name="cardEndedPutOffWordLine">Put off until your word, by your reply. Your first mate brings it back when you ask.</string>
     <string name="cardEndedSettledLine">Settled by your reply: %1$s. Nothing on it waits on you.</string>
     <string name="cardFileInChange">in the change</string>
     <string name="cardFileInFolder">saved in the folder %1$s</string>
@@ -3819,6 +3823,7 @@
     <string name="pastEndingDuplicate">Closed as a duplicate</string>
     <string name="pastEndingFirstmateChose">Your first mate chose %1$s</string>
     <string name="pastEndingHostWithdrawal">Taken down by the app</string>
+    <string name="pastEndingPutOffByReply">Put off by your reply</string>
     <string name="pastEndingSettledByReply">Settled by your reply</string>
     <string name="pastEndingTaskRetired">Taken down when the task ended</string>
     <string name="pastEndingUnknown">Closed</string>

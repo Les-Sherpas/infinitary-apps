@@ -436,7 +436,9 @@ export type ReplyAlone = {
   signsOff?: boolean;
   /** What the first mate judged the captain's words decided, ending its decision (#454). */
   settles?: string;
-  /** Passed only beside `settles`, so the host refuses the mark on a progress line. */
+  /** When the captain's words asked to see the card again, putting it off until then (INF-13176). */
+  putsOff?: PutOffUntil;
+  /** Passed only beside `settles` or `putsOff`, so the host refuses the mark on a progress line. */
   interim?: boolean;
   /**
    * The call passed answering true. A line marks no card as an answer, so
@@ -466,7 +468,7 @@ export type OnReplyAlone = (
 /** The refusal of a first mate emit_card that marks signs_off beside a body (INF-6317). */
 // i18n-exempt: a refusal served only to the first mate's model
 export const FIRSTMATE_SIGN_OFF_BODY_REFUSAL =
-  "Card refused: signs_off and settles go on a reply alone. Leave body out, keep id, reply and answers_message. Nothing was shown.";
+  "Card refused: signs_off, settles and puts_off go on a reply alone. Leave body out, keep id, reply and answers_message. Nothing was shown.";
 
 /**
  * The refusal of a first mate emit_card that gives no body and is no reply alone. Its title is
@@ -633,12 +635,13 @@ const browserOpenEffectParam = Type.Object({
  * (`CARD_PARAMS.actions`) and `putOffUntil` reads each with a default, so
  * the served schema names only `kind`.
  */
-const untilParam = Type.Unsafe<UntilParam>({
+export const untilParamSchema = {
   type: "object",
   required: ["kind"],
   properties: { kind: { type: "string", enum: ["close", "date", "event", "word"] } },
   additionalProperties: true,
-});
+};
+const untilParam = Type.Unsafe<UntilParam>(untilParamSchema);
 
 function actionParam<Effect extends TSchema>(effect: Effect) {
   // Open to fields it does not declare, so a retired `keeps_open` reaches
@@ -780,6 +783,9 @@ const firstmateCardParams = {
   // Top-level, so a Claude first mate reads it whole (INF-6317 part 1).
   signs_off: Type.Optional(Type.Boolean({ description: CARD_PARAMS.firstmateSignsOff })),
   settles: Type.Optional(Type.String({ description: CARD_PARAMS.firstmateSettles })),
+  puts_off: Type.Optional(
+    Type.Unsafe<UntilParam>({ ...untilParamSchema, description: CARD_PARAMS.firstmatePutsOff }),
+  ),
   // Described here though the shared field is served bare: an unquoted id
   // here never reaches the app's refusal (`CARD_PARAMS.firstmateAnswersMessage`).
   answers_message: Type.Optional(
@@ -817,6 +823,7 @@ type EmitCardParams = Omit<Static<typeof crewmateCardParams>, "actions" | "risk"
   actions?: Static<typeof crewmateBrowserCardParams>["actions"];
   signs_off?: boolean;
   settles?: string;
+  puts_off?: UntilParam;
   /** As the call carried it: the host reads it again (`riskDeclarationOf`). */
   risk?: unknown;
   task_id?: string;
@@ -1321,7 +1328,7 @@ async function emitCard(
   // answer replaced the card's own body. Left out, only the line is written.
   if (
     options.firstmate &&
-    (params.signs_off === true || params.settles !== undefined) &&
+    (params.signs_off === true || params.settles !== undefined || params.puts_off !== undefined) &&
     params.body !== undefined
   ) {
     throw new Error(FIRSTMATE_SIGN_OFF_BODY_REFUSAL);
@@ -1339,7 +1346,10 @@ async function emitCard(
       ...(params.operation_id?.trim() ? { operationId: params.operation_id.trim() } : {}),
       ...(params.signs_off === true ? { signsOff: true } : {}),
       ...(params.settles !== undefined ? { settles: params.settles } : {}),
-      ...(params.settles !== undefined && params.interim === true ? { interim: true } : {}),
+      ...(params.puts_off !== undefined ? { putsOff: putOffUntil(params.puts_off) } : {}),
+      ...((params.settles !== undefined || params.puts_off !== undefined) && params.interim === true
+        ? { interim: true }
+        : {}),
       ...(params.answering === true ? { answering: true as const } : {}),
     });
     return typeof written === "string" ? written : mutationReceipt(written);

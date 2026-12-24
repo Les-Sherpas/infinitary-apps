@@ -135,7 +135,7 @@ The replay keeps its recorded reading and still drops them.
 A card can offer a choice that puts the question off until a moment the app can see come true (INF-3846 piece 3, direction a, "Begun work always has a next move").
 The author declares it as an action with no effect and an `until` field: `close` with a task key (back when that task closes, merged or not), `date` with a time (back at that time), `event` with an integration, its event and filter as an Automation event rule names them (back when that event arrives), or `word` (back when the captain asks for it).
 The card still carries only its author's choices; `until` adds no button of the host's own.
-`emit_card` refuses an `until` beside an effect, a time that is not a time or has passed, a task that is unknown or already closed, an event nothing connected tells, and a task-close event naming no task, so a put-off never waits on a moment that cannot come.
+`emit_card` refuses an `until` beside an effect, a time that is not a time or has passed, a task that is unknown or already closed, the card's own task, whose close lets the put-off go (#1000), an event nothing connected tells, and a task-close event naming no task, so a put-off never waits on a moment that cannot come (`checkPutOffUntil`, which a put-off by the captain's reply passes too).
 A work computer sends it home with the card, as every home it takes work from reads it.
 
 The captain's click closes the card like any choice, and its author hears it as usual: a crewmate as a steer, the first mate as a card-choice wake.
@@ -158,6 +158,9 @@ A put-off whose rule the captain deletes in Automation waits for their word inst
 A word put-off comes back only when the captain asks: the first mate's `update_task` with `raise_put_off` raises the task's put-off cards on their words.
 A put-off whose own task closed is let go with its rule, and nothing is raised.
 Authors set no reminder of their own for a put-off.
+While a card is put off, `emit_card` under its id is refused, so it never comes back before its moment.
+
+The captain's words can put a card off too: when their reply under a card asks to see it later, its author answers naming their message with `puts_off`, and the host keeps the same put-off a click keeps, with no Not until choice on the card (`docs/card-threads.md`, "Put off by your reply").
 
 ## The host's settle facts
 

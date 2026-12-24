@@ -1123,6 +1123,10 @@
     <string name="cardEndedLineCrewmateReason">Člen posádky tuto kartu ukončil: %1$s. Nic na ní na vás nečeká.</string>
     <string name="cardEndedLineFirstmate">Váš první důstojník tuto kartu ukončil. Nic na ní na vás nečeká.</string>
     <string name="cardEndedLineFirstmateReason">Váš první důstojník tuto kartu ukončil: %1$s. Nic na ní na vás nečeká.</string>
+    <string name="cardEndedPutOffCloseLine">Odloženo vaší odpovědí do uzavření úkolu %1$s. Pak se vrátí.</string>
+    <string name="cardEndedPutOffEventLine">Odloženo vaší odpovědí do události ze služby %1$s. Pak se vrátí.</string>
+    <string name="cardEndedPutOffTimeLine">Odloženo vaší odpovědí do %1$s. Pak se vrátí.</string>
+    <string name="cardEndedPutOffWordLine">Odloženo vaší odpovědí, dokud neřeknete. Váš první důstojník ji vrátí, až o to požádáte.</string>
     <string name="cardEndedSettledLine">Vyřešeno vaší odpovědí: %1$s. Nic na této kartě na vás nečeká.</string>
     <string name="cardFileInChange">ve změně</string>
     <string name="cardFileInFolder">uloženo ve složce %1$s</string>
@@ -4079,6 +4083,7 @@
     <string name="pastEndingDuplicate">Zavřeno jako duplicita</string>
     <string name="pastEndingFirstmateChose">Volba vašeho prvního důstojníka: %1$s</string>
     <string name="pastEndingHostWithdrawal">Odebráno aplikací</string>
+    <string name="pastEndingPutOffByReply">Odloženo vaší odpovědí</string>
     <string name="pastEndingSettledByReply">Vyřešeno vaší odpovědí</string>
     <string name="pastEndingTaskRetired">Odebráno po skončení úkolu</string>
     <string name="pastEndingUnknown">Zavřeno</string>

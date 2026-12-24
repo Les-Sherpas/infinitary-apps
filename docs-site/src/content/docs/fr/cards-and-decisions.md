@@ -17,7 +17,7 @@ source:
   "#old-and-new-wording":
     "c05bed1b00287465"
   "#the-reply-field-and-the-thread":
-    "8861058583725f9d"
+    "6e2d904686531417"
   "#pointing-at-part-of-a-card":
     "17ae29046cff3be6"
   "#pointing-at-a-picture":
@@ -27,7 +27,7 @@ source:
   "#maximizing-a-card":
     "85b900b8ab9b6012"
   "#when-a-card-no-longer-fits":
-    "7933ab3dbe226270"
+    "2a9d4b6117d1c840"
   "#finding-words-in-a-card":
     "e60b2c150ee7b36d"
   "#links-in-a-card":
@@ -169,6 +169,10 @@ Quand vos mots dans le fil décident de ce que demande une carte de décision, s
 Les choix de la carte disparaissent, et elle reste devant vous, marquée « Réglée par votre réponse », avec ce qui a été décidé et un seul **Fermer**.
 Vos mots sont gardés comme réponse de la carte, si bien que la même question n’est pas reposée.
 
+Quand vos mots dans le fil demandent à revoir une carte plus tard, par exemple dans deux heures, demain matin ou une fois un autre travail terminé, son auteur peut la reporter jusque-là.
+La carte quitte En attente de vous, et la même carte revient d’elle-même à ce moment avec ses choix.
+Si vous l’aviez vue, elle reste devant vous, marquée « Reportée par votre réponse jusqu’à 16:30 », ou ce qui la fait revenir, avec un seul **Fermer**.
+
 ## Désigner une partie d’une carte {#pointing-at-part-of-a-card}
 
 Pour dire de quelle partie d’une carte parlent vos mots, désignez-la.
@@ -241,6 +245,7 @@ Chaque raison pour laquelle vous voulez qu’une carte parte a une seule voie :
 - **Réglé ailleurs** : indiquez où cela a été réglé et appuyez sur **Refuser**. La carte se ferme et son auteur lit ce travail et repart de là sans le refaire ni le défaire.
 - **Ne s’applique plus** : indiquez pourquoi et appuyez sur **Refuser**. La carte se ferme et son auteur abandonne la question.
 - **Pas encore** : appuyez sur **Mettre de côté**. La carte se masque et son travail attend toujours votre réponse.
+- **Plus tard** : dans le fil, dites quand vous voulez la revoir. Son auteur la reporte, et elle revient d’elle-même à ce moment.
 - **En discuter** : écrivez votre message et appuyez sur **Discuter**. La carte reste ouverte pendant que son auteur répond, la révise ou la retire.
 - **Vu et terminé** : appuyez sur **Fermer** sur une carte terminée, ou **Compris** sur une note. La carte quitte votre écran et l’historique reste inchangé.
 

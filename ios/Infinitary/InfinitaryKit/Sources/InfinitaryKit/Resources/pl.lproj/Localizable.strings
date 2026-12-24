@@ -826,6 +826,10 @@
 "cardEndedLineCrewmateReason" = "Członek załogi zakończył tę kartę: %1$@. Nic w tej sprawie nie czeka na ciebie.";
 "cardEndedLineFirstmate" = "Twój pierwszy oficer zakończył tę kartę. Nic w tej sprawie nie czeka na ciebie.";
 "cardEndedLineFirstmateReason" = "Twój pierwszy oficer zakończył tę kartę: %1$@. Nic w tej sprawie nie czeka na ciebie.";
+"cardEndedPutOffCloseLine" = "Odroczona twoją odpowiedzią do zamknięcia %1$@. Wtedy wróci.";
+"cardEndedPutOffEventLine" = "Odroczona twoją odpowiedzią do zdarzenia ze źródła %1$@. Wtedy wróci.";
+"cardEndedPutOffTimeLine" = "Odroczona twoją odpowiedzią do %1$@. Wtedy wróci.";
+"cardEndedPutOffWordLine" = "Odroczona twoją odpowiedzią, aż dasz znać. Pierwszy oficer przywróci ją, gdy poprosisz.";
 "cardEndedSettledLine" = "Rozstrzygnięte twoją odpowiedzią: %1$@. Nic w tej sprawie nie czeka na ciebie.";
 "cardFileInChange" = "w zmianie";
 "cardFileInFolder" = "zapisany w folderze %1$@";
@@ -3296,6 +3300,7 @@
 "pastEndingDuplicate" = "Zamknięta jako duplikat";
 "pastEndingFirstmateChose" = "Wybór twojego pierwszego oficera: %1$@";
 "pastEndingHostWithdrawal" = "Zdjęta przez aplikację";
+"pastEndingPutOffByReply" = "Odroczona twoją odpowiedzią";
 "pastEndingSettledByReply" = "Rozstrzygnięta twoją odpowiedzią";
 "pastEndingTaskRetired" = "Zdjęta po zakończeniu zadania";
 "pastEndingUnknown" = "Zamknięta";
