@@ -2765,26 +2765,10 @@
           "div horizontal overflow",
           "div horizontal overflow",
           "div horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
           "div text: Only this dev checkout: the first mate's seat alone moves to the endpoint below; crewmates route as usual. A packaged build has no such control.",
           "div vertical overflow",
           "div vertical overflow",
           "input placeholder: qwen3:8b"
-        ]
-      },
-      {
-        "platform": "linux",
-        "on": [
-          "en-XA settings/general"
-        ],
-        "issues": [
-          "data-screen-label horizontal overflow",
-          "data-setting horizontal overflow",
-          "data-settings-column horizontal overflow",
-          "div horizontal overflow"
         ]
       }
     ],
@@ -2963,18 +2947,6 @@
           "span vertical overflow",
           "span vertical overflow"
         ]
-      },
-      {
-        "platform": "linux",
-        "on": [
-          "en-XA settings/runbooks"
-        ],
-        "issues": [
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow"
-        ]
       }
     ],
     "settings/secrets": [
@@ -3004,18 +2976,6 @@
           "en-XA settings/subscriptions"
         ],
         "issues": [
-          "data-intelligence-block horizontal overflow",
-          "data-intelligence-board horizontal overflow",
-          "data-screen-label horizontal overflow",
-          "data-setting horizontal overflow",
-          "data-settings-column horizontal overflow",
-          "data-settings-section horizontal overflow",
-          "data-subscriptions horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
           "fm-connect-chip-note text: API key",
           "fm-connect-chip-note text: install Claude Code first",
           "fm-custom-mono text: https://llm.example.test/v1",
