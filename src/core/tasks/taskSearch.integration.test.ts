@@ -51,14 +51,14 @@ afterAll(async () => {
   await Promise.all(readers.map((reader) => reader.dispose()));
 });
 
-function world() {
+function world(start = Date.now()) {
   const dir = scratchDir("infinitary-task-search-");
   const path = join(dir, "firstmate.db");
   const db = openDatabase(dir);
   // CardStore stamps a choice with the real clock and a closing offer is the
   // one chosen at or after it (closingAction), so this clock starts at the
-  // real time and runs ahead of it.
-  let at = Date.now();
+  // real time and runs ahead of it, unless a test reads a window that ends now.
+  let at = start;
   const now = () => (at += 1_000);
   const tasks = new TaskService({ db, strict: true, now });
   const cardStore = new CardStore(db);
@@ -292,9 +292,9 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
           "GPT-6 Sol",
         );
       const id = offer("<p>Nightly copies go to the marmalade shelf.</p>");
-      const chosenFrom = w.cards.snapshot().find((card) => card.id === id) as Card;
+      const chosenFrom = w.cardStore.get(id) as Card;
       offer("<p>Nightly copies go to the cellar.</p>");
-      w.cards.resolve(chosenFrom, "host:nas", "On the storage box");
+      w.cards.resolve(chosenFrom, "host:nas", "host:nas");
 
       const rows = rowsOf((await w.tool.run({ text: "marmalade" })).text);
       expect(rows.map((row) => row.key)).toEqual([w.tasks.get(task.id)?.key]);
@@ -308,7 +308,7 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
     // A text search inside a review window carries the window to the ranked
     // word tier, whose failure only falls back to title and goal finds, so a
     // dropped bound would list work from outside the window.
-    const w = world();
+    const w = world(Date.parse("2026-12-01T16:00:00.000Z"));
     try {
       const reported = (id: string, title: string) => {
         seedTask(w.tasks, { id, title, status: "running" });
@@ -577,32 +577,52 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
     // step after it began the log again (docs/devices.md, "One numbered stream").
     const w = world();
     const from = { path: "firstmate.db", connection: () => w.db };
-    const logs = new StandbyLogs({ abs: () => w.path, readSoon: () => {}, log: () => {} });
+    let soon = () => {};
+    const logs = new StandbyLogs({ abs: () => w.path, readSoon: () => soon(), log: () => {} });
     try {
-      expect(logs.read(from, null)).toBe(true);
-      let copy = w.db.serialize();
-      for (let at = 0; logOf(w.db).frames < LOG_FOLD_FRAMES; at++) {
-        seedTask(w.tasks, { id: `kept-${at}`, title: `Archive step ${at}`, status: "running" });
-        w.tasks.turns.recordReport(`kept-${at}`, {
-          text: `Step ${at} wrote the archive as quokka files`,
+      let reports = 0;
+      const report = () => {
+        const id = `kept-${reports++}`;
+        seedTask(w.tasks, { id, title: `Archive ${id}`, status: "running" });
+        w.tasks.turns.recordReport(id, {
+          text: "Wrote the archive as quokka files",
           summary: "Step done",
         });
-      }
-      const written = logOf(w.db).frames;
-      let steps = 1;
-      while (await w.reader.indexStep()) steps++;
-      expect(steps).toBeGreaterThan(1);
-      expect(logOf(w.db)).toMatchObject({ folded: 0 });
-      expect(logOf(w.db).frames).toBeGreaterThan(written);
-
-      const whole = logs.read(from, ({ pageSize, dbPages, pages }) => {
-        const next = Buffer.alloc(dbPages * pageSize);
-        copy.copy(next);
-        for (const [page, data] of pages) data.copy(next, (page - 1) * pageSize);
-        copy = next;
-        return true;
+      };
+      // The stream folds the log it finds at its start, off this thread. Once
+      // that fold ended and the next read moved past it, nothing here folds.
+      w.db.pragma("wal_checkpoint(TRUNCATE)");
+      report();
+      const startFolded = new Promise<void>((resolve) => {
+        soon = resolve;
       });
-      expect(whole).toBe(true);
+      expect(logs.read(from, null)).toBe(true);
+      let copy = w.db.serialize();
+      const read = () =>
+        logs.read(from, ({ pageSize, dbPages, pages }) => {
+          const next = Buffer.alloc(dbPages * pageSize);
+          copy.copy(next);
+          for (const [page, data] of pages) data.copy(next, (page - 1) * pageSize);
+          copy = next;
+          return true;
+        });
+      await startFolded;
+      expect(read()).toBe(true);
+      report();
+      expect(read()).toBe(true);
+
+      while (logOf(w.db).frames < LOG_FOLD_FRAMES) report();
+      // Each round of steps commits to a log past SQLite's own threshold, and
+      // the report after it is the write that would begin a folded log again.
+      for (let round = 0; round < 2; round++) {
+        const written = logOf(w.db).frames;
+        while (await w.reader.indexStep()) {}
+        expect(logOf(w.db)).toMatchObject({ folded: 0 });
+        expect(logOf(w.db).frames).toBeGreaterThan(written);
+        report();
+      }
+
+      expect(read()).toBe(true);
       expect(copy.equals(w.db.serialize())).toBe(true);
     } finally {
       logs.giveBack();
