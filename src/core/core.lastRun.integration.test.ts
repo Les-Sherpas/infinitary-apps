@@ -30,6 +30,8 @@ vi.mock("./utilityQos", async (importOriginal) =>
  */
 describe("a start after a run that ended without its quit", () => {
   const HOUR = 60 * 60_000;
+  /** The tasks this start ends a hold of, so their crewmates open on their own. */
+  const holding = ["update-task", "timed-task"];
   let userDataDir: string;
   let quotaDir: string;
   let core: Core;
@@ -133,6 +135,10 @@ describe("a start after a run that ended without its quit", () => {
   }, 120_000);
 
   afterAll(async () => {
+    // A stop does not wait for a conversation still opening, which would make its folders again
+    // after they are removed here. A task whose hold ended keeps no gate until its crewmate's
+    // first turn is refused, as nothing is signed in, and that waits on the captain.
+    if (core) await waitFor(() => holding.every((id) => core.services.tasks.get(id)?.gate), 10_000);
     await core?.dispose();
     await core?.services.workspace.poolSettled();
     await core?.services.workspace.deletionsSettled();
@@ -169,9 +175,7 @@ describe("a start after a run that ended without its quit", () => {
   // INF-5578 finding 4: a hold that waited for this app's update ends once it is installed.
   it("ends a hold this version's install answers, and one whose time passed while the app was closed", async () => {
     const held = () =>
-      ["update-task", "timed-task"].filter(
-        (id) => core.services.tasks.get(id)?.gate?.kind === "at-time",
-      );
+      holding.filter((id) => core.services.tasks.get(id)?.gate?.kind === "at-time");
     await vi.waitFor(() => expect(held()).toEqual([]), 10_000);
   }, 20_000);
 
