@@ -52,6 +52,7 @@ The crewmate drafts and asks on its card as from any other start, so nothing is 
 `infinitary-feedback-axi` (`src/core/axi/feedbackCommands.ts`, `src/core/feedback/`) goes to every task on this computer.
 
 - `diagnostics [--task <key>]` prints the facts a report carries.
+  They never include a crash file, which can hold fragments of private memory (`docs/crash-file.md`).
 - `similar <words>` searches the project's issues, open and closed, through the sign-in or GitHub's public search.
 - `draft --kind bug|idea --title <title> --body-file <file> [--comment-on <number>] [--task <key>]` runs the guard, adds the diagnostics block and the hidden mark `<!-- infinitary-feedback v1 kind=… version=… -->`, and keeps the draft.
 
