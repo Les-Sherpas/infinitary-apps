@@ -7,7 +7,7 @@ source:
   "#1-install-infinitary":
     "a8986359157edc55"
   "#2-start-it":
-    "06c78753821318b5"
+    "d6ffbe816713fc8e"
   "#3-let-your-other-computer-in":
     "c72bf6daf023e320"
   "#4-make-a-link":
@@ -19,7 +19,7 @@ source:
   "#if-your-other-computer-already-has-a-first-mate":
     "41015fc5fef7876c"
   "#update-it":
-    "be02f4a860e023fb"
+    "41575f59aa644820"
   "#stop-it":
     "410b23e22dddaa67"
   "#when-something-goes-wrong":
@@ -91,7 +91,9 @@ Para que siga ejecutándose después de cerrar sesión, y para que se inicie cad
 sudo loginctl enable-linger <your account>
 ```
 
-Ejecuta esa línea si aparece.
+Al conectarte, también encontrarás este comando en **Configuración → Dispositivos** si el equipo aún necesita permiso para arrancar antes de que inicies sesión.
+Elige **Ejecutar por SSH** para ejecutarlo desde tu ventana con tu propia clave SSH.
+
 Para comprobar que Infinitary se está ejecutando, usa `infinitary status`.
 
 Si Infinitary dice que necesita Xvfb, instala Xvfb con el software de tu sistema y luego vuelve a ejecutar el comando.
@@ -160,7 +162,9 @@ Vuelves a iniciar sesión ahí en tus suscripciones, y los [Secretos](/es/secret
 Instala el paquete nuevo de la misma forma que en el paso 1.
 Infinitary ahí nota la versión nueva, se detiene y vuelve a iniciarse con ella por sí solo.
 
-Para actualizar un paquete de Ubuntu o Fedora desde tu otra computadora sin contraseña, ejecuta esto una vez ahí:
+Para permitir que un paquete de Ubuntu o Fedora se actualice sin contraseña, elige **Ejecutar por SSH** junto al comando en la fila de actualización del equipo de tu primer oficial.
+Revisa la cuenta, la dirección y el comando, introduce la contraseña de administrador y elige **Ejecutar comando**.
+También puedes ejecutar esto una vez en ese equipo:
 
 ```sh
 sudo /opt/infinitary/resources/updater/infinitary-allow-updates on

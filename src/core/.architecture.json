@@ -352,6 +352,12 @@
       "path": "src/core/usageReport",
       "about": "Infinitary's own usage report, one format per destination, and the errors and heartbeat an administrator's managed setup gets",
       "group": "The app's upkeep"
+    },
+    {
+      "name": "terminalStep",
+      "path": "src/core/terminalStep",
+      "about": "Checks the exact command and target, opens a terminal or runs over SSH and records the outcome",
+      "group": "Other computers"
     }
   ],
   "outside": [
@@ -2981,6 +2987,61 @@
       "from": "reset",
       "to": "cardLinks",
       "why": "ends every open link before a reset"
+    },
+    {
+      "from": "terminalStep",
+      "to": "devices",
+      "why": "checks controlling computers and uses their SSH with the paired server key"
+    },
+    {
+      "from": "terminalStep",
+      "to": "connection",
+      "why": "checks which computers support terminal steps"
+    },
+    {
+      "from": "terminalStep",
+      "to": "storage",
+      "why": "restricts the local terminal wrapper to its owner"
+    },
+    {
+      "from": "terminalStep",
+      "to": "shared",
+      "why": "reads step, command and result shapes"
+    },
+    {
+      "from": "terminalStep",
+      "to": "placed",
+      "why": "checks the current Mac file service incident and records its restart"
+    },
+    {
+      "from": "terminalStep",
+      "to": "update",
+      "why": "checks whether the Linux package needs permission"
+    },
+    {
+      "from": "terminalStep",
+      "to": "tasks",
+      "why": "reads the current step and reports the run and its completion"
+    },
+    {
+      "from": "terminalStep",
+      "to": "the system",
+      "why": "opens a local terminal and checks Linux boot permission"
+    },
+    {
+      "from": "main",
+      "to": "terminalStep",
+      "why": "runs a reviewed command from a controlling window"
+    },
+    {
+      "from": "tasks",
+      "to": "terminalStep",
+      "why": "checks which computers may run a step"
+    },
+    {
+      "from": "helper",
+      "to": "terminalStep",
+      "why": "opens a named terminal step on a work computer"
     }
   ],
   "machines": [
@@ -2990,6 +3051,7 @@
       "states": [
         "offered",
         "administrator prompt",
+        "running over SSH",
         "checking",
         "unconfirmed",
         "recovered",
@@ -3055,6 +3117,30 @@
           "to": "answered automatically",
           "why": "the Mac's opt-in root job restarted the copy first, and its own note replaces the card",
           "by": "the system"
+        },
+        {
+          "from": "offered",
+          "to": "running over SSH",
+          "why": "a controlling window confirms the one-time command for the current process on the first mate’s Mac",
+          "by": "terminalStep"
+        },
+        {
+          "from": "running over SSH",
+          "to": "checking",
+          "why": "the command requested a restart and the Mac must report a replacement",
+          "by": "placed"
+        },
+        {
+          "from": "running over SSH",
+          "to": "unconfirmed",
+          "why": "the process changed, the command failed or the Mac received no result",
+          "by": "placed"
+        },
+        {
+          "from": "unconfirmed",
+          "to": "running over SSH",
+          "why": "after a definite failure, a fresh reading still allows the one-time restart",
+          "by": "terminalStep"
         }
       ]
     },

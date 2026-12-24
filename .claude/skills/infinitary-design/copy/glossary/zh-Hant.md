@@ -19,6 +19,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | address (a server's) | 位址 | Taiwan's word for a network address, as in 伺服器位址. |
 | address (of a computer) | 位址 | A computer's SSH address; a browser page's address is 網址. |
 | administrative template (Windows) | 系統管理範本 | Microsoft's own Taiwan name, as Group Policy's「系統管理範本」node shows it. |
+| administrator password | 管理員密碼 | The account password for sudo, not a password to sign in over SSH. |
 | agent plugins | 代理程式外掛 | Only the plugins turned on in the person's coding agent; a panel stays 面板, never 外掛. |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | AI 代理程式 | The same 代理程式 as agent plugins. |
 | Allow for this task (secrets approval button) | 在此任務中允許 | Lets any program in one task use the secret until the task closes. |
@@ -229,6 +230,8 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | revision (of a record) | 修訂 | 修訂 {revision}. |
 | rigor levels (Quick, Default, Careful) | 快速、預設、謹慎 | The dimension itself is 謹慎度, as in 謹慎度：快速. |
 | rule set (the host's own) | 規則集 | |
+| Run command | 執行指令 | The final press in an administrator step names what will run. |
+| Run over SSH | 透過 SSH 執行 | Names the connection in the button that opens the review, unlike Run in Terminal. |
 | Runbooks | 作業手冊 | Plain word for the guidance folder. |
 | runner (a CI's machine that runs checks) | 執行器 | GitHub's Traditional Chinese docs. |
 | save point (never said) | 提交 | Never 存檔點. |

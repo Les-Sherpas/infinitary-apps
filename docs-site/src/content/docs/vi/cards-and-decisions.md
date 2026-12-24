@@ -41,7 +41,7 @@ source:
   "#critique-a-plan":
     "077a735317ee534d"
   "#things-only-you-can-do":
-    "ad10259ea803e191"
+    "257cc73a6f13b1cc"
   "#past-cards":
     "db44c21a731ab8a2"
 title: Thẻ và quyết định
@@ -366,7 +366,12 @@ Một bước cần quyền quản trị, chẳng hạn dựng lại hệ thốn
 Trong cửa sổ Infinitary trên một máy tính mà bước đó nêu, **Chạy trong Terminal** mở lệnh trong terminal của chính bạn ở đó.
 Terminal hiện lại lệnh và chỉ chạy khi bạn nhấn Return; đóng cửa sổ thì không có gì chạy.
 Kết quả quay về luồng của thẻ cùng phần cuối đầu ra, và một bước hoàn tất khi lệnh thành công sẽ tự hoàn tất.
-Trong cửa sổ trên máy tính khác, hoặc trên điện thoại, thẻ cho biết nơi nhấn **Chạy trong Terminal**.
+Nếu bước này chỉ định máy Mac hoặc máy tính Linux của thuyền phó, bạn cũng có thể chọn **Chạy qua SSH** trong cửa sổ trên máy tính khác.
+Kiểm tra máy tính, tài khoản và lệnh, nhập mật khẩu quản trị viên nếu cần rồi chọn **Chạy lệnh**.
+Chỉ sudo nhận mật khẩu này, lệnh và thuyền phó đều không nhận được.
+Thẻ chỉ biết lệnh có thành công hay không chứ không nhận nội dung đầu ra.
+Bạn cần khóa SSH để đăng nhập từ máy tính này và tính năng Đăng nhập từ xa trên máy Mac hoặc máy chủ SSH trên Linux.
+Nếu máy đích chạy Windows, bạn đang dùng điện thoại hoặc không có SSH, hãy chọn **Sao chép** và tự chạy lệnh.
 Nếu bạn đã tự chạy lệnh, hãy chọn **Tôi đã tự chạy** trên thẻ, ở bất kỳ cửa sổ nào hoặc trên điện thoại, và bước đó hoàn tất theo lời bạn.
 Khi một thủy thủ cần một bước như vậy trước khi có gì được phê duyệt, chẳng hạn một báo cáo ổ đĩa mà chỉ quản trị viên mới chạy được, thẻ riêng của bước đó hiện ra ngay, và thẻ của thủy thủ cho biết thẻ đó đang hiển thị.
 

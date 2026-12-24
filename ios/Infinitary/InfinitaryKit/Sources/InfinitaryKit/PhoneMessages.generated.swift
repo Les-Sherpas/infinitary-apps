@@ -1086,6 +1086,9 @@ public enum PhoneMessages {
     public static func `cardRequiredActionCrewBrowser`() -> String { PhoneWords.format("cardRequiredActionCrewBrowser", []) }
     public static func `cardRequiredActionMergedApart`(`project`: String, `rest`: String, `task`: String) -> String { PhoneWords.format("cardRequiredActionMergedApart", [`project`, `rest`, `task`]) }
     public static func `cardRequiredActionNothingMerged`(`task`: String) -> String { PhoneWords.format("cardRequiredActionNothingMerged", [`task`]) }
+    public static func `cardRequiredActionSshOpen`(`computer`: String) -> String { PhoneWords.format("cardRequiredActionSshOpen", [`computer`]) }
+    public static func `cardRequiredActionSshRan`(`computer`: String, `exit`: String) -> String { PhoneWords.format("cardRequiredActionSshRan", [`computer`, `exit`]) }
+    public static func `cardRequiredActionSshResult`() -> String { PhoneWords.format("cardRequiredActionSshResult", []) }
     public static func `cardRequiredActionTagFound`(`tag`: String) -> String { PhoneWords.format("cardRequiredActionTagFound", [`tag`]) }
     public static func `cardRequiredActionTerminalClosed`() -> String { PhoneWords.format("cardRequiredActionTerminalClosed", []) }
     public static func `cardRequiredActionTerminalCompletes`() -> String { PhoneWords.format("cardRequiredActionTerminalCompletes", []) }
@@ -1765,6 +1768,19 @@ public enum PhoneMessages {
     public static func `devicesAddressFormSetUp`() -> String { PhoneWords.format("devicesAddressFormSetUp", []) }
     public static func `devicesAddressFormTitle`() -> String { PhoneWords.format("devicesAddressFormTitle", []) }
     public static func `devicesAddressFormTitleNamed`(`device`: String) -> String { PhoneWords.format("devicesAddressFormTitleNamed", [`device`]) }
+    public static func `devicesAdminBusy`() -> String { PhoneWords.format("devicesAdminBusy", []) }
+    public static func `devicesAdminChanged`() -> String { PhoneWords.format("devicesAdminChanged", []) }
+    public static func `devicesAdminConnect`() -> String { PhoneWords.format("devicesAdminConnect", []) }
+    public static func `devicesAdminDone`() -> String { PhoneWords.format("devicesAdminDone", []) }
+    public static func `devicesAdminFailed`() -> String { PhoneWords.format("devicesAdminFailed", []) }
+    public static func `devicesAdminPassword`() -> String { PhoneWords.format("devicesAdminPassword", []) }
+    public static func `devicesAdminPrivacy`() -> String { PhoneWords.format("devicesAdminPrivacy", []) }
+    public static func `devicesAdminRejected`() -> String { PhoneWords.format("devicesAdminRejected", []) }
+    public static func `devicesAdminReview`() -> String { PhoneWords.format("devicesAdminReview", []) }
+    public static func `devicesAdminRun`() -> String { PhoneWords.format("devicesAdminRun", []) }
+    public static func `devicesAdminTarget`(`computer`: String) -> String { PhoneWords.format("devicesAdminTarget", [`computer`]) }
+    public static func `devicesAdminUnknown`() -> String { PhoneWords.format("devicesAdminUnknown", []) }
+    public static func `devicesAdminWindows`() -> String { PhoneWords.format("devicesAdminWindows", []) }
     public static func `devicesAppCannot`(`version`: String) -> String { PhoneWords.format("devicesAppCannot", [`version`]) }
     public static func `devicesAppCardFailed`() -> String { PhoneWords.format("devicesAppCardFailed", []) }
     public static func `devicesAppCardGotIt`() -> String { PhoneWords.format("devicesAppCardGotIt", []) }
@@ -9928,6 +9944,9 @@ extension PhoneWords {
         "cardRequiredActionCrewBrowser": [],
         "cardRequiredActionMergedApart": ["project", "rest", "task"],
         "cardRequiredActionNothingMerged": ["task"],
+        "cardRequiredActionSshOpen": ["computer"],
+        "cardRequiredActionSshRan": ["computer", "exit"],
+        "cardRequiredActionSshResult": [],
         "cardRequiredActionTagFound": ["tag"],
         "cardRequiredActionTerminalClosed": [],
         "cardRequiredActionTerminalCompletes": [],
@@ -10607,6 +10626,19 @@ extension PhoneWords {
         "devicesAddressFormSetUp": [],
         "devicesAddressFormTitle": [],
         "devicesAddressFormTitleNamed": ["device"],
+        "devicesAdminBusy": [],
+        "devicesAdminChanged": [],
+        "devicesAdminConnect": [],
+        "devicesAdminDone": [],
+        "devicesAdminFailed": [],
+        "devicesAdminPassword": [],
+        "devicesAdminPrivacy": [],
+        "devicesAdminRejected": [],
+        "devicesAdminReview": [],
+        "devicesAdminRun": [],
+        "devicesAdminTarget": ["computer"],
+        "devicesAdminUnknown": [],
+        "devicesAdminWindows": [],
         "devicesAppCannot": ["version"],
         "devicesAppCardFailed": [],
         "devicesAppCardGotIt": [],

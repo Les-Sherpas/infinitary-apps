@@ -19,6 +19,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | account | cuenta | |
 | add | agregar | Chosen over "añadir" for consistency with "computadora". |
 | administrative template (Windows) | plantilla administrativa | Windows' own Spanish word; the Group Policy editor's folder is «Plantillas administrativas». |
+| administrator password | Contraseña de administrador | The account password for sudo, not a password to sign in over SSH. |
 | agent plugins | plugins de agente | Only the plugins turned on in the person's coding agent; a panel stays "panel". |
 | AI-powered agent (what Google's Gmail and Calendar servers serve) | agente con IA | "agentes de IA" for AI agents in general. |
 | Allow for this task (secrets approval button) | Permitir para esta tarea | Lets any program in one task use the secret until the task closes. |
@@ -220,6 +221,8 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | rigor levels: Quick, Default, Careful | Rápido, Predeterminado, Cuidadoso | Masculine, agreeing with "cuidado": "Cuidado: Rápido". |
 | rule set (the host's own) | conjunto de reglas | GitHub's Spanish docs. |
 | run (an automation's) | ejecución, ejecutarse | "Próxima ejecución", "Se ejecuta"; the verb is "ejecutar" everywhere. |
+| Run command | Ejecutar comando | The final press in an administrator step names what will run. |
+| Run over SSH | Ejecutar por SSH | Names the connection in the button that opens the review, unlike Run in Terminal. |
 | Runbooks | Manuales | A Settings tab and the folder of guidance it opens. |
 | runner (a CI's machine that runs checks) | ejecutor | GitHub's Spanish docs say "ejecutor". |
 | Save secret / Don't save (an ask for a secret) | Guardar secreto / No guardar | The ask card's buttons; never the word for keep. |

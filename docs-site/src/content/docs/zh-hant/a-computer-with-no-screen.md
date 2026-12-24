@@ -7,7 +7,7 @@ source:
   "#1-install-infinitary":
     "a8986359157edc55"
   "#2-start-it":
-    "06c78753821318b5"
+    "d6ffbe816713fc8e"
   "#3-let-your-other-computer-in":
     "c72bf6daf023e320"
   "#4-make-a-link":
@@ -19,7 +19,7 @@ source:
   "#if-your-other-computer-already-has-a-first-mate":
     "41015fc5fef7876c"
   "#update-it":
-    "be02f4a860e023fb"
+    "41575f59aa644820"
   "#stop-it":
     "410b23e22dddaa67"
   "#when-something-goes-wrong":
@@ -91,7 +91,9 @@ Infinitary 會立刻啟動，沒有視窗，而且每次那個帳號登入時都
 sudo loginctl enable-linger <your account>
 ```
 
-如果出現了那一行，就執行它。
+連接後，如果電腦仍需取得在登入前啟動的權限，你也能在 **設定 → 裝置** 中找到這個指令。
+選擇 **透過 SSH 執行**，即可在視窗中使用自己的 SSH 金鑰執行指令。
+
 想確認 Infinitary 正在執行，請使用 `infinitary status`。
 
 如果 Infinitary 說它需要 Xvfb，請用系統的軟體安裝 Xvfb，然後再執行一次指令。
@@ -160,7 +162,9 @@ infinitary link
 用和第 1 步相同的方式安裝新的套件。
 那裡的 Infinitary 會注意到新版本，自己停止，再用新版本重新啟動。
 
-要從你的另一台電腦免密碼更新 Ubuntu 或 Fedora 套件，請在那台電腦上執行一次以下指令：
+若要允許 Ubuntu 或 Fedora 套件免密碼更新，請在大副所在電腦的更新列中選擇指令旁的 **透過 SSH 執行**。
+檢查帳號、位址和指令，然後輸入管理員密碼並選擇 **執行指令**。
+你也可以在那部電腦上執行一次以下指令：
 
 ```sh
 sudo /opt/infinitary/resources/updater/infinitary-allow-updates on

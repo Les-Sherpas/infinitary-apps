@@ -114,6 +114,7 @@ import type { LeftoverPrograms } from "./tasks/leftoverPrograms";
 import type { TaskProtocol } from "./tasks/taskProtocol";
 import type { TaskService } from "./tasks/taskService";
 import type { TaskTimeline } from "./tasks/taskTimeline";
+import type { HomeAdminSteps } from "./terminalStep/homeAdminSteps";
 import type { UpdateChecker } from "./update/updateChecker";
 import type { ProjectChanges } from "./workspace/projectChanges";
 import type { ProjectContributions } from "./workspace/projectContributions";
@@ -518,4 +519,5 @@ export type CoreServices = {
   /** Knowledge (docs/knowledge.md); present in every home, absent only in a helper or test. */
   knowledge?: KnowledgeService;
   updateChecker: UpdateChecker;
+  adminSteps: HomeAdminSteps;
 };

@@ -137,6 +137,7 @@ import { startHomeWorkPresentation } from "./tasks/homeWorkPresentation";
 import { keptJobId, keptRunningAt } from "./tasks/keptRunning";
 import { leftoverProgramsAt } from "./tasks/leftoverPrograms";
 import { TaskService } from "./tasks/taskService";
+import { HomeAdminSteps } from "./terminalStep/homeAdminSteps";
 import { startTerminalSteps } from "./terminalStep/startTerminalSteps";
 import { DEV_STARTER_SETTING, readStarterSession } from "./update/devStarter";
 import { startHomeUpdateChecker } from "./update/homeUpdateChecker";
@@ -1382,8 +1383,11 @@ export async function createServices(
   });
   supervisor.cards.setAnsweredListener((card, said) => void cardLinks.answered(card.id, said));
   const terminalStepsUse = { homeName, tasks, supervisor, devices, workDevices, standIns };
-  startTerminalSteps({ ...terminalStepsUse, tell: (wake) => firstmate.notifyOp(wake, "agent") });
-  const observeFseventsd = startHomeFseventsd({
+  const terminalSteps = startTerminalSteps({
+    ...terminalStepsUse,
+    tell: (wake) => firstmate.notifyOp(wake, "agent"),
+  });
+  const { observe: observeFseventsd, fileEvents } = startHomeFseventsd({
     homeName,
     app: host.app,
     watched: fseventsdWatched,
@@ -1781,5 +1785,14 @@ export async function createServices(
     activity,
     knowledge,
     updateChecker,
+    adminSteps: new HomeAdminSteps({
+      host,
+      standIns,
+      terminalSteps,
+      fileEvents,
+      updateChecker,
+      devices: () => devices.list(),
+      showing: (id) => supervisor.cards.get(id)?.status === "ready",
+    }),
   };
 }

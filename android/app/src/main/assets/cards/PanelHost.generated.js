@@ -43049,6 +43049,114 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${task} closed without merging, so no tag will hold its work.`;
   }
+  function cardRequiredActionSshOpen(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تُنفَّذ هذه الخطوة بالفعل عبر SSH على ${computer}.`;
+      case "cs":
+        return `Tento krok už běží přes SSH na počítači ${computer}.`;
+      case "de":
+        return `Dieser Schritt läuft bereits über SSH auf ${computer}.`;
+      case "es":
+        return `Este paso ya se está ejecutando por SSH en ${computer}.`;
+      case "fr":
+        return `Cette étape est déjà en cours via SSH sur ${computer}.`;
+      case "ja":
+        return `この手順はすでに ${computer} で SSH 経由で実行中です。`;
+      case "ko":
+        return `이 단계는 이미 ${computer}에서 SSH로 실행 중입니다.`;
+      case "pl":
+        return `Ten krok jest już wykonywany przez SSH na komputerze ${computer}.`;
+      case "pt-BR":
+        return `Esta etapa já está em execução via SSH em ${computer}.`;
+      case "ru":
+        return `Этот шаг уже выполняется по SSH на компьютере ${computer}.`;
+      case "vi":
+        return `Bước này đang chạy qua SSH trên ${computer}.`;
+      case "zh-Hans":
+        return `此步骤正在 ${computer} 上通过 SSH 运行。`;
+      case "zh-Hant":
+        return `此步驟正在 ${computer} 上透過 SSH 執行。`;
+      case "en-XA":
+        return `[Ţĥîš šţéþ îš áļŕéáðý ŕûññîñĝ öṽéŕ ŠŠĤ öñ ${computer}. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This step is already running over SSH on ‬${computer}‮.‬`;
+    }
+    return `This step is already running over SSH on ${computer}.`;
+  }
+  function cardRequiredActionSshRan(input2) {
+    const computer = input2.computer;
+    const exit = input2.exit;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نُفِّذ الأمر عبر SSH على ${computer} وانتهى بالحالة ${exit}.`;
+      case "cs":
+        return `Příkaz proběhl přes SSH na počítači ${computer} a skončil s kódem ${exit}.`;
+      case "de":
+        return `Der Befehl lief über SSH auf ${computer} und endete mit Status ${exit}.`;
+      case "es":
+        return `El comando se ejecutó por SSH en ${computer} y terminó con el código ${exit}.`;
+      case "fr":
+        return `La commande a été exécutée via SSH sur ${computer} et s’est terminée avec le code ${exit}.`;
+      case "ja":
+        return `${computer} で SSH 経由で実行し、終了ステータス ${exit} で終了しました。`;
+      case "ko":
+        return `${computer}에서 SSH로 실행한 명령이 종료 상태 ${exit}로 끝났습니다.`;
+      case "pl":
+        return `Polecenie wykonane przez SSH na komputerze ${computer} zakończyło się kodem ${exit}.`;
+      case "pt-BR":
+        return `O comando foi executado via SSH em ${computer} e terminou com o código ${exit}.`;
+      case "ru":
+        return `Команда выполнена по SSH на компьютере ${computer} и завершилась с кодом ${exit}.`;
+      case "vi":
+        return `Lệnh đã chạy qua SSH trên ${computer} và kết thúc với mã ${exit}.`;
+      case "zh-Hans":
+        return `命令已在 ${computer} 上通过 SSH 运行，退出状态为 ${exit}。`;
+      case "zh-Hant":
+        return `指令已在 ${computer} 上透過 SSH 執行，結束狀態為 ${exit}。`;
+      case "en-XA":
+        return `[Îţ ŕáñ öṽéŕ ŠŠĤ öñ ${computer} áñð éẋîţéð ŵîţĥ šţáţûš ${exit}. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It ran over SSH on ‬${computer}‮ and exited with status ‬${exit}‮.‬`;
+    }
+    return `It ran over SSH on ${computer} and exited with status ${exit}.`;
+  }
+  function cardRequiredActionSshResult() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نُفِّذ عبر SSH`;
+      case "cs":
+        return `Spuštěno přes SSH`;
+      case "de":
+        return `Über SSH ausgeführt`;
+      case "es":
+        return `Ejecutado por SSH`;
+      case "fr":
+        return `Exécution via SSH`;
+      case "ja":
+        return `SSH 経由で実行済み`;
+      case "ko":
+        return `SSH로 실행함`;
+      case "pl":
+        return `Wykonano przez SSH`;
+      case "pt-BR":
+        return `Executado via SSH`;
+      case "ru":
+        return `Выполнено по SSH`;
+      case "vi":
+        return `Đã chạy qua SSH`;
+      case "zh-Hans":
+        return `已通过 SSH 运行`;
+      case "zh-Hant":
+        return `已透過 SSH 執行`;
+      case "en-XA":
+        return `[Ŕáñ öṽéŕ ŠŠĤ ~~~~]`;
+      case "ar-XB":
+        return `‮Ran over SSH‬`;
+    }
+    return `Ran over SSH`;
+  }
   function cardRequiredActionTagFound(input2) {
     const tag = input2.tag;
     switch (currentLanguage()) {
@@ -68975,6 +69083,462 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Add your ‬${device}‮ by its address‬`;
     }
     return `Add your ${device} by its address`;
+  }
+  function devicesAdminBusy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `جارٍ التشغيل عبر SSH…`;
+      case "cs":
+        return `Příkaz běží přes SSH…`;
+      case "de":
+        return `Ausführung über SSH…`;
+      case "es":
+        return `Ejecutando por SSH…`;
+      case "fr":
+        return `Exécution via SSH…`;
+      case "ja":
+        return `SSH で実行中…`;
+      case "ko":
+        return `SSH로 실행 중…`;
+      case "pl":
+        return `Uruchamianie przez SSH…`;
+      case "pt-BR":
+        return `Executando via SSH…`;
+      case "ru":
+        return `Выполнение по SSH…`;
+      case "vi":
+        return `Đang chạy qua SSH…`;
+      case "zh-Hans":
+        return `正在通过 SSH 运行…`;
+      case "zh-Hant":
+        return `正在透過 SSH 執行…`;
+      case "en-XA":
+        return `[Ŕûññîñĝ öṽéŕ ŠŠĤ… ~~~~~~]`;
+      case "ar-XB":
+        return `‮Running over SSH…‬`;
+    }
+    return `Running over SSH…`;
+  }
+  function devicesAdminChanged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّرت الخطوة أو الحاسوب أو المجلد. راجع الأمر من جديد.`;
+      case "cs":
+        return `Změnil se krok, počítač nebo složka. Znovu zkontrolujte příkaz.`;
+      case "de":
+        return `Der Schritt, der Computer oder der Ordner hat sich geändert. Prüfe den Befehl erneut.`;
+      case "es":
+        return `Ha cambiado el paso, el ordenador o la carpeta. Vuelve a comprobar el comando.`;
+      case "fr":
+        return `L’étape, l’ordinateur ou le dossier a changé. Vérifiez à nouveau la commande.`;
+      case "ja":
+        return `手順、コンピュータ、またはフォルダが変わりました。コマンドを再確認してください。`;
+      case "ko":
+        return `단계, 컴퓨터 또는 폴더가 바뀌었습니다. 명령을 다시 확인하세요.`;
+      case "pl":
+        return `Krok, komputer lub folder uległ zmianie. Sprawdź polecenie ponownie.`;
+      case "pt-BR":
+        return `A etapa, o computador ou a pasta mudou. Confira o comando novamente.`;
+      case "ru":
+        return `Шаг, компьютер или папка изменились. Проверьте команду ещё раз.`;
+      case "vi":
+        return `Bước, máy tính hoặc thư mục đã thay đổi. Hãy kiểm tra lại lệnh.`;
+      case "zh-Hans":
+        return `步骤、电脑或文件夹已更改。请重新检查命令。`;
+      case "zh-Hant":
+        return `步驟、電腦或檔案夾已變更。請重新檢查指令。`;
+      case "en-XA":
+        return `[Ţĥé šţéþ, çöɱþûţéŕ öŕ ƒöļðéŕ çĥáñĝéð. Çĥéçķ ţĥé çöɱɱáñð áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The step, computer or folder changed. Check the command again.‬`;
+    }
+    return `The step, computer or folder changed. Check the command again.`;
+  }
+  function devicesAdminConnect() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `على Mac، فعّل تسجيل الدخول عن بُعد في إعدادات النظام ← عام ← المشاركة. على Linux، فعّل خادم SSH. اسمح بمفتاح SSH لهذا الحاسوب.`;
+      case "cs":
+        return `Na Macu zapněte v Nastavení systému → Obecné → Sdílení volbu „Vzdálené přihlášení“. V Linuxu zapněte server SSH. Povolte klíč SSH tohoto počítače.`;
+      case "de":
+        return `Aktiviere auf dem Mac unter Systemeinstellungen → Allgemein → Teilen „Entfernte Anmeldung“. Aktiviere unter Linux den SSH-Server. Erlaube den SSH-Schlüssel dieses Computers.`;
+      case "es":
+        return `En un Mac, activa Sesión remota en Ajustes del Sistema → General → Compartir. En Linux, activa el servidor SSH. Autoriza la clave SSH de este ordenador.`;
+      case "fr":
+        return `Sur Mac, activez Session à distance dans Réglages Système → Général → Partage. Sous Linux, activez le serveur SSH. Autorisez la clé SSH de cet ordinateur.`;
+      case "ja":
+        return `Mac では「システム設定」→「一般」→「共有」で「リモートログイン」をオンにします。Linux では SSH サーバーを有効にします。このコンピュータの SSH 鍵を許可してください。`;
+      case "ko":
+        return `Mac에서는 시스템 설정 → 일반 → 공유에서 원격 로그인을 켜세요. Linux에서는 SSH 서버를 켜세요. 이 컴퓨터의 SSH 키를 허용하세요.`;
+      case "pl":
+        return `Na Macu włącz Zdalne logowanie w Ustawieniach systemowych → Ogólne → Udostępnianie. W systemie Linux włącz serwer SSH. Zezwól na klucz SSH tego komputera.`;
+      case "pt-BR":
+        return `No Mac, ative Login Remoto em Ajustes do Sistema → Geral → Compartilhamento. No Linux, ative o servidor SSH. Autorize a chave SSH deste computador.`;
+      case "ru":
+        return `На Mac включите «Удаленный вход» в «Системные настройки» → «Основные» → «Общий доступ». В Linux включите сервер SSH. Разрешите ключ SSH этого компьютера.`;
+      case "vi":
+        return `Trên máy Mac, bật Đăng nhập từ xa trong Cài đặt hệ thống → Cài đặt chung → Chia sẻ. Trên Linux, bật máy chủ SSH. Cho phép khóa SSH của máy tính này.`;
+      case "zh-Hans":
+        return `在 Mac 上，前往“系统设置”→“通用”→“共享”，打开“远程登录”。在 Linux 上，启用 SSH 服务器。允许这台电脑使用 SSH 密钥登录。`;
+      case "zh-Hant":
+        return `在 Mac 上，前往「系統設定」→「一般」→「共享」，開啟「遠端登入」。在 Linux 上，啟用 SSH 伺服器。允許這部電腦使用 SSH 金鑰登入。`;
+      case "en-XA":
+        return `[Öñ á Ṁáç, ţûŕñ öñ Ŕéɱöţé Ļöĝîñ îñ Šýšţéɱ Šéţţîñĝš → Ĝéñéŕáļ → Šĥáŕîñĝ. Öñ Ļîñûẋ, éñáƀļé ţĥé ŠŠĤ šéŕṽéŕ. Åļļöŵ ţĥîš çöɱþûţéŕ’š ŠŠĤ ķéý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮On a Mac, turn on Remote Login in System Settings → General → Sharing. On Linux, enable the SSH server. Allow this computer’s SSH key.‬`;
+    }
+    return `On a Mac, turn on Remote Login in System Settings → General → Sharing. On Linux, enable the SSH server. Allow this computer’s SSH key.`;
+  }
+  function devicesAdminDone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اكتمل الأمر بنجاح.`;
+      case "cs":
+        return `Příkaz proběhl úspěšně.`;
+      case "de":
+        return `Der Befehl war erfolgreich.`;
+      case "es":
+        return `El comando se ejecutó correctamente.`;
+      case "fr":
+        return `La commande a réussi.`;
+      case "ja":
+        return `コマンドが正常に終了しました。`;
+      case "ko":
+        return `명령 실행을 완료했습니다.`;
+      case "pl":
+        return `Polecenie zakończyło się powodzeniem.`;
+      case "pt-BR":
+        return `O comando foi concluído com sucesso.`;
+      case "ru":
+        return `Команда выполнена успешно.`;
+      case "vi":
+        return `Lệnh đã chạy thành công.`;
+      case "zh-Hans":
+        return `命令已成功完成。`;
+      case "zh-Hant":
+        return `指令已成功完成。`;
+      case "en-XA":
+        return `[Ţĥé çöɱɱáñð ƒîñîšĥéð šûççéššƒûļļý. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The command finished successfully.‬`;
+    }
+    return `The command finished successfully.`;
+  }
+  function devicesAdminFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم ينجح الأمر. راجعه قبل المحاولة مجددًا.`;
+      case "cs":
+        return `Příkaz neskončil úspěšně. Před dalším pokusem ho zkontrolujte.`;
+      case "de":
+        return `Der Befehl ist fehlgeschlagen. Prüfe ihn vor einem weiteren Versuch.`;
+      case "es":
+        return `El comando falló. Revísalo antes de volver a intentarlo.`;
+      case "fr":
+        return `La commande a échoué. Vérifiez-la avant de réessayer.`;
+      case "ja":
+        return `コマンドが失敗しました。再試行する前にコマンドを確認してください。`;
+      case "ko":
+        return `명령 실행에 실패했습니다. 다시 시도하기 전에 명령을 확인하세요.`;
+      case "pl":
+        return `Polecenie nie powiodło się. Sprawdź je przed kolejną próbą.`;
+      case "pt-BR":
+        return `O comando falhou. Confira-o antes de tentar novamente.`;
+      case "ru":
+        return `Команда завершилась с ошибкой. Проверьте её перед повторной попыткой.`;
+      case "vi":
+        return `Lệnh không thành công. Kiểm tra lệnh trước khi thử lại.`;
+      case "zh-Hans":
+        return `命令未成功完成。请检查命令后再试。`;
+      case "zh-Hant":
+        return `指令未成功完成。請檢查指令後再試。`;
+      case "en-XA":
+        return `[Ţĥé çöɱɱáñð ðîð ñöţ ƒîñîšĥ šûççéššƒûļļý. Çĥéçķ îţ ƀéƒöŕé ţŕýîñĝ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The command did not finish successfully. Check it before trying again.‬`;
+    }
+    return `The command did not finish successfully. Check it before trying again.`;
+  }
+  function devicesAdminPassword() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كلمة مرور المسؤول`;
+      case "cs":
+        return `Heslo správce`;
+      case "de":
+        return `Administratorpasswort`;
+      case "es":
+        return `Contraseña de administrador`;
+      case "fr":
+        return `Mot de passe administrateur`;
+      case "ja":
+        return `管理者パスワード`;
+      case "ko":
+        return `관리자 암호`;
+      case "pl":
+        return `Hasło administratora`;
+      case "pt-BR":
+        return `Senha de administrador`;
+      case "ru":
+        return `Пароль администратора`;
+      case "vi":
+        return `Mật khẩu quản trị viên`;
+      case "zh-Hans":
+        return `管理员密码`;
+      case "zh-Hant":
+        return `管理員密碼`;
+      case "en-XA":
+        return `[Åðɱîñîšţŕáţöŕ þáššŵöŕð ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Administrator password‬`;
+    }
+    return `Administrator password`;
+  }
+  function devicesAdminPrivacy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتلقى sudo وحده كلمة المرور هذه عبر SSH. اترك الحقل فارغًا إذا لم يتطلب الأمر كلمة مرور.`;
+      case "cs":
+        return `Toto heslo dostane přes SSH jen příkaz sudo. Pokud příkaz heslo nevyžaduje, nechte pole prázdné.`;
+      case "de":
+        return `Nur sudo erhält dieses Passwort über SSH. Leer lassen, wenn der Befehl kein Passwort braucht.`;
+      case "es":
+        return `Solo sudo recibe esta contraseña por SSH. Déjala en blanco si el comando no necesita contraseña.`;
+      case "fr":
+        return `Seul sudo reçoit ce mot de passe via SSH. Laissez ce champ vide si la commande ne demande pas de mot de passe.`;
+      case "ja":
+        return `SSH 経由でこのパスワードを受け取るのは sudo だけです。パスワードが不要な場合は空欄にします。`;
+      case "ko":
+        return `SSH를 통해 sudo만 이 암호를 받습니다. 암호가 필요 없는 명령이라면 비워 두세요.`;
+      case "pl":
+        return `To hasło otrzyma przez SSH tylko sudo. Jeśli polecenie nie wymaga hasła, pozostaw pole puste.`;
+      case "pt-BR":
+        return `Só o sudo recebe esta senha via SSH. Deixe em branco se o comando não precisar de senha.`;
+      case "ru":
+        return `По SSH этот пароль получает только sudo. Если команда не требует пароля, оставьте поле пустым.`;
+      case "vi":
+        return `Chỉ sudo nhận mật khẩu này qua SSH. Để trống nếu lệnh không cần mật khẩu.`;
+      case "zh-Hans":
+        return `只有 sudo 会通过 SSH 收到此密码。如果命令不需要密码，请留空。`;
+      case "zh-Hant":
+        return `只有 sudo 會透過 SSH 收到此密碼。如果指令不需要密碼，請留空。`;
+      case "en-XA":
+        return `[Öñļý šûðö ŕéçéîṽéš ţĥîš þáššŵöŕð öṽéŕ ŠŠĤ. Ļéáṽé îţ ƀļáñķ îƒ ţĥé çöɱɱáñð ñééðš ñö þáššŵöŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only sudo receives this password over SSH. Leave it blank if the command needs no password.‬`;
+    }
+    return `Only sudo receives this password over SSH. Leave it blank if the command needs no password.`;
+  }
+  function devicesAdminRejected() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أدخل كلمة المرور في سطر واحد وتأكد من أن sudo يقبلها.`;
+      case "cs":
+        return `Zadejte heslo na jednom řádku a ověřte, že ho příkaz sudo přijímá.`;
+      case "de":
+        return `Gib das Passwort in einer Zeile ein und prüfe, ob sudo es akzeptiert.`;
+      case "es":
+        return `Escribe la contraseña en una sola línea y comprueba que sudo la acepte.`;
+      case "fr":
+        return `Saisissez le mot de passe sur une ligne et vérifiez que sudo l’accepte.`;
+      case "ja":
+        return `パスワードを 1 行で入力し、sudo が受け付けることを確認してください。`;
+      case "ko":
+        return `암호를 한 줄로 입력하고 sudo에서 허용하는 암호인지 확인하세요.`;
+      case "pl":
+        return `Wpisz hasło w jednym wierszu i sprawdź, czy sudo je akceptuje.`;
+      case "pt-BR":
+        return `Digite a senha em uma linha e confira se o sudo a aceita.`;
+      case "ru":
+        return `Введите пароль в одну строку и проверьте, что sudo его принимает.`;
+      case "vi":
+        return `Nhập mật khẩu trên một dòng và kiểm tra xem sudo có chấp nhận không.`;
+      case "zh-Hans":
+        return `请在一行内输入密码，并确认 sudo 接受此密码。`;
+      case "zh-Hant":
+        return `請在同一行輸入密碼，並確認 sudo 接受此密碼。`;
+      case "en-XA":
+        return `[Ûšé öñé ļîñé ƒöŕ ţĥé þáššŵöŕð áñð çĥéçķ ţĥáţ šûðö áççéþţš îţ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Use one line for the password and check that sudo accepts it.‬`;
+    }
+    return `Use one line for the password and check that sudo accepts it.`;
+  }
+  function devicesAdminReview() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تشغيل عبر SSH`;
+      case "cs":
+        return `Spustit přes SSH`;
+      case "de":
+        return `Über SSH ausführen`;
+      case "es":
+        return `Ejecutar por SSH`;
+      case "fr":
+        return `Exécuter via SSH`;
+      case "ja":
+        return `SSH で実行`;
+      case "ko":
+        return `SSH로 실행`;
+      case "pl":
+        return `Uruchom przez SSH`;
+      case "pt-BR":
+        return `Executar via SSH`;
+      case "ru":
+        return `Выполнить по SSH`;
+      case "vi":
+        return `Chạy qua SSH`;
+      case "zh-Hans":
+        return `通过 SSH 运行`;
+      case "zh-Hant":
+        return `透過 SSH 執行`;
+      case "en-XA":
+        return `[Ŕûñ öṽéŕ ŠŠĤ ~~~~]`;
+      case "ar-XB":
+        return `‮Run over SSH‬`;
+    }
+    return `Run over SSH`;
+  }
+  function devicesAdminRun() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تشغيل الأمر`;
+      case "cs":
+        return `Spustit příkaz`;
+      case "de":
+        return `Befehl ausführen`;
+      case "es":
+        return `Ejecutar comando`;
+      case "fr":
+        return `Exécuter la commande`;
+      case "ja":
+        return `コマンドを実行`;
+      case "ko":
+        return `명령 실행`;
+      case "pl":
+        return `Uruchom polecenie`;
+      case "pt-BR":
+        return `Executar comando`;
+      case "ru":
+        return `Выполнить команду`;
+      case "vi":
+        return `Chạy lệnh`;
+      case "zh-Hans":
+        return `运行命令`;
+      case "zh-Hant":
+        return `執行指令`;
+      case "en-XA":
+        return `[Ŕûñ çöɱɱáñð ~~~~]`;
+      case "ar-XB":
+        return `‮Run command‬`;
+    }
+    return `Run command`;
+  }
+  function devicesAdminTarget(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تشغيل على ${computer}`;
+      case "cs":
+        return `Spustit na počítači ${computer}`;
+      case "de":
+        return `Auf ${computer} ausführen`;
+      case "es":
+        return `Ejecutar en ${computer}`;
+      case "fr":
+        return `Exécuter sur ${computer}`;
+      case "ja":
+        return `${computer} で実行`;
+      case "ko":
+        return `${computer}에서 실행`;
+      case "pl":
+        return `Uruchom na komputerze ${computer}`;
+      case "pt-BR":
+        return `Executar em ${computer}`;
+      case "ru":
+        return `Выполнить на компьютере ${computer}`;
+      case "vi":
+        return `Chạy trên ${computer}`;
+      case "zh-Hans":
+        return `在 ${computer} 上运行`;
+      case "zh-Hant":
+        return `在 ${computer} 上執行`;
+      case "en-XA":
+        return `[Ŕûñ öñ ${computer} ~~~]`;
+      case "ar-XB":
+        return `‮Run on ‬${computer}`;
+    }
+    return `Run on ${computer}`;
+  }
+  function devicesAdminUnknown() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يتمكن Infinitary من تأكيد النتيجة. تحقق من الحاسوب قبل المحاولة مجددًا.`;
+      case "cs":
+        return `Aplikaci Infinitary se nepodařilo ověřit výsledek. Před dalším pokusem zkontrolujte počítač.`;
+      case "de":
+        return `Infinitary konnte das Ergebnis nicht bestätigen. Prüfe vor einem weiteren Versuch den Computer.`;
+      case "es":
+        return `Infinitary no pudo confirmar el resultado. Comprueba el ordenador antes de volver a intentarlo.`;
+      case "fr":
+        return `Infinitary n’a pas pu confirmer le résultat. Vérifiez l’ordinateur avant de réessayer.`;
+      case "ja":
+        return `Infinitary は結果を確認できませんでした。再試行する前にコンピュータを確認してください。`;
+      case "ko":
+        return `Infinitary가 결과를 확인하지 못했습니다. 다시 시도하기 전에 컴퓨터를 확인하세요.`;
+      case "pl":
+        return `Infinitary nie może potwierdzić wyniku. Sprawdź komputer przed kolejną próbą.`;
+      case "pt-BR":
+        return `O Infinitary não conseguiu confirmar o resultado. Confira o computador antes de tentar de novo.`;
+      case "ru":
+        return `Infinitary не удалось подтвердить результат. Проверьте компьютер перед повторной попыткой.`;
+      case "vi":
+        return `Infinitary không thể xác nhận kết quả. Kiểm tra máy tính trước khi thử lại.`;
+      case "zh-Hans":
+        return `Infinitary 无法确认结果。请先检查该电脑，再重试。`;
+      case "zh-Hant":
+        return `Infinitary 無法確認結果。請先檢查該電腦，再試一次。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çöûļð ñöţ çöñƒîŕɱ ţĥé ŕéšûļţ. Çĥéçķ ţĥé çöɱþûţéŕ ƀéƒöŕé ţŕýîñĝ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary could not confirm the result. Check the computer before trying again.‬`;
+    }
+    return `Infinitary could not confirm the result. Check the computer before trying again.`;
+  }
+  function devicesAdminWindows() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن لنظام Windows تشغيل هذه الخطوة باستخدام sudo. انسخ الأمر وشغّله في طرفية بصلاحيات المسؤول على ذلك الحاسوب.`;
+      case "cs":
+        return `Ve Windows nelze tento krok spustit pomocí příkazu sudo. Zkopírujte příkaz a na daném počítači ho spusťte v terminálu s oprávněními správce.`;
+      case "de":
+        return `Windows kann diesen Schritt nicht mit sudo ausführen. Kopiere den Befehl und führe ihn auf diesem PC in einem Terminal mit Administratorrechten aus.`;
+      case "es":
+        return `Windows no puede ejecutar este paso con sudo. Copia el comando y ejecútalo en un terminal con derechos de administrador en ese PC.`;
+      case "fr":
+        return `Windows ne peut pas exécuter cette étape avec sudo. Copiez la commande et exécutez-la dans un terminal administrateur sur ce PC.`;
+      case "ja":
+        return `Windows では sudo でこの手順を実行できません。コマンドをコピーし、その PC で管理者としてターミナルを開いて実行してください。`;
+      case "ko":
+        return `Windows에서는 sudo로 이 단계를 실행할 수 없습니다. 명령을 복사하고 해당 PC에서 관리자 권한으로 터미널을 열어 실행하세요.`;
+      case "pl":
+        return `Windows nie obsługuje tego kroku z sudo. Skopiuj polecenie i uruchom je w terminalu z uprawnieniami administratora na tamtym komputerze.`;
+      case "pt-BR":
+        return `O Windows não pode executar esta etapa com sudo. Copie o comando e execute-o em um terminal como administrador nesse PC.`;
+      case "ru":
+        return `В Windows этот шаг нельзя выполнить через sudo. Скопируйте команду и выполните её в терминале с правами администратора на том компьютере.`;
+      case "vi":
+        return `Windows không thể chạy bước này với sudo. Sao chép lệnh và chạy trong cửa sổ dòng lệnh với quyền quản trị trên PC đó.`;
+      case "zh-Hans":
+        return `Windows 无法使用 sudo 执行此步骤。请复制命令，在那台电脑上以管理员身份打开终端并运行。`;
+      case "zh-Hant":
+        return `Windows 無法使用 sudo 執行此步驟。請拷貝指令，在該電腦上以系統管理員身分開啟終端機並執行。`;
+      case "en-XA":
+        return `[Ŵîñðöŵš çáññöţ ŕûñ ţĥîš šţéþ ŵîţĥ šûðö. Çöþý ţĥé çöɱɱáñð áñð ŕûñ îţ îñ áñ áðɱîñîšţŕáţöŕ ţéŕɱîñáļ öñ ţĥáţ ÞÇ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Windows cannot run this step with sudo. Copy the command and run it in an administrator terminal on that PC.‬`;
+    }
+    return `Windows cannot run this step with sudo. Copy the command and run it in an administrator terminal on that PC.`;
   }
   function devicesAppCannot(input2) {
     const version2 = input2.version;
@@ -293508,6 +294072,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardRequiredActionCrewBrowser,
     cardRequiredActionMergedApart,
     cardRequiredActionNothingMerged,
+    cardRequiredActionSshOpen,
+    cardRequiredActionSshRan,
+    cardRequiredActionSshResult,
     cardRequiredActionTagFound,
     cardRequiredActionTerminalClosed,
     cardRequiredActionTerminalCompletes,
@@ -294187,6 +294754,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesAddressFormSetUp,
     devicesAddressFormTitle,
     devicesAddressFormTitleNamed,
+    devicesAdminBusy,
+    devicesAdminChanged,
+    devicesAdminConnect,
+    devicesAdminDone,
+    devicesAdminFailed,
+    devicesAdminPassword,
+    devicesAdminPrivacy,
+    devicesAdminRejected,
+    devicesAdminReview,
+    devicesAdminRun,
+    devicesAdminTarget,
+    devicesAdminUnknown,
+    devicesAdminWindows,
     devicesAppCannot,
     devicesAppCardFailed,
     devicesAppCardGotIt,
@@ -300948,6 +301528,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardRequiredActionCrewBrowser": [],
     "cardRequiredActionMergedApart": ["project", "rest", "task"],
     "cardRequiredActionNothingMerged": ["task"],
+    "cardRequiredActionSshOpen": ["computer"],
+    "cardRequiredActionSshRan": ["computer", "exit"],
+    "cardRequiredActionSshResult": [],
     "cardRequiredActionTagFound": ["tag"],
     "cardRequiredActionTerminalClosed": [],
     "cardRequiredActionTerminalCompletes": [],
@@ -301627,6 +302210,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesAddressFormSetUp": [],
     "devicesAddressFormTitle": [],
     "devicesAddressFormTitleNamed": ["device"],
+    "devicesAdminBusy": [],
+    "devicesAdminChanged": [],
+    "devicesAdminConnect": [],
+    "devicesAdminDone": [],
+    "devicesAdminFailed": [],
+    "devicesAdminPassword": [],
+    "devicesAdminPrivacy": [],
+    "devicesAdminRejected": [],
+    "devicesAdminReview": [],
+    "devicesAdminRun": [],
+    "devicesAdminTarget": ["computer"],
+    "devicesAdminUnknown": [],
+    "devicesAdminWindows": [],
     "devicesAppCannot": ["version"],
     "devicesAppCardFailed": [],
     "devicesAppCardGotIt": [],
@@ -310816,8 +311412,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      */
     waits_for: planEventSchema.optional(),
     /**
-     * The exact command the step runs in the captain's own terminal, on their
-     * press and Return (docs/required-actions.md, "A step that runs in your terminal").
+     * The exact command the captain reviews before running locally or over SSH
+     * (docs/required-actions.md, "A step that runs in your terminal").
      */
     terminal: requiredActionTerminalSchema.optional(),
     /**
@@ -310863,6 +311459,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     operationId: string().min(1).max(128),
     sameAction: boolean()
   });
+  const stepReceipt = object({
+    runId: string(),
+    computer: string(),
+    ssh: literal(true).optional()
+  });
   const captainActionSchema = object({
     requirements: array(
       object({
@@ -310893,12 +311494,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      */
     tag: object({ name: string(), inputs: string() }).optional(),
     /** A terminal step the captain ran: which run exited 0, and on which computer. */
-    ran: object({ runId: string(), computer: string() }).optional(),
+    ran: stepReceipt.optional(),
     /**
-     * A Run in Terminal whose result the home still waits for. One left at a
+     * A local or SSH run whose result the home still waits for. One left at a
      * start can no longer arrive, so that start offers the step again.
      */
-    opened: object({ runId: string(), computer: string() }).optional()
+    opened: stepReceipt.optional()
   });
   const stepWayBackSchema = discriminatedUnion("kind", [
     object({ kind: literal("event"), event: string() }),
@@ -317967,6 +318568,8 @@ ${FRAME_KEYBOARD_SCRIPT}
       homeResets: literal(true).optional(),
       /** Login, panel recovery and runbook files on the first mate's computer. */
       homeSettings: literal(true).optional(),
+      /** The home checks the steps this computer can run over its own SSH. */
+      adminSteps: literal(true).optional(),
       /**
        * The first mate takes a whole set of pictures in one message (the
        * `message-picture-sets` contract change), so a message from this Mac may

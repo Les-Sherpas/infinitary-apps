@@ -66,7 +66,9 @@ To keep it running after you log out, and to start it whenever the computer star
 sudo loginctl enable-linger <your account>
 ```
 
-Run that line if it appears.
+Once you connect, you can also find this command in **Settings → Devices** if the computer still needs permission to start before you log in.
+Choose **Run over SSH** to run it from your window with your own SSH key.
+
 To check that Infinitary runs, use `infinitary status`.
 
 If Infinitary says it needs Xvfb, install Xvfb with your system's software, then run the command again.
@@ -135,7 +137,9 @@ You sign in again there to your subscriptions, and [Secrets](/secrets/) stay on 
 Install the new package the same way as in step 1.
 Infinitary there notices the new version, stops, and starts again on it by itself.
 
-To update an Ubuntu or Fedora package from your other computer with no password, run this once there:
+To allow password-free updates for an Ubuntu or Fedora package, choose **Run over SSH** beside the command on your first mate’s update row.
+Review the account, address and command, then enter the administrator password and choose **Run command**.
+You can also run this once on that computer:
 
 ```sh
 sudo /opt/infinitary/resources/updater/infinitary-allow-updates on

@@ -330,6 +330,9 @@ describe("ipc contract", () => {
    */
   it("keeps the host surface to the shell's own affordances", () => {
     expect([...HOST_INVOKE_CHANNELS].sort()).toEqual([
+      // The administrator password never crosses the paired channel (docs/required-actions.md).
+      "inf:admin-step:read",
+      "inf:admin-step:run",
       "inf:app:choose-file",
       "inf:app:choose-folder",
       "inf:app:open-external",
@@ -536,6 +539,7 @@ describe("ipc contract", () => {
       "inf:accounts:use-on",
       "inf:accounts:use-saved-reset",
       "inf:accounts:use-saved-resets",
+      "inf:admin-step:home",
       "inf:app:first-run",
       "inf:app:first-run:crew-word",
       "inf:app:healthcheck",

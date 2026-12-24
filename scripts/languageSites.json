@@ -32,9 +32,6 @@
     "core/quota": [
       "src/core/quota/panelAccountLabels.ts: accountsPanelPlace number: String(place + 1)"
     ],
-    "core/terminalStep": [
-      "src/core/terminalStep/terminalSteps.ts: cardRequiredActionTerminalRan exit: String(result.exit)"
-    ],
     "core/update": [
       "src/core/update/macUpdateFailures.ts: updateDownloadRefused status: String(failure.status)",
       "src/core/update/updateDownload.ts: updateDownloadRefused status: String(response.status)"
