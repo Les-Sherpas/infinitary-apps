@@ -102,18 +102,20 @@ export function DiscordSetup({
               </li>
               <li>
                 <p>{m.integrationsDiscordSetupStepCheck()}</p>
-                <div className="fm-forges-aside-actions">
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    pending={checking}
-                    data-integration-discord-check=""
-                    onClick={() => void check(connected.id)}
-                  >
-                    {m.settingsIntegrationsCheckNow()}
-                  </Button>
+                <div className="fm-integrations-notice-group">
+                  <div className="fm-forges-aside-actions">
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      pending={checking}
+                      data-integration-discord-check=""
+                      onClick={() => void check(connected.id)}
+                    >
+                      {m.settingsIntegrationsCheckNow()}
+                    </Button>
+                  </div>
+                  <DiscordServers servers={discord.servers} />
                 </div>
-                <DiscordServers servers={discord.servers} />
               </li>
             </ol>
             <span
@@ -231,7 +233,7 @@ function DiscordMessageContent({ application }: { application: string }) {
 
 function DiscordServers({ servers }: { servers: readonly { id: string; name: string }[] }) {
   return (
-    <p style={HINT} data-integration-discord-servers="">
+    <p style={{ ...HINT, margin: 0 }} data-integration-discord-servers="">
       {servers.length === 0
         ? m.integrationsDiscordNoServers()
         : m.integrationsDiscordServers({
@@ -274,15 +276,19 @@ export function DiscordRowDetail({
   };
   const signedOut = integration.health === "needs_reauth";
   return (
-    <div className="fm-integrations-renamed" data-integration-discord-row={integration.id}>
+    <div
+      className="fm-integrations-renamed fm-integrations-notice-group"
+      data-integration-discord-row={integration.id}
+    >
       {signedOut && (
         <form
+          className="fm-integrations-notice-group"
           onSubmit={(event) => {
             event.preventDefault();
             if (token.trim()) void ask({ ask: "token", id: integration.id, token });
           }}
         >
-          <p>{m.integrationsDiscordSignedOut()}</p>
+          <p style={{ margin: 0 }}>{m.integrationsDiscordSignedOut()}</p>
           <div className="fm-forges-field">
             <label htmlFor={`${ids}-token`}>{m.integrationsDiscordNewToken()}</label>
             <Input
@@ -337,14 +343,7 @@ export function DiscordRowDetail({
         <fieldset
           disabled={busy}
           data-integration-discord-team={integration.id}
-          style={{
-            margin: 0,
-            marginBlockStart: "var(--space-3)",
-            padding: 0,
-            border: "none",
-            display: "grid",
-            gap: "var(--space-1)",
-          }}
+          style={{ margin: 0, padding: 0, border: "none", display: "grid", gap: "var(--space-1)" }}
         >
           <legend style={{ padding: 0, paddingBottom: "var(--space-1)", fontWeight: 500 }}>
             {m.integrationsDiscordTeamWho()}
