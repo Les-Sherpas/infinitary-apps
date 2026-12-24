@@ -134,7 +134,8 @@ export class CrewPlayback {
       resume: () => undefined,
       recordPath: () => undefined,
       isStreaming: () => state.streaming,
-      modelRef: () => ({ provider: "replay", id: "recorded" }),
+      // Routed only when the recording holds allowances (`./allowances.ts`).
+      modelRef: () => session.model ?? { provider: "replay", id: "recorded" },
       modelLabel: () => undefined,
       subscribe: (listener) => {
         state.listeners.add(listener);

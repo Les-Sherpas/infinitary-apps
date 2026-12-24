@@ -51,6 +51,8 @@ Duplicate pairs still pair such an answer with the task it restates: a first mat
 Task rows that existed before the recording starts are seeded through the one writer.
 The tables hold each row as it stood at export, so a row keeps its recorded start policy and work shape - an on-request row does not start on the replay's first sweep, and a builder planned behind a plan keeps its `basis` - and a row whose own `started_at` falls after the replay begins is seeded as the open work it still was then.
 A seeded row is never one of the replay's dispatches.
+A hand-written fixture may add an `allowances` table: the account behind each model, its level, the share left and when it runs out and resets (`scripts/replay/allowances.ts`).
+The real router and cut-off contract then read those rows, so a spent allowance pauses, names and moves started work in a replay; a recording without the table routes nothing.
 A row created inside the window by a crewmate the replay holds no recording of is never seeded, so its own recorded crewmate, when it has one, is commissioned at its first turn, as a crewmate no recorded spawn names is.
 A Claude crewmate's own queued notice - one of its background commands finishing, which the client marks `commandMode: task-notification` and the session reader keeps on the message - plays as the running turn, because nobody served it and nothing would ever prompt a turn that started there; a steer the host queued is still a new input.
 

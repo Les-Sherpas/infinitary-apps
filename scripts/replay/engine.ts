@@ -104,6 +104,7 @@ import {
   stringColumn,
   type TableRow,
 } from "../recorded-tables.ts";
+import { recordedAllowances } from "./allowances.ts";
 import { type PlayedTool, playedTools } from "./commandCalls.ts";
 import { CrewPlayback } from "./crew.ts";
 import { ReplayIds } from "./ids.ts";
@@ -632,6 +633,7 @@ class Replay {
       },
       broadcastEvent: () => {},
       broadcastCards: () => {},
+      ...recordedAllowances(this.tables, { settings: this.settings, decisions: this.ledger }),
     };
     const selfSourceDir = join(this.dir, "self-source");
     mkdirSync(selfSourceDir, { recursive: true });
@@ -1338,6 +1340,12 @@ class Replay {
         await this.supervisor.sessions.interruptCrewmate(taskId, "cancel").catch(() => {});
         return;
       }
+      case "allowance-spent":
+        this.supervisor.reconcileCutOffs();
+        await this.settle();
+        // The Firstmate hears it once the coalescing window passed, before the next recorded input.
+        await this.tick(this.clock.advanceTo(Date.now() + WAKE_COALESCE_MS + 1));
+        return;
       case "card-resolution": {
         const card = this.openCard(event.cardId, event.taskAlias, event.title);
         if (!card) {

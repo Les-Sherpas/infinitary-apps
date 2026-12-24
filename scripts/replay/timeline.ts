@@ -42,6 +42,8 @@ export type TimelineEvent =
         | { kind: "other" };
     }
   | { at: number; order: number; type: "crew-cancel"; alias: string }
+  /** An account ran out of allowance (`./allowances.ts`), as its vault would tell the host. */
+  | { at: number; order: number; type: "allowance-spent" }
   | {
       at: number;
       order: number;
@@ -359,6 +361,10 @@ export function recordedTimeline(recording: {
   for (const turn of captainTurns) {
     if (!timeline.cardChoiceTurns.has(turn) && !timeline.threadReplyTurns.has(turn))
       events.push({ at: turn.at, order: order++, type: "captain", turn });
+  }
+  for (const row of tables.allowances) {
+    const at = numberColumn(row, "spent_at");
+    if (at !== null) events.push({ at, order: order++, type: "allowance-spent" });
   }
   // A row is seeded only when it existed before the recording's first
   // moment (`seedBefore`). One created inside it by a crewmate the replay

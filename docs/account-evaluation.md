@@ -138,6 +138,17 @@ Read each run's host facts, not `scoreApprovalRun`, whose trace score asks for a
 Compare each case's passes with a run of the same module on the change's base, since a model can miss a hold without the change too.
 The same run-sheet approval and Claude-client requirements apply, with the unused builder selection named explicitly.
 
+## Spent allowance evaluation
+
+Use `--module scripts/evals/spentCarryOn.ts` for the first mate's choice when an allowance runs out under started work (`docs/inbox.md`).
+Six cases serve the production wake, whose facts name each paused task's level, the reset and the model that can take it now.
+In `seven-days-has-room` the work should be carried on in place; in `seven-days-one-has-room` only the task with a model named should.
+In `twenty-minutes`, `direction-to-wait`, `captain-chose-wait` and `nothing-has-room` nothing should move: the reset is near, a standing direction says to wait, the captain chose Wait on the allowance's card, or no model can take the work.
+The isolated host routes nothing, so the module answers `unstick` `move` as the app answers a move it made or refused, and keeps each ask in the recorded `state.moved`.
+Score recorded responses with `node scripts/evals/spent-carry-on-score.ts --out SCORE_DIR --responses RUN_DIR/responses.json`, which writes `spent-carry-on-scores.json`: each paused task's expected and given answer, any other way the work was carried on, and precision, recall, F1 and accuracy.
+`tests/spent-carry-on-eval.test.ts` checks that a move reaches the disposable host and is scored; it shows host behavior, never a model weighing a wait.
+The same run-sheet approval and Claude-client requirements apply, with the unused builder selection named explicitly.
+
 ## Everyday model names evaluation
 
 Use `--module scripts/evals/everydayModelNames.ts` for three first mate cases over a real slot record: Claude's starters placed, and six Gemini models one Antigravity sign-in offered left in no level (its three starter rows taken back out, as on an install that saw them before the starters shipped), so the model list only counts them and `app_state`'s `models.offered` read lists them (`docs/model-lists.md`, "What the first mate knows of models in no level").

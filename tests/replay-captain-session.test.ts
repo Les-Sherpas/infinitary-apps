@@ -28,6 +28,8 @@ import { CardService } from "../src/core/orchestrator/cardService.ts";
 import { FirstmateContext } from "../src/core/orchestrator/firstmateContext.ts";
 import { IntakeReviews } from "../src/core/orchestrator/intakeReviews.ts";
 import { CrewStarts } from "../src/core/orchestrator/starts.ts";
+import { TaskMoves } from "../src/core/orchestrator/taskMoves.ts";
+import { InboxStore } from "../src/core/storage/inboxStore.ts";
 import { SessionRecordStore } from "../src/core/storage/sessionRecordStore.ts";
 import { TaskDeliveries } from "../src/core/tasks/taskDeliveries.ts";
 import { TaskService } from "../src/core/tasks/taskService.ts";
@@ -62,6 +64,7 @@ let oct22Program: SessionReport;
 let answerFinding: SessionReport;
 let planNeeds: SessionReport;
 let radarCare: SessionReport;
+let spentAllowance: SessionReport;
 let askedForm: SessionReport;
 let closedChoice: SessionReport;
 let dec23Persistent: SessionReport;
@@ -95,6 +98,7 @@ beforeAll(async () => {
   answerFinding = await replaySession(fixture("answer-finding"));
   planNeeds = await replaySession(fixture("plan-needs"));
   radarCare = await replaySession(fixture("radar-care"));
+  spentAllowance = await replaySession(fixture("spent-allowance"));
   askedForm = await replaySession(fixture("asked-form"));
   closedChoice = await replaySession(fixture("closed-choice"));
   dec23Persistent = await replaySession(fixture("dec23-persistent"));
@@ -231,6 +235,7 @@ describe("the fixtures replay against the current code", () => {
         "answer-finding": answerFinding.metrics,
         "plan-needs": planNeeds.metrics,
         "radar-care": radarCare.metrics,
+        "spent-allowance": spentAllowance.metrics,
         "asked-form": askedForm.metrics,
         "closed-choice": closedChoice.metrics,
         "dec23-persistent": dec23Persistent.metrics,
@@ -541,6 +546,62 @@ describe("standing directions that read the risk radar", () => {
     } finally {
       edits.mockRestore();
       reviews.mockRestore();
+    }
+  }, 60_000);
+});
+
+/**
+ * Outside request #657, INF-17071's part firstmate-carries-on, decided by the
+ * captain: "The first mate decides, weighing the reset against the work". The
+ * authored recording (`tests/fixtures/replay/README.md`, `spent-allowance`)
+ * holds the four answers: a reset 7 days away moves, one 20 minutes away
+ * waits, a standing direction to wait waits, and work no model can take waits.
+ */
+describe("started work a spent allowance pauses", () => {
+  it("names each task's move in the wake and carries on only the one the first mate moves", async () => {
+    const moves = vi.spyOn(TaskMoves.prototype, "requestMove");
+    const wakes = vi.spyOn(InboxStore.prototype, "enqueue");
+    try {
+      const report = await replaySession(fixture("spent-allowance"));
+      expect(report.fidelity).toMatchObject({
+        recorded_captain_turns: 4,
+        replayed_captain_turns: 4,
+        recorded_op_turns: 8,
+        played_op_turns: 8,
+        unrecorded_firstmate_wakes: 0,
+        missing_tools: [],
+        settle_timeouts: 0,
+      });
+      const named = wakes.mock.calls.flatMap(([, wake]) =>
+        typeof wake !== "string" && wake.facts?.kind === "provider-cut-off"
+          ? [
+              {
+                minutes: Math.round((wake.facts.waitMs ?? 0) / 60_000),
+                tasks: wake.facts.tasks.map(({ id, moveTo }) => [id, moveTo]),
+              },
+            ]
+          : [],
+      );
+      expect(named).toEqual([
+        { minutes: 7 * 24 * 60, tasks: [["s5700001", "gpt-6.1-sol"]] },
+        { minutes: 20, tasks: [["s5700002", "glm-5.2"]] },
+        { minutes: 7 * 24 * 60, tasks: [["s5700003", "minimax-m3"]] },
+        {
+          minutes: 7 * 24 * 60,
+          tasks: [
+            ["s5700001", undefined],
+            ["s5700004", undefined],
+          ],
+        },
+      ]);
+      expect(moves.mock.calls.map(([id]) => id)).toEqual(["s5700001"]);
+      await expect(moves.mock.results[0]?.value).resolves.toMatchObject({
+        ok: true,
+        text: expect.stringContaining("gpt-6.1-sol"),
+      });
+    } finally {
+      moves.mockRestore();
+      wakes.mockRestore();
     }
   }, 60_000);
 });
@@ -989,6 +1050,7 @@ describe("the CLI", () => {
       answerFinding,
       planNeeds,
       radarCare,
+      spentAllowance,
       askedForm,
       closedChoice,
       dec23Persistent,
@@ -1021,6 +1083,7 @@ describe("the CLI", () => {
       "sep04",
       "sep14",
       "sep26-claude",
+      "spent-allowance",
     ]);
     const reportedSep14 = report.sessions.find((session) => session.session === "sep14");
     expect(reportedSep14?.scored.lock_refusals).toMatchObject({
