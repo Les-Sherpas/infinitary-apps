@@ -110,7 +110,8 @@ function savedCardRegion(): Locator {
 /**
  * Presses the request's saved sign-in on its label's last word. The label names the site by its address, and a click
  * on an address the window hides shows it and presses nothing (docs/private-details.md, "Showing a detail"). A plain
- * click aims at the button's middle, a few pixels from that address, which a card still sliding in carries under it.
+ * click aims at the button's middle: a few pixels past the address on Linux, where a card still sliding in moves the
+ * address under it, and on the address itself for some ports on a Mac, whose shorter key narrows the button.
  */
 async function pressSavedSignIn(site: string): Promise<void> {
   const button = savedCardRegion().getByRole("button", { name: savedSignInLabel(site) });
