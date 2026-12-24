@@ -574,12 +574,13 @@ export const BATCH_SENT_BACK_WORDS = {
 
 /**
  * What a crewmate runs before it pushes an approved change brought onto a newer version, in every
- * wake that asks for that. A project can name less than its whole validation for it, and those
- * rules win; one that names nothing keeps the whole validation.
+ * wake that asks for that. A project can ask for less than its whole validation there, even for no
+ * check before the push, and those rules win; the whole validation is only for a project that says
+ * nothing about such a change.
  */
 // i18n-exempt: served to a crewmate, never shown to a person (docs/i18n.md, "What stays English")
 const REBUILD_CHECKS =
-  "run the checks your project's rules name for a change rebuilt or brought up to date like this, or your validation again if they name none";
+  "run what your project's rules ask of a change rebuilt or brought up to date like this, which can be nothing before the push, or your validation again if no rule covers it";
 
 function renderKeptMergeStopped(facts: Extract<WakeFacts, { kind: "kept-merge-stopped" }>): string {
   const declare =
