@@ -24,7 +24,7 @@ Vision and interaction: `.claude/skills/infinitary-design/readme.md`.
 - **Cover every setup or name the reason for excluding it; write rules about what every computer keeps once** (`docs/principles.md`, `docs/helper.md`, "A new feature").
 - **Assume nobody visits the first mate's computer**: give the captain full control from another computer's Infinitary window (`docs/principles.md`, 2026-12-20).
 - **Only a click updates the home first; other computers and apps only catch up** (`docs/principles.md`).
-- **The captain decides and the fleet does the work** (`docs/required-actions.md`).
+- **The captain decides and grants permission; the fleet does the work, every mechanical step included** (`docs/principles.md`, `docs/required-actions.md`).
 
 ## Rules no check will stop you from breaking
 

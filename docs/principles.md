@@ -89,6 +89,10 @@ Whatever reaches the captain - a question, an option, a step - leaves them only 
 Do or check everything else first, yourself or through a crewmate, and look for a way that needs nothing from them.
 Ask for their part as one click where one exists.
 A step whose cost the captain should weigh is a yes they give, never work they do.
+The person grants permission and never does a mechanical step (captain, 2026-12-24: "the user should only need to grant permissions, never doing manual mechanical steps themselves").
+Copying, pasting or retyping a value, walking through settings, and carrying a result from one place to another are mechanical steps.
+A feature that needs one ships with a way for the crew to do it on the person's yes.
+Where no such way exists, that is a gap in the app to fix, and the crew asks only for the smallest step until it is.
 
 The shared instruction lives in `src/core/prompts/fleetWork.ts`, served once after each persona core.
 A required action holds only a part the captain alone can give; work the fleet can do after a merge is an after-merge step on the change's story instead, filed as a `Continue: …` task when the merge goes through (`docs/required-actions.md`).
