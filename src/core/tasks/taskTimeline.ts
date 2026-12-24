@@ -1,9 +1,7 @@
 import { shownLineText } from "@shared/attachments";
 import { DECLINE_ACTION_ID } from "@shared/cardLeave";
-import { noteTexts } from "@shared/cardNotes";
-import type { Card, CardMessage, CardObservation, CardObservationKind } from "@shared/cards";
+import type { CardMessage, CardObservation, CardObservationKind } from "@shared/cards";
 import { cardWords } from "@shared/cardWords";
-import { reportSummary } from "@shared/feed";
 import { inLanguage } from "@shared/i18n/current";
 import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import {
@@ -35,6 +33,7 @@ import {
   timelineSummaryLine,
 } from "@shared/timelineWords";
 import { withoutReaderMarks, withoutReaderMarksIn } from "../orchestrator/readerData";
+import { type ReplyUnder, replyUnder, type TypedUnder } from "../orchestrator/readerReplies";
 import type { CardStore } from "../storage/cardStore";
 import {
   type ConcernedTaskEvent,
@@ -55,6 +54,7 @@ import {
 import { type ReportEntry, reportEntryOf } from "./reportEntry";
 import { savedSaid } from "./taskFeed";
 import type { TaskService } from "./taskService";
+import { threadLineSummary } from "./threadLineSummary";
 
 /**
  * The one reader of a task's durable entries (INF-1296 piece 1,
@@ -373,14 +373,9 @@ export class TaskTimeline {
    * thread (`AskRecord.typedUnder`), each as the record keeps it; either is
    * absent when this timeline holds no cards or the record no longer does.
    */
-  replyUnder(typed: { cardId: string; line: number }): { card?: Card; message?: CardMessage } {
+  replyUnder(typed: TypedUnder): ReplyUnder {
     const cards = this.options.cards;
-    const card = cards?.get(typed.cardId);
-    const message = cards?.messageById(typed.line);
-    return {
-      ...(card ? { card } : {}),
-      ...(message?.cardId === typed.cardId ? { message } : {}),
-    };
+    return cards ? replyUnder(cards, typed) : {};
   }
 
   /**
@@ -1003,16 +998,13 @@ function effectSaid(
 }
 
 function messageEntry(taskId: string, message: CardMessage): Placed {
-  const words = [shownLineText(message), ...noteTexts(message.notes ?? [])]
-    .filter(Boolean)
-    .join("\n");
   return {
     entry: entry({
       id: messageId(message.id),
       taskId,
       at: message.at,
       actor: { kind: message.who },
-      summary: timelineSummaryLine(reportSummary(words) || words),
+      summary: threadLineSummary(message),
       content: {
         kind: "card-message",
         version: 1,
