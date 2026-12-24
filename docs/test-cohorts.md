@@ -500,7 +500,9 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/core.projectAccountOnAdd.integration.test.ts` | the whole core with two Bitbucket sign-ins on a stood-in API, real git at the run's own priority in a scratch folder | 60 s, including boot |
 | `src/core/core.capture.test.ts` | the whole core, real git, the e2e mock provider's Firstmate and crewmate sessions | 120 s on its boot and on each captain turn |
 | `src/core/core.boot.test.ts` | the whole core, booted once per case, real git | 60 s default per boot |
-| `src/core/core.boot.projectFiles.test.ts` | the whole core booted twice on one home, real git in a scratch project, at the run's own priority | 60 s for both boots (Mac 3.6 s) |
+| `src/core/core.boot.projectFiles.test.ts` | the whole core booted twice on one home, and once over a folder added and moved, real git in a scratch project, at the run's own priority | 60 s for each case's boots (Mac 3.6 s for the two) |
+| `src/core/core.lastRun.integration.test.ts` | the whole core over a home the last run left without its quit, at the run's own priority | 120 s for its one boot |
+| `src/core/core.freezeWrites.integration.test.ts` | the whole core with the freeze recorder on, its worker thread watching the test hold the main thread 400 ms on the real clock | 60 s, including boot |
 | `src/core/core.connection.test.ts` | the whole core and its connection on loopback, the e2e mock provider | 60 to 120 s on its boots |
 | `src/core/core.connection.phonePush.test.ts` | the whole core and its connection on loopback, a stand-in relay and a stand-in usage endpoint | 60 to 120 s on its boots |
 | `src/core/core.computersReadingsName.test.ts` | the whole core booted once under a stand-in computer name | 60 s on its boot (Mac 1.7 s) |
