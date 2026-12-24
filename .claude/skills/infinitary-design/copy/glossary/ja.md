@@ -177,6 +177,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | model | モデル | Standard. |
 | Motion (macOS's Accessibility page, macOS 26 and later) | 視差効果 | macOS's own Japanese name for the page, used only in the path to Reduce motion; never モーション. |
 | mount (a FUSE file system's, on Linux) | マウント | |
+| Move without it (a task's move, when the computer it runs on is out of reach) | それなしで移す | The record's button beside Cancel move; "it" is what stays behind on the other computer. |
 | Mute / Unmute (on a call) | ミュート / ミュートを解除 | The call controls; 「ミュート中」 while muted. |
 | Not now | 今はしない | Consent button. |
 | note (a comment pointed at part of a card) | メモ | The queued comment, 「2件のメモを送信」; a note card stays お知らせ. |

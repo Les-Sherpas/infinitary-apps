@@ -196,6 +196,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Models board | Доска моделей | The board of models under Интеллект in Settings. |
 | mount (a FUSE file system's, on Linux) | монтирование | "предел монтирований" for FUSE's limit. |
 | move (a task or a project to another computer) | перенос / перенести | |
+| Move without it (a task's move, when the computer it runs on is out of reach) | Перенести без этого | The record's button beside Cancel move; "it" is what stays behind on the other computer. |
 | Mute / Unmute / End call (a call's controls) | Выключить микрофон / Включить микрофон / Завершить звонок | The buttons a call shows by the message box; "Микрофон выключен" for Muted. |
 | Not now | Не сейчас | |
 | note (a comment pointed at part of a card) | пометка | The queued comment, "Отправить 2 пометки"; a note card stays "заметка". |

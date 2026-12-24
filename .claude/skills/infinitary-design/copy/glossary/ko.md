@@ -168,6 +168,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | model | 모델 | |
 | Models board | 모델 보드 | The board of models under Intelligence in Settings |
 | mount (a FUSE file system's, on Linux) | 마운트 | "마운트 한도" for FUSE's limit. |
+| Move without it (a task's move, when the computer it runs on is out of reach) | 그것 없이 옮기기 | The record's button beside Cancel move; "it" is what stays behind on the other computer. |
 | Mute / Unmute (on a call) | 음소거 / 음소거 해제 | The call controls; 음소거됨 while muted. |
 | Not now | 나중에 | |
 | note (a comment pointed at part of a card) | 메모 | The queued comment, "메모 2개 보내기". |
