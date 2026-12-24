@@ -198,6 +198,7 @@ fun TaskRecord(session: PhoneSession, id: String, focus: ProjectFocus, onClose: 
     // names `crew` itself, never this, since the computer's revision speaks of the lines it wrote.
     val transcript = crew?.let { PhoneIntentFold.crew(it, intents) }
     val scroll = rememberScrollState()
+    PhoneMotion.Scroll(scroll)
     FollowTheEnd(scroll, shown, transcript, live)
     LaunchedEffect(session, opened, shown) {
         session.follow(pollMs = 1_000) {
