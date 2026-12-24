@@ -181,11 +181,26 @@ The strip is at most two parts, each the card's full width: the status line, and
   The reference wraps under the states as a whole when they do not fit one line together, so no state is cut while the reference could move under it; only a state or a reference wider than the card is cut by an ellipsis, never widening the card.
   The strip names no model and no computer, because the card's top line shows both; the branch is deliberately not shown.
   The host reads the lines from git at the offered version: the head the last check reading saw, else the task's branch.
-  It counts from the recorded batch version the change builds on, the approved version a stacked part still builds on, or the merge base with the branch work goes into, the project's working branch when set (`WorkspaceService.changeLines`).
+  It counts from the recorded batch version the change builds on,
+  the nearest approved version of another task's change it is built on,
+  or the merge base with the branch work goes into,
+  the project's working branch when set (`ownChangeLines`,
+  `src/core/orchestrator/ownChangeLines.ts`,
+  INF-17151).
+  An approved version is one a merge approval covers in the same project,
+  standing or spent by its merge,
+  found among the commits under the offered version (`TaskGraph.approvedAmong`),
+  whether or not the task's record names it as the version it started on;
+  that recorded version counts even once its approval ended.
+  A version pushed without an approval, or whose approval was withdrawn, stays in the count, since merging the change would carry it.
+  A change that took newer commits from the default branch after the approved version is counted from the merge base (`WorkspaceService.builtOnAt`).
   Git uses histogram alignment for repetitive text, detects renames, and counts no text lines for binary files.
   Files the offered version's `.gitattributes` marks `linguist-generated` are counted apart and named after the written lines (`+128 −42 · +9,310 −8 generated`, with `+9,310 added · −8 deleted in generated files` on rest), so a regenerated file neither swells the count nor hides; a change that touches no generated file shows the written lines alone.
   The task keeps the count with both versions.
-  For work on another computer, the computer holding the Git history measures the count with its revision read; an older build may still use the old count.
+  For work on another computer,
+  the computer holding the Git history measures the count with its revision read,
+  and measures it again from the approved version when the home finds one among the commits that read names;
+  an older build may still use the old count.
   The lines show only while that reading is of the version on offer and are read again when that version or its base moves; an unread change shows nothing, never a zero.
   A reading that finishes after the offered version or placement changes is discarded.
   An Override state names the holds the captain's recorded words pass, and says the merge goes without live proof when they pass it (`docs/delivery-rigor.md`, "The holds").

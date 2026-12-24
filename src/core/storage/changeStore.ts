@@ -272,15 +272,21 @@ export class ChangeStore {
     return rows.map((row) => record(row, this.versionsOf(row.id)));
   }
 
-  /** The tasks whose change in a project recorded any of these commits as a version, each with that commit. */
+  /**
+   * The tasks whose change in a project recorded any of these commits as a
+   * version, each with that commit. A merge card's redraw asks this on the
+   * main thread, so its cost must not grow with the commits: SQLite would
+   * search every change of the project once for each. `CROSS JOIN` and the
+   * `+` hold it to reading each change's versions once.
+   */
   recordedAt(repoId: string, commits: readonly string[]): { taskId: string; head: string }[] {
     if (!commits.length || !this.exists()) return [];
     return prepared(
       this.db,
       // i18n-exempt: SQL, never shown to a person
       `SELECT DISTINCT c.task_id AS taskId, v.head AS head
-       FROM change_versions v JOIN changes c ON c.id = v.change_id
-       WHERE v.head IN (SELECT value FROM json_each(?)) AND c.repo_id = ? AND c.task_id IS NOT NULL`,
+       FROM changes c CROSS JOIN change_versions v ON v.change_id = c.id
+       WHERE +v.head IN (SELECT value FROM json_each(?)) AND c.repo_id = ? AND c.task_id IS NOT NULL`,
     ).all(JSON.stringify(commits), repoId) as { taskId: string; head: string }[];
   }
 

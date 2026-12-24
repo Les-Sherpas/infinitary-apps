@@ -243,7 +243,10 @@ The merge card's host strip says what merging does to the repository's rules, on
 A change to `settings.json` says what it does to each setting, such as "Merging sets this repository's rigor to Careful.", "Merging sets this repository's working branch to staging." or "Merging returns this repository's scope to the one saved in the app.", and names only the file when either version is faulty.
 A change to a runbook's folder says what it does to that runbook: "Merging adds the Release runbook to Harbour; it arrives off.", "Merging changes the Release runbook's first-mate guide." or "Merging removes the Release runbook."
 A change to a panel's folder says the same of that panel: "Merging adds the Deploys panel to Harbour; it arrives off.", "Merging changes the Deploys panel; a version that asks to read or do more waits for your Allow." or "Merging removes the Deploys panel."
-The paths and settings are read with the change's lines (`WorkspaceService.changeLines`, `projectFolderChanges`).
+The paths and settings are read with the change's lines (`WorkspaceService.changeLines`,
+`projectFolderChanges`),
+so a change built on another task's approved version names only what its own commits do to the rules;
+that task's own merge card names the rest.
 
 ## What the first mate hears
 
