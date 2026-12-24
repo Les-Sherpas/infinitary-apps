@@ -25,7 +25,9 @@ import XCTest
         let window = UIWindow(windowScene: scene)
         window.overrideUserInterfaceStyle = .light
         window.traitOverrides.layoutDirection = direction
-        defer { window.isHidden = true; window.rootViewController = nil }
+        // Taken out of the scene as well as hidden: on the iPad simulator a hidden window left in the scene failed the
+        // next window test, PhoneCardRowLeanTests, with an InvalidTransition error recorded outside its code.
+        defer { window.isHidden = true; window.rootViewController = nil; window.windowScene = nil }
         window.rootViewController = UIHostingController(rootView: PhoneDeckPlaceStage(deck: deck, row: PhoneCardRow(), probe: probe))
         window.makeKeyAndVisible()
         let rest = try await steady("the card at rest, \(named)", in: window) { picture in
