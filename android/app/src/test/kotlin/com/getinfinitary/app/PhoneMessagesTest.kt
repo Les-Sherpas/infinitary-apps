@@ -137,6 +137,16 @@ class PhoneMessagesTest {
         }
     }
 
+    private val recordedTasks by lazy { StandInComputer.recorded("PhoneTaskFacts.generated.json")["cases"].list }
+
+    /** A recorded task's delivery facts as the phones read them, by the desktop's name for its case. */
+    private fun delivery(name: String): PhoneTaskFacts.Delivery {
+        val row = recordedTasks.single { it["name"].text == name }["row"]!!.jsonObject
+        // A risk rides after the verdict's word (`phoneReviewWithRisk`), so the rows leave it out to read the word alone.
+        val facts = JsonObject(row.getValue("delivery").jsonObject - "reviewRisk")
+        return PhoneTaskFacts.delivery(PhoneTask.read(JsonObject(row + ("delivery" to facts))))!!
+    }
+
     /**
      * INF-16578's goal: on the phones the one-word state of a task's checks, of a run of them started by hand, which
      * shows under the same Checks label, and of a review's verdict agrees with what it describes in French and
@@ -146,13 +156,6 @@ class PhoneMessagesTest {
      */
     @Test
     fun wordsTheChecksAndAReviewsStateAgreeingWithEachInFrenchAndPortuguese() {
-        val cases = StandInComputer.recorded("PhoneTaskFacts.generated.json")["cases"].list
-        // A risk rides after the verdict's word (`phoneReviewWithRisk`), so the rows leave it out to read the word alone.
-        fun delivery(name: String): PhoneTaskFacts.Delivery {
-            val row = cases.single { it["name"].text == name }["row"]!!.jsonObject
-            val facts = JsonObject(row.getValue("delivery").jsonObject - "reviewRisk")
-            return PhoneTaskFacts.delivery(PhoneTask.read(JsonObject(row + ("delivery" to facts))))!!
-        }
         data class Said(val case: String, val of: String, val french: String, val portuguese: String)
         val said = listOf(
             Said("waiting for your merge", "checks", "réussies", "aprovadas"),
@@ -171,6 +174,31 @@ class PhoneMessagesTest {
                 val shown = delivery(case.case).let { if (case.of == "review") it.review!!.words else it.checks!!.state }
                 assertEquals("$tag ${case.case}", words(case), shown)
             }
+        }
+    }
+
+    /**
+     * INF-17037's goal: on the phones the one-word state of a task's checks, and of a run of them started by hand under
+     * the same Checks label, agrees with the word for the checks in Arabic and Russian, as each language's glossary
+     * words them: الفحوصات, a plural of things, in the feminine singular, and проверки in the plural. The tasks are the
+     * desktop's own recorded readings.
+     */
+    @Test
+    fun wordsTheChecksStateAgreeingWithThemInArabicAndRussian() {
+        data class Said(val case: String, val arabic: String, val russian: String)
+        val said = listOf(
+            Said("waiting for your merge", "نجحت", "пройдены"),
+            Said("green with no reading", "نجحت", "пройдены"),
+            Said("waiting for its checks", "فشلت", "не пройдены"),
+            Said("working with its record, plan and checks", "قيد التشغيل", "выполняются"),
+            Said("only skipped checks, declared", "متخطّاة", "пропущены"),
+            Said("a check waiting to be started", "بانتظار بدء التشغيل", "ждут запуска"),
+            Said("a run started by hand", "قيد التشغيل", "выполняются"),
+            Said("a run cancelled by hand", "أُلغيت", "отменены"),
+        )
+        for ((tag, words) in listOf("ar" to Said::arabic, "ru" to Said::russian)) {
+            speak(tag)
+            for (case in said) assertEquals("$tag ${case.case}", words(case), delivery(case.case).checks!!.state)
         }
     }
 

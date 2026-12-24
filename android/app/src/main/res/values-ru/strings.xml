@@ -4369,20 +4369,20 @@
     <string name="phoneCardsTaskKeyHint">Открывает журнал задачи</string>
     <string name="phoneCharacterFirstMate">Ваш старпом</string>
     <string name="phoneChecksAfterDuration">%2$s через %1$s</string>
-    <string name="phoneChecksCancelled">отменено</string>
+    <string name="phoneChecksCancelled">отменены</string>
     <plurals name="phoneChecksCounted">
         <item quantity="one">%1$s %2$s</item>
         <item quantity="few">%1$s %2$s</item>
         <item quantity="many">%1$s %2$s</item>
         <item quantity="other">%1$s %2$s</item>
     </plurals>
-    <string name="phoneChecksFailed">не пройдено</string>
+    <string name="phoneChecksFailed">не пройдены</string>
     <string name="phoneChecksForDuration">%2$s уже %1$s</string>
     <string name="phoneChecksInDuration">%2$s за %1$s</string>
-    <string name="phoneChecksPassed">пройдено</string>
-    <string name="phoneChecksRunning">выполняется</string>
-    <string name="phoneChecksSkipped">пропущено</string>
-    <string name="phoneChecksWaitingToStart">ждёт запуска</string>
+    <string name="phoneChecksPassed">пройдены</string>
+    <string name="phoneChecksRunning">выполняются</string>
+    <string name="phoneChecksSkipped">пропущены</string>
+    <string name="phoneChecksWaitingToStart">ждут запуска</string>
     <string name="phoneCommonCancel">Отменить</string>
     <string name="phoneCommonClose">Закрыть</string>
     <string name="phoneCommonContinue">Продолжить</string>

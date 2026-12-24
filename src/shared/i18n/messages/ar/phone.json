@@ -169,7 +169,7 @@
   "phoneChecksInDuration": "{words} خلال {duration}",
   "phoneChecksPassed": "نجحت",
   "phoneChecksRunning": "قيد التشغيل",
-  "phoneChecksSkipped": "متخطّى",
+  "phoneChecksSkipped": "متخطّاة",
   "phoneChecksWaitingToStart": "بانتظار بدء التشغيل",
   "phoneCommonCancel": "إلغاء",
   "phoneCommonClose": "إغلاق",
