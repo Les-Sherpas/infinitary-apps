@@ -811,7 +811,8 @@ describe("the change's base (ci.yml)", () => {
       expect(result.env).toBe(`CHANGE_BASE=${batch}\nSIZE_BASE=${batch}`);
     });
 
-    // A pull request's commits may come from a fork, which could carry another branch's version.
+    // A pull request's commits may come from a fork, which could carry another branch's version,
+    // so its merge commit's second parent is never read.
     it("measures a pull request from its base and asks GitHub nothing", async () => {
       const { git, commit, changeBase } = scratch();
       const main = commit("main.txt");
