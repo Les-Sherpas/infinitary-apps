@@ -5456,10 +5456,6 @@
     <string name="recordNoteTaskMergeSetToStartWhy">依合併卡片所列，已設定為在「%2$s」（%1$s）合併時自行開始：%3$s</string>
     <string name="recordNoteTaskPinnedFirstmate">你的大副把這項任務釘選在任務頂端。</string>
     <string name="recordNoteTaskPinnedYou">你把這項任務釘選在任務頂端。</string>
-    <string name="recordNoteTaskPlacedPicked">自動選擇了 %1$s：決策模型依照你的長期指引選擇了它。</string>
-    <string name="recordNoteTaskPlacedPickedBy">自動選擇了 %1$s：決策模型依照你的長期指引選擇了它（由 %2$s 作答）。</string>
-    <string name="recordNoteTaskPlacedRoom">自動選擇了 %1$s：它能執行這個專案，且有空間開始。</string>
-    <string name="recordNoteTaskPlacedRoomBesideBasis">自動選擇了 %1$s：它能執行這個專案，且有空間開始。這讓任務留在它所依據的 %2$s 旁邊，沒有改變模型偏好。</string>
     <string name="recordNoteTaskQueued">你把這項任務排入佇列。沒有任何事項擋住它時，它會自行開始。</string>
     <string name="recordNoteTaskReportHeld">回報已按原樣儲存，會在這一輪結束時計入：%1$s</string>
     <string name="recordNoteTaskRequiredActionCorrected">%3$s 更正了必要操作的 %1$s：%2$s</string>

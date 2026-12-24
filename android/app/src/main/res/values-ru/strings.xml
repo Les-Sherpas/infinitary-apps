@@ -6047,10 +6047,6 @@
     <string name="recordNoteTaskMergeSetToStartWhy">настроена на самостоятельный запуск после слияния задачи «%2$s» (%1$s), как было указано в карточке слияния: %3$s</string>
     <string name="recordNoteTaskPinnedFirstmate">Ваш старпом закрепил эту задачу вверху списка задач.</string>
     <string name="recordNoteTaskPinnedYou">Вы закрепили эту задачу вверху списка задач.</string>
-    <string name="recordNoteTaskPlacedPicked">Автоматически выбран %1$s: его выбрала модель решений по вашим постоянным указаниям.</string>
-    <string name="recordNoteTaskPlacedPickedBy">Автоматически выбран %1$s: его выбрала модель решений по вашим постоянным указаниям (ответ: %2$s).</string>
-    <string name="recordNoteTaskPlacedRoom">Автоматически выбран %1$s: он может работать с этим проектом, и на нём было место для запуска.</string>
-    <string name="recordNoteTaskPlacedRoomBesideBasis">Автоматически выбран %1$s: он может работать с этим проектом, и на нём было место для запуска. Так задача осталась рядом с задачей %2$s, на которой она основана, без изменения предпочтений моделей.</string>
     <string name="recordNoteTaskQueued">Вы поставили эту задачу в очередь. Она запустится сама, когда её ничего не будет задерживать.</string>
     <string name="recordNoteTaskReportHeld">отчёт сохранён в момент создания и будет учтён, когда закончится ход: %1$s</string>
     <string name="recordNoteTaskRequiredActionCorrected">%3$s: исправлено в обязательном действии — %1$s. Причина: %2$s</string>

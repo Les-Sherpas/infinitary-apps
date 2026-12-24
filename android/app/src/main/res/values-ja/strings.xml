@@ -5456,10 +5456,6 @@
     <string name="recordNoteTaskMergeSetToStartWhy">マージカードにあったとおり、「%2$s」（%1$s）がマージされたら自動で開始するよう設定しました：%3$s</string>
     <string name="recordNoteTaskPinnedFirstmate">一等航海士がこのタスクをタスクの先頭に固定しました。</string>
     <string name="recordNoteTaskPinnedYou">あなたがこのタスクをタスクの先頭に固定しました。</string>
-    <string name="recordNoteTaskPlacedPicked">自動は %1$s を選びました：判断用モデルがあなたの方針を読んで選びました。</string>
-    <string name="recordNoteTaskPlacedPickedBy">自動は %1$s を選びました：判断用モデルがあなたの方針を読んで選びました（回答元：%2$s）。</string>
-    <string name="recordNoteTaskPlacedRoom">自動は %1$s を選びました：このプロジェクトを実行でき、開始する余裕がありました。</string>
-    <string name="recordNoteTaskPlacedRoomBesideBasis">自動は %1$s を選びました：このプロジェクトを実行でき、開始する余裕がありました。これにより、モデルの優先順位を変えずに、タスクを土台の %2$s と同じ場所に置きました。</string>
     <string name="recordNoteTaskQueued">あなたがこのタスクを待機に入れました。妨げるものがなくなると自動で開始します。</string>
     <string name="recordNoteTaskReportHeld">報告を作成した時点で保存しました。ターンの終了時に結果として数えます：%1$s</string>
     <string name="recordNoteTaskRequiredActionCorrected">%3$s が必要な操作の %1$s を訂正しました：%2$s</string>

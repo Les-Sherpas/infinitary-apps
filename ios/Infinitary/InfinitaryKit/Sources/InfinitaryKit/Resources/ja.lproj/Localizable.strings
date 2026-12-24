@@ -4862,10 +4862,6 @@
 "recordNoteTaskMergeSetToStartWhy" = "マージカードにあったとおり、「%2$@」（%1$@）がマージされたら自動で開始するよう設定しました：%3$@";
 "recordNoteTaskPinnedFirstmate" = "一等航海士がこのタスクをタスクの先頭に固定しました。";
 "recordNoteTaskPinnedYou" = "あなたがこのタスクをタスクの先頭に固定しました。";
-"recordNoteTaskPlacedPicked" = "自動は %1$@ を選びました：判断用モデルがあなたの方針を読んで選びました。";
-"recordNoteTaskPlacedPickedBy" = "自動は %1$@ を選びました：判断用モデルがあなたの方針を読んで選びました（回答元：%2$@）。";
-"recordNoteTaskPlacedRoom" = "自動は %1$@ を選びました：このプロジェクトを実行でき、開始する余裕がありました。";
-"recordNoteTaskPlacedRoomBesideBasis" = "自動は %1$@ を選びました：このプロジェクトを実行でき、開始する余裕がありました。これにより、モデルの優先順位を変えずに、タスクを土台の %2$@ と同じ場所に置きました。";
 "recordNoteTaskQueued" = "あなたがこのタスクを待機に入れました。妨げるものがなくなると自動で開始します。";
 "recordNoteTaskReportHeld" = "報告を作成した時点で保存しました。ターンの終了時に結果として数えます：%1$@";
 "recordNoteTaskRequiredActionCorrected" = "%3$@ が必要な操作の %1$@ を訂正しました：%2$@";

@@ -5850,10 +5850,6 @@
     <string name="recordNoteTaskMergeSetToStartWhy">prévue pour démarrer seule à la fusion de « %2$s » (%1$s), comme le prévoyait sa carte de fusion : %3$s</string>
     <string name="recordNoteTaskPinnedFirstmate">Votre second a épinglé cette tâche en haut de Tâches.</string>
     <string name="recordNoteTaskPinnedYou">Vous avez épinglé cette tâche en haut de Tâches.</string>
-    <string name="recordNoteTaskPlacedPicked">Automatique a choisi %1$s : le modèle de décision l’a retenu en lisant vos consignes.</string>
-    <string name="recordNoteTaskPlacedPickedBy">Automatique a choisi %1$s : le modèle de décision l’a retenu en lisant vos consignes (réponse fournie par %2$s).</string>
-    <string name="recordNoteTaskPlacedRoom">Automatique a choisi %1$s : il peut faire tourner ce projet et avait la place de démarrer.</string>
-    <string name="recordNoteTaskPlacedRoomBesideBasis">Automatique a choisi %1$s : il peut faire tourner ce projet et avait la place de démarrer. La tâche est ainsi restée à côté de sa base, %2$s, sans changer la préférence de modèle.</string>
     <string name="recordNoteTaskQueued">Vous avez mis cette tâche en attente. Elle démarre d’elle-même quand plus rien ne la retient.</string>
     <string name="recordNoteTaskReportHeld">rapport enregistré tel quel, pris en compte à la fin du tour : %1$s</string>
     <string name="recordNoteTaskRequiredActionCorrected">%3$s a corrigé les champs %1$s de l’étape requise : %2$s</string>

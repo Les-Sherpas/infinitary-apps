@@ -6047,10 +6047,6 @@
     <string name="recordNoteTaskMergeSetToStartWhy">ustawiono samodzielne uruchomienie po scaleniu zadania „%2$s” (%1$s), jak wymieniała jego karta scalenia: %3$s</string>
     <string name="recordNoteTaskPinnedFirstmate">Twój pierwszy oficer przypiął to zadanie na górze listy „Zadania”.</string>
     <string name="recordNoteTaskPinnedYou">Zadanie przypięte przez ciebie na górze listy „Zadania”.</string>
-    <string name="recordNoteTaskPlacedPicked">Automatycznie wybrano %1$s: wybrał go model decyzji na podstawie twoich stałych wytycznych.</string>
-    <string name="recordNoteTaskPlacedPickedBy">Automatycznie wybrano %1$s: wybrał go model decyzji na podstawie twoich stałych wytycznych (źródło odpowiedzi: %2$s).</string>
-    <string name="recordNoteTaskPlacedRoom">Automatycznie wybrano %1$s: może uruchomić ten projekt i było na nim miejsce na start.</string>
-    <string name="recordNoteTaskPlacedRoomBesideBasis">Automatycznie wybrano %1$s: może uruchomić ten projekt i było na nim miejsce na start. Dzięki temu zadanie zostało obok swojej podstawy, zadania %2$s, bez zmiany preferencji modelu.</string>
     <string name="recordNoteTaskQueued">Zadanie dodane przez ciebie do kolejki. Uruchomi się samo, gdy tylko nic nie będzie go blokować.</string>
     <string name="recordNoteTaskReportHeld">raport zapisany w chwili złożenia, zostanie uwzględniony po zakończeniu tury: %1$s</string>
     <string name="recordNoteTaskRequiredActionCorrected">Poprawiono krok (%1$s) – autor: %3$s. Powód: %2$s</string>

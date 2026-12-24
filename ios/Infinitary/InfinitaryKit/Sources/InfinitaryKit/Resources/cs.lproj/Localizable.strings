@@ -4862,10 +4862,6 @@
 "recordNoteTaskMergeSetToStartWhy" = "nastaveno, aby se samo spustilo po sloučení úkolu „%2$@“ (%1$@), jak uváděla jeho karta sloučení: %3$@";
 "recordNoteTaskPinnedFirstmate" = "Váš první důstojník připnul tento úkol nahoru v Úkolech.";
 "recordNoteTaskPinnedYou" = "Tento úkol byl vámi připnut nahoru v Úkolech.";
-"recordNoteTaskPlacedPicked" = "Režim „Automaticky“ vybral počítač %1$@: zvolil ho model pro rozhodování podle vašich trvalých zásad.";
-"recordNoteTaskPlacedPickedBy" = "Režim „Automaticky“ vybral počítač %1$@: zvolil ho model pro rozhodování podle vašich trvalých zásad (odpověděl zdroj %2$@).";
-"recordNoteTaskPlacedRoom" = "Režim „Automaticky“ vybral počítač %1$@: může spouštět tento projekt a měl volnou kapacitu ke spuštění.";
-"recordNoteTaskPlacedRoomBesideBasis" = "Režim „Automaticky“ vybral počítač %1$@: může spouštět tento projekt a měl volnou kapacitu ke spuštění. Úkol tak zůstal vedle svého základu, úkolu %2$@, beze změny preferovaného modelu.";
 "recordNoteTaskQueued" = "Tento úkol byl vámi zařazen do fronty. Spustí se sám, jakmile ho nic nezadržuje.";
 "recordNoteTaskReportHeld" = "hlášení uloženo tak, jak bylo podáno, započítá se po skončení kola: %1$@";
 "recordNoteTaskRequiredActionCorrected" = "%3$@ opravil u požadovaného kroku pole %1$@: %2$@";

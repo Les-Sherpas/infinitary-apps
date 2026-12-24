@@ -4862,10 +4862,6 @@
 "recordNoteTaskMergeSetToStartWhy" = "ustawiono samodzielne uruchomienie po scaleniu zadania „%2$@” (%1$@), jak wymieniała jego karta scalenia: %3$@";
 "recordNoteTaskPinnedFirstmate" = "Twój pierwszy oficer przypiął to zadanie na górze listy „Zadania”.";
 "recordNoteTaskPinnedYou" = "Zadanie przypięte przez ciebie na górze listy „Zadania”.";
-"recordNoteTaskPlacedPicked" = "Automatycznie wybrano %1$@: wybrał go model decyzji na podstawie twoich stałych wytycznych.";
-"recordNoteTaskPlacedPickedBy" = "Automatycznie wybrano %1$@: wybrał go model decyzji na podstawie twoich stałych wytycznych (źródło odpowiedzi: %2$@).";
-"recordNoteTaskPlacedRoom" = "Automatycznie wybrano %1$@: może uruchomić ten projekt i było na nim miejsce na start.";
-"recordNoteTaskPlacedRoomBesideBasis" = "Automatycznie wybrano %1$@: może uruchomić ten projekt i było na nim miejsce na start. Dzięki temu zadanie zostało obok swojej podstawy, zadania %2$@, bez zmiany preferencji modelu.";
 "recordNoteTaskQueued" = "Zadanie dodane przez ciebie do kolejki. Uruchomi się samo, gdy tylko nic nie będzie go blokować.";
 "recordNoteTaskReportHeld" = "raport zapisany w chwili złożenia, zostanie uwzględniony po zakończeniu tury: %1$@";
 "recordNoteTaskRequiredActionCorrected" = "Poprawiono krok (%1$@) – autor: %3$@. Powód: %2$@";

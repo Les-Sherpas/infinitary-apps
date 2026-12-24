@@ -5456,10 +5456,6 @@
     <string name="recordNoteTaskMergeSetToStartWhy">按它的合并卡片所列，设为在“%2$s”（%1$s）合并时自动开始：%3$s</string>
     <string name="recordNoteTaskPinnedFirstmate">你的大副把这个任务固定在了任务顶部。</string>
     <string name="recordNoteTaskPinnedYou">你把这个任务固定在了任务顶部。</string>
-    <string name="recordNoteTaskPlacedPicked">自动选择了 %1$s：决定模型根据你的长期指引选择了它。</string>
-    <string name="recordNoteTaskPlacedPickedBy">自动选择了 %1$s：决定模型根据你的长期指引选择了它（由 %2$s 回答）。</string>
-    <string name="recordNoteTaskPlacedRoom">自动选择了 %1$s：它可以运行这个项目，并且有空间开始。</string>
-    <string name="recordNoteTaskPlacedRoomBesideBasis">自动选择了 %1$s：它可以运行这个项目，并且有空间开始。这让任务与它所基于的 %2$s 留在一处，且没有改变模型偏好。</string>
     <string name="recordNoteTaskQueued">你把这个任务放入了队列。没有任何暂缓时，它会自动开始。</string>
     <string name="recordNoteTaskReportHeld">汇报已在提交时原样保存，这一轮结束时才计入：%1$s</string>
     <string name="recordNoteTaskRequiredActionCorrected">%3$s 更正了所需操作的 %1$s：%2$s</string>

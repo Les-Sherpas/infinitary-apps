@@ -5653,10 +5653,6 @@
     <string name="recordNoteTaskMergeSetToStartWhy">so eingestellt, dass sie von selbst startet, als „%2$s“ (%1$s) zusammengeführt wurde, wie die Karte zum Zusammenführen es vorsah: %3$s</string>
     <string name="recordNoteTaskPinnedFirstmate">Dein erster Offizier hat diese Aufgabe oben in Aufgaben angeheftet.</string>
     <string name="recordNoteTaskPinnedYou">Du hast diese Aufgabe oben in Aufgaben angeheftet.</string>
-    <string name="recordNoteTaskPlacedPicked">Automatisch hat %1$s gewählt: Das Entscheidungsmodell hat ihn ausgewählt, nachdem es deine dauerhaften Vorgaben gelesen hat.</string>
-    <string name="recordNoteTaskPlacedPickedBy">Automatisch hat %1$s gewählt: Das Entscheidungsmodell hat ihn ausgewählt, nachdem es deine dauerhaften Vorgaben gelesen hat (beantwortet von %2$s).</string>
-    <string name="recordNoteTaskPlacedRoom">Automatisch hat %1$s gewählt: Er kann dieses Projekt ausführen und hatte Platz zum Starten.</string>
-    <string name="recordNoteTaskPlacedRoomBesideBasis">Automatisch hat %1$s gewählt: Er kann dieses Projekt ausführen und hatte Platz zum Starten. So blieb die Aufgabe bei ihrer Grundlage %2$s, ohne dass sich die Modellvorliebe geändert hat.</string>
     <string name="recordNoteTaskQueued">Du hast diese Aufgabe eingereiht. Sie startet von selbst, sobald nichts sie zurückhält.</string>
     <string name="recordNoteTaskReportHeld">Bericht beim Erstellen gespeichert, zählt, wenn der Durchgang endet: %1$s</string>
     <string name="recordNoteTaskRequiredActionCorrected">%3$s hat %1$s des erforderlichen Schritts korrigiert: %2$s</string>

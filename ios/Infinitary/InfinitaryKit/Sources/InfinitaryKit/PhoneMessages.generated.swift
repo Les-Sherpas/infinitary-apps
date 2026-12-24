@@ -5064,10 +5064,6 @@ public enum PhoneMessages {
     public static func `recordNoteTaskMergeSetToStartWhy`(`key`: String, `title`: String, `why`: String) -> String { PhoneWords.format("recordNoteTaskMergeSetToStartWhy", [`key`, `title`, `why`]) }
     public static func `recordNoteTaskPinnedFirstmate`() -> String { PhoneWords.format("recordNoteTaskPinnedFirstmate", []) }
     public static func `recordNoteTaskPinnedYou`() -> String { PhoneWords.format("recordNoteTaskPinnedYou", []) }
-    public static func `recordNoteTaskPlacedPicked`(`computer`: String) -> String { PhoneWords.format("recordNoteTaskPlacedPicked", [`computer`]) }
-    public static func `recordNoteTaskPlacedPickedBy`(`computer`: String, `source`: String) -> String { PhoneWords.format("recordNoteTaskPlacedPickedBy", [`computer`, `source`]) }
-    public static func `recordNoteTaskPlacedRoom`(`computer`: String) -> String { PhoneWords.format("recordNoteTaskPlacedRoom", [`computer`]) }
-    public static func `recordNoteTaskPlacedRoomBesideBasis`(`computer`: String, `key`: String) -> String { PhoneWords.format("recordNoteTaskPlacedRoomBesideBasis", [`computer`, `key`]) }
     public static func `recordNoteTaskQueued`() -> String { PhoneWords.format("recordNoteTaskQueued", []) }
     public static func `recordNoteTaskReportHeld`(`summary`: String) -> String { PhoneWords.format("recordNoteTaskReportHeld", [`summary`]) }
     public static func `recordNoteTaskRequiredActionCorrected`(`fields`: String, `reason`: String, `who`: String) -> String { PhoneWords.format("recordNoteTaskRequiredActionCorrected", [`fields`, `reason`, `who`]) }
@@ -14319,10 +14315,6 @@ extension PhoneWords {
         "recordNoteTaskMergeSetToStartWhy": ["key", "title", "why"],
         "recordNoteTaskPinnedFirstmate": [],
         "recordNoteTaskPinnedYou": [],
-        "recordNoteTaskPlacedPicked": ["computer"],
-        "recordNoteTaskPlacedPickedBy": ["computer", "source"],
-        "recordNoteTaskPlacedRoom": ["computer"],
-        "recordNoteTaskPlacedRoomBesideBasis": ["computer", "key"],
         "recordNoteTaskQueued": [],
         "recordNoteTaskReportHeld": ["summary"],
         "recordNoteTaskRequiredActionCorrected": ["fields", "reason", "who"],

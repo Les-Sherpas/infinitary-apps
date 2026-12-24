@@ -5850,10 +5850,6 @@
     <string name="recordNoteTaskMergeSetToStartWhy">programada para iniciar sozinha quando “%2$s” (%1$s) foi mesclada, como o cartão de mesclagem dela listava: %3$s</string>
     <string name="recordNoteTaskPinnedFirstmate">Seu imediato fixou esta tarefa no topo de Tarefas.</string>
     <string name="recordNoteTaskPinnedYou">Você fixou esta tarefa no topo de Tarefas.</string>
-    <string name="recordNoteTaskPlacedPicked">O modo Automático escolheu %1$s: o modelo de decisão o escolheu lendo suas diretrizes permanentes.</string>
-    <string name="recordNoteTaskPlacedPickedBy">O modo Automático escolheu %1$s: o modelo de decisão o escolheu lendo suas diretrizes permanentes (respondido por %2$s).</string>
-    <string name="recordNoteTaskPlacedRoom">O modo Automático escolheu %1$s: ele pode rodar este projeto e tinha espaço para começar.</string>
-    <string name="recordNoteTaskPlacedRoomBesideBasis">O modo Automático escolheu %1$s: ele pode rodar este projeto e tinha espaço para começar. Isso manteve a tarefa junto da tarefa em que ela se baseia, %2$s, sem mudar a preferência de modelo.</string>
     <string name="recordNoteTaskQueued">Você colocou esta tarefa na fila. Ela inicia sozinha quando nada a retiver.</string>
     <string name="recordNoteTaskReportHeld">relatório salvo como foi feito, contado quando o turno terminar: %1$s</string>
     <string name="recordNoteTaskRequiredActionCorrected">%3$s corrigiu na ação necessária os campos %1$s: %2$s</string>

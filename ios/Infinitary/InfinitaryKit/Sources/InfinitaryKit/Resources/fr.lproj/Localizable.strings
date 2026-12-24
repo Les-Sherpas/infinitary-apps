@@ -4862,10 +4862,6 @@
 "recordNoteTaskMergeSetToStartWhy" = "prévue pour démarrer seule à la fusion de « %2$@ » (%1$@), comme le prévoyait sa carte de fusion : %3$@";
 "recordNoteTaskPinnedFirstmate" = "Votre second a épinglé cette tâche en haut de Tâches.";
 "recordNoteTaskPinnedYou" = "Vous avez épinglé cette tâche en haut de Tâches.";
-"recordNoteTaskPlacedPicked" = "Automatique a choisi %1$@ : le modèle de décision l’a retenu en lisant vos consignes.";
-"recordNoteTaskPlacedPickedBy" = "Automatique a choisi %1$@ : le modèle de décision l’a retenu en lisant vos consignes (réponse fournie par %2$@).";
-"recordNoteTaskPlacedRoom" = "Automatique a choisi %1$@ : il peut faire tourner ce projet et avait la place de démarrer.";
-"recordNoteTaskPlacedRoomBesideBasis" = "Automatique a choisi %1$@ : il peut faire tourner ce projet et avait la place de démarrer. La tâche est ainsi restée à côté de sa base, %2$@, sans changer la préférence de modèle.";
 "recordNoteTaskQueued" = "Vous avez mis cette tâche en attente. Elle démarre d’elle-même quand plus rien ne la retient.";
 "recordNoteTaskReportHeld" = "rapport enregistré tel quel, pris en compte à la fin du tour : %1$@";
 "recordNoteTaskRequiredActionCorrected" = "%3$@ a corrigé les champs %1$@ de l’étape requise : %2$@";

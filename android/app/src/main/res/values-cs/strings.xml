@@ -6047,10 +6047,6 @@
     <string name="recordNoteTaskMergeSetToStartWhy">nastaveno, aby se samo spustilo po sloučení úkolu „%2$s“ (%1$s), jak uváděla jeho karta sloučení: %3$s</string>
     <string name="recordNoteTaskPinnedFirstmate">Váš první důstojník připnul tento úkol nahoru v Úkolech.</string>
     <string name="recordNoteTaskPinnedYou">Tento úkol byl vámi připnut nahoru v Úkolech.</string>
-    <string name="recordNoteTaskPlacedPicked">Režim „Automaticky“ vybral počítač %1$s: zvolil ho model pro rozhodování podle vašich trvalých zásad.</string>
-    <string name="recordNoteTaskPlacedPickedBy">Režim „Automaticky“ vybral počítač %1$s: zvolil ho model pro rozhodování podle vašich trvalých zásad (odpověděl zdroj %2$s).</string>
-    <string name="recordNoteTaskPlacedRoom">Režim „Automaticky“ vybral počítač %1$s: může spouštět tento projekt a měl volnou kapacitu ke spuštění.</string>
-    <string name="recordNoteTaskPlacedRoomBesideBasis">Režim „Automaticky“ vybral počítač %1$s: může spouštět tento projekt a měl volnou kapacitu ke spuštění. Úkol tak zůstal vedle svého základu, úkolu %2$s, beze změny preferovaného modelu.</string>
     <string name="recordNoteTaskQueued">Tento úkol byl vámi zařazen do fronty. Spustí se sám, jakmile ho nic nezadržuje.</string>
     <string name="recordNoteTaskReportHeld">hlášení uloženo tak, jak bylo podáno, započítá se po skončení kola: %1$s</string>
     <string name="recordNoteTaskRequiredActionCorrected">%3$s opravil u požadovaného kroku pole %1$s: %2$s</string>

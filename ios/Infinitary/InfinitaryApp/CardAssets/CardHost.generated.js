@@ -148695,152 +148695,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `You pinned this task to the top of Tasks.`;
   }
-  function recordNoteTaskPlacedPicked(input2) {
-    const computer = input2.computer;
-    switch (currentLanguage()) {
-      case "ar":
-        return `اختار التلقائي ${computer}: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة.`;
-      case "cs":
-        return `Režim „Automaticky“ vybral počítač ${computer}: zvolil ho model pro rozhodování podle vašich trvalých zásad.`;
-      case "de":
-        return `Automatisch hat ${computer} gewählt: Das Entscheidungsmodell hat ihn ausgewählt, nachdem es deine dauerhaften Vorgaben gelesen hat.`;
-      case "es":
-        return `Automático eligió ${computer}: el modelo de decisiones eligió esa computadora según tus directrices permanentes.`;
-      case "fr":
-        return `Automatique a choisi ${computer} : le modèle de décision l’a retenu en lisant vos consignes.`;
-      case "ja":
-        return `自動は ${computer} を選びました：判断用モデルがあなたの方針を読んで選びました。`;
-      case "ko":
-        return `자동이 ${computer}을(를) 골랐어요: 결정 모델이 지침을 읽고 이 컴퓨터를 선택했어요.`;
-      case "pl":
-        return `Automatycznie wybrano ${computer}: wybrał go model decyzji na podstawie twoich stałych wytycznych.`;
-      case "pt-BR":
-        return `O modo Automático escolheu ${computer}: o modelo de decisão o escolheu lendo suas diretrizes permanentes.`;
-      case "ru":
-        return `Автоматически выбран ${computer}: его выбрала модель решений по вашим постоянным указаниям.`;
-      case "vi":
-        return `Tự động đã chọn ${computer}: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn.`;
-      case "zh-Hans":
-        return `自动选择了 ${computer}：决定模型根据你的长期指引选择了它。`;
-      case "zh-Hant":
-        return `自動選擇了 ${computer}：決策模型依照你的長期指引選擇了它。`;
-      case "en-XA":
-        return `[Åûţöɱáţîç çĥöšé ${computer}: ţĥé ðéçîšîöñ ɱöðéļ þîçķéð îţ, ŕéáðîñĝ ýöûŕ šţáñðîñĝ ðîŕéçţîöñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Automatic chose ‬${computer}‮: the decision model picked it, reading your standing directions.‬`;
-    }
-    return `Automatic chose ${computer}: the decision model picked it, reading your standing directions.`;
-  }
-  function recordNoteTaskPlacedPickedBy(input2) {
-    const computer = input2.computer;
-    const source = input2.source;
-    switch (currentLanguage()) {
-      case "ar":
-        return `اختار التلقائي ${computer}: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة (أجاب عنه ${source}).`;
-      case "cs":
-        return `Režim „Automaticky“ vybral počítač ${computer}: zvolil ho model pro rozhodování podle vašich trvalých zásad (odpověděl zdroj ${source}).`;
-      case "de":
-        return `Automatisch hat ${computer} gewählt: Das Entscheidungsmodell hat ihn ausgewählt, nachdem es deine dauerhaften Vorgaben gelesen hat (beantwortet von ${source}).`;
-      case "es":
-        return `Automático eligió ${computer}: el modelo de decisiones eligió esa computadora según tus directrices permanentes (respondió ${source}).`;
-      case "fr":
-        return `Automatique a choisi ${computer} : le modèle de décision l’a retenu en lisant vos consignes (réponse fournie par ${source}).`;
-      case "ja":
-        return `自動は ${computer} を選びました：判断用モデルがあなたの方針を読んで選びました（回答元：${source}）。`;
-      case "ko":
-        return `자동이 ${computer}을(를) 골랐어요: 결정 모델이 지침을 읽고 이 컴퓨터를 선택했어요 (${source}이(가) 답함).`;
-      case "pl":
-        return `Automatycznie wybrano ${computer}: wybrał go model decyzji na podstawie twoich stałych wytycznych (źródło odpowiedzi: ${source}).`;
-      case "pt-BR":
-        return `O modo Automático escolheu ${computer}: o modelo de decisão o escolheu lendo suas diretrizes permanentes (respondido por ${source}).`;
-      case "ru":
-        return `Автоматически выбран ${computer}: его выбрала модель решений по вашим постоянным указаниям (ответ: ${source}).`;
-      case "vi":
-        return `Tự động đã chọn ${computer}: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn (do ${source} trả lời).`;
-      case "zh-Hans":
-        return `自动选择了 ${computer}：决定模型根据你的长期指引选择了它（由 ${source} 回答）。`;
-      case "zh-Hant":
-        return `自動選擇了 ${computer}：決策模型依照你的長期指引選擇了它（由 ${source} 作答）。`;
-      case "en-XA":
-        return `[Åûţöɱáţîç çĥöšé ${computer}: ţĥé ðéçîšîöñ ɱöðéļ þîçķéð îţ, ŕéáðîñĝ ýöûŕ šţáñðîñĝ ðîŕéçţîöñš (áñšŵéŕéð ƀý ${source}). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Automatic chose ‬${computer}‮: the decision model picked it, reading your standing directions (answered by ‬${source}‮).‬`;
-    }
-    return `Automatic chose ${computer}: the decision model picked it, reading your standing directions (answered by ${source}).`;
-  }
-  function recordNoteTaskPlacedRoom(input2) {
-    const computer = input2.computer;
-    switch (currentLanguage()) {
-      case "ar":
-        return `اختار التلقائي ${computer}: يستطيع تشغيل هذا المشروع وكان لديه متسع للبدء.`;
-      case "cs":
-        return `Režim „Automaticky“ vybral počítač ${computer}: může spouštět tento projekt a měl volnou kapacitu ke spuštění.`;
-      case "de":
-        return `Automatisch hat ${computer} gewählt: Er kann dieses Projekt ausführen und hatte Platz zum Starten.`;
-      case "es":
-        return `Automático eligió ${computer}: puede ejecutar este proyecto y tenía espacio para empezar.`;
-      case "fr":
-        return `Automatique a choisi ${computer} : il peut faire tourner ce projet et avait la place de démarrer.`;
-      case "ja":
-        return `自動は ${computer} を選びました：このプロジェクトを実行でき、開始する余裕がありました。`;
-      case "ko":
-        return `자동이 ${computer}을(를) 골랐어요: 이 프로젝트를 실행할 수 있고 시작할 여유가 있었어요.`;
-      case "pl":
-        return `Automatycznie wybrano ${computer}: może uruchomić ten projekt i było na nim miejsce na start.`;
-      case "pt-BR":
-        return `O modo Automático escolheu ${computer}: ele pode rodar este projeto e tinha espaço para começar.`;
-      case "ru":
-        return `Автоматически выбран ${computer}: он может работать с этим проектом, и на нём было место для запуска.`;
-      case "vi":
-        return `Tự động đã chọn ${computer}: máy này có thể chạy dự án này và còn chỗ để bắt đầu.`;
-      case "zh-Hans":
-        return `自动选择了 ${computer}：它可以运行这个项目，并且有空间开始。`;
-      case "zh-Hant":
-        return `自動選擇了 ${computer}：它能執行這個專案，且有空間開始。`;
-      case "en-XA":
-        return `[Åûţöɱáţîç çĥöšé ${computer}: îţ çáñ ŕûñ ţĥîš þŕöĵéçţ áñð ĥáð ŕööɱ ţö šţáŕţ. ~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Automatic chose ‬${computer}‮: it can run this project and had room to start.‬`;
-    }
-    return `Automatic chose ${computer}: it can run this project and had room to start.`;
-  }
-  function recordNoteTaskPlacedRoomBesideBasis(input2) {
-    const computer = input2.computer;
-    const key = input2.key;
-    switch (currentLanguage()) {
-      case "ar":
-        return `اختار التلقائي ${computer}: يستطيع تشغيل هذا المشروع وكان لديه متسع للبدء. أبقى ذلك المهمة بجانب أساسها، ${key}، دون تغيير تفضيل النموذج.`;
-      case "cs":
-        return `Režim „Automaticky“ vybral počítač ${computer}: může spouštět tento projekt a měl volnou kapacitu ke spuštění. Úkol tak zůstal vedle svého základu, úkolu ${key}, beze změny preferovaného modelu.`;
-      case "de":
-        return `Automatisch hat ${computer} gewählt: Er kann dieses Projekt ausführen und hatte Platz zum Starten. So blieb die Aufgabe bei ihrer Grundlage ${key}, ohne dass sich die Modellvorliebe geändert hat.`;
-      case "es":
-        return `Automático eligió ${computer}: puede ejecutar este proyecto y tenía espacio para empezar. Así la tarea quedó junto a su base, ${key}, sin cambiar la preferencia de modelo.`;
-      case "fr":
-        return `Automatique a choisi ${computer} : il peut faire tourner ce projet et avait la place de démarrer. La tâche est ainsi restée à côté de sa base, ${key}, sans changer la préférence de modèle.`;
-      case "ja":
-        return `自動は ${computer} を選びました：このプロジェクトを実行でき、開始する余裕がありました。これにより、モデルの優先順位を変えずに、タスクを土台の ${key} と同じ場所に置きました。`;
-      case "ko":
-        return `자동이 ${computer}을(를) 골랐어요: 이 프로젝트를 실행할 수 있고 시작할 여유가 있었어요. 모델 선호를 바꾸지 않고 이 작업을 바탕이 되는 작업 ${key} 곁에 두었어요.`;
-      case "pl":
-        return `Automatycznie wybrano ${computer}: może uruchomić ten projekt i było na nim miejsce na start. Dzięki temu zadanie zostało obok swojej podstawy, zadania ${key}, bez zmiany preferencji modelu.`;
-      case "pt-BR":
-        return `O modo Automático escolheu ${computer}: ele pode rodar este projeto e tinha espaço para começar. Isso manteve a tarefa junto da tarefa em que ela se baseia, ${key}, sem mudar a preferência de modelo.`;
-      case "ru":
-        return `Автоматически выбран ${computer}: он может работать с этим проектом, и на нём было место для запуска. Так задача осталась рядом с задачей ${key}, на которой она основана, без изменения предпочтений моделей.`;
-      case "vi":
-        return `Tự động đã chọn ${computer}: máy này có thể chạy dự án này và còn chỗ để bắt đầu. Nhờ vậy tác vụ ở cùng chỗ với tác vụ mà nó dựa trên, ${key}, mà không thay đổi ưu tiên mô hình.`;
-      case "zh-Hans":
-        return `自动选择了 ${computer}：它可以运行这个项目，并且有空间开始。这让任务与它所基于的 ${key} 留在一处，且没有改变模型偏好。`;
-      case "zh-Hant":
-        return `自動選擇了 ${computer}：它能執行這個專案，且有空間開始。這讓任務留在它所依據的 ${key} 旁邊，沒有改變模型偏好。`;
-      case "en-XA":
-        return `[Åûţöɱáţîç çĥöšé ${computer}: îţ çáñ ŕûñ ţĥîš þŕöĵéçţ áñð ĥáð ŕööɱ ţö šţáŕţ. Ţĥîš ķéþţ ţĥé ţášķ ƀéšîðé îţš ƀášîš, ${key}, ŵîţĥöûţ çĥáñĝîñĝ ɱöðéļ þŕéƒéŕéñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Automatic chose ‬${computer}‮: it can run this project and had room to start. This kept the task beside its basis, ‬${key}‮, without changing model preference.‬`;
-    }
-    return `Automatic chose ${computer}: it can run this project and had room to start. This kept the task beside its basis, ${key}, without changing model preference.`;
-  }
   function recordNoteTaskQueued() {
     switch (currentLanguage()) {
       case "ar":
@@ -312668,10 +312522,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     recordNoteTaskMergeSetToStartWhy,
     recordNoteTaskPinnedFirstmate,
     recordNoteTaskPinnedYou,
-    recordNoteTaskPlacedPicked,
-    recordNoteTaskPlacedPickedBy,
-    recordNoteTaskPlacedRoom,
-    recordNoteTaskPlacedRoomBesideBasis,
     recordNoteTaskQueued,
     recordNoteTaskReportHeld,
     recordNoteTaskRequiredActionCorrected,
@@ -320530,10 +320380,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "recordNoteTaskMergeSetToStartWhy": ["key", "title", "why"],
     "recordNoteTaskPinnedFirstmate": [],
     "recordNoteTaskPinnedYou": [],
-    "recordNoteTaskPlacedPicked": ["computer"],
-    "recordNoteTaskPlacedPickedBy": ["computer", "source"],
-    "recordNoteTaskPlacedRoom": ["computer"],
-    "recordNoteTaskPlacedRoomBesideBasis": ["computer", "key"],
     "recordNoteTaskQueued": [],
     "recordNoteTaskReportHeld": ["summary"],
     "recordNoteTaskRequiredActionCorrected": ["fields", "reason", "who"],

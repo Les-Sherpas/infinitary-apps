@@ -6441,10 +6441,6 @@
     <string name="recordNoteTaskMergeSetToStartWhy">ضُبطت لتبدأ تلقائيًا حين دُمجت «%2$s» (%1$s)، كما ذكرت بطاقة دمجها: %3$s</string>
     <string name="recordNoteTaskPinnedFirstmate">ثبّت نائب القبطان هذه المهمة في أعلى المهام.</string>
     <string name="recordNoteTaskPinnedYou">قمتَ بتثبيت هذه المهمة في أعلى المهام.</string>
-    <string name="recordNoteTaskPlacedPicked">اختار التلقائي %1$s: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة.</string>
-    <string name="recordNoteTaskPlacedPickedBy">اختار التلقائي %1$s: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة (أجاب عنه %2$s).</string>
-    <string name="recordNoteTaskPlacedRoom">اختار التلقائي %1$s: يستطيع تشغيل هذا المشروع وكان لديه متسع للبدء.</string>
-    <string name="recordNoteTaskPlacedRoomBesideBasis">اختار التلقائي %1$s: يستطيع تشغيل هذا المشروع وكان لديه متسع للبدء. أبقى ذلك المهمة بجانب أساسها، %2$s، دون تغيير تفضيل النموذج.</string>
     <string name="recordNoteTaskQueued">وضعتَ هذه المهمة في قائمة الانتظار. تبدأ من تلقاء نفسها عندما لا يعيقها شيء.</string>
     <string name="recordNoteTaskReportHeld">حُفظ التقرير كما قُدّم، ويُحتسب عند انتهاء الدور: %1$s</string>
     <string name="recordNoteTaskRequiredActionCorrected">صحّح %3$s حقول الإجراء المطلوب (%1$s): %2$s</string>

@@ -5456,10 +5456,6 @@
     <string name="recordNoteTaskMergeSetToStartWhy">được đặt để tự khởi chạy khi “%2$s” (%1$s) được gộp, như thẻ gộp của nó đã liệt kê: %3$s</string>
     <string name="recordNoteTaskPinnedFirstmate">Thuyền phó của bạn đã ghim tác vụ này lên đầu mục Tác vụ.</string>
     <string name="recordNoteTaskPinnedYou">Bạn đã ghim tác vụ này lên đầu mục Tác vụ.</string>
-    <string name="recordNoteTaskPlacedPicked">Tự động đã chọn %1$s: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn.</string>
-    <string name="recordNoteTaskPlacedPickedBy">Tự động đã chọn %1$s: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn (do %2$s trả lời).</string>
-    <string name="recordNoteTaskPlacedRoom">Tự động đã chọn %1$s: máy này có thể chạy dự án này và còn chỗ để bắt đầu.</string>
-    <string name="recordNoteTaskPlacedRoomBesideBasis">Tự động đã chọn %1$s: máy này có thể chạy dự án này và còn chỗ để bắt đầu. Nhờ vậy tác vụ ở cùng chỗ với tác vụ mà nó dựa trên, %2$s, mà không thay đổi ưu tiên mô hình.</string>
     <string name="recordNoteTaskQueued">Bạn đã đưa tác vụ này vào hàng chờ. Tác vụ sẽ tự khởi chạy khi không còn gì tạm giữ nó.</string>
     <string name="recordNoteTaskReportHeld">báo cáo được lưu đúng như lúc tạo, sẽ được tính khi lượt kết thúc: %1$s</string>
     <string name="recordNoteTaskRequiredActionCorrected">%3$s đã sửa %1$s của bước bắt buộc: %2$s</string>

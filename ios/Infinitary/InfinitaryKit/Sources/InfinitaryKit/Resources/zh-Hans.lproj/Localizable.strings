@@ -4862,10 +4862,6 @@
 "recordNoteTaskMergeSetToStartWhy" = "按它的合并卡片所列，设为在“%2$@”（%1$@）合并时自动开始：%3$@";
 "recordNoteTaskPinnedFirstmate" = "你的大副把这个任务固定在了任务顶部。";
 "recordNoteTaskPinnedYou" = "你把这个任务固定在了任务顶部。";
-"recordNoteTaskPlacedPicked" = "自动选择了 %1$@：决定模型根据你的长期指引选择了它。";
-"recordNoteTaskPlacedPickedBy" = "自动选择了 %1$@：决定模型根据你的长期指引选择了它（由 %2$@ 回答）。";
-"recordNoteTaskPlacedRoom" = "自动选择了 %1$@：它可以运行这个项目，并且有空间开始。";
-"recordNoteTaskPlacedRoomBesideBasis" = "自动选择了 %1$@：它可以运行这个项目，并且有空间开始。这让任务与它所基于的 %2$@ 留在一处，且没有改变模型偏好。";
 "recordNoteTaskQueued" = "你把这个任务放入了队列。没有任何暂缓时，它会自动开始。";
 "recordNoteTaskReportHeld" = "汇报已在提交时原样保存，这一轮结束时才计入：%1$@";
 "recordNoteTaskRequiredActionCorrected" = "%3$@ 更正了所需操作的 %1$@：%2$@";

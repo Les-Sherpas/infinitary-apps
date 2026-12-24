@@ -4862,10 +4862,6 @@
 "recordNoteTaskMergeSetToStartWhy" = "dispuesta para iniciarse sola cuando se fusionó «%2$@» (%1$@), como indicaba su tarjeta de fusión: %3$@";
 "recordNoteTaskPinnedFirstmate" = "Tu primer oficial fijó esta tarea arriba en Tareas.";
 "recordNoteTaskPinnedYou" = "Fijaste esta tarea arriba en Tareas.";
-"recordNoteTaskPlacedPicked" = "Automático eligió %1$@: el modelo de decisiones eligió esa computadora según tus directrices permanentes.";
-"recordNoteTaskPlacedPickedBy" = "Automático eligió %1$@: el modelo de decisiones eligió esa computadora según tus directrices permanentes (respondió %2$@).";
-"recordNoteTaskPlacedRoom" = "Automático eligió %1$@: puede ejecutar este proyecto y tenía espacio para empezar.";
-"recordNoteTaskPlacedRoomBesideBasis" = "Automático eligió %1$@: puede ejecutar este proyecto y tenía espacio para empezar. Así la tarea quedó junto a su base, %2$@, sin cambiar la preferencia de modelo.";
 "recordNoteTaskQueued" = "Pusiste esta tarea en cola. Se inicia sola cuando nada la retiene.";
 "recordNoteTaskReportHeld" = "informe guardado al hacerse; cuenta cuando termine el turno: %1$@";
 "recordNoteTaskRequiredActionCorrected" = "%3$@ corrigió %1$@ de la acción requerida: %2$@";

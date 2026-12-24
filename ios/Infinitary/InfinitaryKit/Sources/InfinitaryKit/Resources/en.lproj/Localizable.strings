@@ -4862,10 +4862,6 @@
 "recordNoteTaskMergeSetToStartWhy" = "set to start on its own when \"%2$@\" (%1$@) merged, as its merge card listed: %3$@";
 "recordNoteTaskPinnedFirstmate" = "Your first mate pinned this task to the top of Tasks.";
 "recordNoteTaskPinnedYou" = "You pinned this task to the top of Tasks.";
-"recordNoteTaskPlacedPicked" = "Automatic chose %1$@: the decision model picked it, reading your standing directions.";
-"recordNoteTaskPlacedPickedBy" = "Automatic chose %1$@: the decision model picked it, reading your standing directions (answered by %2$@).";
-"recordNoteTaskPlacedRoom" = "Automatic chose %1$@: it can run this project and had room to start.";
-"recordNoteTaskPlacedRoomBesideBasis" = "Automatic chose %1$@: it can run this project and had room to start. This kept the task beside its basis, %2$@, without changing model preference.";
 "recordNoteTaskQueued" = "You queued this task. It starts by itself when nothing holds it.";
 "recordNoteTaskReportHeld" = "report saved as it was made, counted when the turn ends: %1$@";
 "recordNoteTaskRequiredActionCorrected" = "%3$@ corrected the required action's %1$@: %2$@";

@@ -5058,10 +5058,6 @@ recordNoteTaskMergeSetToStart	key,title
 recordNoteTaskMergeSetToStartWhy	key,title,why	
 recordNoteTaskPinnedFirstmate		
 recordNoteTaskPinnedYou		
-recordNoteTaskPlacedPicked	computer	
-recordNoteTaskPlacedPickedBy	computer,source	
-recordNoteTaskPlacedRoom	computer	
-recordNoteTaskPlacedRoomBesideBasis	computer,key	
 recordNoteTaskQueued		
 recordNoteTaskReportHeld	summary	
 recordNoteTaskRequiredActionCorrected	fields,reason,who	

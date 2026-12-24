@@ -5850,10 +5850,6 @@
     <string name="recordNoteTaskMergeSetToStartWhy">dispuesta para iniciarse sola cuando se fusionó «%2$s» (%1$s), como indicaba su tarjeta de fusión: %3$s</string>
     <string name="recordNoteTaskPinnedFirstmate">Tu primer oficial fijó esta tarea arriba en Tareas.</string>
     <string name="recordNoteTaskPinnedYou">Fijaste esta tarea arriba en Tareas.</string>
-    <string name="recordNoteTaskPlacedPicked">Automático eligió %1$s: el modelo de decisiones eligió esa computadora según tus directrices permanentes.</string>
-    <string name="recordNoteTaskPlacedPickedBy">Automático eligió %1$s: el modelo de decisiones eligió esa computadora según tus directrices permanentes (respondió %2$s).</string>
-    <string name="recordNoteTaskPlacedRoom">Automático eligió %1$s: puede ejecutar este proyecto y tenía espacio para empezar.</string>
-    <string name="recordNoteTaskPlacedRoomBesideBasis">Automático eligió %1$s: puede ejecutar este proyecto y tenía espacio para empezar. Así la tarea quedó junto a su base, %2$s, sin cambiar la preferencia de modelo.</string>
     <string name="recordNoteTaskQueued">Pusiste esta tarea en cola. Se inicia sola cuando nada la retiene.</string>
     <string name="recordNoteTaskReportHeld">informe guardado al hacerse; cuenta cuando termine el turno: %1$s</string>
     <string name="recordNoteTaskRequiredActionCorrected">%3$s corrigió %1$s de la acción requerida: %2$s</string>

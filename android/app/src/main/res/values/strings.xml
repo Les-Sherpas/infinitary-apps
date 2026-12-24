@@ -5653,10 +5653,6 @@
     <string name="recordNoteTaskMergeSetToStartWhy">set to start on its own when \"%2$s\" (%1$s) merged, as its merge card listed: %3$s</string>
     <string name="recordNoteTaskPinnedFirstmate">Your first mate pinned this task to the top of Tasks.</string>
     <string name="recordNoteTaskPinnedYou">You pinned this task to the top of Tasks.</string>
-    <string name="recordNoteTaskPlacedPicked">Automatic chose %1$s: the decision model picked it, reading your standing directions.</string>
-    <string name="recordNoteTaskPlacedPickedBy">Automatic chose %1$s: the decision model picked it, reading your standing directions (answered by %2$s).</string>
-    <string name="recordNoteTaskPlacedRoom">Automatic chose %1$s: it can run this project and had room to start.</string>
-    <string name="recordNoteTaskPlacedRoomBesideBasis">Automatic chose %1$s: it can run this project and had room to start. This kept the task beside its basis, %2$s, without changing model preference.</string>
     <string name="recordNoteTaskQueued">You queued this task. It starts by itself when nothing holds it.</string>
     <string name="recordNoteTaskReportHeld">report saved as it was made, counted when the turn ends: %1$s</string>
     <string name="recordNoteTaskRequiredActionCorrected">%3$s corrected the required action\'s %1$s: %2$s</string>

@@ -4862,10 +4862,6 @@
 "recordNoteTaskMergeSetToStartWhy" = "so eingestellt, dass sie von selbst startet, als „%2$@“ (%1$@) zusammengeführt wurde, wie die Karte zum Zusammenführen es vorsah: %3$@";
 "recordNoteTaskPinnedFirstmate" = "Dein erster Offizier hat diese Aufgabe oben in Aufgaben angeheftet.";
 "recordNoteTaskPinnedYou" = "Du hast diese Aufgabe oben in Aufgaben angeheftet.";
-"recordNoteTaskPlacedPicked" = "Automatisch hat %1$@ gewählt: Das Entscheidungsmodell hat ihn ausgewählt, nachdem es deine dauerhaften Vorgaben gelesen hat.";
-"recordNoteTaskPlacedPickedBy" = "Automatisch hat %1$@ gewählt: Das Entscheidungsmodell hat ihn ausgewählt, nachdem es deine dauerhaften Vorgaben gelesen hat (beantwortet von %2$@).";
-"recordNoteTaskPlacedRoom" = "Automatisch hat %1$@ gewählt: Er kann dieses Projekt ausführen und hatte Platz zum Starten.";
-"recordNoteTaskPlacedRoomBesideBasis" = "Automatisch hat %1$@ gewählt: Er kann dieses Projekt ausführen und hatte Platz zum Starten. So blieb die Aufgabe bei ihrer Grundlage %2$@, ohne dass sich die Modellvorliebe geändert hat.";
 "recordNoteTaskQueued" = "Du hast diese Aufgabe eingereiht. Sie startet von selbst, sobald nichts sie zurückhält.";
 "recordNoteTaskReportHeld" = "Bericht beim Erstellen gespeichert, zählt, wenn der Durchgang endet: %1$@";
 "recordNoteTaskRequiredActionCorrected" = "%3$@ hat %1$@ des erforderlichen Schritts korrigiert: %2$@";

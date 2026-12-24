@@ -4862,10 +4862,6 @@
 "recordNoteTaskMergeSetToStartWhy" = "병합 카드에 적힌 대로 \"%2$@\" (%1$@)이(가) 병합되면 알아서 시작하도록 설정됐어요: %3$@";
 "recordNoteTaskPinnedFirstmate" = "일등항해사가 이 작업을 작업 맨 위에 고정했어요.";
 "recordNoteTaskPinnedYou" = "선장님이 이 작업을 작업 맨 위에 고정했어요.";
-"recordNoteTaskPlacedPicked" = "자동이 %1$@을(를) 골랐어요: 결정 모델이 지침을 읽고 이 컴퓨터를 선택했어요.";
-"recordNoteTaskPlacedPickedBy" = "자동이 %1$@을(를) 골랐어요: 결정 모델이 지침을 읽고 이 컴퓨터를 선택했어요 (%2$@이(가) 답함).";
-"recordNoteTaskPlacedRoom" = "자동이 %1$@을(를) 골랐어요: 이 프로젝트를 실행할 수 있고 시작할 여유가 있었어요.";
-"recordNoteTaskPlacedRoomBesideBasis" = "자동이 %1$@을(를) 골랐어요: 이 프로젝트를 실행할 수 있고 시작할 여유가 있었어요. 모델 선호를 바꾸지 않고 이 작업을 바탕이 되는 작업 %2$@ 곁에 두었어요.";
 "recordNoteTaskQueued" = "선장님이 이 작업을 대기열에 넣었어요. 막는 것이 없으면 저절로 시작해요.";
 "recordNoteTaskReportHeld" = "보고를 작성된 그대로 저장했고, 차례가 끝나면 반영해요: %1$@";
 "recordNoteTaskRequiredActionCorrected" = "%3$@이(가) 필수 조치의 %1$@을(를) 바로잡았어요: %2$@";
