@@ -3,14 +3,15 @@ import Testing
 @testable import InfinitaryKit
 
 /// Outside request #660 (the captain's answer: plain http opens to names on the Private sites list): the phone reads the
-/// list once the computer is in reach and follows its push, so a card's body and thread link what the computer links.
-/// Android's PhonePrivateSitesTest reads the same, and also a reload's second read.
+/// list once the computer is in reach, follows its push and reads it again on a reload, so a card's body and thread
+/// link what the computer links. Android's PhonePrivateSitesTest reads the same.
 @MainActor @Suite struct PhonePrivateSitesSessionTests {
-    /// A first mate's computer whose Private sites list holds `macbook`; the sample home answers every other read.
+    /// A first mate's computer whose Private sites list holds `sites`; the sample home answers every other read.
     final class Computer: PhoneSocket, @unchecked Sendable {
         private let home = PhoneSampleHome(), socket: PhoneSampleSocket
+        private let sites: [String]
         private(set) var listReads = 0
-        init() { socket = home.connect() }
+        init(sites: [String] = ["macbook"]) { self.sites = sites; socket = home.connect() }
 
         func send(_ message: URLSessionWebSocketTask.Message) async throws {
             guard case .string(let text) = message,
@@ -21,7 +22,7 @@ import Testing
             } else if frame["channel"] as? String == PhoneRequest.privateSites.rawValue {
                 listReads += 1
                 say(["t": "result", "id": frame["id"] ?? 0, "ok": true,
-                     "value": ["available": true, "sites": ["macbook"]]])
+                     "value": ["available": true, "sites": sites]])
             } else { try await socket.send(message) }
         }
         func say(_ frame: [String: Any]) {
@@ -63,5 +64,36 @@ import Testing
             try await Task.sleep(for: .milliseconds(1))
         }
         #expect(computer.listReads == 1)
+    }
+
+    /// A name removed while the phone was out of reach must not keep opening: a reload reads the list again.
+    @Test func aReloadReadsTheListAgain() async throws {
+        let first = Computer(sites: ["macbook"]), second = Computer(sites: ["studio"])
+        let dials = Dials([first, second])
+        let session = ReadOnlySession(mac: JoinedMac(addresses: [], pin: String(repeating: "a", count: 43), deviceID: "phone-1", name: "Studio"),
+                                      phone: nil, sampleHome: nil, dialer: { dials.next() })
+        session.start()
+        defer { session.stop() }
+        var deadline = ContinuousClock.now + .seconds(20)
+        while session.privateSites != ["macbook"] {
+            try #require(ContinuousClock.now < deadline, "The phone never read the list")
+            try await Task.sleep(for: .milliseconds(1))
+        }
+        // The computer goes away; the phone dials again, and the next computer's reload welcome reads its list.
+        first.cancel(with: .goingAway, reason: nil)
+        deadline = ContinuousClock.now + .seconds(60)
+        while session.privateSites != ["studio"] {
+            try #require(ContinuousClock.now < deadline, "The list stayed \(session.privateSites)")
+            try await Task.sleep(for: .milliseconds(5))
+        }
+        #expect(second.listReads == 1)
+    }
+
+    /// The computers the phone dials, in order; the last answers every later dial.
+    final class Dials: @unchecked Sendable {
+        private var left: [Computer]
+        private let lock = NSLock()
+        init(_ computers: [Computer]) { left = computers }
+        func next() -> Computer { lock.withLock { left.count > 1 ? left.removeFirst() : left[0] } }
     }
 }

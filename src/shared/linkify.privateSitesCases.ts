@@ -7,7 +7,8 @@
  *
  * Each host is typed with what it is and which entries cover it, so a case's
  * expected answer is read from this table, never from the code under check.
- * Seeded, so every run and every generated fixture holds the same cases.
+ * The computer's check takes every case (`cardOpenAllCases`); the phones'
+ * fixture takes a seeded sample (`cardOpenCases`), the same on every run.
  */
 
 type Host = {
@@ -90,10 +91,7 @@ function expectedOpens(scheme: string, host: Host, sites: readonly string[]): bo
   return host.coveredBy.some((entry) => sites.includes(entry));
 }
 
-export function cardOpenCasesWithExpected(
-  count = CARD_OPEN_CASES,
-  seed = CARD_OPEN_SEED,
-): CardOpenCase[] {
+export function cardOpenCases(count = CARD_OPEN_CASES, seed = CARD_OPEN_SEED): CardOpenCase[] {
   const next = seeded(seed);
   const pick = <T>(from: readonly T[]): T => from[Math.floor(next() * from.length)] as T;
   const cases: CardOpenCase[] = [];
@@ -133,11 +131,3 @@ export function cardOpenAllCases(): CardOpenCase[] {
 /** The size of `cardOpenAllCases`: schemes x hosts x every subset of the entries x (none or one address-shaped entry). */
 export const CARD_OPEN_ALL_CASES =
   SCHEMES.length * HOSTS.length * (1 << ENTRIES.length) * (1 + ADDRESS_SHAPED_ENTRIES.length);
-
-/**
- * The seeded sample the phones replay from PhoneCardOpens.generated.json, with
- * the table's own answer: the whole table would make the fixture megabytes.
- */
-export function cardOpenCases(): CardOpenCase[] {
-  return cardOpenCasesWithExpected();
-}

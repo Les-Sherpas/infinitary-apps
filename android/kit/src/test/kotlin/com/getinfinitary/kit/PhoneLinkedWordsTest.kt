@@ -26,8 +26,8 @@ class PhoneLinkedWordsTest {
     }
 
     /**
-     * #660: the phone's opener answers each generated address and Private sites list as the computer's `isSafeCardHref`
-     * does (src/shared/linkify.privateSitesCases.ts, written by scripts/generate-phone-scene.ts).
+     * #660: the phone's opener gives each sampled address and Private sites list the answer of the typed case table the
+     * computer's own check covers (src/shared/linkify.privateSitesCases.ts, written by scripts/generate-phone-scene.ts).
      */
     @Test fun opensEachAddressAsTheComputerDoes() {
         val openings = iosFixture("PhoneCardOpens.generated.json").list

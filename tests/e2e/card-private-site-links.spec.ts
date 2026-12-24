@@ -3,12 +3,14 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { PRIVATE_SITES_WORDS } from "../../src/shared/privateSites";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { leaveSettings } from "./handoverCards";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
+import { regionShot } from "./pictures";
 import { settingsSection } from "./settings";
 import { cardThread, clickInBody, showCard, shownEntry } from "./stack";
 import { pressKey, runFromSearch, typeInto } from "./windowKeys";
@@ -124,10 +126,14 @@ test("a private site listed in Settings opens over plain http from a card's body
         exact: true,
       });
       const field = section.getByRole("textbox", { name: PRIVATE_SITES_WORDS.field, exact: true });
+      // The box's lead says listed sites open from cards too.
+      await expect(section.getByText(m.settingsPrivateSitesLead(), { exact: true })).toBeVisible();
       await pressKey(chip, "Enter");
       await typeInto(field, "macbook");
       await pressKey(field, "Enter");
       await expect(section.locator('[data-private-site="macbook"]')).toBeVisible();
+      await regionShot(section, test.info().outputPath("settings-private-sites.png"));
+      // Settings takes the card stack's place, so the card shows again after it; the step below sees a live add.
       await leaveSettings(page);
       await showCard(page, TITLE);
       if ((await cue.count()) > 0 && (await threadLink.count()) === 0) await cue.click();
@@ -160,6 +166,16 @@ test("a private site listed in Settings opens over plain http from a card's body
       await expect
         .poll(() => opened(launched))
         .toEqual([LOOPBACK, HTTPS, LISTED, LISTED, LISTED, LOOPBACK]);
+    });
+
+    await test.step("listing the name again while the card shows links it at once, without reopening", async () => {
+      await page.evaluate(() => window.infinitary.browser.addPrivateSite("macbook"));
+      await expect(bodyLink).toBeVisible();
+      await expect(threadLink).toBeVisible();
+      await clickInBody(bodyLink);
+      await expect
+        .poll(() => opened(launched))
+        .toEqual([LOOPBACK, HTTPS, LISTED, LISTED, LISTED, LOOPBACK, LISTED]);
     });
   } finally {
     await launched.close();

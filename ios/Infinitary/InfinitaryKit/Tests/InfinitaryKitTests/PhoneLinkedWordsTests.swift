@@ -35,8 +35,8 @@ struct PhoneLinkedWordsTests {
         }
     }
 
-    /// #660: the phone's opener answers each generated address and Private sites list as the computer's
-    /// `isSafeCardHref` does (src/shared/linkify.privateSitesCases.ts, written by scripts/generate-phone-scene.ts).
+    /// #660: the phone's opener gives each sampled address and Private sites list the answer of the typed case table the
+    /// computer's own check covers (src/shared/linkify.privateSitesCases.ts, written by scripts/generate-phone-scene.ts).
     @Test func opensEachAddressAsTheComputerDoes() throws {
         let url = try #require(Bundle.module.url(forResource: "PhoneCardOpens.generated", withExtension: "json", subdirectory: "Fixtures"))
         let openings = try JSONDecoder().decode([Opening].self, from: Data(contentsOf: url))

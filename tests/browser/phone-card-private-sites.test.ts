@@ -4,8 +4,9 @@ import { commands } from "vitest/browser";
 /**
  * Outside request #660 (the captain's answer: plain http opens to names on the Private sites list): the phone's own
  * card page (`cardHost.ts`) hands the list the phone heard to the body's bridge at mount and on each change, so the
- * body links a listed name's plain http address and unlinks it when the name leaves the list, as the Mac does. A
- * written-out address stays words either way. The page runs as the phone's web view holds it, beside a stand-in for
+ * body links a listed name's plain http address and unlinks it when the name leaves the list, as the Mac does, and
+ * a press on it reaches native code, which opens it after checking only its scheme. A written-out address stays
+ * words either way. The page runs as the phone's web view holds it, beside a stand-in for
  * the phone's native code.
  */
 
@@ -28,12 +29,14 @@ const linked = () =>
       )).toString(),
   );
 
-test("the phone's card page links a listed name's plain http address and unlinks it when the list drops it", async () => {
+test("the phone's card page links a listed name's plain http address, opens it on a press, and unlinks it when the list drops it", async () => {
+  const opened: string[] = [];
   window.webkit = {
     messageHandlers: {
       cardHost: {
         postMessage: async (message) => {
-          const asked = message as { type: string; scripts?: string[] };
+          const asked = message as { type: string; scripts?: string[]; href?: string };
+          if (asked.type === "link" && asked.href) opened.push(asked.href);
           return asked.type === "hash" ? Promise.all((asked.scripts ?? []).map(scriptHash)) : null;
         },
       },
@@ -50,6 +53,8 @@ test("the phone's card page links a listed name's plain http address and unlinks
     privateSites: ["macbook"],
   });
   await expect.poll(linked).toEqual([LISTED, "http://localhost:5173/"]);
+  await commands.clickInFrame("Card body", `a[href="${LISTED}"]`, { x: 0.5, y: 0.5 });
+  await expect.poll(() => opened).toEqual([LISTED]);
 
   window.phoneCard.privateSites([]);
   await expect.poll(linked).toEqual(["http://localhost:5173/"]);
