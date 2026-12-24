@@ -17,17 +17,22 @@ import {
 import { dirname, join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { PlacedTasks } from "../helper/placedTasks";
 import { appPathsFor } from "../paths";
+import { openInMemoryDatabase } from "../storage/db";
 import { git } from "../workspace/git";
 import { unsharedBytes } from "../workspace/macFiles";
 import { cleanFiles, shareFiles } from "../workspace/sharedFiles";
 import { WorkspaceService } from "../workspace/workspaceService";
+import { homeRestingTasks } from "./homeTaskFiles";
 import {
   REST_MS,
   type RestingTask,
   RestingTaskFiles,
   type RestingTaskFilesOptions,
 } from "./restingTaskFiles";
+import { seedTask } from "./seedTask";
+import { TaskService } from "./taskService";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -190,6 +195,51 @@ describe("when a task's files may be freed", () => {
     record.lastWorked = NOW - REST_MS - 1;
     await files.sweep();
     expect(existsSync(built)).toBe(false);
+  });
+});
+
+describe("which tasks a computer lists for the pass", () => {
+  it("lists the home's open tasks by when each last worked, with only the copies the app made", () => {
+    const paths = appPathsFor(scratchDir("infinitary-resting-home-"));
+    let now = NOW;
+    const tasks = new TaskService({ db: openInMemoryDatabase(), now: () => now, strict: true });
+    const work = join(paths.worktreesDir, "copy");
+    const own = scratchDir("infinitary-resting-own-folder-");
+    seedTask(tasks, { id: "copy", title: "copy", status: "idle", worktreeDir: work });
+    seedTask(tasks, { id: "in-place", title: "in place", status: "idle", worktreeDir: own });
+    seedTask(tasks, { id: "closed", title: "closed", status: "cancelled" });
+    const turn = (file: string) =>
+      tasks.turns.setSessionFile("copy", join(paths.crewmatesDir, "copy", "sessions", file), {
+        file: join(paths.crewmatesDir, "copy", "sessions", file),
+        computer: "here",
+        device_id: null,
+        provider: null,
+        model: null,
+        account_id: null,
+        began: "start",
+      });
+    turn("one.jsonl");
+    now += 5_000;
+    turn("two.jsonl");
+
+    expect(homeRestingTasks(tasks, paths)).toEqual([
+      { id: "copy", work, temp: join(paths.crewmatesDir, "copy", "temp"), lastWorked: NOW + 5_000 },
+      {
+        id: "in-place",
+        work: null,
+        temp: join(paths.crewmatesDir, "in-place", "temp"),
+        lastWorked: null,
+      },
+    ]);
+  });
+
+  it("knows when a task here for another computer's home last worked", async () => {
+    const root = scratchDir("infinitary-resting-placed-");
+    const tasks = new PlacedTasks(join(root, "work"), join(root, "worktrees"));
+    expect(await tasks.lastWorked("placed-1")).toBeNull();
+    tasks.writeState("placed-1", { turn: 1, seq: 0, kept: 0, closed: false });
+    utimesSync(join(tasks.folders("placed-1").root, "state.json"), NOW / 1000, NOW / 1000);
+    expect(await tasks.lastWorked("placed-1")).toBe(NOW);
   });
 });
 
