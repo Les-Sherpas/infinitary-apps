@@ -187,7 +187,13 @@ describe("fmEventsFromPiEvent", () => {
       fmEventsFromPiEvent({ type: "turn_end", message: { stopReason: "stop" } }, "t1"),
     ).toEqual([{ type: "turn_end", taskId: "t1" }]);
     expect(
-      fmEventsFromPiEvent({ type: "turn_end", message: { stopReason: "aborted" } }, "t1"),
+      fmEventsFromPiEvent(
+        {
+          type: "turn_end",
+          message: { stopReason: "aborted", errorMessage: "Request was aborted" },
+        },
+        "t1",
+      ),
     ).toEqual([{ type: "turn_end", taskId: "t1" }]);
   });
 

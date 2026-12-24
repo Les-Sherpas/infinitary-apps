@@ -262,6 +262,12 @@ describe("the shadow's agents", () => {
       "LANG",
       "PATH",
     ]);
+    expect(env).toMatchObject({
+      CLAUDE_CODE_OAUTH_TOKEN: "plan-token",
+      CLAUDE_CONFIG_DIR: "/tmp/agent-home/.claude",
+      HOME: "/tmp/agent-home",
+      PATH: "/usr/bin",
+    });
     expect(() => claudeEnv({ token: "", home: "/tmp/agent-home" })).toThrow(
       /CLAUDE_CODE_OAUTH_TOKEN/,
     );

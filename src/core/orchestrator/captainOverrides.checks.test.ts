@@ -220,6 +220,10 @@ describe("CrewSupervisor", () => {
         await vi.waitFor(() => expect(mergeLabelOf(h)).toBe(MERGE_WORDS["merge-pr"]));
         expect(h.tasks.get(h.taskId)?.delivery).not.toHaveProperty("crewVerdict");
         expect(h.forge.merges).toEqual([]);
+        // A click on those passing checks merges at once, with nothing it still waits on.
+        h.supervisor.cardActions.act(h.card.id, "merge");
+        await vi.waitFor(() => expect(h.forge.merges).toEqual(["passed0002"]));
+        expect(h.authorization()?.waiting).toBeUndefined();
       });
 
       // INF-756: with his words passing the checks at the card's version, the
