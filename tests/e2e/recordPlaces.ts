@@ -60,6 +60,22 @@ export const RECORD_PLACES = [
 ] as const;
 export type RecordPlace = (typeof RECORD_PLACES)[number];
 
+/**
+ * Each place's limit on its middle run's processor time, in milliseconds:
+ * twice the slowest middle run on four Linux check runners, rounded up to ten
+ * and never over the journey's 250 ms line, which the minute pass meets. One
+ * runner took about twice another's time for the same work, so a limit nearer
+ * the readings would fail on a slow runner alone.
+ */
+export const PLACE_LIMIT_CPU_MS: Record<RecordPlace, number> = {
+  "machine ties": 10,
+  "board build and push": 90,
+  "first mate context": 50,
+  "ready sweep": 110,
+  "closed-task pass": 120,
+  "minute pass": 250,
+};
+
 export type PlaceReading = {
   place: RecordPlace;
   runs: number;
