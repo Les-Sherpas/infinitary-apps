@@ -5,7 +5,7 @@ import { join } from "node:path";
 import koffi from "koffi";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { bundleGuard } from "../../../tests/helpers/guardBundle";
-import { canPause, pausesOf } from "../../../tests/helpers/pausedProcess";
+import { canPause, pausesOf, WAKE_LIFTS_A_PAUSE } from "../../../tests/helpers/pausedProcess";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { silenceTimesAt } from "./rule";
 import { serverProcess } from "./serverProcess";
@@ -83,15 +83,18 @@ async function guarded(dataDir = scratchDir("infinitary-guarded-"), speed = SPEE
 }
 
 describe.runIf(canPause())("a server the system pauses", () => {
-  it("is woken in the same process and says how long it was silent", async () => {
-    const server = await guarded();
-    server.pauses().once();
-    await expect.poll(() => server.lines, { timeout: 60_000 }).toHaveLength(1);
-    expect(server.lines[0]?.outcome).toBe("woken");
-    expect(server.lines[0]?.silentMs).toBeGreaterThanOrEqual(TIMES.wakeAfter);
-    await server.answers();
-    expect(server.running()).toBe(true);
-  });
+  it.runIf(WAKE_LIFTS_A_PAUSE)(
+    "is woken in the same process and says how long it was silent",
+    async () => {
+      const server = await guarded();
+      server.pauses().once();
+      await expect.poll(() => server.lines, { timeout: 60_000 }).toHaveLength(1);
+      expect(server.lines[0]?.outcome).toBe("woken");
+      expect(server.lines[0]?.silentMs).toBeGreaterThanOrEqual(TIMES.wakeAfter);
+      await server.answers();
+      expect(server.running()).toBe(true);
+    },
+  );
 
   it("is ended once when no wake brings it back, and the next one within the hour is not", async () => {
     const first = await guarded();

@@ -8,7 +8,7 @@ import { SILENCE_RECORD_FILE } from "../../src/core/silence/record";
 import { silenceTimesAt } from "../../src/core/silence/rule";
 import { RUN_MARKER, RunMarkerSchema } from "../../src/main/runCommand";
 import { runLabelOf } from "../../src/shared/codeNames";
-import { canPause, pausesOf } from "../helpers/pausedProcess";
+import { canPause, pausesOf, WAKE_LIFTS_A_PAUSE } from "../helpers/pausedProcess";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
 import { endCommands, run, runEnv } from "./commandRun";
@@ -201,7 +201,7 @@ test("a first mate the system pauses is woken with its turn still going, and one
 });
 
 test("a first mate the system pauses once goes on in the same process with the turn it was in", async () => {
-  test.skip(!canPause(), "freezing a control group takes an administrator, which this one lacks");
+  test.skip(!WAKE_LIFTS_A_PAUSE, "Linux pauses no single program, so no wake there lifts a pause");
   test.setTimeout(240_000 + 4 * TIMES.wakeAfter);
   const provider = await startMockProvider({ scenarios: [heldMoveTurn] });
   try {

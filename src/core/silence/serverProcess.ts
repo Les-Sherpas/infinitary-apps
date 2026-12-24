@@ -1,4 +1,4 @@
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import koffi from "koffi";
 import {
   endWindowsRun,
@@ -56,8 +56,10 @@ export async function serverProcess(pid: number): Promise<ServerProcess | null> 
       if (now === null || now === "gone") return now;
       return now.birth === birth.birth ? { used: now.used, held: now.held } : "gone";
     },
+    // This lifts no pause on Linux, which freezes only a whole control group: the app's service
+    // keeps the guard in the server's own, frozen with it.
     wake: async () => {
-      if ((await signal("SIGCONT")) && platform === "linux") await thaw(pid);
+      await signal("SIGCONT");
     },
     kill: () => signal("SIGKILL"),
   };
@@ -131,23 +133,6 @@ function linuxReader(pid: number): PosixReader {
       return ended(pid) ? "gone" : null;
     }
   };
-}
-
-/**
- * Thaws the control group the server is in, where the group itself is
- * frozen and this account may write it. Linux's kernel pauses no single
- * program by itself, and a continue signal does not reach a frozen group.
- */
-async function thaw(pid: number): Promise<void> {
-  try {
-    const group = /^0::(\/.*)$/m.exec(await readFile(`/proc/${pid}/cgroup`, "utf8"))?.[1];
-    if (!group) return;
-    const file = `/sys/fs/cgroup${group === "/" ? "" : group}/cgroup.freeze`;
-    if ((await readFile(file, "utf8")).trim() !== "1") return;
-    await writeFile(file, "0");
-  } catch {
-    // Not a group of this account's, or no control groups here: there is nothing to thaw.
-  }
 }
 
 function windowsServer(pid: number): ServerProcess | null {

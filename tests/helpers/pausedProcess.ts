@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { existsSync, writeFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import koffi from "koffi";
 
@@ -11,7 +11,7 @@ import koffi from "koffi";
  * still.
  */
 export type Pauses = {
-  /** A pause one wake lifts. */
+  /** A pause one wake lifts, on a system where `WAKE_LIFTS_A_PAUSE`. */
   once: () => void;
   /** A pause that stays through every wake, until `letGo` or until the program is killed. */
   held: () => void;
@@ -35,6 +35,9 @@ const MAC_ONCE = macCall(
 );
 /** The system's own pause of one program, which no continue signal lifts. */
 const MAC_HELD = macCall('system.func("int pid_suspend(int pid)")(process.pid)');
+
+/** Linux pauses no single program by itself, so the guard has no pause there to wake a server from. */
+export const WAKE_LIFTS_A_PAUSE = process.platform !== "linux";
 
 /** Linux freezes only a control group, and making one takes an administrator, as a hosted runner's account is. */
 export function canPause(): boolean {
@@ -98,26 +101,26 @@ function changeCounts(pid: number, name: "NtSuspendProcess" | "NtResumeProcess",
 }
 
 /**
- * The program alone in a group this account may thaw, as systemd gives a
- * user's own service, inside one it may not.
+ * The program alone in a frozen group, for a server in which nothing runs. The
+ * app's own service keeps the guard in the server's group, so no wake is meant
+ * to lift this one.
  */
 function linuxPauses(pid: number): Pauses {
-  const outer = join(CGROUPS, `infinitary-test-${randomUUID()}`);
-  const own = join(outer, "server");
-  const sudo = (...args: string[]) => execFileSync("sudo", ["-n", ...args], { stdio: "pipe" });
+  const group = join(CGROUPS, `infinitary-test-${randomUUID()}`);
   const write = (file: string, text: string) =>
-    execFileSync("sudo", ["-n", "tee", file], {
+    execFileSync("sudo", ["-n", "tee", join(group, file)], {
       input: text,
       stdio: ["pipe", "ignore", "inherit"],
     });
-  sudo("mkdir", "-p", own);
-  sudo("chown", String(process.getuid?.()), join(own, "cgroup.freeze"));
-  write(join(own, "cgroup.procs"), String(pid));
+  execFileSync("sudo", ["-n", "mkdir", group], { stdio: "pipe" });
+  write("cgroup.procs", String(pid));
   return {
-    once: () => writeFileSync(join(own, "cgroup.freeze"), "1"),
-    held: () => write(join(outer, "cgroup.freeze"), "1"),
+    once: () => {
+      throw new Error("no wake lifts a pause on Linux");
+    },
+    held: () => write("cgroup.freeze", "1"),
     letGo: () => {
-      write(join(outer, "cgroup.freeze"), "0");
+      write("cgroup.freeze", "0");
       return true;
     },
   };

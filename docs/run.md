@@ -512,7 +512,8 @@ Every installed app starts one beside `<app> run` and beside `<app> work run`, o
   A reading that was never seen to move while the server ran is not trusted, and then nothing is done.
   Every reading, wake and end first checks the process by its birth, so a later program under its number is never touched.
 - **A wake** (`nextSilence` in `rule.ts`): after 60 seconds without a beat, the last 45 with no processor time, and again each minute.
-  It is a continue signal on a Mac and Linux, a resume on Windows, and on Linux also a thaw of the server's own control group where that is frozen.
+  It is a continue signal on a Mac and Linux, and a resume on Windows.
+  On Linux it lifts no pause: Linux pauses no single program by itself, so the guard there only restarts a server in which nothing runs.
   It does nothing to a server that runs, and a server stopped by a signal or held by a debugger is left as the person put it.
 - **A restart** needs every one of these at every look for 5 minutes: no processor time used, not stopped by a signal, the guard's own looks on time, the data folder taking a file and giving it back, the second thread ticking before the silence, and three wakes that changed nothing.
   A look that comes late, as after the computer slept, starts the 5 minutes again.
@@ -525,7 +526,7 @@ Every installed app starts one beside `<app> run` and beside `<app> work run`, o
   The guard keeps it in `silence-guard.json` in the data folder until the server, or for a computer that runs work its home (`inf:work:silent`), has it; its own notes go to `guard.log` there.
 - **What it cannot tell.**
   A program that suspends the server through the system's own call, as Process Explorer's Suspend does, looks the same as the system's pause.
-  On Linux a group frozen above the server's own, or one that holds the guard too, stays frozen.
+  Linux freezes only a whole control group, and the app's systemd service has the guard in the server's own: a frozen service stays frozen, guard and all, until it is let go.
 
 A development run has no guard unless `INFINITARY_SILENCE_GUARD` says how many times faster than real it counts, 1 for real time.
 
