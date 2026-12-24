@@ -12,7 +12,12 @@ import {
   FORGE_AXI_COMMAND,
   TASK_AXI_COMMAND,
 } from "../src/core/axi/appToolRegistry";
-import { ruleSentence } from "../src/core/axi/appToolSwitch";
+import {
+  commandOnlyNote,
+  commandOnlyTools,
+  ruleSentence,
+  servedAsTools,
+} from "../src/core/axi/appToolSwitch";
 import { runTaskAxiCli } from "../src/core/axi/cli";
 import { claudeToolServer } from "../src/core/claude/claudeTaskTools";
 import { renderRigorSection } from "../src/core/orchestrator/intentBrief";
@@ -80,12 +85,20 @@ const KINDS: (CrewmateProcedureFacts | undefined)[] = [
   { delivery: "none", rigor: "none" },
 ];
 
-const tools = piToolsOf(bindTools(CREWMATE_TOOLS, crewmateToolDelegate()));
+// A session on tools holds its command-only tools in its shell, told by a note, never as typed
+// tools (`crewSession.ts`), so a reading counts the note and not their schemas (INF-17052).
+const boundTools = bindTools(CREWMATE_TOOLS, crewmateToolDelegate());
+const tools = piToolsOf(servedAsTools(boundTools));
+const shellNote = commandOnlyNote(commandOnlyTools(boundTools));
 const readerTools = piToolsOf(bindTools(NON_BRIDGED_CREWMATE_TOOLS, crewmateToolDelegate()));
 const commandHelp = servedCommandHelp();
 
+function servedPrompt(systemPrompt: string): string {
+  return shellNote ? `${systemPrompt}\n\n${shellNote}` : systemPrompt;
+}
+
 function fixedTokens(systemPrompt: string): number {
-  return countFixed({ systemPrompt, tools, commandHelp });
+  return countFixed({ systemPrompt: servedPrompt(systemPrompt), tools, commandHelp });
 }
 
 function label(
@@ -279,6 +292,32 @@ const LEDGER: { rule: string; home: Home; says: string }[] = [
     rule: "an option that gets nothing the recommended one does not is left out",
     home: "prompt",
     says: "it gets something the others do not and gives something up",
+  },
+  // INF-17052's trim of fields a neighbouring served text already says.
+  {
+    rule: "a decision its captain's words settled loses its choices, and their message is its answer",
+    home: "prompt",
+    says: "its choices go and their message is its answer",
+  },
+  {
+    rule: "a stop names what says to pause or ask",
+    home: { command: TASK_AXI_COMMAND, verb: "report", flag: "--stop" },
+    says: "When the project's instructions, a check that asks for a person or the captain's words say to pause or ask",
+  },
+  {
+    rule: "a conflict repair's evidence compares the approved behavior",
+    home: { command: CHANGE_AXI_COMMAND, verb: "check", flag: "--conflict-repair" },
+    says: "Few lines or only conflicted files is not proof: compare behavior.",
+  },
+  {
+    rule: "captain guidance's evidence says why its impact is none or changed-work",
+    home: { command: CHANGE_AXI_COMMAND, verb: "check", flag: "--captain-guidance" },
+    says: "changed-work ends approval: do the work and show a new merge card. evidence says why.",
+  },
+  {
+    rule: "a filed test failure carries the failing test's path",
+    home: { command: TASK_AXI_COMMAND, verb: "followup" },
+    says: "For a test failure, pass test_failure true and test_path",
   },
 ];
 
@@ -670,7 +709,7 @@ describe("the crewmate's fixed context (INF-416 piece J)", () => {
         const fits = (tokens: number) =>
           localInputFits(
             {
-              systemPrompt,
+              systemPrompt: servedPrompt(systemPrompt),
               tools,
               messages: [{ role: "user", content: "x".repeat(tokens * 4), timestamp: 0 }],
             },

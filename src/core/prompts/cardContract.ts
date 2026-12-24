@@ -598,9 +598,9 @@ export const CARD_PARAMS = {
   firstmateSignsOff:
     "With reply alone and answers_message on your own card: ends it as read, as Done does, so the message it answers counts it. close_card withdraws it and answers nothing.",
   firstmateSettles:
-    "With reply alone and answers_message on your own decision whose choices the captain's words settled: what they decided, in a few words. Its choices go, and their message is its answer.",
+    "With reply alone and answers_message on your own decision, as CARD REPLIES says.",
   firstmatePutsOff:
-    "With reply alone and answers_message on your own card when the captain's words ask to see it later: the moment, as an action's until (kind date with at, an ISO time with its offset; close with task; event with integration, event and filter; or word). It leaves Waiting on you and the same card comes back then.",
+    "With reply alone and answers_message on your own card when the captain's words ask to see it later: the moment, as an action's until; a date's at carries its offset.",
   /**
    * Served to the first mate before any call, with the rule its refusal
    * carries (`ANSWERS_MESSAGE_REFUSAL_HINT`): a message's id written here

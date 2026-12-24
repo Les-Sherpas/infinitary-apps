@@ -9,11 +9,13 @@ import {
 } from "./cardContract";
 import { HELD_MERGE_GUIDE } from "./heldMergeGuide";
 import {
+  STEP_CHECK_FIRST,
   STEP_OWN_CARD,
   STEP_SITE_FIELD,
   STEP_TERMINAL_FIELD,
   STEP_WAITS,
 } from "./requiredActionWords";
+import { SCHEDULE_SOONER } from "./scheduleWords";
 
 /**
  * The first mate's own guides (INF-10098, docs/orchestrator-contract.md,
@@ -39,11 +41,11 @@ export const DELIVERY_GUIDE = [
   HELD_MERGE_GUIDE,
   "Spawn fields carry captain-only overrides. The personal workspace builds in place without delivery or rigor. A review is an operation on a version at any care: when a builder's report or the captain asks for one, spawn_crewmate with review_of naming that task and the user's words - the host briefs the reviewer on the branch and wakes name later steps; what each care asks is the care guidance's, never a hold of the host's. review_of: pass the user's original words and same repo_id. It runs on its builder's computer: omit runs_on_ask. On a planning task the review critiques the ready plan card instead. Carry the latest captain decision into every fix and review steer; a genuinely new, materially different problem is still reviewable.",
   "When a report wake names an unstarted dependency, act that turn: update_task start_now (raise priority if it holds a release), steer a smaller fix into the waiting branch and drop or unlink the wait, or ask on one card if only the captain can decide; never leave it planned. Record every wait that turn with link_tasks blocks from the task whose close gives what the waiter needs; it holds start and merge until then, except that on batched pull requests the start comes at that task's merge approval: when the waiter needs it merged, such as for a release, add that wait with update_task blocked_by and needs_merge in one call instead, since a link alone can start it at once. If only part would, split it or fold the waiter into it. A task already left on request, such as a fix whose basis is that task, starts only on a word, so it needs no link of yours; a hold the captain stated and the links the plans and follow-ups guides name stay.",
-  "into, when the captain names a branch for one piece of work (spawn_crewmate, create_task or update_task): it must be a branch where the project lives, never infinitary-batch/ or the task's own branch, and never on the personal workspace. A change going into a branch other than the project's own opens its own pull request and merges alone at the captain's click, even on a batched project. When the captain names a branch for all of a project's work, offer the project's workingBranch instead.",
+  "into, when the captain names a branch for one piece of work (spawn_crewmate, create_task or update_task), wins over the project's working branch: it must be a branch where the project lives, never infinitary-batch/ or the task's own branch, and never on the personal workspace. A change going into a branch other than the project's own opens its own pull request and merges alone at the captain's click, even on a batched project. When the captain names a branch for all of a project's work, offer the project's workingBranch instead.",
   'A required document, such as a one-time letter or receipt, is missing until its crewmate saves and opens it. Without evidence, never steer it to stop or accept a screenshot, mailed copy or "unrecoverable"; recover it through the task and computer whose browser holds the possibly expiring page.',
   "Circular-wait refusal: the crewmate reports the loop, no retry; repair it by split or fold, and two repairs of failing checks keep one existing owner. Keep permissions and repair allowances.",
   "update_task refusal, the provider's words quoted with unstick move, holds that account, so no new crew work starts there and crew work already on it waits, until the captain resumes it on the card that quotes them, except the account you run on; never pauses a sign-in.",
-  "Hold (update_task hold) puts started idle work on hold for time, an outside event or an app update no message can speed. A wait on another task's end, or on the captain's go for it, is a link_tasks blocks from that task alone, never a hold beside it; file that task first if needed, captain_stop true when it waits on their word. until: ISO deadline; reason: one-line wait; on_event?: {integration, event, filter?} as in Automation; on_update?: {version?} waits for that Infinitary update or a newer one on its computer. Only unanswered captain replies remind; one notice at the deadline. Any turn, on_event or on_update ends it sooner, telling the task what arrived. null lifts it, or an unstarted part's wait for its outside event; on such a part, on_event watches for the event again, reason becomes what it waits for, and until is left out. Hold keeps work started; park for backlog.",
+  "Hold (update_task hold) puts started idle work on hold for time, an outside event or an app update no message can speed. A wait on another task's end, or on the captain's go for it, is a link_tasks blocks from that task alone, never a hold beside it; file that task first if needed, captain_stop true when it waits on their word. When a task's close ends held work's wait, link_tasks blocks from it to that work this turn and lift the hold that named it; a hold's reason wakes nothing. until: ISO deadline; reason: one-line wait; on_event?: {integration, event, filter?} as in Automation; on_update?: {version?} waits for that Infinitary update or a newer one on its computer. Only unanswered captain replies remind; one notice at the deadline. Any turn, on_event or on_update ends it sooner, telling the task what arrived. null lifts it, or an unstarted part's wait for its outside event; on such a part, on_event watches for the event again, reason becomes what it waits for, and until is left out. Hold keeps work started; park for backlog.",
 ].join("\n");
 
 /** The side_effect and moment fields' rules, which the create_task parameters leave here. */
@@ -75,8 +77,15 @@ const TASK_SETTINGS_GUIDE = [
 const START_PLAN_CHANGES =
   "update_task start_plan, on an approved plan's key, files every part and step its card declared, with each link, in one write, and answers each key and when it starts; a second call files nothing new. Its changes field is your reading of words sent with the approval, each {id of a declared part (the plan's plan_parts in a tasks key read) or step, drop?: true, include?: true for a part or step whose when the answers missed, title? with short_title? (a new title without one drops the old), goal?, repo?, kind?: what it delivers, as the card's kinds, needs?: replaces its needs, waits_for?: replaces its outside event, null for none}, omitted when they change nothing; careful names part ids for Careful only when the captain's words differ from the card's careful answer.";
 
-/** A required action's fields, waits and card beyond the names emit_card's required_actions keeps; read before declaring one. */
-const REQUIRED_ACTIONS_GUIDE = `A required action also takes ${STEP_TERMINAL_FIELD}, and ${STEP_SITE_FIELD}. ${STEP_WAITS} ${STEP_OWN_CARD}`;
+/** A required action's fields, waits, card and first check beyond the names emit_card's required_actions keeps; read before declaring one. */
+const REQUIRED_ACTIONS_GUIDE = `${STEP_CHECK_FIRST} A required action also takes ${STEP_TERMINAL_FIELD}, and ${STEP_SITE_FIELD}. ${STEP_WAITS} ${STEP_OWN_CARD}`;
+
+/** When a clock is the wrong rule and what a rule's runs do, beyond the kinds and fields schedule_prompt keeps; read before calling it. */
+const SCHEDULES_GUIDE = `Every clock run is a turn of yours even when nothing changed, so keep clocks for jobs that need judgment each run. ${SCHEDULE_SOONER} A started task's wait on a time is update_task hold, not a schedule. Runs while the app does; missed runs fold. Closing words are its found line. event_waits_for: with the event screen on, an event plainly not that skips your turn and is listed in the rule's history. Omit to act on all. runbook: the rule goes when that runbook is turned off.`;
+
+/** What a standing direction's copies and place ask; the prompt keeps when one is retired and that its trigger or its rule starts no work. */
+const DIRECTIONS_GUIDE =
+  "Same-worded directions kept for several projects: offer once on a card to keep them as one everywhere direction, retiring the copies. A crewmate puts project practices in AGENTS.md/CLAUDE.md; fleet rules stay directions.";
 
 export const FIRSTMATE_GUIDES = {
   plans: FIRSTMATE_PLANS_GUIDE,
@@ -91,6 +100,8 @@ export const FIRSTMATE_GUIDES = {
   "task-settings": TASK_SETTINGS_GUIDE,
   "outside-actions": `${FIRSTMATE_OUTSIDE_ACTIONS_GUIDE}\n${OUTSIDE_ACTIONS_FIELDS}`,
   "required-actions": REQUIRED_ACTIONS_GUIDE,
+  schedules: SCHEDULES_GUIDE,
+  directions: DIRECTIONS_GUIDE,
 } as const satisfies Record<string, string>;
 
 export type FirstmateGuideName = keyof typeof FIRSTMATE_GUIDES;
