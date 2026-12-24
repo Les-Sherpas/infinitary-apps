@@ -230,6 +230,10 @@ class SecretsApprovalsJourney : SecretsJourney() {
         press(allowTask, "Allow for this task")
         answerScreenLock()
         cardGone(seriesTitle, 30_000)
+        // Revealing Allow for this task can scroll the card's title off the screen too, so the title's absence can come
+        // before the computer has the task's allow; the computer keeps it before the first run starts, so that run's end
+        // comes after it, and the later runs start only then.
+        home("secrets-request-ended")
         val rest = home("secrets-series-rest")
         assertTrue("$rest", rest.getJSONArray("states").strings().none { it == "waiting" })
         assertEquals((1..7).map { "--series-$it" }, rest.getJSONArray("series").strings())
@@ -247,6 +251,9 @@ class SecretsApprovalsJourney : SecretsJourney() {
         press("card-action-${keyed.getString("go")}", "Bring into Secrets")
         answerScreenLock()
         cardGone(keyTitle, 30_000)
+        // Revealing Bring can scroll the card's title off the screen too, so the title's absence can come before the
+        // computer has run the bring; the bring's end on the computer is what its result is read from.
+        home("secrets-bring-key-ended")
         val keyState = home("secrets-bring-state", method = "GET")
         assertEquals("$keyState", "kept", keyState.list("keys").last().getString("state"))
         assertEquals("The vault ran once, with the key", 1, keyState.getInt("vaultRuns"))

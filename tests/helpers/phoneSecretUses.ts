@@ -120,6 +120,7 @@ export function phoneSecretUses(
         startPolicy: "on-request",
       });
       const receipt = await runSeries(1);
+      asked = receipt.request;
       const card = (await core.dispatch("inf:cards:list", [])).find(
         (one) => one.id === `card-secrets-use-${receipt.request}`,
       );
@@ -145,9 +146,11 @@ export function phoneSecretUses(
       await waitEnded(rows, "A shared-card row did not end on this computer");
       return { ended: true };
     },
-    // Answers once the newest secrets-request use ended on this computer, however the phone decided it.
+    // Answers once the newest asked use, a secrets-request use or the series' first run, ended on this computer,
+    // however the phone decided it. A task's allow is kept before its first run starts, so that run's end follows it.
     "POST secrets-request-ended": async () => {
-      if (!asked) throw new Error("No use was asked; POST secrets-request first.");
+      if (!asked)
+        throw new Error("No use was asked; POST secrets-request or secrets-request-series first.");
       await waitEnded([asked], "The asked use did not end on this computer");
       return { ended: true };
     },
