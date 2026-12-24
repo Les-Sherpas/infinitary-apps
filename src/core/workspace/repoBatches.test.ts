@@ -1,11 +1,18 @@
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
 import type { BatchRecord } from "@shared/batches";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { statementsDuring } from "../../../tests/helpers/statementRuns";
 import { type AppDatabase, openDatabase } from "../storage/db";
 import { RepoRegistry } from "./repoRegistry";
 import { seedProject } from "./seedProject";
+
+// Migrating an empty record takes seconds on a busy computer, so no test's own time limit pays for it.
+beforeAll(() => {
+  freshDatabase().close();
+}, 60_000);
 
 const open: AppDatabase[] = [];
 afterEach(() => {
@@ -90,6 +97,7 @@ describe("a project's saved batch record", () => {
 
   it("follows a record another connection saved", () => {
     const dir = scratchDir("infinitary-batch-connections-");
+    writeFileSync(join(dir, "firstmate.db"), kept(freshDatabase()).serialize());
     const here = withProject(kept(openDatabase(dir)));
     here.recordBatch("meter", lineOf("first"));
     expect(titles(here)).toEqual(["first"]);
