@@ -91,8 +91,9 @@ export class RecordReader {
 
   /**
    * Settings → Usage's reads (docs/usage.md), over the daily totals as the
-   * core last folded them: the caller folds first, since this process
-   * cannot write. The summary's models carry their recorded ids as names.
+   * core last folded them: the caller folds first, since these reads run on
+   * the process's read-only connection. The summary's models carry their
+   * recorded ids as names.
    */
   usageSummary(input: { query: UsageQuery; now: number }): Promise<UsageSummary> {
     return this.read({ kind: "usageSummary", input }) as Promise<UsageSummary>;

@@ -181,7 +181,7 @@ Nothing deletes or rewrites ledger rows; a writer that did would have to count t
 
 The summary, the recent tasks, the cost per task and the Wrapped numbers run in the record process (`src/core/recordReads/`), never on the main thread that handles clicks and keys and runs the core (`usageReads`, `src/core/storage/homeUsage.ts`).
 While the tab is open each re-runs after every model response and task change, and on a long record each one took 15 to 200 ms (INF-6716).
-The core folds the daily totals first, as their one writer, and then hands the read to the process, which cannot write.
+The core folds the daily totals first, as their one writer, and then hands the read to the process, which runs it on its read-only connection and never folds the totals.
 The process answers the summary's and Wrapped's models by their recorded ids, and the core names them as Settings does (`nameUsageSummary`, `nameUsageWrapped`).
 Settings → Intelligence's cost limit row counts its recent task families there too (`appCostLimitView`, `src/core/storage/homeUsage.ts`; "The cost limit"): the count reads every ledger record of the last 30 days, so on the main thread a long record held the window with each read (issue #1144).
 It reads the ledger itself, not the daily totals, since its 30 days are a rolling window rather than whole local days, so it needs no fold first; the core passes the limit and the window's first moment, and a read the process fails counts on the main thread, so a saved limit still answers with its count.

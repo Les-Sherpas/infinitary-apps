@@ -310,7 +310,9 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
         for (const [at, { card, reader }] of raised.entries())
           for (const carries of ["nothing", "a note", "a setting", "a line now gone"]) {
             const askId = `typed-${round}-${at}-${carries.replaceAll(" ", "-")}`;
-            // One word no other part holds, so the search finds this message.
+            // The reply's thread line can hold this word too, as a part of the card's
+            // own task. This message still names its row, since a captain's message
+            // counts three times a thread reply.
             const word = `quokka${round}x${at}x${carries.replace(/\W/g, "")}`;
             const own = carries === "nothing" || carries === "a line now gone";
             const typed = own ? `${phrase(3)} ${word}` : phrase(3);
