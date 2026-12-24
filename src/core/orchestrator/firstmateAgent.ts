@@ -55,6 +55,7 @@ import {
   type LateTurn,
   type TurnEnd,
   turnFailureReason,
+  unreadSteerAsks,
 } from "./firstmateTurn";
 
 export type { FirstmateTurn } from "./firstmateTurn";
@@ -287,7 +288,7 @@ export class FirstmateAgent {
   private readonly commandWaits = new CommandWaits<LateTurn>({
     now: () => this.now(),
     disposed: () => this.disposed,
-    heldTurn: () => ({ turn: keptTurn(this.turn), messages: this.heldMessages() }),
+    heldTurn: () => keptTurn(this.turn, this.heldMessages()),
     asksOf: (params) => this.asks.credited(this.turn.read, callSource(params)),
     store: () => commandStore(this.options.settings, this.options.inbox),
     drain: () => void this.drainInbox(),
@@ -1293,13 +1294,7 @@ export class FirstmateAgent {
   /** Accepted mid-turn steers carrying a captain message that the session has not yet marked read. */
   private unreadSteers(): string[] {
     if (!this.running || this.commandWaits.lateTurn()) return [];
-    const ids: string[] = [];
-    for (const steer of this.acceptedSteers) {
-      if (steer.askId && !this.turn.read.has(steer.askId) && !ids.includes(steer.askId)) {
-        ids.push(steer.askId);
-      }
-    }
-    return ids;
+    return unreadSteerAsks(this.acceptedSteers, this.turn.read);
   }
 
   /** The turn the running code acts in: a late command's own, else the running one. */

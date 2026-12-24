@@ -84,16 +84,28 @@ export function beginTurn(turn: FirstmateTurn): void {
 export type LateTurn = { turn: FirstmateTurn; messages: readonly string[] };
 
 /** The turn as it stands, for a command that outlives it: nothing written here reaches a later turn. */
-export function keptTurn(turn: FirstmateTurn): FirstmateTurn {
+export function keptTurn(turn: FirstmateTurn, messages: readonly string[]): LateTurn {
   return {
-    ...turn,
-    read: new Set(turn.read),
-    sourcesRead: [...turn.sourcesRead],
-    toldChoices: [...turn.toldChoices],
-    pendingReads: [],
-    tools: [],
-    replyFacts: {},
+    messages,
+    turn: {
+      ...turn,
+      read: new Set(turn.read),
+      sourcesRead: [...turn.sourcesRead],
+      toldChoices: [...turn.toldChoices],
+      pendingReads: [],
+      tools: [],
+      replyFacts: {},
+    },
   };
+}
+
+/** The captain's messages accepted as steers that the session has not marked read, each once. */
+export function unreadSteerAsks(
+  steers: readonly { askId?: string }[],
+  read: ReadonlySet<string>,
+): string[] {
+  const unread = steers.flatMap(({ askId }) => (askId && !read.has(askId) ? [askId] : []));
+  return [...new Set(unread)];
 }
 
 /** One conclusion for every owner settling a running turn. */
