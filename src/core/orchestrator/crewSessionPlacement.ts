@@ -22,6 +22,7 @@ type PlacedSessionCore = Pick<
   | "watch"
   | "now"
   | "toolHooks"
+  | "openReviewOf"
   | "disposed"
 >;
 
