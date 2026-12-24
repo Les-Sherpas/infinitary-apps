@@ -107,7 +107,10 @@ test("Discord connects a bot of the person's own from its setup by keys, and its
       await focusOn(token);
       await typeInto(token, "a-token-from-another-application");
       await pressKey(token, "Enter");
-      await expect(setup).toContainText(m.integrationsDiscordTokenRefused(), { timeout: 30_000 });
+      await expect(setup.locator("[data-integration-discord-problem]")).toHaveText(
+        m.integrationsDiscordTokenRefused(),
+        { timeout: 30_000 },
+      );
       expect(existsSync(join(userDataDir, "integrations", "discord.json"))).toBe(false);
       await expect(row).toHaveCount(0);
     });
