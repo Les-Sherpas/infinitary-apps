@@ -425,9 +425,9 @@
   "recordNoteMergeBatchFormedWithout": "Một lô mới đã được tạo mà không có thay đổi này. {note}. Không lô nào mang thay đổi này cho đến khi thay đổi của tác vụ đó quay lại hàng chờ hoặc tác vụ đó đóng.",
   "recordNoteMergeBatchLeftOut": "Thay đổi này đã bị loại khỏi lô của nó vì {reason}. Hãy cập nhật nhánh và đưa ra một phiên bản mới; các thay đổi khác đã tiếp tục.",
   "recordNoteMergeBatchLeftOutAhead": "Thay đổi này đã bị loại khỏi lô của nó vì {reason}. Chưa thể làm gì, vì nhánh đích chưa chứa thay đổi đó: việc gộp của nó sẽ tiếp tục khi lô đó được gộp hoặc thay đổi đó rời khỏi lô.",
-  "recordNoteMergeBatchRebuild": "Thay đổi này xung đột với lô đang mở: {reason}. Thủy thủ của nó đã được yêu cầu xây dựng lại nó trên phiên bản {head} của lô ngay bây giờ, để nó xếp hàng ngay sau các thay đổi của lô đó.",
+  "recordNoteMergeBatchRebuild": "Thay đổi này xung đột với lô đang mở: {reason}. Thủy thủ của nó đã được yêu cầu xây dựng lại nó trên phiên bản {head} của lô ngay bây giờ, để nó xếp hàng sau các thay đổi của lô đó và những thay đổi đang chờ sẵn.",
   "recordNoteMergeBatchRebuildMain": "Thay đổi này đang xếp hàng chờ lô tiếp theo, nhưng {reason}. Thủy thủ của nó đã được yêu cầu cập nhật nó theo nhánh đích ở {head} ngay bây giờ.",
-  "recordNoteMergeBatchRebuildWaiting": "Thay đổi này xung đột với các thay đổi đang chờ phía trước nó cho lô tiếp theo: {reason}. Thủy thủ của nó đã được yêu cầu xây dựng lại nó ngay bây giờ trên {head}, một phiên bản thử của lô tiếp theo, để nó xếp hàng ngay sau các thay đổi đó.",
+  "recordNoteMergeBatchRebuildWaiting": "Thay đổi này đang xếp hàng chờ lô tiếp theo, nhưng {reason}. Thủy thủ của nó đã được yêu cầu xây dựng lại nó ngay bây giờ trên {head}, một phiên bản thử của lô tiếp theo, để nó xếp hàng sau mọi thay đổi đang chờ lúc đó.",
   "recordNoteMergeBatchSentBack": {
     "plural": "count",
     "other": "Đã gửi trả lại {count} thay đổi từ lô đang tạm giữ: {evidence}"

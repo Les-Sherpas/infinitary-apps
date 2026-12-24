@@ -425,9 +425,9 @@
   "recordNoteMergeBatchFormedWithout": "新的一批已在不含此改动的情况下组成。{note}。在那个任务的改动重新排队或那个任务关闭之前，没有哪一批会带上此改动。",
   "recordNoteMergeBatchLeftOut": "此改动被排除在它所在的那批之外，因为 {reason}。请把分支更新到最新并给出新版本；其他改动已继续。",
   "recordNoteMergeBatchLeftOutAhead": "此改动被排除在它所在的那批之外，因为 {reason}。目前还无法处理，因为目标分支还没有那个改动：等那批合并或那个改动离开它后，此改动的合并就会继续。",
-  "recordNoteMergeBatchRebuild": "此改动与开着的那批冲突：{reason}。已告诉它的船员现在在那批的版本 {head} 上重建它，这样它会紧排在那批的改动之后。",
+  "recordNoteMergeBatchRebuild": "此改动与开着的那批冲突：{reason}。已告诉它的船员现在在那批的版本 {head} 上重建它，这样它会排在那批的改动和已在等待的改动之后。",
   "recordNoteMergeBatchRebuildMain": "此改动在排队等下一批，但 {reason}。已告诉它的船员现在把它更新到目标分支的 {head}。",
-  "recordNoteMergeBatchRebuildWaiting": "此改动与排在它前面等下一批的改动冲突：{reason}。已告诉它的船员现在在下一批的预演版本 {head} 上重建它，这样它会紧排在它们之后。",
+  "recordNoteMergeBatchRebuildWaiting": "此改动在排队等下一批，但 {reason}。已告诉它的船员现在在下一批的预演版本 {head} 上重建它，这样它会排在届时等待的所有改动之后。",
   "recordNoteMergeBatchSentBack": {
     "plural": "count",
     "other": "已从暂缓的这批改动中退回 {count} 个改动：{evidence}"

@@ -4848,9 +4848,9 @@
 "recordNoteMergeBatchFormedWithout" = "新的一批已在不含此改动的情况下组成。%1$@。在那个任务的改动重新排队或那个任务关闭之前，没有哪一批会带上此改动。";
 "recordNoteMergeBatchLeftOut" = "此改动被排除在它所在的那批之外，因为 %1$@。请把分支更新到最新并给出新版本；其他改动已继续。";
 "recordNoteMergeBatchLeftOutAhead" = "此改动被排除在它所在的那批之外，因为 %1$@。目前还无法处理，因为目标分支还没有那个改动：等那批合并或那个改动离开它后，此改动的合并就会继续。";
-"recordNoteMergeBatchRebuild" = "此改动与开着的那批冲突：%2$@。已告诉它的船员现在在那批的版本 %1$@ 上重建它，这样它会紧排在那批的改动之后。";
+"recordNoteMergeBatchRebuild" = "此改动与开着的那批冲突：%2$@。已告诉它的船员现在在那批的版本 %1$@ 上重建它，这样它会排在那批的改动和已在等待的改动之后。";
 "recordNoteMergeBatchRebuildMain" = "此改动在排队等下一批，但 %2$@。已告诉它的船员现在把它更新到目标分支的 %1$@。";
-"recordNoteMergeBatchRebuildWaiting" = "此改动与排在它前面等下一批的改动冲突：%2$@。已告诉它的船员现在在下一批的预演版本 %1$@ 上重建它，这样它会紧排在它们之后。";
+"recordNoteMergeBatchRebuildWaiting" = "此改动在排队等下一批，但 %2$@。已告诉它的船员现在在下一批的预演版本 %1$@ 上重建它，这样它会排在届时等待的所有改动之后。";
 "recordNoteMergeBatchSentBackTask" = "此改动已从它所在的那批中退回：%1$@";
 "recordNoteMergeBatchTrialNotStarted" = "%1$@ 的检查没有带着这个修正开始：%2$@。没有推送任何内容，这批改动仍暂缓在它的版本上。";
 "recordNoteMergeBatchTrialTask" = "%1$@ 的检查现在在这个修正获批前就带着它运行。检查通过后，只要修正在这个版本获批，这批改动就会原样合并，不再重新合成。";

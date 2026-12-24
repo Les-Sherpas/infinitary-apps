@@ -411,12 +411,15 @@ export function enqueue(record: BatchRecord, rawApproved: BatchChange): BatchRec
   let bound = record;
   const repair = declarationOf(bound, approvedNoFix);
   const isFix = Boolean(repair);
+  const told = bound.rebuilds?.find((entry) => entry.taskId === approvedNoFix.taskId);
   const approved: BatchChange = isFix
     ? (() => {
         const { onBatch: _onBatch, ...rest } = approvedNoFix;
         return rest;
       })()
-    : approvedNoFix;
+    : told && told.head !== approvedNoFix.head
+      ? { ...approvedNoFix, rebuilt: true }
+      : approvedNoFix;
   if (repair && bound.repairSet) {
     const rs = bound.repairSet;
     bound = {
@@ -671,8 +674,9 @@ export function resumed(record: BatchRecord): BatchRecord {
 
 /**
  * The changes the next combine carries, in order. A new batch takes the
- * whole line. An open batch that has never held combines its own members
- * again (`none`), or with the line (`line`). Once a batch has held, `join`
+ * whole line in approval order, each rebuilt change behind every one that
+ * waited when it came back (`placed`). An open batch that has never held
+ * combines its own members again (`none`), or with the line (`line`). Once a batch has held, `join`
  * stops applying: every combine carries the held members still in the set
  * (less those sent back), then its approved fixes from the line, and nothing
  * else from the line, whatever started the combine (INF-9435 part 2).
@@ -695,11 +699,14 @@ export function carried(
   const isFix = (entry: BatchChange) => declarationsOf(record, entry).length > 0;
   // A clashing version whose rebuild stands waits for the rebuilt version, in no batch.
   const line = record.line.filter((entry) => !rebuildStands(record, entry));
-  const rebuilt = line.filter((entry) => entry.onBatch && !isFix(entry));
-  const rest = line.filter((entry) => !entry.onBatch && !isFix(entry));
+  const rebuilt = line.filter((entry) => wasRebuilt(entry) && !isFix(entry));
+  const rest = line.filter((entry) => !wasRebuilt(entry) && !isFix(entry));
   if (!record.open)
     return inTurn(
-      [...rebuilt, ...line.filter((entry) => !rebuilt.includes(entry))],
+      placed(
+        line.filter((entry) => !rebuilt.includes(entry)),
+        rebuilt,
+      ),
       new Set(),
       closed,
     ).map(based);
@@ -713,7 +720,7 @@ export function carried(
     return [...members, ...inTurn(fixes, memberIds, closed)].map(based);
   }
   const behindOpen = (entry: BatchChange) =>
-    (entry.onBatch?.members ?? []).every((carried) =>
+    entry.onBatch?.members.every((carried) =>
       open.members.some(
         (member) => member.taskId === carried.taskId && member.head === carried.head,
       ),
@@ -721,7 +728,7 @@ export function carried(
   const fixes = line.filter(isFix);
   const joining =
     join === "line"
-      ? [...fixes, ...rebuilt, ...rest]
+      ? [...fixes, ...placed(rest, rebuilt)]
       : join === "fixes"
         ? fixes
         : rebuilt.filter(behindOpen);
@@ -730,6 +737,22 @@ export function carried(
     ...members,
     ...inTurn(joining, new Set(members.map((entry) => entry.taskId)), closed),
   ].map(based);
+}
+
+/** Whether a version in line came back from a rebuild, or was built on a batch unprompted. */
+const wasRebuilt = (entry: BatchChange) => entry.onBatch !== undefined || entry.rebuilt === true;
+
+/**
+ * `line`, in approval order, with each of `rebuilt` behind every change that waited when it came
+ * back, so its return pushes out none that fits, and ahead of what joined since, so no later
+ * approval pushes it out in turn (docs/forge.md, "A change rebuilt while it waits").
+ */
+function placed(line: readonly BatchChange[], rebuilt: readonly BatchChange[]): BatchChange[] {
+  const joined = (entry: BatchChange) => entry.admitted ?? entry.at;
+  const order = [...line];
+  for (const change of rebuilt.toSorted((a, b) => joined(a) - joined(b)))
+    order.splice(order.findLastIndex((entry) => joined(entry) <= joined(change)) + 1, 0, change);
+  return order;
 }
 
 /**
@@ -752,6 +775,10 @@ function inTurn(
   const carriedIds = new Set(ahead);
   const coming = new Set(changes.map((change) => change.taskId));
   const heads = new Map(changes.map((change) => [change.taskId, change.head]));
+  // One rebuilt and back in line after `change` goes behind it, whatever `change` was built on.
+  const cameAt = new Map(changes.filter(wasRebuilt).map((entry) => [entry.taskId, entry.admitted]));
+  const cameLater = (taskId: string, change: BatchChange) =>
+    (cameAt.get(taskId) ?? 0) > (change.admitted ?? Number.POSITIVE_INFINITY);
   // Rebuilt on an open batch: its carried members still to come. One that is not coming,
   // left or merged, is the combine's to judge.
   const membersToCome = (change: BatchChange) =>
@@ -759,7 +786,8 @@ function inTurn(
       (member) =>
         member.taskId !== change.taskId &&
         coming.has(member.taskId) &&
-        !carriedIds.has(member.taskId),
+        !carriedIds.has(member.taskId) &&
+        !cameLater(member.taskId, change),
     );
   // A member the line holds at the version that batch carried holds the change. One now at
   // another version has left that batch, so it only orders: the change goes behind it, and
@@ -773,12 +801,6 @@ function inTurn(
     turn.push(change);
     taken.add(change);
     carriedIds.add(change.taskId);
-    // A rebuilt change whose last change still to come just went goes right behind it.
-    for (const next of changes)
-      if (!taken.has(next) && next.onBatch && !waits(next) && !behindMoved(next)) {
-        const behind = next.onBatch.members.some((carried) => carried.taskId === change.taskId);
-        if (behind) take(next);
-      }
   };
   const takeFirst = (ready: (change: BatchChange) => boolean) => {
     const change = changes.find((entry) => !taken.has(entry) && ready(entry));
@@ -1092,7 +1114,7 @@ export function merged(
   if (!open || open.number === undefined) return record;
   const number = open.number;
   // A rebuild told on this batch stands once it merged carrying each change the crewmate was
-  // told about, at that version: the version rebuilt on it goes first in the next batch.
+  // told about, at that version: the version rebuilt on it goes in the next batch.
   const carriedAll = (told: BatchRebuild) =>
     told.members.every((carried) =>
       open.members.some(
@@ -1102,7 +1124,7 @@ export function merged(
   // A practice tell stands once its changes merged, with this batch or an earlier one. One to
   // bring the change up to date with the default branch carries no change, so no merge ends it.
   const practiceMerged = (told: BatchRebuild) =>
-    told.practice === true && told.members.length > 0 && practiceStands(record, told.members, []);
+    told.practice === true && settled(told).length > 0 && practiceStands(record, settled(told), []);
   const rebuilds = record.rebuilds?.map((told) =>
     !told.retired && ((told.branch === open.branch && carriedAll(told)) || practiceMerged(told))
       ? { ...told, merged: true as const }
@@ -1383,10 +1405,10 @@ export function mainTold(
 
 /**
  * Whether `change` was told, at this version, to rebuild on a practice
- * version whose changes all stand where a batch carries them now: in the
- * open batch or merged, at their versions (docs/forge.md, "A change rebuilt
- * while it waits"). The open batch then tells it nothing new: the version
- * rebuilt on that practice version goes right behind those changes.
+ * version whose changes it settles a clash with (`settled`) all stand where a
+ * batch carries them now: in the open batch or merged, at their versions
+ * (docs/forge.md, "A change rebuilt while it waits"). The open batch then tells
+ * it nothing new: the version rebuilt on that practice version goes behind those changes.
  */
 export function practiceCovers(
   record: BatchRecord,
@@ -1395,13 +1417,23 @@ export function practiceCovers(
   const told = record.rebuilds?.find((entry) => entry.taskId === change.taskId);
   if (!told?.practice || told.head !== change.head || !record.open) return false;
   // A tell to bring it up to date with the default branch carries no change the batch could.
-  return told.members.length > 0 && practiceStands(record, told.members, []);
+  return told.members.length > 0 && practiceStands(record, settled(told), []);
+}
+
+/**
+ * The changes a practice tell stands or falls with (`BatchRebuild.settles`). Its version carries
+ * every waiting change that fits, and one leaving that the rebuild never touches is no reason
+ * to send its crewmate to another version.
+ */
+export function settled(told: BatchRebuild): BatchRebuild["members"] {
+  const { settles, members } = told;
+  return settles ? members.filter((member) => settles.includes(member.taskId)) : members;
 }
 
 /**
  * Whether each of `members` stands at its version in the open batch, among
  * `ahead`, or merged: a version rebuilt on a practice version carrying them
- * still goes right behind them.
+ * still goes behind them.
  */
 export function practiceStands(
   record: BatchRecord,
@@ -1427,7 +1459,7 @@ export function practiceStands(
 export function toldPractice(
   record: BatchRecord,
   change: Pick<BatchChange, "taskId" | "head">,
-  target: Pick<BatchRebuild, "on" | "branch" | "members">,
+  target: Pick<BatchRebuild, "on" | "branch" | "members" | "settles">,
   at: number,
 ): { record: BatchRecord; told: BatchRebuild } {
   const told = retold(
@@ -1468,7 +1500,10 @@ function retold(previous: BatchRebuild | undefined, told: BatchRebuild): BatchRe
   return { ...told, earlier };
 }
 
-/** Whether `change` was already told, at this version, on a practice version that still stands ahead. */
+/**
+ * Whether `change` was already told, at this version, on a practice version whose changes it
+ * settles a clash with (`settled`) still stand among `ahead`, in the open batch or merged.
+ */
 export function practiceTold(
   record: BatchRecord,
   change: Pick<BatchChange, "taskId" | "head">,
@@ -1478,7 +1513,7 @@ export function practiceTold(
   return (
     told?.practice === true &&
     told.head === change.head &&
-    practiceStands(record, told.members, ahead)
+    practiceStands(record, settled(told), ahead)
   );
 }
 

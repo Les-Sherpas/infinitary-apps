@@ -4848,9 +4848,9 @@
 "recordNoteMergeBatchFormedWithout" = "Se formó un lote nuevo sin este cambio. %1$@. Ningún lote lleva este cambio hasta que el cambio de esa tarea vuelva a la fila o esa tarea se cierre.";
 "recordNoteMergeBatchLeftOut" = "Este cambio quedó fuera de su lote porque %1$@. Hay que poner la rama al día y mostrar una versión nueva; los demás cambios siguieron adelante.";
 "recordNoteMergeBatchLeftOutAhead" = "Este cambio quedó fuera de su lote porque %1$@. Aún no se puede hacer nada, ya que la rama de destino no contiene ese cambio: su fusión sigue adelante cuando ese lote se fusione o ese cambio salga de él.";
-"recordNoteMergeBatchRebuild" = "Este cambio choca con el lote abierto: %2$@. Se le pidió a su tripulante que lo reconstruya ahora sobre la versión %1$@ del lote, para que entre en la fila justo detrás de los cambios de ese lote.";
+"recordNoteMergeBatchRebuild" = "Este cambio choca con el lote abierto: %2$@. Se le pidió a su tripulante que lo reconstruya ahora sobre la versión %1$@ del lote, para que entre en la fila detrás de los cambios de ese lote y de los que ya esperan.";
 "recordNoteMergeBatchRebuildMain" = "Este cambio espera en la fila para el próximo lote, pero %2$@. Se le pidió a su tripulante que lo ponga al día ahora con la rama de destino en %1$@.";
-"recordNoteMergeBatchRebuildWaiting" = "Este cambio choca con los cambios que esperan delante de él para el próximo lote: %2$@. Se le pidió a su tripulante que lo reconstruya ahora sobre %1$@, una versión de prueba del próximo lote, para que entre en la fila justo detrás de ellos.";
+"recordNoteMergeBatchRebuildWaiting" = "Este cambio espera en la fila para el próximo lote, pero %2$@. Se le pidió a su tripulante que lo reconstruya ahora sobre %1$@, una versión de prueba del próximo lote, para que entre en la fila detrás de todos los cambios que esperen en ese momento.";
 "recordNoteMergeBatchSentBackTask" = "Este cambio se devolvió de su lote: %1$@";
 "recordNoteMergeBatchTrialNotStarted" = "Las comprobaciones de %1$@ no se iniciaron con esta corrección: %2$@. No se insertó nada y el lote sigue retenido en su versión.";
 "recordNoteMergeBatchTrialTask" = "Las comprobaciones de %1$@ ya se ejecutan con esta corrección, antes de que se apruebe. Si se aprueba en esta versión cuando se superen, el lote se fusiona tal como está, sin volver a combinar nada.";
