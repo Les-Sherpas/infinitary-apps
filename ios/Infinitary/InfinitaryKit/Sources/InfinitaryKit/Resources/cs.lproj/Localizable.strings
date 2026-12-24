@@ -2211,6 +2211,10 @@
 "feedHandedToFirstmate" = "Předáno vašemu prvnímu důstojníkovi, který to udělá vlastními nástroji";
 "feedLineKeptByDirection" = "Zůstává tady ve frontě náročných běhů, jak říká vaše zásada: %1$@";
 "feedLineKeptOnCard" = "Zůstává tady ve frontě náročných běhů: ponechán vaší volbou, takže se přesun už znovu nenabízí";
+"feedLoadLineStoppedDiskFull" = "Náročné běhy na %1$@ zastaveny: disk je plný. Znovu začnou, jakmile bude místo.";
+"feedLoadLineStoppedNotWritable" = "Náročné běhy na %1$@ zastaveny: Infinitary nemůže zapisovat do své datové složky. Znovu začnou, jakmile bude moct.";
+"feedLoadLineStoppedOther" = "Náročné běhy na %1$@ zastaveny: jejich frontu se nepodařilo uložit. Znovu začnou, jakmile se uloží.";
+"feedLoadLineStoppedUnreadable" = "Náročné běhy na %1$@ zastaveny: uloženou frontu náročných běhů nelze přečíst.";
 "feedMerged" = "Sloučeno";
 "feedMergesOnItsOwn" = "slučuje sám";
 "feedModelCreditsRanOut" = "tento model potřebuje využití navíc a to je vyčerpané – pokračuje, jakmile bude využití navíc znovu k dispozici nebo se tarif obnoví";

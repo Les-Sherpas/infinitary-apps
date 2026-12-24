@@ -2669,6 +2669,10 @@
     <string name="feedHandedToFirstmate">Entregada a tu primer oficial, que la hace con sus propias herramientas</string>
     <string name="feedLineKeptByDirection">Sigue aquí en la cola de ejecuciones pesadas, como dice tu directriz: %1$s</string>
     <string name="feedLineKeptOnCard">Sigue aquí en la cola de ejecuciones pesadas: lo mantuviste, así que ya no se ofrece moverlo</string>
+    <string name="feedLoadLineStoppedDiskFull">Ejecuciones pesadas detenidas en %1$s: su disco está lleno. Vuelven a empezar en cuanto haya espacio.</string>
+    <string name="feedLoadLineStoppedNotWritable">Ejecuciones pesadas detenidas en %1$s: Infinitary no puede escribir en su carpeta de datos. Vuelven a empezar en cuanto pueda.</string>
+    <string name="feedLoadLineStoppedOther">Ejecuciones pesadas detenidas en %1$s: no se pudo guardar su cola. Vuelven a empezar en cuanto se guarde.</string>
+    <string name="feedLoadLineStoppedUnreadable">Ejecuciones pesadas detenidas en %1$s: no se puede leer la cola de ejecuciones pesadas guardada.</string>
     <string name="feedMerged">Fusionada</string>
     <string name="feedMergesOnItsOwn">fusiona por su cuenta</string>
     <string name="feedModelCreditsRanOut">este modelo necesita uso adicional, y está agotado - sigue en cuanto el uso adicional vuelva a tener margen o el plan se restablezca</string>

@@ -2942,6 +2942,10 @@
     <string name="feedHandedToFirstmate">سُلّمت إلى نائب القبطان، الذي ينفّذها بأدواته الخاصة</string>
     <string name="feedLineKeptByDirection">يبقى هنا في طابور التشغيلات الثقيلة، كما يقول توجيهك: %1$s</string>
     <string name="feedLineKeptOnCard">يبقى هنا في طابور التشغيلات الثقيلة: أبقيته، لذا لن يُعرض نقله مرة أخرى</string>
+    <string name="feedLoadLineStoppedDiskFull">توقفت التشغيلات الثقيلة على %1$s: القرص ممتلئ. ستبدأ من جديد عند توفر مساحة.</string>
+    <string name="feedLoadLineStoppedNotWritable">توقفت التشغيلات الثقيلة على %1$s: لا يستطيع Infinitary الكتابة في مجلد بياناته. ستبدأ من جديد عندما يستطيع.</string>
+    <string name="feedLoadLineStoppedOther">توقفت التشغيلات الثقيلة على %1$s: تعذّر حفظ طابورها. ستبدأ من جديد عند حفظه.</string>
+    <string name="feedLoadLineStoppedUnreadable">توقفت التشغيلات الثقيلة على %1$s: تعذّرت قراءة طابور التشغيلات الثقيلة المحفوظ.</string>
     <string name="feedMerged">دُمجت</string>
     <string name="feedMergesOnItsOwn">يدمج تلقائيًا</string>
     <string name="feedModelCreditsRanOut">يحتاج هذا النموذج إلى استخدام إضافي، وقد نفد - يستمر العمل عندما يتوفر الاستخدام الإضافي من جديد أو تتجدد الباقة</string>

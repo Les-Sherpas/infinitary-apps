@@ -2487,6 +2487,10 @@
     <string name="feedHandedToFirstmate">一等航海士に渡しました。一等航海士が自分のツールで行います</string>
     <string name="feedLineKeptByDirection">方針どおり、ここで重い実行の順番待ちを続けます：%1$s</string>
     <string name="feedLineKeptOnCard">ここで重い実行の順番待ちを続けます。残すと選ばれたので、移動はもう提案しません</string>
+    <string name="feedLoadLineStoppedDiskFull">%1$s で重い実行を停止しました：ディスクがいっぱいです。空きができると再び始まります。</string>
+    <string name="feedLoadLineStoppedNotWritable">%1$s で重い実行を停止しました：Infinitary がデータフォルダーに書き込めません。書き込めるようになると再び始まります。</string>
+    <string name="feedLoadLineStoppedOther">%1$s で重い実行を停止しました：順番待ちを保存できませんでした。保存できると再び始まります。</string>
+    <string name="feedLoadLineStoppedUnreadable">%1$s で重い実行を停止しました：保存された重い実行の順番待ちを読み取れません。</string>
     <string name="feedMerged">マージ済み</string>
     <string name="feedMergesOnItsOwn">自動でマージ</string>
     <string name="feedModelCreditsRanOut">このモデルには追加使用量が必要ですが、使い切っています - 追加使用量に余裕が戻るか、プランがリセットされると再開します</string>

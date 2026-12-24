@@ -2487,6 +2487,10 @@
     <string name="feedHandedToFirstmate">已交给大副，由大副用自己的工具完成</string>
     <string name="feedLineKeptByDirection">按你的指引，留在这里繁重运行的排队中：%1$s</string>
     <string name="feedLineKeptOnCard">留在这里繁重运行的排队中：你选择了保留，所以不再提议移走</string>
+    <string name="feedLoadLineStoppedDiskFull">%1$s 上的繁重运行已停止：磁盘已满。有空间后会重新开始。</string>
+    <string name="feedLoadLineStoppedNotWritable">%1$s 上的繁重运行已停止：Infinitary 无法写入其数据文件夹。可以写入后会重新开始。</string>
+    <string name="feedLoadLineStoppedOther">%1$s 上的繁重运行已停止：排队无法保存。保存成功后会重新开始。</string>
+    <string name="feedLoadLineStoppedUnreadable">%1$s 上的繁重运行已停止：无法读取已保存的繁重运行排队。</string>
     <string name="feedMerged">已合并</string>
     <string name="feedMergesOnItsOwn">自动合并</string>
     <string name="feedModelCreditsRanOut">这个模型需要额外用量，而它已用完 - 额外用量重新有余量或套餐重置后会继续</string>

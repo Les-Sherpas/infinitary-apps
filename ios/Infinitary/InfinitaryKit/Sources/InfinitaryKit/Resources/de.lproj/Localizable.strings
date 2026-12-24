@@ -2211,6 +2211,10 @@
 "feedHandedToFirstmate" = "An deinen ersten Offizier übergeben, der sie mit seinen eigenen Werkzeugen erledigt";
 "feedLineKeptByDirection" = "Bleibt hier in der Warteschlange für aufwendige Läufe, wie deine Vorgabe sagt: %1$@";
 "feedLineKeptOnCard" = "Bleibt hier in der Warteschlange für aufwendige Läufe: Du hast es behalten, daher wird kein Umzug mehr angeboten";
+"feedLoadLineStoppedDiskFull" = "Aufwendige Läufe auf %1$@ angehalten: Der Datenträger ist voll. Sie starten wieder, sobald Platz frei ist.";
+"feedLoadLineStoppedNotWritable" = "Aufwendige Läufe auf %1$@ angehalten: Infinitary kann seinen Datenordner nicht beschreiben. Sie starten wieder, sobald es das kann.";
+"feedLoadLineStoppedOther" = "Aufwendige Läufe auf %1$@ angehalten: Ihre Warteschlange ließ sich nicht speichern. Sie starten wieder, sobald sie gespeichert wird.";
+"feedLoadLineStoppedUnreadable" = "Aufwendige Läufe auf %1$@ angehalten: Die gespeicherte Warteschlange für aufwendige Läufe lässt sich nicht lesen.";
 "feedMerged" = "Zusammengeführt";
 "feedMergesOnItsOwn" = "führt selbst zusammen";
 "feedModelCreditsRanOut" = "dieses Modell braucht zusätzliche Nutzung, und die ist aufgebraucht - es geht weiter, sobald die zusätzliche Nutzung wieder Raum hat oder der Tarif zurückgesetzt wird";

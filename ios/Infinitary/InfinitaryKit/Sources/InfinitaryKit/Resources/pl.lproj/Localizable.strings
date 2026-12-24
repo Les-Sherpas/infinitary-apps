@@ -2211,6 +2211,10 @@
 "feedHandedToFirstmate" = "Przekazano twojemu pierwszemu oficerowi, który zrobi to własnymi narzędziami";
 "feedLineKeptByDirection" = "Zostaje tutaj w kolejce ciężkich uruchomień, zgodnie z twoją wytyczną: %1$@";
 "feedLineKeptOnCard" = "Zostaje tutaj w kolejce ciężkich uruchomień zgodnie z twoim wyborem, więc przeniesienie nie będzie już proponowane";
+"feedLoadLineStoppedDiskFull" = "Ciężkie uruchomienia na %1$@ zatrzymane: dysk jest pełny. Ruszą ponownie, gdy zwolni się miejsce.";
+"feedLoadLineStoppedNotWritable" = "Ciężkie uruchomienia na %1$@ zatrzymane: Infinitary nie może zapisywać w swoim folderze danych. Ruszą ponownie, gdy to będzie możliwe.";
+"feedLoadLineStoppedOther" = "Ciężkie uruchomienia na %1$@ zatrzymane: nie udało się zapisać ich kolejki. Ruszą ponownie, gdy się zapisze.";
+"feedLoadLineStoppedUnreadable" = "Ciężkie uruchomienia na %1$@ zatrzymane: zapisanej kolejki ciężkich uruchomień nie da się odczytać.";
 "feedMerged" = "Scalone";
 "feedMergesOnItsOwn" = "scala samodzielnie";
 "feedModelCreditsRanOut" = "ten model wymaga dodatkowego użycia, a ono jest wyczerpane – praca ruszy dalej, gdy dodatkowe użycie znów będzie dostępne albo plan się zresetuje";

@@ -2669,6 +2669,10 @@
     <string name="feedHandedToFirstmate">Remise à votre second, qui la fait avec ses propres outils</string>
     <string name="feedLineKeptByDirection">Reste ici dans la file des exécutions lourdes, comme le dit votre consigne : %1$s</string>
     <string name="feedLineKeptOnCard">Reste ici dans la file des exécutions lourdes : vous l’avez gardé, donc son déplacement n’est plus proposé</string>
+    <string name="feedLoadLineStoppedDiskFull">Exécutions lourdes arrêtées sur %1$s : son disque est plein. Elles reprennent dès qu’il y a de la place.</string>
+    <string name="feedLoadLineStoppedNotWritable">Exécutions lourdes arrêtées sur %1$s : Infinitary ne peut pas écrire dans son dossier de données. Elles reprennent dès qu’il le peut.</string>
+    <string name="feedLoadLineStoppedOther">Exécutions lourdes arrêtées sur %1$s : leur file n’a pas pu être enregistrée. Elles reprennent dès qu’elle l’est.</string>
+    <string name="feedLoadLineStoppedUnreadable">Exécutions lourdes arrêtées sur %1$s : la file des exécutions lourdes enregistrée est illisible.</string>
     <string name="feedMerged">Fusionnée</string>
     <string name="feedMergesOnItsOwn">fusionne seul</string>
     <string name="feedModelCreditsRanOut">ce modèle a besoin d’utilisation supplémentaire, et elle est épuisée - le travail reprend dès que l’utilisation supplémentaire a de nouveau de la marge ou que le forfait se réinitialise</string>
