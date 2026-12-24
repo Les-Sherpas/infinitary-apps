@@ -18,6 +18,9 @@ import {
   type PartReach,
   type PartTable,
   PHONE_BUDGET_MS,
+  packageTestInputs,
+  packageTestJob,
+  packageTestsAlone,
   partFamily,
   partReach,
   partTimes,
@@ -36,7 +39,10 @@ import {
   UI_TESTS,
   wordsReach,
 } from "../scripts/affected-phone";
-import { PHONE_MESSAGES_PATH as GENERATED_WORDS } from "../scripts/generate-messages";
+import {
+  PHONE_MESSAGES_PATH as GENERATED_WORDS,
+  PHONE_WORDS_FIXTURE,
+} from "../scripts/generate-messages";
 import { PHONE_JOB_BUDGET_MS } from "../scripts/phone-deadlines";
 import { phoneFileOwners, unownedPhoneFiles } from "../scripts/phone-part-owners";
 import {
@@ -1345,16 +1351,48 @@ describe("the phone's generated words", () => {
     return { each, reaches };
   }
 
-  it("reaches no part for desktop words the phone never calls", () => {
-    // cadd726dc added the command panel's words, which the catalog, its string files and both hosts bundle.
+  // INF-16773's fix 2 (the captain's "a change to the words fixture runs the Swift word test alone, with no app build or
+  // simulator part"): the words fixture is the package word test's input, never a part's, and with words no part
+  // calls, that test runs alone.
+  it("runs only the Swift word test for desktop words the phone never calls", () => {
+    // cadd726dc added the command panel's words, which the catalog, its string files, both hosts and the words
+    // fixture carry.
     const { each, reaches } = words("cadd726dc");
     expect([...reaches.values()].every((reach) => reach?.length === 0)).toBe(true);
-    const reasons = phoneDecision(each.paths).reasons;
-    expect(reasons.filter((path) => !reaches.has(path))).toEqual([
-      "ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/Fixtures/PhoneWords.generated.json",
-    ]);
-    const reach = partReach(reasons, "", [], () => undefined, PHONE_PARTS, reaches);
-    expect(requestedParts(reasons, reach).map(({ part }) => part)).toEqual(["join-read"]);
+    const { partInputs, packageTests } = packageTestInputs(phoneDecision(each.paths).reasons);
+    expect(partInputs.filter((path) => !reaches.has(path))).toEqual([]);
+    expect(packageTests).toEqual(["InfinitaryKitTests/PhoneWordsTests"]);
+    expect(packageTestsAlone(packageTests, partInputs, reaches)).toBe(true);
+    expect(packageTestJob(packageTests)).toEqual({
+      key: "job-1",
+      label: "Swift package tests on the Mac",
+      passes: [],
+      packageTests: ["InfinitaryKitTests/PhoneWordsTests"],
+    });
+    expect(phoneFileOwners(PHONE_WORDS_FIXTURE)).toEqual([]);
+  });
+
+  it("keeps the parts a changed message reaches beside the words fixture, and no part for the fixture", () => {
+    // 6719eaa70 also changed the words fixture and the test home (tests/helpers/phoneHome.ts), which every part runs.
+    const { each, reaches } = words("6719eaa70");
+    const { partInputs, packageTests } = packageTestInputs(phoneDecision(each.paths).reasons);
+    expect(packageTests).toEqual(["InfinitaryKitTests/PhoneWordsTests"]);
+    expect(packageTestsAlone(packageTests, partInputs, reaches)).toBe(false);
+    const cards = phoneFileOwners("ios/Infinitary/InfinitaryApp/PhoneCards.swift");
+    const reach = partReach(partInputs, "", [], () => undefined, PHONE_PARTS, reaches);
+    expect(reach.filter((each) => each.why.includes(PHONE_WORDS_FIXTURE))).toEqual([]);
+    expect(requestedParts(partInputs, reach).map(({ part }) => part)).toEqual(
+      expect.arrayContaining(cards),
+    );
+  });
+
+  it("keeps the smoke part when the words fixture comes with a change to the phone check's own scripts", () => {
+    const paths = [PHONE_WORDS_FIXTURE, "scripts/test-phone.ts"];
+    const { partInputs, packageTests } = packageTestInputs(phoneDecision(paths).reasons);
+    expect(partInputs).toEqual(["scripts/test-phone.ts"]);
+    expect(packageTestsAlone(packageTests, partInputs, new Map())).toBe(false);
+    const reach = partReach(partInputs, "", [], () => undefined);
+    expect(requestedParts(partInputs, reach).map(({ part }) => part)).toEqual(["join-read"]);
   });
 
   it("reaches the owners of the Swift file that calls a changed message", () => {
