@@ -1,6 +1,14 @@
 import { execFileSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { join, posix, sep, win32 } from "node:path";
 import {
   HOME_MOVE_ORDERS_IN_FLIGHT,
@@ -37,7 +45,7 @@ import type { CoreEventSink } from "../events";
 import { openDatabase } from "../storage/db";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import { clearManagedOriginPush, setManagedOriginPush } from "../workspace/git";
+import { clearManagedOriginPush, git, setManagedOriginPush } from "../workspace/git";
 import { HOME_ARRIVING_DIR } from "./arriving";
 import { leaveBehind } from "./leaveBehind";
 import { START_HERE_OFFER_MS } from "./outgoing";
@@ -63,6 +71,20 @@ vi.mock("../utilityQos", async (importOriginal) =>
 // Real git, SQLite backups and files crossing between two folders: five times
 // the slowest test's fastest measured run (1.3 s), rounded up (docs/test-cohorts.md).
 vi.setConfig({ testTimeout: 10_000 });
+
+/** Each git cleanup the app started, by git's own trace: the git folder it cleans, and whether it ended. */
+function cleanupsIn(trace: string): { folder: string | undefined; ended: boolean }[] {
+  const events = readFileSync(trace, "utf8")
+    .trim()
+    .split("\n")
+    .map((line) => JSON.parse(line) as { event: string; sid: string; argv?: string[] });
+  const ended = new Set(events.filter(({ event }) => event === "exit").map(({ sid }) => sid));
+  return events.flatMap(({ event, sid, argv }) =>
+    event === "start" && argv?.includes("maintenance")
+      ? [{ folder: argv[argv.indexOf("-C") + 1], ended: ended.has(sid) }]
+      : [],
+  );
+}
 
 describe("moving the first mate to a computer that runs work", () => {
   it("carries the whole record with the next home number, keeps each task's key, and clones each project with its branches", async () => {
@@ -630,6 +652,30 @@ describe("moving the first mate to a computer that runs work", () => {
     });
     expect(filesUnder(join(to.homeData, "work", HOME_ARRIVING_DIR, moveId))).toEqual([]);
     expect(progress.at(-1)?.stage).toBe("arriving");
+  });
+
+  // INF-16563: the fetch that ends a project's copy had git's cleanup started behind it, so an undo
+  // that removed the project meanwhile stopped at what the cleanup wrote there, with ENOTEMPTY for
+  // its reason, or left some of the project's files.
+  it("leaves no git cleanup running in a project it copied, which an undo may remove at once", async () => {
+    const old = oldHome();
+    const to = destination();
+    const trace = join(scratchDir("infinitary-git-trace-"), "trace.json");
+    vi.stubEnv("GIT_TRACE2_EVENT", trace);
+    onTestFinished(() => void vi.unstubAllEnvs());
+    const { outgoing, progress } = move(old, to);
+    await outgoing.start("mini");
+    expect(await finished(progress)).toMatchObject({ stage: "moved" });
+
+    // A later fetch, which does ask for a cleanup: once that one has run, the copy's own would show too.
+    await git(old.project, ["fetch", "--quiet", old.project, "main"]);
+    const later = join(realpathSync(old.project), ".git");
+    await vi.waitFor(() => {
+      const cleanups = cleanupsIn(trace);
+      expect(cleanups.map(({ folder }) => folder)).toContain(later);
+      expect(cleanups.every(({ ended }) => ended)).toBe(true);
+    });
+    expect(cleanupsIn(trace).map(({ folder }) => folder)).toEqual([later]);
   });
 
   it("keeps a move a restart cut short while the first mate started, since it may run on the placed record, and refuses its abandon", async () => {
