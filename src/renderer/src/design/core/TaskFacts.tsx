@@ -962,8 +962,9 @@ export function TaskFactRows({
 }: {
   facts: TaskFacts;
   /**
-   * Rows the record draws first (INF-2261): the task's relations as keys,
-   * then its goal with the captain's words folded under it.
+   * Rows drawn first, in the same label column: on the record the task's
+   * relations as keys, then its goal with the captain's words folded under
+   * it (INF-2261); on a program's summary its parts (INF-1037).
    */
   lead?: ReactNode;
   withTask?: boolean;
@@ -1018,7 +1019,11 @@ export function TaskFactRows({
   const plan = planView && facts.plan ? facts.plan : null;
   const current = plan ? planCounts(plan.items).current : null;
   return (
-    <div className="fm-task-facts" data-task-facts="">
+    <div
+      className="fm-task-facts"
+      data-task-facts=""
+      data-held-label={planView && m.uiTaskFactsProgress()}
+    >
       {lead}
       {withTask && (
         <div className="row">

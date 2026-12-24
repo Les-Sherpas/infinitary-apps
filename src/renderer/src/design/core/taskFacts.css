@@ -5,16 +5,45 @@
    that strip in its own slot just above the action bar. The surface sets
    the width and decides whether a long line ends in an ellipsis or wraps. */
 .fm-task-facts {
+  display: grid;
+  /* One label column for the whole panel: as wide as the longest word of its
+     labels in the language on screen, and never narrower than the English
+     PROGRESS (the captain's pick, FI3-734). */
+  grid-template-columns: minmax(66px, min-content) minmax(0, 1fr);
+  column-gap: 10px;
   font-size: var(--text-sm);
   line-height: 1.35;
   color: var(--fg-2);
 }
+.fm-task-facts > * {
+  grid-column: 1 / -1;
+}
 .fm-task-facts .row {
   display: grid;
-  /* Wide enough for PROGRESS, the longest label (the captain's pick, FI3-734). */
-  grid-template-columns: 66px minmax(0, 1fr);
+  grid-template-columns: subgrid;
+  /* For a row with columns of its own; a subgrid row has the panel's gap already. */
   column-gap: 10px;
   align-items: baseline;
+}
+/* A label breaks between its words and never inside one, so a long one shows
+   whole on several lines. Without keep-all a Chinese or Japanese label may
+   break after any character, and its longest word would be one character. */
+.fm-task-facts .row > .label,
+.fm-task-facts[data-held-label]::before {
+  white-space: normal;
+  word-break: keep-all;
+}
+.fm-task-facts .row > .label {
+  /* Keeps an accent clear of the line above it. */
+  line-height: 1.2;
+}
+/* The plan arrives with the record's read, after the panel is on screen, so
+   its label's width is held from the start and no value moves sideways. */
+.fm-task-facts[data-held-label]::before {
+  content: attr(data-held-label);
+  grid-column: 1;
+  height: 0;
+  visibility: hidden;
 }
 .fm-task-facts .row + .row {
   margin-top: 6px;
@@ -293,7 +322,8 @@
 .fm-task-facts .pull-request-line span.number {
   color: var(--fg-1);
 }
-.fm-task-facts .label {
+.fm-task-facts .label,
+.fm-task-facts[data-held-label]::before {
   font-size: var(--text-xs);
   line-height: 1;
   letter-spacing: var(--tracking-label);

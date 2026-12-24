@@ -705,6 +705,21 @@
       },
       {
         "on": [
+          "ar-XB home/fact-labels",
+          "pl home/fact-labels"
+        ],
+        "issues": [
+          "data-character-frame horizontal overflow",
+          "data-crew-formation horizontal overflow",
+          "data-crew-formation vertical overflow",
+          "data-crew-scene horizontal overflow",
+          "data-gate-title vertical overflow",
+          "span vertical overflow",
+          "span vertical overflow"
+        ]
+      },
+      {
+        "on": [
           "ar-XB home/first-launch",
           "pl home/first-launch"
         ],
@@ -1444,6 +1459,25 @@
       },
       {
         "on": [
+          "en-XA home/fact-labels"
+        ],
+        "issues": [
+          "data-character-frame horizontal overflow",
+          "data-crew-formation horizontal overflow",
+          "data-crew-formation vertical overflow",
+          "data-crew-scene horizontal overflow",
+          "data-first-run-gate horizontal overflow",
+          "data-gate-choice horizontal overflow",
+          "data-gate-choices horizontal overflow",
+          "data-gate-title vertical overflow",
+          "fm-gate-choice-line horizontal overflow",
+          "fm-gate-inner horizontal overflow",
+          "span vertical overflow",
+          "span vertical overflow"
+        ]
+      },
+      {
+        "on": [
           "en-XA home/first-launch"
         ],
         "issues": [
@@ -1801,6 +1835,7 @@
           "en-XA home/crewmate-tab-pending-send",
           "en-XA home/crewmate-tab-scroll-up",
           "en-XA home/crewmate-tab-streaming",
+          "en-XA home/fact-labels",
           "en-XA home/first-launch",
           "en-XA home/first-launch-remote-off",
           "en-XA home/language-record",
@@ -1897,8 +1932,6 @@
           "data-task-fact-label vertical overflow",
           "data-task-fact-label vertical overflow",
           "data-task-fact-label vertical overflow",
-          "data-task-fact-label vertical overflow",
-          "data-task-fact-label vertical overflow",
           "data-task-tabs vertical overflow"
         ]
       },
@@ -1960,8 +1993,6 @@
           "data-record-cost text: $0 of $50",
           "data-record-title vertical overflow",
           "data-task-fact-age text: now",
-          "data-task-fact-label vertical overflow",
-          "data-task-fact-label vertical overflow",
           "data-task-fact-label vertical overflow",
           "data-task-fact-label vertical overflow",
           "data-task-fact-label vertical overflow",
