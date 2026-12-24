@@ -183,7 +183,7 @@ Mientras un proyecto está en el centro:
 - Las tarjetas de otros proyectos esperan hasta que cambie el centro.
   No se cierra nada, y todos los proyectos siguen enviando notificaciones.
 - Las líneas encima del cuadro de mensaje y [toda la conversación](/es/the-first-mate/#the-whole-conversation) solo muestran los mensajes y las tarjetas de ese proyecto, y los que no son de ningún proyecto.
-- Una línea corta junto a la píldora dice cuántas tareas te esperan en otros lugares, como «2 esperando en otro lugar».
+- Una línea corta junto a la píldora dice cuántas tareas te esperan en otros lugares, como «2 esperando en otros proyectos».
 - Tu primer oficial conoce el enfoque con cada mensaje que envías.
   A menos que nombres otro proyecto, pone el trabajo nuevo en ese proyecto, y sus respuestas y sus acciones sobre muchas tareas cubren solo ese proyecto y dicen lo que dejaron fuera.
 

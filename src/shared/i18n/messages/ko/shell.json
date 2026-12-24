@@ -123,6 +123,10 @@
   "shellProjectMoreMenu": "프로젝트 더 보기",
   "shellProjectPillWords": "{name} · 내 응답 대기 {waiting} · 작업 중 {working} · 유휴 {idle}",
   "shellProjectShowAll": "모든 프로젝트 보기",
+  "shellProjectWaitingElsewhere": {
+    "plural": "count",
+    "other": "다른 곳에서 내 응답 대기 {count}"
+  },
   "shellPromptCheckConnection": "먼저 연결을 확인하세요",
   "shellPromptConnectFirst": "먼저 구독을 연결하세요",
   "shellPromptFirstTask": "일등항해사에게 작업 맡기기",

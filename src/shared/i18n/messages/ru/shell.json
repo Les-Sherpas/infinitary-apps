@@ -129,6 +129,13 @@
   "shellProjectMoreMenu": "Другие проекты",
   "shellProjectPillWords": "{name} · ждут вас: {waiting} · в работе: {working} · простаивают: {idle}",
   "shellProjectShowAll": "Показать все проекты",
+  "shellProjectWaitingElsewhere": {
+    "plural": "count",
+    "one": "{count} ждёт в других проектах",
+    "few": "{count} ждут в других проектах",
+    "many": "{count} ждут в других проектах",
+    "other": "{count} ждут в других проектах"
+  },
   "shellPromptCheckConnection": "сначала проверьте подключение",
   "shellPromptConnectFirst": "сначала подключите подписку",
   "shellPromptFirstTask": "дайте старпому задачу",

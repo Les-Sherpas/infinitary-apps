@@ -129,6 +129,13 @@
   "shellProjectMoreMenu": "Další projekty",
   "shellProjectPillWords": "{name} · čeká na vás: {waiting} · probíhá: {working} · nečinné: {idle}",
   "shellProjectShowAll": "Zobrazit všechny projekty",
+  "shellProjectWaitingElsewhere": {
+    "plural": "count",
+    "one": "{count} čeká jinde",
+    "few": "{count} čekají jinde",
+    "many": "{count} čeká jinde",
+    "other": "{count} čeká jinde"
+  },
   "shellPromptCheckConnection": "nejdřív zkontrolujte připojení",
   "shellPromptConnectFirst": "nejdřív připojte předplatné",
   "shellPromptFirstTask": "zadejte svému prvnímu důstojníkovi úkol",

@@ -125,6 +125,11 @@
   "shellProjectMoreMenu": "More projects",
   "shellProjectPillWords": "{name} · {waiting} waiting on you · {working} working · {idle} idle",
   "shellProjectShowAll": "Show all projects",
+  "shellProjectWaitingElsewhere": {
+    "plural": "count",
+    "one": "{count} waiting elsewhere",
+    "other": "{count} waiting elsewhere"
+  },
   "shellPromptCheckConnection": "check your connection first",
   "shellPromptConnectFirst": "connect a subscription first",
   "shellPromptFirstTask": "give your first mate a task",
