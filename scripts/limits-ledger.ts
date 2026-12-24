@@ -929,6 +929,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       way: "the lane stops replaying its turn and the first mate is told once: a steer, a fresh conversation or another model goes on",
     },
   },
+  "src/core/storage/logFold.ts": {
+    LOG_LIMIT_FRAMES: physical(
+      "none needed: the save that finds the record's log this long folds it back itself, as SQLite does at 1,000",
+    ),
+  },
   "src/core/storage/scheduleStore.ts": {
     RUN_RETENTION_CAP: physical("the oldest settled runs are deleted for good"),
   },
