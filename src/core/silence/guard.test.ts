@@ -41,7 +41,6 @@ async function guarded(
     JSON.parse(readFileSync(join(dataDir, SILENCE_RECORD_FILE), "utf8")).restarts as number[];
   const server: Server = {
     used: 1,
-    system: 0,
     wakes: 0,
     killed: false,
     startAsked: false,
@@ -51,10 +50,7 @@ async function guarded(
   const guard = new SilenceGuard(
     {
       server: {
-        read: async () =>
-          server.killed
-            ? "gone"
-            : { used: `${server.used}+${server.system}`, own: `${server.used}`, held: false },
+        read: async () => (server.killed ? "gone" : { used: `${server.used}`, held: false }),
         wake: async () => {
           server.wakes += 1;
           server.onWake();
@@ -68,7 +64,6 @@ async function guarded(
       record: await SilenceRecordFile.open(dataDir, options.run ?? "2026-12-24T07:00:00.000Z"),
       folder: async () => true,
       startsAgain: startOf(server),
-      force: null,
       tell: (events) => told.splice(0, told.length, ...events),
       done: () => {},
       clock: Date.now,
@@ -91,8 +86,6 @@ async function guarded(
 }
 type Server = {
   used: number;
-  /** What the system spent on it. */
-  system: number;
   wakes: number;
   killed: boolean;
   /** Whether something waits to start it again once it is gone. */
@@ -137,7 +130,8 @@ it("ends a server that no wake brought back, once, and leaves the next within th
   await vi.advanceTimersByTimeAsync(4 * MINUTE);
   expect(first.server).toMatchObject({ killed: false, wakes: 4 });
   await vi.advanceTimersByTimeAsync(90 * SECOND);
-  expect(first.server.killed).toBe(true);
+  // The minute's fifth wake was the last: ending it wakes nothing that could come back to be ended.
+  expect(first.server).toMatchObject({ killed: true, wakes: 5 });
   // On disk before the end, so a guard that goes with its server still counts it.
   expect(first.server.restartsAtKill).toHaveLength(1);
 
@@ -167,14 +161,6 @@ const LEFT_ALONE: Record<string, Parameters<typeof guarded>[0]> = {
       }),
     }),
   },
-  "the force stop's own wakes made it run": {
-    ports: (server) => ({
-      force: async () => {
-        server.used += 1;
-        return false;
-      },
-    }),
-  },
 };
 it.each(Object.entries(LEFT_ALONE))("never ends a paused server when %s", async (_why, options) => {
   const { server, told, restarts, beat } = await guarded(options);
@@ -192,27 +178,6 @@ it("neither wakes nor ends a server whose processor time was never seen to move 
   const { server } = await guarded({ clockMoves: false });
   await vi.advanceTimersByTimeAsync(10 * MINUTE);
   expect(server).toMatchObject({ wakes: 0, killed: false });
-});
-
-it("ends a server whose force stop's wakes moved only the system's part of its time", async () => {
-  const { server } = await guarded({
-    ports: (paused) => ({
-      force: async () => {
-        paused.system += 1;
-        return false;
-      },
-    }),
-  });
-  await vi.advanceTimersByTimeAsync(6 * MINUTE);
-  expect(server.killed).toBe(true);
-});
-
-it("asks a run that reads a force stop to end itself, and kills it only without an answer", async () => {
-  for (const answers of [true, false]) {
-    const { server } = await guarded({ ports: () => ({ force: async () => answers }) });
-    await vi.advanceTimersByTimeAsync(6 * MINUTE);
-    expect(server.killed).toBe(!answers);
-  }
 });
 
 it("restarts nothing beside a record it cannot read, and leaves a newer version's as it is", async () => {

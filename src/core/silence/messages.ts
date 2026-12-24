@@ -16,8 +16,6 @@ export type GuardOrder = {
   dataDir: string;
   /** The server's start, as its record names it. */
   run: string;
-  /** Whether it reads a force stop (`watchRunForce`). */
-  force: boolean;
   startsAgain: StartsAgain | null;
   times: SilenceTimes;
   /** A file the guard's own notes go to, since a paused server's log takes none. */

@@ -349,7 +349,6 @@ export class RunLife {
           host: guardHost,
           dataDir: app.getPath("userData"),
           run: runStartedAt.toISOString(),
-          force: byAgent,
           startsAgain: byAgent ? homeStartsAgain(work) : null,
           log: guardLogOf(app.getPath("userData")),
         });

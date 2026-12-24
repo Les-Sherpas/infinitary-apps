@@ -62,7 +62,7 @@ import { expectOpaqueVoid } from "../e2e/opaqueVoid";
 import { promptInput } from "../e2e/prompt";
 import { dockFrameElement, reportLine, startedLine, taskKey } from "../e2e/rails";
 import { claimedPort } from "../helpers/claimedPort";
-import { pausesOf } from "../helpers/pausedProcess";
+import { pausesOf, suspendOnWindows } from "../helpers/pausedProcess";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type InstalledApp, launchInstalled } from "../installed/installedApp";
 import { startLoopbackSshd } from "./loopbackSshd";
@@ -295,7 +295,7 @@ function nodeProject(git: string): string {
 }
 
 test("the Windows installer installs for this person, offers Git, starts the command through Task Scheduler, runs a crew turn, runs a home's work and removes cleanly", async () => {
-  test.setTimeout(55 * 60_000);
+  test.setTimeout(62 * 60_000);
   const appData = process.env.APPDATA as string;
   const localAppData = process.env.LOCALAPPDATA as string;
   let executable = "";
@@ -737,8 +737,9 @@ test("the Windows installer installs for this person, offers Git, starts the com
 
     // Windows suspends the installed run whole (the captain on INF-17278: "this should only happen
     // when we're 100% sure the app is indeed bricked"). Its guard, at its real times, wakes it once
-    // and it goes on in the same process; suspended past every wake, it is ended once, and Task
-    // Scheduler starts the command again, which nothing else here asks it to.
+    // and it goes on in the same process, as it does when only the last wake before an end brings it
+    // back; suspended past every wake, it is ended once, and Task Scheduler starts the command
+    // again, which nothing else here asks it to.
     const guardNotes = () => {
       const file = join(dataDir, "guard.log");
       return existsSync(file) ? readFileSync(file, "utf8") : "";
@@ -753,6 +754,18 @@ test("the Windows installer installs for this person, offers Git, starts the com
     await expect
       .poll(() => guardNotes().slice(earlier), { timeout: 150_000 })
       .toContain("the server answers again");
+    expect(runProcesses().map((run) => run.pid)).toEqual([guarded.pid]);
+    const beforeLast = guardNotes().length;
+    // Five wakes go out in the five minutes, the fifth ten seconds before the end.
+    suspendOnWindows(guarded.pid, 5);
+    await expect
+      .poll(() => guardNotes().slice(beforeLast), { timeout: 7 * 60_000 })
+      .toContain("the server answers again");
+    keep("guard-last-wake.log", guardNotes().slice(beforeLast));
+    expect(guardNotes().slice(beforeLast)).toContain("is woken (5)");
+    // Past the moment it would have been ended.
+    await new Promise((resolve) => setTimeout(resolve, 30_000));
+    expect(guardNotes().slice(beforeLast)).not.toContain("and is ended");
     expect(runProcesses().map((run) => run.pid)).toEqual([guarded.pid]);
     suspended.held();
     try {

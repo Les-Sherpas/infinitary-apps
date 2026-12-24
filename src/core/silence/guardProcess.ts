@@ -1,5 +1,4 @@
 import { appendFile } from "node:fs/promises";
-import { endRunByForce } from "../helper/runForce";
 import { SilenceGuard } from "./guard";
 import type { FromGuard, GuardOrder, ToGuard } from "./messages";
 import { folderAnswers, SilenceRecordFile } from "./record";
@@ -57,18 +56,6 @@ async function begin(order: GuardOrder): Promise<SilenceGuard | undefined> {
         order.startsAgain?.by === "asked"
           ? startsByTask(order.pid, order.startsAgain.schtasks, order.startsAgain.label)
           : order.startsAgain && STARTS_ITSELF,
-      force: order.force
-        ? async (wake) => {
-            const end = await endRunByForce(
-              order.dataDir,
-              { pid: order.pid, startedAt: order.run },
-              undefined,
-              undefined,
-              wake,
-            );
-            return end === "ended" || end === "gone";
-          }
-        : null,
       tell: (events) => send({ type: "untold", events: [...events] }),
       done: () => void logged.then(() => process.exit(0)),
       clock: () => performance.now(),

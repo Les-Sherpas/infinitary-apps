@@ -3092,7 +3092,7 @@
     {
       "from": "silence",
       "to": "helper",
-      "why": "ends a run through its force stop"
+      "why": "starts a program outside a Windows task"
     },
     {
       "from": "silence",

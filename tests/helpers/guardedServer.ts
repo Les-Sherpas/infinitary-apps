@@ -13,7 +13,6 @@ const guard = startServerGuard({
   host: { spawner: forkChildProcess(guardEntry), speed: Number(speed) },
   dataDir,
   run,
-  force: false,
   startsAgain: schtasks ? { by: "asked", schtasks, label: START_LABEL } : { by: "itself" },
   log: `${dataDir}/guard.log`,
 });

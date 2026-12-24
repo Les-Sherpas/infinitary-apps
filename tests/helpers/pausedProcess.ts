@@ -63,32 +63,38 @@ export function pausesOf(pid: number, inside: (source: string) => unknown): Paus
 /** Each resume lifts one count, so a held pause has more than any test's wakes. */
 const HELD_COUNTS = 100;
 
+/** Suspends a Windows program `counts` times over, so that many wakes bring it back and fewer do not. */
+export function suspendOnWindows(pid: number, counts: number): void {
+  changeCounts(pid, "NtSuspendProcess", counts);
+}
+
 function windowsPauses(pid: number): Pauses {
+  return {
+    once: () => suspendOnWindows(pid, 1),
+    held: () => suspendOnWindows(pid, HELD_COUNTS),
+    letGo: () => {
+      changeCounts(pid, "NtResumeProcess", HELD_COUNTS);
+      return true;
+    },
+  };
+}
+
+function changeCounts(pid: number, name: "NtSuspendProcess" | "NtResumeProcess", times: number) {
   const kernel32 = koffi.load("kernel32.dll");
   const ntdll = koffi.load("ntdll.dll");
   const open = kernel32.func(
     "void * __stdcall OpenProcess(uint32_t access, int32_t inherit, uint32_t pid)",
   );
   const close = kernel32.func("int32_t __stdcall CloseHandle(void *handle)");
-  const each = (name: "NtSuspendProcess" | "NtResumeProcess", times: number) => {
-    const call = ntdll.func(`int32_t __stdcall ${name}(void *process)`);
-    // PROCESS_SUSPEND_RESUME
-    const handle = open(0x0800, 0, pid);
-    if (!handle) throw new Error(`Windows would not open ${pid}`);
-    try {
-      for (let i = 0; i < times; i++) call(handle);
-    } finally {
-      close(handle);
-    }
-  };
-  return {
-    once: () => each("NtSuspendProcess", 1),
-    held: () => each("NtSuspendProcess", HELD_COUNTS),
-    letGo: () => {
-      each("NtResumeProcess", HELD_COUNTS);
-      return true;
-    },
-  };
+  const call = ntdll.func(`int32_t __stdcall ${name}(void *process)`);
+  // PROCESS_SUSPEND_RESUME
+  const handle = open(0x0800, 0, pid);
+  if (!handle) throw new Error(`Windows would not open ${pid}`);
+  try {
+    for (let i = 0; i < times; i++) call(handle);
+  } finally {
+    close(handle);
+  }
 }
 
 /**

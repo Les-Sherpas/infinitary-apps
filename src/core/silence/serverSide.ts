@@ -60,11 +60,10 @@ export function startServerGuard(options: {
   dataDir: string;
   /** This server's start, as its record names it. */
   run: string;
-  force: boolean;
   startsAgain: StartsAgain | null;
   log: string;
 }): ServerGuard {
-  const { host, dataDir, run, force, startsAgain, log } = options;
+  const { host, dataDir, run, startsAgain, log } = options;
   const times: SilenceTimes = host.speed ? silenceTimesAt(host.speed) : SILENCE_TIMES;
   const every: Repeat = host.speed ? ownInterval : restClock.every;
   const ticks = new Int32Array(new SharedArrayBuffer(4));
@@ -122,7 +121,7 @@ export function startServerGuard(options: {
       again = setTimeout(start, GUARD_AGAIN_MS);
       again.unref();
     });
-    post({ type: "guard", pid: process.pid, dataDir, run, force, startsAgain, times, log });
+    post({ type: "guard", pid: process.pid, dataDir, run, startsAgain, times, log });
     beat();
   };
   if (host.ready) void host.ready.then(start);

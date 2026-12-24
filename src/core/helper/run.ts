@@ -217,8 +217,6 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
         host: options.silenceGuard,
         dataDir,
         run: new Date().toISOString(),
-        // Only the home's run reads a force stop.
-        force: false,
         startsAgain: options.silenceGuard.startsAgain ? { by: "itself" } : null,
         log: guardLogOf(dataDir),
       })

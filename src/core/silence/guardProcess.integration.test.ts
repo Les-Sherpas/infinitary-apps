@@ -45,11 +45,11 @@ afterAll(() => {
   for (const server of servers.splice(0)) server.kill("SIGKILL");
 });
 
-async function guarded(dataDir = scratchDir("infinitary-guarded-")) {
+async function guarded(dataDir = scratchDir("infinitary-guarded-"), speed = SPEED) {
   const child = fork(built.server, [
     built.guard,
     dataDir,
-    String(SPEED),
+    String(speed),
     new Date().toISOString(),
     ...(POSIX ? [] : [taskScheduler(dataDir)]),
   ]);
@@ -62,7 +62,7 @@ async function guarded(dataDir = scratchDir("infinitary-guarded-")) {
   const answers: unknown[] = [];
   child.on("message", (message: { answer?: unknown }) => answers.push(message.answer));
   // Its guard sees it run before anything goes wrong.
-  await sleep(6 * TIMES.beat);
+  await sleep(6 * silenceTimesAt(speed).beat);
   const pid = child.pid ?? -1;
   const note = join(dataDir, "guard.log");
   return {
@@ -113,6 +113,25 @@ describe.runIf(canPause())("a server the system pauses", () => {
     await sleep(PAST_THE_END);
     expect(next.running()).toBe(true);
     if (pauses.letGo()) await next.answers();
+  });
+
+  // The captain's "100% sure", where it is decided: past the last wake, one look before the end.
+  it("is not ended when it comes back between the last wake and the end", async () => {
+    // Slow enough that this test lets it go well inside the ten seconds between the two.
+    const speed = 4;
+    const server = await guarded(undefined, speed);
+    const pauses = server.pauses();
+    pauses.held();
+    await vi.waitFor(() => expect(server.noted()).toContain("is woken (5)"), {
+      timeout: 180_000,
+      interval: 50,
+    });
+    expect(pauses.letGo()).toBe(true);
+    await server.answers();
+    await sleep(6 * silenceTimesAt(speed).every);
+    expect(server.noted()).not.toMatch(/is ended/);
+    expect(server.running()).toBe(true);
+    expect(server.lines).toMatchObject([{ outcome: "woken" }]);
   });
 });
 
