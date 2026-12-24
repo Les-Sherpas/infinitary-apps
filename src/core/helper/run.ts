@@ -444,8 +444,12 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       .catch(() => undefined);
   };
   // A home on this Mac is dialed at loopback from now on, so a change of
-  // this Mac's network address never strands it.
-  const grant = { ...joined.grant, at: homeDialAddress(joined.grant.at, options.interfaces) };
+  // this Mac's network address never strands it. A home that says this
+  // computer runs elsewhere keeps the address it was added at, though that
+  // address is on this Mac's interface list (#1585).
+  const grant = homePlace(joined.grant, options.interfaces).thisMac
+    ? { ...joined.grant, at: homeDialAddress(joined.grant.at, options.interfaces) }
+    : joined.grant;
   if (grant.at !== joined.grant.at) {
     try {
       joinedHome.dialAt(grant.at);
@@ -855,8 +859,11 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
   const automaticStartup = readAutomaticStartup(dataDir);
   const findHome = options.findHome;
   // On the home's own Mac the home is always at loopback (`homeDialOptions`):
-  // no other route or announcement is a way to it, and none is kept.
-  const routesFor = (dialing: DeviceGrant) => !homePlace(dialing, options.interfaces).thisMac;
+  // no other route or announcement is a way to it, and none is kept. Where
+  // the home is reads its newest word, which a grant passed here may predate.
+  const routesFor = (dialing: DeviceGrant) =>
+    !homePlace(onHomeMac === null ? dialing : { ...dialing, onHomeMac }, options.interfaces)
+      .thisMac;
   const link: HomeLink = new HomeLink({
     grant,
     // A Mac that also controls its home says this connection is its work.
@@ -920,7 +927,10 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       const routes = said.routes && kept && routesFor(kept) ? said.routes : null;
       if (routes) dialing = { ...dialing, at: routes.at, also: routes.also };
       if (said.name) name = said.name;
-      if (said.onHomeMac !== null) onHomeMac = said.onHomeMac;
+      if (said.onHomeMac !== null) {
+        onHomeMac = said.onHomeMac;
+        place = homePlace({ ...dialing, onHomeMac }, options.interfaces);
+      }
       try {
         joinedHome.heard({
           ...(routes ? { routes } : {}),
