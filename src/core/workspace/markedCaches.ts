@@ -18,6 +18,7 @@ import { hasAttribute } from "./macFiles";
  * until someone runs its install.
  */
 
+// i18n-exempt: the standard first line of a CACHEDIR.TAG file, never shown to a person
 const SIGNATURE = "Signature: 8a477f597d28d172789f06886806bc55";
 const XCODE_MARK = "com.apple.xcode.CreatedByBuildSystem";
 

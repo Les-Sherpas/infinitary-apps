@@ -556,6 +556,7 @@ export const LEDGER: Ledger = {
         "src/core/storage/taskRecords.ts": [stands("one record", FOLDER_RECORD, 3)],
         "src/core/tasks/crewActions.ts": [stands("one record", FOLDER_RECORD, 3)],
         "src/core/tasks/crewTranscript.ts": [stands("one record", FOLDER_RECORD, 1)],
+        "src/core/tasks/homeTaskFiles.ts": [stands("one record", FOLDER_RECORD, 2)],
         "src/core/tasks/leftoverPrograms.ts": [merges("copy-shape", 2)],
         "src/core/tasks/projectMove.ts": [stands("one record", FOLDER_RECORD, 3)],
         "src/core/tasks/repositoryMove.ts": [stands("one record", FOLDER_RECORD, 3)],

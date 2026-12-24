@@ -36,7 +36,7 @@ export type RestingTask = {
 
 export type RestingTaskFilesOptions = {
   /** This computer's open tasks. */
-  tasks: () => readonly RestingTask[];
+  tasks: () => readonly RestingTask[] | Promise<readonly RestingTask[]>;
   /** Whether a turn, a job or a client's background work runs for the task now. */
   working: (taskId: string) => boolean;
   /** The clean checkout kept for the repository of a working copy, if there is one. */
@@ -67,7 +67,7 @@ export class RestingTaskFiles {
   }
 
   private async pass(): Promise<void> {
-    const tasks = this.options.tasks();
+    const tasks = await this.options.tasks();
     const open = new Set(tasks.map((task) => task.id));
     for (const id of this.freed.keys()) if (!open.has(id)) this.freed.delete(id);
     const now = this.options.now();

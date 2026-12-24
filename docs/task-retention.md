@@ -163,7 +163,8 @@ The Claude client's own copies under `~/.claude/projects/`, and under `projects/
 An open task keeps its working copy and temporary folder until it closes, so what a build left there would otherwise take disk for as long as the task waits.
 `RestingTaskFiles` (`src/core/tasks/restingTaskFiles.ts`) frees two kinds of file that lose nothing, on the home and on each computer that runs work, from one rule both build (`homeTaskFiles.ts`, `src/core/helper/conversations.ts`).
 
-- **Marked caches go.** A folder counts only by its own tool's mark, never by its name or age (`src/core/workspace/markedCaches.ts`): a `CACHEDIR.TAG` with the standard first line, which SwiftPM, Cargo, Gradle and others write; on a Mac, the attribute Xcode's build system sets on the folders its own clean may delete; and `node_modules/.cache`.
+- **Marked caches go.**
+  A folder counts only by its own tool's mark, never by its name or age (`src/core/workspace/markedCaches.ts`): a `CACHEDIR.TAG` with the standard first line, which SwiftPM, Cargo, Gradle and others write; on a Mac, the attribute Xcode's build system sets on the folders its own clean may delete; and `node_modules/.cache`.
   Inside a checkout the folder must also hold no tracked file and none `git status` would show.
   A folder that holds a linked working copy or a mounted volume stays, and so does a marked Python environment, which nothing makes again by itself.
   Each goes into `worktree-trash/` in one rename and is deleted in the background, so a task that wakes finds it whole or gone.

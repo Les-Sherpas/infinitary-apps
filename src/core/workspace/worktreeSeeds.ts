@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, statSync } from "node:fs";
-import { mkdir, utimes } from "node:fs/promises";
+import { lstat, mkdir, utimes } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { clonesFrom } from "../folderMove/copy";
 import { hostPlatform } from "../platform";
@@ -101,7 +101,7 @@ export class WorktreeSeeds {
     if (!clonesFrom(this.seedsDir, dir, this.options.platform ?? hostPlatform())) return null;
     const common = await commonDir(dir).catch(() => null);
     const seed = common && join(this.seedsDir, repoKey(common));
-    return seed && existsSync(seed) ? seed : null;
+    return seed && (await lstat(seed).catch(() => null))?.isDirectory() ? seed : null;
   }
 
   /** Boot: retires each seed whose repository is gone, that is not a checkout of its own, or that sat unused past the age limit. Never throws. */
