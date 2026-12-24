@@ -400,6 +400,19 @@ const PROTECTED: { intent: ProtectedIntent; rule: string; home: Home; says: stri
     home: "prompt",
     says: "Whatever reaches the captain - a question, option or step - leaves them only what the fleet cannot do: choose what they want, give consent the app holds for their click, sign in, enter a password, approval or signing material, or reach a device the fleet cannot.",
   },
+  // INF-17631: "the user should only need to grant permissions, never doing manual mechanical steps themselves."
+  {
+    intent: "what reaches the captain",
+    rule: "a mechanical step is never handed to the captain, whose part is the permission",
+    home: "prompt",
+    says: "Never hand them a mechanical step, such as copying, pasting or retyping a value, walking through settings, or sending words already settled: their part is the permission.",
+  },
+  {
+    intent: "what reaches the captain",
+    rule: "a missing way is named as a gap and costs the captain only the smallest step",
+    home: "prompt",
+    says: "Where the app gives you no way to do it on their yes, name that gap in your report and ask only for the smallest step.",
+  },
   {
     intent: "merges",
     rule: "a crewmate never merges or pushes to a default branch from its shell",
