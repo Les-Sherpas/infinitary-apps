@@ -1287,6 +1287,37 @@ describe("trusted Secrets settings", () => {
     expect(view.offeredCard).toBeNull();
   });
 
+  // docs/secrets.md, "Saved decisions": Only this time is drawn last, where the
+  // footer draws a card's one default answer.
+  it("a use card's one default answer is Only this time", async () => {
+    const f = fixture();
+    await f.settings.put(INPUT);
+    await f.request("default-answer");
+    const defaults = f.cards.at(-1)?.actions.filter((action) => action.default);
+    expect(defaults?.map((action) => action.label)).toEqual([SECRETS_WORDS.once]);
+  });
+
+  // docs/secrets.md, "A waiting ask": a window reads which use a card is from the
+  // approvals' `card` field, so it must hear of a use once its card is up.
+  it("tells the windows of a waiting use after its card is drawn", async () => {
+    const f = fixture();
+    await f.settings.put(INPUT);
+    await f.request("told-with-its-card");
+    expect(f.cards).toHaveLength(1);
+    expect(f.toldOfCards()).toBe(1);
+  });
+
+  // docs/secrets.md, "From a window on another computer": a window reads the
+  // page again when it hears of a change, and every window shows the status.
+  it("tells the windows once a question is answered, Keep included", async () => {
+    const f = fixture();
+    await f.settings.put(INPUT);
+    await f.settings.action({ kind: "forget", ref: INPUT.ref });
+    const changes = f.changes();
+    await f.answer(SECRET_QUESTION_WORDS.keepSecret);
+    expect(f.changes()).toBeGreaterThan(changes);
+  });
+
   // docs/secrets.md, "Trusted controller": a failed or unavailable
   // confirmation's status stays the body's first line.
   it("a one-use card comes back after a refused confirmation with a line that says so", async () => {
