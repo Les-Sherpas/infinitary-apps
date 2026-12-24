@@ -73,6 +73,13 @@ function world(seed: number) {
     return rows.length > 0 ? pickFrom(next, rows) : undefined;
   };
   const live = (status: string) => status === "open" || status === "active";
+  // Half the time the newest task, so parts of parts and waits behind waits
+  // come up: a change there reaches a row several steps away.
+  const inLine = (which?: (status: string) => boolean) => {
+    const newest = existing().at(-1);
+    const fits = newest && (which?.(tasks.get(newest)?.status ?? "") ?? true);
+    return fits && next() < 0.5 ? newest : some(which);
+  };
   const name = () => {
     made += 1;
     ids.push(`t${made}`);
@@ -81,8 +88,8 @@ function world(seed: number) {
 
   const moves: Record<string, () => void> = {
     create: () => {
-      const parentId = next() < 0.4 ? some(live) : undefined;
-      const blocker = next() < 0.3 ? some() : undefined;
+      const parentId = next() < 0.4 ? inLine(live) : undefined;
+      const blocker = next() < 0.3 ? inLine() : undefined;
       tasks.create({
         id: name(),
         title: `Export part ${made}`,
@@ -91,8 +98,24 @@ function world(seed: number) {
         ...(parentId ? { parentId } : {}),
         ...(blocker ? { blockedBy: [blocker] } : {}),
         ...(next() < 0.4 ? { status: "active" as const } : {}),
-        ...(next() < 0.3 ? { startPolicy: "on-request" as const } : {}),
+        ...(next() < 0.5 ? { startPolicy: "on-request" as const } : {}),
       });
+    },
+    // Work planned in parts of parts, none started: each parent reads the deepest part's word.
+    plan: () => {
+      let parentId = next() < 0.3 ? some(live) : undefined;
+      for (let depth = 0; depth < 3; depth += 1) {
+        const id = name();
+        tasks.create({
+          id,
+          title: `Planned part ${made}`,
+          prompt: "p",
+          repoId: "r1",
+          startPolicy: "on-request",
+          ...(parentId ? { parentId } : {}),
+        });
+        parentId = id;
+      }
     },
     file: () => {
       const originId = some();
@@ -187,8 +210,13 @@ function world(seed: number) {
       if (next() < 0.7 && !cards.some((each) => each.id === ref)) cards.push(card(ref, {}));
       tasks.invalidatePresentation("cards");
     },
+    hold: () => {
+      const id = some((status) => status === "active");
+      const until = f.clock() + BOARD_RECENT_MS / 2;
+      if (id) tasks.turns.hold(id, next() < 0.7 ? { until, reason: "an outside review" } : null);
+    },
     "card up": () => {
-      const taskId = some();
+      const taskId = inLine();
       if (taskId) cards.push(card(`card-${cards.length}-${taskId}`, { taskId }));
       tasks.invalidatePresentation("cards");
     },
