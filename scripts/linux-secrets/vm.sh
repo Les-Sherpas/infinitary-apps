@@ -56,8 +56,7 @@ boot() {
     until [[ -S tpm.sock ]]; do kill -0 "$chip"; sleep 0.1; done
     devices=(-chardev 'socket,id=chrtpm,path=tpm.sock' -tpmdev 'emulator,id=chip,chardev=chrtpm' -device 'tpm-tis,tpmdev=chip')
   fi
-  # The runner can lose KVM access between boots. Let each QEMU process
-  # try KVM and then software emulation with a CPU supported by both.
+  # Unlike host, the max CPU model also works without KVM.
   qemu-system-x86_64 -machine q35,accel=kvm:tcg -cpu max -m 2048 -smp 2 -display none -no-reboot -serial "file:$1.log" \
     -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd \
     -drive if=pflash,format=raw,file=vars.fd -drive "if=virtio,format=qcow2,file=$image" \
