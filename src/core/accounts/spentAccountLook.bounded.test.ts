@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { AccountCutOff, AccountView } from "@shared/accounts";
+import type { AccountView } from "@shared/accounts";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { afterEach, describe, expect, it } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
@@ -11,6 +11,7 @@ import { ownAccountFacts } from "../computers/accountFacts";
 import { computerPortOf } from "../computers/computers";
 import { DeviceSignIns } from "../devices/deviceSignIns";
 import { createAccountStore } from "../models/accountStore";
+import type { AccountCutOff } from "../pi/accountRecord";
 import { DecisionStore } from "../storage/decisionStore";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
