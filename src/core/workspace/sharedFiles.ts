@@ -59,15 +59,18 @@ export async function cleanFiles(seed: string): Promise<CleanFiles> {
   return files;
 }
 
-/** The SHA-256 of `file` when `other` holds the same bytes, null when it does not. */
-async function sharedDigest(file: string, other: string): Promise<string | null> {
+/** Starts a version's digest, which covers its permissions and its bytes. */
+const digestWith = (mode: number | bigint) => createHash("sha256").update(`${mode}/`);
+
+/** The digest of `file`, whose permissions are `mode`, when `other` holds the same bytes; null when it does not. */
+async function sharedDigest(file: string, mode: bigint, other: string): Promise<string | null> {
   const first = await open(file, "r");
   try {
     const second = await open(other, "r");
     try {
       const a = Buffer.alloc(CHUNK);
       const b = Buffer.alloc(CHUNK);
-      const hash = createHash("sha256");
+      const hash = digestWith(mode);
       for (;;) {
         const { bytesRead } = await first.read(a, 0, CHUNK, null);
         // Read whole chunks: a short read of the second file would look like a difference.
@@ -90,11 +93,12 @@ async function sharedDigest(file: string, other: string): Promise<string | null>
   }
 }
 
+/** By the change time, which moves with permissions and attributes too; the modification time moves with writes alone. */
 const unchanged = (before: BigIntStats, now: BigIntStats | null): boolean =>
   now !== null &&
   now.ino === before.ino &&
   now.size === before.size &&
-  now.mtimeNs === before.mtimeNs;
+  now.ctimeNs === before.ctimeNs;
 
 /** Null when nothing is at the path. */
 const ifThere = (caught: NodeJS.ErrnoException): null => {
@@ -102,11 +106,11 @@ const ifThere = (caught: NodeJS.ErrnoException): null => {
   throw caught;
 };
 
-/** The SHA-256 of the plain file at `path`; null when nothing is there, "other" when something else is. */
+/** The digest of the plain file at `path`; null when nothing is there, "other" when something else is. */
 async function digestAt(path: string): Promise<string | null> {
   const stat = await lstat(path).catch(ifThere);
   if (!stat?.isFile()) return stat && "other";
-  const hash = createHash("sha256");
+  const hash = digestWith(stat.mode);
   try {
     for await (const chunk of createReadStream(path)) hash.update(chunk as Buffer);
   } catch (caught) {
@@ -118,9 +122,10 @@ async function digestAt(path: string): Promise<string | null> {
 /**
  * What stands beside each file in the scratch folder, as `<its name>.json`,
  * from before its trade: the path it left, from that folder, since the app's
- * data may move as a whole; and the original's file number and bytes.
+ * data may move as a whole; the original's file number; and the digest both
+ * versions had.
  */
-type Trade = { file: string; ino: string; sha256: string };
+type Trade = { file: string; ino: string; digest: string };
 
 const noteOf = (aside: string) => `${aside}.json`;
 
@@ -139,10 +144,10 @@ async function heldNames(names: ReadonlySet<string>): Promise<Set<string> | null
 
 /**
  * Settles one file of the scratch folder. It goes only when no program holds
- * it and its bytes are the ones it was set aside with. Otherwise the original
- * a program holds and any version one wrote trade back to the path while the
- * version there is untouched, and a version written while the path's was
- * written too stays beside it under a name of its own. What can do neither
+ * it and it is as it was set aside. Otherwise the original a program holds and
+ * any version one changed trade back to the path while the version there is
+ * untouched, and a version changed while the path's was changed too stays
+ * beside it under a name of its own. What can do neither
  * now, such as a clone a program holds or a version whose path is gone, stays
  * for the next time. Answers whether two files traded places, which leaves
  * another one to settle.
@@ -153,16 +158,16 @@ async function settleOne(scratch: string, name: string, held: boolean): Promise<
   const note = await readFile(noteOf(aside), "utf8").catch(ifThere);
   // Without a note it never reached the path: the note comes before the trade and goes after the file.
   if (stat && note !== null) {
-    const { file: from, ino, sha256 } = JSON.parse(note) as Trade;
-    const written = (await digestAt(aside)) !== sha256;
-    if (written || (held && String(stat.ino) === ino)) {
+    const { file: from, ino, digest } = JSON.parse(note) as Trade;
+    const changed = (await digestAt(aside)) !== digest;
+    if (changed || (held && String(stat.ino) === ino)) {
       const file = join(scratch, from);
       const there = await digestAt(file);
-      if (there === sha256) {
+      if (there === digest) {
         swapEntries(aside, file);
         return true;
       }
-      if (!written || there === null) return false;
+      if (!changed || there === null) return false;
       await rename(aside, `${file}.${stat.ino}`);
     } else if (held) return false;
   }
@@ -222,13 +227,13 @@ export async function shareFiles(
         try {
           // Compared as a clone, so the clean checkout may move on meanwhile.
           await cloneEntry(twin, aside);
-          const sha256 = await sharedDigest(file, aside);
-          if (sha256 === null) {
+          const digest = await sharedDigest(file, before.mode, aside);
+          if (digest === null) {
             await rm(aside, { force: true });
             continue;
           }
           copyMetadata(file, aside);
-          const trade: Trade = { file: relative(scratch, file), ino: String(before.ino), sha256 };
+          const trade: Trade = { file: relative(scratch, file), ino: String(before.ino), digest };
           await writeFile(noteOf(aside), JSON.stringify(trade));
           if (!unchanged(before, await lstat(file, { bigint: true })))
             throw new Error("it changed");

@@ -193,7 +193,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/workspace/worktreeSeeds.integration.test.ts` | real git and a Mac's own disk: clones read by where their blocks sit (`F_LOG2PHYS`), at the run's own priority; runs on a Mac only | 5 s default (Mac slowest case 0.8 s) |
 | `src/core/tasks/restingTaskFiles.integration.test.ts` | real git in throwaway checkouts at the run's own priority; its sharing cases read APFS's own count of unshared bytes and the system's list of open files, and run on a Mac only | 5 s default |
 | `src/core/workspace/sharedFiles.integration.test.ts` | a Mac's own disk and the system's list of open files, read as files are shared while this process has one open or mapped; runs on a Mac only | 5 s default |
-| `src/core/workspace/sharedFiles.bounded.test.ts` | a Mac's own disk: every order in which one or two programs and one or two quits meet the sharing of one file, over 3,000 at about 12 ms each; runs on a Mac only | 60 s (Mac slowest case 11.2 s) |
+| `src/core/workspace/sharedFiles.bounded.test.ts` | a Mac's own disk: every order of a few acts by one or two programs, and of one or two quits, around the sharing of one file, over 3,000 at about 12 ms each; runs on a Mac only | 60 s (Mac slowest case 11.2 s) |
 | `src/core/workspace/worktreePool.test.ts` | real git, real pnpm, at the run's own priority | 15 s for the file; the real-pnpm measurement test is 600 s |
 | `src/core/orchestrator/changeChecks.test.ts` | real git at the run's own priority | 5 s default (Mac slowest case 0.59 s) |
 | `src/core/orchestrator/changeChecks.watch.test.ts` | real git at the run's own priority | 5 s default (Mac slowest case 0.36 s) |

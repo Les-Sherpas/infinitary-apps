@@ -171,9 +171,9 @@ An open task keeps its working copy and temporary folder until it closes, so wha
 - **Unchanged files share space again** (`src/core/workspace/sharedFiles.ts`, Macs only, since only they keep a clean checkout per project in `worktree-seeds/`).
   A branch switch, a rebase or a second checkout writes whole files that a clone would have shared.
   Each file of 16 KB or more whose bytes equal a clean file of the same name trades places, in one step, with a clone of it that carries its permissions, times and attributes.
-  The file that left its path waits in the task's own `set-aside/` folder, beside `temp/`, with a note of where it belongs, and goes only when no program holds it and its bytes are still the original's.
-  An original a program holds, by an open or a mapped file, goes back at once, and so does one written before it was let go.
-  If the version at the path was written too, both stay, the other under a name of its own beside it.
+  The file that left its path waits in the task's own `set-aside/` folder, beside `temp/`, with a note of where it belongs, and goes only when no program holds it and its bytes and permissions are still the original's.
+  Every 200 files, and once at the end, the pass settles what waits there: an original a program holds, by an open or a mapped file, goes back, and so does one that was changed.
+  If the version at the path was changed too, both stay, the other under a name of its own beside it.
   What can do neither yet, such as a clone a program holds or a file whose folder is gone, stays there for the next pass, and the app settles what a quit left there as it starts.
 
 A task is at rest two hours after its last turn, with no turn, background job or client work running and no program holding either folder; a check that cannot be made counts as held.
@@ -182,9 +182,17 @@ A task it freed is due again only once it has worked since.
 A working copy the app did not make, such as a project's own folder, is never touched.
 Everything no tool marks stays whatever its size: installed packages, downloads, models, test results, and builds without a mark.
 
-The rule for writes: whatever order programs open, write, save, remove and close a file in while it is shared, and wherever the app quits and starts again, each write that would be in the file without the sharing is at its path, or beside it when two programs wrote to two versions.
-`src/core/workspace/sharedFiles.bounded.test.ts` runs every such order of one or two programs, and of one program and up to two quits, on the real code.
-Only this account's programs can be read, so a write by another account's program, or one an open file is handed to while the list is read, stays outside it.
+The rule for changes: whatever order programs open, write, save, remove and close a file and change its permissions in while it is shared, and wherever the app quits and starts again, each write and each permission that would be in the file without the sharing is at its path, or beside it when both versions were changed.
+Both are changed when one program opened the file before it was shared, and another, or the same one again, reached it by its path after.
+`src/core/workspace/sharedFiles.bounded.test.ts` runs every order of a small set of these on the real code, where a program opens the file once at most and changes it once:
+
+- one program that opens, writes and closes the file, or changes its permissions or attributes;
+- two programs that each open and write, or one that does while another saves, removes or changes the permissions of the file;
+- one program that opens and writes, with one quit or two, or that changes the permissions, with one quit.
+
+No order there has a close, a save or a removal meet a quit, or a program open the file again.
+Only this account's programs can be read, so a write by another account's program, or one an open file is handed to while the list is read, stays outside the rule.
+So does an attribute set by the file's path in the instant of the trade, or after it when the original then goes back.
 
 ## Keeping working files longer
 

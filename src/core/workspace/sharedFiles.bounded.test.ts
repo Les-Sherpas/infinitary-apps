@@ -1,6 +1,9 @@
+import { execFileSync } from "node:child_process";
 import {
+  chmodSync,
   closeSync,
   existsSync,
+  fchmodSync,
   fstatSync,
   lstatSync,
   mkdirSync,
@@ -16,15 +19,20 @@ import {
 import { join } from "node:path";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { hostEnv } from "../hostEnv";
+import { hasAttribute } from "./macFiles";
 import { type CleanFiles, cleanFiles, settle, shareFiles } from "./sharedFiles";
 
 /**
  * The rule: whatever order programs open, write, save, remove and close a
- * file in while it is shared, and wherever the app quits and starts again,
- * each write that would be in the file without the sharing is at its path,
- * or beside it when two programs wrote to two versions.
+ * file and change its permissions in while it is shared, and wherever the app
+ * quits and starts again, each write and each permission that would be in the
+ * file without the sharing is at its path, or beside it when both versions
+ * were changed.
  *
- * The orders are run on the real code and a real disk. `turn` stands before
+ * Each program here opens the file once at most and changes it once; which
+ * acts meet a quit or another program is in the tests' lists. The orders are
+ * run on the real code and a real disk. `turn` stands before
  * each step the code takes there, and gives the programs theirs. The list of
  * open files is worked out from the programs' own, since a real one takes a
  * quarter of a second; sharedFiles.integration.test.ts reads the real one.
@@ -90,9 +98,14 @@ const MOVES: ReadonlySet<string> = new Set([
   ...["swapEntries", "readLsof", "createReadStream", "rename"],
 ]);
 
-type Act = { program: number; act: "open" | "write" | "close" | "save" | "remove" };
+type Act = {
+  program: number;
+  act: "open" | "write" | "fchmod" | "close" | "save" | "remove" | "chmod" | "tag";
+};
+const PROGRAMS = [1, 2];
+const tagOf = (program: number) => `com.example.program-${program}`;
 
-/** Programs acting on the file in `dir`: each writes a mark of its own at a place of its own. */
+/** Programs acting on the file in `dir`: each leaves a mark of its own, a byte, a permission or an attribute. */
 class Programs {
   private readonly open = new Map<number, number>();
   constructor(readonly dir: string) {}
@@ -107,6 +120,12 @@ class Programs {
     if (act === "open" && existsSync(this.file)) this.open.set(program, openSync(this.file, "r+"));
     const fd = this.open.get(program);
     if (act === "write" && fd !== undefined) writeSync(fd, mark, program);
+    // The permission is a bit of the program's own number.
+    if (act === "fchmod" && fd !== undefined) fchmodSync(fd, fstatSync(fd).mode | program);
+    if (act === "chmod" && existsSync(this.file))
+      chmodSync(this.file, lstatSync(this.file).mode | program);
+    if (act === "tag" && existsSync(this.file))
+      execFileSync("/usr/bin/xattr", ["-w", tagOf(program), mark, this.file], { env: hostEnv() });
     if (act === "close" && fd !== undefined) {
       closeSync(fd);
       this.open.delete(program);
@@ -132,7 +151,13 @@ class Programs {
 }
 
 const marksIn = (file: string) =>
-  existsSync(file) ? [...readFileSync(file).toString().replaceAll(".", "")] : [];
+  existsSync(file)
+    ? [
+        ...readFileSync(file).toString().replaceAll(".", ""),
+        ...PROGRAMS.filter((program) => lstatSync(file).mode & program).map((p) => `mode ${p}`),
+        ...PROGRAMS.map(tagOf).filter((tag) => hasAttribute(file, tag)),
+      ]
+    : [];
 
 const filesIn = (dir: string) =>
   existsSync(dir) ? readdirSync(dir).map((name) => join(dir, name)) : [];
@@ -282,8 +307,17 @@ describe.runIf(process.platform === "darwin")("every order of a file's sharing",
     expect(await brokenOrders([acts(1, "open", "write", "close")], EVERY_STEP)).toEqual([]);
   }, 60_000);
 
-  it("keeps it when the app quits at any step of a trade and starts again", async () => {
-    expect(await brokenOrders([[], acts(1, "open", "write")], TRADE_STEPS, 1)).toEqual([]);
+  it("keeps the permissions and attributes one program changes, by the file's path or while it has it open", async () => {
+    expect(await brokenOrders([acts(1, "chmod")], EVERY_STEP)).toEqual([]);
+    // A digest covers no attribute, so one set between the last look and the trade, two system calls apart, is lost.
+    const looks = new Set([...EVERY_STEP].filter((step) => step !== "swapEntries"));
+    expect(await brokenOrders([acts(1, "tag")], looks)).toEqual([]);
+    expect(await brokenOrders([acts(1, "open", "fchmod", "close")], TRADE_STEPS)).toEqual([]);
+  }, 60_000);
+
+  it("keeps a change when the app quits at any step of a trade and starts again", async () => {
+    const programs = [[], acts(1, "open", "write"), acts(1, "chmod")];
+    expect(await brokenOrders(programs, TRADE_STEPS, 1)).toEqual([]);
   }, 60_000);
 
   it("keeps it when the app quits again as it starts", async () => {
@@ -295,8 +329,8 @@ describe.runIf(process.platform === "darwin")("every order of a file's sharing",
     expect(await brokenOrders(programs, MOVES)).toEqual([]);
   }, 60_000);
 
-  it("keeps what one program writes while another saves or removes the file", async () => {
-    const programs = (["save", "remove"] as const).flatMap((act) =>
+  it("keeps what one program writes while another saves, removes or changes the permissions of the file", async () => {
+    const programs = (["save", "remove", "chmod"] as const).flatMap((act) =>
       merges(acts(1, "open", "write"), acts(2, act)),
     );
     expect(await brokenOrders(programs, MOVES)).toEqual([]);

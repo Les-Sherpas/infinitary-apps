@@ -158,10 +158,11 @@ describe("a resting task's marked caches", () => {
 
   it("never follows a link out of the task's folders", async () => {
     const { temp, files } = await setup({});
-    const outside = cache(join(dirname(dirname(dirname(temp))), "someone-elses"));
+    const outside = join(dirname(dirname(dirname(temp))), "someone-elses");
+    const built = cache(join(outside, "build"));
     symlinkSync(outside, join(temp, "linked"));
     await files.sweep();
-    expect(existsSync(join(outside, "debug", "app.o"))).toBe(true);
+    expect(existsSync(join(built, "debug", "app.o"))).toBe(true);
   });
 });
 
@@ -347,6 +348,10 @@ describe.runIf(process.platform === "darwin")("a resting task's files on a Mac",
     rewrite(join(work, "assets", "voice.bin"));
     const edited = join(work, "assets", "edited.bin");
     writeFileSync(edited, Buffer.alloc(256 * KIB, 9));
+    // Reached only through a link, so it is not the task's.
+    const outside = write(join(root, "someone-elses", "model.bin"));
+    writeFileSync(outside, readFileSync(model));
+    symlinkSync(dirname(outside), join(temp, "linked"));
     const copies = [model, join(work, "assets", "voice.bin")].concat(
       names.map((name) => join(second, "assets", name)),
     );
@@ -368,6 +373,7 @@ describe.runIf(process.platform === "darwin")("a resting task's files on a Mac",
     await files.sweep();
 
     expect(own()).toEqual(copies.map(() => 0));
+    expect(unsharedBytes(outside)).toBe(256 * KIB);
     expect([...copies, edited].map(seen)).toEqual(before);
     expect(await git(work, ["status", "--porcelain"])).toBe(status);
     expect(await git(second, ["status", "--porcelain"])).toBe("");
