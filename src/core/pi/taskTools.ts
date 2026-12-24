@@ -1471,6 +1471,50 @@ function windowParams(params: {
 }
 
 /**
+ * Where a page showing the first `count` of its rows leaves its cut: past the
+ * ids it consumed, not past as many ids as it shows, since a task gone since
+ * the cut was taken shows no row, and counting rows would show the row after
+ * it twice.
+ */
+function cutAfter(
+  order: readonly string[],
+  skip: number,
+  read: number,
+  rows: readonly TaskQueryRow[],
+  count: number,
+): number {
+  const last = rows[count - 1];
+  return count === rows.length || !last ? skip + read : order.indexOf(last.task_id, skip) + 1;
+}
+
+/**
+ * The most bytes a text search's page takes when the caller names no limit.
+ * A runtime keeps only the start and end of a longer tool answer, about 9.8 KB
+ * of it, so rows in the cut middle would be missed (INF-9156), and each found
+ * row's snippet takes a page of 30 past that.
+ */
+const SEARCH_PAGE_BYTES = 8_000;
+
+/** A text search's page: as many whole rows as fit, and a More line naming the rest's `next`. */
+async function searchListPage(
+  cut: { id: string; order: string[] },
+  skip: number,
+  read: number,
+  rows: TaskQueryRow[],
+): Promise<string> {
+  const page = await packWindowPage(
+    rows.length,
+    (count) => {
+      const text = renderTasksList({ rows: rows.slice(0, count), total: cut.order.length });
+      const after = cutAfter(cut.order, skip, read, rows, count);
+      return cut.order.length > after ? `${text}\n${morePagesLine(listNext(cut.id, after))}` : text;
+    },
+    (text) => Buffer.byteLength(text) <= SEARCH_PAGE_BYTES,
+  );
+  return page.text;
+}
+
+/**
  * One page of a review window's kept cut from `skip`: as many whole rows
  * as fit (`packWindowPage`), and a More line naming the rest's `next`.
  */
@@ -1483,15 +1527,8 @@ async function windowListPage(
   summary?: TaskWindowSummary,
 ): Promise<string> {
   const searched = Boolean(cut.filters.text?.trim());
-  // The next page starts past the cut ids this page consumed, not past as
-  // many ids as it shows: a task gone since the cut was taken shows no row,
-  // and counting rows would show the row after it twice.
-  const consumed = (count: number) => {
-    const last = rows[count - 1];
-    return count === rows.length || !last ? skip + read : cut.order.indexOf(last.task_id, skip) + 1;
-  };
   const draw = (count: number, shown: readonly unknown[]) => {
-    const after = consumed(count);
+    const after = cutAfter(cut.order, skip, read, rows, count);
     return renderWindowTasks({
       window,
       ...(searched ? { searched } : {}),
@@ -1527,7 +1564,14 @@ function tasksQueryRun(
   // it was taken under, so `next` alone continues it.
   const cuts = new Map<
     string,
-    { id: string; filters: Omit<TaskQueryInput, "ids">; order: string[]; size: number }
+    {
+      id: string;
+      filters: Omit<TaskQueryInput, "ids">;
+      order: string[];
+      size: number;
+      /** A text search read with no limit: its pages end where their bytes do. */
+      packed?: boolean;
+    }
   >();
   const entryReads = taskEntryReads();
   // A cut entry, on the first page or an older one, names the character offset that reads it
@@ -1617,6 +1661,8 @@ function tasksQueryRun(
               until: cut.filters.until ?? Date.now(),
             }),
           };
+        if (cut.packed && params.limit === undefined)
+          return { text: await searchListPage(cut, at.skip, ids.length, page.rows) };
         const text = renderTasksList({ rows: page.rows, total: cut.order.length });
         const after = at.skip + ids.length;
         return {
@@ -1652,6 +1698,17 @@ function tasksQueryRun(
         return {
           text: await windowListPage(cut, 0, first.rows.length, first.rows, window, first.summary),
         };
+      }
+      if (params.text?.trim() && params.limit === undefined && first.order) {
+        const cut = {
+          id: randomUUID(),
+          filters,
+          order: first.order,
+          size: Math.max(1, first.rows.length),
+          packed: true,
+        };
+        cuts.set(query, cut);
+        return { text: await searchListPage(cut, skip, first.rows.length, first.rows) };
       }
       const text = renderTasksList(first);
       const after = skip + first.rows.length;

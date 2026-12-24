@@ -209,6 +209,35 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
     }
   });
 
+  it("ends a search page before a runtime would cut its middle, and its next pages miss no row", async () => {
+    // INF-9156: a runtime kept about 9.8 KB of a longer tool answer, from its
+    // start and end, and the rows in the cut middle were missed.
+    const w = world();
+    try {
+      for (let index = 0; index < 34; index++)
+        seedTask(w.tasks, {
+          id: `reply-${index}`,
+          title: `Reply and close issue #${200 + index} when shipped`,
+          goal: `Reply to and close https://github.com/infinitary-labs/infinitary-apps/issues/${200 + index} as docs/outside-intake.md, "When the work ends", says once its fix ships in a tagged release.`,
+          status: "open",
+        });
+      const expected = w.tasks.list().map((record) => record.key);
+      const seen: string[] = [];
+      let text = (await w.tool.run({ text: "When the work ends" })).text;
+      for (;;) {
+        expect(Buffer.byteLength(text)).toBeLessThan(9_800);
+        seen.push(...rowsOf(text).map((row) => row.key));
+        const next = /More: read with next "([^"]*)"/.exec(text)?.[1];
+        if (!next) break;
+        text = (await w.tool.run({ next })).text;
+      }
+      expect(seen).toHaveLength(34);
+      expect([...seen].sort()).toEqual([...expected].sort());
+    } finally {
+      w.db.close();
+    }
+  });
+
   it("keeps a review window's bounds on its word finds, and its heading names the search's order", async () => {
     // A text search inside a review window carries the window to the ranked
     // word tier, whose failure only falls back to title and goal finds, so a

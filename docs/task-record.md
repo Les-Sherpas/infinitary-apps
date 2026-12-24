@@ -983,6 +983,7 @@ The answer's order:
 The same index and words give the same order on every search; a refill may rank otherwise.
 
 A page holds the title and goal matches up to the limit, then word matches until it holds 10 rows; later pages follow the kept order (`selectTasks`, `matchTasks`).
+A search that names no `limit` ends each page at the last whole row within 8,000 bytes (`SEARCH_PAGE_BYTES`, `src/core/pi/taskTools.ts`), so no runtime cuts its middle, and `next` gives the rest; a named `limit` is kept as given.
 Each row keeps its compact fields and adds `match`: `in` names where it matched, `ref` the report, card or message, and outside the title a `snippet` of at most 200 characters around the first match.
 A search serves only words the task's by-key read serves, and the words of a data reader (`unsafe_data_reader`), or words saved marked as a reader's, keep their reader-data fence in the snippet (`src/core/orchestrator/readerData.ts`).
 A captain's message holding a reader card's words is fenced on every task it reached, by the timeline's own rule (`askHoldsReaderWords`, `docs/agents-reach.md`, "An unsafe data reader").

@@ -30,6 +30,7 @@ export function fitsWindowPage(text: string): boolean {
 export async function packWindowPage(
   count: number,
   render: (count: number) => string,
+  fits: (text: string) => boolean = fitsWindowPage,
 ): Promise<{ count: number; text: string }> {
   if (count === 0) return { count: 0, text: render(0) };
   let low = 1;
@@ -37,7 +38,7 @@ export async function packWindowPage(
   while (low < high) {
     await nextTurn();
     const mid = Math.ceil((low + high) / 2);
-    if (fitsWindowPage(render(mid))) low = mid;
+    if (fits(render(mid))) low = mid;
     else high = mid - 1;
   }
   await nextTurn();
