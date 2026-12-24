@@ -202,6 +202,7 @@
     "src/shared/workIdentity.ts",
     "src/shared/workPosture.ts",
     "src/shared/workSetup.ts",
+    "src/shared/workStay.ts",
     "src/shared/workingBranch.ts",
     "src/shared/zodRefusal.ts"
   ],
@@ -399,6 +400,7 @@
     "src/shared/workIdentity.ts",
     "src/shared/workPosture.ts",
     "src/shared/workSetup.ts",
+    "src/shared/workStay.ts",
     "src/shared/workingBranch.ts",
     "src/shared/zodRefusal.ts"
   ]
