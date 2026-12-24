@@ -6487,6 +6487,10 @@
     <string name="settingsAutomationEmpty">Noch keine Automatisierungen. Erstell hier eine oder sag deinem ersten Offizier, was wann laufen soll.</string>
     <string name="settingsAutomationEnable">Einschalten …</string>
     <string name="settingsAutomationEventAnswerChanged">Die Antwort ändert sich</string>
+    <string name="settingsAutomationEventDiscordDirectMessage">Du schreibst dem Bot eine Direktnachricht</string>
+    <string name="settingsAutomationEventDiscordMentioned">Jemand erwähnt dich oder den Bot</string>
+    <string name="settingsAutomationEventDiscordMessagePosted">Eine Nachricht wird in einem Kanal oder Thread gepostet</string>
+    <string name="settingsAutomationEventDiscordThreadOpened">Ein Thread oder Forumbeitrag wird eröffnet</string>
     <string name="settingsAutomationEventIn">%1$s in %2$s</string>
     <string name="settingsAutomationEventNotConnected">Eine gerade nicht verbundene Integration</string>
     <string name="settingsAutomationEventReleasePublished">Ein Release wird veröffentlicht</string>
@@ -6499,6 +6503,10 @@
     <string name="settingsAutomationEventWorkflowRunFinished">Ein Workflow-Lauf endet</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">Ein Workflow-Lauf ist erfolgreich</string>
     <string name="settingsAutomationEventsPreview">- (eine Zusammenfassung jedes eingetroffenen Ereignisses)</string>
+    <string name="settingsAutomationFilterDiscordChannel">Kanal oder Thread (die ID oder ein Link dorthin)</string>
+    <string name="settingsAutomationFilterDiscordFrom">Von (die ID eines Mitglieds oder eine Erwähnung, leer für alle)</string>
+    <string name="settingsAutomationFilterDiscordServer">Server (die ID oder ein Link hinein, leer für alle)</string>
+    <string name="settingsAutomationFilterDiscordThreadChannel">Text-, Ankündigungs- oder Forumkanal (die ID oder ein Link dorthin)</string>
     <string name="settingsAutomationFilterGmailSearch">Suchbegriffe (in Gmails Form, etwa from:ada@example.com; leer für jede Nachricht)</string>
     <string name="settingsAutomationFilterReleaseAtLeast">Niedrigste Version (leer für jedes neue Release)</string>
     <string name="settingsAutomationFilterRepository">Repository (Besitzer/Name)</string>

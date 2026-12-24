@@ -6951,6 +6951,10 @@
     <string name="settingsAutomationEmpty">Nie ma jeszcze automatyzacji. Utwórz ją tutaj albo powiedz pierwszemu oficerowi, co i kiedy ma uruchamiać.</string>
     <string name="settingsAutomationEnable">Włącz…</string>
     <string name="settingsAutomationEventAnswerChanged">Jego odpowiedź się zmienia</string>
+    <string name="settingsAutomationEventDiscordDirectMessage">Piszesz do bota wiadomość prywatną</string>
+    <string name="settingsAutomationEventDiscordMentioned">Ktoś wspomina o tobie lub o bocie</string>
+    <string name="settingsAutomationEventDiscordMessagePosted">Na kanale lub w wątku pojawia się wiadomość</string>
+    <string name="settingsAutomationEventDiscordThreadOpened">Otwiera się wątek lub post na forum</string>
     <string name="settingsAutomationEventIn">%1$s w integracji %2$s</string>
     <string name="settingsAutomationEventNotConnected">Integracja, która nie jest teraz połączona</string>
     <string name="settingsAutomationEventReleasePublished">Zostaje opublikowane wydanie</string>
@@ -6963,6 +6967,10 @@
     <string name="settingsAutomationEventWorkflowRunFinished">Przebieg workflow się kończy</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">Przebieg workflow kończy się powodzeniem</string>
     <string name="settingsAutomationEventsPreview">- (podsumowanie każdego zdarzenia, które nadeszło)</string>
+    <string name="settingsAutomationFilterDiscordChannel">Kanał lub wątek (jego identyfikator albo link do niego)</string>
+    <string name="settingsAutomationFilterDiscordFrom">Od (identyfikator członka lub wzmianka o nim, puste – ktokolwiek)</string>
+    <string name="settingsAutomationFilterDiscordServer">Serwer (jego identyfikator albo link do miejsca na nim, puste – każdy)</string>
+    <string name="settingsAutomationFilterDiscordThreadChannel">Kanał tekstowy, ogłoszeniowy lub forum (jego identyfikator albo link do niego)</string>
     <string name="settingsAutomationFilterGmailSearch">Wyszukiwane słowa (w składni Gmaila, na przykład from:ada@example.com; puste – każda wiadomość)</string>
     <string name="settingsAutomationFilterReleaseAtLeast">Najniższa wersja (puste – każde nowe wydanie)</string>
     <string name="settingsAutomationFilterRepository">Repozytorium (właściciel/nazwa)</string>

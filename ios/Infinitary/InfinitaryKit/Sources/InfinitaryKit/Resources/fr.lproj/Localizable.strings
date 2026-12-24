@@ -5556,6 +5556,10 @@
 "settingsAutomationEmpty" = "Aucune automatisation pour l’instant. Créez-en une ici, ou dites à votre second quoi lancer et quand.";
 "settingsAutomationEnable" = "Activer…";
 "settingsAutomationEventAnswerChanged" = "Sa réponse change";
+"settingsAutomationEventDiscordDirectMessage" = "Vous envoyez un message privé au bot";
+"settingsAutomationEventDiscordMentioned" = "Quelqu’un vous mentionne ou mentionne le bot";
+"settingsAutomationEventDiscordMessagePosted" = "Un message est publié dans un salon ou un fil";
+"settingsAutomationEventDiscordThreadOpened" = "Un fil ou une publication de forum s’ouvre";
 "settingsAutomationEventIn" = "%1$@ dans %2$@";
 "settingsAutomationEventNotConnected" = "Une intégration non connectée pour l’instant";
 "settingsAutomationEventReleasePublished" = "Une version est publiée";
@@ -5568,6 +5572,10 @@
 "settingsAutomationEventWorkflowRunFinished" = "Une exécution de workflow se termine";
 "settingsAutomationEventWorkflowRunSucceeded" = "Une exécution de workflow réussit";
 "settingsAutomationEventsPreview" = "- (un résumé de chaque événement arrivé)";
+"settingsAutomationFilterDiscordChannel" = "Salon ou fil (son identifiant ou un lien vers lui)";
+"settingsAutomationFilterDiscordFrom" = "De (l’identifiant d’un membre ou une mention, vide pour tout le monde)";
+"settingsAutomationFilterDiscordServer" = "Serveur (son identifiant ou un lien vers un endroit du serveur, vide pour tous)";
+"settingsAutomationFilterDiscordThreadChannel" = "Salon textuel, d’annonces ou de forum (son identifiant ou un lien vers lui)";
 "settingsAutomationFilterGmailSearch" = "Mots de recherche (au format de Gmail, comme from:ada@example.com ; vide pour chaque message)";
 "settingsAutomationFilterReleaseAtLeast" = "Version minimale (vide pour toute nouvelle version)";
 "settingsAutomationFilterRepository" = "Dépôt (propriétaire/nom)";

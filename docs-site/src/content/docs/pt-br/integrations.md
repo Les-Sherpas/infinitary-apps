@@ -412,10 +412,15 @@ Uma linha aberta lista esses avisos marcados com **avisa**.
 - GitHub, GitLab, Bitbucket, Google e as ferramentas somente leitura de um servidor MCP: **A resposta muda**, para uma leitura que você nomeia, como um caminho do GitHub.
 - X: **Alguém menciona você**, de qualquer pessoa ou de um usuário do X que você indicar.
 - Slack: **Alguém responde em uma conversa encadeada**, em uma que você indica pelo link; **Uma mensagem é publicada em uma conversa**, em uma que você indica pelo ID ou link; e **Alguém menciona você**, em qualquer lugar ou em uma conversa, e uma mensagem direta para você conta como menção.
+- Discord: **Uma mensagem é publicada em um canal ou tópico**, em um que você indica pelo ID ou link; **Um tópico ou uma publicação no fórum é aberto**, em um canal de texto, de anúncios ou de fórum que você indica; **Alguém menciona você ou o bot**, em qualquer lugar que o bot lê ou em um servidor, e uma resposta a uma mensagem do bot conta como menção; e **Você envia uma mensagem direta ao bot**.
 
 Uma automação do Slack olha a cada dois minutos em uma conversa encadeada ou conversa e a cada cinco nas menções, e suas próprias mensagens nunca a disparam, nem as que seu imediato e sua tripulação publicam.
 Para uma conversa encadeada ou uma conversa, você também pode indicar uma pessoa, para que só as mensagens dela a disparem.
 Ela fica sabendo onde, quem, quando e o link da mensagem, nunca as palavras; ler a mensagem é um passo à parte, que pergunta a você antes como qualquer outro.
+
+Uma automação do Discord olha a cada dois minutos as mensagens de um canal e suas mensagens diretas ao bot, e a cada cinco os tópicos e as menções.
+As mensagens do próprio bot nunca a disparam, mas as suas sim, e em um canal você também pode indicar um membro, para que só as mensagens dele a disparem.
+Ela sabe o servidor, o canal, o tópico, quem, quando e o link da mensagem, nunca as palavras.
 
 Uma automação do X olha a cada cinco minutos, e seus próprios posts nunca a disparam, nem os que seu imediato e sua tripulação publicam.
 Ela fica sabendo quem postou, o ID do post, quando e o link, nunca as palavras, e cada post que lê gasta seus créditos do X.

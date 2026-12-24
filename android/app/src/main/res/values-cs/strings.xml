@@ -6951,6 +6951,10 @@
     <string name="settingsAutomationEmpty">Zatím žádné automatizace. Vytvořte si ji tady, nebo řekněte svému prvnímu důstojníkovi, co a kdy má spouštět.</string>
     <string name="settingsAutomationEnable">Zapnout…</string>
     <string name="settingsAutomationEventAnswerChanged">Jeho odpověď se změní</string>
+    <string name="settingsAutomationEventDiscordDirectMessage">Napíšete botovi přímou zprávu</string>
+    <string name="settingsAutomationEventDiscordMentioned">Někdo zmíní vás nebo bota</string>
+    <string name="settingsAutomationEventDiscordMessagePosted">V kanálu nebo vlákně se objeví zpráva</string>
+    <string name="settingsAutomationEventDiscordThreadOpened">Otevře se vlákno nebo příspěvek ve fóru</string>
     <string name="settingsAutomationEventIn">%1$s v integraci %2$s</string>
     <string name="settingsAutomationEventNotConnected">Integrace, která teď není připojená</string>
     <string name="settingsAutomationEventReleasePublished">Je zveřejněno vydání</string>
@@ -6963,6 +6967,10 @@
     <string name="settingsAutomationEventWorkflowRunFinished">Běh workflow skončí</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">Běh workflow uspěje</string>
     <string name="settingsAutomationEventsPreview">- (shrnutí každé události, která dorazila)</string>
+    <string name="settingsAutomationFilterDiscordChannel">Kanál nebo vlákno (jeho ID nebo odkaz na něj)</string>
+    <string name="settingsAutomationFilterDiscordFrom">Od (ID člena nebo zmínka o něm, prázdné pro kohokoli)</string>
+    <string name="settingsAutomationFilterDiscordServer">Server (jeho ID nebo odkaz na místo v něm, prázdné pro každý)</string>
+    <string name="settingsAutomationFilterDiscordThreadChannel">Textový kanál, kanál oznámení nebo fórum (jeho ID nebo odkaz na něj)</string>
     <string name="settingsAutomationFilterGmailSearch">Hledaná slova (ve tvaru, jaký používá Gmail, např. from:ada@example.com; prázdné pro každou zprávu)</string>
     <string name="settingsAutomationFilterReleaseAtLeast">Nejnižší verze (prázdné pro každé nové vydání)</string>
     <string name="settingsAutomationFilterRepository">Repozitář (vlastník/název)</string>

@@ -6255,6 +6255,10 @@
     <string name="settingsAutomationEmpty">還沒有自動化。在這裡新增一個，或告訴你的大副要執行什麼、什麼時候執行。</string>
     <string name="settingsAutomationEnable">開啟…</string>
     <string name="settingsAutomationEventAnswerChanged">其回答有所變化</string>
+    <string name="settingsAutomationEventDiscordDirectMessage">你傳私人訊息給機器人</string>
+    <string name="settingsAutomationEventDiscordMentioned">有人提及你或機器人</string>
+    <string name="settingsAutomationEventDiscordMessagePosted">有訊息發布到頻道或討論串中</string>
+    <string name="settingsAutomationEventDiscordThreadOpened">有討論串或論壇貼文開啟</string>
     <string name="settingsAutomationEventIn">%2$s 中的 %1$s</string>
     <string name="settingsAutomationEventNotConnected">目前未連結的整合</string>
     <string name="settingsAutomationEventReleasePublished">發布了新版本</string>
@@ -6267,6 +6271,10 @@
     <string name="settingsAutomationEventWorkflowRunFinished">工作流程執行完成</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">工作流程執行成功</string>
     <string name="settingsAutomationEventsPreview">- （每個到達事件的摘要）</string>
+    <string name="settingsAutomationFilterDiscordChannel">頻道或討論串（其 ID 或指向它的連結）</string>
+    <string name="settingsAutomationFilterDiscordFrom">來自（成員 ID 或提及，留空表示任何人）</string>
+    <string name="settingsAutomationFilterDiscordServer">伺服器（其 ID 或指向其中內容的連結，留空則為所有伺服器）</string>
+    <string name="settingsAutomationFilterDiscordThreadChannel">文字、公告或論壇頻道（其 ID 或指向它的連結）</string>
     <string name="settingsAutomationFilterGmailSearch">搜尋字詞（Gmail 自己的格式，例如 from:ada@example.com；留空則接收每封郵件）</string>
     <string name="settingsAutomationFilterReleaseAtLeast">最低版本（留空則接收任何新版本）</string>
     <string name="settingsAutomationFilterRepository">存放庫（擁有者/名稱）</string>

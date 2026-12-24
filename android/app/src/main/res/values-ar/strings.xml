@@ -7415,6 +7415,10 @@
     <string name="settingsAutomationEmpty">لا توجد عمليات أتمتة بعد. أنشئ واحدة هنا، أو أخبر نائب القبطان بما يجب تشغيله ومتى.</string>
     <string name="settingsAutomationEnable">تشغيل…</string>
     <string name="settingsAutomationEventAnswerChanged">تتغيّر إجابته</string>
+    <string name="settingsAutomationEventDiscordDirectMessage">ترسل رسالة مباشرة إلى البوت</string>
+    <string name="settingsAutomationEventDiscordMentioned">يذكرك أحدهم أو يذكر البوت</string>
+    <string name="settingsAutomationEventDiscordMessagePosted">تُنشر رسالة في قناة أو سلسلة</string>
+    <string name="settingsAutomationEventDiscordThreadOpened">تُفتح سلسلة أو منشور في منتدى</string>
     <string name="settingsAutomationEventIn">%1$s في %2$s</string>
     <string name="settingsAutomationEventNotConnected">تكامل غير متصل الآن</string>
     <string name="settingsAutomationEventReleasePublished">يُنشر إصدار</string>
@@ -7427,6 +7431,10 @@
     <string name="settingsAutomationEventWorkflowRunFinished">ينتهي تشغيل سير عمل</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">ينجح تشغيل سير عمل</string>
     <string name="settingsAutomationEventsPreview">- (ملخص لكل حدث وصل)</string>
+    <string name="settingsAutomationFilterDiscordChannel">القناة أو السلسلة (معرّفها أو رابط إليها)</string>
+    <string name="settingsAutomationFilterDiscordFrom">من (معرّف عضو أو إشارة إليه، فارغ لأي شخص)</string>
+    <string name="settingsAutomationFilterDiscordServer">الخادم (معرّفه أو رابط إلى مكان فيه، اتركه فارغًا لكل الخوادم)</string>
+    <string name="settingsAutomationFilterDiscordThreadChannel">قناة نصية أو قناة إعلانات أو منتدى (معرّفها أو رابط إليها)</string>
     <string name="settingsAutomationFilterGmailSearch">كلمات البحث (بصيغة Gmail، مثل from:ada@example.com؛ اتركها فارغة لكل رسالة)</string>
     <string name="settingsAutomationFilterReleaseAtLeast">أدنى إصدار (اتركه فارغًا لأي إصدار جديد)</string>
     <string name="settingsAutomationFilterRepository">المستودع (المالك/الاسم)</string>

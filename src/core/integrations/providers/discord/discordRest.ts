@@ -17,7 +17,8 @@ export type DiscordMethod = "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
 export type DiscordCall = {
   method: DiscordMethod;
   path: string;
-  query?: Readonly<Record<string, string | undefined>>;
+  /** A list goes as its field repeated, as Discord reads an array in a query. */
+  query?: Readonly<Record<string, string | readonly string[] | undefined>>;
   body?: unknown;
 };
 

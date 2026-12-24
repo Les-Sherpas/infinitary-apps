@@ -6719,6 +6719,10 @@
     <string name="settingsAutomationEmpty">Aucune automatisation pour l’instant. Créez-en une ici, ou dites à votre second quoi lancer et quand.</string>
     <string name="settingsAutomationEnable">Activer…</string>
     <string name="settingsAutomationEventAnswerChanged">Sa réponse change</string>
+    <string name="settingsAutomationEventDiscordDirectMessage">Vous envoyez un message privé au bot</string>
+    <string name="settingsAutomationEventDiscordMentioned">Quelqu’un vous mentionne ou mentionne le bot</string>
+    <string name="settingsAutomationEventDiscordMessagePosted">Un message est publié dans un salon ou un fil</string>
+    <string name="settingsAutomationEventDiscordThreadOpened">Un fil ou une publication de forum s’ouvre</string>
     <string name="settingsAutomationEventIn">%1$s dans %2$s</string>
     <string name="settingsAutomationEventNotConnected">Une intégration non connectée pour l’instant</string>
     <string name="settingsAutomationEventReleasePublished">Une version est publiée</string>
@@ -6731,6 +6735,10 @@
     <string name="settingsAutomationEventWorkflowRunFinished">Une exécution de workflow se termine</string>
     <string name="settingsAutomationEventWorkflowRunSucceeded">Une exécution de workflow réussit</string>
     <string name="settingsAutomationEventsPreview">- (un résumé de chaque événement arrivé)</string>
+    <string name="settingsAutomationFilterDiscordChannel">Salon ou fil (son identifiant ou un lien vers lui)</string>
+    <string name="settingsAutomationFilterDiscordFrom">De (l’identifiant d’un membre ou une mention, vide pour tout le monde)</string>
+    <string name="settingsAutomationFilterDiscordServer">Serveur (son identifiant ou un lien vers un endroit du serveur, vide pour tous)</string>
+    <string name="settingsAutomationFilterDiscordThreadChannel">Salon textuel, d’annonces ou de forum (son identifiant ou un lien vers lui)</string>
     <string name="settingsAutomationFilterGmailSearch">Mots de recherche (au format de Gmail, comme from:ada@example.com ; vide pour chaque message)</string>
     <string name="settingsAutomationFilterReleaseAtLeast">Version minimale (vide pour toute nouvelle version)</string>
     <string name="settingsAutomationFilterRepository">Dépôt (propriétaire/nom)</string>

@@ -412,10 +412,15 @@ Một hàng đang mở liệt kê những mục này, được đánh dấu **b�
 - GitHub, GitLab, Bitbucket, Google và các công cụ chỉ đọc của máy chủ MCP: **Câu trả lời của nó thay đổi**, cho một lần đọc bạn chỉ định, chẳng hạn một đường dẫn GitHub.
 - X: **Có người nhắc đến bạn**, từ bất kỳ ai hoặc từ một tên người dùng X bạn chỉ ra.
 - Slack: **Có người trả lời trong một chuỗi**, trong chuỗi bạn chỉ ra bằng liên kết; **Có tin nhắn được đăng trong một cuộc trò chuyện**, trong cuộc bạn chỉ ra bằng ID hoặc liên kết; và **Có người nhắc đến bạn**, ở bất cứ đâu hoặc trong một cuộc trò chuyện, tin nhắn trực tiếp gửi bạn cũng tính là nhắc đến.
+- Discord: **Có tin nhắn được đăng trong một kênh hoặc chủ đề**, ở nơi bạn chỉ ra bằng ID hoặc liên kết; **Một chủ đề hoặc bài đăng diễn đàn được mở**, trong kênh văn bản, thông báo hoặc diễn đàn bạn chỉ ra; **Có người nhắc đến bạn hoặc bot**, ở bất cứ đâu bot đọc được hoặc trong một máy chủ, trả lời một tin nhắn của bot cũng tính là nhắc đến; và **Bạn nhắn tin trực tiếp cho bot**.
 
 Một tự động hóa Slack xem mỗi hai phút với một chuỗi hay cuộc trò chuyện và mỗi năm phút với lượt nhắc đến, và tin nhắn của chính bạn không bao giờ kích hoạt nó, kể cả bài đăng của thuyền phó và thủy thủ đoàn.
 Với một chuỗi hay cuộc trò chuyện, bạn cũng có thể chỉ ra một người để chỉ tin nhắn của người đó kích hoạt nó.
 Nó biết ở đâu, ai, khi nào và liên kết của tin nhắn, không bao giờ biết nội dung; đọc tin nhắn là một bước riêng, hỏi bạn trước như mọi bước khác.
+
+Một tự động hóa Discord xem mỗi hai phút với tin nhắn của một kênh và tin nhắn trực tiếp bạn gửi bot, và mỗi năm phút với chủ đề và lượt nhắc đến.
+Tin nhắn của chính bot không bao giờ kích hoạt nó, nhưng tin nhắn của bạn thì có, và với một kênh bạn cũng có thể chỉ ra một thành viên để chỉ tin nhắn của người đó kích hoạt nó.
+Nó biết máy chủ, kênh, chủ đề, ai, khi nào và liên kết của tin nhắn, không bao giờ biết nội dung.
 
 Một tự động hóa X xem mỗi năm phút, và bài đăng của chính bạn không bao giờ kích hoạt nó, kể cả bài đăng của thuyền phó và thủy thủ đoàn.
 Nó biết ai đã đăng, ID bài đăng, lúc nào và liên kết, không bao giờ biết nội dung, và mỗi bài đăng nó đọc đều tiêu tín dụng X của bạn.

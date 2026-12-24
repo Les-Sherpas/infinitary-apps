@@ -23,6 +23,7 @@ import {
   DISCORD_ACTIONS,
   type DiscordActionContext,
 } from "./discordActions";
+import { DISCORD_EVENTS, discordEventLooks } from "./discordEvents";
 import {
   type DiscordCall,
   DiscordHolds,
@@ -103,6 +104,7 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
   /** Rows Discord could not be reached for at their last check, in memory. */
   const unreachable = new Set<string>();
   const holds = new DiscordHolds(options.now);
+  const looks = discordEventLooks(options.now);
   /** The server each channel a row reached is in, @me for a direct message; a channel never moves. */
   const serverOfChannel = new Map<string, string>();
 
@@ -197,6 +199,8 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
     const query = given.query && typeof given.query === "object" ? given.query : {};
     for (const [key, value] of Object.entries(query as Record<string, unknown>))
       if (typeof value === "string") url.searchParams.set(key, value);
+      else if (Array.isArray(value))
+        for (const one of value) if (typeof one === "string") url.searchParams.append(key, one);
     if (!url.href.startsWith(api)) return undefined;
     const body = typeof given.body === "string" ? given.body : undefined;
     return {
@@ -241,8 +245,8 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
         method: call.method,
         path: call.path,
         query: Object.fromEntries(
-          Object.entries(call.query ?? {}).filter(
-            (entry): entry is [string, string] => typeof entry[1] === "string",
+          Object.entries(call.query ?? {}).flatMap(([key, value]) =>
+            value === undefined ? [] : [[key, typeof value === "string" ? value : [...value]]],
           ),
         ),
         ...(call.body !== undefined ? { body: JSON.stringify(call.body) } : {}),
@@ -349,6 +353,7 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
       account: bot.bot.name,
       health: bot.signedOut ? "needs_reauth" : unreachable.has(bot.id) ? "unavailable" : "ok",
       actions: DISCORD_ACTIONS.map(({ run: _run, ...spec }) => spec),
+      events: DISCORD_EVENTS,
       about: DISCORD_ABOUT,
       discord,
     };
@@ -483,6 +488,10 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
       // i18n-exempt: words served to the crew, which stay English
       if (!spec) return { text: `Discord has no action ${action}.`, refused: "invalid" };
       return spec.run(context(bot), input as never);
+    },
+    look: async (id, event, cursor, filter) => {
+      await loaded;
+      return looks(id, context(byId(id)), event, cursor, filter);
     },
     replaceToken: async (id, token) => {
       await loaded;

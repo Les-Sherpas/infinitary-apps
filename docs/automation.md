@@ -514,6 +514,10 @@ A field the event marks `required` must be named: the scheduler refuses a rule t
 GitHub's run events declare `repository` (required), `workflow` and `branch` (`docs/integrations.md`, "GitHub's events").
 Slack's `thread_replied` declares `thread` (required) and `from`, `message_posted` declares `channel` (required) and `from`, and `mentioned` declares `channel` (`docs/integrations.md`, "Slack's events").
 An X row's `mentioned` declares `from`, an X handle (`docs/integrations.md`, "X's events").
+A Discord row's `message_posted` declares `channel` (required) and `from`,
+`thread_opened` declares `channel` (required),
+and `mentioned` declares `server` (`docs/integrations.md`,
+"Discord's events").
 Gmail's `message_received` declares `search`, Gmail's own search words that the look adds to its search; an empty value fires for every new mail.
 A watch declares its read's fields and `tell` and `burst` ("Watches"); Settings draws `tell` and `burst` as choices, with the catalog's words for each.
 An event may declare a save check (`checkFilter`): the scheduler refuses a rule whose filter it answers with a problem, and shows those words, as for Gmail search words that would leave the look's parentheses.

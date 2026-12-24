@@ -412,10 +412,15 @@ An open row lists these marked **tells**.
 - GitHub, GitLab, Bitbucket, Google and an MCP server's read-only tools: **Its answer changes**, for a read you name, such as a GitHub path.
 - X: **Someone mentions you**, from anyone or from one X handle you name.
 - Slack: **Someone replies in a thread**, in a thread you name by its link; **A message is posted in a conversation**, in one you name by its ID or link; and **Someone mentions you**, anywhere or in one conversation, a direct message to you counting as a mention.
+- Discord: **A message is posted in a channel or thread**, in one you name by its ID or link; **A thread or forum post opens**, in a text, announcement or forum channel you name; **Someone mentions you or the bot**, anywhere the bot reads or in one server, a reply to one of the bot's messages counting as a mention; and **You message the bot directly**.
 
 A Slack automation looks every two minutes for a thread or a conversation and every five for mentions, and is never set off by your own messages, which your first mate's and crew's posts are too.
 For a thread or a conversation you can also name one person, so that only their messages set it off.
 It hears where, who, when and the message's link, never the words; reading the message is a step of its own, which asks you first like any other.
+
+A Discord automation looks every two minutes for a channel's messages and your direct messages to the bot, and every five for threads and mentions.
+The bot's own messages never set it off, but yours do, and for a channel you can also name one member, so that only their messages set it off.
+It hears the server, the channel, the thread, who, when and the message's link, never the words.
 
 An X automation looks every five minutes and is never set off by your own posts, which your first mate's and crew's posts are too.
 It hears who posted, the post's id, when and its link, never the words, and each post it reads spends your X credits.

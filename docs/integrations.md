@@ -97,7 +97,15 @@ Events are per connection, since an MCP server's differ from server to server.
 Its binding's `look` answers what arrived since a cursor and the cursor to look from next; with no cursor it answers where now is and nothing else, and a cursor it lost answers `resynced`.
 Each item is its id there and the kind's one-line typed summary, never its body.
 Automation reads these to fire a rule (`docs/automation.md`, "Events"); `show` lists them, and the integrations view carries them for the When choice.
-GitHub declares three, about its workflow runs and its releases ("GitHub's events"), a Slack row three, about its messages ("Slack's events"), and an X row one, about mentions ("X's events").
+GitHub declares three,
+about its workflow runs and its releases ("GitHub's events"),
+a Slack row three,
+about its messages ("Slack's events"),
+an X row one,
+about mentions ("X's events"),
+and a Discord row four,
+about messages,
+threads and mentions ("Discord's events").
 An event may declare closed string filter fields (`filters`), with a name, label and optional default value; discovery lists them, the shared Automation editor draws them, and the saved rule passes only declared fields back to the binding.
 A field marked `required` is one the binding cannot look without, such as GitHub's repository: the Scheduler refuses a rule that leaves it empty, and discovery says so.
 An event may also declare `checkFilter`, which reads a rule's whole filter and answers why it cannot be saved, or nothing: the Scheduler refuses the save with those words, as Gmail's `message_received` does for search words that would leave the look's parentheses.
@@ -565,6 +573,79 @@ Removing the row forgets the token in Secrets, and Settings says the token works
 The first mate's `integration-add` with kind `discord` puts up a card whose click opens the setup (`settingsItem` `discord`); it never takes a token.
 A development or end-to-end run may set `INFINITARY_DISCORD_URL`, which the binding reaches in Discord's place, its `/api/v10/` and `/attachments/`; a packaged app ignores it.
 The phone gets nothing new: both phone apps read a row's kind as a string and list only Google's rows of their own, so a Discord row is not shown there.
+
+## Discord's events
+
+A Discord row tells four events (`src/core/integrations/providers/discord/discordEvents.ts`), which Automation rules, task holds and plan parts wait on as they wait on any event:
+
+- "A message is posted in a channel or thread" (`message_posted`),
+  every two minutes:
+  a message by anyone but the bot in the one channel or thread its required `channel` names,
+  by ID or by a link;
+  a thread's messages come only by naming the thread,
+  and joins,
+  pins and other notices are left out.
+  Its optional `from`, a member's ID or a mention such as `<@123456789012345678>`, tells only that member's.
+- "A thread or forum post opens" (`thread_opened`),
+  every five minutes:
+  a public thread or a post,
+  never a private thread,
+  opened by anyone but the bot in the one text,
+  announcement or forum channel its required `channel` names.
+- "Someone mentions you or the bot" (`mentioned`),
+  every five minutes:
+  a message by anyone but the bot that mentions the person or the bot by name,
+  or replies to one of the bot's messages,
+  in every server the bot is in,
+  or in the one its optional `server` names by ID or by a link into it;
+  a mention of a role or of everyone is not told.
+- "You message the bot directly" (`direct_message`), every two minutes: the person's own direct message to the bot.
+
+A rule whose `channel`, `from` or `server` names nothing Discord could mean is refused when it is saved (`checkFilter`).
+Every look reads Discord's REST API with the row's own token through the same broker,
+holds and sign-out as the row's actions;
+the app keeps no connection to Discord's Gateway open,
+so nothing runs between looks and a restart misses nothing.
+Each item is one message or thread by its Discord ID, told once.
+The bot's own messages and threads are never told, since they are the crew's; the person's own are, since the bot is not them.
+A summary names the server,
+the channel,
+the thread,
+the author by name and ID (saying when a bot or a webhook wrote it),
+the time and the link,
+never the words,
+which whoever reads it reads with the row's `read_message` under its rule;
+it reaches every agent fenced as `discord-data`,
+as the row's answers do.
+
+Each rule keeps its own cursor, made of Discord's own IDs and times:
+
+- Messages: the ID of the newest message read.
+  A look reads the messages after it, up to ten pages of 100, and the next look goes on from there.
+- Threads: Discord's creation time of the newest opening, with the threads opened at that same moment, since a thread started from a message takes that message's ID, however old the message is.
+  A look reads the server's active threads and the channel's archived public ones,
+  newest archived first,
+  back to that moment;
+  when ten pages of 100 do not reach it,
+  the look starts again from now and says so.
+- Mentions: an ID ten minutes before the newest mention found, with the mentions already found after it, because Discord's search can find a message some minutes after it is posted.
+  A look asks each server's search twice, for mentions and for replies to the bot, oldest first, 25 at a time, up to ten pages with something new.
+  A mention the search finds more than ten minutes after a newer one is missed.
+- When Discord refuses a later page of messages or of the search, such as with a 429, the look tells what it read and the next goes on from there; a refused first page fails the look.
+  A mention look refused before it reaches anything new goes on from the last one read,
+  not ten minutes before it,
+  so a busy ten minutes cannot hold it in place;
+  one the search finds late in that stretch is missed.
+- A first look places the cursor at the newest one and tells nothing; a first mention look starts a minute before this computer's clock.
+
+A channel the bot cannot read fails the first look with Discord's code and words, and the rule keeps its place.
+Discord answers an empty list,
+not a refusal,
+where the bot lacks Read Message History,
+so an empty list from a channel whose newest message is past the cursor is checked against the bot's permissions and fails naming that one.
+A 202 from the search, which Discord answers while it prepares a server's search, fails the look, and the rule keeps its place.
+A mention or direct message look fails with the words a send says while a Discord team owns the application and no member is chosen as the person.
+A row already signed out asks Discord for nothing.
 
 ## An MCP server's events
 

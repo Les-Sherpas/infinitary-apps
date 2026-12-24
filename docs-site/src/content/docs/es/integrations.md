@@ -412,10 +412,15 @@ Una fila abierta los enumera marcados como **avisa**.
 - GitHub, GitLab, Bitbucket, Google y las herramientas de solo lectura de un servidor MCP: **Su respuesta cambia**, para una lectura que nombres, como una ruta de GitHub.
 - X: **Alguien te menciona**, de cualquiera o de un usuario de X que nombres.
 - Slack: **Alguien responde en un hilo**, en un hilo que nombras por su enlace; **Se publica un mensaje en una conversación**, en una que nombras por su ID o enlace; y **Alguien te menciona**, en cualquier lugar o en una conversación, y un mensaje directo para ti cuenta como mención.
+- Discord: **Se publica un mensaje en un canal o un hilo**, en uno que nombras por su ID o enlace; **Se abre un hilo o una publicación del foro**, en un canal de texto, de anuncios o de foro que nombras; **Alguien te menciona a ti o al bot**, en cualquier lugar que lea el bot o en un servidor, y una respuesta a un mensaje del bot cuenta como mención; y **Le envías un mensaje directo al bot**.
 
 Una automatización de Slack mira cada dos minutos en un hilo o una conversación y cada cinco en las menciones, y tus propios mensajes nunca la activan, tampoco los que publican tu primer oficial y tu tripulación.
 Para un hilo o una conversación también puedes nombrar a una persona, de modo que solo sus mensajes la activen.
 Se entera de dónde, quién, cuándo y el enlace del mensaje, nunca de sus palabras; leer el mensaje es un paso aparte, que te pregunta antes como cualquier otro.
+
+Una automatización de Discord mira cada dos minutos los mensajes de un canal y tus mensajes directos al bot, y cada cinco los hilos y las menciones.
+Los mensajes del propio bot nunca la activan, pero los tuyos sí, y en un canal también puedes nombrar a un miembro, para que solo sus mensajes la activen.
+Conoce el servidor, el canal, el hilo, quién, cuándo y el enlace del mensaje, nunca las palabras.
 
 Una automatización de X mira cada cinco minutos, y tus propias publicaciones nunca la activan, tampoco las de tu primer oficial y tu tripulación.
 Se entera de quién publicó, el ID de la publicación, cuándo y su enlace, nunca las palabras, y cada publicación que lee gasta tus créditos de X.

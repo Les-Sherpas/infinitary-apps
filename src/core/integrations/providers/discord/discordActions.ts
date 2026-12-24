@@ -124,14 +124,15 @@ export function deleteScope(input: unknown): IntegrationScope {
 }
 
 // i18n-exempt: Discord's own permission names, in refusals served to the crew
-const READ = ["View Channels", "Read Message History"] as const;
+export const DISCORD_READ_NEEDS = ["View Channels", "Read Message History"] as const;
 // i18n-exempt: Discord's own permission names, in refusals served to the crew
 const POST = ["View Channels", "Send Messages"] as const;
 
-type Raw = Record<string, unknown>;
-const asRaw = (value: unknown): Raw => (value && typeof value === "object" ? (value as Raw) : {});
-const asList = (value: unknown): Raw[] => (Array.isArray(value) ? value.map(asRaw) : []);
-const text = (value: unknown) => (typeof value === "string" ? value : undefined);
+export type Raw = Record<string, unknown>;
+export const asRaw = (value: unknown): Raw =>
+  value && typeof value === "object" ? (value as Raw) : {};
+export const asList = (value: unknown): Raw[] => (Array.isArray(value) ? value.map(asRaw) : []);
+export const text = (value: unknown) => (typeof value === "string" ? value : undefined);
 const ids = (value: unknown): string[] =>
   Array.isArray(value) ? value.filter((each): each is string => typeof each === "string") : [];
 
@@ -217,8 +218,8 @@ const NO_CHANNEL =
 
 /** Discord's channel types the list shows: text, announcement, forum and media; categories only name a channel's group. */
 const LISTED_TYPES = new Set([0, 5, 15, 16]);
-const THREAD_TYPES = new Set([10, 11, 12]);
-const FORUM_TYPES = new Set([15, 16]);
+export const THREAD_TYPES = new Set([10, 11, 12]);
+export const FORUM_TYPES = new Set([15, 16]);
 
 const ADMINISTRATOR = 1n << 3n;
 const VIEW_CHANNEL = 1n << 10n;
@@ -231,39 +232,73 @@ const bits = (value: unknown) => {
   }
 };
 
+type ServerRoles = { id: string; owner?: string; roles: Raw[] };
+type BotRoles = { id: string; roles: readonly string[] };
+
+/** Every permission, as Discord gives a server's owner and an administrator. */
+const ALL_PERMISSIONS = -1n;
+
 /**
- * Which channels the bot can see, worked out as Discord does: the
- * @everyone role's permissions with each of the bot's roles', then each
+ * What the bot may do in a channel, worked out as Discord does: the
+ * @everyone role's permissions with each of the bot's roles', then the
  * channel's overwrites for @everyone, for its roles and for the bot itself.
  */
-export function visibleChannels(
-  server: { id: string; owner?: string; roles: Raw[] },
-  bot: { id: string; roles: readonly string[] },
-  channels: Raw[],
-): Raw[] {
-  if (server.owner === bot.id) return channels;
+export function channelPermissions(server: ServerRoles, bot: BotRoles, channel: Raw): bigint {
+  if (server.owner === bot.id) return ALL_PERMISSIONS;
   const roleBits = new Map(server.roles.map((role) => [text(role.id), bits(role.permissions)]));
-  let base = roleBits.get(server.id) ?? 0n;
-  for (const role of bot.roles) base |= roleBits.get(role) ?? 0n;
-  if (base & ADMINISTRATOR) return channels;
+  let allowed = roleBits.get(server.id) ?? 0n;
+  for (const role of bot.roles) allowed |= roleBits.get(role) ?? 0n;
+  if (allowed & ADMINISTRATOR) return ALL_PERMISSIONS;
   const mine = new Set(bot.roles);
-  return channels.filter((channel) => {
-    let allowed = base;
-    const overwrites = asList(channel.permission_overwrites);
-    const everyone = overwrites.find((each) => text(each.id) === server.id);
-    if (everyone) allowed = (allowed & ~bits(everyone.deny)) | bits(everyone.allow);
-    let deny = 0n;
-    let allow = 0n;
-    for (const each of overwrites)
-      if (each.type === 0 && mine.has(text(each.id) ?? "")) {
-        deny |= bits(each.deny);
-        allow |= bits(each.allow);
-      }
-    allowed = (allowed & ~deny) | allow;
-    const member = overwrites.find((each) => each.type === 1 && text(each.id) === bot.id);
-    if (member) allowed = (allowed & ~bits(member.deny)) | bits(member.allow);
-    return (allowed & VIEW_CHANNEL) !== 0n;
+  const overwrites = asList(channel.permission_overwrites);
+  const everyone = overwrites.find((each) => text(each.id) === server.id);
+  if (everyone) allowed = (allowed & ~bits(everyone.deny)) | bits(everyone.allow);
+  let deny = 0n;
+  let allow = 0n;
+  for (const each of overwrites)
+    if (each.type === 0 && mine.has(text(each.id) ?? "")) {
+      deny |= bits(each.deny);
+      allow |= bits(each.allow);
+    }
+  allowed = (allowed & ~deny) | allow;
+  const member = overwrites.find((each) => each.type === 1 && text(each.id) === bot.id);
+  if (member) allowed = (allowed & ~bits(member.deny)) | bits(member.allow);
+  return allowed;
+}
+
+/** The channels the bot can see (`channelPermissions`). */
+export function visibleChannels(server: ServerRoles, bot: BotRoles, channels: Raw[]): Raw[] {
+  return channels.filter(
+    (channel) => (channelPermissions(server, bot, channel) & VIEW_CHANNEL) !== 0n,
+  );
+}
+
+/**
+ * The server's owner and roles and the bot's roles there, which
+ * `channelPermissions` works from, or Discord's refusal.
+ */
+export async function rolesIn(
+  context: Pick<DiscordActionContext, "bot" | "request">,
+  id: string,
+): Promise<
+  { ok: true; server: ServerRoles; bot: BotRoles } | { ok: false; answer: IntegrationAnswer }
+> {
+  const server = await context.request({ method: "GET", path: `guilds/${id}` });
+  if (!server.ok) return server;
+  const member = await context.request({
+    method: "GET",
+    path: `guilds/${id}/members/${context.bot}`,
   });
+  if (!member.ok) return member;
+  return {
+    ok: true,
+    server: {
+      id,
+      owner: text(asRaw(server.data).owner_id),
+      roles: asList(asRaw(server.data).roles),
+    },
+    bot: { id: context.bot, roles: ids(asRaw(member.data).roles) },
+  };
 }
 
 /** A date or a message id as the snowflake Discord's `min_id` and `max_id` take. */
@@ -302,13 +337,8 @@ const listChannels: DiscordAction = {
     "Lists the text, announcement and forum channels the bot can see in one server, with each one's group (category), by id and name.",
   input: listChannelsInput,
   run: async (context, input: z.infer<typeof listChannelsInput>) => {
-    const server = await context.request({ method: "GET", path: `guilds/${input.server}` });
-    if (!server.ok) return server.answer;
-    const member = await context.request({
-      method: "GET",
-      path: `guilds/${input.server}/members/${context.bot}`,
-    });
-    if (!member.ok) return member.answer;
+    const roles = await rolesIn(context, input.server);
+    if (!roles.ok) return roles.answer;
     const listed = await context.request({
       method: "GET",
       path: `guilds/${input.server}/channels`,
@@ -320,18 +350,7 @@ const listChannels: DiscordAction = {
         .filter((channel) => channel.type === 4)
         .map((group) => [text(group.id), text(group.name)]),
     );
-    const seen = visibleChannels(
-      {
-        id: input.server,
-        owner: text(asRaw(server.data).owner_id),
-        roles: asList(asRaw(server.data).roles),
-      },
-      {
-        id: context.bot,
-        roles: ids(asRaw(member.data).roles),
-      },
-      all,
-    );
+    const seen = visibleChannels(roles.server, roles.bot, all);
     return answer(
       seen
         .filter((channel) => LISTED_TYPES.has(channel.type as number))
@@ -389,7 +408,7 @@ const readMessages: DiscordAction = {
           around: input.around,
         },
       },
-      { permissions: READ },
+      { permissions: DISCORD_READ_NEEDS },
       async (data) => {
         const server = await serverNamed(context, input.channel, channel);
         return asList(data).map((message) => messageOut(message, server));
@@ -439,7 +458,7 @@ const readMessage: DiscordAction = {
     return read(
       context,
       { method: "GET", path: `channels/${link.channel}/messages/${link.message}` },
-      { permissions: READ },
+      { permissions: DISCORD_READ_NEEDS },
       (data) => messageOut(data, link.server),
     );
   },
@@ -488,7 +507,7 @@ const searchMessages: DiscordAction = {
           min_id: after,
         },
       },
-      { permissions: READ },
+      { permissions: DISCORD_READ_NEEDS },
     );
     if (!result.ok) return result.answer;
     const found = asRaw(result.data);
@@ -533,7 +552,7 @@ const listThreads: DiscordAction = {
       input.server
         ? { method: "GET", path: `guilds/${input.server}/threads/active` }
         : { method: "GET", path: `channels/${channel}/threads/archived/public` },
-      { permissions: READ },
+      { permissions: DISCORD_READ_NEEDS },
       (data) =>
         asList(asRaw(data).threads).map((thread) => {
           const meta = asRaw(thread.thread_metadata);
@@ -597,7 +616,7 @@ const listPins: DiscordAction = {
     return read(
       context,
       { method: "GET", path: `channels/${channel}/messages/pins` },
-      { permissions: READ },
+      { permissions: DISCORD_READ_NEEDS },
       async (data) => {
         const server = await serverNamed(context, input.channel, channel);
         return asList(asRaw(data).items).map((pin) => ({
@@ -639,7 +658,7 @@ const saveAttachment: DiscordAction = {
     if (!link?.message) return refuse("That is not a Discord message link.");
     const result = await context.request(
       { method: "GET", path: `channels/${link.channel}/messages/${link.message}` },
-      { permissions: READ },
+      { permissions: DISCORD_READ_NEEDS },
     );
     if (!result.ok) return result.answer;
     const files = asList(asRaw(result.data).attachments);
@@ -682,18 +701,16 @@ const saveAttachment: DiscordAction = {
 
 const contentField = z.string().min(1).max(DISCORD_MESSAGE_MAX);
 
+/** Why nothing reaches or names the person: their team owns the bot, and they have not said which member they are. */
+// i18n-exempt: words served to the crew, which stay English
+export const DISCORD_WHO_IS_YOU =
+  "This bot's application belongs to a Discord team: choose which member is the person on the Discord row in Settings → Integrations first.";
+
 /** The person's direct messages with the bot: Discord opens the channel on the first call and answers the same one after. */
-async function directChannel(
-  context: DiscordActionContext,
+export async function directChannel(
+  context: Pick<DiscordActionContext, "you" | "request">,
 ): Promise<{ ok: true; channel: string } | { ok: false; answer: IntegrationAnswer }> {
-  // i18n-exempt: words served to the crew, which stay English
-  if (!context.you)
-    return {
-      ok: false,
-      answer: refuse(
-        "This bot's application belongs to a Discord team: choose which member is the person on the Discord row in Settings → Integrations first.",
-      ),
-    };
+  if (!context.you) return { ok: false, answer: refuse(DISCORD_WHO_IS_YOU) };
   const opened = await context.request({
     method: "POST",
     path: "users/@me/channels",
@@ -906,7 +923,7 @@ async function ownMessage(
 ): Promise<IntegrationAnswer | undefined> {
   const found = await context.request(
     { method: "GET", path: `channels/${channel}/messages/${message}` },
-    { permissions: READ },
+    { permissions: DISCORD_READ_NEEDS },
   );
   if (!found.ok) return found.answer;
   // i18n-exempt: words served to the crew, which stay English
@@ -1010,7 +1027,7 @@ const deleteMessage: DiscordAction = {
     return read(
       context,
       { method: "DELETE", path: `channels/${channel}/messages/${input.message}` },
-      { permissions: READ },
+      { permissions: DISCORD_READ_NEEDS },
       // i18n-exempt: words served to the crew, which stay English
       () => ({ deleted: input.message }),
     );

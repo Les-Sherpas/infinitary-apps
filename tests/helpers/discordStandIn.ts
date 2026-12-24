@@ -14,6 +14,12 @@ import type { AddressInfo } from "node:net";
  * request answer as Discord does when it limits a route (429, with
  * `retry_after` and `global`), refuses a permission (403 with Discord's
  * code and words), or no longer takes the token (401).
+ *
+ * For a row's events (docs/integrations.md, "Discord's events") a test
+ * posts messages and opens threads at the times it gives (`post`,
+ * `openThread`), archives a thread, keeps a message out of the server's
+ * search for a while (`unindexed`), as Discord's search lags behind its
+ * channels, or has the server's search not ready (`searchReady`, 202).
  */
 
 /** The ids of the stand-in's bot, application, owner, server and channels, Discord snowflakes as Discord gives them. */
@@ -44,14 +50,17 @@ const HISTORY = 1n << 16n;
 
 export type DiscordStandInMessage = {
   id: string;
+  /** Discord's message type: 0 a plain message, 19 a reply, 7 a join, 18 a thread's notice. */
+  type: number;
   channel_id: string;
+  webhook_id?: string;
   author: { id: string; username: string; global_name?: string | null; bot?: boolean };
   content: string;
   timestamp: string;
   edited_timestamp: string | null;
   attachments: { id: string; filename: string; content_type: string; size: number; url: string }[];
   embeds: unknown[];
-  mentions: unknown[];
+  mentions: { id: string; username: string; global_name?: string | null; bot?: boolean }[];
   message_reference?: { message_id: string; channel_id: string; guild_id?: string };
   reactions?: { emoji: { id: string | null; name: string }; count: number }[];
   pinned: boolean;
@@ -60,10 +69,41 @@ export type DiscordStandInMessage = {
 export type DiscordStandInRequest = {
   method: string;
   path: string;
-  query: Record<string, string>;
+  /** A field given more than once holds each of its values. */
+  query: Record<string, string | string[]>;
   authorization: string | undefined;
   userAgent: string | undefined;
   body: unknown;
+};
+
+/** Who writes a posted message: a person or the bot by id, or a webhook under a name. */
+type Writer = string | { webhook: string; name: string };
+
+export type DiscordStandInPost = {
+  channel: string;
+  by: Writer;
+  words: string;
+  /** When Discord stamps it, in milliseconds. */
+  at: number;
+  /** Discord's message type when it is a notice, such as 7 for a join. */
+  type?: number;
+  /** The ids of those its words mention. */
+  mentions?: readonly string[];
+  /** The message it replies to; a reply pings nobody unless `mentions` says so. */
+  replyTo?: string;
+};
+
+export type DiscordStandInOpen = {
+  channel: string;
+  by: Writer;
+  name: string;
+  at: number;
+  /** The message it starts from, whose id it takes, as Discord does. */
+  from?: string;
+  /** A forum post's first message. */
+  words?: string;
+  /** A private thread the bot was added to, which only the server's active list names. */
+  private?: boolean;
 };
 
 type NextAnswer = { status: number; body: unknown; headers?: Record<string, string> };
@@ -77,8 +117,22 @@ export type DiscordStandIn = {
   attachmentsServed: number;
   requests: DiscordStandInRequest[];
   messages: DiscordStandInMessage[];
+  /** Post a message as Discord would list it; answers its id. */
+  post: (message: DiscordStandInPost) => string;
+  /** Open a thread, or a forum post; answers its id. */
+  openThread: (thread: DiscordStandInOpen) => string;
+  /** Archive a thread at a time, which moves it to its channel's archived list. */
+  archiveThread: (id: string, at: number) => void;
+  /** Ids the server's search does not find yet. */
+  unindexed: Set<string>;
+  /** Whether the server's search is ready; until then it answers 202. */
+  searchReady: (on: boolean) => void;
+  /** Whether the bot's role may read message history; without it Discord lists no messages. */
+  readsHistory: (on: boolean) => void;
   /** Answer the next API request with Discord's 429 for a route's limit, or its global limit. */
   limitNext: (retryAfter: number | undefined, global?: boolean) => void;
+  /** Answer this many more requests whose path ends so, then Discord's 429 for that route until set again. */
+  allow: (tail: string, requests: number) => void;
   /** Answer the next API request with Discord's 403 for a missing permission. */
   forbidNext: () => void;
   /** The person turned off direct messages from the server's members: the bot's direct message answers 403, as Discord did. */
@@ -96,9 +150,22 @@ export type DiscordStandIn = {
   close: () => Promise<void>;
 };
 
+/** Discord's 429, for one route or, with `global`, for every one. */
+const limited = (retryAfter: number | undefined, global: boolean): NextAnswer => ({
+  status: 429,
+  body: {
+    message: "You are being rate limited.",
+    ...(retryAfter === undefined ? {} : { retry_after: retryAfter }),
+    global,
+  },
+  headers: global
+    ? { "x-ratelimit-global": "true", "x-ratelimit-scope": "global" }
+    : { "x-ratelimit-scope": "user" },
+});
+
 /** Discord's snowflake for a time, so message ids sort as their times do. */
 function snowflake(at: number, n: number): string {
-  return (((BigInt(at) - 1_420_070_400_000n) << 22n) + BigInt(n)).toString();
+  return (((BigInt(Math.round(at)) - 1_420_070_400_000n) << 22n) + BigInt(n)).toString();
 }
 
 export async function serveDiscord(
@@ -110,7 +177,11 @@ export async function serveDiscord(
   let joined = options.inServer ?? true;
   let directClosed = false;
   let channelReadsFail = false;
+  let ready = true;
+  let history = true;
+  const unindexed = new Set<string>();
   const next: NextAnswer[] = [];
+  const allowed = new Map<string, number>();
   const requests: DiscordStandInRequest[] = [];
   let counter = 0;
   let served = 0;
@@ -131,6 +202,7 @@ export async function serveDiscord(
     extra: Partial<DiscordStandInMessage> = {},
   ): DiscordStandInMessage => ({
     id: snowflake(start + minutes * 60_000, counter++),
+    type: 0,
     channel_id: channel,
     author,
     content: words,
@@ -162,11 +234,24 @@ export async function serveDiscord(
       },
     ];
   const attachmentBytes = Buffer.from("# 1.4\n\n- Faster sync\n- Fixed the export menu\n", "utf8");
-  const threads: Record<string, unknown>[] = [];
+  const threads: (Record<string, unknown> & {
+    id: string;
+    parent_id: string;
+    thread_metadata: { archived: boolean; archive_timestamp: string; create_timestamp: string };
+  })[] = [];
 
   const roles = () => [
-    { id: S.server.id, name: "@everyone", permissions: String(VIEW | SEND | HISTORY) },
-    { id: S.botRole, name: S.bot.username, permissions: "309237763136", managed: true },
+    {
+      id: S.server.id,
+      name: "@everyone",
+      permissions: String(history ? VIEW | SEND | HISTORY : VIEW | SEND),
+    },
+    {
+      id: S.botRole,
+      name: S.bot.username,
+      permissions: String(history ? 309237763136n : 309237763136n & ~HISTORY),
+      managed: true,
+    },
   ];
   // Discord names a channel's server in the channel, never in its messages.
   const channels = () =>
@@ -201,10 +286,19 @@ export async function serveDiscord(
       },
       { id: S.ideas, type: 15, name: "ideas", position: 4, permission_overwrites: [] },
     ].map((each) => ({ ...each, guild_id: S.server.id }));
-  const channel = (id: string) =>
-    id === S.direct
-      ? { id, type: 1, recipients: [sam] }
-      : (channels().find((each) => each.id === id) ?? threads.find((each) => each.id === id));
+  const channel = (id: string) => {
+    const found =
+      id === S.direct
+        ? { id, type: 1, recipients: [sam] }
+        : (channels().find((each) => each.id === id) ?? threads.find((each) => each.id === id));
+    if (!found) return undefined;
+    return { ...found, last_message_id: listed(id).at(-1)?.id ?? null };
+  };
+  /** A channel's messages, oldest first. */
+  const listed = (id: string) =>
+    messages
+      .filter((each) => each.channel_id === id)
+      .toSorted((a, b) => (BigInt(a.id) < BigInt(b.id) ? -1 : 1));
   const linkFor = (each: DiscordStandInMessage): DiscordStandInMessage => ({
     ...each,
     ...(content || each.author.id === S.bot.id ? {} : { content: "" }),
@@ -304,23 +398,54 @@ export async function serveDiscord(
         return {
           status: 200,
           body: {
-            threads: threads.filter((each) => !asRecord(each.thread_metadata).archived),
+            threads: threads.filter((each) => !each.thread_metadata.archived),
             members: [],
           },
         };
       if (method === "GET" && rest === "messages/search") {
+        if (!history) return { status: 403, body: { message: "Missing Access", code: 50001 } };
+        if (!ready)
+          return {
+            status: 202,
+            body: {
+              message: "Index not yet available. Try again later",
+              code: 110000,
+              documents_indexed: 0,
+              retry_after: 2,
+            },
+          };
         const words = query.get("content")?.toLowerCase();
+        const mentioned = query.getAll("mentions");
+        const repliedTo = query.getAll("replied_to_user_id");
+        const [min, max] = [query.get("min_id"), query.get("max_id")];
+        const writerOf = (id: string | undefined) =>
+          messages.find((each) => each.id === id)?.author.id ?? "";
         const found = messages
-          .filter((each) => each.channel_id !== S.staff)
+          .filter((each) => each.channel_id !== S.staff && each.channel_id !== S.direct)
+          .filter((each) => !unindexed.has(each.id))
           .filter((each) => !words || each.content.toLowerCase().includes(words))
           .filter((each) => !query.get("author_id") || each.author.id === query.get("author_id"))
           .filter((each) => !query.get("channel_id") || each.channel_id === query.get("channel_id"))
-          .reverse();
+          .filter(
+            (each) =>
+              mentioned.length === 0 || each.mentions.some((user) => mentioned.includes(user.id)),
+          )
+          .filter(
+            (each) =>
+              repliedTo.length === 0 ||
+              repliedTo.includes(writerOf(each.message_reference?.message_id)),
+          )
+          .filter((each) => !min || BigInt(each.id) > BigInt(min))
+          .filter((each) => !max || BigInt(each.id) < BigInt(max))
+          .toSorted((a, b) => (BigInt(a.id) < BigInt(b.id) ? -1 : 1));
+        if (query.get("sort_order") !== "asc") found.reverse();
         return {
           status: 200,
           body: {
             total_results: found.length,
-            messages: found.map((each) => [linkFor(each)]),
+            messages: found
+              .slice(0, Number(query.get("limit") ?? 25))
+              .map((each) => [linkFor(each)]),
             threads: [],
             members: [],
           },
@@ -343,13 +468,12 @@ export async function serveDiscord(
           const limit = Number(query.get("limit") ?? 50);
           const before = query.get("before");
           const after = query.get("after");
-          const inChannel = messages
-            .filter((each) => each.channel_id === id)
-            .filter((each) => !before || BigInt(each.id) < BigInt(before))
-            .filter((each) => !after || BigInt(each.id) > BigInt(after))
-            .reverse()
-            .slice(0, limit);
-          return { status: 200, body: inChannel.map(linkFor) };
+          const inChannel = history || id === S.direct ? listed(id) : [];
+          // Discord answers the messages right after `after`, and otherwise the newest, newest first.
+          const page = after
+            ? inChannel.filter((each) => BigInt(each.id) > BigInt(after)).slice(0, limit)
+            : inChannel.filter((each) => !before || BigInt(each.id) < BigInt(before)).slice(-limit);
+          return { status: 200, body: page.reverse().map(linkFor) };
         }
         if (method === "POST") {
           if (id === S.direct && directClosed)
@@ -428,23 +552,91 @@ export async function serveDiscord(
           messages.push(message(String(thread.id), bot, first.content, 40 + counter));
         return { status: 201, body: thread };
       }
-      if (rest.join("/") === "threads/archived/public" && method === "GET")
-        return { status: 200, body: { threads: [], members: [], has_more: false } };
+      if (rest.join("/") === "threads/archived/public" && method === "GET") {
+        const before = query.get("before");
+        const limit = Number(query.get("limit") ?? 50);
+        const when = (each: (typeof threads)[number]) =>
+          Date.parse(each.thread_metadata.archive_timestamp);
+        const archived = threads
+          .filter(
+            (each) => each.parent_id === id && each.type !== 12 && each.thread_metadata.archived,
+          )
+          .filter((each) => !before || when(each) < Date.parse(before))
+          .toSorted((a, b) => when(b) - when(a));
+        return {
+          status: 200,
+          body: {
+            threads: archived.slice(0, limit),
+            members: [],
+            has_more: archived.length > limit,
+          },
+        };
+      }
     }
     return notFound;
   };
-  const newThread = (parent: string, name: string, from?: string) => {
+  const newThread = (
+    parent: string,
+    name: string,
+    from?: string,
+    at = start + 50 * 60_000,
+    owner: string = S.bot.id,
+    hidden = false,
+  ) => {
     const thread = {
-      id: from ?? snowflake(start + 50 * 60_000, counter++),
+      id: from ?? snowflake(at, counter++),
       guild_id: S.server.id,
       parent_id: parent,
-      type: 11,
+      owner_id: owner,
+      type: hidden ? 12 : parent === S.releases ? 10 : 11,
       name,
       message_count: 0,
-      thread_metadata: { archived: false, archive_timestamp: new Date(start).toISOString() },
+      thread_metadata: {
+        archived: false,
+        archive_timestamp: new Date(at).toISOString(),
+        create_timestamp: new Date(at).toISOString(),
+      },
     };
     threads.push(thread);
     return thread;
+  };
+  const people = [sam, jo, bot];
+  const personOf = (id: string) => {
+    const found = people.find((each) => each.id === id);
+    if (!found) throw new Error(`The stand-in Discord has no member ${id}.`);
+    return found;
+  };
+  const writer = (by: Writer) =>
+    typeof by === "string"
+      ? { author: personOf(by) }
+      : { author: { id: by.webhook, username: by.name, bot: true }, webhook_id: by.webhook };
+  const post = (given: DiscordStandInPost, id?: string): string => {
+    const { author, ...rest } = writer(given.by);
+    const made = message(given.channel, author, given.words, (given.at - start) / 60_000, {
+      ...(id ? { id } : {}),
+      ...rest,
+      type: given.type ?? (given.replyTo ? 19 : 0),
+      mentions: (given.mentions ?? []).map(personOf),
+      ...(given.replyTo
+        ? {
+            message_reference: {
+              message_id: given.replyTo,
+              channel_id: given.channel,
+              guild_id: S.server.id,
+            },
+          }
+        : {}),
+    });
+    messages.push(made);
+    return made.id;
+  };
+  const openThread = (given: DiscordStandInOpen): string => {
+    const owner = typeof given.by === "string" ? given.by : given.by.webhook;
+    const { id } = newThread(given.channel, given.name, given.from, given.at, owner, given.private);
+    // A forum post's first message has the post's own id.
+    if (given.words !== undefined)
+      post({ channel: id, by: given.by, words: given.words, at: given.at }, id);
+    return id;
   };
 
   const server = createServer((request: IncomingMessage, response: ServerResponse) => {
@@ -482,7 +674,12 @@ export async function serveDiscord(
       requests.push({
         method: request.method ?? "GET",
         path,
-        query: Object.fromEntries(address.searchParams),
+        query: Object.fromEntries(
+          [...new Set(address.searchParams.keys())].map((key) => {
+            const values = address.searchParams.getAll(key);
+            return [key, values.length > 1 ? values : (values[0] ?? "")];
+          }),
+        ),
         authorization: request.headers.authorization,
         userAgent: request.headers["user-agent"],
         body,
@@ -492,6 +689,15 @@ export async function serveDiscord(
         return answer(401, { message: "401: Unauthorized", code: 0 });
       const queued = next.shift();
       if (queued) return answer(queued.status, queued.body, queued.headers);
+      const route = [...allowed.keys()].find((tail) => path.endsWith(tail));
+      if (route !== undefined) {
+        const left = allowed.get(route) ?? 0;
+        if (left === 0) {
+          const { status, body: said, headers } = limited(60, false);
+          return answer(status, said, headers);
+        }
+        allowed.set(route, left - 1);
+      }
       const result = api(
         request.method ?? "GET",
         path,
@@ -515,18 +721,25 @@ export async function serveDiscord(
     },
     requests,
     messages,
-    limitNext: (retryAfter, global = false) =>
-      next.push({
-        status: 429,
-        body: {
-          message: "You are being rate limited.",
-          ...(retryAfter === undefined ? {} : { retry_after: retryAfter }),
-          global,
-        },
-        headers: global
-          ? { "x-ratelimit-global": "true", "x-ratelimit-scope": "global" }
-          : { "x-ratelimit-scope": "user" },
-      }),
+    post: (given) => post(given),
+    openThread,
+    archiveThread: (id, at) => {
+      const found = threads.find((each) => each.id === id);
+      if (!found) throw new Error(`The stand-in Discord has no thread ${id}.`);
+      found.thread_metadata.archived = true;
+      found.thread_metadata.archive_timestamp = new Date(at).toISOString();
+    },
+    unindexed,
+    searchReady: (on) => {
+      ready = on;
+    },
+    readsHistory: (on) => {
+      history = on;
+    },
+    limitNext: (retryAfter, global = false) => next.push(limited(retryAfter, global)),
+    allow: (tail, requests) => {
+      allowed.set(tail, requests);
+    },
     forbidNext: () =>
       next.push({ status: 403, body: { message: "Missing Permissions", code: 50013 } }),
     closeDirect: () => {

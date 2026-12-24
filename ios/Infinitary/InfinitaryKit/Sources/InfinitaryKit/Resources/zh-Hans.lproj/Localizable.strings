@@ -5556,6 +5556,10 @@
 "settingsAutomationEmpty" = "还没有自动化。在这里新建一个，或告诉你的大副要运行什么、什么时候运行。";
 "settingsAutomationEnable" = "打开…";
 "settingsAutomationEventAnswerChanged" = "其回答发生变化";
+"settingsAutomationEventDiscordDirectMessage" = "你给机器人发私信";
+"settingsAutomationEventDiscordMentioned" = "有人提及你或机器人";
+"settingsAutomationEventDiscordMessagePosted" = "有消息发布到频道或子区中";
+"settingsAutomationEventDiscordThreadOpened" = "有子区或论坛帖子开启";
 "settingsAutomationEventIn" = "%2$@ 中的 %1$@";
 "settingsAutomationEventNotConnected" = "当前未连接的集成";
 "settingsAutomationEventReleasePublished" = "发布了新版本";
@@ -5568,6 +5572,10 @@
 "settingsAutomationEventWorkflowRunFinished" = "工作流运行结束";
 "settingsAutomationEventWorkflowRunSucceeded" = "工作流运行成功";
 "settingsAutomationEventsPreview" = "- （每个到达事件的摘要）";
+"settingsAutomationFilterDiscordChannel" = "频道或子区（其 ID 或指向它的链接）";
+"settingsAutomationFilterDiscordFrom" = "来自（成员 ID 或提及，留空表示任何人）";
+"settingsAutomationFilterDiscordServer" = "服务器（其 ID 或指向其中内容的链接，留空则为所有服务器）";
+"settingsAutomationFilterDiscordThreadChannel" = "文字、公告或论坛频道（其 ID 或指向它的链接）";
 "settingsAutomationFilterGmailSearch" = "搜索词（Gmail 自己的格式，例如 from:ada@example.com；留空则接收每封邮件）";
 "settingsAutomationFilterReleaseAtLeast" = "最低版本（留空则接收任何新版本）";
 "settingsAutomationFilterRepository" = "仓库（所有者/名称）";

@@ -129,12 +129,12 @@ export function listenableOf(
 /**
  * Where a row's event and filter labels are kept in the catalog: a GitHub
  * Enterprise row tells GitHub's events under its own id, and every MCP
- * server row, Slack's among them, has an id of its own, so its events are
- * kept under the kind.
+ * server row, Slack's among them, and each Discord bot after the first
+ * has an id of its own, so those kinds' events are kept under the kind.
  */
 function labelsOf(integration: { id: string; kind?: string }): string {
   if (integration.kind === "github-enterprise") return "github";
-  if (integration.kind === "mcp") return "mcp";
+  if (integration.kind === "mcp" || integration.kind === "discord") return integration.kind;
   return integration.id;
 }
 
@@ -187,6 +187,10 @@ const APP_EVENT_LABELS: Record<string, (() => string) | undefined> = {
   "mcp/thread_replied": m.settingsAutomationEventSlackThreadReplied,
   "mcp/message_posted": m.settingsAutomationEventSlackMessagePosted,
   "mcp/mentioned": m.settingsAutomationEventSlackMentioned,
+  "discord/message_posted": m.settingsAutomationEventDiscordMessagePosted,
+  "discord/thread_opened": m.settingsAutomationEventDiscordThreadOpened,
+  "discord/mentioned": m.settingsAutomationEventDiscordMentioned,
+  "discord/direct_message": m.settingsAutomationEventDiscordDirectMessage,
 };
 
 /**
@@ -215,6 +219,10 @@ const FILTER_LABELS: Record<string, (() => string) | undefined> = {
   "mcp/message_posted/from": m.settingsAutomationFilterSlackFrom,
   // Only an X row's mention event takes from; Slack's takes channel.
   "mcp/mentioned/from": m.settingsAutomationFilterXFrom,
+  "discord/message_posted/channel": m.settingsAutomationFilterDiscordChannel,
+  "discord/message_posted/from": m.settingsAutomationFilterDiscordFrom,
+  "discord/thread_opened/channel": m.settingsAutomationFilterDiscordThreadChannel,
+  "discord/mentioned/server": m.settingsAutomationFilterDiscordServer,
 };
 
 /** The prompt exactly as Firstmate gets it. */
