@@ -23,8 +23,12 @@ const SHOTS_AFTER_SCROLL = 2;
 // and Windows the built-in engine's screenshots alternated, every other one
 // refused at the command's 30 second bound, and a picture after a scroll
 // came back half drawn. Each picture in a row, and each after a scroll, comes
-// back whole within the screenshot's own bound. This drives the real core
-// and Electron host in the hermetic launcher; nothing is a stand-in.
+// back whole within the screenshot's own bound. The journeys' Linux desktop
+// answered every screenshot even before the stream picture, so here this
+// holds the stream picture to a whole page after a scroll and to its bound;
+// taskBrowserPictures.windows.integration.test.ts is the run that fails
+// without it. This drives the real core and Electron host in the hermetic
+// launcher; nothing is a stand-in.
 test("several task browser pictures in a row, and after a scroll, each come back whole within the screenshot's bound", async ({
   browserName,
 }, info) => {
