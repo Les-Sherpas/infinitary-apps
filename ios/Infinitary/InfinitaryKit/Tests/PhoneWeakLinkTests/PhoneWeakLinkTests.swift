@@ -376,7 +376,8 @@ import PhoneTestIdentity
         await call.start(card: nil)
         XCTAssertEqual(call.stage, .live)
         try await shape(bytesPerSec: 125_000, delayMs: 50)
-        let up = try XCTUnwrap(try await readings().dials.last?["up"] as? Int)
+        let before = try await readings().dials.last
+        let up = try XCTUnwrap(before?["up"] as? Int)
         let archived = try await home("heavy-archive")
         let archive = try XCTUnwrap(archived["card"] as? String)
         let pieces = 60, spoken = [Float](repeating: 0.2, count: PhoneContract.callAudioInRate / 10)
@@ -387,7 +388,8 @@ import PhoneTestIdentity
         XCTAssertFalse(session.cards.contains { $0.id == archive }, "The card list had arrived, so nothing kept the answers waiting")
         XCTAssertEqual(line.sent, pieces, "Words said while the card list arrived never left the phone")
         try await watch.hold(1)
-        let carried = try XCTUnwrap(try await readings().dials.last?["up"] as? Int) - up
+        let after = try await readings().dials.last
+        let carried = try XCTUnwrap(after?["up"] as? Int) - up
         // Each sample is two bytes, and base64 makes four characters of three.
         XCTAssertGreaterThan(carried, pieces * spoken.count * 2 * 4 / 3, "Words sent never reached the computer")
         call.hangUp()
