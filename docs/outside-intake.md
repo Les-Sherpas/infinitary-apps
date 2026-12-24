@@ -769,7 +769,7 @@ It starts on a new issue, a new comment, every 30 minutes and on a manual start 
    GitHub has no task record, so nothing is in flight.
    The run's token cannot see a private organization membership, so a crew account that has committed reads as `CONTRIBUTOR` there; the list reads a contributor's collaborator permission too, so its replies still count as the crew's.
    The shadow posts nothing, so an unanswered item stays owed: it is read once a Pacific day for each outside act, and again only after a new one.
-   It starts at most 25 batches of 20 in one run and 60 in a day, counted in a run artifact; the rest wait for a later run.
+   It starts at most 25 batches of 20 in one run and 60 in a day, counted in a run artifact that names each attempt it counts; the rest wait for a later run.
    When it has batches to start, it installs Claude Code and checks that it starts with each role's settings, holding no token (`start-check.mjs`); a failed check fails the run there, before any batch is counted or read.
    The window and the items read move on in a run artifact only when no job of the run failed or was stopped at its time limit; a manual start or a run that left batches waiting keeps the window where it was.
 2. **Read**, one job per batch: a script with no model reads the batch's items as "What a round reads" says, and a reader runs Claude Code with no tools at all, the items in its prompt, and returns the digest of "The read"; `digest.mjs` keeps only the digest's fields, and leaves out an item whose fields hold a link or break the schema, which a later run reads again.
@@ -796,9 +796,11 @@ The list takes the day's count and the window from the newest artifact of each t
 A failed run's count is taken too, since its batches started; a window is only ever saved by a run with no failed job.
 When GitHub does not hand one over, the run stops before it starts a batch.
 
-To read a failed run's items again, start a new run with Run workflow, or wait for the next timer: either lists and counts afresh, and the failed run left the window where it was.
+To read a failed run's items again, start a new run with Run workflow, choose Re-run all jobs, or wait for the next timer: each lists and counts afresh, and the failed run left the window where it was.
+Re-run all jobs makes GitHub first delete the run's artifacts, its count of the day among them, but not its record of each attempt's jobs.
+So every list also reads those jobs for the runs since yesterday that were started again, and adds the batches the count it found leaves out, even after a rerun whose list never finished (`rerunBatches` and `recount` in `list.mjs`).
+A run made before yesterday starts nothing when started again, since a later list would not look back that far; it says to start a new run.
 Re-run failed jobs, or starting one job again, reuses the run's earlier list without counting, so `agent.mjs` starts an agent only in the attempt whose list counted its batch; in any other, a job that would start one fails with that advice and uses none of the plan.
-Do not choose Re-run all jobs: GitHub first deletes the run's artifacts, its count of the day among them, so the new list can count from an older one and pass the cap.
 The gate and the cursor job run no agent, so they can still run again on their own.
 
 `node scripts/intake/shadow/compare.mjs --shadow DIR --comments FILE --permissions FILE` compares downloaded artifacts with the replies the local rounds posted: over the outside acts the local round answered, one row for each item and act however often the shadow read it, whether the shadow would have sent the same disposition; how many tokens each item read cost; and how many items ran before a plan limit stopped runs.

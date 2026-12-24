@@ -32,8 +32,11 @@ import {
   BATCHES_PER_RUN,
   capBatches,
   dropAlreadyRead,
+  type Ledger,
   manualBatches,
   nextCursor,
+  recount,
+  rerunBatches,
   sinceFrom,
 } from "../scripts/intake/shadow/list.mjs";
 import { type Artifact, newestArtifact } from "../scripts/intake/shadow/newest-artifact.mjs";
@@ -272,54 +275,161 @@ describe("Rule: however GitHub orders its artifacts, one Pacific day starts at m
 });
 
 /**
- * Intent: INF-17301. On GitHub a person can start only a finished run's failed jobs again, which
- * reuses the earlier attempt's list and leaves the ledger as it was. The expected count comes from
- * the rule alone: a list starts what it wants up to 25 and the day's 60, and nothing else starts a
- * batch. Re-run all jobs is left out: GitHub deletes the run's own ledger first.
+ * Intent: INF-17301 and INF-17323. On GitHub a person can start a finished run again. Its failed
+ * jobs alone reuse the earlier attempt's list and leave the ledger as it was; all its jobs delete
+ * the run's ledgers before its list runs, and that list may never finish. The expected count comes
+ * from the rule alone: a list that finishes starts what it wants up to 25 and the day's 60, and
+ * nothing else starts a batch.
  */
-describe("Rule: however often the failed jobs of a day's runs are started again, every batch an agent reads is counted and the day stops at 60", () => {
-  it("holds for every order of up to 6 starts, each a new run wanting 10 or 40 batches or the failed jobs of any earlier run", () => {
+describe("Rule: however a day's runs are started again, every batch an agent reads is counted and the day stops at 60", () => {
+  type Job = { name: string; run_attempt: number; created_at: string; started_at: string };
+  type Run = {
+    id: number;
+    want: number;
+    attempt: number;
+    /** The attempt whose list the run's jobs read, or 0 when its last list never finished. */
+    listAttempt: number;
+    jobs: Job[];
+    ledgers: { made: number; ledger: Ledger }[];
+  };
+  const batches = Array.from({ length: 40 }, (_, i) => [i + 1]);
+  const iso = (ms: number) => new Date(ms).toISOString();
+  /** What GitHub answers about `runs`: this workflow's runs, and every attempt's jobs of one. */
+  const github = (runs: Run[]) => ({
+    readAll: async (path: string) => {
+      if (path.includes("/workflows/intake-shadow.yml/runs?"))
+        return runs.map((run) => ({ id: run.id, run_attempt: run.attempt }));
+      const id = Number(/\/actions\/runs\/(\d+)\/jobs\?filter=all&/.exec(path)?.[1]);
+      return runs.find((run) => run.id === id)!.jobs;
+    },
+  });
+
+  /** Runs the list of `run`'s attempt; returns the run and how many batches its agents read. */
+  const list = async (others: Run[], run: Run, now: number) => {
+    const { id, attempt } = run;
+    const listed = {
+      name: "New issue · List owed items",
+      run_attempt: attempt,
+      created_at: iso(now - 9000),
+      started_at: iso(now),
+    };
+    const kept = [...others, run].flatMap((r) => r.ledgers).sort((x, y) => y.made - x.made)[0];
+    const started = await rerunBatches(github([...others, run]), { now, run: id, attempt });
+    const capped = capBatches(batches.slice(0, run.want), {
+      ledger: recount(kept?.ledger ?? null, started, { now, as: `${id}/${attempt}` }),
+      now,
+    });
+    const reads = capped.start.map((_, i) => ({
+      name: `New issue · Read batch ${i + 1}`,
+      run_attempt: attempt,
+      created_at: iso(now + 50_000),
+      started_at: iso(now + 55_000),
+    }));
+    const done: Run = {
+      ...run,
+      listAttempt: attempt,
+      jobs: [...run.jobs, listed, ...reads],
+      ledgers: [...run.ledgers, { made: now, ledger: capped.ledger }],
+    };
+    return { run: done, read: reads.length, counted: capped.ledger.batches };
+  };
+
+  /** Starts `run`'s failed jobs again when its list had finished: its first read job runs anew. */
+  const failedJobs = (run: Run, now: number) => {
+    const attempt = run.attempt + 1;
+    const before = run.jobs.filter((job) => job.run_attempt === run.attempt);
+    const jobs = before.map((job) => ({
+      ...job,
+      run_attempt: attempt,
+      created_at: iso(now),
+      started_at: job.name.endsWith("Read batch 1") ? iso(now + 5000) : job.started_at,
+    }));
+    const refused = uncountedAttempt({
+      listAttempt: String(run.listAttempt),
+      runAttempt: String(attempt),
+    });
+    return {
+      run: { ...run, attempt, jobs: [...run.jobs, ...jobs] },
+      read: refused === null ? before.filter((job) => job.name.includes("Read batch")).length : 0,
+    };
+  };
+
+  it("holds for every order of up to 6 starts, each a new run wanting 10 or 40 batches, or any earlier run's failed jobs, all its jobs, or all its jobs with a list that never finishes", async () => {
     const STARTS = 6;
-    const now = Date.parse("2026-12-24T20:00:00Z");
-    const batches = Array.from({ length: 40 }, (_, i) => [i + 1]);
-    type Run = { attempt: number; listAttempt: number; listed: number };
-    type Day = { runs: Run[]; ledger: { day: string; batches: number } | null; read: number };
     const broken: string[] = [];
     let cases = 0;
-
-    /** What one attempt's agents read: the run's listed batches, unless agent.mjs refuses them. */
-    const reads = ({ attempt, listAttempt, listed }: Run) =>
-      uncountedAttempt({ listAttempt: String(listAttempt), runAttempt: String(attempt) }) === null
-        ? listed
-        : 0;
-    const check = (day: Day, due: number, starts: string[]) => {
-      cases++;
-      if (day.read !== due || day.ledger?.batches !== due)
-        broken.push(`${starts}: read ${day.read}, counted ${day.ledger?.batches}, due ${due}`);
-      step(day, starts);
-    };
-    const step = ({ runs, ledger, read }: Day, starts: string[]) => {
+    const step = async (runs: Run[], read: number, starts: string[]) => {
       if (starts.length === STARTS) return;
+      const now = Date.parse("2026-12-24T20:00:00Z") + starts.length * 600_000;
+      const check = async (
+        others: Run[],
+        after: { run: Run; read: number; counted?: number },
+        due: number,
+        start: string,
+      ) => {
+        cases++;
+        const total = read + after.read;
+        if (total !== due || (after.counted ?? due) !== due)
+          broken.push(`${starts}, ${start}: read ${total}, counted ${after.counted}, due ${due}`);
+        await step([...others, after.run], total, [...starts, start]);
+      };
+      const dueAfter = (want: number) => read + Math.min(want, 25, 60 - read);
       for (const want of [10, 40]) {
-        const capped = capBatches(batches.slice(0, want), { ledger, now });
-        const run = { attempt: 1, listAttempt: 1, listed: capped.start.length };
-        check(
-          { runs: [...runs, run], ledger: capped.ledger, read: read + reads(run) },
-          read + Math.min(want, 25, 60 - read),
-          [...starts, `new run of ${want}`],
-        );
+        const id = 51_500_000_000 + runs.length;
+        const run: Run = { id, want, attempt: 1, listAttempt: 0, jobs: [], ledgers: [] };
+        await check(runs, await list(runs, run, now), dueAfter(want), `new run of ${want}`);
       }
-      runs.forEach((run, at) => {
-        const again = { ...run, attempt: run.attempt + 1 };
-        check({ runs: runs.with(at, again), ledger, read: read + reads(again) }, read, [
-          ...starts,
-          `failed jobs of run ${at + 1}`,
-        ]);
-      });
+      for (const run of runs) {
+        const others = runs.filter((other) => other !== run);
+        const again = { ...run, attempt: run.attempt + 1, listAttempt: 0 };
+        const cleared = { ...again, ledgers: [] };
+        const due = dueAfter(run.want);
+        if (run.listAttempt) await check(others, failedJobs(run, now), read, `failed ${run.id}`);
+        else await check(others, await list(others, again, now), due, `failed ${run.id}`);
+        await check(others, await list(others, cleared, now), due, `all ${run.id}`);
+        await check(others, { run: cleared, read: 0 }, read, `all ${run.id}, list stopped`);
+      }
     };
-    step({ runs: [], ledger: null, read: 0 }, []);
+    await step([], 0, []);
     expect(broken.slice(0, 5)).toEqual([]);
-    expect(cases).toBe(2 + 6 + 22 + 94 + 454 + 2430);
+    expect(cases).toBe(2 + 10 + 62 + 466 + 4094 + 40834);
+  });
+
+  it("holds all day for a run made yesterday, and starts none again from an older one", async () => {
+    const job = (name: string, run_attempt: number, at: string): Job => ({
+      name: `New issue · ${name}`,
+      run_attempt,
+      created_at: at,
+      started_at: at,
+    });
+    // Midnight in Los Angeles is 08:00 UTC. Yesterday's run was made half an hour after it, and
+    // started again half an hour after today's.
+    const yesterday = { id: 51526388359, run_attempt: 2, created_at: "2026-12-23T08:30:00Z" };
+    const older = { id: 51522606652, run_attempt: 2, created_at: "2026-12-22T23:30:00Z" };
+    const jobs = [
+      job("List owed items", 1, "2026-12-23T08:31:00Z"),
+      job("Read batch 1", 1, "2026-12-23T08:32:00Z"),
+      job("List owed items", 2, "2026-12-24T08:31:00Z"),
+      job("Read batch 1", 2, "2026-12-24T08:32:00Z"),
+      job("Read batch 2", 2, "2026-12-24T08:32:00Z"),
+    ];
+    const gh = {
+      readAll: async (path: string) => {
+        if (path.includes("/jobs?")) return jobs;
+        // GitHub reads a bare date as that day's midnight in UTC.
+        const since = Date.parse(decodeURIComponent(/created=([^&]+)/.exec(path)![1]!).slice(2));
+        return [yesterday, older].filter((run) => Date.parse(run.created_at) >= since);
+      },
+    };
+    for (let hour = 1; hour < 24; hour++) {
+      const now = Date.parse("2026-12-24T08:00:00Z") + hour * 3_600_000;
+      expect(await rerunBatches(gh, { now, run: yesterday.id, attempt: 2 }), `${hour}`).toEqual({
+        "51526388359/2": 2,
+      });
+      await expect(rerunBatches(gh, { now, run: older.id, attempt: 2 }), `${hour}`).rejects.toThrow(
+        /^Not started: .*Start a new run instead/,
+      );
+    }
   });
 });
 
