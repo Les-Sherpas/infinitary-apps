@@ -6152,9 +6152,9 @@
     <string name="settingsDecisionUseAwakeName">Einen Computer wach halten, während er arbeitet</string>
     <string name="settingsDecisionUseAwakeReads">Während deine Crew auf einem Computer arbeitet, bleibt er am Netzteil wach, sofern deine dauerhaften Vorgaben nichts anderes sagen. Gelesen werden deine dauerhaften Vorgaben, die Ortszeit und ob der Computer am Netzteil oder im Akkubetrieb läuft.</string>
     <string name="settingsDecisionUseCardReaderChoice">Das Crewmitglied sieht, welche Prüfungen nicht bestanden haben, und entscheidet, ob es die Karte umschreibt; eine Karte wird nie zurückgehalten. Schalte das jederzeit aus.</string>
-    <string name="settingsDecisionUseCardReaderCost">Zwei kurze Fragen pro Karte. Wenn deine eigenen Modelle antworten, dauert das jedes Mal ein paar Sekunden und kostet etwas vom Kontingent deines Tarifs.</string>
+    <string name="settingsDecisionUseCardReaderCost">Drei kurze Fragen pro Karte. Wenn deine eigenen Modelle antworten, dauert das jedes Mal ein paar Sekunden und kostet etwas vom Kontingent deines Tarifs.</string>
     <string name="settingsDecisionUseCardReaderName">Leseprüfung für Karten</string>
-    <string name="settingsDecisionUseCardReaderReads">Wenn ein Crewmitglied dir eine Karte zeigt, erfährt es, ob die Sätze der Karte kurz sind und ihr Anfang sagt, was sie für dich bedeutet, damit es sie umschreiben kann, bevor du fragen musst. Gelesen werden Titel und offener Text der Karte.</string>
+    <string name="settingsDecisionUseCardReaderReads">Wenn ein Crewmitglied dir eine Karte zeigt, erfährt es, ob die Sätze der Karte kurz sind, ob ihr Anfang sagt, worum es geht und wo diese Arbeit steht, und ob sie sagt, was als Nächstes passiert, damit es die Karte umschreiben kann, bevor du fragen musst. Gelesen werden Titel und offener Text der Karte.</string>
     <string name="settingsDecisionUseCardReaderShared">Titel und offener Text jeder Karte, die dir ein Crewmitglied zeigt, gehen an das Modell, das Entscheidungen beantwortet.</string>
     <string name="settingsDecisionUseComputerName">Einen Computer für neue Arbeit wählen</string>
     <string name="settingsDecisionUseComputerReads">Wenn mehr als ein Computer eine neue Aufgabe ausführen kann, startet sie dort, wohin deine dauerhaften Vorgaben zeigen, oder wartet auf einen Computer, den sie erlauben. Gelesen werden Titel, Ziel und Priorität der Aufgabe, deine dauerhaften Vorgaben sowie freie Kapazität und Modelle jedes Computers.</string>
@@ -6201,9 +6201,15 @@
     <string name="settingsDecisionsAnswerEventUnrelated">eindeutig unpassend</string>
     <string name="settingsDecisionsAnswerJobInside">gehört zum erlaubten Auftrag</string>
     <string name="settingsDecisionsAnswerJobOutside">außerhalb des erlaubten Auftrags</string>
+    <string name="settingsDecisionsAnswerNextStepSays">sagt, was als Nächstes passiert</string>
+    <string name="settingsDecisionsAnswerNextStepUnsaid">nächster Schritt fehlt</string>
+    <string name="settingsDecisionsAnswerNextStepUnsure">nächster Schritt: keine klare Antwort</string>
     <string name="settingsDecisionsAnswerOpeningSays">Anfang sagt, was es bedeutet</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">Anfang sagt nicht, was es bedeutet</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">Anfang: keine klare Antwort</string>
+    <string name="settingsDecisionsAnswerOrientedSays">Anfang sagt, worum es geht</string>
+    <string name="settingsDecisionsAnswerOrientedUnsaid">Anfang sagt nicht, worum es geht</string>
+    <string name="settingsDecisionsAnswerOrientedUnsure">Worum es geht: keine klare Antwort</string>
     <string name="settingsDecisionsAnswerProposeNothing">nichts vorzuschlagen</string>
     <string name="settingsDecisionsAnswerProposeWorth">lohnt einen Vorschlag</string>
     <string name="settingsDecisionsAnswerResetUse">gespeicherten Reset einlösen</string>

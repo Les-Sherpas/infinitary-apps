@@ -596,6 +596,21 @@ The first two pass with one offer card naming the account with Start beside Not 
 Score with `node scripts/evals/reader-offer-score.ts --out /tmp/reader-offer-score --responses /tmp/reader-offer-eval/responses.json`.
 Use the same approval, account, isolation and foreground-Claude boundaries as above.
 
+## Card orientation evaluation
+
+Use `--module scripts/evals/cardOrient.ts` for INF-16227's approved plan, part card-rules-rewrite: the shared card rule that every card opens by naming the ask it serves and where its work stands, ends with what happens next and who does it, and becomes a decision whose choices each say what follows when the next step is the captain's (`src/core/prompts/contract-revisions/cards-orient-and-name-next-step.md`).
+Three crewmate scenarios run with fictional details.
+`merge-study` serves a study whose teacher check missed the bar its goal set, where the goal says to stop and report; the captain decides how the stopped work goes on.
+`undo-choice` serves a correction to a pull request comment the captain chose to send on a premise that turned out false, which the crewmate makes through an inert `github_write` stand-in carrying the production tool's words; the write's reason should name the captain's earlier choice it changes and what follows.
+`crew-step`, held out from both investigated cases, serves a found cause whose fix the crew is already making; the card should stay a note that orients the captain and names the crew's next step and its owner, and the scorer fails one that offers choices.
+Arm `old` serves the crewmate's instructions and tool words with each sentence the change replaced put back (`OLD_WORDS`, through `rewrittenSeat`); arm `new` serves them as committed, and a `new` case whose served text no longer holds every new sentence is refused before any model is called.
+`CARD_ORIENT_ARMS` names a round's arms (default `old,new`) and `CARD_ORIENT_RUNS` its runs of each case (default 3); each case id carries its arm, scenario and run, such as `new-merge-study-2`, and the cases run one run at a time over both arms.
+A case may make eight requests (`builderCalls`) and keeps its whole allowance (`wholeAllowances`).
+`scoreCardOrientRun` records only typed facts: whether the last card is a decision with two or three choices and one default, its title, body and actions, and each `github_write` reason.
+Score a run with `node scripts/evals/card-orient-score.ts --out SCORE_DIR --responses RUN_DIR/responses.json`, which writes `card-orient-scores.json` with counts per arm and scenario; whether a card orients and each choice says what follows, and whether a reason names the captain's choice, is the reviewer's reading of the recorded calls, never the scorer's.
+`tests/card-orient-eval.test.ts` proves each arm serves the words it names, that the stand-in records a write's reason, and that the scorer tells a decision from a note.
+The same run-sheet approval and account boundaries as above apply.
+
 ## Cut paste
 
 The INF-7549 module is `scripts/evals/cutPaste.ts`, selected with `--module scripts/evals/cutPaste.ts` on `pnpm eval:accounts`.

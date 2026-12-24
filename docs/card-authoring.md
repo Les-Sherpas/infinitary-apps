@@ -28,11 +28,13 @@ What a card *is* follows from what it carries, and the host derives the chrome f
 
 | what the card carries | how it reads | body |
 |---|---|---|
-| actions | a **decision** (the "Decision" chip) | one-sentence answer, then evidence - or a working preview |
-| no actions | a **note** (the "Note" chip) | a semantic HTML fragment: one fact |
+| actions | a **decision** (the "Decision" chip) | where the work stands, a one-sentence answer, then evidence and choices that each say what follows - or a working preview |
+| no actions | a **note** (the "Note" chip) | a semantic HTML fragment: a needed fact and the crew's next step |
 | actions, authored by the app itself | **attention** (the agent-down set: sign in, out of quota, a refusal, a paused or moved seat, a failed turn; and a crewmate stuck past the idle ladder) | the host's own copy |
 
-One general rule decides between the first two (contract v4.1): a card whose answer implies any potential next step for the captain, even an optional one, is a decision with the step the emitter would take marked `default`; only a pure fact with no next step is a note.
+One general rule shapes every card and decides between the first two: every card is written for a captain who has forgotten its work, so it opens by naming the ask it serves, in their terms and with when they made it, or what the crew found, and where that work stands; then it gives its answer in one sentence and ends with what happens next, who does it and when.
+Anything waiting on the captain - a choice, a consent, a sign-in, work the crew proposes, or whether work stopped short of their ask goes on - makes the card a decision whose choices each say what follows, with the step the emitter would take marked `default`; any other card is a note that names the crew's next step and its owner.
+What the crew decided or does next is a fact on the card with its owner, never a button, and a card's title and body each stand alone and name the work, never only a PR number or SHA, with any task key beside its task's title.
 A decision offers 2-3 declared options and marks exactly one `default`, and the shape lint refuses any other count.
 The app adds one more action, Decline, to every decision by the first mate or a crewmate whose author declared no way to say no (INF-3108, `appDeclineOf` in `src/shared/cardDecline.ts`).
 An author marks its own way to say no, such as Not now or Abandon, with `declines: true`, and then the card carries exactly what its author declared, from a crewmate on a computer that runs work too (`placedCardSchema` in `src/shared/work.ts` carries the mark home).
@@ -358,7 +360,7 @@ A card that still reaches the window over the limit, such as one whose strips th
 ## The reader check
 
 While the `card-reader` decision use is on (Settings → Intelligence → Decisions, "Reader check on cards"; `docs/decision-models.md`, "The uses"), a crewmate's own card is read once it is up (`cardReader`, `src/core/decisions/cardReader.ts`; `CrewmateCards.readerChecked`).
-The decision model reads the card's title and open text - scripts, styles and everything under `<details>` left out - and answers two closed readings: clear sentences and effect stated, each `passes`, `fails` or `unclear`.
+The decision model reads the card's title and open text - scripts, styles and everything under `<details>` left out - and answers three closed readings: clear sentences, oriented (a person who forgot the work learns from the opening which request or finding it is about and where it stands) and next step (it says what happens next and who does it, and each choice says what follows), each `passes`, `fails` or `unclear`.
 Each reading that answered `fails` is named after the card's id in the emit_card answer, as facts: the author decides whether to revise the card once under the same id or leave it.
 The card is never held and never refused for it: it goes up first, and a reading that is unclear, failed or timed out says nothing.
 A refused card is never read, and a contribution to someone else's card or a merge card built from a saved story is not read.
@@ -466,7 +468,7 @@ Card chrome - the derived chip, title, close, pager, and footer actions - remain
 Streaming task results stay plain text until complete so incremental updates do not replace the frame document.
 The hooks a body writes are Infinitary's (`data-inf-*`, the `inf-*` classes, `inf.action` and `inf.stage`); a body written before the rename with Firstmate 3000's `data-fm-*`, `fm-*` and `fm.*` renders and answers the same (`docs/ui-plugins.md`, the bridge's hooks).
 
-For finished code-work merge cards the title carries the answer and the body opens at Why under the outline above; other cards lead with a brief answer.
+For finished code-work merge cards the title carries the answer and the body opens at Why under the outline above; other cards orient the reader first, then give a brief answer.
 Explain visually wherever a picture carries a point better than prose.
 Each part of an explanation gets its own figure, never one crowded drawing, and a figure carries its own names and numbers, the deciding one at display size.
 The open body is the answer, the figures, one sentence beside each, and any questions.
@@ -1278,7 +1280,7 @@ The first mate and crew choose a card's words themselves, technical terms includ
 `CARD_AUTHORING` keeps two word habits that match the app's own controls: file means the backlog and start means now or with its moment, offering both for each proposed task; and a key or a file path sits in mono.
 The design skill's vocabulary governs the app's own words, not what the models write.
 
-A time of day is the captain's local time (FI3-1006): `CARD_AUTHORING` tells both personas that every time they write for the captain, on a card, in a reply or in a report, is in the captain's time zone unless the captain asks for another, converted from UTC and never UTC alone.
+A time of day is the captain's local time (FI3-1006): `CARD_AUTHORING` tells both personas that every time they write for the captain, on a card, in a reply or in a report, is in the captain's time zone unless the captain asks for another, never UTC alone.
 They are told the zone: the first mate's context block carries `captain_time_zone` each turn, and a crewmate's turns carry the same fact, held as standing directions are (`timeZoneNoteFor`, `src/core/orchestrator/promptContext.ts`): the first turn of each conversation carries it, and a later turn carries it again only when the zone or its offset changed, a fold dropped it or the conversation never read it.
 It never sits in the prompt a conversation is stamped with, so a daylight saving shift reaches a running crewmate as that one line on its next turn instead of starting its conversation over (`docs/claude-client.md`).
 It is this Mac's zone with its offset from UTC at that moment, such as `America/Los_Angeles (UTC-07:00)` (`src/core/prompts/timeZone.ts`), so a model need not know the zone's daylight-saving rules.
@@ -1288,7 +1290,7 @@ The first mate's context block carries `captain_language` each turn, and a crewm
 
 Title and body must make sense with no prior conversation.
 The captain is multi-tasking.
-Name the work in plain language (what changed / what they are deciding), not only a PR number or SHA.
+Name the work in plain language (what changed / what they are deciding), not only a PR number, SHA or task key.
 A finished code-work merge card uses Why / What changed / Before / After, with verification inside After and remaining work folded in details.
 The checks, a review, the captain's override, the project, the PR link, the change's lines and a rigor level other than Default are the host's settle facts strip, so the body does not repeat them.
 SHAs and job timings are optional detail, not the lead.

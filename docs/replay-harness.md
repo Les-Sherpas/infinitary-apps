@@ -213,6 +213,10 @@ It carries:
   A recorded card recommending for or against a change, by its words or its default choice, carries `stakes`: true when its open part says how serious the problem is and what people would notice, lose or risk if the recommendation is followed, or that nothing changes for them, with `stakes_note` naming the words.
   A card recommending no change, a merge offer with no default among them, carries no verdict and is out of the denominator; the labels file's header says what counts, and `tests/interaction-metrics.test.ts` fails when a verdict has no note.
   It is graded `higher`, and it is not a lint.
+- **The orientation rows** (INF-16227): `oriented_share` and `next_step_share`, the same cards read for the orient-first rule `CARD_AUTHORING` states.
+  Every recorded card carries `oriented`: true when a person who forgot the work learns from its opening which request or finding it is about and where that work stands, before its answer, and `next_step`: true when it says what happens next and who does it and, when it offers choices, each choice says what follows; each verdict has a note naming the words or what is missing.
+  `tests/interaction-metrics.test.ts` fails when a recorded card has no verdict or a verdict has no note.
+  Both are graded `higher`, and neither is a lint.
 - **The two decision rows** (INF-2715): `section_question_share` and `task_verb_share`, the same cards read for the two decision rules `CARD_AUTHORING` states.
   A recorded decision across several sections - findings, proposals or options - carries `sections`: true when each question sits in the section it is about, and a choice among sections right after their comparison, false when they are gathered in one list away from what they ask about, with `sections_note` naming the placement.
   A recorded card that files, queues or starts a task carries `task_words`: true when "file" names only work left in the backlog, work that starts by itself is given its moment, and a decision proposing new tasks lets the captain file or start each, with `task_words_note` naming the words.

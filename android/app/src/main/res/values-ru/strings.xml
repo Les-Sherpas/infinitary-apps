@@ -6584,9 +6584,9 @@
     <string name="settingsDecisionUseAwakeName">Не давать компьютеру уснуть, пока он работает</string>
     <string name="settingsDecisionUseAwakeReads">Пока экипаж работает на компьютере, тот не засыпает, если подключён к сети, если только ваши постоянные указания не говорят иначе. Читает ваши постоянные указания, местное время и то, подключён ли компьютер к сети или работает от батареи.</string>
     <string name="settingsDecisionUseCardReaderChoice">Член экипажа видит, какие проверки читаемости не пройдены, и сам решает, переписывать ли карточку; карточку никогда не задерживают. Это можно выключить в любой момент.</string>
-    <string name="settingsDecisionUseCardReaderCost">Два коротких вопроса на карточку. Когда отвечают ваши модели, каждый раз это занимает несколько секунд и немного лимита вашего тарифа.</string>
+    <string name="settingsDecisionUseCardReaderCost">Три коротких вопроса на карточку. Когда отвечают ваши модели, каждый раз это занимает несколько секунд и немного лимита вашего тарифа.</string>
     <string name="settingsDecisionUseCardReaderName">Проверка читаемости карточек</string>
-    <string name="settingsDecisionUseCardReaderReads">Когда член экипажа показывает вам карточку, он узнаёт, короткие ли в ней предложения и говорит ли её начало, что она значит для вас, — так он может переписать её раньше, чем вам придётся просить. Читает заголовок карточки и текст, который виден сразу.</string>
+    <string name="settingsDecisionUseCardReaderReads">Когда член экипажа показывает вам карточку, он узнаёт, короткие ли в ней предложения, говорит ли её начало, о чём она и на каком этапе эта работа, и говорит ли она, что будет дальше, — так он может переписать её раньше, чем вам придётся просить. Читает заголовок карточки и текст, который виден сразу.</string>
     <string name="settingsDecisionUseCardReaderShared">Заголовок и сразу видимый текст каждой карточки, которую вам показывает член экипажа, передаются модели, отвечающей на решения.</string>
     <string name="settingsDecisionUseComputerName">Выбирать компьютер для новой работы</string>
     <string name="settingsDecisionUseComputerReads">Когда новую задачу может выполнить больше одного компьютера, она запускается там, куда ведут ваши постоянные указания, или ждёт компьютер, который они разрешают. Читает название, цель и приоритет задачи, ваши постоянные указания, а также свободные ресурсы и модели каждого компьютера.</string>
@@ -6633,9 +6633,15 @@
     <string name="settingsDecisionsAnswerEventUnrelated">явно не относится</string>
     <string name="settingsDecisionsAnswerJobInside">в рамках разрешённого задания</string>
     <string name="settingsDecisionsAnswerJobOutside">вне разрешённого задания</string>
+    <string name="settingsDecisionsAnswerNextStepSays">говорит, что будет дальше</string>
+    <string name="settingsDecisionsAnswerNextStepUnsaid">следующий шаг не назван</string>
+    <string name="settingsDecisionsAnswerNextStepUnsure">следующий шаг: не удалось определить</string>
     <string name="settingsDecisionsAnswerOpeningSays">начало говорит, что это значит</string>
     <string name="settingsDecisionsAnswerOpeningUnsaid">начало не говорит, что это значит</string>
     <string name="settingsDecisionsAnswerOpeningUnsure">начало: не удалось определить</string>
+    <string name="settingsDecisionsAnswerOrientedSays">начало говорит, о чём речь</string>
+    <string name="settingsDecisionsAnswerOrientedUnsaid">начало не говорит, о чём речь</string>
+    <string name="settingsDecisionsAnswerOrientedUnsure">о чём речь: не удалось определить</string>
     <string name="settingsDecisionsAnswerProposeNothing">нечего предлагать</string>
     <string name="settingsDecisionsAnswerProposeWorth">стоит предложить</string>
     <string name="settingsDecisionsAnswerResetUse">использовать сохранённый сброс</string>
