@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { taskLifecycleOpSchema } from "./cards";
+import type { Card, CardThread, taskLifecycleOpSchema } from "./cards";
 import { checkSnapshotSchema } from "./checkSnapshot";
 import { taskCostViewSchema } from "./costLimit";
 import { CREW_STOP_OWNERS } from "./crewStopOwners";
@@ -1415,6 +1415,37 @@ export function boardDeltaMovesRecord(
       (link) => link.fromId === id || link.toId === id,
     )
   );
+}
+
+/**
+ * Whether the open cards, pushed whole as `cards`, moved a card of the record
+ * of task `id` (`tasks.detail`) since `before`, the ones pushed last: one
+ * filed under the task, or one the held record lists (a decision about it
+ * carries no task of its own), added, changed or gone. With no record held or
+ * no earlier push heard, every push may.
+ *
+ * Any card on the stack changing pushes them all, several times a minute on a
+ * busy computer, almost always for another task's card.
+ */
+export function cardsMoveRecord(
+  cards: readonly Card[],
+  before: readonly Card[] | undefined,
+  id: string,
+  held: Pick<TaskDetail, "cards"> | undefined,
+): boolean {
+  if (!held || !before) return true;
+  const listed = new Set(held.cards.map((card) => card.id));
+  const own = (all: readonly Card[]) =>
+    JSON.stringify(all.filter((card) => card.taskId === id || listed.has(card.id)));
+  return own(cards) !== own(before);
+}
+
+/** Whether a card's thread, pushed as a line lands on it, is of a card the held record lists. */
+export function threadMovesRecord(
+  thread: CardThread,
+  held: Pick<TaskDetail, "cards"> | undefined,
+): boolean {
+  return !held || held.cards.some((card) => card.id === thread.cardId);
 }
 
 /**

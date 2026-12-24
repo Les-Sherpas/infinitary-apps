@@ -43,6 +43,7 @@ import {
 } from "../storage/sessionReader";
 import type { TaskEvent } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
+import type { Parts } from "../turnParts";
 import { actionText } from "./crewActions";
 import { TranscriptTails } from "./crewTranscriptTails";
 
@@ -92,11 +93,12 @@ export const TRANSCRIPT_EVENT_KINDS = [
 /**
  * A session file of a task, and a read of it through this reader's follower,
  * taken only when called, so a reader that already holds what it needs from
- * an unchanged file neither parses it nor moves the followers' order.
+ * an unchanged file neither parses it nor moves the followers' order. Its
+ * parts are the same read, resting between pieces.
  */
 export type FollowedSession = {
   path: string;
-  read: () => FollowerRead;
+  parts: () => Parts<FollowerRead>;
 };
 
 /** How many session files the reader follows at once, the least recently read let go first. */
@@ -291,7 +293,7 @@ export class CrewTranscripts {
    * (`CrewTurnSpans`) that keeps none of them.
    */
   sessions(task: TaskRecord): FollowedSession[] {
-    return this.files(task).map((path) => ({ path, read: () => this.follower(path).read() }));
+    return this.files(task).map((path) => ({ path, parts: () => this.follower(path).parts() }));
   }
 
   private files(task: TaskRecord): string[] {

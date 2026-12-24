@@ -291,9 +291,10 @@ export function sessionAssistantLines(
  * rather than a session of its own.
  */
 export function sessionFilesIn(dir: string): string[] {
-  return jsonlFilesIn(dir).filter(
-    (file) => statSync(file).isFile() && !isSidecarLine(firstLineAt(file) ?? ""),
-  );
+  return jsonlFilesIn(dir).filter((file) => {
+    const stat = statSync(file);
+    return stat.isFile() && !isSidecarFile(file, stat.ino);
+  });
 }
 
 /**
@@ -312,6 +313,31 @@ export function jsonlFilesIn(dir: string): string[] {
     .filter((name) => name.endsWith(".jsonl"))
     .map((name) => join(dir, name))
     .sort();
+}
+
+/** How many files' first lines `isSidecarFile` keeps the answer of, the first asked let go first. */
+const SIDECARS_KEPT_MAX = 4096;
+const sidecars = new Map<string, { ino: number; sidecar: boolean }>();
+
+/**
+ * Whether a file is a served sidecar, by its first line, read once per file
+ * and inode: both files only ever grow, and a task's record lists its
+ * sessions several times per answer (INF-17245). A file with no whole line
+ * yet is asked again.
+ */
+function isSidecarFile(path: string, ino: number): boolean {
+  const kept = sidecars.get(path);
+  if (kept?.ino === ino) return kept.sidecar;
+  const line = firstLineAt(path);
+  const sidecar = isSidecarLine(line ?? "");
+  sidecars.delete(path);
+  if (!line || parseLine(line) === null) return sidecar;
+  sidecars.set(path, { ino, sidecar });
+  if (sidecars.size > SIDECARS_KEPT_MAX) {
+    const oldest = sidecars.keys().next().value;
+    if (oldest !== undefined) sidecars.delete(oldest);
+  }
+  return sidecar;
 }
 
 /**
@@ -531,22 +557,35 @@ export class SessionFollower {
    * change, which no other follower's entries ever carry.
    */
   read(): FollowerRead {
-    let size: number;
-    let ino: number;
-    try {
-      ({ size, ino } = statSync(this.path));
-    } catch {
-      return { entries: this.entries(), generation: this.generation, file: null };
+    const parts = this.parts();
+    for (;;) {
+      const part = parts.next();
+      if (part.done) return part.value;
     }
-    if (size < this.offset || ino !== this.ino || this.dialect === null) this.reset();
-    this.ino = ino;
-    if (this.dialect === null) {
-      this.dialect = sessionDialectAt(this.path);
-      if (this.dialect === null) return { entries: [], generation: this.generation, file: null };
-      if (this.dialect === "claude") this.claude = new ClaudeSessionMapper([]);
-    }
-    if (size > this.offset) {
-      const appended = wholeLinesBetween(this.path, this.offset, size);
+  }
+
+  /**
+   * The same read, resting between pieces of what was appended, for a reader
+   * that takes turns (`inTurns`, `../turnParts`; the offline scripts that
+   * load this file follow no import of the app's own).
+   */
+  *parts(): Generator<void, FollowerRead, void> {
+    for (;;) {
+      let size: number;
+      let ino: number;
+      try {
+        ({ size, ino } = statSync(this.path));
+      } catch {
+        return { entries: this.entries(), generation: this.generation, file: null };
+      }
+      if (size < this.offset || ino !== this.ino || this.dialect === null) this.reset();
+      this.ino = ino;
+      if (this.dialect === null) {
+        this.dialect = sessionDialectAt(this.path);
+        if (this.dialect === null) return { entries: [], generation: this.generation, file: null };
+        if (this.dialect === "claude") this.claude = new ClaudeSessionMapper([]);
+      }
+      const appended = nextLines(this.path, this.offset, size);
       if (appended.bytes > 0) {
         this.offset += appended.bytes;
         this.generation = ++lastGeneration;
@@ -555,8 +594,11 @@ export class SessionFollower {
           else this.pi.push(entry);
         }
       }
+      // Nothing whole is left: a torn last line waits for the next read.
+      if (appended.bytes === 0 || this.offset >= size)
+        return { entries: this.entries(), generation: this.generation, file: { ino, size } };
+      yield;
     }
-    return { entries: this.entries(), generation: this.generation, file: { ino, size } };
   }
 
   private entries(): readonly JsonRecord[] {
@@ -569,6 +611,31 @@ export class SessionFollower {
     this.offset = 0;
     this.pi = [];
     this.claude = null;
+  }
+}
+
+/**
+ * How much of a session a follower takes at a time: a few milliseconds to
+ * parse, where a session of a hundred megabytes taken whole held the main
+ * thread over a second (INF-17245).
+ */
+const FOLLOW_CHUNK = 256 * 1024;
+
+/**
+ * The next whole lines of a session a follower read up to `from`, about
+ * `FOLLOW_CHUNK` of them, or more when one line is longer; none when no
+ * whole line is left before `size`.
+ */
+export function nextLines(
+  path: string,
+  from: number,
+  size: number,
+): { text: string; bytes: number } {
+  for (let most = FOLLOW_CHUNK; ; most *= 2) {
+    const to = Math.min(size, from + most);
+    if (to <= from) return { text: "", bytes: 0 };
+    const lines = wholeLinesBetween(path, from, to);
+    if (lines.bytes > 0 || to === size) return lines;
   }
 }
 

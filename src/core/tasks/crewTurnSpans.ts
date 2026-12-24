@@ -3,6 +3,7 @@ import { userTextOf } from "@shared/servedFrame";
 import type { TaskTimeSpan } from "@shared/taskTime";
 import { CLIENT_INTERRUPT_NOTICE, type FollowerRead, timeOf } from "../storage/sessionReader";
 import type { TaskRecord } from "../storage/taskRecords";
+import { atOnce, type Parts } from "../turnParts";
 import type { FollowedSession } from "./crewTranscript";
 
 type JsonRecord = Record<string, unknown>;
@@ -70,20 +71,28 @@ export class CrewTurnSpans {
 
   of(task: TaskRecord): TaskTimeSpan[] {
     return this.sessions(task)
-      .flatMap((session) => this.read(session))
+      .flatMap((session) => atOnce(this.read(session)))
       .sort((a, b) => a.from - b.from);
   }
 
-  private read(session: FollowedSession): TaskTimeSpan[] {
+  /** Reads the turns of each session that moved, a piece per part, so `of` after it finds little left. */
+  *ahead(task: TaskRecord): Parts<void> {
+    for (const session of this.sessions(task)) {
+      yield* this.read(session);
+      yield;
+    }
+  }
+
+  private *read(session: FollowedSession): Parts<TaskTimeSpan[]> {
     let kept = this.kept.get(session.path);
-    if (kept) this.kept.delete(session.path);
     if (!kept || !sameFile(kept.file, fileAt(session.path))) {
-      const { entries, generation, file } = session.read();
+      const { entries, generation, file } = yield* session.parts();
       kept =
         kept?.generation === generation
           ? { ...kept, file }
           : { generation, file, spans: turnSpansOf(entries) };
     }
+    this.kept.delete(session.path);
     this.kept.set(session.path, kept);
     if (this.kept.size > SPANS_KEPT_MAX) {
       const oldest = this.kept.keys().next().value;

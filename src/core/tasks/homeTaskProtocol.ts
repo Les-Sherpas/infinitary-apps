@@ -110,7 +110,7 @@ export function startHomeTaskProtocol({
   const taskProtocol = new TaskProtocol({
     tasks,
     timeline: {
-      history: (id, evidence, events) => timeline.history(id, evidence, events),
+      historyParts: (id, evidence, events) => timeline.historyParts(id, evidence, events),
     },
     validationEvidence: (taskId, evidence) =>
       readKeptValidationEvidence(evidence, crewmateCardPicturesDir(paths, taskId), taskId),
@@ -122,7 +122,7 @@ export function startHomeTaskProtocol({
       snapshot: () => late.cardStack?.cards.taskSnapshot() ?? [],
       forTask: (taskId, extraIds, evidence) =>
         taskCardRowsWithHolds(cardStore, taskId, extraIds, evidence),
-      observationsForTask: (taskId) => cardStore.observationsForTask(taskId),
+      observationsForTask: (taskId) => cardStore.observationsForTaskParts(taskId),
     },
     beforePush: () => late.cardStack?.cards.flushBroadcast(),
     step,
@@ -133,6 +133,10 @@ export function startHomeTaskProtocol({
     // Each task's own browser, on a host with one.
     browser: (taskId) => late.browser?.(taskId),
     browserDisabled: (taskId) => late.browserDisabled?.(taskId) === true,
+    sessionsAhead: function* (record) {
+      yield* crewActions.ahead(record);
+      yield* crewTurns.ahead(record);
+    },
     // What a crewmate did, from its kept session.
     actions: (record) => crewActions.of(record),
     said: (record) => crewActions.said(record),

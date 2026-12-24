@@ -31,6 +31,7 @@ import { foldForSearch } from "@shared/searchText";
 import type { TaskCardRow } from "@shared/tasks";
 import { type MarkedThrough, markedThroughOf } from "@shared/through";
 import { throughNow } from "../askedFromTheCommand";
+import { atOnce, type Parts } from "../turnParts";
 import {
   ACTION_OBSERVATIONS,
   type CaptainCardInput,
@@ -900,6 +901,15 @@ export class CardStore {
     extraIds: readonly string[] = [],
     evidence?: readonly CardObservation[],
   ): TaskCardRow[] {
+    return atOnce(this.forTaskParts(taskId, extraIds, evidence));
+  }
+
+  /** The same rows, resting between the cards. */
+  *forTaskParts(
+    taskId: string,
+    extraIds: readonly string[] = [],
+    evidence?: readonly CardObservation[],
+  ): Parts<TaskCardRow[]> {
     const byCard = new Map<string, CardObservation[]>();
     for (const observation of evidence ?? []) {
       const own = byCard.get(observation.cardId);
@@ -921,6 +931,7 @@ export class CardStore {
     for (const id of extraIds) ids.add(id);
     const rows: { row: TaskCardRow; created: number }[] = [];
     for (const id of ids) {
+      yield;
       const raw = this.row(id);
       const card = raw ? fromRow(raw) : undefined;
       if (!raw || !card) continue;
@@ -1213,6 +1224,10 @@ export class CardStore {
 
   threadSummaries(since: number, limit = 8): ThreadSummary[] {
     return this.threads.threadSummaries(since, limit);
+  }
+
+  observationsForTaskParts(taskId: string): Parts<CardObservation[]> {
+    return this.evidence.observationsForTaskParts(taskId);
   }
 
   messagesForTask(taskId: string, upTo = Number.MAX_SAFE_INTEGER): CardMessage[] {
