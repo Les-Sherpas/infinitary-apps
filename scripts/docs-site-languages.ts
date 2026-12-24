@@ -376,7 +376,13 @@ const ENGLISH_PAGES = relative(REPO_ROOT, pagesFolder(SOURCE_LANGUAGE)).split(se
 
 /** An English page as it stood at a version, empty where it had none. */
 export function englishAt(version: string): (name: string) => string {
-  return (name) => textAt(REPO_ROOT, version, `${ENGLISH_PAGES}/${name}`);
+  // Every language asks for the same page, and each read is a Git process or two.
+  const read = new Map<string, string>();
+  return (name) => {
+    const text = read.get(name) ?? textAt(REPO_ROOT, version, `${ENGLISH_PAGES}/${name}`);
+    read.set(name, text);
+    return text;
+  };
 }
 
 export function readFingerprints(): Map<string, Record<string, string>> {

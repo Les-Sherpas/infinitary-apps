@@ -821,5 +821,5 @@ it("keeps the full authoring and handoff sources word for word", () => {
   expect(
     { CARD_AUTHORING: hash(CARD_AUTHORING), HANDOFF: hash(HANDOFF) },
     'run node scripts/generate-review-fingerprints.ts --record "<what changed and why>"',
-  ).toEqual(wording);
+  ).toEqual({ CARD_AUTHORING: wording.CARD_AUTHORING, HANDOFF: wording.HANDOFF });
 });

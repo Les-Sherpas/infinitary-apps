@@ -274,7 +274,8 @@ jobs:
       - run: pnpm typecheck
         if: ${{ steps.base.outputs.batch == '' }}
       - run: pnpm check
-      # The catalog, Keyboard page and docs site languages checks again, on
+      # The catalog, Keyboard page, docs site languages and review records
+      # checks again, on
       # the branch merged onto main's current version, as the batch will
       # read them, so a language main gained after the branch left it fails
       # here rather than holding the batch (INF-10199's velocity review, the

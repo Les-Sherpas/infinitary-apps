@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -11,7 +11,15 @@ import {
   sourceOf,
   unrecordedParts,
 } from "../scripts/docs-site-languages.ts";
-import { generatedJson, parseRecords, recordLine } from "../scripts/review-records.ts";
+import {
+  addedRecords,
+  changeBase,
+  generatedJson,
+  parseRecords,
+  recordLine,
+  reviewed,
+  textAt,
+} from "../scripts/review-records.ts";
 import { scratchDir } from "./helpers/scratchDirs";
 
 // INF-9217: two changes that each edited a different part of one English docs
@@ -145,5 +153,91 @@ describe("the docs site's translated pages in a batch", () => {
     expect(onPage(reviewedFingerprints(kept, () => english, added).held)).toEqual([
       `${page} ${moved}`,
     ]);
+  });
+});
+
+// The same part's rule that a record vouches only for the change that added
+// it, read by the real reader from a scratch repository's history.
+describe("the records a change added", () => {
+  const env = {
+    PATH: process.env.PATH,
+    GIT_CONFIG_GLOBAL: "/dev/null",
+    GIT_CONFIG_NOSYSTEM: "1",
+    GIT_AUTHOR_NAME: "t",
+    GIT_AUTHOR_EMAIL: "t@localhost",
+    GIT_COMMITTER_NAME: "t",
+    GIT_COMMITTER_EMAIL: "t@localhost",
+  };
+  const RECORDS = "docs-site/reviews";
+  const was = "The app asks before it sends.\nA card waits for you.";
+  const now = "The app asks before it sends.\nA card waits for your click.";
+
+  /** A repository where main holds an earlier change's record of the words it left behind. */
+  function repository() {
+    const root = scratchDir("review-records-base-");
+    const git = (...args: string[]) =>
+      execFileSync("git", args, { cwd: root, env, encoding: "utf8" });
+    const commit = (files: Record<string, string>) => {
+      for (const [file, text] of Object.entries(files)) {
+        mkdirSync(join(root, file, ".."), { recursive: true });
+        writeFileSync(join(root, file), text);
+      }
+      git("add", "-A");
+      git("commit", "-q", "-m", `change ${Object.keys(files).join(" ")}`);
+    };
+    git("init", "-q", "-b", "main");
+    commit({ "page.md": now, [`${RECORDS}/inf-first.txt`]: `${recordLine("page", was, now)}\n` });
+    commit({ "page.md": was });
+    git("update-ref", "refs/remotes/origin/main", "HEAD");
+    git("checkout", "-q", "-b", "inf/later");
+    return { root, git, commit };
+  }
+
+  const accepted = (root: string, after: string) => {
+    const base = changeBase(root);
+    if (!base) throw new Error("the branch left main");
+    return reviewed("page", was, after, addedRecords(root, RECORDS, base));
+  };
+
+  it("never take main's older record for a line this change brought back unread", () => {
+    const { root, commit } = repository();
+    commit({ "page.md": now });
+    expect(accepted(root, now)).toBe(false);
+    // Written again under another branch's name, or appended to the old file, it is this change's own.
+    writeFileSync(join(root, RECORDS, "inf-later.txt"), `${recordLine("page", was, now)}\n`);
+    expect(accepted(root, now)).toBe(true);
+    rmSync(join(root, RECORDS, "inf-later.txt"));
+    writeFileSync(
+      join(root, RECORDS, "inf-first.txt"),
+      `${recordLine("page", was, now)}\n`.repeat(2),
+    );
+    expect(accepted(root, now)).toBe(true);
+  });
+
+  it("count a change recorded on an older main after main gained another change to the part", () => {
+    const { root, git, commit } = repository();
+    commit({ "page.md": now, [`${RECORDS}/inf-later.txt`]: `${recordLine("page", was, now)}\n` });
+    git("checkout", "-q", "main");
+    const added = `An opening line.\n${was}`;
+    commit({
+      "page.md": added,
+      [`${RECORDS}/inf-other.txt`]: `${recordLine("page", was, added)}\n`,
+    });
+    git("update-ref", "refs/remotes/origin/main", "HEAD");
+    git("merge", "-q", "--no-edit", "inf/later");
+    const base = changeBase(root) ?? "";
+    expect(base).toBe(git("rev-parse", "origin/main").trim());
+    expect(
+      reviewed("page", added, `An opening line.\n${now}`, addedRecords(root, RECORDS, base)),
+    ).toBe(true);
+  });
+
+  it("stop on a version they cannot read, rather than take the file as absent", () => {
+    const { root, git } = repository();
+    // As a clone without file contents whose download fails: the tree names a file that cannot be read.
+    const blob = git("rev-parse", "HEAD:page.md").trim();
+    rmSync(join(root, ".git", "objects", blob.slice(0, 2), blob.slice(2)));
+    expect(() => textAt(root, "HEAD", "page.md")).toThrow();
+    expect(textAt(root, "HEAD", "no-such-page.md")).toBe("");
   });
 });

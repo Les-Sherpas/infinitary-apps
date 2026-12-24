@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 /**
@@ -23,14 +23,42 @@ export function textFingerprint(text: string): string {
   return createHash("sha256").update(text).digest("hex").slice(0, 16);
 }
 
-/** A mark for each line a change added to a text (`+`) or removed from it (`-`), blank lines aside. */
+/**
+ * A mark for each line a change added to a text (`+`) or removed from it (`-`),
+ * and for each two lines it kept whose order it swapped (`~`), so only a
+ * record that saw that order names it. Blank lines aside. Pairs, not the whole
+ * order, so another change's edit beside a move leaves the move's marks as
+ * they were.
+ */
 export function lineMarks(before: string, after: string): string[] {
-  const left = new Map<string, number>();
-  for (const line of before.split("\n")) left.set(line, (left.get(line) ?? 0) - 1);
-  for (const line of after.split("\n")) left.set(line, (left.get(line) ?? 0) + 1);
-  return [...left]
-    .filter(([line, count]) => count !== 0 && line.trim() !== "")
-    .map(([line, count]) => textFingerprint(`${count > 0 ? "+" : "-"}${line}`).slice(0, 8));
+  const [was, is] = [occurrences(before), occurrences(after)];
+  const marks = new Set<string>();
+  const mark = (change: string) => marks.add(textFingerprint(change).slice(0, 8));
+  const had = new Set(was.map(({ id }) => id));
+  const now = new Map(is.map(({ id }, at) => [id, at]));
+  for (const { id, line } of is) if (!had.has(id)) mark(`+${line}`);
+  for (const { id, line } of was) if (!now.has(id)) mark(`-${line}`);
+  const kept = was.flatMap(({ id, line }) => {
+    const at = now.get(id);
+    return at === undefined ? [] : [{ line, at }];
+  });
+  kept.forEach((first, index) => {
+    for (const later of kept.slice(index + 1)) if (later.at < first.at) mark(`~${first.line}\n${later.line}`);
+  });
+  return [...marks];
+}
+
+/** A text's lines, the nth copy of a line told apart from the others, so copies never read as moved. */
+function occurrences(text: string): { id: string; line: string }[] {
+  const seen = new Map<string, number>();
+  return text
+    .split("\n")
+    .filter((line) => line.trim() !== "")
+    .map((line) => {
+      const nth = seen.get(line) ?? 0;
+      seen.set(line, nth + 1);
+      return { id: `${nth} ${line}`, line };
+    });
 }
 
 /**
@@ -96,9 +124,13 @@ export function changeBase(root: string): string | undefined {
   );
 }
 
-/** A file's text at a version, empty when the version has no such file. */
+/**
+ * A file's text at a version, empty when the version has no such file. A read
+ * that fails, such as a download a clone without file contents could not make,
+ * throws: read as an absent file it would make the whole text look new.
+ */
 export function textAt(root: string, version: string, path: string): string {
-  return tried(root, ["cat-file", "-e", `${version}:${path}`]) === undefined
+  return git(root, ["ls-tree", "--name-only", version, "--", path]) === ""
     ? ""
     : git(root, ["show", `${version}:${path}`]);
 }
@@ -106,15 +138,20 @@ export function textAt(root: string, version: string, path: string): string {
 /**
  * The records the changes since `base` added under `folder`. A record counts
  * once per line a file gained, so main's older records never review a newer
- * change, and a branch name used again still adds its own.
+ * change, and a branch name used again still adds its own. Only the files that
+ * differ from `base` are read: records are never removed, so their number only
+ * grows.
  */
 export function addedRecords(root: string, folder: string, base: string): ReviewRecord[] {
-  const full = join(root, folder);
-  if (!existsSync(full)) return [];
+  const differing = [
+    ...git(root, ["diff", "--no-renames", "--name-only", "-z", base, "--", folder]).split("\0"),
+    ...git(root, ["ls-files", "--others", "--exclude-standard", "-z", "--", folder]).split("\0"),
+  ].filter(Boolean);
   const added: string[] = [];
-  for (const name of readdirSync(full)) {
-    const had = textAt(root, base, `${folder}/${name}`).split("\n");
-    for (const line of readFileSync(join(full, name), "utf8").split("\n")) {
+  for (const path of new Set(differing)) {
+    if (!existsSync(join(root, path))) continue;
+    const had = textAt(root, base, path).split("\n");
+    for (const line of readFileSync(join(root, path), "utf8").split("\n")) {
       const at = had.indexOf(line);
       if (at === -1) added.push(line);
       else had.splice(at, 1);

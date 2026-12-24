@@ -7,7 +7,7 @@ Each change that rewords one adds a file here, named for its branch, saying what
 node scripts/generate-review-fingerprints.ts --record "<what changed and why>"
 ```
 
-That appends the words and, for each text that changed, one `reviewed` line naming the sentences the change added or removed, and writes the new fingerprint.
+That appends the words and, for each text that changed, one `reviewed` line naming the sentences the change added, removed or moved, and writes the new fingerprint.
 The merge batch writes a combined fingerprint only when those lines name every sentence that changed (`docs/testing.md`, "Review records and fingerprints").
 Never edit another change's file or the generated file by hand.
 

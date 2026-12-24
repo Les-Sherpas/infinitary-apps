@@ -1,7 +1,5 @@
-import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   englishAt,
@@ -17,11 +15,12 @@ import {
   addToRecord,
   changeBase,
   generatedJson,
-  git,
   lineMarks,
   type ReviewRecord,
   recordLine,
   reviewed,
+  textAt,
+  textFingerprint,
 } from "./review-records.ts";
 
 /**
@@ -48,21 +47,38 @@ const SITE_RECORDS = "docs-site/reviews";
 
 export type Wording = { CARD_AUTHORING: string; HANDOFF: string };
 const TEXTS = ["CARD_AUTHORING", "HANDOFF"] as const;
+/** Each served text's sentences as fingerprints, in order. */
+export type Sentences = Record<keyof Wording, readonly string[]>;
+/**
+ * The wording file: each text's value, and its sentences, so what a change
+ * moved is read from main's copy of this file without building main's texts.
+ */
+export type WordingFile = Partial<Wording> & { sentences: Partial<Sentences> };
 
 /** The value the wording file holds for a text. */
 export function wordingHash(text: string): string {
   return createHash("sha256").update(text).digest("hex");
 }
 
-/** A served text a sentence a line, so a record names the sentences a change touched. */
-function sentences(text: string): string {
-  return text.split(/(?<=[.?!])\s+/).join("\n");
+/** A served text's sentences as fingerprints, so a record names the sentences a change touched. */
+export function sentenceFingerprints(text: string): string[] {
+  return text.split(/(?<=[.?!])\s+/).map(textFingerprint);
 }
 
-async function wordingFrom(root: string): Promise<Wording> {
-  const runner = await openModuleRunner([], root);
+/** Sentences a line each, as review records compare them. */
+const lined = (sentences: readonly string[]) => sentences.join("\n");
+
+function sentencesOf(wording: Wording): Sentences {
+  return {
+    CARD_AUTHORING: sentenceFingerprints(wording.CARD_AUTHORING),
+    HANDOFF: sentenceFingerprints(wording.HANDOFF),
+  };
+}
+
+async function currentWording(): Promise<Wording> {
+  const runner = await openModuleRunner();
   try {
-    const card = await runner.import<Wording>(join(root, PROMPTS, "cardContract.ts"));
+    const card = await runner.import<Wording>(join(REPO_ROOT, PROMPTS, "cardContract.ts"));
     return { CARD_AUTHORING: card.CARD_AUTHORING, HANDOFF: card.HANDOFF };
   } finally {
     await runner.close();
@@ -70,64 +86,60 @@ async function wordingFrom(root: string): Promise<Wording> {
 }
 
 /**
- * The served texts at a version: a copy of the source the texts are built
- * from, with every file the checkout changed since put back as it was there.
- * A copy keeps the built files git does not hold, which the texts import.
+ * The sentences at the base. A base without the wording file, or no history,
+ * has nothing to compare with, so no sentence reads as changed and a value
+ * that differs is written only for words a record read exactly.
  */
-async function wordingAt(base: string, current: Wording): Promise<Wording> {
-  const folders = ["src/core", "src/shared"];
-  const changed = git(REPO_ROOT, ["diff", "--no-renames", "--name-only", "-z", base, "--", ...folders])
-    .split("\0")
-    .filter(Boolean);
-  if (changed.length === 0) return current;
-  const root = mkdtempSync(join(tmpdir(), "infinitary-wording-base-"));
-  try {
-    for (const folder of folders) cpSync(join(REPO_ROOT, folder), join(root, folder), { recursive: true });
-    symlinkSync(join(REPO_ROOT, "node_modules"), join(root, "node_modules"), "junction");
-    for (const path of changed) {
-      try {
-        writeFileSync(join(root, path), execFileSync("git", ["-C", REPO_ROOT, "show", `${base}:${path}`], { stdio: ["ignore", "pipe", "ignore"] }));
-      } catch {
-        // The base had no such file.
-        rmSync(join(root, path), { force: true });
-      }
-    }
-    return await wordingFrom(root);
-  } finally {
-    rmSync(root, { recursive: true, force: true });
-  }
+function sentencesAt(base: string | undefined, now: Wording): Sentences {
+  const file = base ? textAt(REPO_ROOT, base, WORDING_FILE) : "";
+  return file ? (JSON.parse(file) as { sentences: Sentences }).sentences : sentencesOf(now);
 }
 
-function readWording(): Partial<Wording> {
+function readWording(): WordingFile {
   const path = join(REPO_ROOT, WORDING_FILE);
-  return existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : {};
+  return existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : { sentences: {} };
 }
 
-/** The wording file's values a generator may write: a new one only for a text whose change was recorded. */
+/** The wording file for these texts. */
+export function wordingFile(now: Wording): WordingFile {
+  return {
+    CARD_AUTHORING: wordingHash(now.CARD_AUTHORING),
+    HANDOFF: wordingHash(now.HANDOFF),
+    sentences: sentencesOf(now),
+  };
+}
+
+/** Whether the file holds a text's current value and sentences. */
+function holds(file: WordingFile, now: WordingFile, name: keyof Wording): boolean {
+  return file[name] === now[name] && JSON.stringify(file.sentences[name]) === JSON.stringify(now.sentences[name]);
+}
+
+/** The wording file a generator may write: a text's new values only when its change was recorded. */
 export function reviewedWording(
-  had: Partial<Wording>,
-  before: Wording,
+  had: WordingFile,
+  before: Sentences,
   now: Wording,
   records: readonly ReviewRecord[],
-): { values: Partial<Wording>; held: string[] } {
-  const values: Partial<Wording> = {};
+): { values: WordingFile; held: string[] } {
+  const current = wordingFile(now);
+  const values: WordingFile = { sentences: {} };
   const held: string[] = [];
   for (const name of TEXTS) {
-    const value = wordingHash(now[name]);
-    if (had[name] === value || reviewed(name, sentences(before[name]), sentences(now[name]), records)) {
-      values[name] = value;
-    } else {
-      held.push(name);
-      if (had[name]) values[name] = had[name];
-    }
+    const written =
+      had[name] === current[name] ||
+      reviewed(name, lined(before[name]), lined(sentenceFingerprints(now[name])), records);
+    if (!written) held.push(name);
+    const from = written ? current : had;
+    if (from[name]) values[name] = from[name];
+    if (from.sentences[name]) values.sentences[name] = from.sentences[name];
   }
   return { values, held };
 }
 
 /** Each served text changed since its base with no record of the re-read. */
-export function unrecordedWording(before: Wording, now: Wording, records: readonly ReviewRecord[]): string[] {
+export function unrecordedWording(before: Sentences, now: Wording, records: readonly ReviewRecord[]): string[] {
   return TEXTS.filter((name) => {
-    const [was, is] = [sentences(before[name]), sentences(now[name])];
+    const [was, is] = [lined(before[name]), lined(sentenceFingerprints(now[name]))];
     return lineMarks(was, is).length > 0 && !reviewed(name, was, is, records);
   });
 }
@@ -137,25 +149,23 @@ const RECORD_COMMAND = 'node scripts/generate-review-fingerprints.ts --record "<
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const base = changeBase(REPO_ROOT);
-  const now = await wordingFrom(REPO_ROOT);
-  const before = base ? await wordingAt(base, now) : now;
+  const now = await currentWording();
+  const before = sentencesAt(base, now);
+  const current = wordingFile(now);
   const at = args.indexOf("--record");
   if (at !== -1) {
     const why = args[at + 1]?.trim();
     if (!why || why.startsWith("--")) throw new Error(`usage: ${RECORD_COMMAND}`);
     const had = readWording();
+    const record = (name: keyof Wording) =>
+      recordLine(name, lined(before[name]), lined(sentenceFingerprints(now[name])));
     const moved = TEXTS.filter(
-      (name) => had[name] !== wordingHash(now[name]) || lineMarks(sentences(before[name]), sentences(now[name])).length > 0,
+      (name) =>
+        !holds(had, current, name) || lineMarks(lined(before[name]), lined(sentenceFingerprints(now[name]))).length > 0,
     );
     if (moved.length === 0) return console.log("The served card texts are as recorded; nothing to add.");
-    addToRecord(REPO_ROOT, WORDING_RECORDS, ".md", [
-      why,
-      ...moved.map((name) => recordLine(name, sentences(before[name]), sentences(now[name]))),
-    ]);
-    writeFileSync(
-      join(REPO_ROOT, WORDING_FILE),
-      generatedJson(Object.fromEntries(TEXTS.map((name) => [name, wordingHash(now[name])]))),
-    );
+    addToRecord(REPO_ROOT, WORDING_RECORDS, ".md", [why, ...moved.map(record)]);
+    writeFileSync(join(REPO_ROOT, WORDING_FILE), generatedJson(current));
     return console.log(`Recorded ${moved.join(" and ")} and wrote ${WORDING_FILE}.`);
   }
   const site = readSiteLanguages();
@@ -165,7 +175,7 @@ async function main(): Promise<void> {
   const wordingRecords = base ? addedRecords(REPO_ROOT, WORDING_RECORDS, base) : [];
   if (args.includes("--check")) {
     const problems = [
-      ...TEXTS.filter((name) => readWording()[name] !== wordingHash(now[name])).map(
+      ...TEXTS.filter((name) => !holds(readWording(), current, name)).map(
         (name) => `${WORDING_FILE} does not hold ${name}'s words: once they are read, run ${RECORD_COMMAND}`,
       ),
       ...unrecordedWording(before, now, wordingRecords).map(
