@@ -1115,8 +1115,9 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
             other.role === "view",
         );
         if (client.welcomed && client.role === "view" && !client.local) {
-          if (!stillViewing) tellView({ deviceId: client.device.id, contact: "gone" });
-          else if (listsChange(client.changes, SIGNED_SECRET_REMOVALS))
+          // One app fewer may move what its apps say together, such as the older of two versions.
+          tellView({ deviceId: client.device.id, contact: stillViewing ? "in-reach" : "gone" });
+          if (stillViewing && listsChange(client.changes, SIGNED_SECRET_REMOVALS))
             events.emit("inf:secrets:changed", {});
         }
         // What it said of its version holds while any connection of it does.
