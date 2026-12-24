@@ -5,6 +5,7 @@ import type { ProtectedPlaces } from "../files/fileReach";
 import type { TaskFiles } from "../files/taskFiles";
 import type { TaskIntegrations } from "../integrations";
 import type { MediaProbe, TypefaceProbe } from "../pi/cardImages";
+import type { ShellGroups } from "../placed/shellGroups";
 import type { SecretsCatalog, SecretsCommand } from "../secrets/requests";
 import type { SelfSourceReader } from "../selfSource/resolve";
 import type { SessionBinding, SessionFactories, TaskShell } from "../session/session";
@@ -61,6 +62,13 @@ export type SessionHostOptions = {
   oldestRunningJob?: (task: string) => { jobId: string; command: string } | undefined;
   /** Ends what a task's shell left running, when its conversation closes. */
   killJobs?: (task: string) => void;
+  /**
+   * Where the crew's shells here are kept, which the yes door refuses
+   * (docs/axi-commands.md, "Never the crew's"). A task's go at the home's
+   * first clean-up order, sent only for a closed task: a close here alone may
+   * be a move, whose task is still open on another computer.
+   */
+  shellGroups?: Pick<ShellGroups, "forget">;
   /**
    * This computer's decoder for a card's demo recording (docs/card-authoring.md
    * "Demo recordings"). Absent, a card naming one is refused here.
