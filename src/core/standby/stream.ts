@@ -44,8 +44,10 @@ import {
   hashFile,
   listRecordInTurns,
   RECORD_ROOTS,
+  SKIPPED_IN_TASK,
   type WalkOptions,
 } from "../homeMove/record";
+import { hostPlatform } from "../platform";
 import type { LogFolding } from "../storage/sqliteThread";
 import { type CopyFile, CopySender, CopyStopped } from "./copyPacks";
 import { packPages } from "./keeper";
@@ -54,6 +56,7 @@ import { type PagesChange, type PagesDatabase, StandbyLogs } from "./logs";
 import { LookThread, recordPlaces, type SeenFile } from "./lookThread";
 import { STANDBYS_FILE, type Standbys, standbysSchema } from "./named";
 import { copyPinned, pinRead } from "./pinnedCopy";
+import { type WatchHeard, type WatchPlace, WatchThread, watchHere } from "./watchThread";
 
 /** What the home's side of keeping copies needs from the core. */
 export type StandbyStreamHost = {
@@ -99,6 +102,8 @@ export type StandbyStreamHost = {
   walkSliceMs?: number;
   /** Folds each log back: the process's database thread unless a test stands in. */
   thread?: LogFolding;
+  /** Whether the record's recursive watches run on a thread of their own (`WatchThread`): on Linux unless a test says otherwise. */
+  watchApart?: boolean;
 };
 
 /**
@@ -206,7 +211,12 @@ export class StandbyStream {
   private readonly logs: StandbyLogs;
   private readonly followers = new Map<string, Follower>();
   private readonly dirty = new Set<string>();
-  private watchers: FSWatcher[] = [];
+  /** Closes each watch on the record's folders the main thread opened. */
+  private unwatch: (() => void)[] = [];
+  /** The record's recursive watches, while they run on their own thread; null while they run here or the thread ended. */
+  private watchThread: WatchThread | null = null;
+  /** The folders the thread watches, so one that ended is opened again at the next look. */
+  private apartPlaces: WatchPlace[] = [];
   /**
    * A watch on each database's own log: a folder's watch on a Mac names a
    * file added or removed in it, never one written, so a save to a log at
@@ -663,6 +673,7 @@ export class StandbyStream {
   private lookLater(): void {
     if (!this.active || this.disposed) return;
     const timer = setTimeout(() => {
+      if (!this.watchThread && this.apartPlaces.length) this.watchApart();
       void (this.host.step ?? unstepped)("standby-rescan", () => this.rescan()).finally(() => {
         if (this.rescanTimer === timer) this.lookLater();
       });
@@ -674,7 +685,10 @@ export class StandbyStream {
   private deactivate(): void {
     if (!this.active) return;
     this.active = false;
-    for (const watcher of this.watchers.splice(0)) watcher.close();
+    for (const close of this.unwatch.splice(0)) close();
+    this.watchThread?.close();
+    this.watchThread = null;
+    this.apartPlaces = [];
     for (const path of [...this.logWatchers.keys()]) this.unwatchLog(path);
     if (this.rescanTimer) clearTimeout(this.rescanTimer);
     this.rescanTimer = null;
@@ -784,11 +798,7 @@ export class StandbyStream {
       const bare = sidecar ? path.slice(0, -sidecar.length) : path;
       if (!RECORD_ROOTS.some((root) => bare === root || bare.startsWith(`${root}/`))) return null;
       const parts = path.split("/");
-      if (
-        parts[0] === "crewmates" &&
-        parts.length >= 3 &&
-        (parts[2] === "temp" || parts[2] === "move")
-      )
+      if (parts[0] === "crewmates" && parts.length >= 3 && SKIPPED_IN_TASK.has(parts[2] ?? ""))
         return null;
       return path;
     }
@@ -807,30 +817,16 @@ export class StandbyStream {
   }
 
   private watch(): void {
-    const at = (dir: string, recursive: boolean) => {
-      if (!existsSync(dir)) return;
-      try {
-        const watcher = watch(dir, { recursive, persistent: false }, (_event, name) => {
-          if (name === null) {
-            void this.rescan();
-            return;
-          }
-          this.touched(join(dir, name.toString()));
-        });
-        watcher.on("error", () => void this.rescan());
-        this.watchers.push(watcher);
-      } catch (error) {
-        this.host.log(
-          `could not watch ${dir}; the record is looked over instead: ${String(error)}`,
-        );
-      }
+    const places: WatchPlace[] = [];
+    const at = (dir: string, recursive: boolean, inTasks = false) => {
+      if (existsSync(dir)) places.push({ dir, recursive, inTasks });
     };
     at(this.host.userData, false);
     at(join(this.host.userData, "devices"), false);
     for (const root of RECORD_ROOTS) {
       const dir = join(this.host.userData, ...root.split("/"));
       try {
-        if (lstatSync(dir).isDirectory()) at(dir, true);
+        if (lstatSync(dir).isDirectory()) at(dir, true, root === "crewmates");
       } catch {
         // Not there yet: the look over finds it once it is.
       }
@@ -845,7 +841,43 @@ export class StandbyStream {
           ),
           true,
         );
+    const apart = this.host.watchApart ?? hostPlatform() === "linux";
+    const here = apart ? places.filter((place) => !place.recursive) : places;
+    this.unwatch.push(watchHere(here, [...SKIPPED_IN_TASK], this.watchHeard()));
+    if (apart) {
+      this.apartPlaces = places.filter((place) => place.recursive);
+      this.watchApart();
+    }
     this.watchLogs();
+  }
+
+  private watchHeard(): WatchHeard {
+    return {
+      touched: (paths) => {
+        for (const abs of paths) this.touched(abs);
+      },
+      lost: () => void this.rescan(),
+      failed: (dir, why) =>
+        this.host.log(`could not watch ${dir}; the record is looked over instead: ${why}`),
+    };
+  }
+
+  /** Opens the record's recursive watches on their own thread; one that ends is opened again at the next look, which finds what it missed. */
+  private watchApart(): void {
+    if (!this.active || this.disposed || this.apartPlaces.length === 0) return;
+    const thread = new WatchThread(
+      this.apartPlaces,
+      [...SKIPPED_IN_TASK],
+      this.watchHeard(),
+      (why) => {
+        if (this.watchThread !== thread) return;
+        this.watchThread = null;
+        // i18n-exempt: a developer log line.
+        this.host.log(`${why}; the record is looked over until it is watched again`);
+        void this.rescan();
+      },
+    );
+    this.watchThread = thread;
   }
 
   /** Watches each database's log that has none yet; one replaced or gone is watched again at the next flush. */
