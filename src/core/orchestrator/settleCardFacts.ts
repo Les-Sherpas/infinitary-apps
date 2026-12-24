@@ -208,6 +208,18 @@ function reviewQuestionsLine(titles: readonly string[]): string {
 const FOLLOWUPS = /<div class="inf-followups" data-followups>[\s\S]*?<\/span><\/div><\/div>/;
 
 /**
+ * A card's body as its author wrote it: without the fact strip, the
+ * follow-up rows, the held line and the review-questions line, which the
+ * host draws on the card and keeps current itself.
+ */
+export function authorWrittenBody(body: string): string {
+  return (splitSettleFacts(body)?.body ?? body)
+    .replace(FOLLOWUPS, "")
+    .replace(HELD_LINE, "")
+    .replace(REVIEW_QUESTIONS_LINE, "");
+}
+
+/**
  * A card with the facts the record holds now: its strip replaced in place,
  * its merge relabeled, and Merge anyway standing beside the merge or gone.
  * The same card back when nothing moved, and any card that takes no task

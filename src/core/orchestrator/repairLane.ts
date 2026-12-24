@@ -103,7 +103,8 @@ export function laneOnSend(lane: ConversationLane, sender: Sender): Conversation
 /**
  * The rows that answer what a conversation started itself - a background job
  * or heavy run it ran, a workflow run it started, reran or watched, a check-back or timed
- * wait it set, a write, secret use, program or browser handoff it asked for.
+ * wait it set, a write, secret use, program or browser handoff it asked for,
+ * or a change to a task a card it put up names.
  * With none open they reopen the conversation the record names, as a row
  * with one open goes to the open one, never a fresh repair, which would read
  * a result without the work that asked for it.
@@ -127,6 +128,7 @@ export const OWN_WORK_ROWS: ReadonlySet<WakeFacts["kind"]> = new Set<WakeFacts["
   "program-ended",
   "browser-returned",
   "browser-slot-free",
+  "named-task-changed",
 ]);
 
 /** What opens when the task has no conversation open and a delivery needs one. */

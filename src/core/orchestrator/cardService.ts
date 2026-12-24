@@ -349,6 +349,19 @@ export class CardService {
     return this.cards.values();
   }
 
+  /**
+   * When the card's author last wrote a version that changed what it shows:
+   * its newest emitted offer in this lifecycle (docs/card-evidence.md). A
+   * reply alone writes no offer, and a host-put version is not the author's.
+   * A card from before the capture reads its first version's time.
+   */
+  authorRevisedAt(card: Card): number {
+    const at = card.lifecycleId
+      ? this.host.cardStore.lastEmittedOfferAt(card.id, card.lifecycleId)
+      : undefined;
+    return Math.max(card.createdAt, at ?? card.createdAt);
+  }
+
   /** A card's row, open or resolved. */
   stored(id: string): Card | undefined {
     return this.host.cardStore.get(id);

@@ -1658,6 +1658,27 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
         'Nothing new has arrived; this message only keeps your conversation ready. You still wait for the first mate\'s hold: "after the batch", and the app wakes you in about 70 minutes, when the hold ends. End this turn now with no tool call.',
     },
   ],
+  "named-task-changed": [
+    {
+      name: "a task the card names started a day after its last revision (INF-16227, the PR #2043 card)",
+      wake: {
+        facts: {
+          kind: "named-task-changed",
+          card: {
+            id: "card-guidance-pr-2043-design-guidance",
+            title: "Send the design guidance to PR #2043's contributor?",
+            revisedAt: Date.UTC(2026, 11, 20, 1, 0),
+          },
+          task: { key: "INF-14553", title: "Build the design guidance the contributor asked for" },
+          change: "started",
+          at: Date.UTC(2026, 11, 21, 4, 0),
+        },
+      },
+      words:
+        '[fm-op] Your open card "Send the design guidance to PR #2043\'s contributor?" (card-guidance-pr-2043-design-guidance) names INF-14553 "Build the design guidance the contributor asked for". At Sun, Dec 20, 8:00 PM PST, INF-14553 started. You last revised the card before that, at Sat, Dec 19, 5:00 PM PST. Re-read the card and revise it under the same id if what it says about INF-14553 no longer holds; if it still holds, leave the card as it is.',
+    },
+  ],
 };
 
-pinWakeWords("every wake a crewmate hears, byte for byte", CASES);
+// The named-task wake names times; they read in one fixed zone so the words are the same on every computer.
+pinWakeWords("every wake a crewmate hears, byte for byte", CASES, "America/Los_Angeles");
