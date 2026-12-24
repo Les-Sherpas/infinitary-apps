@@ -4,6 +4,8 @@ import * as m from "./i18n/messages.generated";
 import { GROK_PROVIDER_ID } from "./providers";
 import { VOICE_MOVES } from "./voiceMoves";
 
+export const voiceViewSchema = z.enum(["list", "stack", "conversation"]);
+
 /**
  * Live voice models (docs/live-voice.md): the models a call with the first
  * mate talks through, listed from the person's sign-ins and keys, picked
@@ -407,6 +409,7 @@ export const callLiveSchema = z.discriminatedUnion("kind", [
     callId: z.string(),
     moveId: z.string().min(1).max(128),
     move: z.enum(VOICE_MOVES),
+    value: voiceViewSchema.optional(),
     card: z.string().max(200).optional(),
   }),
   /**
@@ -452,6 +455,8 @@ export const callMovedSchema = z.discriminatedUnion("ran", [
     ran: z.literal(true),
     cardId: z.string().min(1).max(128).nullable(),
     from: z.enum(VOICE_MOVE_PLACES).optional(),
+    view: voiceViewSchema.optional(),
+    column: voiceViewSchema.optional(),
   }),
   z.strictObject({ ran: z.literal(false), refusal: z.string().min(1).max(300) }),
 ]);

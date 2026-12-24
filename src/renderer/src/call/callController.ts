@@ -158,7 +158,7 @@ function move(call: Attempt, live: Extract<CallLive, { kind: "move" }>): void {
 
 async function ranMove(call: Attempt, live: Extract<CallLive, { kind: "move" }>): Promise<void> {
   const api = window.infinitary.voice;
-  const run = await runVoiceMove(live.move, live.card);
+  const run = await runVoiceMove(live.move, live.card, live.value);
   if (call.over) return;
   if (!run.ran) {
     void api
@@ -172,7 +172,10 @@ async function ranMove(call: Attempt, live: Extract<CallLive, { kind: "move" }>)
     if (answered || call.over) return;
     answered = true;
     const cardId = cardInFront() ?? null;
-    void api.callMoved(live.callId, live.moveId, { ran: true, cardId, ...from }).catch(() => {});
+    const view = run.view ? { view: run.view, ...(run.column ? { column: run.column } : {}) } : {};
+    void api
+      .callMoved(live.callId, live.moveId, { ran: true, cardId, ...from, ...view })
+      .catch(() => {});
   };
   const { target, leaves, brings } = run;
   if (target !== undefined || leaves !== undefined || brings !== undefined) {

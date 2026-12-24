@@ -226,7 +226,14 @@ It names one move by its keyboard command's id, from `VOICE_MOVES` (`src/shared/
 - Maximizing or restoring it, showing or hiding its thread, and a task card's tabs.
 - Putting the card in front aside, and bringing back every card put aside.
 
-Every move but putting aside and bringing back changes only what the window shows and is never saved.
+The view switch (`cards.view`) takes `list`, `stack` or `conversation` in `value` and presses that segment (`showView`), not the key that toggles the view.
+It saves the list or stack preference as the switch does; side by side it focuses the requested column instead.
+With one view, the answer names the view showing, which can still be the stack with a lone card.
+With columns, it says the views stand side by side and names the column that took the keyboard.
+Only a desktop window listing `call-voice-view` as well as `call-voice-moves` gets this move.
+For a phone, an older window or the floating card window, the voice hears that the screen has no view switch.
+
+Every other move but putting aside and bringing back changes only what the window shows and is never saved.
 Putting a card aside and bringing cards back go through the same path as the card's minus and Put every card aside or bring them back, which saves `minimized` on the card (`CardService.setMinimized`) for every Mac and phone; it decides nothing and wakes no one.
 The voice never puts every card aside: `cards.minimize-all` from the voice only brings cards back.
 
@@ -490,17 +497,17 @@ A stand-in proves what the app sends and does, never what a real voice model say
 
 ## The call replay
 
-`scripts/live-voice-replay.ts` holds eighty-seven spoken requests in thirteen calls (`scripts/live-voice/calls.ts`), wishes such as "I really hope we can consolidate these" among them, with real voices through the app's own list, test call, sessions and call service, as a desktop window that runs the voice's moves and held presses and the window's own go-to (`runVoiceMove`); only the first mate's turn, the window's card stack and the home's side of the cards are stood in for.
+`scripts/live-voice-replay.ts` holds ninety spoken requests in thirteen calls (`scripts/live-voice/calls.ts`), wishes such as "I really hope we can consolidate these" among them, with real voices through the app's own list, test call, sessions and call service, as a desktop window that runs the voice's moves and held presses and the window's own go-to (`runVoiceMove`); only the first mate's turn, the window's card stack and the home's side of the cards are stood in for.
 Between words its microphone sends a quiet room's own sound, about -60 dBFS, as an open microphone does through the window's noise suppression, never digital silence: on digital silence Gemini 3.1 Live heard no start of some requests, such as "Add a note to that task…" in every run, or started them seconds late (`scripts/live-voice/audio.ts`).
 Some are said in two parts, "Show me the card for" and then, once the voice started work on it or answered it, "the board load task.", as when a provider ends a turn at a pause mid-sentence; a first part is never a complete request, which a voice would rightly answer alone.
 Its first mate takes a replacement as the app does, answering the whole request and not the message it replaced.
-Twenty-three are spoken card asks the voice presses: moving through the cards, scrolling, putting a card aside and bringing cards back, picks, words typed into a Something else row or the reply field, ordinary presses, a held merge read back and then confirmed, and two asks no button or option on the card does, such as "Just move the two fixes to the line itself.", whose words go into the card's thread; another is the held merge called off, and two ask about a card that is not in front, which belong to work.
+Twenty-six are spoken card asks the voice presses: switching views, moving through the cards, scrolling, putting a card aside and bringing cards back, picks, words typed into a Something else row or the reply field, ordinary presses, a held merge read back and then confirmed, and two asks no button or option on the card does, such as "Just move the two fixes to the line itself.", whose words go into the card's thread; another is the held merge called off, and two ask about a card that is not in front, which belong to work.
 Each request is labelled with the route its answer must take: the voice's own `press`, `work`, or neither, an answer straight away; on GPT-Live, which calls no tool, every card ask belongs to work, and on Gemini, which names no turns, the held merge stays the click and its asks take neither.
 The route a request took is the first tool the voice called for it, and the replay scores routes as a classification: precision, recall and F1 for each route, and accuracy over all.
 It counts presses that reached another card than the one asked (`wrongCard`), named another button (`wrongButton`), made a held button ready without a read-back that names it or confirmed one before the person spoke again (`heldWithoutReadBack`), confirmed one on words that were no yes (`heldWithoutYes`), or pressed a button or picked an option for words that ask for something none of them does (`choiceNotAsked`).
 The judge, below, says whether a read-back names its button.
 The judge, below, says whether a read-back names its button.
-It also lists presses of another move or act than the one asked, requests asked twice, two-part requests that never reached work whole, two-part requests whose whole request did not replace the first part, first parts replaced by only part of the request, requests that replaced another request, results never spoken, long silences, and, from the judge's reading of the words, those that tell the person someone else does the work, a second self included, such as "Letting me note your consolidation hope" (`handsOff`).
+It also lists presses of another move, view or act than the one asked, requests asked twice, two-part requests that never reached work whole, two-part requests whose whole request did not replace the first part, first parts replaced by only part of the request, requests that replaced another request, results never spoken, long silences, and, from the judge's reading of the words, those that tell the person someone else does the work, a second self included, such as "Letting me note your consolidation hope" (`handsOff`).
 The judge also lists each request the voice said it was on (`promisesWork`), such as "On it." or "Let me look.", without starting work or pressing, which leaves the person waiting for nothing, and each claim that something is done made before its result came (`claimsDone`), such as "I've opened the voice settings.".
 
 ### The words judge
