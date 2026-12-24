@@ -8191,7 +8191,7 @@
     <string name="settingsLiveVoiceThrough">%1$s via %2$s</string>
     <string name="settingsLiveVoiceTurnOn">Ativar</string>
     <string name="settingsLiveVoiceTurnOnTitle">Falar pelo %1$s</string>
-    <string name="settingsLiveVoiceUnavailable">%1$s · o login ou a chave dele não existe mais</string>
+    <string name="settingsLiveVoiceUnavailable">%1$s · indisponível. Escolha outra voz.</string>
     <string name="settingsLiveVoiceUnlockBedrock">Conectar Amazon Bedrock</string>
     <string name="settingsLiveVoiceUnlockGrok">Fazer login no Grok</string>
     <string name="settingsLiveVoiceUnlockOpenai">Adicionar uma chave da OpenAI</string>

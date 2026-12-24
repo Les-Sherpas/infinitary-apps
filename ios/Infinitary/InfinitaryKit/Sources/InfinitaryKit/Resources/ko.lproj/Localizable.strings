@@ -6908,7 +6908,7 @@
 "settingsLiveVoiceThrough" = "%2$@ 경유 %1$@";
 "settingsLiveVoiceTurnOn" = "켜기";
 "settingsLiveVoiceTurnOnTitle" = "%1$@(으)로 대화하기";
-"settingsLiveVoiceUnavailable" = "%1$@ · 로그인 또는 키가 없어졌어요";
+"settingsLiveVoiceUnavailable" = "%1$@ · 사용할 수 없어요. 다른 목소리를 고르세요.";
 "settingsLiveVoiceUnlockBedrock" = "Amazon Bedrock 연결";
 "settingsLiveVoiceUnlockGrok" = "Grok에 로그인";
 "settingsLiveVoiceUnlockOpenai" = "OpenAI 키 추가";

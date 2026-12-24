@@ -8447,7 +8447,7 @@
     <string name="settingsLiveVoiceThrough">%1$s przez dostawcę %2$s</string>
     <string name="settingsLiveVoiceTurnOn">Włącz</string>
     <string name="settingsLiveVoiceTurnOnTitle">Mów przez model %1$s</string>
-    <string name="settingsLiveVoiceUnavailable">%1$s · logowanie lub klucz nie są już dostępne</string>
+    <string name="settingsLiveVoiceUnavailable">%1$s · niedostępny. Wybierz inny głos.</string>
     <string name="settingsLiveVoiceUnlockBedrock">Połącz Amazon Bedrock</string>
     <string name="settingsLiveVoiceUnlockGrok">Zaloguj się do Grok</string>
     <string name="settingsLiveVoiceUnlockOpenai">Dodaj klucz OpenAI</string>

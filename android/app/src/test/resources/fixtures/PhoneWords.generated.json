@@ -6311,7 +6311,7 @@
   {"said":{"m":"settingsLiveVoiceThrough","a":{"model":"‹model›","provider":"‹provider›"}},"words":"‹model› through ‹provider›"},
   {"said":{"m":"settingsLiveVoiceTurnOn"},"words":"Turn on"},
   {"said":{"m":"settingsLiveVoiceTurnOnTitle","a":{"model":"‹model›"}},"words":"Talk through ‹model›"},
-  {"said":{"m":"settingsLiveVoiceUnavailable","a":{"model":"‹model›"}},"words":"‹model› · its sign-in or key is gone"},
+  {"said":{"m":"settingsLiveVoiceUnavailable","a":{"model":"‹model›"}},"words":"‹model› · unavailable. Pick another voice."},
   {"said":{"m":"settingsLiveVoiceUnlockBedrock"},"words":"Connect Amazon Bedrock"},
   {"said":{"m":"settingsLiveVoiceUnlockGrok"},"words":"Sign in to Grok"},
   {"said":{"m":"settingsLiveVoiceUnlockOpenai"},"words":"Add an OpenAI key"},
