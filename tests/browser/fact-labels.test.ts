@@ -21,7 +21,9 @@ import { openSize, openWindow } from "./window";
  * writers, whose records and summary draw nearly every labelled row between them.
  * Completion: the record's goal and the summary's plan are drawn, both of
  * which only the task record's own read fills.
- * Platform prerequisites: none; the page is the app's default window.
+ * Platform prerequisites: a Chinese, Japanese and Korean font for those
+ * languages' real widths. GitHub's Linux machine has none and draws each
+ * character as a box narrower than any of them, so a Mac run proves those.
  * Shared resources: none beyond the page this file draws its one window in.
  */
 
