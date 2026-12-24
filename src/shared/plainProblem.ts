@@ -223,6 +223,7 @@ const REVIEW_COPY_RULES: readonly Rule[] = [
  * (#1408). The settle service builds each refusal from these, so the rule
  * and the refusal cannot drift apart.
  */
+// i18n-exempt: the refusal is served to the first mate and stays English; Activity reads the rules' catalog lines
 export const MERGE_HOLD_REFUSAL = {
   captainWait: (reason: string) => `the crewmate is waiting on the captain: ${reason}`,
   openQuestion: (title: string) => `the open question "${title}" needs an answer`,
