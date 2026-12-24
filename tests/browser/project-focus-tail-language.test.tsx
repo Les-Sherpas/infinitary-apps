@@ -44,6 +44,8 @@ test("the focused pill's waiting elsewhere tail reads in the window's language",
     "inf:shell:preferences": { ...prefs, appearance: { ...prefs.appearance, language: LANGUAGE } },
   };
   const bridge = fakeBridge(home);
+  // The core keeps the layout the window sends; on Linux the rails write theirs during this story.
+  bridge.answer("inf:settings:layout:set", (layout) => layout);
   await openSize();
   await openWindow(bridge);
   await expect.poll(() => messageBox()?.disabled).toBe(false);
