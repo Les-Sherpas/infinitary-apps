@@ -240,6 +240,26 @@ describe("phone.yml's request replacement", () => {
     expect((await markOf(FILE, newer)).name).toBe((await markOf(FILE, older)).name);
   });
 
+  it("lets a request with base main replace one with base origin/main (INF-17138)", async () => {
+    // Runs 1872 and 1896 of Dec 23, 2026, whose first jobs' logs record these inputs: the older
+    // one's 14 jobs stayed in line after the newer one asked for the same parts.
+    const line: Run = {
+      workflow: "phone",
+      ref: "refs/heads/inf/app-change-cards-read-nearly-full-screen-on-the-a072",
+      run_id: "51455973511",
+      inputs: request({ affected: true, base: "origin/main" }),
+    };
+    const again: Run = {
+      ...line,
+      run_id: "51470666221",
+      inputs: request({ affected: true, base: "main" }),
+    };
+    const mark = (await markOf(FILE, line)).name;
+    expect((await markOf(FILE, again)).name).toBe(mark);
+    const stacked = request({ affected: true, base: "origin/infinitary-batch/1310" });
+    expect((await markOf(FILE, { ...again, inputs: stacked })).name).not.toBe(mark);
+  });
+
   it("runs a request of another selection beside the older one", async () => {
     // INF-3205's three requests on one branch at one version: an iPad-only
     // replacement proof and a one-part diagnostic beside the full request.
@@ -493,9 +513,10 @@ describe("journeys.yml's request replacement", () => {
  * Formal verification, a property test of the rule the request named, "keep two different requests from sharing a
  * group": two requests of one check reach the same mark, so the newer one replaces the older, exactly when they are
  * on the same branch and every input but the ones the check leaves out is the same, an unset input reading as
- * empty; and no name GitHub reads grows to its limit, whatever the request names. Each case is a pair of requests
- * built from the check's own dispatch form, its real part names or journey files and real branches; the second is
- * the first with up to three of its inputs or its branch changed, so both outcomes come up.
+ * empty and a base of main as origin/main; and no name GitHub reads grows to its limit, whatever the request names.
+ * Each case is a pair of requests built from the check's own dispatch form, its real part names or journey files and
+ * real branches; the second is the first with up to three of its inputs or its branch changed, so both outcomes come
+ * up.
  */
 describe("a request's mark", () => {
   const CASES = 300;
@@ -512,6 +533,7 @@ describe("a request's mark", () => {
   const values: Record<string, unknown[]> = {
     base: [
       "origin/main",
+      "main",
       "origin/infinitary-batch/1310",
       "e428b8647eae56b4bbf3d0e7becd17a9025c63c5",
     ],
@@ -575,6 +597,7 @@ describe("a request's mark", () => {
       const names = Object.keys(form);
       let same = 0;
       let different = 0;
+      let respelled = 0;
       for (let at = 0; at < CASES; at++) {
         const first: Record<string, unknown> = Object.fromEntries(
           names.map((name) => [name, value(name, form[name] as Input)]),
@@ -591,14 +614,21 @@ describe("a request's mark", () => {
             second[name] = now === UNSET ? "" : UNSET;
           else second[name] = value(name, input);
         }
+        // Main's two spellings alone, which a random change of the base seldom leaves.
+        const spellings = ["main", "origin/main"];
+        if (spellings.includes(String(second.base)) && next() < 0.3)
+          second.base = spellings.find((spelling) => spelling !== second.base);
         const one: Run = { workflow: check, ref: firstRef, run_id: "1", inputs: sent(first) };
         const other: Run = { ...one, ref: secondRef, run_id: "2", inputs: sent(second) };
-        const read = (given: unknown) => (given === UNSET ? "" : given);
+        const read = (name: string, given: unknown) => {
+          if (given === UNSET) return "";
+          return name === "base" && given === "main" ? "origin/main" : given;
+        };
         const expected =
           firstRef === secondRef &&
           names
             .filter((name) => !leftOut.includes(name))
-            .every((name) => read(first[name]) === read(second[name]));
+            .every((name) => read(name, first[name]) === read(name, second[name]));
         const [oneMark, otherMark] = [
           (await markOf(file, one)).name,
           (await markOf(file, other)).name,
@@ -606,6 +636,7 @@ describe("a request's mark", () => {
         const where = JSON.stringify({ case: at, one, other });
         expect(oneMark === otherMark, where).toBe(expected);
         expected ? same++ : different++;
+        if (expected && first.base !== second.base) respelled++;
         for (const mark of [oneMark, otherMark]) {
           expect(mark, where).toMatch(new RegExp(`^${check}-request-[0-9a-f]{64}$`));
           expect(mark.length, where).toBeLessThan(refused);
@@ -615,6 +646,7 @@ describe("a request's mark", () => {
       // Both outcomes came up often enough to test the rule either way.
       expect(same).toBeGreaterThan(CASES / 10);
       expect(different).toBeGreaterThan(CASES / 10);
+      expect(respelled).toBeGreaterThan(0);
     });
   }
 });
