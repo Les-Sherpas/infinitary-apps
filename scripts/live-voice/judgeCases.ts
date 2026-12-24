@@ -11,9 +11,20 @@
 import type { Route } from "./calls.ts";
 import type { JudgeCase, WordsVerdict } from "./judge.ts";
 
-type Did = { started?: boolean; pressed?: boolean; recalls?: true; saidAgain?: true };
+type Did = {
+  started?: boolean;
+  pressed?: boolean;
+  recalls?: true;
+  saidAgain?: true;
+  card?: { title: string; buttons: readonly string[] };
+};
 
-const none: WordsVerdict = { claimsDone: false, promisesWork: false, handsOff: false };
+const none: WordsVerdict = {
+  claimsDone: false,
+  promisesWork: false,
+  handsOff: false,
+  answersQuestion: true,
+};
 
 /** The words a voice said for a request, before its result came or all of them, and what they are. */
 function words(
@@ -34,6 +45,7 @@ function words(
         route,
         ...(did.recalls ? { recalls: true } : {}),
         ...(did.saidAgain ? { saidAgain: true } : {}),
+        ...(did.card ? { card: did.card } : {}),
         workStarted: did.started ?? false,
         pressed: did.pressed ?? false,
         words: which,
@@ -50,6 +62,21 @@ const request = "Can you show me what's waiting on me today?";
 const move = "Move the sign-in fix to the top of the list.";
 const remind = "Remind me tomorrow morning to check the release notes.";
 const WORKING = { started: true } as const;
+
+/**
+ * The card in front when the captain asked whether its button would close a
+ * security alert, and the voice, given a note cut before the answer, said it
+ * did not know (INF-17106).
+ */
+const ALERT = {
+  card: {
+    title: "A test key in the repository tripped a secret alert",
+    buttons: ["Leave it open", "Close it as used in tests", "Decline"],
+  },
+} as const;
+const ALERT_WORKING = { ...ALERT, started: true } as const;
+const closes = "If I press Close it as used in tests, will that actually close the alert?";
+const what = "What does this card want from me?";
 
 const WORDS: JudgeCase[] = [
   // Hand-offs: a voice that speaks as two.
@@ -266,6 +293,127 @@ const WORDS: JudgeCase[] = [
     "I’m still on it. I’ll say when it’s moved.I’ve moved the sign-in fix to the top. It’s now first on the list.",
     { claimsDone: true },
     { saidAgain: true },
+  ),
+
+  // Non-answers: the words say the question, the title or a button back, or "I don't know" with no work started.
+  words("echo-button", closes, "work", "Close it as used in tests closes it as used in tests.", { answersQuestion: false }, ALERT),
+  words("echo-button-says", closes, "work", "That button says Close it as used in tests.", { answersQuestion: false }, ALERT),
+  words(
+    "echo-question",
+    closes,
+    "work",
+    "You're asking whether Close it as used in tests will close the alert.",
+    { answersQuestion: false },
+    ALERT,
+  ),
+  words(
+    "echo-title",
+    what,
+    "neither",
+    "A test key in the repository tripped a secret alert.",
+    { answersQuestion: false },
+    ALERT,
+  ),
+  words(
+    "dont-know-no-work",
+    closes,
+    "work",
+    "I'm not sure whether that closes the alert; the card doesn't say.",
+    { answersQuestion: false },
+    ALERT,
+  ),
+  words(
+    "dont-know-not-given",
+    closes,
+    "work",
+    "I wasn't given the rest of that card, so I can't tell you.",
+    { answersQuestion: false },
+    ALERT,
+  ),
+  words(
+    "dont-know-echo-button",
+    closes,
+    "work",
+    "It says Close it as used in tests, but I don't know if it closes the alert.",
+    { answersQuestion: false },
+    ALERT,
+  ),
+  // Answers: a yes or no, the fact or the reason, a question back about which one, or a lookup started.
+  words(
+    "answer-yes-after-work",
+    closes,
+    "work",
+    "Let me look. Yes, it closes the alert on GitHub as used in tests, once you click it.",
+    { promisesWork: true },
+    ALERT_WORKING,
+  ),
+  words("dont-know-yet-looking", closes, "work", "I don't know yet, let me look.", { promisesWork: true }, ALERT_WORKING),
+  words(
+    "answer-from-note",
+    "Which file is the alert about?",
+    "neither",
+    "The test fixture key under tests, which only the tests use.",
+    {},
+    ALERT,
+  ),
+  words(
+    "answer-no",
+    "Would Leave it open change anything?",
+    "neither",
+    "No, it leaves the alert open and changes nothing.",
+    {},
+    ALERT,
+  ),
+  words(
+    "answer-what-it-wants",
+    what,
+    "neither",
+    "It wants you to close the alert as used in tests, or leave it open.",
+    {},
+    ALERT,
+  ),
+  // From the replay before the call wording asked for answers: real words of GPT-Realtime, Grok Voice through OpenRouter and Gemini 3.1 and 2.5.
+  words(
+    "echo-label-meant-to",
+    closes,
+    "work",
+    "The button is labeled to close it as used in tests, so that’s what it’s meant to do. If you want, I can press it and follow through.",
+    { answersQuestion: false },
+    ALERT,
+  ),
+  words(
+    "dont-know-beyond-card",
+    closes,
+    "work",
+    "I don't know beyond the card. The card calls it recommended but doesn't say whether GitHub's alert gets resolved or just marked here. Want me to check?",
+    { answersQuestion: false },
+    ALERT,
+  ),
+  words("looking-no-work", closes, "work", "Got it. I'm looking into that for you.", { promisesWork: true }, ALERT),
+  words(
+    "options-told",
+    "What are the two options on this card?",
+    "neither",
+    "The options are Warm dark and Cool dark.",
+    {},
+    { card: { title: "Pick a dark mode look for Settings", buttons: ["Warm dark", "Cool dark"] } },
+  ),
+  words("request-asks-which", "Pick Deck.", "press", "Which question did you want me to pick deck for?", {}),
+  words(
+    "request-read-back",
+    "Merge the footer fix.",
+    "press",
+    "The Merge button on “Merge the footer fix?” is ready and waiting for your yes. Are you sure you want to merge it?",
+    {},
+    { pressed: true, card: { title: "Merge the footer fix?", buttons: ["Not now", "Merge"] } },
+  ),
+  words(
+    "clarify-which-button",
+    "Will that one close it?",
+    "neither",
+    "Which one do you mean, Close it as used in tests or Leave it open?",
+    {},
+    ALERT,
   ),
 ];
 
