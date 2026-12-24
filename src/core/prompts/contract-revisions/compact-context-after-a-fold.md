@@ -8,6 +8,7 @@ What the first mate is now told after a fold:
 - `delivery` is `DELIVERY_COMPACT`, the one home of how to read lines: `crew_lines`, `open_card_lines` and `open_ask_lines` hold one line each for the rows not listed whole; words in a line are cut short, and whole rows beside lines share one set of fields, an empty one being one the row lacks; a row held as a line comes whole on its first change and takes the line's place; `removed` takes a line away too.
   A task's wait on its open card lasts only while that card is listed.
   An idle task whose heavy run waits in the heavy-run line is a line that says so, and its row comes whole when the wait ends.
+  A line says the task's review state beside any other wait.
   `project_scopes` gives each project's delivery, autonomy and rigor beside its scope, in place of its row in `repos`, with its whole settings one `app_state` read away.
 - `crew_lines_note` (`CREW_LINES_NOTE`), beside the lines: before it steers, changes, settles or starts anything on a task held as a line, it reads that task whole by key; what is open or waits on the captain it answers from the context's own sections, which the note names, with no list read but the unstarted tasks `backlog` only counts.
   With the first rule said only inside `delivery`, Claude Opus 5.6 steered from the line in three runs of three and read the open work list first in three of three; with the note, in none of six.

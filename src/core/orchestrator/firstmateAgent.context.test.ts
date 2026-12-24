@@ -24,6 +24,7 @@ import {
   toolsOf,
 } from "../../../tests/helpers/firstmateHarness";
 import { pngImage } from "../../../tests/helpers/images";
+import { internalUploadAsked } from "../../../tests/helpers/liveValidation";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import {
@@ -900,11 +901,11 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
 
   // INF-16820's approved plan: "one line per unclosed task (key, status, short title, what it
   // waits on); the full row for tasks that are running or flagged". On the live record 75 idle
-  // tasks whose heavy run waited in a full line went whole, and passed the size limit alone.
+  // tasks whose heavy run waited in a full line went whole, and took the context past its limit.
   it("says every idle task whose heavy run waits in a full line as a line, and keeps running and flagged ones whole", async () => {
     const idle = Array.from({ length: 75 }, (_, n) => `queued-${n}`);
-    const waiting = new Set([...idle, "no-job", "running-in-line", "carded", "stopped"]);
-    const jobs = new Set([...idle, "running-in-line", "carded", "job-alone", "stopped"]);
+    const waiting = new Set([...idle, "no-job", "owed", "running-in-line", "carded", "stopped"]);
+    const jobs = new Set([...idle, "owed", "running-in-line", "carded", "job-alone", "stopped"]);
     const joined = Date.now();
     const fixture = setup({
       seedTasks: [
@@ -914,6 +915,14 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
           status: "idle" as const,
         })),
         { id: "running-in-line", title: "Run the suite", status: "running" },
+        // Each reported a version ready, which only the first mate can start the review of.
+        { id: "owed", title: "Ship the upload", status: "idle" },
+        {
+          id: "owed-blocked",
+          title: "Ship the listing",
+          status: "idle",
+          blockedBy: ["quiet"],
+        },
       ],
       seedCards: [
         {
@@ -947,6 +956,14 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
           : undefined,
     });
     const { tasks, session } = fixture;
+    const head = "9c2e4b1a7d3f5e6c8b0a1d2e3f4a5b6c7d8e9f01";
+    for (const id of ["owed", "owed-blocked"]) {
+      tasks.updateFields(id, { policies: { rigor: "reviewed" } }, "captain");
+      seedDelivery(tasks, id, {
+        validationHead: head,
+        liveValidation: internalUploadAsked(head, joined),
+      });
+    }
     tasks.turns.recordReport("queued-0", {
       text: "The suite waits in line.",
       declared: { checkBack: { minutes: 30, waitingFor: "the suite to finish" } },
@@ -974,6 +991,8 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
     expect(waits).toEqual({
       ...Object.fromEntries([...idle, "no-job"].map((id) => [key(id), "the heavy-run line"])),
       [key("carded")]: "its open card; the heavy-run line",
+      [key("owed")]: "waiting for its Careful review; the heavy-run line",
+      [key("owed-blocked")]: `${key("quiet")}; waiting for its Careful review`,
       [key("quiet")]: "",
     });
 

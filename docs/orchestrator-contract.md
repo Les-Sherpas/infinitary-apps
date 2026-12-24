@@ -307,6 +307,7 @@ Each input the first mate is served opens with one context, and a context carrie
   `crew` keeps the whole row of each task that is running or flagged, those rows sharing one set of fields so the encoder names each field once (`oneTable`), and `crew_lines` holds the rest: key, short title and what the task waits on, or that it sits in the backlog.
   Flagged is a background job running, a stall, an unread steer, a computer out of reach or a restart not carried on from.
   An idle task whose heavy run waits in the heavy-run line is a line that says so: that run is its crewmate's background job from the moment its command starts, so a job beside a line wait is read as the waiting run, and the row comes whole when the wait ends.
+  A line says the task's review state beside whatever else it waits on, since no other wait holds back a review that only the first mate can start.
   A line stands until its row changes, so it carries no elapsed time, and a wait on the task's open card ends with that card, which no change to the task's row would say.
   `open_card_lines` and `open_ask_lines` hold one line per open card and open message, every message included.
   `project_scopes` is one table that gives each project's delivery, autonomy and rigor beside its scope, in place of its row in `repos`; its whole settings `app_state` reads with action `project-settings`, and a personal workspace's row stays whole.

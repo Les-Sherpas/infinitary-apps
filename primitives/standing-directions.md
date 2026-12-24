@@ -27,8 +27,8 @@ Directions are instructions to weigh with the work, not data to search: they nev
 - Owner: `StandingDirections` in [`../src/core/knowledge/directions.ts`](../src/core/knowledge/directions.ts), reached as `KnowledgeService.directions` and borrowing the store of `KnowledgeService` ([`../src/core/knowledge/knowledgeService.ts`](../src/core/knowledge/knowledgeService.ts)), the one writer over `userData/knowledge/` (see [knowledge-graph.md](knowledge-graph.md), "Owner and entry points", for the one-writer rule).
 - Write: `StandingDirections.change` (`add`, `revise`, `retire`, with an optional `expectedRevision` and a required reason).
 - Read for a turn: `StandingDirections.standing(actor)`, the full active set visible to that actor, never shortened to a search or formatting budget.
-- Render for a turn: `renderDirections` and `renderDirection` in [`../src/core/knowledge/directions.ts`](../src/core/knowledge/directions.ts).
-- Delivery: the first mate's context (`../src/core/orchestrator/firstmateContext.ts`) and a crewmate's turns (`../src/core/orchestrator/crewTurns.ts`) call `renderDirections` over `StandingDirections.standing`.
+- Render for a turn: `renderDirections`, `directionsTable` (the same rules, fields and words as one table) and `renderDirection` in [`../src/core/knowledge/directions.ts`](../src/core/knowledge/directions.ts).
+- Delivery: the first mate's context (`../src/core/orchestrator/firstmateContext.ts`) and a crewmate's turns (`../src/core/orchestrator/crewTurns.ts`) call `renderDirections` over `StandingDirections.standing`; from a fold until its next whole context, the first mate's calls `directionsTable` instead.
 - What a crewmate's conversation holds: `../src/core/orchestrator/crewDirections.ts`, which says whether a turn carries the set and keeps it held once the conversation reads it.
 - The agent's door: the app action catalog's `direction` line (`../src/shared/actions.ts`), whose change channel `inf:knowledge:direction:set` (`../src/shared/channels/knowledge.ts`) runs `StandingDirections.change` through the dispatcher.
 - Window reads: `knowledge.directions` and `knowledge.direction` (`../src/shared/reads.ts`, shapes in `../src/shared/knowledge.ts`), answered by `StandingDirections.page` and `StandingDirections.read`.
@@ -71,7 +71,7 @@ Directions are instructions to weigh with the work, not data to search: they nev
 ## Authority
 
 - Authority is not permission: captain-origin directions are instructions, other origins are labeled advice, and neither grants permission to act beyond the task.
-  A captain-origin direction that a step needs no consent is that consent while its current revision was heard from the captain (`renderDirections`, `src/core/knowledge/directions.ts`).
+  A captain-origin direction that a step needs no consent is that consent while its current revision was heard from the captain (`renderDirections` and `directionsTable`, `src/core/knowledge/directions.ts`).
 - Each revision records whether the captain's own words for it were heard, and from where: the first mate cites this turn, a card, or a task's Crewmate tab or standing reply with the line's `from`, and the host checks it; the captain's own change in the window is heard from the window (`../docs/knowledge.md`, "Heard from the captain").
   A change with no citation still saves, as an instruction that is no yes; a later revision is heard only from what its own change cited.
 - The first mate alone adds, revises and retires directions, on its own judgment of what the captain wants, whatever began the turn (INF-638; `../docs/knowledge.md`, "Directions are the first mate's to keep").

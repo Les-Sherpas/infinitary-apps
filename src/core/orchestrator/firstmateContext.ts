@@ -114,6 +114,8 @@ const CARD_EXCERPT_LIMIT = 80;
 /** A task line's title and what it waits on after a fold; the whole is one read by key away. */
 const LINE_TITLE = 40;
 const LINE_WAIT = 28;
+/** Long enough for "not ready for its Careful review", whose end tells it from any other wait. */
+const LINE_REVIEW = 32;
 
 /** Why the captain's sequences file was not served, in the feed's words. */
 const SEQUENCES_FALLBACK_WORDS: Record<SequencesFallback, string> = {
@@ -1381,7 +1383,7 @@ export class FirstmateContext {
       });
   }
 
-  /** A quiet task's line after a fold: its key and short title, and the one thing it waits on first. */
+  /** A quiet task's line after a fold: its key, short title and what it waits on. */
   private crewLine(
     record: TaskRecord,
     entry: CrewStatusEntry,
@@ -1404,12 +1406,8 @@ export class FirstmateContext {
             // A backlog gate's words lead with how long it stood, which a kept line outdates;
             // the wait in them is what its crew's stop named.
             (backlog ? this.options.tasks.starts.crewStopOf(record)?.until : entry.gate) ??
-            // While its run waits in line, a check-back or a review waits on that run.
-            (inLine
-              ? ""
-              : entry.times?.checkBackUntil !== undefined
-                ? (entry.times.checkBackFor ?? "")
-                : (entry.review ?? "")));
+            // While its run waits in line, a check-back waits on that run.
+            (inLine ? "" : (entry.times?.checkBackFor ?? "")));
     return {
       key: record.key || record.id,
       title: this.taskTitle({
@@ -1419,7 +1417,9 @@ export class FirstmateContext {
       // i18n-exempt: served to the first mate model, not shown to a person
       waits_on: [
         lineText(backlog ? ["backlog", waitsOn].filter(Boolean).join(": ") : waitsOn, LINE_WAIT),
-        // Beside any other wait: when the run starts, the row changes and goes whole.
+        // Beside any other wait, which never holds back a review only the first mate can start.
+        lineText(entry.review ?? "", LINE_REVIEW),
+        // When the run starts, the row changes and goes whole.
         inLine ? "the heavy-run line" : "",
       ]
         .filter(Boolean)
@@ -1637,7 +1637,7 @@ export class FirstmateContext {
  * in the backlog, with nothing running, stalled, held up by a restart or out
  * of reach. Any of those is what the first mate acts on next, so it goes whole.
  * A run waiting in the heavy-run line is nothing to act on, and its line says so:
- * on a full line, whole rows for those tasks alone passed the context's size limit.
+ * on a full line, whole rows for those tasks took the context past its size limit.
  */
 function nothingUnderWay(entry: CrewStatusEntry): boolean {
   const times = entry.times;
