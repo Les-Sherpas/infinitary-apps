@@ -220,7 +220,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | repository (one of a project's) | dépôt | "Ajouter un dépôt", "2 dépôts". Names one of a project's repositories, or the thing on GitHub. |
 | reset (Infinitary on this computer) | réinitialiser | Settings → General's row that deletes everything the app keeps on this computer; apart from "effacer", which clears tasks only. |
 | resets | se renouvelle | "se renouvelle ven."; the allowance comes back, nothing is erased. |
-| review | revue | "Revue réussie". |
+| review | revue | Feminine, so its verdict agrees: "Revue réussie", "bloquée". |
 | reviewer (the one Automatic review uses) | relecteur | As Settings' Crew actions description says it. |
 | revision (of a knowledge record) | révision | Kept apart from "revue", which is review. |
 | rigor levels: Quick, Default, Careful | Rapide, Par défaut, Minutieux | The rigor label reads "Soin : {care}". |
@@ -259,7 +259,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | tenant (a Microsoft Entra tenant) | locataire | Microsoft's own French word ("restrictions de locataire"); in the administrator guide's section on the crew's browser. |
 | test call (a live voice model's check) | appel de test | "un court appel de test". |
 | Text size; Text Size, Control Center (iOS's own names) | Taille du texte; Taille du texte, centre de contrôle | iOS's own French names for the control. |
-| the checks | les vérifications | "Les vérifications ont réussi", "ont échoué", "sont en cours". |
+| the checks | les vérifications | "Les vérifications ont réussi", "ont échoué", "sont en cours"; their state alone agrees in the feminine plural, a run started by hand under the same label too: "réussies", "échouées", "annulées", "ignorées". |
 | the project's host | l’hébergeur du projet | |
 | the record (a task's record) | la fiche (de la tâche) | "Fiche de la tâche" as a label; "dossier" would collide with a folder. |
 | Theme: Device / Dark / Light | Thème : Appareil / Sombre / Clair |  |

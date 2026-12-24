@@ -594,6 +594,7 @@
   "phoneReportWhy": "Proč",
   "phoneReviewBlocked": "blokováno",
   "phoneReviewFindings": "zjištění",
+  "phoneReviewPassed": "prošlo",
   "phoneReviewWithRisk": "{words} · riziko {risk}",
   "phoneRowMoveAlreadyHere": "Už je tady. Pořadí se řídí prioritou a stářím, takže toto přetažení nic nemění.",
   "phoneRowMoveAlreadyQueued": "Už je ve frontě a spustí se sám. Přetažením spuštění nevynutíte.",

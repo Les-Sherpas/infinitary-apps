@@ -3778,6 +3778,7 @@
 "phoneReportWhy" = "Причина";
 "phoneReviewBlocked" = "заблокировано";
 "phoneReviewFindings" = "замечания";
+"phoneReviewPassed" = "пройдено";
 "phoneReviewWithRisk" = "%2$@ · риск: %1$@";
 "phoneRowMoveAlreadyHere" = "Уже здесь. Порядок зависит от приоритета и возраста, поэтому это перемещение ничего не меняет.";
 "phoneRowMoveAlreadyQueued" = "Она уже в очереди и запустится сама. Перетаскиванием нельзя принудительно запустить задачу.";

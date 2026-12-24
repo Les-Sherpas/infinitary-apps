@@ -241,7 +241,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | reset (Infinitary on this computer) | zresetować | Settings → General's row that deletes everything the app keeps on this computer; apart from "usunąć trwale", which clears tasks only. |
 | retire / Retired (a knowledge entry) | wycofać / Wycofane | |
 | Retry / Try again | Ponów / Spróbuj ponownie | |
-| review | recenzja | Feminine, as GitHub's Polish pages name a review; kept apart from "kontrole". |
+| review | recenzja | Feminine, as GitHub's Polish pages name a review, so its verdict agrees: "zaliczona", "zablokowana"; kept apart from "kontrole". |
 | reviewer | recenzent | The person asked to review a pull request. |
 | revision (of a knowledge entry) | rewizja | "Rewizja 3"; kept apart from "wersja". |
 | rigor levels: Quick, Default, Careful | Szybko, Standardowo, Starannie | Adverbs, so no gender agreement; "{care} rigor" is "Staranność: {care}". |

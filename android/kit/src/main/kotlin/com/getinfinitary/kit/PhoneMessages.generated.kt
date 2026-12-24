@@ -3931,6 +3931,7 @@ object PhoneMessages {
     fun `phoneReportWhy`(): String = PhoneWords.format("phoneReportWhy", listOf())
     fun `phoneReviewBlocked`(): String = PhoneWords.format("phoneReviewBlocked", listOf())
     fun `phoneReviewFindings`(): String = PhoneWords.format("phoneReviewFindings", listOf())
+    fun `phoneReviewPassed`(): String = PhoneWords.format("phoneReviewPassed", listOf())
     fun `phoneReviewWithRisk`(`risk`: String, `words`: String): String = PhoneWords.format("phoneReviewWithRisk", listOf(`risk`, `words`))
     fun `phoneRowMoveAlreadyHere`(): String = PhoneWords.format("phoneRowMoveAlreadyHere", listOf())
     fun `phoneRowMoveAlreadyQueued`(): String = PhoneWords.format("phoneRowMoveAlreadyQueued", listOf())

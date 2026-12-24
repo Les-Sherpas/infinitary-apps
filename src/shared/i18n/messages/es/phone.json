@@ -576,6 +576,7 @@
   "phoneReportWhy": "Motivo",
   "phoneReviewBlocked": "bloqueada",
   "phoneReviewFindings": "hallazgos",
+  "phoneReviewPassed": "superada",
   "phoneReviewWithRisk": "{words} · riesgo {risk}",
   "phoneRowMoveAlreadyHere": "Ya está aquí. El orden sigue la prioridad y la antigüedad, así que soltarla no cambia nada.",
   "phoneRowMoveAlreadyQueued": "Ya está en cola para iniciarse sola. Arrastrarla no puede forzar el inicio.",

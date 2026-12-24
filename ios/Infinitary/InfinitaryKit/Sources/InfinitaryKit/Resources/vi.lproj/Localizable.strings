@@ -3778,6 +3778,7 @@
 "phoneReportWhy" = "Lý do";
 "phoneReviewBlocked" = "bị chặn";
 "phoneReviewFindings" = "phát hiện";
+"phoneReviewPassed" = "đã đạt";
 "phoneReviewWithRisk" = "%2$@ · rủi ro %1$@";
 "phoneRowMoveAlreadyHere" = "Đã ở ngay đây. Thứ tự sắp xếp theo độ ưu tiên và thời gian, nên việc kéo thả này không thay đổi gì.";
 "phoneRowMoveAlreadyQueued" = "Tác vụ đã đang xếp hàng để tự khởi chạy. Kéo thả không thể ép khởi chạy ngay.";

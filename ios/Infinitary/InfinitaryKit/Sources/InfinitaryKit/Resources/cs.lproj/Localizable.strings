@@ -3778,6 +3778,7 @@
 "phoneReportWhy" = "Proč";
 "phoneReviewBlocked" = "blokováno";
 "phoneReviewFindings" = "zjištění";
+"phoneReviewPassed" = "prošlo";
 "phoneReviewWithRisk" = "%2$@ · riziko %1$@";
 "phoneRowMoveAlreadyHere" = "Už je tady. Pořadí se řídí prioritou a stářím, takže toto přetažení nic nemění.";
 "phoneRowMoveAlreadyQueued" = "Už je ve frontě a spustí se sám. Přetažením spuštění nevynutíte.";
