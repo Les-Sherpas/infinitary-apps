@@ -559,7 +559,9 @@
     <string name="automationWhenOnce">مرة واحدة، %1$s</string>
     <string name="automationWhenWeekly">%1$s الساعة %2$s</string>
     <string name="batchesControlNotBatched">لا يرسل %1$s تغييراته في دفعات، لذا لم يُفعل شيء.</string>
+    <string name="batchesControlStartCut">استغرق مضيف المشروع وقتًا طويلًا في الرد، لذا لم تبدأ أي دفعة. تحتفظ التغييرات بمكانها في الانتظار.</string>
     <string name="batchesControlStartEmpty">لا يوجد لدى %1$s تغيير منتظر يمكن أن يدخل دفعة الآن، لذا لم تبدأ أي دفعة.</string>
+    <string name="batchesControlStartNone">لم يمكن إدخال أي من التغييرات المنتظرة في دفعة، لذا لم تبدأ أي دفعة. تذكر مهمة كل تغيير السبب.</string>
     <string name="batchesControlStartOpen">لدى %2$s بالفعل %1$s مفتوحة، لذا لم تبدأ دفعة جديدة. تبدأ التالية حين تنتهي.</string>
     <string name="batchesControlStartOpenPaused">لدى %2$s بالفعل %1$s مفتوحة، لذا لم تبدأ دفعة جديدة. الدفعات الجديدة موقوفة مؤقتًا، لذا تنتظر التالية حتى تبدأها أو تستأنفها.</string>
     <string name="batchesControlStopEnded">لم تعد تلك الدفعة مفتوحة عند ذلك الإصدار، لذا لم يُوقف شيء. تعرضها لوحة الدفعات كما هي الآن.</string>
@@ -773,7 +775,11 @@
     <string name="batchesPanelRerunPassed">نجحت إعادة التشغيل</string>
     <string name="batchesPanelResume">استئناف</string>
     <string name="batchesPanelReviewFix">راجع التصحيح</string>
+    <string name="batchesPanelStartFailed">لم ينجح «ابدأ الآن» عند %2$s. %1$s</string>
     <string name="batchesPanelStartNow">ابدأ الآن</string>
+    <string name="batchesPanelStarting">تبدأ الآن</string>
+    <string name="batchesPanelStartingHeading">دفعة جديدة تبدأ</string>
+    <string name="batchesPanelStartingLine">الدفعة التالية تبدأ، وقد طُلبت عند %1$s.</string>
     <string name="batchesPanelStateChecking">قيد الفحص منذ %1$s</string>
     <string name="batchesPanelStateCombining">يُعاد جمع التغييرات على أحدث نسخة من الفرع الرئيسي</string>
     <plurals name="batchesPanelStateMergeFailing">
@@ -2827,7 +2833,7 @@
     <string name="feedBatchChecksNotCancelled">%3$s: أُوقفت الدفعة %2$s، لكن الفحوصات التي ما زالت تعمل لم تُلغَ حيث يوجد المشروع، فستستمر حتى تنتهي: %1$s</string>
     <string name="feedBatchControlPause">أُوقفت الدفعات الجديدة من %1$s مؤقتًا</string>
     <string name="feedBatchControlResume">استُؤنفت الدفعات الجديدة من %1$s</string>
-    <string name="feedBatchControlStartNow">بدأت الدفعة التالية من %1$s الآن</string>
+    <string name="feedBatchControlStartNow">طُلب بدء الدفعة التالية من %1$s الآن</string>
     <string name="feedBatchControlStop">أُوقفت الدفعة #%1$s من %2$s؛ تنتظر تغييراتها في الطابور، متوقفة مؤقتًا</string>
     <string name="feedBatchControlStopOpen">أُوقفت الدفعة المفتوحة من %1$s؛ تنتظر تغييراتها في الطابور، متوقفة مؤقتًا</string>
     <string name="feedBatchCreditMissing">%2$s: دُمج «%3$s»، لكن إيداعه لم يعد ينسب الفضل إلى %1$s.</string>
@@ -2866,6 +2872,7 @@
     <string name="feedBatchQueuedHost">%2$s: أدخل مستضيف المشروع الدفعة %1$s في قائمة انتظار الدمج للفرع الرئيسي. تُدمج هناك بعد نجاح فحوصات القائمة.</string>
     <string name="feedBatchRetried">%2$s: أُعيد جمع الدفعة %1$s وتُشغَّل فحوصاتها مرة أخرى.</string>
     <string name="feedBatchSentBack">%1$s: أُرجع «%3$s» من دفعته: %2$s</string>
+    <string name="feedBatchStartFailed">%1$s: لم يبدأ «ابدأ الآن» أي دفعة. %2$s</string>
     <string name="feedBatchStoryTooLong">%2$s: الدفعة %1$s مفتوحة دون قصة %3$s، إذ إنها أطول مما يتسع له وصف واحد أو تعليق واحد حيث يُستضاف المشروع، لذا لا تستطيع الدفعة حملها.</string>
     <string name="feedBatchTrial">%2$s: تشغّل الدفعة %1$s فحوصاتها مع التصحيح المعلَن قبل الموافقة على التصحيح. حين يُوافق على التصحيح بهذا الإصدار وتنجح هذه الفحوصات، تُدمج الدفعة كما هي.</string>
     <string name="feedBatchTrialFailed">%3$s: تبقى الدفعة %2$s معلّقة لأن هذه الفحوصات فشلت مع التصحيح المعلَن: %1$s. يصلحه فرد طاقم التصحيح في إصدار جديد.</string>

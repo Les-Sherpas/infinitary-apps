@@ -25970,6 +25970,35 @@ ${events}` : prompt;
      */
     merged: literal(true).optional()
   });
+  const batchPushingSchema = object({
+    branch: string(),
+    origin: string().nullable(),
+    head: string(),
+    base: string(),
+    /** The version the branch had where the project lives, or null for a new branch. */
+    expected: string().nullable(),
+    /** When it was combined (epoch ms), which the project's batch gap counts from. */
+    at: number(),
+    /** The open batch combined again, rather than a new batch from the line. */
+    again: literal(true).optional(),
+    members: array(batchMemberSchema),
+    /** Each change the combine left out, with why, as `Combined.leftOut` (src/core/batches/combine.ts). */
+    leftOut: array(
+      object({
+        change: batchChangeSchema,
+        reason: string(),
+        ahead: string().optional(),
+        clash: literal(true).optional(),
+        stackFrom: string().optional(),
+        stackMain: object({ branch: string(), head: string() }).optional(),
+        stackLanded: literal(true).optional(),
+        alone: literal(true).optional(),
+        behind: literal(true).optional(),
+        stacked: literal(true).optional()
+      })
+    ),
+    waiting: array(batchChangeSchema).optional()
+  });
   const batchRecordShape = object({
     line: array(batchChangeSchema),
     open: openBatchSchema.optional(),
@@ -26034,7 +26063,8 @@ ${events}` : prompt;
      * practice version for a crewmate to rebuild on, until it deletes each
      * once no told rebuild names it.
      */
-    practiced: array(string()).optional()
+    practiced: array(string()).optional(),
+    pushing: batchPushingSchema.optional()
   });
   const batchRecordSchema = batchRecordShape;
   discriminatedUnion("action", [
@@ -26056,6 +26086,25 @@ ${events}` : prompt;
     object({ control: literal("resume") }),
     object({ control: literal("stop"), head: string().min(1) })
   ]);
+  const batchAskSchema = object({
+    control: _enum(["start-now", "pause", "resume"]),
+    /** When it was asked (epoch ms): a pause counts from it. */
+    at: number(),
+    /** The first mate asked, so it hears of a start that fails. */
+    wake: literal(true).optional()
+  });
+  const batchAsksSchema = object({
+    /** In the order they were asked. */
+    waiting: array(batchAskSchema),
+    /** The last Start now that started no batch, until a batch opens or a control is asked again. */
+    failed: object({
+      at: number(),
+      /** Why, in English, or as the host or git said it. */
+      reason: string(),
+      /** The app's own words for why, which a view says in the captain's language. */
+      said: saidSchema.optional()
+    }).optional()
+  });
   object({
     fix: boolean().optional(),
     sendBack: array(object({ task: string(), reason: string() })).optional(),
@@ -26109,6 +26158,10 @@ ${events}` : prompt;
          * as `head` and `stopped` below: a home from before batch controls sends none.
          */
         paused: number().nullable().optional(),
+        /** Since when a Start now waits for its batch to open; absent with none, and from an older home. */
+        starting: number().optional(),
+        /** The last Start now, when it started no batch, and why. */
+        startFailed: object({ at: number(), reason: string() }).optional(),
         /** Waiting-line practice ran against a verified snapshot of the currently held batch. */
         practiceOnHeld: boolean().optional(),
         /**
@@ -29701,6 +29754,11 @@ ${events}` : prompt;
      * while there is either (docs/forge.md, "Batches of your own").
      */
     batch: batchRecordSchema.optional(),
+    /**
+     * Batch controls saved until a turn at the project's batches carries them out, and the last
+     * start that failed (docs/forge.md, "Batch controls").
+     */
+    batchAsks: batchAsksSchema.optional(),
     /**
      * The record that the project runs no pull request checks, while it has
      * one; absent, its changes' checks hold their merge (docs/forge.md, "A

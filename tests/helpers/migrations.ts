@@ -222,8 +222,10 @@ export const REVERSE_MIGRATION_66 = `${REVERSE_USAGE_REQUEST_FACTS}
 `;
 /** Migration 65's live attachment, undone: the `cards` column. */
 export const REVERSE_MIGRATION_65 = "ALTER TABLE cards DROP COLUMN attachment_json;\n";
-/** The code-host account a project uses (docs/forge.md, "Several accounts on one host"), the newest project column, undone first. */
-export const REVERSE_PROJECT_FORGE_ACCOUNT = "ALTER TABLE repos DROP COLUMN forge_account;\n";
+/** A project's saved batch controls (docs/forge.md, "Batch controls"), the newest project column, undone first. */
+export const REVERSE_PROJECT_BATCH_ASKS = "ALTER TABLE repos DROP COLUMN batch_asks_json;\n";
+/** The code-host account a project uses (docs/forge.md, "Several accounts on one host"), undone after the later batch controls. */
+export const REVERSE_PROJECT_FORGE_ACCOUNT = `${REVERSE_PROJECT_BATCH_ASKS}ALTER TABLE repos DROP COLUMN forge_account;\n`;
 /** A project's working branch, undone after the later code-host account. */
 export const REVERSE_PROJECT_WORKING_BRANCH = `${REVERSE_PROJECT_FORGE_ACCOUNT}ALTER TABLE repos DROP COLUMN working_branch;\n`;
 /** Who answers a repository's decision cards (docs/fleet.md, "Decision cards"), undone after the later working branch. */

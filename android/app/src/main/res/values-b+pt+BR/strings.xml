@@ -517,7 +517,9 @@
     <string name="automationWhenOnce">Uma vez, %1$s</string>
     <string name="automationWhenWeekly">%1$s às %2$s</string>
     <string name="batchesControlNotBatched">%1$s não envia suas alterações em lotes, então nada foi feito.</string>
+    <string name="batchesControlStartCut">O serviço onde o projeto fica demorou demais para responder, então nenhum lote começou. As alterações mantêm o lugar na fila.</string>
     <string name="batchesControlStartEmpty">%1$s não tem nenhuma alteração esperando que possa entrar em um lote agora, então nenhum lote começou.</string>
+    <string name="batchesControlStartNone">Nenhuma das alterações esperando pôde entrar em um lote, então nenhum lote começou. A tarefa de cada alteração diz por quê.</string>
     <string name="batchesControlStartOpen">%2$s já tem %1$s aberto, então nenhum lote novo começou. O próximo começa quando ele terminar.</string>
     <string name="batchesControlStartOpenPaused">%2$s já tem %1$s aberto, então nenhum lote novo começou. Os lotes novos estão pausados, então o próximo espera até você começá-lo ou retomá-los.</string>
     <string name="batchesControlStopEnded">Esse lote não está mais aberto nessa versão, então nada foi parado. O painel Lotes mostra como ele está agora.</string>
@@ -695,7 +697,11 @@
     <string name="batchesPanelRerunPassed">passou ao rodar de novo</string>
     <string name="batchesPanelResume">Retomar</string>
     <string name="batchesPanelReviewFix">Revisar a correção</string>
+    <string name="batchesPanelStartFailed">“Começar agora” não funcionou às %2$s. %1$s</string>
     <string name="batchesPanelStartNow">Começar agora</string>
+    <string name="batchesPanelStarting">começando</string>
+    <string name="batchesPanelStartingHeading">Um novo lote está começando</string>
+    <string name="batchesPanelStartingLine">O próximo lote está começando, pedido às %1$s.</string>
     <string name="batchesPanelStateChecking">Verificando desde as %1$s</string>
     <string name="batchesPanelStateCombining">Combinando as alterações de novo sobre o branch principal mais recente</string>
     <plurals name="batchesPanelStateMergeFailing">
@@ -2560,7 +2566,7 @@
     <string name="feedBatchChecksNotCancelled">%3$s: %2$s foi parado, mas as verificações ainda em andamento não foram canceladas onde o projeto fica, então elas seguem até terminar: %1$s</string>
     <string name="feedBatchControlPause">novos lotes de %1$s pausados</string>
     <string name="feedBatchControlResume">novos lotes de %1$s retomados</string>
-    <string name="feedBatchControlStartNow">próximo lote de %1$s começado agora</string>
+    <string name="feedBatchControlStartNow">início imediato do próximo lote de %1$s pedido</string>
     <string name="feedBatchControlStop">lote #%1$s de %2$s parado; as alterações dele voltam a esperar, pausadas</string>
     <string name="feedBatchControlStopOpen">lote aberto de %1$s parado; as alterações dele voltam a esperar, pausadas</string>
     <string name="feedBatchCreditMissing">%2$s: “%3$s” foi mesclada, e o commit dela não credita mais %1$s.</string>
@@ -2593,6 +2599,7 @@
     <string name="feedBatchQueuedHost">%2$s: o host do projeto colocou %1$s na fila de mesclagem do branch principal. Ele é mesclado lá assim que as verificações da fila passarem.</string>
     <string name="feedBatchRetried">%2$s: %1$s foi combinado de novo e as verificações rodam outra vez.</string>
     <string name="feedBatchSentBack">%1$s: “%3$s” foi devolvida do lote: %2$s</string>
+    <string name="feedBatchStartFailed">%1$s: “Começar agora” não iniciou nenhum lote. %2$s</string>
     <string name="feedBatchStoryTooLong">%2$s: %1$s está aberto sem a história de %3$s: ela é mais longa do que cabe em uma descrição ou um comentário onde o projeto fica, então o lote não pode levá-la.</string>
     <string name="feedBatchTrial">%2$s: %1$s roda as verificações com a correção declarada antes de a correção ser aprovada. Quando a correção for aprovada nesta versão e estas verificações passarem, o lote é mesclado como está.</string>
     <string name="feedBatchTrialFailed">%3$s: %2$s continua retido porque estas verificações falharam com a correção declarada: %1$s. O tripulante da correção a repara em uma nova versão.</string>

@@ -444,7 +444,9 @@
 "automationWhenOnce" = "1回、%1$@";
 "automationWhenWeekly" = "%1$@ %2$@";
 "batchesControlNotBatched" = "%1$@ は変更を一括プルリクエストで送っていないため、何もしていません。";
+"batchesControlStartCut" = "プロジェクトのホストの応答に時間がかかりすぎたため、一括プルリクエストは始まっていません。変更は待機中の順番のままです。";
 "batchesControlStartEmpty" = "%1$@ には今一括プルリクエストに入れられる待機中の変更がないため、何も始めていません。";
+"batchesControlStartNone" = "待機中の変更はどれも一括プルリクエストに入れられなかったため、始まっていません。理由は各変更のタスクにあります。";
 "batchesControlStartOpen" = "%2$@ ではすでに %1$@ が開いているため、新しい一括プルリクエストは始めていません。次はそれが終わってから始まります。";
 "batchesControlStartOpenPaused" = "%2$@ ではすでに %1$@ が開いているため、新しい一括プルリクエストは始めていません。新しい一括プルリクエストは一時停止中なので、次はあなたが開始するか再開するまで待ちます。";
 "batchesControlStopEnded" = "その一括プルリクエストはそのバージョンではもう開いていないため、何も停止していません。一括プルリクエストのパネルに現在の状態が表示されます。";
@@ -562,7 +564,11 @@
 "batchesPanelRerunPassed" = "再実行で合格";
 "batchesPanelResume" = "再開";
 "batchesPanelReviewFix" = "修正を確認";
+"batchesPanelStartFailed" = "%2$@ の「今すぐ開始」はうまくいきませんでした。%1$@";
 "batchesPanelStartNow" = "今すぐ開始";
+"batchesPanelStarting" = "開始中";
+"batchesPanelStartingHeading" = "新しい一括プルリクエストを開始中";
+"batchesPanelStartingLine" = "次の一括プルリクエストを開始しています（%1$@ に依頼）。";
 "batchesPanelStateChecking" = "%1$@ からチェック中";
 "batchesPanelStateCombining" = "最新のメインブランチで変更をまとめ直しています";
 "batchesPanelStateMerging" = "チェック合格。%1$@ からマージ中";
@@ -2112,7 +2118,7 @@
 "feedBatchChecksNotCancelled" = "%3$@：%2$@ を停止しましたが、実行中のチェックをプロジェクトの置き場所で取り消せなかったため、終わるまで実行されます：%1$@";
 "feedBatchControlPause" = "%1$@ の新しい一括プルリクエストを一時停止しました";
 "feedBatchControlResume" = "%1$@ の新しい一括プルリクエストを再開しました";
-"feedBatchControlStartNow" = "%1$@ の次の一括プルリクエストを今すぐ開始しました";
+"feedBatchControlStartNow" = "%1$@ の次の一括プルリクエストを今すぐ開始するよう依頼しました";
 "feedBatchControlStop" = "%2$@ の一括プルリクエスト #%1$@ を停止しました。変更は待機に戻り、一時停止中です";
 "feedBatchControlStopOpen" = "%1$@ の開いている一括プルリクエストを停止しました。変更は待機に戻り、一時停止中です";
 "feedBatchCreditMissing" = "%2$@：「%3$@」をマージしましたが、そのコミットに %1$@ のクレジットがありません。";
@@ -2135,6 +2141,7 @@
 "feedBatchQueuedHost" = "%2$@：プロジェクトのホストが %1$@ をメインブランチのマージキューに入れました。キューのチェックに合格すると、そこでマージされます。";
 "feedBatchRetried" = "%2$@：%1$@ をまとめ直し、チェックを再び実行しています。";
 "feedBatchSentBack" = "%1$@：「%3$@」が一括プルリクエストから差し戻されました：%2$@";
+"feedBatchStartFailed" = "%1$@：「今すぐ開始」で一括プルリクエストは始まりませんでした。%2$@";
 "feedBatchStoryTooLong" = "%2$@：%1$@ は %3$@ のストーリーなしで開いています。ストーリーがプロジェクトの保管先で説明やコメント1件に収まる長さを超えているため、この一括プルリクエストには含められません。";
 "feedBatchTrial" = "%2$@：%1$@ は、宣言された修正が承認される前に、その修正を含めてチェックを実行しています。修正がこのバージョンで承認され、これらのチェックが通れば、バッチはそのままマージされます。";
 "feedBatchTrialFailed" = "%3$@：宣言された修正を含めて次のチェックが失敗したため、%2$@ は保留のままです：%1$@。修正の乗組員が新しいバージョンで直します。";

@@ -517,7 +517,9 @@
     <string name="automationWhenOnce">Une fois, %1$s</string>
     <string name="automationWhenWeekly">%1$s à %2$s</string>
     <string name="batchesControlNotBatched">%1$s n’envoie pas ses modifications par lots, donc rien n’a été fait.</string>
+    <string name="batchesControlStartCut">L’hébergeur du projet a mis trop de temps à répondre, donc aucun lot n’a démarré. Les modifications gardent leur place dans la file.</string>
     <string name="batchesControlStartEmpty">%1$s n’a aucune modification en attente qui puisse entrer dans un lot maintenant, donc aucun lot n’a démarré.</string>
+    <string name="batchesControlStartNone">Aucune des modifications en attente n’a pu entrer dans un lot, donc aucun lot n’a démarré. La tâche de chaque modification dit pourquoi.</string>
     <string name="batchesControlStartOpen">%2$s a déjà %1$s ouvert, donc aucun nouveau lot n’a démarré. Le suivant démarre une fois celui-ci terminé.</string>
     <string name="batchesControlStartOpenPaused">%2$s a déjà %1$s ouvert, donc aucun nouveau lot n’a démarré. Les nouveaux lots sont en pause : le suivant attend que vous le démarriez ou que vous les repreniez.</string>
     <string name="batchesControlStopEnded">Ce lot n’est plus ouvert à cette version, donc rien n’a été arrêté. Le panneau Lots le montre tel qu’il est maintenant.</string>
@@ -695,7 +697,11 @@
     <string name="batchesPanelRerunPassed">relance réussie</string>
     <string name="batchesPanelResume">Reprendre</string>
     <string name="batchesPanelReviewFix">Examiner le correctif</string>
+    <string name="batchesPanelStartFailed">« Démarrer maintenant » n’a pas abouti à %2$s. %1$s</string>
     <string name="batchesPanelStartNow">Démarrer maintenant</string>
+    <string name="batchesPanelStarting">démarrage</string>
+    <string name="batchesPanelStartingHeading">Un nouveau lot démarre</string>
+    <string name="batchesPanelStartingLine">Le prochain lot démarre, demandé à %1$s.</string>
     <string name="batchesPanelStateChecking">En vérification depuis %1$s</string>
     <string name="batchesPanelStateCombining">Nouveau regroupement des modifications sur la branche principale la plus récente</string>
     <plurals name="batchesPanelStateMergeFailing">
@@ -2560,7 +2566,7 @@
     <string name="feedBatchChecksNotCancelled">%3$s : %2$s a été arrêté, mais les vérifications encore en cours n’ont pas été annulées là où se trouve le projet ; elles continuent jusqu’à leur fin : %1$s</string>
     <string name="feedBatchControlPause">nouveaux lots de %1$s mis en pause</string>
     <string name="feedBatchControlResume">nouveaux lots de %1$s repris</string>
-    <string name="feedBatchControlStartNow">lot suivant de %1$s démarré maintenant</string>
+    <string name="feedBatchControlStartNow">démarrage immédiat du lot suivant de %1$s demandé</string>
     <string name="feedBatchControlStop">lot #%1$s de %2$s arrêté ; ses modifications retournent en attente, en pause</string>
     <string name="feedBatchControlStopOpen">lot ouvert de %1$s arrêté ; ses modifications retournent en attente, en pause</string>
     <string name="feedBatchCreditMissing">%2$s : « %3$s » a été fusionnée, et son commit ne crédite plus %1$s.</string>
@@ -2593,6 +2599,7 @@
     <string name="feedBatchQueuedHost">%2$s : l’hébergeur du projet a placé %1$s dans la file de fusion de la branche principale. Il y sera fusionné une fois les vérifications de la file réussies.</string>
     <string name="feedBatchRetried">%2$s : %1$s a été regroupé de nouveau et ses vérifications s’exécutent de nouveau.</string>
     <string name="feedBatchSentBack">%1$s : « %3$s » a été renvoyée de son lot : %2$s</string>
+    <string name="feedBatchStartFailed">%1$s : « Démarrer maintenant » n’a démarré aucun lot. %2$s</string>
     <string name="feedBatchStoryTooLong">%2$s : %1$s est ouvert sans le récit de %3$s : il est plus long que ce que contient une description ou un commentaire là où le projet est hébergé, donc le lot ne peut pas le porter.</string>
     <string name="feedBatchTrial">%2$s : %1$s exécute ses vérifications avec son correctif déclaré, avant l’approbation du correctif. Une fois le correctif approuvé à cette version et ces vérifications réussies, le lot est fusionné tel quel.</string>
     <string name="feedBatchTrialFailed">%3$s : %2$s reste retenu, car ces vérifications ont échoué avec son correctif déclaré : %1$s. L’équipier du correctif le répare dans une nouvelle version.</string>

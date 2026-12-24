@@ -444,7 +444,9 @@
 "automationWhenOnce" = "한 번, %1$@";
 "automationWhenWeekly" = "%1$@ %2$@";
 "batchesControlNotBatched" = "%1$@은(는) 변경을 일괄 끌어오기 요청으로 보내지 않아서 아무것도 하지 않았어요.";
+"batchesControlStartCut" = "프로젝트 호스트의 응답이 너무 오래 걸려서 일괄 끌어오기 요청이 시작되지 않았어요. 변경은 대기 순서를 그대로 유지해요.";
 "batchesControlStartEmpty" = "%1$@에는 지금 일괄 끌어오기 요청에 넣을 수 있는 대기 중인 변경이 없어서 시작하지 않았어요.";
+"batchesControlStartNone" = "대기 중인 변경 중 일괄 끌어오기 요청에 넣을 수 있는 것이 없어서 시작되지 않았어요. 이유는 각 변경의 작업에 있어요.";
 "batchesControlStartOpen" = "%2$@에 이미 %1$@이(가) 열려 있어서 새 일괄 끌어오기 요청을 시작하지 않았어요. 다음 요청은 그것이 끝나면 시작돼요.";
 "batchesControlStartOpenPaused" = "%2$@에 이미 %1$@이(가) 열려 있어서 새 일괄 끌어오기 요청을 시작하지 않았어요. 새 일괄 끌어오기 요청이 일시 정지되어 있어서 다음 요청은 직접 시작하거나 재개할 때까지 기다려요.";
 "batchesControlStopEnded" = "그 일괄 끌어오기 요청은 그 버전에서 더 이상 열려 있지 않아서 아무것도 중지하지 않았어요. 일괄 끌어오기 요청 패널에 지금 상태가 보여요.";
@@ -562,7 +564,11 @@
 "batchesPanelRerunPassed" = "다시 실행해서 통과";
 "batchesPanelResume" = "재개";
 "batchesPanelReviewFix" = "수정 검토";
+"batchesPanelStartFailed" = "%2$@의 ‘지금 시작’이 되지 않았어요. %1$@";
 "batchesPanelStartNow" = "지금 시작";
+"batchesPanelStarting" = "시작 중";
+"batchesPanelStartingHeading" = "새 일괄 끌어오기 요청 시작 중";
+"batchesPanelStartingLine" = "다음 일괄 끌어오기 요청을 시작하고 있어요. %1$@에 요청했어요.";
 "batchesPanelStateChecking" = "%1$@부터 검사 중";
 "batchesPanelStateCombining" = "최신 기본 분기에서 변경을 다시 묶고 있어요";
 "batchesPanelStateMerging" = "검사 통과, %1$@부터 병합 중";
@@ -2112,7 +2118,7 @@
 "feedBatchChecksNotCancelled" = "%3$@: %2$@을(를) 중지했지만, 실행 중인 검사를 프로젝트가 있는 곳에서 취소하지 못해 끝날 때까지 실행돼요: %1$@";
 "feedBatchControlPause" = "%1$@의 새 일괄 끌어오기 요청을 일시 정지했어요";
 "feedBatchControlResume" = "%1$@의 새 일괄 끌어오기 요청을 재개했어요";
-"feedBatchControlStartNow" = "%1$@의 다음 일괄 끌어오기 요청을 지금 시작했어요";
+"feedBatchControlStartNow" = "%1$@의 다음 일괄 끌어오기 요청을 지금 시작하도록 요청했어요";
 "feedBatchControlStop" = "%2$@의 일괄 끌어오기 요청 #%1$@을(를) 중지했어요. 변경은 대기로 돌아가 일시 정지됐어요";
 "feedBatchControlStopOpen" = "%1$@의 열린 일괄 끌어오기 요청을 중지했어요. 변경은 대기로 돌아가 일시 정지됐어요";
 "feedBatchCreditMissing" = "%2$@: \"%3$@\"이(가) 병합됐지만, 그 커밋에 %1$@의 크레딧이 없어요.";
@@ -2135,6 +2141,7 @@
 "feedBatchQueuedHost" = "%2$@: 프로젝트 호스트가 %1$@을(를) 기본 분기의 병합 대기열에 넣었어요. 대기열의 검사를 통과하면 그곳에서 병합돼요.";
 "feedBatchRetried" = "%2$@: %1$@을(를) 다시 묶었고, 검사를 다시 실행해요.";
 "feedBatchSentBack" = "%1$@: \"%3$@\"이(가) 일괄 끌어오기 요청에서 돌려보내졌어요: %2$@";
+"feedBatchStartFailed" = "%1$@: ‘지금 시작’으로 일괄 끌어오기 요청이 시작되지 않았어요. %2$@";
 "feedBatchStoryTooLong" = "%2$@: %1$@이(가) %3$@의 스토리 없이 열려 있어요. 스토리가 프로젝트가 있는 곳에서 설명이나 댓글 하나에 담을 수 있는 길이보다 길어서 이 일괄 끌어오기 요청에 넣을 수 없어요.";
 "feedBatchTrial" = "%2$@: %1$@은(는) 선언된 수정이 승인되기 전에 그 수정을 포함해 검사를 실행해요. 수정이 이 버전으로 승인되고 이 검사가 통과하면 묶음은 그대로 병합돼요.";
 "feedBatchTrialFailed" = "%3$@: 선언된 수정을 포함해 다음 검사가 실패해서 %2$@은(는) 계속 보류돼요: %1$@. 수정의 선원이 새 버전으로 고쳐요.";

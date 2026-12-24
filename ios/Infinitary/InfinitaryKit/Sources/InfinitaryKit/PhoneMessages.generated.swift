@@ -463,7 +463,9 @@ public enum PhoneMessages {
     public static func `automationWhenOnce`(`date`: String) -> String { PhoneWords.format("automationWhenOnce", [`date`]) }
     public static func `automationWhenWeekly`(`days`: String, `times`: String) -> String { PhoneWords.format("automationWhenWeekly", [`days`, `times`]) }
     public static func `batchesControlNotBatched`(`project`: String) -> String { PhoneWords.format("batchesControlNotBatched", [`project`]) }
+    public static func `batchesControlStartCut`() -> String { PhoneWords.format("batchesControlStartCut", []) }
     public static func `batchesControlStartEmpty`(`project`: String) -> String { PhoneWords.format("batchesControlStartEmpty", [`project`]) }
+    public static func `batchesControlStartNone`() -> String { PhoneWords.format("batchesControlStartNone", []) }
     public static func `batchesControlStartOpen`(`label`: String, `project`: String) -> String { PhoneWords.format("batchesControlStartOpen", [`label`, `project`]) }
     public static func `batchesControlStartOpenPaused`(`label`: String, `project`: String) -> String { PhoneWords.format("batchesControlStartOpenPaused", [`label`, `project`]) }
     public static func `batchesControlStopEnded`() -> String { PhoneWords.format("batchesControlStopEnded", []) }
@@ -593,7 +595,11 @@ public enum PhoneMessages {
     public static func `batchesPanelRerunPassed`() -> String { PhoneWords.format("batchesPanelRerunPassed", []) }
     public static func `batchesPanelResume`() -> String { PhoneWords.format("batchesPanelResume", []) }
     public static func `batchesPanelReviewFix`() -> String { PhoneWords.format("batchesPanelReviewFix", []) }
+    public static func `batchesPanelStartFailed`(`reason`: String, `time`: String) -> String { PhoneWords.format("batchesPanelStartFailed", [`reason`, `time`]) }
     public static func `batchesPanelStartNow`() -> String { PhoneWords.format("batchesPanelStartNow", []) }
+    public static func `batchesPanelStarting`() -> String { PhoneWords.format("batchesPanelStarting", []) }
+    public static func `batchesPanelStartingHeading`() -> String { PhoneWords.format("batchesPanelStartingHeading", []) }
+    public static func `batchesPanelStartingLine`(`time`: String) -> String { PhoneWords.format("batchesPanelStartingLine", [`time`]) }
     public static func `batchesPanelStateChecking`(`time`: String) -> String { PhoneWords.format("batchesPanelStateChecking", [`time`]) }
     public static func `batchesPanelStateCombining`() -> String { PhoneWords.format("batchesPanelStateCombining", []) }
     public static func `batchesPanelStateMergeFailing`(`count`: Int, `detail`: String, `time`: String) -> String { PhoneWords.format("batchesPanelStateMergeFailing", [`count`, `detail`, `time`]) }
@@ -2231,6 +2237,7 @@ public enum PhoneMessages {
     public static func `feedBatchQueuedHost`(`label`: String, `project`: String) -> String { PhoneWords.format("feedBatchQueuedHost", [`label`, `project`]) }
     public static func `feedBatchRetried`(`label`: String, `project`: String) -> String { PhoneWords.format("feedBatchRetried", [`label`, `project`]) }
     public static func `feedBatchSentBack`(`project`: String, `reason`: String, `title`: String) -> String { PhoneWords.format("feedBatchSentBack", [`project`, `reason`, `title`]) }
+    public static func `feedBatchStartFailed`(`project`: String, `reason`: String) -> String { PhoneWords.format("feedBatchStartFailed", [`project`, `reason`]) }
     public static func `feedBatchStoryTooLong`(`label`: String, `project`: String, `titles`: String) -> String { PhoneWords.format("feedBatchStoryTooLong", [`label`, `project`, `titles`]) }
     public static func `feedBatchTrial`(`label`: String, `project`: String) -> String { PhoneWords.format("feedBatchTrial", [`label`, `project`]) }
     public static func `feedBatchTrialFailed`(`checks`: String, `label`: String, `project`: String) -> String { PhoneWords.format("feedBatchTrialFailed", [`checks`, `label`, `project`]) }
@@ -9899,7 +9906,9 @@ extension PhoneWords {
         "automationWhenOnce": ["date"],
         "automationWhenWeekly": ["days", "times"],
         "batchesControlNotBatched": ["project"],
+        "batchesControlStartCut": [],
         "batchesControlStartEmpty": ["project"],
+        "batchesControlStartNone": [],
         "batchesControlStartOpen": ["label", "project"],
         "batchesControlStartOpenPaused": ["label", "project"],
         "batchesControlStopEnded": [],
@@ -10029,7 +10038,11 @@ extension PhoneWords {
         "batchesPanelRerunPassed": [],
         "batchesPanelResume": [],
         "batchesPanelReviewFix": [],
+        "batchesPanelStartFailed": ["reason", "time"],
         "batchesPanelStartNow": [],
+        "batchesPanelStarting": [],
+        "batchesPanelStartingHeading": [],
+        "batchesPanelStartingLine": ["time"],
         "batchesPanelStateChecking": ["time"],
         "batchesPanelStateCombining": [],
         "batchesPanelStateMergeFailing": ["count", "detail", "time"],
@@ -11667,6 +11680,7 @@ extension PhoneWords {
         "feedBatchQueuedHost": ["label", "project"],
         "feedBatchRetried": ["label", "project"],
         "feedBatchSentBack": ["project", "reason", "title"],
+        "feedBatchStartFailed": ["project", "reason"],
         "feedBatchStoryTooLong": ["label", "project", "titles"],
         "feedBatchTrial": ["label", "project"],
         "feedBatchTrialFailed": ["checks", "label", "project"],

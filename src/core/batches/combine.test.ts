@@ -49,14 +49,14 @@ const EXPORT = {
 const SOON = 500;
 
 /**
- * From its `after`-th connection on, the place the project lives takes a
+ * From its `after`-th connection on, for `times` of them, the place the project lives takes a
  * connection and stays silent for ten times the limit these tests give a
  * call, then gives up. Git's own `ext` transport runs this script in place
  * of the network, so a real fetch or push from the project's folder at home
  * waits on it as it would on a silent host. Answers whether the host gave
  * up by itself: a call its own limit ended never lets it get that far.
  */
-function goesSilent(at: Host, after: number): () => boolean {
+function goesSilent(at: Host, after: number, times = Number.MAX_SAFE_INTEGER): () => boolean {
   const root = dirname(at.bare);
   const calls = join(root, "calls");
   const gaveUp = join(root, "gave-up");
@@ -68,7 +68,7 @@ function goesSilent(at: Host, after: number): () => boolean {
       "#!/bin/sh",
       `n=$(ls "${calls}" | wc -l)`,
       `: > "${calls}/$$"`,
-      `if [ "$n" -ge ${after} ]; then sleep ${(SOON * 10) / 1000}; : > "${gaveUp}"; exit 1; fi`,
+      `if [ "$n" -ge ${after} ] && [ "$n" -lt ${Math.min(after + times, Number.MAX_SAFE_INTEGER)} ]; then sleep ${(SOON * 10) / 1000}; : > "${gaveUp}"; exit 1; fi`,
       `exec git "$1" "${at.bare}"`,
       "",
     ].join("\n"),
@@ -1577,6 +1577,25 @@ describe("a place the project lives that stops answering", () => {
       }),
     ).rejects.toMatchObject({ killed: true });
     expect(gaveUp()).toBe(false);
+  });
+
+  // Intent: one cut fetch ended a whole pass, and with it the Start now it carried: a read the
+  // time limit cut is tried once more before the pass ends.
+  it("goes on when one read is cut and the next one answers", async () => {
+    const at = host();
+    const approved = change(at, PARSER);
+    // The default branch is read; the change's own branch answers only when asked again.
+    goesSilent(at, 1, 1);
+
+    const result = await combine({
+      repoDir: at.home,
+      defaultBranch: "main",
+      changes: [approved],
+      at: AT,
+      timeoutMs: SOON,
+    });
+    expect(result.leftOut).toEqual([]);
+    expect(result.members.map((member) => member.taskId)).toEqual([approved.taskId]);
   });
 
   it("ends the combine too when the branch a stacked change builds on never answers", async () => {

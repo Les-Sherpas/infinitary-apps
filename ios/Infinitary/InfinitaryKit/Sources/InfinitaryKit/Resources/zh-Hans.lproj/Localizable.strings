@@ -444,7 +444,9 @@
 "automationWhenOnce" = "一次，%1$@";
 "automationWhenWeekly" = "%1$@ %2$@";
 "batchesControlNotBatched" = "%1$@ 不按批发送改动，所以什么也没做。";
+"batchesControlStartCut" = "项目所在的托管方太久没有回应，所以没有开始新的一批。这些改动仍留在原来的位置等待。";
 "batchesControlStartEmpty" = "%1$@ 现在没有可以放进一批的等待中的改动，所以没有开始新的一批。";
+"batchesControlStartNone" = "等待中的改动都不能放进一批，所以没有开始新的一批。每个改动的任务里写明了原因。";
 "batchesControlStartOpen" = "%2$@ 已经有 %1$@ 开着，所以没有开始新的一批。它结束后下一批才会开始。";
 "batchesControlStartOpenPaused" = "%2$@ 已经有 %1$@ 开着，所以没有开始新的一批。新的一批已暂停，下一批会等到你开始或恢复。";
 "batchesControlStopEnded" = "那一批在那个版本已经不再开着，所以没有停止任何东西。批量拉取请求面板会显示它现在的样子。";
@@ -562,7 +564,11 @@
 "batchesPanelRerunPassed" = "重新运行已通过";
 "batchesPanelResume" = "恢复";
 "batchesPanelReviewFix" = "查看修正";
+"batchesPanelStartFailed" = "%2$@ 的“立即开始”没有成功。%1$@";
 "batchesPanelStartNow" = "立即开始";
+"batchesPanelStarting" = "正在开始";
+"batchesPanelStartingHeading" = "新的一批正在开始";
+"batchesPanelStartingLine" = "下一批正在开始，请求时间为 %1$@。";
 "batchesPanelStateChecking" = "自 %1$@ 起检查中";
 "batchesPanelStateCombining" = "正在最新的主分支上重新合成这些改动";
 "batchesPanelStateMerging" = "检查已通过；自 %1$@ 起合并中";
@@ -2112,7 +2118,7 @@
 "feedBatchChecksNotCancelled" = "%3$@：%2$@ 已停止，但在项目所在之处仍在运行的检查未能取消，它们会运行到结束：%1$@";
 "feedBatchControlPause" = "暂停了 %1$@ 新的一批";
 "feedBatchControlResume" = "恢复了 %1$@ 新的一批";
-"feedBatchControlStartNow" = "立即开始了 %1$@ 的下一批";
+"feedBatchControlStartNow" = "要求立即开始 %1$@ 的下一批";
 "feedBatchControlStop" = "停止了 %2$@ 的第 #%1$@ 批；它的改动回到等待中，已暂停";
 "feedBatchControlStopOpen" = "停止了 %1$@ 开着的这批改动；它的改动回到等待中，已暂停";
 "feedBatchCreditMissing" = "%2$@：“%3$@”已合并，但它的提交不再署名 %1$@。";
@@ -2135,6 +2141,7 @@
 "feedBatchQueuedHost" = "%2$@：项目的托管平台已把 %1$@ 放入主分支的合并队列。队列的检查通过后，它会在那里合并。";
 "feedBatchRetried" = "%2$@：%1$@ 已重新合成，检查会再次运行。";
 "feedBatchSentBack" = "%1$@：“%3$@”已从这批改动中退回：%2$@";
+"feedBatchStartFailed" = "%1$@：“立即开始”没有开始新的一批。%2$@";
 "feedBatchStoryTooLong" = "%2$@：%1$@ 已打开，但缺少 %3$@ 的改动说明：它超出了项目托管处一条描述或评论能容纳的长度，因此这批改动无法带上它。";
 "feedBatchTrial" = "%2$@：%1$@ 在声明的修正获批前，就带着这个修正运行检查。修正在这个版本获批且这些检查通过后，这批改动会原样合并。";
 "feedBatchTrialFailed" = "%3$@：带着声明的修正，以下检查失败，所以 %2$@ 仍暂缓：%1$@。修正的船员会用新版本修好它。";

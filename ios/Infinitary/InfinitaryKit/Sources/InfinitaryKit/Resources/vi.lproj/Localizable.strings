@@ -444,7 +444,9 @@
 "automationWhenOnce" = "Một lần, %1$@";
 "automationWhenWeekly" = "%1$@ lúc %2$@";
 "batchesControlNotBatched" = "%1$@ không gửi thay đổi theo lô nên không có gì được thực hiện.";
+"batchesControlStartCut" = "Nơi lưu trữ dự án phản hồi quá lâu nên không có lô nào khởi chạy. Các thay đổi vẫn giữ chỗ trong hàng chờ.";
 "batchesControlStartEmpty" = "%1$@ không có thay đổi nào trong hàng chờ có thể vào lô lúc này nên không có lô nào khởi chạy.";
+"batchesControlStartNone" = "Không thay đổi nào trong hàng chờ vào được lô nên không có lô nào khởi chạy. Tác vụ của từng thay đổi nêu lý do.";
 "batchesControlStartOpen" = "%2$@ đã có %1$@ đang mở nên không có lô mới nào khởi chạy. Lô tiếp theo sẽ bắt đầu sau khi lô này kết thúc.";
 "batchesControlStartOpenPaused" = "%2$@ đã có %1$@ đang mở nên không có lô mới nào khởi chạy. Các lô mới đang tạm dừng, nên lô tiếp theo sẽ chờ đến khi bạn bắt đầu hoặc tiếp tục các lô mới.";
 "batchesControlStopEnded" = "Lô đó không còn mở ở phiên bản ấy nữa nên không có gì bị dừng. Bảng Lô hiển thị trạng thái hiện tại của lô.";
@@ -562,7 +564,11 @@
 "batchesPanelRerunPassed" = "chạy lại đã đạt";
 "batchesPanelResume" = "Tiếp tục";
 "batchesPanelReviewFix" = "Xem bản sửa";
+"batchesPanelStartFailed" = "“Bắt đầu ngay” lúc %2$@ không thành công. %1$@";
 "batchesPanelStartNow" = "Bắt đầu ngay";
+"batchesPanelStarting" = "đang bắt đầu";
+"batchesPanelStartingHeading" = "Lô mới đang bắt đầu";
+"batchesPanelStartingLine" = "Lô tiếp theo đang bắt đầu, được yêu cầu lúc %1$@.";
 "batchesPanelStateChecking" = "Đang kiểm tra từ %1$@";
 "batchesPanelStateCombining" = "Đang kết hợp lại các thay đổi trên nhánh chính mới nhất";
 "batchesPanelStateMerging" = "Đã đạt kiểm tra; đang gộp từ %1$@";
@@ -2112,7 +2118,7 @@
 "feedBatchChecksNotCancelled" = "%3$@: %2$@ đã dừng, nhưng các kiểm tra vẫn đang chạy cho lô này không được hủy tại nơi lưu trữ dự án, nên chúng sẽ chạy cho đến khi xong: %1$@";
 "feedBatchControlPause" = "đã tạm dừng các lô mới của %1$@";
 "feedBatchControlResume" = "đã tiếp tục các lô mới của %1$@";
-"feedBatchControlStartNow" = "đã bắt đầu ngay lô tiếp theo của %1$@";
+"feedBatchControlStartNow" = "đã yêu cầu bắt đầu ngay lô tiếp theo của %1$@";
 "feedBatchControlStop" = "đã dừng lô #%1$@ của %2$@; các thay đổi của lô quay lại hàng chờ, tạm dừng";
 "feedBatchControlStopOpen" = "đã dừng lô đang mở của %1$@; các thay đổi của lô quay lại hàng chờ, tạm dừng";
 "feedBatchCreditMissing" = "%2$@: “%3$@” đã được gộp, nhưng commit của nó không còn ghi nhận %1$@.";
@@ -2135,6 +2141,7 @@
 "feedBatchQueuedHost" = "%2$@: máy chủ dự án đã đưa %1$@ vào hàng chờ gộp của nhánh chính. Lô sẽ được gộp ở đó khi các kiểm tra của hàng chờ đạt.";
 "feedBatchRetried" = "%2$@: %1$@ đã được gom lại và các kiểm tra đang chạy lại.";
 "feedBatchSentBack" = "%1$@: “%3$@” đã bị gửi trả lại từ lô của nó: %2$@";
+"feedBatchStartFailed" = "%1$@: “Bắt đầu ngay” không khởi chạy lô nào. %2$@";
 "feedBatchStoryTooLong" = "%2$@: %1$@ đang mở mà chưa có bản mô tả của %3$@: bản mô tả này dài hơn mức một phần mô tả hoặc một nhận xét tại nơi lưu trữ dự án có thể chứa, nên lô không thể mang theo nó.";
 "feedBatchTrial" = "%2$@: %1$@ đang chạy các kiểm tra cùng bản sửa đã khai báo trước khi bản sửa được duyệt. Khi bản sửa được duyệt ở phiên bản này và các kiểm tra này đạt, lô sẽ được gộp nguyên trạng.";
 "feedBatchTrialFailed" = "%3$@: %2$@ vẫn đang tạm giữ vì %1$@ thất bại với bản sửa đã khai báo. Thủy thủ phụ trách bản sửa đang sửa lại ở một phiên bản mới.";

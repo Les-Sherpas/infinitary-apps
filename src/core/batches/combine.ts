@@ -20,6 +20,7 @@ import {
 import { matchRewritten } from "../workspace/landedRange";
 import {
   mergedTree,
+  readRemote,
   rebased,
   type Settled,
   type StackReplay,
@@ -254,10 +255,10 @@ export const LEFT_OUT_WORDS = {
 export async function combine(input: CombineInput): Promise<Combined> {
   const origin = input.remote ?? "origin";
   const fetchRef = (from: string, to: string) =>
-    git(
+    readRemote(
       input.repoDir,
       ["fetch", "--quiet", "--no-tags", origin, `+${from}:${to}`],
-      network(input.timeoutMs),
+      input.timeoutMs,
     );
   const fetch = (from: string, to: string) => fetchRef(`refs/heads/${from}`, to);
   if (input.onto === undefined) await fetch(input.defaultBranch, BASE_REF);
@@ -608,11 +609,12 @@ export async function readBatchBranches(input: {
   branches: string[];
 }): Promise<Map<string, string>> {
   const refs = input.branches.map((branch) => `refs/heads/${branch}`);
-  const lines = await git(
-    input.repoDir,
-    ["ls-remote", "--refs", input.remote ?? "origin", ...refs],
-    network(),
-  );
+  const lines = await readRemote(input.repoDir, [
+    "ls-remote",
+    "--refs",
+    input.remote ?? "origin",
+    ...refs,
+  ]);
   return new Map(
     lines.split("\n").flatMap((line) => {
       const [head, ref] = line.split("\t");
@@ -633,17 +635,13 @@ export async function readRebuildBatch(input: {
   if ((await readable(input.repoDir, input.head)) && (await readable(input.repoDir, input.base)))
     return true;
   const ref = "refs/infinitary/batch/rebuild-probe";
-  await git(
-    input.repoDir,
-    [
-      "fetch",
-      "--quiet",
-      "--no-tags",
-      input.remote ?? "origin",
-      `+refs/heads/${input.branch}:${ref}`,
-    ],
-    network(),
-  );
+  await readRemote(input.repoDir, [
+    "fetch",
+    "--quiet",
+    "--no-tags",
+    input.remote ?? "origin",
+    `+refs/heads/${input.branch}:${ref}`,
+  ]);
   return (
     (await git(input.repoDir, ["rev-parse", `${ref}^{commit}`])) === input.head &&
     (await readable(input.repoDir, input.base))
@@ -674,7 +672,7 @@ export async function clashesWithBatch(input: {
   timeoutMs?: number;
 }): Promise<boolean | undefined> {
   if (!(await readable(input.repoDir, input.batch))) return undefined;
-  const fetched = await git(
+  const fetched = await readRemote(
     input.repoDir,
     [
       "fetch",
@@ -683,7 +681,7 @@ export async function clashesWithBatch(input: {
       input.remote ?? "origin",
       `+refs/heads/${input.branch}:${CHANGE_REF}`,
     ],
-    network(input.timeoutMs),
+    input.timeoutMs,
   )
     .then(() => git(input.repoDir, ["rev-parse", "--verify", `${CHANGE_REF}^{commit}`]))
     .catch(unread);
@@ -721,7 +719,7 @@ export async function fetchDefault(input: {
   remote?: string;
   timeoutMs?: number;
 }): Promise<string> {
-  await git(
+  await readRemote(
     input.repoDir,
     [
       "fetch",
@@ -730,7 +728,7 @@ export async function fetchDefault(input: {
       input.remote ?? "origin",
       `+refs/heads/${input.defaultBranch}:${input.ref}`,
     ],
-    network(input.timeoutMs),
+    input.timeoutMs,
   );
   return git(input.repoDir, ["rev-parse", "--verify", `${input.ref}^{commit}`]);
 }
@@ -751,7 +749,7 @@ export async function batchVersionIn(input: {
   timeoutMs?: number;
 }): Promise<string | undefined | null> {
   if (!(await readable(input.repoDir, input.head))) {
-    const fetched = await git(
+    const fetched = await readRemote(
       input.repoDir,
       [
         "fetch",
@@ -760,7 +758,7 @@ export async function batchVersionIn(input: {
         input.remote ?? "origin",
         `+refs/heads/${input.branch}:${BUILT_REF}`,
       ],
-      network(input.timeoutMs),
+      input.timeoutMs,
     )
       .then(() => git(input.repoDir, ["rev-parse", "--verify", `${BUILT_REF}^{commit}`]))
       .catch(unread);
@@ -1230,7 +1228,7 @@ export async function missingCredit(input: {
     const all = await Promise.all(shas.map((sha) => readable(input.repoDir, sha)));
     // Readable alone does not establish that the fallback endpoint reached the target branch.
     if (squash || !all.every(Boolean))
-      await git(
+      await readRemote(
         input.repoDir,
         [
           "fetch",
@@ -1239,7 +1237,7 @@ export async function missingCredit(input: {
           input.remote ?? "origin",
           `+refs/heads/${input.defaultBranch}:${BASE_REF}`,
         ],
-        network(input.timeoutMs),
+        input.timeoutMs,
       );
     if (squash) await git(input.repoDir, ["merge-base", "--is-ancestor", squash, BASE_REF]);
     // A merge commit has a second parent, and a rebase's last commit keeps its change's title,
@@ -1356,10 +1354,10 @@ export async function deleteRef(input: {
     );
   } catch (caught) {
     // git refuses to delete a ref the host no longer has; only a listing that reads it gone says so.
-    const listed = await git(
+    const listed = await readRemote(
       input.repoDir,
       ["ls-remote", remote, input.ref],
-      network(input.timeoutMs),
+      input.timeoutMs,
     );
     if (listed.trim() !== "") throw caught;
   }
@@ -1390,7 +1388,7 @@ export async function generatedOnTop(input: {
   timeoutMs?: number;
 }): Promise<string | undefined> {
   const { repoDir, head, pushed } = input;
-  const fetched = await git(
+  const fetched = await readRemote(
     repoDir,
     [
       "fetch",
@@ -1399,7 +1397,7 @@ export async function generatedOnTop(input: {
       input.remote ?? "origin",
       `+refs/heads/${input.branch}:${GENERATED_REF}`,
     ],
-    network(input.timeoutMs),
+    input.timeoutMs,
   )
     .then(() => git(repoDir, ["rev-parse", "--verify", `${GENERATED_REF}^{commit}`]))
     .catch(unread);
@@ -1473,7 +1471,7 @@ export async function landedCommits(input: {
   const landed = new Map<string, string | undefined>();
   for (const member of input.members) landed.set(member.taskId, undefined);
   try {
-    await git(
+    await readRemote(
       input.repoDir,
       [
         "fetch",
@@ -1482,7 +1480,7 @@ export async function landedCommits(input: {
         input.remote ?? "origin",
         `+refs/heads/${input.defaultBranch}:${BASE_REF}`,
       ],
-      network(input.timeoutMs),
+      input.timeoutMs,
     );
     const tip = await git(input.repoDir, ["rev-parse", "--verify", `${BASE_REF}^{commit}`]);
     const end = input.merged ?? tip;

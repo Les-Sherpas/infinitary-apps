@@ -444,7 +444,9 @@
 "automationWhenOnce" = "Uma vez, %1$@";
 "automationWhenWeekly" = "%1$@ às %2$@";
 "batchesControlNotBatched" = "%1$@ não envia suas alterações em lotes, então nada foi feito.";
+"batchesControlStartCut" = "O serviço onde o projeto fica demorou demais para responder, então nenhum lote começou. As alterações mantêm o lugar na fila.";
 "batchesControlStartEmpty" = "%1$@ não tem nenhuma alteração esperando que possa entrar em um lote agora, então nenhum lote começou.";
+"batchesControlStartNone" = "Nenhuma das alterações esperando pôde entrar em um lote, então nenhum lote começou. A tarefa de cada alteração diz por quê.";
 "batchesControlStartOpen" = "%2$@ já tem %1$@ aberto, então nenhum lote novo começou. O próximo começa quando ele terminar.";
 "batchesControlStartOpenPaused" = "%2$@ já tem %1$@ aberto, então nenhum lote novo começou. Os lotes novos estão pausados, então o próximo espera até você começá-lo ou retomá-los.";
 "batchesControlStopEnded" = "Esse lote não está mais aberto nessa versão, então nada foi parado. O painel Lotes mostra como ele está agora.";
@@ -562,7 +564,11 @@
 "batchesPanelRerunPassed" = "passou ao rodar de novo";
 "batchesPanelResume" = "Retomar";
 "batchesPanelReviewFix" = "Revisar a correção";
+"batchesPanelStartFailed" = "“Começar agora” não funcionou às %2$@. %1$@";
 "batchesPanelStartNow" = "Começar agora";
+"batchesPanelStarting" = "começando";
+"batchesPanelStartingHeading" = "Um novo lote está começando";
+"batchesPanelStartingLine" = "O próximo lote está começando, pedido às %1$@.";
 "batchesPanelStateChecking" = "Verificando desde as %1$@";
 "batchesPanelStateCombining" = "Combinando as alterações de novo sobre o branch principal mais recente";
 "batchesPanelStateMerging" = "Verificações aprovadas; mesclando desde as %1$@";
@@ -2112,7 +2118,7 @@
 "feedBatchChecksNotCancelled" = "%3$@: %2$@ foi parado, mas as verificações ainda em andamento não foram canceladas onde o projeto fica, então elas seguem até terminar: %1$@";
 "feedBatchControlPause" = "novos lotes de %1$@ pausados";
 "feedBatchControlResume" = "novos lotes de %1$@ retomados";
-"feedBatchControlStartNow" = "próximo lote de %1$@ começado agora";
+"feedBatchControlStartNow" = "início imediato do próximo lote de %1$@ pedido";
 "feedBatchControlStop" = "lote #%1$@ de %2$@ parado; as alterações dele voltam a esperar, pausadas";
 "feedBatchControlStopOpen" = "lote aberto de %1$@ parado; as alterações dele voltam a esperar, pausadas";
 "feedBatchCreditMissing" = "%2$@: “%3$@” foi mesclada, e o commit dela não credita mais %1$@.";
@@ -2135,6 +2141,7 @@
 "feedBatchQueuedHost" = "%2$@: o host do projeto colocou %1$@ na fila de mesclagem do branch principal. Ele é mesclado lá assim que as verificações da fila passarem.";
 "feedBatchRetried" = "%2$@: %1$@ foi combinado de novo e as verificações rodam outra vez.";
 "feedBatchSentBack" = "%1$@: “%3$@” foi devolvida do lote: %2$@";
+"feedBatchStartFailed" = "%1$@: “Começar agora” não iniciou nenhum lote. %2$@";
 "feedBatchStoryTooLong" = "%2$@: %1$@ está aberto sem a história de %3$@: ela é mais longa do que cabe em uma descrição ou um comentário onde o projeto fica, então o lote não pode levá-la.";
 "feedBatchTrial" = "%2$@: %1$@ roda as verificações com a correção declarada antes de a correção ser aprovada. Quando a correção for aprovada nesta versão e estas verificações passarem, o lote é mesclado como está.";
 "feedBatchTrialFailed" = "%3$@: %2$@ continua retido porque estas verificações falharam com a correção declarada: %1$@. O tripulante da correção a repara em uma nova versão.";

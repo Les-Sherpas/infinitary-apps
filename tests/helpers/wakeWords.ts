@@ -175,6 +175,7 @@ export type OwnBatchWakeKind =
   | "batch-held"
   | "batch-stalled"
   | "batch-no-checks"
+  | "batch-start-failed"
   | "batch-unmerged"
   | "batch-sent-back"
   | "batch-rebuild"

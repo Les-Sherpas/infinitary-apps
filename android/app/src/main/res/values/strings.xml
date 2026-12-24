@@ -503,7 +503,9 @@
     <string name="automationWhenOnce">Once, %1$s</string>
     <string name="automationWhenWeekly">%1$s at %2$s</string>
     <string name="batchesControlNotBatched">%1$s does not send its changes in batches, so nothing was done.</string>
+    <string name="batchesControlStartCut">The project\'s host took too long to answer, so no batch started. The changes keep their place in line.</string>
     <string name="batchesControlStartEmpty">%1$s has no change in line that can go in a batch now, so no batch started.</string>
+    <string name="batchesControlStartNone">None of the changes in line could go in a batch, so no batch started. Each change\'s task says why.</string>
     <string name="batchesControlStartOpen">%2$s already has %1$s open, so no new batch started. The next one starts once it ends.</string>
     <string name="batchesControlStartOpenPaused">%2$s already has %1$s open, so no new batch started. New batches are paused, so the next one waits until you start it or resume new batches.</string>
     <string name="batchesControlStopEnded">That batch is no longer open at that version, so nothing was stopped. The Batches panel shows it as it is now.</string>
@@ -669,7 +671,11 @@
     <string name="batchesPanelRerunPassed">rerun passed</string>
     <string name="batchesPanelResume">Resume</string>
     <string name="batchesPanelReviewFix">Review the fix</string>
+    <string name="batchesPanelStartFailed">Start now did not work at %2$s. %1$s</string>
     <string name="batchesPanelStartNow">Start now</string>
+    <string name="batchesPanelStarting">starting</string>
+    <string name="batchesPanelStartingHeading">A new batch is starting</string>
+    <string name="batchesPanelStartingLine">The next batch is starting, asked for at %1$s.</string>
     <string name="batchesPanelStateChecking">Checking since %1$s</string>
     <string name="batchesPanelStateCombining">Combining the changes again on the newest main branch</string>
     <plurals name="batchesPanelStateMergeFailing">
@@ -2471,7 +2477,7 @@
     <string name="feedBatchChecksNotCancelled">%3$s: %2$s stopped, but the checks still running for it were not cancelled where the project lives, so they run until they finish: %1$s</string>
     <string name="feedBatchControlPause">paused new batches of %1$s</string>
     <string name="feedBatchControlResume">resumed new batches of %1$s</string>
-    <string name="feedBatchControlStartNow">started the next batch of %1$s now</string>
+    <string name="feedBatchControlStartNow">asked for the next batch of %1$s to start now</string>
     <string name="feedBatchControlStop">stopped batch #%1$s of %2$s; its changes wait in line, paused</string>
     <string name="feedBatchControlStopOpen">stopped the open batch of %1$s; its changes wait in line, paused</string>
     <string name="feedBatchCreditMissing">%2$s: \"%3$s\" merged, and its commit no longer credits %1$s.</string>
@@ -2502,6 +2508,7 @@
     <string name="feedBatchQueuedHost">%2$s: the project\'s host took %1$s into the main branch\'s merge queue. It merges there once the queue\'s checks pass.</string>
     <string name="feedBatchRetried">%2$s: %1$s was combined again and its checks run again.</string>
     <string name="feedBatchSentBack">%1$s: \"%3$s\" was sent back from its batch: %2$s</string>
+    <string name="feedBatchStartFailed">%1$s: Start now did not start a batch. %2$s</string>
     <string name="feedBatchStoryTooLong">%2$s: %1$s is open without the story of %3$s: it is longer than one description or comment holds where the project lives, so the batch cannot carry it.</string>
     <string name="feedBatchTrial">%2$s: %1$s runs its checks with its declared fix before the fix is approved. Once the fix is approved at this version and these checks pass, the batch merges as it is.</string>
     <string name="feedBatchTrialFailed">%3$s: %2$s stays held because %1$s failed with its declared fix. The fix\'s crewmate repairs it in a new version.</string>

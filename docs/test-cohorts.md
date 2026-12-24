@@ -521,6 +521,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/batches/combine.test.ts` | real git against a bare host, at the run's own priority | 10 s (Mac slowest 1.1 s) |
 | `src/core/batches/combine.stack.test.ts` | eight real Git parent/child and intervening-change combinations, at the run's own priority | 40 s (Mac matrix 7.9 s) |
 | `src/core/orchestrator/stackApproval.test.ts` | real Git, approvals, persisted batch practice and recovery over restarts, at the run's own priority | 25 s (Mac slowest case 4.4 s) |
+| `src/core/batches/leftovers.test.ts` | real git against a bare host, at the run's own priority | 20 s (Mac slowest 2.1 s) |
 | `src/core/batches/rebuild.excluded.test.ts` | real git and a disposable batch store, at the run's own priority | 20 s |
 | `src/core/batches/combine.held.test.ts` | real git against a bare host, at the run's own priority | 10 s (Mac slowest 1.64 s) |
 | `src/core/batches/combine.generated.test.ts` | real git against a bare host, at the run's own priority | 15 s (Mac slowest 2.6 s) |

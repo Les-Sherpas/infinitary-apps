@@ -527,8 +527,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:repos:move": (repoIds, target, expected) =>
       moveRepositories(services, repoIds, target, expected),
     "inf:repos:batch-answer": (repoId, answer) => services.batches.answerOrThrow(repoId, answer),
-    "inf:repos:batch-control": (repoId, control) =>
-      services.batches.controlOrThrow(repoId, control),
+    "inf:repos:batch-control": (repoId, control, wake?: boolean) =>
+      services.batches.controlOrThrow(repoId, control, wake),
     "inf:batches:list": () => batchesViewOf(services),
     "inf:repos:configure": async (repoId, changes) => {
       if (changes.contributionDestination !== undefined) {

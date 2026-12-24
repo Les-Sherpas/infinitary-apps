@@ -444,7 +444,9 @@
 "automationWhenOnce" = "Jednou, %1$@";
 "automationWhenWeekly" = "%1$@ v %2$@";
 "batchesControlNotBatched" = "Projekt %1$@ neposílá změny v dávkách, takže se nic nestalo.";
+"batchesControlStartCut" = "Hostitel projektu příliš dlouho neodpovídal, takže se žádná dávka nespustila. Změny si drží své místo ve frontě.";
 "batchesControlStartEmpty" = "Projekt %1$@ nemá žádnou čekající změnu, která by teď mohla jít do dávky, takže se žádná dávka nespustila.";
+"batchesControlStartNone" = "Žádná z čekajících změn nemohla jít do dávky, takže se žádná dávka nespustila. Proč, uvádí úkol každé změny.";
 "batchesControlStartOpen" = "Projekt %2$@ už má otevřenou dávku %1$@, takže se nová dávka nespustila. Další se spustí, až tahle skončí.";
 "batchesControlStartOpenPaused" = "Projekt %2$@ už má otevřenou dávku %1$@, takže se nová dávka nespustila. Nové dávky jsou pozastavené, takže další počká, dokud ji nespustíte nebo nové dávky neobnovíte.";
 "batchesControlStopEnded" = "Tato dávka už v této verzi není otevřená, takže se nic nezastavilo. Panel Dávky ji ukazuje v aktuálním stavu.";
@@ -562,7 +564,11 @@
 "batchesPanelRerunPassed" = "opakování prošlo";
 "batchesPanelResume" = "Obnovit";
 "batchesPanelReviewFix" = "Posoudit úpravu";
+"batchesPanelStartFailed" = "„Spustit hned“ v %2$@ se nepovedlo. %1$@";
 "batchesPanelStartNow" = "Spustit hned";
+"batchesPanelStarting" = "spouští se";
+"batchesPanelStartingHeading" = "Spouští se nová dávka";
+"batchesPanelStartingLine" = "Spouští se další dávka, vyžádaná v %1$@.";
 "batchesPanelStateChecking" = "Kontroly běží od %1$@";
 "batchesPanelStateCombining" = "Změny se znovu spojují na nejnovější hlavní větvi";
 "batchesPanelStateMerging" = "Kontroly prošly; slučuje se od %1$@";
@@ -2112,7 +2118,7 @@
 "feedBatchChecksNotCancelled" = "%3$@: dávka %2$@ se zastavila, ale kontroly, které pro ni ještě běží, se u hostitele projektu nezrušily, takže poběží až do konce: %1$@";
 "feedBatchControlPause" = "nové dávky projektu %1$@ pozastaveny";
 "feedBatchControlResume" = "nové dávky projektu %1$@ obnoveny";
-"feedBatchControlStartNow" = "další dávka projektu %1$@ spuštěna hned";
+"feedBatchControlStartNow" = "vyžádáno okamžité spuštění další dávky projektu %1$@";
 "feedBatchControlStop" = "dávka #%1$@ projektu %2$@ zastavena; její změny čekají v řadě, pozastavené";
 "feedBatchControlStopOpen" = "otevřená dávka projektu %1$@ zastavena; její změny čekají v řadě, pozastavené";
 "feedBatchCreditMissing" = "%2$@: změna „%3$@“ je sloučena a její commit už jako autory neuvádí: %1$@.";
@@ -2135,6 +2141,7 @@
 "feedBatchQueuedHost" = "%2$@: hostitel projektu zařadil dávku %1$@ do fronty sloučení hlavní větve. Sloučí se tam, jakmile projdou kontroly fronty.";
 "feedBatchRetried" = "%2$@: dávka %1$@ byla znovu sestavena a její kontroly běží znovu.";
 "feedBatchSentBack" = "%1$@: změna „%3$@“ byla vrácena ze své dávky: %2$@";
+"feedBatchStartFailed" = "%1$@: „Spustit hned“ nespustilo žádnou dávku. %2$@";
 "feedBatchStoryTooLong" = "%2$@: dávka %1$@ je otevřená bez příběhu těchto změn: %3$@. Je delší, než hostitel projektu pojme do jednoho popisu nebo komentáře, takže ho dávka nemůže nést.";
 "feedBatchTrial" = "%2$@: dávka %1$@ spouští kontroly s ohlášenou úpravou ještě před jejím schválením. Jakmile bude úprava v této verzi schválena a tyto kontroly projdou, dávka se sloučí tak, jak je.";
 "feedBatchTrialFailed" = "%3$@: dávka %2$@ zůstává zadržena, protože s ohlášenou úpravou selhaly tyto kontroly: %1$@. Člen posádky, který úpravu připravil, ji opraví v nové verzi.";

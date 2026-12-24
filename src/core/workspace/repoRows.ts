@@ -1,4 +1,10 @@
-import { type BatchRecord, batchRecordSchema, normalizeBatchRecord } from "@shared/batches";
+import {
+  type BatchAsks,
+  type BatchRecord,
+  batchAsksSchema,
+  batchRecordSchema,
+  normalizeBatchRecord,
+} from "@shared/batches";
 import { contributionRouteSchema } from "@shared/contributions";
 import { decisionCardsOf } from "@shared/decisionCards";
 import { forgeOf, type KnownForgeHost } from "@shared/forge";
@@ -36,6 +42,7 @@ export type Row = HostRow & {
   placement_requirements_json?: string | null;
   contribution_json?: string | null;
   batch_json?: string | null;
+  batch_asks_json?: string | null;
   no_checks_json?: string | null;
   batch_gap_minutes?: number | null;
   contributor_disclosure?: string | null;
@@ -47,7 +54,7 @@ export type Row = HostRow & {
 
 // i18n-exempt: a database statement's columns, read by no person
 export const ROW_COLUMNS =
-  "id, name, path, setup_kind, kind, origin, forge_kind, forge_host, delivery, autonomy, rigor, runs_on, placement_requirements_json, scope, contribution_json, batch_json, no_checks_json, batch_gap_minutes, contributor_disclosure, file_settings_json, review_gate_json, decision_cards, working_branch, forge_account";
+  "id, name, path, setup_kind, kind, origin, forge_kind, forge_host, delivery, autonomy, rigor, runs_on, placement_requirements_json, scope, contribution_json, batch_json, batch_asks_json, no_checks_json, batch_gap_minutes, contributor_disclosure, file_settings_json, review_gate_json, decision_cards, working_branch, forge_account";
 
 export function fromRow(
   row: Row,
@@ -78,6 +85,7 @@ export function fromRow(
         }
       : {}),
     ...(row.batch_json ? readBatch(row.batch_json) : {}),
+    ...(row.batch_asks_json ? batchAsksOf(row.batch_asks_json) : {}),
     ...(row.no_checks_json ? noChecksOf(row.no_checks_json) : {}),
     ...(row.batch_gap_minutes ? { batchGap: row.batch_gap_minutes } : {}),
     ...(row.contributor_disclosure != null
@@ -114,6 +122,16 @@ export function batchOf(json: string): { batch?: BatchRecord } {
   try {
     const parsed = batchRecordSchema.safeParse(JSON.parse(json));
     return parsed.success ? { batch: normalizeBatchRecord(parsed.data) } : {};
+  } catch {
+    return {};
+  }
+}
+
+/** The saved batch controls; a garbled value reads as none. */
+export function batchAsksOf(json: string): { batchAsks?: BatchAsks } {
+  try {
+    const parsed = batchAsksSchema.safeParse(JSON.parse(json));
+    return parsed.success ? { batchAsks: parsed.data } : {};
   } catch {
     return {};
   }

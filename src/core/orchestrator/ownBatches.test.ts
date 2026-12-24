@@ -374,6 +374,37 @@ describe("the batches of a person's own, wired to the task record", () => {
     expect(told()).toHaveLength(1);
   });
 
+  // Intent: INF-17435: "A start that fails says so on the panel and in Activity, and wakes the
+  // first mate if it asked."
+  it("tells the first mate once why the start-now it asked for started no batch, and nobody when the captain pressed it", async () => {
+    const at = home((forge) => standInGit(forge, new Set([PARSER.id, EXPORT.id])));
+    // Paused, so only a Start now takes the line into a batch.
+    await at.batches().control(REPO, { control: "pause" });
+    at.approve(PARSER);
+    await at.pass();
+    expect(await at.batches().control(REPO, { control: "start-now" })).toBeUndefined();
+    await at.pass();
+    const told = () => at.heard.told.map((t) => t.wake);
+    expect(told()).toEqual([]);
+
+    await at.batches().control(REPO, { control: "pause" });
+    at.approve(EXPORT);
+    await at.pass();
+    expect(await at.batches().control(REPO, { control: "start-now" }, true)).toBeUndefined();
+    await at.pass();
+    expect(told()).toEqual([
+      {
+        facts: {
+          kind: "batch-start-failed",
+          project: { id: REPO, name: "meter" },
+          reason:
+            "None of the changes in line could go in a batch, so no batch started. Each change's task says why.",
+        },
+        once: expect.stringMatching(new RegExp(`^batch-start-failed:${REPO}:\\d+$`)),
+      },
+    ]);
+  });
+
   it("wakes the one change's own task when a batch of one fails, and tells the first mate nothing", async () => {
     const at = home();
     at.approve(PARSER);

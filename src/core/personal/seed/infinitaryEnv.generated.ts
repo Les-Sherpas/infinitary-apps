@@ -582,6 +582,10 @@ declare module "@infinitary/contracts" {
     nextBatchAt: number | null;
     /** When the captain paused new batches, or null while they form; absent from a home before batch controls. */
     paused?: number | null;
+    /** Since when a Start now waits for its batch to open; absent with none, or from an older home. */
+    starting?: number;
+    /** The last Start now, when it started no batch, and why in the captain's language. */
+    startFailed?: { at: number; reason: string };
     /** Waiting-line practice ran against a verified snapshot of the currently held batch. */
     practiceOnHeld?: boolean;
     /** Waiting-line practice ran against the early run's commit of the stale held batch ahead. */

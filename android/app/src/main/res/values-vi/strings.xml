@@ -489,7 +489,9 @@
     <string name="automationWhenOnce">Một lần, %1$s</string>
     <string name="automationWhenWeekly">%1$s lúc %2$s</string>
     <string name="batchesControlNotBatched">%1$s không gửi thay đổi theo lô nên không có gì được thực hiện.</string>
+    <string name="batchesControlStartCut">Nơi lưu trữ dự án phản hồi quá lâu nên không có lô nào khởi chạy. Các thay đổi vẫn giữ chỗ trong hàng chờ.</string>
     <string name="batchesControlStartEmpty">%1$s không có thay đổi nào trong hàng chờ có thể vào lô lúc này nên không có lô nào khởi chạy.</string>
+    <string name="batchesControlStartNone">Không thay đổi nào trong hàng chờ vào được lô nên không có lô nào khởi chạy. Tác vụ của từng thay đổi nêu lý do.</string>
     <string name="batchesControlStartOpen">%2$s đã có %1$s đang mở nên không có lô mới nào khởi chạy. Lô tiếp theo sẽ bắt đầu sau khi lô này kết thúc.</string>
     <string name="batchesControlStartOpenPaused">%2$s đã có %1$s đang mở nên không có lô mới nào khởi chạy. Các lô mới đang tạm dừng, nên lô tiếp theo sẽ chờ đến khi bạn bắt đầu hoặc tiếp tục các lô mới.</string>
     <string name="batchesControlStopEnded">Lô đó không còn mở ở phiên bản ấy nữa nên không có gì bị dừng. Bảng Lô hiển thị trạng thái hiện tại của lô.</string>
@@ -643,7 +645,11 @@
     <string name="batchesPanelRerunPassed">chạy lại đã đạt</string>
     <string name="batchesPanelResume">Tiếp tục</string>
     <string name="batchesPanelReviewFix">Xem bản sửa</string>
+    <string name="batchesPanelStartFailed">“Bắt đầu ngay” lúc %2$s không thành công. %1$s</string>
     <string name="batchesPanelStartNow">Bắt đầu ngay</string>
+    <string name="batchesPanelStarting">đang bắt đầu</string>
+    <string name="batchesPanelStartingHeading">Lô mới đang bắt đầu</string>
+    <string name="batchesPanelStartingLine">Lô tiếp theo đang bắt đầu, được yêu cầu lúc %1$s.</string>
     <string name="batchesPanelStateChecking">Đang kiểm tra từ %1$s</string>
     <string name="batchesPanelStateCombining">Đang kết hợp lại các thay đổi trên nhánh chính mới nhất</string>
     <plurals name="batchesPanelStateMergeFailing">
@@ -2382,7 +2388,7 @@
     <string name="feedBatchChecksNotCancelled">%3$s: %2$s đã dừng, nhưng các kiểm tra vẫn đang chạy cho lô này không được hủy tại nơi lưu trữ dự án, nên chúng sẽ chạy cho đến khi xong: %1$s</string>
     <string name="feedBatchControlPause">đã tạm dừng các lô mới của %1$s</string>
     <string name="feedBatchControlResume">đã tiếp tục các lô mới của %1$s</string>
-    <string name="feedBatchControlStartNow">đã bắt đầu ngay lô tiếp theo của %1$s</string>
+    <string name="feedBatchControlStartNow">đã yêu cầu bắt đầu ngay lô tiếp theo của %1$s</string>
     <string name="feedBatchControlStop">đã dừng lô #%1$s của %2$s; các thay đổi của lô quay lại hàng chờ, tạm dừng</string>
     <string name="feedBatchControlStopOpen">đã dừng lô đang mở của %1$s; các thay đổi của lô quay lại hàng chờ, tạm dừng</string>
     <string name="feedBatchCreditMissing">%2$s: “%3$s” đã được gộp, nhưng commit của nó không còn ghi nhận %1$s.</string>
@@ -2411,6 +2417,7 @@
     <string name="feedBatchQueuedHost">%2$s: máy chủ dự án đã đưa %1$s vào hàng chờ gộp của nhánh chính. Lô sẽ được gộp ở đó khi các kiểm tra của hàng chờ đạt.</string>
     <string name="feedBatchRetried">%2$s: %1$s đã được gom lại và các kiểm tra đang chạy lại.</string>
     <string name="feedBatchSentBack">%1$s: “%3$s” đã bị gửi trả lại từ lô của nó: %2$s</string>
+    <string name="feedBatchStartFailed">%1$s: “Bắt đầu ngay” không khởi chạy lô nào. %2$s</string>
     <string name="feedBatchStoryTooLong">%2$s: %1$s đang mở mà chưa có bản mô tả của %3$s: bản mô tả này dài hơn mức một phần mô tả hoặc một nhận xét tại nơi lưu trữ dự án có thể chứa, nên lô không thể mang theo nó.</string>
     <string name="feedBatchTrial">%2$s: %1$s đang chạy các kiểm tra cùng bản sửa đã khai báo trước khi bản sửa được duyệt. Khi bản sửa được duyệt ở phiên bản này và các kiểm tra này đạt, lô sẽ được gộp nguyên trạng.</string>
     <string name="feedBatchTrialFailed">%3$s: %2$s vẫn đang tạm giữ vì %1$s thất bại với bản sửa đã khai báo. Thủy thủ phụ trách bản sửa đang sửa lại ở một phiên bản mới.</string>

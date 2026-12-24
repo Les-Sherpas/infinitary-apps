@@ -12,7 +12,13 @@ import {
   unlinkSync,
 } from "node:fs";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
-import { type BatchRecord, batchRecordSchema, normalizeBatchRecord } from "@shared/batches";
+import {
+  type BatchAsks,
+  type BatchRecord,
+  batchAsksSchema,
+  batchRecordSchema,
+  normalizeBatchRecord,
+} from "@shared/batches";
 import {
   type ContributionRoute,
   contributionOriginMatches,
@@ -1141,6 +1147,8 @@ export class RepoRegistry {
       !normalized.rebuilds?.length &&
       // The batches that ended in the last day stay for the Batches panel (docs/forge.md, "The Batches panel").
       !normalized.finished?.length &&
+      // A push under way is read back though its changes left the line meanwhile.
+      !normalized.pushing &&
       // The captain's pause holds with nothing in line, so the next approval waits too.
       !normalized.paused;
     const json = empty ? null : JSON.stringify(batchRecordSchema.parse(normalized));
@@ -1150,6 +1158,24 @@ export class RepoRegistry {
     const next = this.get(id) as RepoView;
     for (const listener of [...this.batchListeners]) listener(next);
     return next;
+  }
+
+  /**
+   * A project's saved batch controls (docs/forge.md, "Batch controls"), written by `Batches`
+   * alone and apart from its batch record, which a running pass saves whole. The batch
+   * listeners hear a change.
+   */
+  recordBatchAsks(id: string, asks: BatchAsks): void {
+    const repo = this.get(id);
+    if (!repo) return;
+    const empty = asks.waiting.length === 0 && !asks.failed;
+    const json = empty ? null : JSON.stringify(batchAsksSchema.parse(asks));
+    if (json === (repo.batchAsks ? JSON.stringify(repo.batchAsks) : null)) return;
+    // i18n-exempt: SQL, never shown
+    this.db.prepare("UPDATE repos SET batch_asks_json = ? WHERE id = ?").run(json, id);
+    this.projection?.delete(id);
+    const next = this.get(id) as RepoView;
+    for (const listener of [...this.batchListeners]) listener(next);
   }
 
   /**

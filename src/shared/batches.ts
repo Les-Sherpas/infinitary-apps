@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { formatTime, servedDateTime } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
+import { saidSchema } from "./i18n/said.ts";
 
 /**
  * Batches of your own (docs/forge.md, "Batches of your own"): one person's
@@ -573,6 +574,43 @@ export const batchRebuildSchema = z.object({
 });
 export type BatchRebuild = z.infer<typeof batchRebuildSchema>;
 
+/**
+ * A combined batch from just before its push until the app knows how that push ended
+ * (docs/forge.md, "A push that is cut"): the branch, the version and what the combine carried, so
+ * a push cut at its time limit, or by the app closing, is read back and carried on, or sent
+ * again, instead of combined again. An older app drops it and combines again.
+ */
+export const batchPushingSchema = z.object({
+  branch: z.string(),
+  origin: z.string().nullable(),
+  head: z.string(),
+  base: z.string(),
+  /** The version the branch had where the project lives, or null for a new branch. */
+  expected: z.string().nullable(),
+  /** When it was combined (epoch ms), which the project's batch gap counts from. */
+  at: z.number(),
+  /** The open batch combined again, rather than a new batch from the line. */
+  again: z.literal(true).optional(),
+  members: z.array(batchMemberSchema),
+  /** Each change the combine left out, with why, as `Combined.leftOut` (src/core/batches/combine.ts). */
+  leftOut: z.array(
+    z.object({
+      change: batchChangeSchema,
+      reason: z.string(),
+      ahead: z.string().optional(),
+      clash: z.literal(true).optional(),
+      stackFrom: z.string().optional(),
+      stackMain: z.object({ branch: z.string(), head: z.string() }).optional(),
+      stackLanded: z.literal(true).optional(),
+      alone: z.literal(true).optional(),
+      behind: z.literal(true).optional(),
+      stacked: z.literal(true).optional(),
+    }),
+  ),
+  waiting: z.array(batchChangeSchema).optional(),
+});
+export type BatchPushing = z.infer<typeof batchPushingSchema>;
+
 const batchRecordShape = z.object({
   line: z.array(batchChangeSchema),
   open: openBatchSchema.optional(),
@@ -640,6 +678,7 @@ const batchRecordShape = z.object({
    * once no told rebuild names it.
    */
   practiced: z.array(z.string()).optional(),
+  pushing: batchPushingSchema.optional(),
 });
 /**
  * An interface, not an alias, with the schema typed by it, so the IPC contract that embeds a
@@ -870,6 +909,48 @@ export const batchControlSchema = z.discriminatedUnion("control", [
 ]);
 export type BatchControl = z.infer<typeof batchControlSchema>;
 export const BATCH_CONTROLS = ["start-now", "pause", "resume", "stop"] as const;
+
+/** A control saved until a turn at the project's batches carries it out; Stop is answered by its own turn. */
+export const batchAskSchema = z.object({
+  control: z.enum(["start-now", "pause", "resume"]),
+  /** When it was asked (epoch ms): a pause counts from it. */
+  at: z.number(),
+  /** The first mate asked, so it hears of a start that fails. */
+  wake: z.literal(true).optional(),
+});
+export type BatchAsk = z.infer<typeof batchAskSchema>;
+
+/**
+ * A project's saved batch controls (docs/forge.md, "Batch controls"), kept apart from
+ * `BatchRecord`: a pass saves the record it read whole, so a press written there while it runs
+ * would be lost. An older app ignores them.
+ */
+export const batchAsksSchema = z.object({
+  /** In the order they were asked. */
+  waiting: z.array(batchAskSchema),
+  /** The last Start now that started no batch, until a batch opens or a control is asked again. */
+  failed: z
+    .object({
+      at: z.number(),
+      /** Why, in English, or as the host or git said it. */
+      reason: z.string(),
+      /** The app's own words for why, which a view says in the captain's language. */
+      said: saidSchema.optional(),
+    })
+    .optional(),
+});
+export type BatchAsks = z.infer<typeof batchAsksSchema>;
+
+/** The pause as it stands once every waiting ask is carried out: what every reader shows. */
+export function pauseAfter(
+  record: Pick<BatchRecord, "paused"> | undefined,
+  asks: BatchAsks | undefined,
+): BatchRecord["paused"] {
+  let paused = record?.paused;
+  for (const ask of asks?.waiting ?? [])
+    paused = ask.control === "pause" ? (paused ?? { at: ask.at }) : undefined;
+  return paused;
+}
 
 /**
  * When the project's next batch may form under its gap (epoch ms), or
@@ -1200,6 +1281,10 @@ export const batchesViewSchema = z.object({
        * as `head` and `stopped` below: a home from before batch controls sends none.
        */
       paused: z.number().nullable().optional(),
+      /** Since when a Start now waits for its batch to open; absent with none, and from an older home. */
+      starting: z.number().optional(),
+      /** The last Start now, when it started no batch, and why. */
+      startFailed: z.object({ at: z.number(), reason: z.string() }).optional(),
       /** Waiting-line practice ran against a verified snapshot of the currently held batch. */
       practiceOnHeld: z.boolean().optional(),
       /**

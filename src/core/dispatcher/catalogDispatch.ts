@@ -65,13 +65,17 @@ export type CoreHandlers = {
  * Where the captain's words for a direction change were heard is who asked,
  * never what the request says (docs/knowledge.md, "Heard from the
  * captain"): the captain's own window, or the words the first mate cited,
- * which `heardDirection` checked before the actor carried them.
+ * which `heardDirection` checked before the actor carried them. The first
+ * mate's own Start now also wakes it when it fails (docs/forge.md, "Batch
+ * controls"); the captain's shows on the panel alone.
  */
 export function heardFromActor<A extends readonly unknown[]>(
   channel: string,
   args: A,
   actor: ActionActor,
 ): A {
+  if (channel === "inf:repos:batch-control" && actor.kind === "firstmate")
+    return [...args, true] as unknown as A;
   if (channel !== "inf:knowledge:direction:set") return args;
   const { heard: _claimed, ...change } = args[0] as KnowledgeDirectionChange;
   const heard: KnowledgeDirectionHeard | undefined =

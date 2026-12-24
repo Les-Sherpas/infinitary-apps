@@ -489,7 +489,9 @@
     <string name="automationWhenOnce">1回、%1$s</string>
     <string name="automationWhenWeekly">%1$s %2$s</string>
     <string name="batchesControlNotBatched">%1$s は変更を一括プルリクエストで送っていないため、何もしていません。</string>
+    <string name="batchesControlStartCut">プロジェクトのホストの応答に時間がかかりすぎたため、一括プルリクエストは始まっていません。変更は待機中の順番のままです。</string>
     <string name="batchesControlStartEmpty">%1$s には今一括プルリクエストに入れられる待機中の変更がないため、何も始めていません。</string>
+    <string name="batchesControlStartNone">待機中の変更はどれも一括プルリクエストに入れられなかったため、始まっていません。理由は各変更のタスクにあります。</string>
     <string name="batchesControlStartOpen">%2$s ではすでに %1$s が開いているため、新しい一括プルリクエストは始めていません。次はそれが終わってから始まります。</string>
     <string name="batchesControlStartOpenPaused">%2$s ではすでに %1$s が開いているため、新しい一括プルリクエストは始めていません。新しい一括プルリクエストは一時停止中なので、次はあなたが開始するか再開するまで待ちます。</string>
     <string name="batchesControlStopEnded">その一括プルリクエストはそのバージョンではもう開いていないため、何も停止していません。一括プルリクエストのパネルに現在の状態が表示されます。</string>
@@ -643,7 +645,11 @@
     <string name="batchesPanelRerunPassed">再実行で合格</string>
     <string name="batchesPanelResume">再開</string>
     <string name="batchesPanelReviewFix">修正を確認</string>
+    <string name="batchesPanelStartFailed">%2$s の「今すぐ開始」はうまくいきませんでした。%1$s</string>
     <string name="batchesPanelStartNow">今すぐ開始</string>
+    <string name="batchesPanelStarting">開始中</string>
+    <string name="batchesPanelStartingHeading">新しい一括プルリクエストを開始中</string>
+    <string name="batchesPanelStartingLine">次の一括プルリクエストを開始しています（%1$s に依頼）。</string>
     <string name="batchesPanelStateChecking">%1$s からチェック中</string>
     <string name="batchesPanelStateCombining">最新のメインブランチで変更をまとめ直しています</string>
     <plurals name="batchesPanelStateMergeFailing">
@@ -2382,7 +2388,7 @@
     <string name="feedBatchChecksNotCancelled">%3$s：%2$s を停止しましたが、実行中のチェックをプロジェクトの置き場所で取り消せなかったため、終わるまで実行されます：%1$s</string>
     <string name="feedBatchControlPause">%1$s の新しい一括プルリクエストを一時停止しました</string>
     <string name="feedBatchControlResume">%1$s の新しい一括プルリクエストを再開しました</string>
-    <string name="feedBatchControlStartNow">%1$s の次の一括プルリクエストを今すぐ開始しました</string>
+    <string name="feedBatchControlStartNow">%1$s の次の一括プルリクエストを今すぐ開始するよう依頼しました</string>
     <string name="feedBatchControlStop">%2$s の一括プルリクエスト #%1$s を停止しました。変更は待機に戻り、一時停止中です</string>
     <string name="feedBatchControlStopOpen">%1$s の開いている一括プルリクエストを停止しました。変更は待機に戻り、一時停止中です</string>
     <string name="feedBatchCreditMissing">%2$s：「%3$s」をマージしましたが、そのコミットに %1$s のクレジットがありません。</string>
@@ -2411,6 +2417,7 @@
     <string name="feedBatchQueuedHost">%2$s：プロジェクトのホストが %1$s をメインブランチのマージキューに入れました。キューのチェックに合格すると、そこでマージされます。</string>
     <string name="feedBatchRetried">%2$s：%1$s をまとめ直し、チェックを再び実行しています。</string>
     <string name="feedBatchSentBack">%1$s：「%3$s」が一括プルリクエストから差し戻されました：%2$s</string>
+    <string name="feedBatchStartFailed">%1$s：「今すぐ開始」で一括プルリクエストは始まりませんでした。%2$s</string>
     <string name="feedBatchStoryTooLong">%2$s：%1$s は %3$s のストーリーなしで開いています。ストーリーがプロジェクトの保管先で説明やコメント1件に収まる長さを超えているため、この一括プルリクエストには含められません。</string>
     <string name="feedBatchTrial">%2$s：%1$s は、宣言された修正が承認される前に、その修正を含めてチェックを実行しています。修正がこのバージョンで承認され、これらのチェックが通れば、バッチはそのままマージされます。</string>
     <string name="feedBatchTrialFailed">%3$s：宣言された修正を含めて次のチェックが失敗したため、%2$s は保留のままです：%1$s。修正の乗組員が新しいバージョンで直します。</string>

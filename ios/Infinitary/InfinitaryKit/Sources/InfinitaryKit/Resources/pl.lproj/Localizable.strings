@@ -444,7 +444,9 @@
 "automationWhenOnce" = "Jednorazowo, %1$@";
 "automationWhenWeekly" = "%1$@ o %2$@";
 "batchesControlNotBatched" = "Projekt %1$@ nie wysyła swoich zmian w pakietach, więc nic nie zrobiono.";
+"batchesControlStartCut" = "Serwis, w którym znajduje się projekt, zbyt długo nie odpowiadał, więc nie uruchomiono żadnego pakietu. Zmiany zachowują miejsce w kolejce.";
 "batchesControlStartEmpty" = "W projekcie %1$@ nie ma w kolejce zmiany, która mogłaby teraz wejść do pakietu, więc nie uruchomiono żadnego pakietu.";
+"batchesControlStartNone" = "Żadna z czekających zmian nie mogła wejść do pakietu, więc nie uruchomiono żadnego pakietu. Zadanie każdej zmiany podaje powód.";
 "batchesControlStartOpen" = "W projekcie %2$@ jest już otwarty pakiet %1$@, więc nie uruchomiono nowego. Następny ruszy, gdy ten się zakończy.";
 "batchesControlStartOpenPaused" = "W projekcie %2$@ jest już otwarty pakiet %1$@, więc nie uruchomiono nowego. Nowe pakiety są na pauzie, więc następny poczeka, aż go uruchomisz albo wznowisz nowe pakiety.";
 "batchesControlStopEnded" = "Ten pakiet nie jest już otwarty w tej wersji, więc niczego nie przerwano. Panel Pakiety pokazuje jego obecny stan.";
@@ -562,7 +564,11 @@
 "batchesPanelRerunPassed" = "ponowne uruchomienie zaliczone";
 "batchesPanelResume" = "Wznów";
 "batchesPanelReviewFix" = "Przejrzyj poprawkę";
+"batchesPanelStartFailed" = "„Uruchom teraz” o %2$@ nie zadziałało. %1$@";
 "batchesPanelStartNow" = "Uruchom teraz";
+"batchesPanelStarting" = "uruchamianie";
+"batchesPanelStartingHeading" = "Uruchamia się nowy pakiet";
+"batchesPanelStartingLine" = "Uruchamia się następny pakiet, zlecony o %1$@.";
 "batchesPanelStateChecking" = "Kontrole trwają od %1$@";
 "batchesPanelStateCombining" = "Ponowne łączenie zmian na najnowszej gałęzi głównej";
 "batchesPanelStateMerging" = "Kontrole zaliczone; scalanie trwa od %1$@";
@@ -2112,7 +2118,7 @@
 "feedBatchChecksNotCancelled" = "%3$@: pakiet %2$@ przerwano, ale trwających jeszcze kontroli nie anulowano tam, gdzie znajduje się projekt, więc będą działać do końca: %1$@";
 "feedBatchControlPause" = "zapauzowano nowe pakiety w projekcie %1$@";
 "feedBatchControlResume" = "wznowiono nowe pakiety w projekcie %1$@";
-"feedBatchControlStartNow" = "uruchomiono teraz następny pakiet w projekcie %1$@";
+"feedBatchControlStartNow" = "poproszono o uruchomienie teraz następnego pakietu w projekcie %1$@";
 "feedBatchControlStop" = "przerwano pakiet #%1$@ w projekcie %2$@; jego zmiany czekają w kolejce, na pauzie";
 "feedBatchControlStopOpen" = "przerwano otwarty pakiet w projekcie %1$@; jego zmiany czekają w kolejce, na pauzie";
 "feedBatchCreditMissing" = "%2$@: zmianę „%3$@” scalono, ale jej commit nie wymienia już tych osób: %1$@.";
@@ -2135,6 +2141,7 @@
 "feedBatchQueuedHost" = "%2$@: hosting projektu przyjął pakiet %1$@ do kolejki scalania gałęzi głównej. Pakiet zostanie tam scalony, gdy kontrole kolejki zostaną zaliczone.";
 "feedBatchRetried" = "%2$@: pakiet %1$@ połączono ponownie i ponownie uruchomiono jego kontrole.";
 "feedBatchSentBack" = "%1$@: zmianę „%3$@” odesłano z pakietu: %2$@";
+"feedBatchStartFailed" = "%1$@: „Uruchom teraz” nie uruchomiło żadnego pakietu. %2$@";
 "feedBatchStoryTooLong" = "%2$@: pakiet %1$@ jest otwarty bez opisu zmiany %3$@: jest dłuższy, niż mieści jeden opis lub komentarz tam, gdzie znajduje się projekt, więc pakiet nie może go dołączyć.";
 "feedBatchTrial" = "%2$@: pakiet %1$@ uruchamia kontrole z zadeklarowaną poprawką, zanim poprawka zostanie zatwierdzona. Gdy poprawka zostanie zatwierdzona w tej wersji, a te kontrole zostaną zaliczone, pakiet zostanie scalony bez zmian.";
 "feedBatchTrialFailed" = "%3$@: pakiet %2$@ pozostaje wstrzymany, ponieważ z zadeklarowaną poprawką nie zaliczono: %1$@. Członek załogi odpowiedzialny za poprawkę naprawi ją w nowej wersji.";

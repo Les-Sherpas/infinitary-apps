@@ -444,7 +444,9 @@
 "automationWhenOnce" = "Once, %1$@";
 "automationWhenWeekly" = "%1$@ at %2$@";
 "batchesControlNotBatched" = "%1$@ does not send its changes in batches, so nothing was done.";
+"batchesControlStartCut" = "The project's host took too long to answer, so no batch started. The changes keep their place in line.";
 "batchesControlStartEmpty" = "%1$@ has no change in line that can go in a batch now, so no batch started.";
+"batchesControlStartNone" = "None of the changes in line could go in a batch, so no batch started. Each change's task says why.";
 "batchesControlStartOpen" = "%2$@ already has %1$@ open, so no new batch started. The next one starts once it ends.";
 "batchesControlStartOpenPaused" = "%2$@ already has %1$@ open, so no new batch started. New batches are paused, so the next one waits until you start it or resume new batches.";
 "batchesControlStopEnded" = "That batch is no longer open at that version, so nothing was stopped. The Batches panel shows it as it is now.";
@@ -562,7 +564,11 @@
 "batchesPanelRerunPassed" = "rerun passed";
 "batchesPanelResume" = "Resume";
 "batchesPanelReviewFix" = "Review the fix";
+"batchesPanelStartFailed" = "Start now did not work at %2$@. %1$@";
 "batchesPanelStartNow" = "Start now";
+"batchesPanelStarting" = "starting";
+"batchesPanelStartingHeading" = "A new batch is starting";
+"batchesPanelStartingLine" = "The next batch is starting, asked for at %1$@.";
 "batchesPanelStateChecking" = "Checking since %1$@";
 "batchesPanelStateCombining" = "Combining the changes again on the newest main branch";
 "batchesPanelStateMerging" = "Checks passed; merging since %1$@";
@@ -2112,7 +2118,7 @@
 "feedBatchChecksNotCancelled" = "%3$@: %2$@ stopped, but the checks still running for it were not cancelled where the project lives, so they run until they finish: %1$@";
 "feedBatchControlPause" = "paused new batches of %1$@";
 "feedBatchControlResume" = "resumed new batches of %1$@";
-"feedBatchControlStartNow" = "started the next batch of %1$@ now";
+"feedBatchControlStartNow" = "asked for the next batch of %1$@ to start now";
 "feedBatchControlStop" = "stopped batch #%1$@ of %2$@; its changes wait in line, paused";
 "feedBatchControlStopOpen" = "stopped the open batch of %1$@; its changes wait in line, paused";
 "feedBatchCreditMissing" = "%2$@: \"%3$@\" merged, and its commit no longer credits %1$@.";
@@ -2135,6 +2141,7 @@
 "feedBatchQueuedHost" = "%2$@: the project's host took %1$@ into the main branch's merge queue. It merges there once the queue's checks pass.";
 "feedBatchRetried" = "%2$@: %1$@ was combined again and its checks run again.";
 "feedBatchSentBack" = "%1$@: \"%3$@\" was sent back from its batch: %2$@";
+"feedBatchStartFailed" = "%1$@: Start now did not start a batch. %2$@";
 "feedBatchStoryTooLong" = "%2$@: %1$@ is open without the story of %3$@: it is longer than one description or comment holds where the project lives, so the batch cannot carry it.";
 "feedBatchTrial" = "%2$@: %1$@ runs its checks with its declared fix before the fix is approved. Once the fix is approved at this version and these checks pass, the batch merges as it is.";
 "feedBatchTrialFailed" = "%3$@: %2$@ stays held because %1$@ failed with its declared fix. The fix's crewmate repairs it in a new version.";

@@ -84,7 +84,7 @@ export function createOwnBatches(owners: {
   /** The open batch's checks reading changed (`Batches.checksReading`). */
   checksRead?: (repoId: string) => void;
   /** The combine, the push and the read of merged commits; git's own where left out. */
-  git?: Pick<BatchesOptions, "combine" | "push" | "landed" | "branchName">;
+  git?: Pick<BatchesOptions, "combine" | "push" | "landed" | "branchName" | "leftovers">;
   /**
    * What the stuck rule reads (`batchHoldState`): `batches.list`'s answer
    * and the board's rows, or null before the board is read. Absent, no
@@ -517,6 +517,21 @@ export function createOwnBatches(owners: {
             members: open.members.map((member) => tasks.get(member.taskId)?.key ?? member.taskId),
           },
           once: `batch-no-checks:${repo.id}:${open.head}`,
+        },
+        "agent",
+      ),
+    // The first mate's start-now was answered before the batch formed, so one that started none
+    // reaches it here.
+    startFailed: ({ repo, reason, at }) =>
+      owners.firstmate()?.notifyOp(
+        {
+          facts: {
+            kind: "batch-start-failed",
+            project: { id: repo.id, name: repo.name },
+            // i18n-exempt: ends a host's or git's own words as a sentence of the wake
+            reason: /[.!?]$/.test(reason) ? reason : `${reason}.`,
+          },
+          once: `batch-start-failed:${repo.id}:${at}`,
         },
         "agent",
       ),

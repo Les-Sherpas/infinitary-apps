@@ -1752,6 +1752,7 @@ A crewmate's own write, such as a declared fix or a confirmed story, that has no
 A story's confirmation whose write was dropped leaves the story unconfirmed, so the merge card's walk stops with those words and its next call confirms the story again (`ChangePresentations.unconfirmBranch`).
 A declaration that the held batch passed with the repair's own fix withdrawn takes one turn, so the pass it asks for never comes between the two.
 A write the app makes for the captain, such as the approval a merge click records, a withdrawal or a control from Settings, is never dropped.
+Start now, Pause and Resume are answered before their turn comes: each is saved first, outside the record a running pass keeps ("Batch controls").
 A pass that takes a minute or longer logs one line with the time each of its phases took (`passPhases`).
 Checks all passed or skipped, with the host reading the pull request as mergeable, merge it; a reading where no check ran, none at all or only skipped ones, counts as passed only on a host that runs no checks, or in a project recorded as running none a minute after the batch's push ("A project with no checks"); a member's declaration for its own branch never counts for the batch.
 A held batch's early run reads its run's commit by the same rule, from that run's push.
@@ -2293,13 +2294,38 @@ Under the waiting row the panel offers Start now and Pause, or Start now and Res
 A held batch offers no Stop.
 A refused control says why in the panel, under the row it belongs to.
 A control stays disabled while its own answer is on its way, and only that one: the computer's new value can draw before the answer that made it, so Resume can show while Pause's answer is still coming, and a press on it then goes to the computer, which takes the project's controls one at a time in the order they came.
+While a saved Start now has no batch yet (`starting` on `batches.list`), the panel says the next batch is starting and for how long, the collapsed header says so too, and Start now is not offered.
+A Start now that failed shows why and when under the waiting row (`startFailed`) until the next control, the next batch or a day passes, whichever comes first.
 The controls join the rows' Tab stop, and the commands Start the next batch now, Pause new batches, Resume new batches and Stop the open batch reach them with no default keys.
-A control pressed in the panel hands the keyboard to what replaces it once that draws: Pause to Resume, Resume to Pause (or the open batch when none waits), Stop to the waiting row and Start now to the batch it formed (`focusAfter`).
+A control pressed in the panel hands the keyboard to what replaces it once that draws: Pause to Resume, Resume to Pause (or the open batch when none waits), Stop to the waiting row and Start now to the batch it formed, or back to Start now when the start failed (`focusAfter`).
 After Pause or Resume it stays on the control until the panel draws the pause set or cleared (`showsResult`), since a `batches.list` answer read before the control took can still arrive after it; a refused control keeps it, and a person who moves it meanwhile keeps it where they put it.
 A window on another computer and Infinitary on iPhone and iPad show the controls once the first mate lists `panel-settings-from-a-view` and the device may do more than read (`docs/ui-plugins.md`, "Changing settings").
 While new batches are paused the waiting row trails "paused" and how long in the captain's color, the line says when the captain paused them, the collapsed header is bright, the panel stays on the rail, and the details card says so; a stopped batch shows in Last day as "stopped by you".
 
 Evidence: `src/core/batches/view.test.ts`, `line.test.ts` ("a batch that ended"), `batches.test.ts` ("the open batch's checks reading"), `src/shared/batches.test.ts` ("what happens next to a change left out of its batch"), the browser test `tests/browser/batches-panel-focus-handoff.test.tsx`, which draws a stale answer between each control and its result, the browser test `tests/browser/batches-details-focus.test.tsx`, which presses a batch's row and reads where the card opens, the browser test `tests/browser/batches-details-waiting-table.test.tsx`, which reads each waiting change's state and when it joins under their headings at the wide card's width, and the journey `tests/e2e/batch-panel.spec.ts`, which walks the panel and its details card by keys on a disposable GitHub.
+
+### A push that is cut
+
+Each git command that reaches the host has 30 seconds (`REMOTE_TIMEOUT_MS`), and a push cut there can still have landed.
+So the app saves what it combined before it pushes: the version, the branch, the changes it carries and the ones it left out, as the record's `pushing` (`BatchPushing`, `src/core/batches/pushing.ts`).
+A push that fails is read back from the host.
+A branch at that version counts as pushed, and its pull request opens.
+One cut at the limit and not there is sent once more in the same turn, and after that again at each pass (`resumePush`), as is one the app closed on; nothing is combined a second time for it.
+A push the host refuses is forgotten, and the next pass combines again over what the host holds.
+A kept push is forgotten too once it no longer stands for the line and the open batch: a change it carries left, moved to another version or changed its words, or the project moved (`standingPush`).
+While new batches are paused, a new batch's kept push waits as the line does.
+A fetch or a branch listing of a combine cut at the limit is tried once more before it ends the pass (`readRemote`, `src/core/batches/stackReplay.ts`).
+
+Evidence: `src/core/batches/batches.presses.test.ts` (a push that lands after the limit, one that never lands, one the app closed on), `batches.presses.bounded.test.ts` and `combine.test.ts` ("goes on when one read is cut and the next one answers").
+
+### Leftover batch branches
+
+A batch's branch is deleted when the batch ends, so one no batch names was left by a push whose record was lost.
+Once an hour, a project's pass lists the host's `infinitary-batch/` branches and removes each one this home's records do not name (`branchesNamed`), with no open pull request and whose version was combined at least a day ago (`removeLeftovers`, `src/core/batches/leftovers.ts`).
+The day keeps a branch another person's Infinitary pushed to the same project moments before it opens its pull request, and the deletion names the version it listed, so a branch that moved meanwhile stays.
+Each removal is one log line, and a look that fails ends nothing: the next hour looks again.
+
+Evidence: `src/core/batches/leftovers.test.ts`, on a real bare repository.
 
 ### Batch controls
 
@@ -2307,25 +2333,35 @@ The captain controls a batched project's batches by hand from the Batches panel 
 An app panel may call the actions its manifest names (`appPanelChangeGrant`), and the Batches panel names `project-batch-control` and `project-batch-answer`, so its controls work from a window on another computer as well (`docs/ui-plugins.md`, "Changing settings").
 Each control's feed line names who did it.
 
-- **Start now** forms the waiting batch at once, clearing a pause, and moves `formed` to now.
-  It is refused while a batch is open or when nothing in line can go.
+- **Start now** forms the next batch from the waiting line without waiting for the gap, clearing a pause, and moves `formed` to when the batch forms.
+  It is refused at once while a batch is open or when nothing in line can go; while other work holds the project's record, whether the line's changes can go is read at the start's own turn, and a line with none that can go fails the start then.
 - **Pause** saves a pause on the project's record (`BatchRecord.paused`), and no batch forms from the line while it is set (`forms`); it survives a restart, and a second pause keeps the first one's time.
   Nothing else takes the line into a batch while it is set: a batch every member left ends instead of taking the line, and a batch closed to replace a merge the host waited on goes up again with its own changes alone (`follow`, `replaceWaited`).
   A held batch's own approved fix still joins its held batch, as its repair needs.
   Each waiting change's batch check says new batches are paused, whether a batch is open or not (`BATCH_STATUS_WORDS.paused`).
 - **Resume** clears the pause; the next pass forms the waiting batch once the gap has passed.
-- **Stop** names the open batch's version and closes it: the app closes its pull request, reads it back, deletes its branch, puts its changes back at the front of the line in their order with their approvals, records it in Last day as stopped by the captain (`stopped` on its `finished` entry) and pauses new batches.
+- **Stop** waits for its turn at the project's record, since its answer is what the host did; it names the open batch's version and closes it: the app closes its pull request, reads it back, deletes its branch, puts its changes back at the front of the line in their order with their approvals, records it in Last day as stopped by the captain (`stopped` on its `finished` entry) and pauses new batches.
   It is refused once the batch ended or moved to another version, while it is held (its repair or Try again answers it), once it is in the host's merge queue, and while its merge is sent but unconfirmed.
   A pull request that merged meanwhile is followed as merged; a close the host refuses keeps the batch open and says so.
   When the pull request cannot be read back after the close, the app saves the pause and says the close is unconfirmed; a later pass that reads it closed puts its changes back in line, still paused.
   Stop closes and reads back the same way the app replaces a batch whose checks the host waited on (`BatchMerges.closeAndReadBack`, which `replaceWaited` also calls).
+
+Start now, Pause and Resume are saved on the project's row before anything else, in a column of their own (`repos.batch_asks_json`, `RepoRegistry.recordBatchAsks`), and answered at once (`BatchControls`, `src/core/batches/controls.ts`).
+A running pass saves the batch record it read when it started, so an ask kept there would be lost.
+The turns at the project's record carry the asks out oldest first, before the pass forms anything and again before it reads whether the gap passed, and an ask leaves the row only once what it asked for is on the record; an app that closed in between carries it out at its next start.
+At most a Start now and one Pause or Resume wait: a later one replaces a Pause or Resume still waiting ahead of it, and a second Start now joins the first (`asked`, `src/core/batches/asks.ts`).
+Every reader of the pause counts the asks still waiting (`pauseAfter`, `src/shared/batches.ts`), so the panel and the first mate read a Pause as set from the press.
+
+A Start now that starts no batch says why: nothing in line could go, every change was left out, or the words of the host or git that stopped it.
+The reason stays on the row as `failed`, the panel shows it, Activity says it (`feedBatchStartFailed`), and the first mate hears it as a wake when it asked for the start itself (`batch-start-failed`), since its own call was answered before the batch formed.
+A Start now whose push is cut keeps trying for ten minutes (`START_TRIES_MS`) before it reads as failed, and the push goes on being sent after that ("A push that is cut").
 
 Once the stopped batch's pull request reads closed, the app cancels the runs still queued or running at its version (`Forge.cancelChecks`), since they can no longer merge anything: GitHub Actions runs that a push to the batch's branch or its pull request started (GitHub lists a run's pull requests only while they are open, so the branch decides), GitLab pipelines that speak for its version on its branch or its merge request's refs, and Bitbucket Pipelines at its version on its branch or for its pull request.
 Bitbucket Data Center offers no cancel, since another service posts its build statuses.
 A cancel the host refuses is one Activity line naming the host's words (`feedBatchChecksNotCancelled`), and the stop stands; a Stop that is refused, or whose close is not read back closed, cancels nothing.
 A project on another delivery refuses every control.
 
-Evidence: `src/core/batches/batches.controls.test.ts`, the seeded property test `batches.controls.property.test.ts` (no batch forms while paused, Start now forms only with none open, a stopped batch never merges at its stopped version and its changes return in order with their approvals, and checks are cancelled only at a stopped version whose pull request read closed, once per stop), the provider tests of each host's cancel (`providers/github/batches.test.ts`, `providers/gitlab/batches.test.ts`, `providers/bitbucket/bitbucketForge.test.ts`), `src/core/core.settings.test.ts` ("pauses and resumes a batched project's new batches from the first mate"), and the journey `tests/e2e/batch-panel.spec.ts`.
+Evidence: `src/core/batches/batches.controls.test.ts`, `batches.presses.test.ts` (a press during a running pass, a restart and a failed start), the bounded check `batches.presses.bounded.test.ts` (every short sequence of presses, slow passes, restarts and cut pushes), the seeded property test `batches.controls.property.test.ts` (no batch forms while paused, Start now forms only with none open, a stopped batch never merges at its stopped version and its changes return in order with their approvals, and checks are cancelled only at a stopped version whose pull request read closed, once per stop), the provider tests of each host's cancel (`providers/github/batches.test.ts`, `providers/gitlab/batches.test.ts`, `providers/bitbucket/bitbucketForge.test.ts`), `src/core/core.settings.test.ts` ("pauses and resumes a batched project's new batches from the first mate"), and the journey `tests/e2e/batch-panel.spec.ts`.
 
 ## A project that still carries the team queue's files
 

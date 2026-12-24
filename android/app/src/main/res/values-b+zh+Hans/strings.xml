@@ -489,7 +489,9 @@
     <string name="automationWhenOnce">一次，%1$s</string>
     <string name="automationWhenWeekly">%1$s %2$s</string>
     <string name="batchesControlNotBatched">%1$s 不按批发送改动，所以什么也没做。</string>
+    <string name="batchesControlStartCut">项目所在的托管方太久没有回应，所以没有开始新的一批。这些改动仍留在原来的位置等待。</string>
     <string name="batchesControlStartEmpty">%1$s 现在没有可以放进一批的等待中的改动，所以没有开始新的一批。</string>
+    <string name="batchesControlStartNone">等待中的改动都不能放进一批，所以没有开始新的一批。每个改动的任务里写明了原因。</string>
     <string name="batchesControlStartOpen">%2$s 已经有 %1$s 开着，所以没有开始新的一批。它结束后下一批才会开始。</string>
     <string name="batchesControlStartOpenPaused">%2$s 已经有 %1$s 开着，所以没有开始新的一批。新的一批已暂停，下一批会等到你开始或恢复。</string>
     <string name="batchesControlStopEnded">那一批在那个版本已经不再开着，所以没有停止任何东西。批量拉取请求面板会显示它现在的样子。</string>
@@ -643,7 +645,11 @@
     <string name="batchesPanelRerunPassed">重新运行已通过</string>
     <string name="batchesPanelResume">恢复</string>
     <string name="batchesPanelReviewFix">查看修正</string>
+    <string name="batchesPanelStartFailed">%2$s 的“立即开始”没有成功。%1$s</string>
     <string name="batchesPanelStartNow">立即开始</string>
+    <string name="batchesPanelStarting">正在开始</string>
+    <string name="batchesPanelStartingHeading">新的一批正在开始</string>
+    <string name="batchesPanelStartingLine">下一批正在开始，请求时间为 %1$s。</string>
     <string name="batchesPanelStateChecking">自 %1$s 起检查中</string>
     <string name="batchesPanelStateCombining">正在最新的主分支上重新合成这些改动</string>
     <plurals name="batchesPanelStateMergeFailing">
@@ -2382,7 +2388,7 @@
     <string name="feedBatchChecksNotCancelled">%3$s：%2$s 已停止，但在项目所在之处仍在运行的检查未能取消，它们会运行到结束：%1$s</string>
     <string name="feedBatchControlPause">暂停了 %1$s 新的一批</string>
     <string name="feedBatchControlResume">恢复了 %1$s 新的一批</string>
-    <string name="feedBatchControlStartNow">立即开始了 %1$s 的下一批</string>
+    <string name="feedBatchControlStartNow">要求立即开始 %1$s 的下一批</string>
     <string name="feedBatchControlStop">停止了 %2$s 的第 #%1$s 批；它的改动回到等待中，已暂停</string>
     <string name="feedBatchControlStopOpen">停止了 %1$s 开着的这批改动；它的改动回到等待中，已暂停</string>
     <string name="feedBatchCreditMissing">%2$s：“%3$s”已合并，但它的提交不再署名 %1$s。</string>
@@ -2411,6 +2417,7 @@
     <string name="feedBatchQueuedHost">%2$s：项目的托管平台已把 %1$s 放入主分支的合并队列。队列的检查通过后，它会在那里合并。</string>
     <string name="feedBatchRetried">%2$s：%1$s 已重新合成，检查会再次运行。</string>
     <string name="feedBatchSentBack">%1$s：“%3$s”已从这批改动中退回：%2$s</string>
+    <string name="feedBatchStartFailed">%1$s：“立即开始”没有开始新的一批。%2$s</string>
     <string name="feedBatchStoryTooLong">%2$s：%1$s 已打开，但缺少 %3$s 的改动说明：它超出了项目托管处一条描述或评论能容纳的长度，因此这批改动无法带上它。</string>
     <string name="feedBatchTrial">%2$s：%1$s 在声明的修正获批前，就带着这个修正运行检查。修正在这个版本获批且这些检查通过后，这批改动会原样合并。</string>
     <string name="feedBatchTrialFailed">%3$s：带着声明的修正，以下检查失败，所以 %2$s 仍暂缓：%1$s。修正的船员会用新版本修好它。</string>

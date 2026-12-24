@@ -444,7 +444,9 @@
 "automationWhenOnce" = "一次，%1$@";
 "automationWhenWeekly" = "%1$@ %2$@";
 "batchesControlNotBatched" = "%1$@ 不以批次送出變更，所以沒有做任何事。";
+"batchesControlStartCut" = "專案所在的代管方太久沒有回應，所以沒有開始批次。這些變更仍留在原來的位置等待。";
 "batchesControlStartEmpty" = "%1$@ 現在沒有可以放進批次的等待中變更，所以沒有開始批次。";
+"batchesControlStartNone" = "等待中的變更都不能放進批次，所以沒有開始批次。每個變更的任務裡寫明了原因。";
 "batchesControlStartOpen" = "%2$@ 已經有 %1$@ 開著，所以沒有開始新的批次。它結束後下一個批次才會開始。";
 "batchesControlStartOpenPaused" = "%2$@ 已經有 %1$@ 開著，所以沒有開始新的批次。新的批次已暫停，下一個批次會等到你開始或繼續。";
 "batchesControlStopEnded" = "那個批次在那個版本已不再開著，所以沒有停止任何東西。批次面板會顯示它現在的樣子。";
@@ -562,7 +564,11 @@
 "batchesPanelRerunPassed" = "重新執行已通過";
 "batchesPanelResume" = "繼續";
 "batchesPanelReviewFix" = "檢視修正";
+"batchesPanelStartFailed" = "%2$@ 的「立即開始」沒有成功。%1$@";
 "batchesPanelStartNow" = "立即開始";
+"batchesPanelStarting" = "正在開始";
+"batchesPanelStartingHeading" = "新批次正在開始";
+"batchesPanelStartingLine" = "下一個批次正在開始，要求時間為 %1$@。";
 "batchesPanelStateChecking" = "從 %1$@ 起檢查中";
 "batchesPanelStateCombining" = "正在最新的主分支上重新合成這些變更";
 "batchesPanelStateMerging" = "檢查已通過；從 %1$@ 起合併中";
@@ -2112,7 +2118,7 @@
 "feedBatchChecksNotCancelled" = "%3$@：%2$@ 已停止，但在專案所在之處仍在執行的檢查未能取消，它們會執行到結束：%1$@";
 "feedBatchControlPause" = "暫停了 %1$@ 的新批次";
 "feedBatchControlResume" = "繼續了 %1$@ 的新批次";
-"feedBatchControlStartNow" = "立即開始了 %1$@ 的下一個批次";
+"feedBatchControlStartNow" = "要求立即開始 %1$@ 的下一個批次";
 "feedBatchControlStop" = "停止了 %2$@ 的批次 #%1$@；它的變更回到等待中，已暫停";
 "feedBatchControlStopOpen" = "停止了 %1$@ 開著的批次；它的變更回到等待中，已暫停";
 "feedBatchCreditMissing" = "%2$@：「%3$@」已合併，但它的提交不再署名 %1$@。";
@@ -2135,6 +2141,7 @@
 "feedBatchQueuedHost" = "%2$@：專案的主機已把 %1$@ 排入主分支的合併佇列。佇列的檢查通過後，它就會在那裡合併。";
 "feedBatchRetried" = "%2$@：%1$@ 已重新合成，檢查會再次執行。";
 "feedBatchSentBack" = "%1$@：「%3$@」已從批次退回：%2$@";
+"feedBatchStartFailed" = "%1$@：「立即開始」沒有開始批次。%2$@";
 "feedBatchStoryTooLong" = "%2$@：%1$@ 已開啟，但缺少 %3$@ 的變更說明：它超出專案所在處一則描述或留言能容納的長度，因此這個批次無法帶上它。";
 "feedBatchTrial" = "%2$@：%1$@ 在宣告的修正核准前，就帶著這個修正執行檢查。修正在這個版本核准且這些檢查通過後，這批變更會原樣合併。";
 "feedBatchTrialFailed" = "%3$@：帶著宣告的修正，以下檢查失敗，所以 %2$@ 仍暫緩：%1$@。修正的船員會用新版本修好它。";

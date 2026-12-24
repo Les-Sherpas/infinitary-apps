@@ -444,7 +444,9 @@
 "automationWhenOnce" = "Una vez, %1$@";
 "automationWhenWeekly" = "%1$@ a las %2$@";
 "batchesControlNotBatched" = "%1$@ no envía sus cambios en lotes, así que no se hizo nada.";
+"batchesControlStartCut" = "El servicio donde vive el proyecto tardó demasiado en responder, así que no se inició ningún lote. Los cambios conservan su lugar en la fila.";
 "batchesControlStartEmpty" = "%1$@ no tiene ningún cambio en espera que pueda entrar ahora en un lote, así que no se inició ningún lote.";
+"batchesControlStartNone" = "Ninguno de los cambios en espera pudo entrar en un lote, así que no se inició ningún lote. La tarea de cada cambio dice por qué.";
 "batchesControlStartOpen" = "%2$@ ya tiene %1$@ abierto, así que no se inició ningún lote nuevo. El siguiente empieza cuando termine.";
 "batchesControlStartOpenPaused" = "%2$@ ya tiene %1$@ abierto, así que no se inició ningún lote nuevo. Los lotes nuevos están en pausa, así que el siguiente espera a que lo empieces o los reanudes.";
 "batchesControlStopEnded" = "Ese lote ya no está abierto en esa versión, así que no se detuvo nada. El panel Lotes lo muestra como está ahora.";
@@ -562,7 +564,11 @@
 "batchesPanelRerunPassed" = "repetición superada";
 "batchesPanelResume" = "Reanudar";
 "batchesPanelReviewFix" = "Revisar la corrección";
+"batchesPanelStartFailed" = "«Empezar ahora» no funcionó a las %2$@. %1$@";
 "batchesPanelStartNow" = "Empezar ahora";
+"batchesPanelStarting" = "iniciando";
+"batchesPanelStartingHeading" = "Se está iniciando un lote nuevo";
+"batchesPanelStartingLine" = "El siguiente lote se está iniciando, pedido a las %1$@.";
 "batchesPanelStateChecking" = "Comprobando desde las %1$@";
 "batchesPanelStateCombining" = "Combinando los cambios de nuevo sobre la rama principal más reciente";
 "batchesPanelStateMerging" = "Comprobaciones superadas; fusionando desde las %1$@";
@@ -2112,7 +2118,7 @@
 "feedBatchChecksNotCancelled" = "%3$@: %2$@ se detuvo, pero las comprobaciones que seguían en marcha no se cancelaron donde vive el proyecto, así que siguen hasta terminar: %1$@";
 "feedBatchControlPause" = "se pausaron los lotes nuevos de %1$@";
 "feedBatchControlResume" = "se reanudaron los lotes nuevos de %1$@";
-"feedBatchControlStartNow" = "se empezó ahora el siguiente lote de %1$@";
+"feedBatchControlStartNow" = "se pidió empezar ahora el siguiente lote de %1$@";
 "feedBatchControlStop" = "se detuvo el lote #%1$@ de %2$@; sus cambios vuelven a la espera, en pausa";
 "feedBatchControlStopOpen" = "se detuvo el lote abierto de %1$@; sus cambios vuelven a la espera, en pausa";
 "feedBatchCreditMissing" = "%2$@: «%3$@» se fusionó, y su confirmación ya no acredita a %1$@.";
@@ -2135,6 +2141,7 @@
 "feedBatchQueuedHost" = "%2$@: el sitio que aloja el proyecto puso %1$@ en la cola de fusión de la rama principal. Se fusiona allí cuando se superen las comprobaciones de la cola.";
 "feedBatchRetried" = "%2$@: %1$@ se combinó de nuevo y sus comprobaciones se ejecutan otra vez.";
 "feedBatchSentBack" = "%1$@: «%3$@» se devolvió de su lote: %2$@";
+"feedBatchStartFailed" = "%1$@: «Empezar ahora» no inició ningún lote. %2$@";
 "feedBatchStoryTooLong" = "%2$@: %1$@ está abierto sin la historia de %3$@: es más larga de lo que cabe en una descripción o un comentario donde se aloja el proyecto, así que el lote no puede llevarla.";
 "feedBatchTrial" = "%2$@: %1$@ ejecuta sus comprobaciones con su corrección declarada antes de que se apruebe la corrección. Cuando la corrección se apruebe en esta versión y estas comprobaciones pasen, el lote se fusiona tal como está.";
 "feedBatchTrialFailed" = "%3$@: %2$@ sigue retenido porque fallaron estas comprobaciones con su corrección declarada: %1$@. El tripulante de la corrección la repara en una nueva versión.";

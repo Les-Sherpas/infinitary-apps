@@ -531,7 +531,9 @@
     <string name="automationWhenOnce">Jednou, %1$s</string>
     <string name="automationWhenWeekly">%1$s v %2$s</string>
     <string name="batchesControlNotBatched">Projekt %1$s neposílá změny v dávkách, takže se nic nestalo.</string>
+    <string name="batchesControlStartCut">Hostitel projektu příliš dlouho neodpovídal, takže se žádná dávka nespustila. Změny si drží své místo ve frontě.</string>
     <string name="batchesControlStartEmpty">Projekt %1$s nemá žádnou čekající změnu, která by teď mohla jít do dávky, takže se žádná dávka nespustila.</string>
+    <string name="batchesControlStartNone">Žádná z čekajících změn nemohla jít do dávky, takže se žádná dávka nespustila. Proč, uvádí úkol každé změny.</string>
     <string name="batchesControlStartOpen">Projekt %2$s už má otevřenou dávku %1$s, takže se nová dávka nespustila. Další se spustí, až tahle skončí.</string>
     <string name="batchesControlStartOpenPaused">Projekt %2$s už má otevřenou dávku %1$s, takže se nová dávka nespustila. Nové dávky jsou pozastavené, takže další počká, dokud ji nespustíte nebo nové dávky neobnovíte.</string>
     <string name="batchesControlStopEnded">Tato dávka už v této verzi není otevřená, takže se nic nezastavilo. Panel Dávky ji ukazuje v aktuálním stavu.</string>
@@ -721,7 +723,11 @@
     <string name="batchesPanelRerunPassed">opakování prošlo</string>
     <string name="batchesPanelResume">Obnovit</string>
     <string name="batchesPanelReviewFix">Posoudit úpravu</string>
+    <string name="batchesPanelStartFailed">„Spustit hned“ v %2$s se nepovedlo. %1$s</string>
     <string name="batchesPanelStartNow">Spustit hned</string>
+    <string name="batchesPanelStarting">spouští se</string>
+    <string name="batchesPanelStartingHeading">Spouští se nová dávka</string>
+    <string name="batchesPanelStartingLine">Spouští se další dávka, vyžádaná v %1$s.</string>
     <string name="batchesPanelStateChecking">Kontroly běží od %1$s</string>
     <string name="batchesPanelStateCombining">Změny se znovu spojují na nejnovější hlavní větvi</string>
     <plurals name="batchesPanelStateMergeFailing">
@@ -2649,7 +2655,7 @@
     <string name="feedBatchChecksNotCancelled">%3$s: dávka %2$s se zastavila, ale kontroly, které pro ni ještě běží, se u hostitele projektu nezrušily, takže poběží až do konce: %1$s</string>
     <string name="feedBatchControlPause">nové dávky projektu %1$s pozastaveny</string>
     <string name="feedBatchControlResume">nové dávky projektu %1$s obnoveny</string>
-    <string name="feedBatchControlStartNow">další dávka projektu %1$s spuštěna hned</string>
+    <string name="feedBatchControlStartNow">vyžádáno okamžité spuštění další dávky projektu %1$s</string>
     <string name="feedBatchControlStop">dávka #%1$s projektu %2$s zastavena; její změny čekají v řadě, pozastavené</string>
     <string name="feedBatchControlStopOpen">otevřená dávka projektu %1$s zastavena; její změny čekají v řadě, pozastavené</string>
     <string name="feedBatchCreditMissing">%2$s: změna „%3$s“ je sloučena a její commit už jako autory neuvádí: %1$s.</string>
@@ -2684,6 +2690,7 @@
     <string name="feedBatchQueuedHost">%2$s: hostitel projektu zařadil dávku %1$s do fronty sloučení hlavní větve. Sloučí se tam, jakmile projdou kontroly fronty.</string>
     <string name="feedBatchRetried">%2$s: dávka %1$s byla znovu sestavena a její kontroly běží znovu.</string>
     <string name="feedBatchSentBack">%1$s: změna „%3$s“ byla vrácena ze své dávky: %2$s</string>
+    <string name="feedBatchStartFailed">%1$s: „Spustit hned“ nespustilo žádnou dávku. %2$s</string>
     <string name="feedBatchStoryTooLong">%2$s: dávka %1$s je otevřená bez příběhu těchto změn: %3$s. Je delší, než hostitel projektu pojme do jednoho popisu nebo komentáře, takže ho dávka nemůže nést.</string>
     <string name="feedBatchTrial">%2$s: dávka %1$s spouští kontroly s ohlášenou úpravou ještě před jejím schválením. Jakmile bude úprava v této verzi schválena a tyto kontroly projdou, dávka se sloučí tak, jak je.</string>
     <string name="feedBatchTrialFailed">%3$s: dávka %2$s zůstává zadržena, protože s ohlášenou úpravou selhaly tyto kontroly: %1$s. Člen posádky, který úpravu připravil, ji opraví v nové verzi.</string>

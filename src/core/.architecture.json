@@ -3711,6 +3711,12 @@
           "by": "batches"
         },
         {
+          "from": "in line",
+          "to": "in line",
+          "why": "the push of its combined version is cut at its time limit, so that version is kept and sent again, never combined twice",
+          "by": "batches"
+        },
+        {
           "from": "checking",
           "to": "merging",
           "why": "its checks pass with nothing holding it, so the merge is sent once the host reads it mergeable",

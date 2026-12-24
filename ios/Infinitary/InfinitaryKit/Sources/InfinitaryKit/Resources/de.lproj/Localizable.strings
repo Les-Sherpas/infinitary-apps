@@ -444,7 +444,9 @@
 "automationWhenOnce" = "Einmal, %1$@";
 "automationWhenWeekly" = "%1$@ um %2$@";
 "batchesControlNotBatched" = "%1$@ schickt seine Änderungen nicht in Bündeln, also wurde nichts getan.";
+"batchesControlStartCut" = "Der Host des Projekts hat zu lange nicht geantwortet, also wurde kein Bündel gestartet. Die Änderungen behalten ihren Platz in der Warteschlange.";
 "batchesControlStartEmpty" = "%1$@ hat keine wartende Änderung, die jetzt in ein Bündel kann, also wurde kein Bündel gestartet.";
+"batchesControlStartNone" = "Keine der wartenden Änderungen konnte in ein Bündel, also wurde kein Bündel gestartet. Die Aufgabe jeder Änderung nennt den Grund.";
 "batchesControlStartOpen" = "%2$@ hat %1$@ schon offen, also wurde kein neues Bündel gestartet. Das nächste startet, sobald es endet.";
 "batchesControlStartOpenPaused" = "%2$@ hat %1$@ schon offen, also wurde kein neues Bündel gestartet. Neue Bündel sind pausiert, also wartet das nächste, bis du es startest oder sie fortsetzt.";
 "batchesControlStopEnded" = "Dieses Bündel ist in dieser Version nicht mehr offen, also wurde nichts gestoppt. Das Bündel-Panel zeigt es, wie es jetzt ist.";
@@ -562,7 +564,11 @@
 "batchesPanelRerunPassed" = "Wiederholung bestanden";
 "batchesPanelResume" = "Fortsetzen";
 "batchesPanelReviewFix" = "Korrektur prüfen";
+"batchesPanelStartFailed" = "„Jetzt starten“ um %2$@ hat nicht geklappt. %1$@";
 "batchesPanelStartNow" = "Jetzt starten";
+"batchesPanelStarting" = "startet";
+"batchesPanelStartingHeading" = "Ein neues Bündel startet";
+"batchesPanelStartingLine" = "Das nächste Bündel startet, angefordert um %1$@.";
 "batchesPanelStateChecking" = "Wird seit %1$@ überprüft";
 "batchesPanelStateCombining" = "Die Änderungen werden auf dem neuesten Hauptbranch neu zusammengestellt";
 "batchesPanelStateMerging" = "Überprüfungen bestanden; wird seit %1$@ zusammengeführt";
@@ -2112,7 +2118,7 @@
 "feedBatchChecksNotCancelled" = "%3$@: %2$@ wurde gestoppt, aber die noch laufenden Überprüfungen wurden dort, wo das Projekt liegt, nicht abgebrochen und laufen bis zu ihrem Ende weiter: %1$@";
 "feedBatchControlPause" = "neue Bündel von %1$@ pausiert";
 "feedBatchControlResume" = "neue Bündel von %1$@ fortgesetzt";
-"feedBatchControlStartNow" = "nächstes Bündel von %1$@ jetzt gestartet";
+"feedBatchControlStartNow" = "um den sofortigen Start des nächsten Bündels von %1$@ gebeten";
 "feedBatchControlStop" = "Bündel #%1$@ von %2$@ gestoppt; seine Änderungen warten wieder, pausiert";
 "feedBatchControlStopOpen" = "offenes Bündel von %1$@ gestoppt; seine Änderungen warten wieder, pausiert";
 "feedBatchCreditMissing" = "%2$@: „%3$@“ wurde zusammengeführt, und sein Commit nennt %1$@ nicht mehr.";
@@ -2135,6 +2141,7 @@
 "feedBatchQueuedHost" = "%2$@: Der Host des Projekts hat %1$@ in die Merge-Warteschlange des Hauptbranchs aufgenommen. Er wird dort zusammengeführt, sobald die Überprüfungen der Warteschlange erfolgreich sind.";
 "feedBatchRetried" = "%2$@: %1$@ wurde neu zusammengestellt, und seine Überprüfungen laufen erneut.";
 "feedBatchSentBack" = "%1$@: „%3$@“ wurde aus seinem Bündel zurückgeschickt: %2$@";
+"feedBatchStartFailed" = "%1$@: „Jetzt starten“ hat kein Bündel gestartet. %2$@";
 "feedBatchStoryTooLong" = "%2$@: %1$@ ist ohne die Geschichte von %3$@ offen: Sie ist länger, als eine Beschreibung oder ein Kommentar dort fasst, wo das Projekt liegt, daher kann das Bündel sie nicht mitnehmen.";
 "feedBatchTrial" = "%2$@: %1$@ führt seine Überprüfungen mit der angekündigten Korrektur aus, bevor die Korrektur bestätigt ist. Wird die Korrektur in dieser Version bestätigt und bestehen diese Überprüfungen, wird der Stapel so zusammengeführt, wie er ist.";
 "feedBatchTrialFailed" = "%3$@: %2$@ bleibt angehalten, weil diese Überprüfungen mit der angekündigten Korrektur fehlgeschlagen sind: %1$@. Das Crewmitglied der Korrektur repariert sie in einer neuen Version.";
