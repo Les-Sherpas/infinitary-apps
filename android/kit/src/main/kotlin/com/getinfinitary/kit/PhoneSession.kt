@@ -169,6 +169,7 @@ class PhoneSession(
     val call = PhoneCall(scope, callLink, now)
     private val strip = PhoneSessionStrip(scope, { contact }, { generation }, { channel, args -> read(channel, args) },
         call::turned)
+    private val sites = PhoneSessionPrivateSites(scope, { contact }) { read(it) }
     /**
      * INF-6366, the iPhone's `stripRounds`: the message area's rounds, newest first, from the conversation's newest page
      * with each message's reply taken from the last turn (`PhoneConversation.strip`); the last turn's two messages alone
@@ -225,13 +226,8 @@ class PhoneSession(
      * (`PhoneCrewGrouping`); this phone's choice is never sent to the computer.
      */
     val crewGrouping: StateFlow<String?> = _crewGrouping.asStateFlow()
-    private val _privateSites = MutableStateFlow<List<String>>(emptyList())
-    /**
-     * The captain's Private sites list (`inf:browser:private-sites`), read at each reach and kept by its push: a card's body
-     * and its thread open plain http to a name it covers (`PhoneLinkedWords.opens`). Empty before it is heard and against
-     * a computer that does not answer it, so plain http opens only to loopback names.
-     */
-    val privateSites: StateFlow<List<String>> = _privateSites.asStateFlow()
+    /** The captain's Private sites list, which a card's body and its thread open plain http to (`PhoneSessionPrivateSites`). */
+    val privateSites: StateFlow<List<String>> get() = sites.sites
     private val _homeGroupsCrew = MutableStateFlow(false)
     /** The computer answers its grouping, so the phone's Appearance offers its own choice. */
     val homeGroupsCrew: StateFlow<Boolean> = _homeGroupsCrew.asStateFlow()
@@ -869,7 +865,7 @@ class PhoneSession(
         hear(); framed = now()
         PhoneTakeOver.welcomed(_mac.value, frame)?.let(::updateMac)
         PhoneHomeMove.kept(_mac.value, number)?.let(::updateMac)
-        if (catchUp == "reload") { sequence = seq; caughtUp = false; owed.clear(); attention.unprime(); sitesRead = false }
+        if (catchUp == "reload") { sequence = seq; caughtUp = false; owed.clear(); attention.unprime(); sites.reloaded() }
         _access.value = if (frame["access"].text == "full") "full" else "read"
         this.epoch = epoch
         welcomeSeq = seq
@@ -1017,7 +1013,7 @@ class PhoneSession(
                 channel == "inf:app:sign-in-ended" -> payload["id"].text?.let { onSignInEnded?.invoke(it) }
                 channel == "inf:secrets:changed" -> onSecretsChanged?.invoke()
                 channel == "inf:card-links" && homeSharesCards -> PhoneCardLinks.View.read(payload)?.let { _cardLinks.value = it }
-                channel == "inf:browser:private-sites" && payload != null -> heardPrivateSites(payload)
+                channel == "inf:browser:private-sites" && payload != null -> sites.heard(payload)
                 channel == "inf:card-link-input" && homeCountsLinkInput -> PhoneCardLinks.counts(payload)?.let { _cardLinkCounts.value = it }
                 channel == "inf:computers:presence" && sceneObservations -> PhoneComputerPresence.list(payload)?.let { list ->
                     if (holding) held?.computers = list else _computers.value = list
@@ -1135,7 +1131,7 @@ class PhoneSession(
             wakeReachWaiters()
             readDrafts()
             readCrewGrouping()
-            readPrivateSites()
+            sites.reached()
             handUsage()
             attention.sendOwedSightings()
             strip.reached()
@@ -1682,23 +1678,6 @@ class PhoneSession(
             val value = runCatching { read(PhoneRequest.`crewGrouping`.raw) }.getOrNull() ?: return@launch
             if (_homeGroupsCrew.value) value["grouping"].text?.let { _crewGrouping.value = it }
         }
-    }
-
-    /** Whether this welcome's list was read; a replay brings its missed pushes, so only a reload reads it again. */
-    private var sitesRead = false
-
-    /** Reads the Private sites list once a reload reaches the computer; its push carries each later change. */
-    private fun readPrivateSites() {
-        if (sitesRead || contact != PhoneReach.InReach) return
-        sitesRead = true
-        scope.launch {
-            // A computer that does not answer the read keeps no list, so a list heard from another computer goes.
-            heardPrivateSites(runCatching { read(PhoneRequest.`privateSites`.raw) }.getOrNull())
-        }
-    }
-
-    private fun heardPrivateSites(value: JsonElement?) {
-        _privateSites.value = value["sites"].list.mapNotNull { it.text }
     }
 
     private fun readDrafts() {
