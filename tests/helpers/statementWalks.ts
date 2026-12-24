@@ -43,6 +43,8 @@ export const ONE_TIME_CALLERS: Record<string, string> = {
     "the one-time folder move rewrites and counts every table of its staged copy",
   "src/core/folderMove/taskFolders.ts repairMovedTaskFolders":
     "runs at an open only after a folder move, and rewrites nothing once the rows name the new folder",
+  "src/core/folderMove/taskFolders.ts repairForeignHomePaths":
+    "reads the one personal workspace row at an open, and rewrites only a home moved from another kind of computer, once",
   "src/core/tasks/taskArchive.ts TaskArchive.purge": "the D-13 purge deletes every task at once",
   "src/core/homeMove/handOver.ts handOverWork":
     "runs once per move, when a first mate arrives over a computer's work service and takes its tasks over",
