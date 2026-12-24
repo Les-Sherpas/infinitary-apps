@@ -1,4 +1,4 @@
-import type { ChangeRecord } from "@shared/change";
+import type { ChangeHandle, ChangeRecord } from "@shared/change";
 import { type DecisionCards, decisionCardsFor, taskDecisionCards } from "@shared/decisionCards";
 import type { OverridableHold } from "@shared/holds";
 import { type Said, said, saidLine } from "@shared/i18n/said";
@@ -516,6 +516,11 @@ export class TaskService {
   /** The change a task carries on its own branch, as its record keeps it (INF-1868 piece 1), or undefined. */
   changeFor(taskId: string): ChangeRecord | undefined {
     return this.writer.store.changes.forTask(taskId);
+  }
+
+  /** `changeFor`'s handle alone, read without the change's versions (`ChangeStore.handleForTask`). */
+  changeHandleFor(taskId: string): ChangeHandle | null | undefined {
+    return this.writer.store.changes.handleForTask(taskId);
   }
 
   /** Every change a task names, its own first, then each other pull request (INF-2490). */

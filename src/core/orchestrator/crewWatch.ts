@@ -1251,11 +1251,19 @@ export class CrewWatch {
    * wake"). Runs on the shared tick.
    */
   async pollCheckWatches(now: number): Promise<void> {
-    await Promise.all([
-      this.checkWatch?.poll(now),
-      this.runWatch?.poll(now),
-      this.mainCheckWake?.poll(now),
-    ]);
+    // One projection over the pass's synchronous stretch, up to each read's
+    // first wait on the forge: without it the due look over every live task
+    // reads each task's project row again, and a project holding a held
+    // batch's record is a row of hundreds of kilobytes (INF-17121: 162 to
+    // 266 ms a pass on a copy of the captain's record). A write inside
+    // clears it; what runs after an await reads afresh.
+    await this.core.options.tasks.readProjection(() =>
+      Promise.all([
+        this.checkWatch?.poll(now),
+        this.runWatch?.poll(now),
+        this.mainCheckWake?.poll(now),
+      ]),
+    );
     // The work after the reads come back is outside the pass's own step.
     const step = this.core.options.step ?? unstepped;
     step("settle-facts", () => this.core.cards.refreshSettleFacts());
