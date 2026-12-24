@@ -25,9 +25,11 @@ class PhoneSceneFactsTest {
 
     @Before fun words() = EnglishWords.use()
 
-    private fun TestScope.session(computer: StandInComputer) = PhoneSession(
+    private fun TestScope.session(computer: StandInComputer) = session { computer }
+
+    private fun TestScope.session(dial: () -> StandInComputer) = PhoneSession(
         mac = mac,
-        dialer = { computer },
+        dialer = { dial() },
         scope = backgroundScope,
         appVersion = "1.0.0",
         now = { testScheduler.currentTime },
@@ -116,6 +118,31 @@ class PhoneSceneFactsTest {
         current.answer(); runCurrent()
         assertFalse(again.firstmateBusy.value)
         assertTrue(again.firstmateObserved.value)
+    }
+
+    /**
+     * INF-17523's goal: a phone that reconnects having missed nothing still shows whether the first mate is working, as
+     * the iPhone app does. The replay brings no `firstmate_state` then, so the phone has to ask.
+     */
+    @Test fun aReconnectThatMissedNothingStillSaysWhetherTheFirstMateIsWorking() = runTest {
+        for (busy in listOf(true, false)) {
+            val served = mapOf(PhoneRequest.`conversationState`.raw to PhoneJson.obj("busy" to JsonPrimitive(busy)))
+            val first = StandInComputer(served)
+            val second = StandInComputer(served)
+            val dials = ArrayDeque(listOf(first, second))
+            val session = session { dials.removeFirst() }
+            session.start(); runCurrent()
+            first.welcome(seq = 0, catchUp = "reload", changes = listOf(PhoneContract.sceneObservations)); runCurrent()
+            first.answer(); runCurrent()
+
+            first.cancel(1001); runCurrent()
+            assertFalse("What the ended connection said is not kept as current", session.firstmateObserved.value)
+            second.welcome(seq = 0, catchUp = "replay", changes = listOf(PhoneContract.sceneObservations)); runCurrent()
+            second.answer(); runCurrent()
+            assertTrue("The first mate's activity is unknown after the reconnect", session.firstmateObserved.value)
+            assertEquals(busy, session.firstmateBusy.value)
+            session.stop(); runCurrent()
+        }
     }
 
     /**

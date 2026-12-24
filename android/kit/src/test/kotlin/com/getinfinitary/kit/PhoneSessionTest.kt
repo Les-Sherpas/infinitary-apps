@@ -196,8 +196,10 @@ class PhoneSessionTest {
         h.welcome(second, seq = 1, catchUp = "replay")
         assertEquals(PhoneReach.CatchingUp, h.session.reach.value)
         assertEquals(PhoneCatchUp.Replay, h.session.catchingUp.value)
-        // The message area's rounds are read at each reach, as on the iPhone (INF-6366); no first read is sent again.
-        assertEquals("A replay sends no first reads again", listOf(PhoneRequest.`conversation`.raw), second.invokes.map { it["channel"].text })
+        // The message area's rounds are read at each reach, as on the iPhone (INF-6366). Of the first reads only the first
+        // mate's activity goes again, which the phone dropped with the last connection (INF-17523).
+        assertEquals("A replay sends no other first read again",
+            listOf(PhoneRequest.`conversationState`.raw, PhoneRequest.`conversation`.raw), second.invokes.map { it["channel"].text })
         val withoutChart = JsonArray(home.list.filter { it["id"].text != "c-chart" })
         second.frame("t" to "push", "seq" to 1, "channel" to "inf:cards", "payload" to withoutChart)
         runCurrent()
