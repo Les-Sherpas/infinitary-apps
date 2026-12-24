@@ -17,7 +17,7 @@ source:
   "#add-a-computer-that-only-takes-work":
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
-    "2c18959d14c9e39d"
+    "5d320561078ec620"
   "#keep-a-computer-awake-while-it-works":
     "b15bd2620c0aef19"
   "#let-heavy-runs-wait-their-turn":
@@ -185,6 +185,9 @@ Gib ihm dann ein Projekt.
 
 Öffne in den Einstellungen → **Projekte** ein Projekt und stell **Läuft auf** ein: **Automatisch**, **Dieser Computer**, also der Computer, auf dem dein erster Offizier lebt, oder einen von **Deine Computer**.
 Solange dieser Computer außer Reichweite ist, warten die Aufgaben des Projekts und laufen nie stattdessen auf dem Computer, auf dem dein erster Offizier lebt.
+
+Auch ein Projekt, das nur auf dem Computer liegt, auf dem dein erster Offizier lebt, kann auf deinen anderen Computern laufen.
+Infinitary schickt diesem Computer den Verlauf des Projekts, und die Arbeit jeder Aufgabe kommt zurück und wird in den Ordner des Projekts gemergt.
 
 Mit **Automatisch** können deine Vorgaben sagen, welcher Computer Arbeit übernimmt und wann, etwa „nutze das MacBook nur von 2 bis 8 Uhr morgens“ oder „nicht, während ich ihn benutze“.
 Automatisch prüft sie anhand deiner Ortszeit und daran, ob gerade jemand den jeweiligen Computer benutzt, und eine Aufgabe wartet auf die Zeiten eines Computers, wenn eine Vorgabe neue Arbeit vorerst von ihm fernhält.

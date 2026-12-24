@@ -478,6 +478,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/placed/placedComputers.test.ts",
       "src/core/placed/placedCutOff.test.ts",
       "src/core/placed/placedJobs.test.ts",
+      "src/core/placed/placedLocalProject.test.ts",
       "src/core/placed/placedLostStarts.test.ts",
       "src/core/placed/placedModelLabel.test.ts",
       "src/core/placed/placedOutside.test.ts",
