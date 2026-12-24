@@ -380,6 +380,47 @@ describe("a held batch's early run with its declared fix", () => {
     },
   );
 
+  // Intent: a bug being fixed: a send-back beside the fix during its early run dropped the run
+  // and pushed the held version back on the branch, so the batch ran checks it had already
+  // failed until the fix's combine replaced it.
+  it("keeps the run's commit on the branch when a send-back beside the fix drops the run, and combines over it once the fix is approved", async () => {
+    const { home, held } = await heldWithFix();
+    await confirm(home, FIX);
+    const trial = repairTrialOf(home.record()) as NonNullable<ReturnType<typeof repairTrialOf>>;
+    home.host.report([passed("build"), running("unit-tests")]);
+    const pushes = home.heard.pushes.length;
+
+    const refused = await home.batches.answer(
+      REPO,
+      {
+        action: "send-back",
+        head: held.head,
+        changes: [
+          { taskId: EXPORT.taskId, reason: "its export test fails on the batch's version" },
+        ],
+      },
+      FIX.taskId,
+    );
+    await home.pass();
+    await home.pass();
+
+    expect(refused).toBeUndefined();
+    expect(repairTrialOf(home.record())).toBeUndefined();
+    expect(home.heard.pushes.slice(pushes)).toEqual([]);
+    expect(home.host.branches.get(held.branch)).toBe(trial.head);
+    expect(home.open()).toMatchObject({ head: held.head, hold: { head: held.head } });
+    // What its pull request carries is still read, so "a check still runs" ends with its run.
+    expect(home.batches.checksReading(REPO)).toMatchObject({ head: trial.head, running: 1 });
+
+    await home.approve(FIX);
+    await home.pass();
+
+    expect(home.members()).toEqual(["t-parser", "t-fix"]);
+    expect(home.heard.pushes.slice(pushes)).toEqual([
+      { branch: held.branch, head: home.open().head, expected: trial.head },
+    ]);
+  });
+
   it("merges the held version as it is when a rerun is declared passed during the run, with the fix left for the next batch", async () => {
     const { home, held } = await heldWithFix();
     await confirm(home, FIX);
