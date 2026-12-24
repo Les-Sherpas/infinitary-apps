@@ -29,10 +29,14 @@ const settle = () => new Promise<void>((resolve) => setImmediate(resolve));
 
 type Place = { version: string; title: string } | undefined;
 
-/** The task's place in line after one ask, worked out from the rules in docs/forge.md. */
+/**
+ * The task's place in line after one ask, worked out from docs/forge.md: a version approved
+ * again while it waits in line never left it, so it keeps the words its story last gave it.
+ */
 function after(place: Place, event: Event): Place {
   const [verb, version = ""] = event.split(" ");
-  if (verb === "approve") return { version, title: "as approved" };
+  if (verb === "approve")
+    return place?.version === version ? place : { version, title: "as approved" };
   if (verb === "withdraw") return undefined;
   return place?.version === version ? { version, title: "as revised" } : undefined;
 }
