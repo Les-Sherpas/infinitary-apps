@@ -222,7 +222,7 @@ describe("the tasks tool's word search (INF-8383 part 1)", () => {
           id: `reply-${index}`,
           title: `Reply and close issue #${200 + index} when shipped`,
           goal: `Reply to and close https://github.com/infinitary-labs/infinitary-apps/issues/${200 + index} as docs/outside-intake.md, "When the work ends", says once its fix ships in a tagged release${index < 25 ? " with the parquet export" : ""}.`,
-          status: "open",
+          status: "queued",
           // A reader's snippet carries its fence, so its row is the longer kind.
           ...(index % 2 ? { shape: { kind: "implement", unsafe_data_reader: true } } : {}),
         });
