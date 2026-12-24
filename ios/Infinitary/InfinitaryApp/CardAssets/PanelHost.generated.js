@@ -237952,6 +237952,44 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `work on other computers`;
   }
+  function settingsPolicyRemoteLine(input2) {
+    const allows = input2.allows;
+    const heading = input2.heading;
+    const row = input2.row;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${heading} · ${row}: ${allows}`;
+      case "cs":
+        return `${heading} · ${row}: ${allows}`;
+      case "de":
+        return `${heading} · ${row}: ${allows}`;
+      case "es":
+        return `${heading} · ${row}: ${allows}`;
+      case "fr":
+        return `${heading} · ${row} : ${allows}`;
+      case "ja":
+        return `${heading} · ${row}：${allows}`;
+      case "ko":
+        return `${heading} · ${row}: ${allows}`;
+      case "pl":
+        return `${heading} · ${row}: ${allows}`;
+      case "pt-BR":
+        return `${heading} · ${row}: ${allows}`;
+      case "ru":
+        return `${heading} · ${row}: ${allows}`;
+      case "vi":
+        return `${heading} · ${row}: ${allows}`;
+      case "zh-Hans":
+        return `${heading} · ${row}：${allows}`;
+      case "zh-Hant":
+        return `${heading} · ${row}：${allows}`;
+      case "en-XA":
+        return `[${heading} · ${row}: ${allows} ~~]`;
+      case "ar-XB":
+        return `${heading}‮ · ‬${row}‮: ‬${allows}`;
+    }
+    return `${heading} · ${row}: ${allows}`;
+  }
   function settingsPolicyRemoteOff() {
     switch (currentLanguage()) {
       case "ar":
@@ -322033,6 +322071,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPolicyRemoteKindUsers,
     settingsPolicyRemoteKindWindows,
     settingsPolicyRemoteKindWork,
+    settingsPolicyRemoteLine,
     settingsPolicyRemoteOff,
     settingsPolicyReporting,
     settingsPolicyReportingTo,
@@ -330076,6 +330115,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPolicyRemoteKindUsers": [],
     "settingsPolicyRemoteKindWindows": [],
     "settingsPolicyRemoteKindWork": [],
+    "settingsPolicyRemoteLine": ["allows", "heading", "row"],
     "settingsPolicyRemoteOff": [],
     "settingsPolicyReporting": [],
     "settingsPolicyReportingTo": ["host"],

@@ -7922,6 +7922,7 @@
     <string name="settingsPolicyRemoteKindUsers">người dùng khác trên máy tính này</string>
     <string name="settingsPolicyRemoteKindWindows">cửa sổ của máy tính khác</string>
     <string name="settingsPolicyRemoteKindWork">công việc trên máy tính khác</string>
+    <string name="settingsPolicyRemoteLine">%2$s · %3$s: %1$s</string>
     <string name="settingsPolicyRemoteOff">Tắt. Chỉ cửa sổ và dòng lệnh của máy tính này đến được thuyền phó của bạn.</string>
     <string name="settingsPolicyReporting">Báo cáo mức sử dụng và lỗi</string>
     <string name="settingsPolicyReportingTo">Được gửi tới %1$s theo cài đặt Claude Code của tổ chức bạn.</string>

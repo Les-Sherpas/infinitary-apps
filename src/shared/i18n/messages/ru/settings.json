@@ -1983,6 +1983,7 @@
   "settingsPolicyRemoteKindUsers": "другие пользователи этого компьютера",
   "settingsPolicyRemoteKindWindows": "окна других компьютеров",
   "settingsPolicyRemoteKindWork": "работа на других компьютерах",
+  "settingsPolicyRemoteLine": "{heading} · {row}: {allows}",
   "settingsPolicyRemoteOff": "Отключены. Связаться со старпомом можно только через окно приложения или командную строку на этом компьютере.",
   "settingsPolicyReporting": "Отчёты об использовании и ошибках",
   "settingsPolicyReportingTo": "Отправляются на сервер {host}, который указан в настройках Claude Code вашей организации.",

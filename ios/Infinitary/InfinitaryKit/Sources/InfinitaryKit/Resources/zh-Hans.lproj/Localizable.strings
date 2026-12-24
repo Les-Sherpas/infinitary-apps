@@ -7130,6 +7130,7 @@
 "settingsPolicyRemoteKindUsers" = "这台电脑上的其他用户";
 "settingsPolicyRemoteKindWindows" = "其他电脑的窗口";
 "settingsPolicyRemoteKindWork" = "其他电脑上的工作";
+"settingsPolicyRemoteLine" = "%2$@ · %3$@：%1$@";
 "settingsPolicyRemoteOff" = "已关闭。只有这台电脑的窗口和命令行能连到你的大副。";
 "settingsPolicyReporting" = "用量和错误报告";
 "settingsPolicyReportingTo" = "发送到你的组织的 Claude Code 设置指定的 %1$@。";

@@ -9237,6 +9237,7 @@
     <string name="settingsPolicyRemoteKindUsers">المستخدمون الآخرون على هذا الحاسوب</string>
     <string name="settingsPolicyRemoteKindWindows">نوافذ الحواسيب الأخرى</string>
     <string name="settingsPolicyRemoteKindWork">العمل على الحواسيب الأخرى</string>
+    <string name="settingsPolicyRemoteLine">%2$s · %3$s: %1$s</string>
     <string name="settingsPolicyRemoteOff">متوقفة. لا يصل إلى نائب القبطان إلا نافذة هذا الحاسوب وسطر أوامره.</string>
     <string name="settingsPolicyReporting">تقارير الاستخدام والأخطاء</string>
     <string name="settingsPolicyReportingTo">تُرسل إلى %1$s، وهو ما تحدده إعدادات Claude Code الخاصة بمؤسستك.</string>

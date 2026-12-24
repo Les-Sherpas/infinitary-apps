@@ -7130,6 +7130,7 @@
 "settingsPolicyRemoteKindUsers" = "ostatní uživatelé tohoto počítače";
 "settingsPolicyRemoteKindWindows" = "okna jiných počítačů";
 "settingsPolicyRemoteKindWork" = "práce na jiných počítačích";
+"settingsPolicyRemoteLine" = "%2$@ · %3$@: %1$@";
 "settingsPolicyRemoteOff" = "Vypnuto. K vašemu prvnímu důstojníkovi má přístup jen okno a příkazový řádek tohoto počítače.";
 "settingsPolicyReporting" = "Hlášení o využití a chybách";
 "settingsPolicyReportingTo" = "Odesílá se na server %1$@, který uvádí nastavení Claude Code vaší organizace.";

@@ -7398,6 +7398,7 @@ public enum PhoneMessages {
     public static func `settingsPolicyRemoteKindUsers`() -> String { PhoneWords.format("settingsPolicyRemoteKindUsers", []) }
     public static func `settingsPolicyRemoteKindWindows`() -> String { PhoneWords.format("settingsPolicyRemoteKindWindows", []) }
     public static func `settingsPolicyRemoteKindWork`() -> String { PhoneWords.format("settingsPolicyRemoteKindWork", []) }
+    public static func `settingsPolicyRemoteLine`(`allows`: String, `heading`: String, `row`: String) -> String { PhoneWords.format("settingsPolicyRemoteLine", [`allows`, `heading`, `row`]) }
     public static func `settingsPolicyRemoteOff`() -> String { PhoneWords.format("settingsPolicyRemoteOff", []) }
     public static func `settingsPolicyReporting`() -> String { PhoneWords.format("settingsPolicyReporting", []) }
     public static func `settingsPolicyReportingTo`(`host`: String) -> String { PhoneWords.format("settingsPolicyReportingTo", [`host`]) }
@@ -16834,6 +16835,7 @@ extension PhoneWords {
         "settingsPolicyRemoteKindUsers": [],
         "settingsPolicyRemoteKindWindows": [],
         "settingsPolicyRemoteKindWork": [],
+        "settingsPolicyRemoteLine": ["allows", "heading", "row"],
         "settingsPolicyRemoteOff": [],
         "settingsPolicyReporting": [],
         "settingsPolicyReportingTo": ["host"],

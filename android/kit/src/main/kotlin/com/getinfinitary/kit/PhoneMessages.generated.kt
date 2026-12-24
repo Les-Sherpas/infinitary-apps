@@ -7398,6 +7398,7 @@ object PhoneMessages {
     fun `settingsPolicyRemoteKindUsers`(): String = PhoneWords.format("settingsPolicyRemoteKindUsers", listOf())
     fun `settingsPolicyRemoteKindWindows`(): String = PhoneWords.format("settingsPolicyRemoteKindWindows", listOf())
     fun `settingsPolicyRemoteKindWork`(): String = PhoneWords.format("settingsPolicyRemoteKindWork", listOf())
+    fun `settingsPolicyRemoteLine`(`allows`: String, `heading`: String, `row`: String): String = PhoneWords.format("settingsPolicyRemoteLine", listOf(`allows`, `heading`, `row`))
     fun `settingsPolicyRemoteOff`(): String = PhoneWords.format("settingsPolicyRemoteOff", listOf())
     fun `settingsPolicyReporting`(): String = PhoneWords.format("settingsPolicyReporting", listOf())
     fun `settingsPolicyReportingTo`(`host`: String): String = PhoneWords.format("settingsPolicyReportingTo", listOf(`host`))

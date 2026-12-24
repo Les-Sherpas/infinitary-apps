@@ -7130,6 +7130,7 @@
 "settingsPolicyRemoteKindUsers" = "andere Benutzer auf diesem Computer";
 "settingsPolicyRemoteKindWindows" = "Fenster anderer Computer";
 "settingsPolicyRemoteKindWork" = "Arbeit auf anderen Computern";
+"settingsPolicyRemoteLine" = "%2$@ · %3$@: %1$@";
 "settingsPolicyRemoteOff" = "Aus. Nur das Fenster und die Befehlszeile dieses Computers erreichen deinen ersten Offizier.";
 "settingsPolicyReporting" = "Nutzungs- und Fehlerberichte";
 "settingsPolicyReportingTo" = "Gehen an %1$@, das die Claude-Code-Einstellungen deiner Organisation nennen.";

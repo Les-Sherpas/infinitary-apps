@@ -1903,6 +1903,7 @@
   "settingsPolicyRemoteKindUsers": "other users on this computer",
   "settingsPolicyRemoteKindWindows": "other computers' windows",
   "settingsPolicyRemoteKindWork": "work on other computers",
+  "settingsPolicyRemoteLine": "{heading} · {row}: {allows}",
   "settingsPolicyRemoteOff": "Off. Only this computer's window and command line reach your first mate.",
   "settingsPolicyReporting": "Usage and error reports",
   "settingsPolicyReportingTo": "Sent to {host}, which your organization’s Claude Code settings name.",

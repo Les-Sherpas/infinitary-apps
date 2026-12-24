@@ -7130,6 +7130,7 @@
 "settingsPolicyRemoteKindUsers" = "другие пользователи этого компьютера";
 "settingsPolicyRemoteKindWindows" = "окна других компьютеров";
 "settingsPolicyRemoteKindWork" = "работа на других компьютерах";
+"settingsPolicyRemoteLine" = "%2$@ · %3$@: %1$@";
 "settingsPolicyRemoteOff" = "Отключены. Связаться со старпомом можно только через окно приложения или командную строку на этом компьютере.";
 "settingsPolicyReporting" = "Отчёты об использовании и ошибках";
 "settingsPolicyReportingTo" = "Отправляются на сервер %1$@, который указан в настройках Claude Code вашей организации.";

@@ -8711,6 +8711,7 @@
     <string name="settingsPolicyRemoteKindUsers">ostatní uživatelé tohoto počítače</string>
     <string name="settingsPolicyRemoteKindWindows">okna jiných počítačů</string>
     <string name="settingsPolicyRemoteKindWork">práce na jiných počítačích</string>
+    <string name="settingsPolicyRemoteLine">%2$s · %3$s: %1$s</string>
     <string name="settingsPolicyRemoteOff">Vypnuto. K vašemu prvnímu důstojníkovi má přístup jen okno a příkazový řádek tohoto počítače.</string>
     <string name="settingsPolicyReporting">Hlášení o využití a chybách</string>
     <string name="settingsPolicyReportingTo">Odesílá se na server %1$s, který uvádí nastavení Claude Code vaší organizace.</string>

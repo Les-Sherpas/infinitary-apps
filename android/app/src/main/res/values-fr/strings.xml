@@ -8448,6 +8448,7 @@
     <string name="settingsPolicyRemoteKindUsers">autres utilisateurs de cet ordinateur</string>
     <string name="settingsPolicyRemoteKindWindows">fenêtres d’autres ordinateurs</string>
     <string name="settingsPolicyRemoteKindWork">travail sur d’autres ordinateurs</string>
+    <string name="settingsPolicyRemoteLine">%2$s · %3$s : %1$s</string>
     <string name="settingsPolicyRemoteOff">Désactivées. Seules la fenêtre et la ligne de commande de cet ordinateur atteignent votre second.</string>
     <string name="settingsPolicyReporting">Rapports d’utilisation et d’erreurs</string>
     <string name="settingsPolicyReportingTo">Envoyés à %1$s, que nomment les réglages Claude Code de votre organisation.</string>

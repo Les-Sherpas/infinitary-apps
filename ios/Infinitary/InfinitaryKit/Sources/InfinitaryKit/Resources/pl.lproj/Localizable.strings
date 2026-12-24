@@ -7130,6 +7130,7 @@
 "settingsPolicyRemoteKindUsers" = "inni użytkownicy tego komputera";
 "settingsPolicyRemoteKindWindows" = "okna innych komputerów";
 "settingsPolicyRemoteKindWork" = "praca na innych komputerach";
+"settingsPolicyRemoteLine" = "%2$@ · %3$@: %1$@";
 "settingsPolicyRemoteOff" = "Wyłączone. Do twojego pierwszego oficera docierają tylko okno i wiersz poleceń tego komputera.";
 "settingsPolicyReporting" = "Raporty o użyciu i błędach";
 "settingsPolicyReportingTo" = "Wysyłane do hosta %1$@, wskazanego w ustawieniach Claude Code twojej organizacji.";

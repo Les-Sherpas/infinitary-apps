@@ -7130,6 +7130,7 @@
 "settingsPolicyRemoteKindUsers" = "autres utilisateurs de cet ordinateur";
 "settingsPolicyRemoteKindWindows" = "fenêtres d’autres ordinateurs";
 "settingsPolicyRemoteKindWork" = "travail sur d’autres ordinateurs";
+"settingsPolicyRemoteLine" = "%2$@ · %3$@ : %1$@";
 "settingsPolicyRemoteOff" = "Désactivées. Seules la fenêtre et la ligne de commande de cet ordinateur atteignent votre second.";
 "settingsPolicyReporting" = "Rapports d’utilisation et d’erreurs";
 "settingsPolicyReportingTo" = "Envoyés à %1$@, que nomment les réglages Claude Code de votre organisation.";

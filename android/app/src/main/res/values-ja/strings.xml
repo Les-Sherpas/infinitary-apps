@@ -7922,6 +7922,7 @@
     <string name="settingsPolicyRemoteKindUsers">このコンピューターのほかのユーザー</string>
     <string name="settingsPolicyRemoteKindWindows">ほかのコンピューターのウインドウ</string>
     <string name="settingsPolicyRemoteKindWork">ほかのコンピューターでの作業</string>
+    <string name="settingsPolicyRemoteLine">%2$s · %3$s：%1$s</string>
     <string name="settingsPolicyRemoteOff">オフ。一等航海士に届くのは、このコンピューターのウインドウとコマンドラインだけです。</string>
     <string name="settingsPolicyReporting">使用量とエラーの報告</string>
     <string name="settingsPolicyReportingTo">組織の Claude Code の設定が指定する %1$s に送られます。</string>

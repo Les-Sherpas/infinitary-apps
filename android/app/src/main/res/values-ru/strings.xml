@@ -8711,6 +8711,7 @@
     <string name="settingsPolicyRemoteKindUsers">другие пользователи этого компьютера</string>
     <string name="settingsPolicyRemoteKindWindows">окна других компьютеров</string>
     <string name="settingsPolicyRemoteKindWork">работа на других компьютерах</string>
+    <string name="settingsPolicyRemoteLine">%2$s · %3$s: %1$s</string>
     <string name="settingsPolicyRemoteOff">Отключены. Связаться со старпомом можно только через окно приложения или командную строку на этом компьютере.</string>
     <string name="settingsPolicyReporting">Отчёты об использовании и ошибках</string>
     <string name="settingsPolicyReportingTo">Отправляются на сервер %1$s, который указан в настройках Claude Code вашей организации.</string>

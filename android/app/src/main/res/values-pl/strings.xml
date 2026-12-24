@@ -8711,6 +8711,7 @@
     <string name="settingsPolicyRemoteKindUsers">inni użytkownicy tego komputera</string>
     <string name="settingsPolicyRemoteKindWindows">okna innych komputerów</string>
     <string name="settingsPolicyRemoteKindWork">praca na innych komputerach</string>
+    <string name="settingsPolicyRemoteLine">%2$s · %3$s: %1$s</string>
     <string name="settingsPolicyRemoteOff">Wyłączone. Do twojego pierwszego oficera docierają tylko okno i wiersz poleceń tego komputera.</string>
     <string name="settingsPolicyReporting">Raporty o użyciu i błędach</string>
     <string name="settingsPolicyReportingTo">Wysyłane do hosta %1$s, wskazanego w ustawieniach Claude Code twojej organizacji.</string>

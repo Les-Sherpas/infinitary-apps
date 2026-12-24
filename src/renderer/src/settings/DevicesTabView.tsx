@@ -10,6 +10,7 @@ import { type MoveLeave, moveCandidates, runFixedFor } from "@shared/firstMateRo
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { RemoteKind } from "@shared/remoteAccess";
+import { remoteAllowsLine } from "@shared/remoteAccessWords";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { MacPrompt } from "../devices/MacPrompt";
 import { addOpen, RemoteAllowsNotice } from "./remoteAllows";
@@ -264,9 +265,7 @@ export function DevicesTabView(
         <SectionLabel>{m.settingsDevicesLabel()}</SectionLabel>
         {(!given.policyPending || given.policyFailed) && (
           <div className="fm-devices-say" data-devices-remote-policy="" role="status">
-            {given.policyFailed
-              ? m.settingsPolicyUnreadable()
-              : `${m.settingsPolicyHeading()} · ${m.settingsPolicyRemote()}: ${m.settingsPolicyRemoteOff()}`}
+            {given.policyFailed ? m.settingsPolicyUnreadable() : remoteAllowsLine([])}
           </div>
         )}
         {problem && <SettingError error={here(problem)} surface="devices" />}

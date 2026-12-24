@@ -1863,6 +1863,7 @@
   "settingsPolicyRemoteKindUsers": "người dùng khác trên máy tính này",
   "settingsPolicyRemoteKindWindows": "cửa sổ của máy tính khác",
   "settingsPolicyRemoteKindWork": "công việc trên máy tính khác",
+  "settingsPolicyRemoteLine": "{heading} · {row}: {allows}",
   "settingsPolicyRemoteOff": "Tắt. Chỉ cửa sổ và dòng lệnh của máy tính này đến được thuyền phó của bạn.",
   "settingsPolicyReporting": "Báo cáo mức sử dụng và lỗi",
   "settingsPolicyReportingTo": "Được gửi tới {host} theo cài đặt Claude Code của tổ chức bạn.",

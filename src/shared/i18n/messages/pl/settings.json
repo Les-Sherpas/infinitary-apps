@@ -1983,6 +1983,7 @@
   "settingsPolicyRemoteKindUsers": "inni użytkownicy tego komputera",
   "settingsPolicyRemoteKindWindows": "okna innych komputerów",
   "settingsPolicyRemoteKindWork": "praca na innych komputerach",
+  "settingsPolicyRemoteLine": "{heading} · {row}: {allows}",
   "settingsPolicyRemoteOff": "Wyłączone. Do twojego pierwszego oficera docierają tylko okno i wiersz poleceń tego komputera.",
   "settingsPolicyReporting": "Raporty o użyciu i błędach",
   "settingsPolicyReportingTo": "Wysyłane do hosta {host}, wskazanego w ustawieniach Claude Code twojej organizacji.",

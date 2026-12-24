@@ -7130,6 +7130,7 @@
 "settingsPolicyRemoteKindUsers" = "other users on this computer";
 "settingsPolicyRemoteKindWindows" = "other computers' windows";
 "settingsPolicyRemoteKindWork" = "work on other computers";
+"settingsPolicyRemoteLine" = "%2$@ · %3$@: %1$@";
 "settingsPolicyRemoteOff" = "Off. Only this computer's window and command line reach your first mate.";
 "settingsPolicyReporting" = "Usage and error reports";
 "settingsPolicyReportingTo" = "Sent to %1$@, which your organization’s Claude Code settings name.";

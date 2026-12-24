@@ -1983,6 +1983,7 @@
   "settingsPolicyRemoteKindUsers": "ostatní uživatelé tohoto počítače",
   "settingsPolicyRemoteKindWindows": "okna jiných počítačů",
   "settingsPolicyRemoteKindWork": "práce na jiných počítačích",
+  "settingsPolicyRemoteLine": "{heading} · {row}: {allows}",
   "settingsPolicyRemoteOff": "Vypnuto. K vašemu prvnímu důstojníkovi má přístup jen okno a příkazový řádek tohoto počítače.",
   "settingsPolicyReporting": "Hlášení o využití a chybách",
   "settingsPolicyReportingTo": "Odesílá se na server {host}, který uvádí nastavení Claude Code vaší organizace.",

@@ -7130,6 +7130,7 @@
 "settingsPolicyRemoteKindUsers" = "このコンピューターのほかのユーザー";
 "settingsPolicyRemoteKindWindows" = "ほかのコンピューターのウインドウ";
 "settingsPolicyRemoteKindWork" = "ほかのコンピューターでの作業";
+"settingsPolicyRemoteLine" = "%2$@ · %3$@：%1$@";
 "settingsPolicyRemoteOff" = "オフ。一等航海士に届くのは、このコンピューターのウインドウとコマンドラインだけです。";
 "settingsPolicyReporting" = "使用量とエラーの報告";
 "settingsPolicyReportingTo" = "組織の Claude Code の設定が指定する %1$@ に送られます。";

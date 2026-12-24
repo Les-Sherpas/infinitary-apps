@@ -7922,6 +7922,7 @@
     <string name="settingsPolicyRemoteKindUsers">這台電腦上的其他使用者</string>
     <string name="settingsPolicyRemoteKindWindows">其他電腦的視窗</string>
     <string name="settingsPolicyRemoteKindWork">其他電腦上的工作</string>
+    <string name="settingsPolicyRemoteLine">%2$s · %3$s：%1$s</string>
     <string name="settingsPolicyRemoteOff">已關閉。只有這台電腦的視窗和命令列能連到你的大副。</string>
     <string name="settingsPolicyReporting">用量和錯誤回報</string>
     <string name="settingsPolicyReportingTo">送到你的組織的 Claude Code 設定指定的 %1$s。</string>

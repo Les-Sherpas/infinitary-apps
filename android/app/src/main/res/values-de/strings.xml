@@ -8185,6 +8185,7 @@
     <string name="settingsPolicyRemoteKindUsers">andere Benutzer auf diesem Computer</string>
     <string name="settingsPolicyRemoteKindWindows">Fenster anderer Computer</string>
     <string name="settingsPolicyRemoteKindWork">Arbeit auf anderen Computern</string>
+    <string name="settingsPolicyRemoteLine">%2$s · %3$s: %1$s</string>
     <string name="settingsPolicyRemoteOff">Aus. Nur das Fenster und die Befehlszeile dieses Computers erreichen deinen ersten Offizier.</string>
     <string name="settingsPolicyReporting">Nutzungs- und Fehlerberichte</string>
     <string name="settingsPolicyReportingTo">Gehen an %1$s, das die Claude-Code-Einstellungen deiner Organisation nennen.</string>

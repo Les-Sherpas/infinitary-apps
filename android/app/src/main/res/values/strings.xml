@@ -8185,6 +8185,7 @@
     <string name="settingsPolicyRemoteKindUsers">other users on this computer</string>
     <string name="settingsPolicyRemoteKindWindows">other computers\' windows</string>
     <string name="settingsPolicyRemoteKindWork">work on other computers</string>
+    <string name="settingsPolicyRemoteLine">%2$s · %3$s: %1$s</string>
     <string name="settingsPolicyRemoteOff">Off. Only this computer\'s window and command line reach your first mate.</string>
     <string name="settingsPolicyReporting">Usage and error reports</string>
     <string name="settingsPolicyReportingTo">Sent to %1$s, which your organization’s Claude Code settings name.</string>

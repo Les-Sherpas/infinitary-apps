@@ -7130,6 +7130,7 @@
 "settingsPolicyRemoteKindUsers" = "outros usuários deste computador";
 "settingsPolicyRemoteKindWindows" = "janelas de outros computadores";
 "settingsPolicyRemoteKindWork" = "trabalho em outros computadores";
+"settingsPolicyRemoteLine" = "%2$@ · %3$@: %1$@";
 "settingsPolicyRemoteOff" = "Desativadas. Só a janela e a linha de comando deste computador chegam ao seu imediato.";
 "settingsPolicyReporting" = "Relatórios de uso e erros";
 "settingsPolicyReportingTo" = "Enviados a %1$@, que os ajustes do Claude Code da sua organização indicam.";

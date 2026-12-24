@@ -6561,6 +6561,7 @@
   {"said":{"m":"settingsPolicyRemoteKindUsers"},"words":"other users on this computer"},
   {"said":{"m":"settingsPolicyRemoteKindWindows"},"words":"other computers' windows"},
   {"said":{"m":"settingsPolicyRemoteKindWork"},"words":"work on other computers"},
+  {"said":{"m":"settingsPolicyRemoteLine","a":{"allows":"‹allows›","heading":"‹heading›","row":"‹row›"}},"words":"‹heading› · ‹row›: ‹allows›"},
   {"said":{"m":"settingsPolicyRemoteOff"},"words":"Off. Only this computer's window and command line reach your first mate."},
   {"said":{"m":"settingsPolicyReporting"},"words":"Usage and error reports"},
   {"said":{"m":"settingsPolicyReportingTo","a":{"host":"‹host›"}},"words":"Sent to ‹host›, which your organization’s Claude Code settings name."},

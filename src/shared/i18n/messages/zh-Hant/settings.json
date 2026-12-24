@@ -1863,6 +1863,7 @@
   "settingsPolicyRemoteKindUsers": "這台電腦上的其他使用者",
   "settingsPolicyRemoteKindWindows": "其他電腦的視窗",
   "settingsPolicyRemoteKindWork": "其他電腦上的工作",
+  "settingsPolicyRemoteLine": "{heading} · {row}：{allows}",
   "settingsPolicyRemoteOff": "已關閉。只有這台電腦的視窗和命令列能連到你的大副。",
   "settingsPolicyReporting": "用量和錯誤回報",
   "settingsPolicyReportingTo": "送到你的組織的 Claude Code 設定指定的 {host}。",

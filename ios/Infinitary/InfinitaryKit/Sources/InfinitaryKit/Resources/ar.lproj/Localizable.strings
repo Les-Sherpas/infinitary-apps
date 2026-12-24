@@ -7130,6 +7130,7 @@
 "settingsPolicyRemoteKindUsers" = "المستخدمون الآخرون على هذا الحاسوب";
 "settingsPolicyRemoteKindWindows" = "نوافذ الحواسيب الأخرى";
 "settingsPolicyRemoteKindWork" = "العمل على الحواسيب الأخرى";
+"settingsPolicyRemoteLine" = "%2$@ · %3$@: %1$@";
 "settingsPolicyRemoteOff" = "متوقفة. لا يصل إلى نائب القبطان إلا نافذة هذا الحاسوب وسطر أوامره.";
 "settingsPolicyReporting" = "تقارير الاستخدام والأخطاء";
 "settingsPolicyReportingTo" = "تُرسل إلى %1$@، وهو ما تحدده إعدادات Claude Code الخاصة بمؤسستك.";
