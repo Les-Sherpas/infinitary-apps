@@ -744,7 +744,7 @@ select.fm-runs-on {
   margin-top: var(--space-3);
 }
 
-.fm-devices-work-hours-set {
+.fm-devices-work-hours-editor > fieldset {
   align-items: center;
   margin-inline: 0;
   padding: 0;
@@ -752,12 +752,12 @@ select.fm-runs-on {
   min-width: 0;
 }
 
-.fm-devices-work-hours-set > legend {
+.fm-devices-work-hours-editor > fieldset > legend {
   padding: 0;
   margin-bottom: var(--space-1);
 }
 
-.fm-devices-work-hours-set > label {
+.fm-devices-work-hours-editor > fieldset > label {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);

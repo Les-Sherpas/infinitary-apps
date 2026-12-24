@@ -183,11 +183,7 @@ function WorkHoursEditor({
         const id = `work-hours-${row}-${index}`;
         return (
           // biome-ignore lint/suspicious/noArrayIndexKey: windows have no identity but their place.
-          <fieldset
-            key={index}
-            className="fm-devices-aside-actions fm-devices-work-hours-set"
-            data-work-hours-window={index}
-          >
+          <fieldset key={index} className="fm-devices-aside-actions" data-work-hours-window={index}>
             <legend className="fm-devices-aside-say">
               {m.settingsDevicesWorkHoursDays({ number: formatNumber(index + 1) })}
             </legend>
