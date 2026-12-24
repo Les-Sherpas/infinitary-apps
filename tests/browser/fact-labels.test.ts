@@ -3,7 +3,7 @@ import { choosableLanguages } from "@shared/i18n/start";
 import { expect, onTestFinished, test } from "vitest";
 import { commands, userEvent } from "vitest/browser";
 import { useShellStore } from "../../src/renderer/src/app/store";
-import { fakeBridge } from "./bridge";
+import { fakeBridge, NoAnswer } from "./bridge";
 import { afterNextFrame, shown } from "./devicesTab";
 import { seededHome, subscribed } from "./freshHome";
 import { speak } from "./languageSweep";
@@ -93,6 +93,11 @@ test("every row label shows whole beside its value, in the record and the summar
   const home = subscribed(await seededHome());
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
+  // A wait's time ends in the computer's zone, which outside English can have a key's shape, such as GMT-8, and names no task.
+  bridge.answer("inf:tasks:keys", (keys) => {
+    if (keys.some((key) => !key.startsWith("GMT-"))) throw new NoAnswer();
+    return [];
+  });
   // Each language opens two records, and a layout at rest is the same without their animations.
   await commands.emulateReducedMotion("reduce");
   // The home's first screen is swept after the test, and its known findings are those with motion on.
