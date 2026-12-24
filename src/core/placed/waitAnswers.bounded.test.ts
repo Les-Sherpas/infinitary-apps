@@ -16,7 +16,7 @@ import { type ProcessReading, processesFromPs } from "./processResources";
 
 const MIB = 1024 ** 2;
 const STARTED = "Tue Dec 22 00:12:40 2026";
-const demand = { cpu: 4, memoryBytes: 2048 * MIB };
+const demand = { cpu: 1, memoryBytes: 2048 * MIB };
 /** The Mac mini of 2026-12-22 (loadLine.passReads.test.ts): 14 processors, 64 GiB, too busy for one more run. */
 const busy: Extract<ResourceObservation, { status: "sampled" }> = {
   epoch: "4f0c2a8e-6b1d-4c3e-9a57-2d8f1e0b7c64",
@@ -31,8 +31,14 @@ const busy: Extract<ResourceObservation, { status: "sampled" }> = {
     memoryPressure: "normal",
   },
 };
-// 80 percent of 7 idle processors is 5.6: room for one run of 4, never two.
-const roomForOne = { ...busy, cpu: { logicalCpus: 14, idleFraction: 7 / 14 } };
+/**
+ * Idle processors with room for one more run of one processor and never two: the line gives 80
+ * percent of them, less one for each of the `running` runs whose launch no receipt has confirmed.
+ */
+const roomForOne = (running: number): typeof busy => ({
+  ...busy,
+  cpu: { logicalCpus: 14, idleFraction: (running + 1.5) / 0.8 / 14 },
+});
 
 const groupOf = (pid: number): ProcessReading[] =>
   processesFromPs(`  ${pid - 1}  4210  4210 0:00.02  2800 ${STARTED}
@@ -53,15 +59,19 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-/** The real line with `count` waiting runs, whose stand-in wrappers ask, wait two seconds and ask again. */
+/**
+ * The real line with one run going, which an empty line starts whatever its reading, and `count`
+ * runs waiting behind it, whose stand-in wrappers ask, wait two seconds
+ * and ask again.
+ */
 async function waitingLine(count: number) {
-  const wrappers: Wrapper[] = Array.from({ length: count }, (_, i) => ({
+  const all: Wrapper[] = Array.from({ length: count + 1 }, (_, i) => ({
     pid: 30_002 + 2 * i,
     asked: 0,
     asking: false,
     answers: [],
   }));
-  let rows = wrappers.flatMap(({ pid }) => groupOf(pid));
+  let rows = all.flatMap(({ pid }) => groupOf(pid));
   let pressed = false;
   let sequence = 0;
   const line = new LoadLine({
@@ -122,16 +132,19 @@ async function waitingLine(count: number) {
     await settle();
   };
   observe();
-  for (const wrapper of wrappers) {
+  for (const wrapper of all) {
     void wrap(wrapper);
     await settle();
   }
   await pass(4000);
+  const wrappers = all.slice(1);
+  expect(line.snapshot().runs.filter((run) => run.state === "waiting")).toHaveLength(count);
   return {
     wrappers,
-    observe,
     settle,
     pass,
+    start: () =>
+      observe(roomForOne(line.snapshot().runs.filter((run) => run.state === "running").length)),
     press: () => {
       pressed = !pressed;
       observe();
@@ -177,7 +190,7 @@ it("tells a start or an exit at once and every other wait in turn, in every sequ
     const late: unknown[] = [];
     for (const event of sequence) {
       if (event === "leave") f.leave();
-      if (event === "start") f.observe(roomForOne);
+      if (event === "start") f.start();
       if (event === "press") f.press();
       if (event === "moment") await f.pass(50);
       if (event === "hold") await f.pass(CLAIM_HOLD_MS);
@@ -200,12 +213,19 @@ it("tells a start or an exit at once and every other wait in turn, in every sequ
     await f.settle();
   }
   expect(wrong).toEqual([]);
-  // The sequences reached what the rule speaks of.
-  expect({ starts: starts > 0, exits: exits > 0, turns: turns > 625 }).toEqual({
-    starts: true,
-    exits: true,
-    turns: true,
-  });
+  // Each of the 4 places holds each event in 125 sequences, and 5 runs outlast 4 events, so every
+  // exit ends one run's wait. Room starts one run too, except under memory pressure.
+  const starting = sequences.reduce((sum, sequence) => {
+    let pressed = false;
+    let room = 0;
+    for (const event of sequence) {
+      if (event === "press") pressed = !pressed;
+      if (event === "start" && !pressed) room++;
+    }
+    return sum + room;
+  }, 0);
+  expect({ starts, exits }).toEqual({ starts: starting, exits: 4 * 125 });
+  expect(turns).toBeGreaterThan(625);
 }, 60_000);
 
 /**
