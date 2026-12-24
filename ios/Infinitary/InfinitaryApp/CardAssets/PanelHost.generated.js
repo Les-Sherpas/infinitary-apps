@@ -85545,37 +85545,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const project = input2.project;
     switch (currentLanguage()) {
       case "ar":
-        return `بدأت الدفعة التالية من ${project} الآن`;
+        return `طُلب بدء الدفعة التالية من ${project} الآن`;
       case "cs":
-        return `další dávka projektu ${project} spuštěna hned`;
+        return `vyžádáno okamžité spuštění další dávky projektu ${project}`;
       case "de":
-        return `nächstes Bündel von ${project} jetzt gestartet`;
+        return `um den sofortigen Start des nächsten Bündels von ${project} gebeten`;
       case "es":
-        return `se empezó ahora el siguiente lote de ${project}`;
+        return `se pidió empezar ahora el siguiente lote de ${project}`;
       case "fr":
-        return `lot suivant de ${project} démarré maintenant`;
+        return `démarrage immédiat du lot suivant de ${project} demandé`;
       case "ja":
-        return `${project} の次の一括プルリクエストを今すぐ開始しました`;
+        return `${project} の次の一括プルリクエストを今すぐ開始するよう依頼しました`;
       case "ko":
-        return `${project}의 다음 일괄 끌어오기 요청을 지금 시작했어요`;
+        return `${project}의 다음 일괄 끌어오기 요청을 지금 시작하도록 요청했어요`;
       case "pl":
-        return `uruchomiono teraz następny pakiet w projekcie ${project}`;
+        return `poproszono o uruchomienie teraz następnego pakietu w projekcie ${project}`;
       case "pt-BR":
-        return `próximo lote de ${project} começado agora`;
+        return `início imediato do próximo lote de ${project} pedido`;
       case "ru":
-        return `следующий пакет проекта ${project} запущен сейчас`;
+        return `запрошен немедленный запуск следующего пакета проекта ${project}`;
       case "vi":
-        return `đã bắt đầu ngay lô tiếp theo của ${project}`;
+        return `đã yêu cầu bắt đầu ngay lô tiếp theo của ${project}`;
       case "zh-Hans":
-        return `立即开始了 ${project} 的下一批`;
+        return `要求立即开始 ${project} 的下一批`;
       case "zh-Hant":
-        return `立即開始了 ${project} 的下一個批次`;
+        return `要求立即開始 ${project} 的下一個批次`;
       case "en-XA":
-        return `[šţáŕţéð ţĥé ñéẋţ ƀáţçĥ öƒ ${project} ñöŵ ~~~~~~~~~~]`;
+        return `[ášķéð ƒöŕ ţĥé ñéẋţ ƀáţçĥ öƒ ${project} ţö šţáŕţ ñöŵ ~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮started the next batch of ‬${project}‮ now‬`;
+        return `‮asked for the next batch of ‬${project}‮ to start now‬`;
     }
-    return `started the next batch of ${project} now`;
+    return `asked for the next batch of ${project} to start now`;
   }
   function feedBatchControlStop(input2) {
     const number2 = input2.number;
