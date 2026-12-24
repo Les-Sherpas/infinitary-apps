@@ -8,6 +8,7 @@
 import { spawnSync } from "node:child_process";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
+import { answerControl } from "../tests/helpers/phoneControlBody.ts";
 import { foldCommand, poseOfPath } from "./android-devices.ts";
 
 /** Runs one `adb` command and answers its output; refuses on a non-zero exit or a console answer that says KO. */
@@ -19,17 +20,14 @@ export function adb(...args: string[]): string {
 }
 
 export async function startDeviceControl(): Promise<{ server: Server; port: number }> {
-  const server = createServer((request, response) => {
+  const server = createServer(async (request, response) => {
     const pose = request.method === "POST" ? poseOfPath(request.url ?? "") : undefined;
-    const answer = (status: number, body: object) => {
-      response.writeHead(status, { "Content-Type": "application/json" });
-      response.end(JSON.stringify(body));
-    };
+    const answer = (status: number, body: object) => answerControl(request, response, status, body);
     if (!pose) return answer(404, { error: `No device control at ${request.url}` });
     try {
-      answer(200, { pose, console: adb(...foldCommand(pose)) });
+      await answer(200, { pose, console: adb(...foldCommand(pose)) });
     } catch (error) {
-      answer(500, { error: String(error) });
+      await answer(500, { error: String(error) });
     }
   });
   await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));

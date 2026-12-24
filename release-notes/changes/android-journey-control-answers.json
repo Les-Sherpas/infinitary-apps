@@ -1,0 +1,8 @@
+{
+  "exclusions": [
+    {
+      "id": "android-journey-control-answers",
+      "reason": "The phone checks' test home and emulator control now read a request's whole body before they answer, so the answer is not lost to a reset connection, and the emulator's bridge logs a connection that breaks; tests only, nothing in the app changes."
+    }
+  ]
+}

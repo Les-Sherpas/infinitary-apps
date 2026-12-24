@@ -66,7 +66,7 @@ import { phoneCardReadControls } from "./phoneCardReads";
 import { carriedHeard, raiseCarriedCard, showCarriedPast } from "./phoneCarried";
 import { phoneCatchUpCommands } from "./phoneCatchUp";
 import { phoneChoiceBody, STALL_SCRIPT } from "./phoneChoiceCard";
-import { controlBody } from "./phoneControlBody";
+import { answerControl, controlBody } from "./phoneControlBody";
 import { clearPhoneCards, phoneCrewCardCommand, raiseGoogleQuestionCard } from "./phoneCrewCards";
 import { phoneGoogleControls, startPhoneGoogle } from "./phoneGoogle";
 import { phoneHeavyCards } from "./phoneHeavyCards";
@@ -753,10 +753,9 @@ export async function startPhoneHome(
   const control = createServer(async (request, response) => {
     const [_, supplied, command] = (request.url ?? "").split("/");
     if (supplied !== token) {
-      response.writeHead(404).end();
+      await answerControl(request, response, 404);
       return;
     }
-    response.setHeader("Content-Type", "application/json");
     try {
       let result: unknown;
       switch (`${request.method} ${command}`) {
@@ -3179,13 +3178,13 @@ export async function startPhoneHome(
             await controlBody(request),
           );
           if (result === undefined) {
-            response.writeHead(404).end();
+            await answerControl(request, response, 404);
             return;
           }
       }
-      response.end(JSON.stringify(result));
+      await answerControl(request, response, 200, result);
     } catch (error) {
-      response.writeHead(500).end(JSON.stringify({ error: String(error) }));
+      await answerControl(request, response, 500, { error: String(error) });
     }
   });
   keepControlConnection(control);
