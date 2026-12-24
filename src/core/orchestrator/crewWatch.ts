@@ -1224,8 +1224,15 @@ export class CrewWatch {
     // A fix whose return to its reviewer lost its computer goes once it is back.
     void this.core.reviews.resumeLostReturns();
     // Only a sweep with a move to drive yields here, so one with none keeps its order.
-    if (this.core.options.tasks.listWithComputerMove().length > 0)
+    if (this.core.options.tasks.listWithComputerMove().length > 0) {
       await this.core.moves.driveComputerMoves();
+      // The wait ended the sweep's projection, so what follows it takes its own.
+      return this.core.options.tasks.readProjection(() => this.sweepOpenAndGates(now));
+    }
+    return this.sweepOpenAndGates(now);
+  }
+
+  private async sweepOpenAndGates(now: number): Promise<void> {
     // Its own single flight: a slow answer holds no other sweep's work.
     void this.core.hoursEnd?.sweep();
     this.core.watchDeclaredSteps();

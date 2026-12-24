@@ -1204,39 +1204,45 @@ export class CrewTurns {
     task.turn.rest();
     this.turnOver(task.id);
     if (report) task.lastCompleteText = report;
+    const { tasks, inbox } = this.core.options;
     // The record carries the report (task-system P0): crew_status reads the
     // outcome column after a restart, when no runtime remembers it.
-    let reportEventId: number | undefined;
-    if (turnError) {
-      // A typed backend's provider failure keeps its class for the record,
-      // so the feed line reads the class, never the words.
-      let typed: TypedFailure | undefined;
-      // A lost sign-in on Claude access set up for Claude Code says so, so
-      // its line asks to renew it there, never to sign in here.
-      const access = cutOff?.class === "signed_out" ? this.serving.accessOf(task) : undefined;
-      if (providerError !== undefined && task.session?.controlProfile.failureSignals === "typed") {
-        typed = cutOff ? { cutOff, ...(access ? { access } : {}) } : {};
-      } else if (providerError !== undefined && cutOff) {
-        // A prose backend's failure with a typed class (xAI's 402) keeps the
-        // class too, so the feed line reads the class and not the words.
-        typed = { cutOff };
+    const recordEnd = (): number | undefined => {
+      if (turnError) {
+        // A typed backend's provider failure keeps its class for the record,
+        // so the feed line reads the class, never the words.
+        let typed: TypedFailure | undefined;
+        // A lost sign-in on Claude access set up for Claude Code says so, so
+        // its line asks to renew it there, never to sign in here.
+        const access = cutOff?.class === "signed_out" ? this.serving.accessOf(task) : undefined;
+        if (
+          providerError !== undefined &&
+          task.session?.controlProfile.failureSignals === "typed"
+        ) {
+          typed = cutOff ? { cutOff, ...(access ? { access } : {}) } : {};
+        } else if (providerError !== undefined && cutOff) {
+          // A prose backend's failure with a typed class (xAI's 402) keeps the
+          // class too, so the feed line reads the class and not the words.
+          typed = { cutOff };
+        }
+        // A model's refusal is a typed fact whatever backend reported it, so
+        // the feed line names the refusal the stuck count read.
+        if (modelRefused) typed = { ...typed, refused: modelRefused };
+        if (bypassWithheld) typed = { ...typed, bypassWithheld };
+        // So is the context limit: the line says the crewmate goes on in a new
+        // conversation, which a fresh one or the next wake opens, whatever the words.
+        if (overflowed) typed = { ...typed, contextOverflow: true };
+        tasks.turns.recordTurnFailure(
+          task.id,
+          turnError,
+          typed,
+          retry,
+          providerError !== undefined ? serverReason : undefined,
+        );
+        return undefined;
       }
-      // A model's refusal is a typed fact whatever backend reported it, so
-      // the feed line names the refusal the stuck count read.
-      if (modelRefused) typed = { ...typed, refused: modelRefused };
-      if (bypassWithheld) typed = { ...typed, bypassWithheld };
-      // So is the context limit: the line says the crewmate goes on in a new
-      // conversation, which a fresh one or the next wake opens, whatever the words.
-      if (overflowed) typed = { ...typed, contextOverflow: true };
-      this.core.options.tasks.turns.recordTurnFailure(
-        task.id,
-        turnError,
-        typed,
-        retry,
-        providerError !== undefined ? serverReason : undefined,
-      );
-    } else if (report) {
-      reportEventId = this.core.options.tasks.turns.recordReport(task.id, {
+      if (!report) return undefined;
+      const reportEventId = tasks.turns.recordReport(task.id, {
         text: report,
         ...(candidateSummary ? { summary: candidateSummary } : {}),
         ...(declared ? { declared } : {}),
@@ -1246,32 +1252,44 @@ export class CrewTurns {
       });
       // A declared wait places the captain gate before the sort reads it.
       if (declared?.wait) this.core.ladder.syncCaptainGate(task.id, this.core.now());
-    }
-    if (!providerError && !cutByUpdate && !cut && consumed.length) {
-      const missing = this.core.options.inbox.transaction(() => {
+      return reportEventId;
+    };
+    // One commit for all a turn's end writes: each commit runs every listener
+    // to a task change, and none may hear a turn that is half over. What
+    // announces the end or acts on it comes after.
+    const missing = tasks.together(() => {
+      const reportEventId = recordEnd();
+      let noted: number[] = [];
+      if (!providerError && !cutByUpdate && !cut && consumed.length) {
         // The ordered remote event lane supplies the same completed-turn
         // boundary. An interrupted, paused or failed turn proves no miss.
-        const ids =
-          !turnError && !options.interrupted && !paused && !quiet
-            ? this.core.options.inbox.noteMissingResponses(task.id, consumed, {
-                id: `${task.id}:${task.turnStartedAt}:${consumed.join(",")}`,
-                since: task.turnStartedAt,
-                session: task.session?.recordPath(),
-                reportEventId,
-                ...(report ? { report } : {}),
-              })
-            : [];
-        dropOlderNotices(this.core.options.inbox, task.id, consumed);
-        this.core.options.inbox.ack(consumed);
-        return ids;
-      });
-      if (missing.length) this.core.hooks().pokeInbox?.();
-    }
-    this.core.options.tasks.turns.setActivity(task.id, "idle");
-    this.turnEnded(task.id);
-    this.core.options.tasks.turns.markIdle(task.id, {
-      providerFailed: providerError !== undefined,
+        if (!turnError && !options.interrupted && !paused && !quiet)
+          noted = inbox.noteMissingResponses(task.id, consumed, {
+            id: `${task.id}:${task.turnStartedAt}:${consumed.join(",")}`,
+            since: task.turnStartedAt,
+            session: task.session?.recordPath(),
+            reportEventId,
+            ...(report ? { report } : {}),
+          });
+        dropOlderNotices(inbox, task.id, consumed);
+        inbox.ack(consumed);
+      }
+      tasks.turns.setActivity(task.id, "idle");
+      tasks.turns.markIdle(task.id, { providerFailed: providerError !== undefined });
+      // A backend that mints its conversation id when the first turn starts
+      // only becomes resumable here. Re-reading the token every turn
+      // is a no-op for backends whose token was known at creation - and a
+      // missing token never erases a good one.
+      if (task.session)
+        this.core.sessions.recordCrewSession(
+          task,
+          task.session,
+          task.conversationBegan ?? "resume",
+        );
+      return noted;
     });
+    if (missing.length) this.core.hooks().pokeInbox?.();
+    this.turnEnded(task.id);
     // Going idle is the crewmate's close-out: a card the captain already had
     // comes back or redraws with its last write, and a new card no report
     // released reaches the stage.
@@ -1287,12 +1305,6 @@ export class CrewTurns {
       });
     }
     this.core.facts.broadcastCrewCounts();
-    // A backend that mints its conversation id when the first turn starts
-    // only becomes resumable here. Re-reading the token every turn
-    // is a no-op for backends whose token was known at creation - and a
-    // missing token never erases a good one.
-    if (task.session)
-      this.core.sessions.recordCrewSession(task, task.session, task.conversationBegan ?? "resume");
     // The personal workspace (Step 4): a report is the turn's commit. The
     // host commits the workspace with the report as the message and, once
     // the commit lands, routes the report like any other (INF-1677): its

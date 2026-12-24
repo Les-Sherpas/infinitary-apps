@@ -149,6 +149,14 @@ type TurnPayload =
       onAsk?: (askId: string) => void;
     };
 
+/**
+ * How long after a change the answer check reads, in ms: past the board push
+ * the same change sets off (`BOARD_PUSH_COALESCE_MS`) and short of the
+ * presentation pass (`PRESENTATION_WAIT_MS`), so the three hold the main
+ * thread apart (docs/freeze-recorder.md, "A task's close").
+ */
+const ANSWER_CHECK_WAIT_MS = 120;
+
 export class FirstmateAgent {
   private running = false;
   /**
@@ -156,6 +164,8 @@ export class FirstmateAgent {
    * reconcile, and a drain that resumes now starts no turn.
    */
   private disposed = false;
+  /** Calls off the answer check now waiting (`checkAnswersSoon`). */
+  private cancelAnswerCheck: (() => void) | undefined;
   /** The captain's steers the session accepted since the last turn ended, oldest first. */
   private acceptedSteers: AcceptedSteer[] = [];
   /** The text each accepted steer went to the session as, which it hands back unread. */
@@ -396,10 +406,7 @@ export class FirstmateAgent {
     this.takeBacks.ended(stranded);
     options.supervisor.setFirstmateHooks({
       notifyOp: (wake, origin, ref) => this.notifyOp(wake, origin, ref),
-      // Mid-turn, the turn's own end reads every message (`endTurn`).
-      asksMoved: () => {
-        if (!this.running) this.delivery.sweep();
-      },
+      asksMoved: () => this.checkAnswersSoon(),
       cardPlaced: () => this.delivery.withdrawNotices(),
       firstmateCannotAnswer: () => this.cannotAnswerNow(),
       notifyCaptainChoice: (wake, ref) => this.notifyCaptainChoice(wake, ref),
@@ -1015,9 +1022,35 @@ export class FirstmateAgent {
     this.delivery.lanePurged();
   }
 
+  /**
+   * The answer check reads how each message stands soon after a change, once
+   * for every change meanwhile, so a task's close or a card's answer does not
+   * hold the thread for that read too. Mid-turn, the turn's own end reads
+   * every message (`endTurn`), and a quit's next boot reads them again
+   * (`reconcile`). What the check queued goes out with it: a poke for the
+   * same change has come and gone by now, and the next one is the tick's.
+   */
+  private checkAnswersSoon(): void {
+    if (this.running || this.disposed || this.cancelAnswerCheck) return;
+    const check = () => {
+      this.cancelAnswerCheck = undefined;
+      if (this.running) return;
+      (this.options.step ?? unstepped)("answer-check", () => this.delivery.sweep());
+      void this.drainInbox();
+    };
+    const { ownTurn } = this.options;
+    const timer = setTimeout(() => {
+      if (ownTurn) this.cancelAnswerCheck = ownTurn(check);
+      else check();
+    }, ANSWER_CHECK_WAIT_MS);
+    timer.unref?.();
+    this.cancelAnswerCheck = () => clearTimeout(timer);
+  }
+
   /** The quit: settles once an attach in flight has stopped (`FirstmateSeat.dispose`). */
   dispose(): Promise<void> {
     this.disposed = true;
+    this.cancelAnswerCheck?.();
     this.lane.clearCoalesceTimer();
     return this.seat.dispose();
   }

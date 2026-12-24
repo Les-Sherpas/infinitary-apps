@@ -372,8 +372,6 @@ export class SettleService {
           ...receipt,
         },
       });
-      // Landing releases any queued row waiting on this task (R1).
-      void this.host.sweepGates(this.host.now());
       return { ok: true, text: `Merged "${record.title}" into ${into}.` };
     } catch (caught) {
       if (caught instanceof LocalMergeConflict && this.host.localRepair) {
@@ -468,6 +466,7 @@ export class SettleService {
     // Something else on the task is still open (INF-2525): the merge went
     // through and the task stays, for its crewmate to judge what is next.
     const merged = record.delivery?.prNumber;
+    if (after !== "continue") await this.closing.readAhead(taskId);
     const stillOpen = await this.stillOpen(record, merged, after);
     if (stillOpen) {
       const head = result.receipt?.head ?? record.delivery?.headSha;
@@ -541,6 +540,7 @@ export class SettleService {
     if (!pull || this.locks.holder(taskId)) return false;
     const lease = this.locks.claim(taskId, "merge-pr");
     try {
+      await this.closing.readAhead(taskId);
       const current = this.host.tasks.get(taskId);
       // A close or a different project/change took over while the read was out.
       if (
@@ -646,6 +646,7 @@ export class SettleService {
     if (!head || head !== offered?.headSha || this.locks.holder(taskId)) return false;
     const lease = this.locks.claim(taskId, "land");
     try {
+      await this.closing.readAhead(taskId);
       const current = this.host.tasks.get(taskId);
       if (
         !current ||
@@ -668,7 +669,6 @@ export class SettleService {
         },
         { recordBeforeStop: true },
       );
-      void this.host.sweepGates(this.host.now());
       return true;
     } finally {
       lease.release();
@@ -893,8 +893,9 @@ export class SettleService {
       refreshText = refresh.refreshed
         ? " The managed checkout is up to date."
         : ` ${this.folderNotUpdated(record, actor, refresh, result.receipt?.sha)}`;
+      // The close swept before the folder was up to date, which a start checks.
+      void this.host.sweepGates(this.host.now());
     }
-    void this.host.sweepGates(this.host.now());
     return {
       ok: true,
       text: `${result.text}${refreshText}`,
@@ -959,6 +960,7 @@ export class SettleService {
     after: "close" | "continue",
     actor: MergeActor,
   ): Promise<SettleOutcome & { continued?: boolean }> {
+    if (after === "close") await this.closing.readAhead(taskId);
     const record = this.host.tasks.get(taskId);
     const stillOpen =
       after === "close" && record
