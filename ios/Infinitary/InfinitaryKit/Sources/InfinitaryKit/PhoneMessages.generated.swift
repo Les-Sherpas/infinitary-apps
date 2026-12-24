@@ -634,6 +634,7 @@ public enum PhoneMessages {
     public static func `batchesPanelWhoStalled`(`key`: String) -> String { PhoneWords.format("batchesPanelWhoStalled", [`key`]) }
     public static func `batchesPanelWhoUnconfirmed`() -> String { PhoneWords.format("batchesPanelWhoUnconfirmed", []) }
     public static func `batchesReadWords`() -> String { PhoneWords.format("batchesReadWords", []) }
+    public static func `batchesRetryApprovalEnded`(`head`: String, `keys`: String, `label`: String) -> String { PhoneWords.format("batchesRetryApprovalEnded", [`head`, `keys`, `label`]) }
     public static func `bedrockAddressInvalid`() -> String { PhoneWords.format("bedrockAddressInvalid", []) }
     public static func `bedrockAddressMoved`(`host`: String) -> String { PhoneWords.format("bedrockAddressMoved", [`host`]) }
     public static func `bedrockAddressNotFound`(`host`: String) -> String { PhoneWords.format("bedrockAddressNotFound", [`host`]) }
@@ -10071,6 +10072,7 @@ extension PhoneWords {
         "batchesPanelWhoStalled": ["key"],
         "batchesPanelWhoUnconfirmed": [],
         "batchesReadWords": [],
+        "batchesRetryApprovalEnded": ["head", "keys", "label"],
         "bedrockAddressInvalid": [],
         "bedrockAddressMoved": ["host"],
         "bedrockAddressNotFound": ["host"],

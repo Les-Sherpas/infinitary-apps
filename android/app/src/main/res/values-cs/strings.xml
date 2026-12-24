@@ -787,6 +787,7 @@
     <string name="batchesPanelWhoStalled">Tuto dávku nic neposouvá dál: úkol %1$s se zastavil a neběží žádné kontroly.</string>
     <string name="batchesPanelWhoUnconfirmed">Hostitel vašeho projektu sloučení nepotvrdil. Nic se znovu neodeslalo: „Zkusit znovu“ odešle nové sloučení.</string>
     <string name="batchesReadWords">vaše dávky schválených změn</string>
+    <string name="batchesRetryApprovalEnded">Dávka %3$s se znovu nesestavila, takže nic nebylo pushnuto: schválení úkolu %2$s skončilo, zatímco byla dávka zadržena na %1$s. Schvalte %2$s znovu v této verzi, nebo vraťte změnu, jejíž schválení skončilo; verze schválená později čeká ve frontě na další dávku.</string>
     <string name="bedrockAddressInvalid">Tuto adresu nelze použít: napište ji celou, začínající https://, bez přihlašovacích údajů, dotazu a znaku #.</string>
     <string name="bedrockAddressMoved">Adresa %1$s teď vede jinam než v době, kdy byla schválena. Pro schválení se znovu přihlaste k Amazon Bedrock.</string>
     <string name="bedrockAddressNotFound">Adresu %1$s se nepodařilo najít.</string>

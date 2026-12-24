@@ -24123,6 +24123,44 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `your batches of approved changes`;
   }
+  function batchesRetryApprovalEnded(input2) {
+    const head2 = input2.head;
+    const keys = input2.keys;
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُجمع ${label} من جديد، فلم يُرسل شيء: انتهت موافقة ${keys} بينما كانت الدفعة معلّقة عند ${head2}. وافق على ${keys} مجددًا عند تلك النسخة، أو أرجع التغيير الذي انتهت موافقته؛ والنسخة التي تُوافق عليها لاحقًا تنتظر في الصف للدفعة التالية.`;
+      case "cs":
+        return `Dávka ${label} se znovu nesestavila, takže nic nebylo pushnuto: schválení úkolu ${keys} skončilo, zatímco byla dávka zadržena na ${head2}. Schvalte ${keys} znovu v této verzi, nebo vraťte změnu, jejíž schválení skončilo; verze schválená později čeká ve frontě na další dávku.`;
+      case "de":
+        return `${label} wurde nicht neu zusammengestellt, also wurde nichts gesendet: Die Freigabe von ${keys} endete, während das Bündel bei ${head2} angehalten war. Gib ${keys} bei dieser Version erneut frei oder schicke die Änderung zurück, deren Freigabe endete; eine später freigegebene Version wartet in der Reihe auf das nächste Bündel.`;
+      case "es":
+        return `${label} no se combinó de nuevo, así que no se envió nada: la aprobación de ${keys} terminó mientras el lote estaba retenido en ${head2}. Vuelve a aprobar ${keys} en esa versión o devuelve el cambio cuya aprobación terminó; una versión aprobada después espera en la fila para el siguiente lote.`;
+      case "fr":
+        return `${label} n’a pas été regroupé de nouveau, donc rien n’a été poussé : l’approbation de ${keys} a pris fin pendant que le lot était retenu à ${head2}. Approuvez de nouveau ${keys} à cette version, ou renvoyez la modification dont l’approbation a pris fin ; une version approuvée plus tard attend dans la file le prochain lot.`;
+      case "ja":
+        return `${label} はまとめ直されず、何も送信されていません：一括プルリクエストが ${head2} で保留中に ${keys} の承認が終了しました。そのバージョンで ${keys} を再承認するか、承認が終了した変更を差し戻してください。あとで承認されたバージョンは次の一括プルリクエストを列で待ちます。`;
+      case "ko":
+        return `${label}을(를) 다시 묶지 않아 아무것도 보내지 않았어요: 일괄 끌어오기 요청이 ${head2}에서 보류된 동안 ${keys}의 승인이 끝났어요. 그 버전에서 ${keys}을(를) 다시 승인하거나, 승인이 끝난 변경을 돌려보내세요. 나중에 승인된 버전은 다음 일괄 끌어오기 요청을 줄에서 기다려요.`;
+      case "pl":
+        return `Pakietu ${label} nie połączono ponownie, więc niczego nie wypchnięto: zatwierdzenie zadania ${keys} wygasło, gdy pakiet był wstrzymany na ${head2}. Zatwierdź ${keys} ponownie w tej wersji albo odeślij zmianę, której zatwierdzenie wygasło; wersja zatwierdzona później czeka w kolejce na następny pakiet.`;
+      case "pt-BR":
+        return `${label} não foi combinado de novo, então nada foi enviado: a aprovação de ${keys} terminou enquanto o lote estava retido em ${head2}. Aprove ${keys} de novo nessa versão ou devolva a alteração cuja aprovação terminou; uma versão aprovada depois espera na fila pelo próximo lote.`;
+      case "ru":
+        return `Пакет ${label} не собран заново, поэтому ничего не отправлено: одобрение задачи ${keys} закончилось, пока пакет был приостановлен на ${head2}. Одобрите ${keys} снова в этой версии или верните изменение, чьё одобрение закончилось; версия, одобренная позже, ждёт в очереди следующего пакета.`;
+      case "vi":
+        return `${label} không được gom lại nên không có gì được đẩy lên: phê duyệt của ${keys} đã hết trong khi lô đang tạm giữ ở ${head2}. Hãy phê duyệt lại ${keys} ở phiên bản đó, hoặc gửi trả lại thay đổi đã hết phê duyệt; phiên bản được phê duyệt sau sẽ chờ trong hàng cho lô tiếp theo.`;
+      case "zh-Hans":
+        return `${label} 没有重新合成，所以未推送任何内容：这批改动暂缓在 ${head2} 时，${keys} 的批准已结束。请在该版本上重新批准 ${keys}，或把批准已结束的改动退回；之后批准的版本会排队等待下一批。`;
+      case "zh-Hant":
+        return `${label} 沒有重新合成，所以沒有傳送任何內容：批次暫緩在 ${head2} 時，${keys} 的核准已結束。請在該版本上重新核准 ${keys}，或把核准已結束的變更退回；之後核准的版本會排隊等待下一個批次。`;
+      case "en-XA":
+        return `[${label} ŵáš ñöţ çöɱƀîñéð áĝáîñ áñð ñöţĥîñĝ ŵáš þûšĥéð, ƀéçáûšé ţĥé áþþŕöṽáļ öƒ ${keys} éñðéð ŵĥîļé ţĥé ƀáţçĥ ŵáš ĥéļð áţ ${head2}. Åþþŕöṽé ${keys} áĝáîñ áţ ţĥáţ ṽéŕšîöñ, öŕ šéñð ƀáçķ ţĥé çĥáñĝé ŵĥöšé áþþŕöṽáļ éñðéð; á ṽéŕšîöñ áþþŕöṽéð ļáţéŕ ŵáîţš îñ ļîñé ƒöŕ ţĥé ñéẋţ ƀáţçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${label}‮ was not combined again and nothing was pushed, because the approval of ‬${keys}‮ ended while the batch was held at ‬${head2}‮. Approve ‬${keys}‮ again at that version, or send back the change whose approval ended; a version approved later waits in line for the next batch.‬`;
+    }
+    return `${label} was not combined again and nothing was pushed, because the approval of ${keys} ended while the batch was held at ${head2}. Approve ${keys} again at that version, or send back the change whose approval ended; a version approved later waits in line for the next batch.`;
+  }
   function bedrockAddressInvalid() {
     switch (currentLanguage()) {
       case "ar":
@@ -316621,6 +316659,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     batchesControlStopUnconfirmed,
     batchesControlStopUnread,
     batchesReadWords,
+    batchesRetryApprovalEnded,
     bedrockAddressInvalid,
     bedrockAddressMoved,
     bedrockAddressNotFound,
@@ -324665,6 +324704,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "batchesControlStopUnconfirmed": ["label"],
     "batchesControlStopUnread": ["label"],
     "batchesReadWords": [],
+    "batchesRetryApprovalEnded": ["head", "keys", "label"],
     "bedrockAddressInvalid": [],
     "bedrockAddressMoved": ["host"],
     "bedrockAddressNotFound": ["host"],
@@ -344335,6 +344375,11 @@ ${FRAME_KEYBOARD_SCRIPT}
   const batchSendBackSchema = object({
     taskId: string(),
     head: string(),
+    /**
+     * The change's title as its batch held it, so a batch that closes once its changes were sent
+     * back still names them among the batches that ended. Absent from an older home.
+     */
+    title: string().optional(),
     reason: string(),
     at: number(),
     number: number().int().positive().optional(),

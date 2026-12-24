@@ -628,6 +628,7 @@ batchesPanelWhoSentBack	key
 batchesPanelWhoStalled	key	
 batchesPanelWhoUnconfirmed		
 batchesReadWords		
+batchesRetryApprovalEnded	head,keys,label	
 bedrockAddressInvalid		
 bedrockAddressMoved	host	
 bedrockAddressNotFound	host	

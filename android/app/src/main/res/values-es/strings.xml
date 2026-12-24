@@ -756,6 +756,7 @@
     <string name="batchesPanelWhoStalled">Nada está moviendo este lote: %1$s se detuvo y no hay comprobaciones en curso.</string>
     <string name="batchesPanelWhoUnconfirmed">Donde se aloja tu proyecto, no se confirmó la fusión. No se volvió a enviar nada: Volver a intentar envía una fusión nueva.</string>
     <string name="batchesReadWords">tus lotes de cambios aprobados</string>
+    <string name="batchesRetryApprovalEnded">%3$s no se combinó de nuevo, así que no se envió nada: la aprobación de %2$s terminó mientras el lote estaba retenido en %1$s. Vuelve a aprobar %2$s en esa versión o devuelve el cambio cuya aprobación terminó; una versión aprobada después espera en la fila para el siguiente lote.</string>
     <string name="bedrockAddressInvalid">Esa dirección no se puede usar: escríbela completa, empezando por https://, sin inicio de sesión, consulta ni #.</string>
     <string name="bedrockAddressMoved">%1$s ahora apunta a un lugar distinto del que aprobaste. Vuelve a iniciar sesión en Amazon Bedrock para aprobarlo.</string>
     <string name="bedrockAddressNotFound">No se encontró %1$s.</string>

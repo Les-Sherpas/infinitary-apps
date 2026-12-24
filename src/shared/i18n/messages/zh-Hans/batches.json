@@ -221,5 +221,6 @@
   "batchesPanelWhoSentBack": "{key} 移除了未通过的改动，正在修正其余部分。",
   "batchesPanelWhoStalled": "没有任何进展在推动这批改动：{key} 已停下，也没有检查在运行。",
   "batchesPanelWhoUnconfirmed": "项目托管处没有确认合并。没有再次发送任何内容：重试会发送一次新的合并。",
-  "batchesReadWords": "你已批准改动的批量拉取请求"
+  "batchesReadWords": "你已批准改动的批量拉取请求",
+  "batchesRetryApprovalEnded": "{label} 没有重新合成，所以未推送任何内容：这批改动暂缓在 {head} 时，{keys} 的批准已结束。请在该版本上重新批准 {keys}，或把批准已结束的改动退回；之后批准的版本会排队等待下一批。"
 }

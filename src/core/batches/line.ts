@@ -21,6 +21,7 @@ import { type Combined, LEFT_OUT_WORDS } from "./combine";
 import { behindNoteWords, goesBehind, type LineBehind, lineBehind, waitingOn } from "./lineBehind";
 import { type LineLoop, lineLoops } from "./lineLoops";
 import {
+  approvalRefused,
   awaitedJoins,
   clearMemberRefusal,
   declarationOf,
@@ -44,6 +45,7 @@ import {
 } from "./repairSet";
 
 export {
+  approvalRefused,
   awaitedJoins,
   clearMemberRefusal,
   declarationOf,
@@ -309,7 +311,7 @@ export function sentBackOf(record: BatchRecord, taskId: string): BatchSendBack[]
 export function sendBack(
   record: BatchRecord,
   taskId: string,
-  member: Pick<BatchMember, "head">,
+  member: Pick<BatchMember, "head" | "title">,
   reason: string,
   at: number,
 ): { record: BatchRecord; sent: BatchSendBack } {
@@ -318,6 +320,7 @@ export function sendBack(
   const sent: BatchSendBack = {
     taskId,
     head: member.head,
+    title: member.title,
     reason,
     at,
     ...(open?.number !== undefined ? { number: open.number } : {}),
@@ -1186,12 +1189,31 @@ function finishedWith(
             ended: at,
             outcome,
             ...(stopped ? { stopped } : {}),
-            members: open.members.map(({ taskId, title }) => ({ taskId, title })),
+            members: [
+              ...open.members.map(({ taskId, title }) => ({ taskId, title })),
+              ...(outcome === "closed" ? sentBackFrom(record, open) : []),
+            ],
             holds: open.holds ?? 0,
           },
         ];
   const finished = [...kept, ...ended];
   return finished.length ? { finished } : {};
+}
+
+/**
+ * The changes sent back from `open` that are no longer its members, in the order they were sent
+ * back: a closed batch keeps naming them, since withdrawing them emptied its members first.
+ */
+function sentBackFrom(record: BatchRecord, open: OpenBatch): FinishedBatch["members"] {
+  if (open.number === undefined) return [];
+  const members: FinishedBatch["members"] = [];
+  for (const sent of record.sentBack ?? []) {
+    if (sent.number !== open.number || sent.title === undefined) continue;
+    if (open.members.some((member) => member.taskId === sent.taskId)) continue;
+    if (members.some((member) => member.taskId === sent.taskId)) continue;
+    members.push({ taskId: sent.taskId, title: sent.title });
+  }
+  return members;
 }
 
 /** The batches of `finished` that ended within `FINISHED_BATCH_KEPT_MS` of `now`. */

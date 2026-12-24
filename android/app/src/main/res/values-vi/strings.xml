@@ -694,6 +694,7 @@
     <string name="batchesPanelWhoStalled">Không có gì đang xử lý lô này: %1$s đã dừng và không có kiểm tra nào đang chạy.</string>
     <string name="batchesPanelWhoUnconfirmed">Tại nơi lưu trữ dự án, lệnh gộp chưa được xác nhận. Không có gì được gửi lại: nhấn Thử lại để gửi một lần gộp mới.</string>
     <string name="batchesReadWords">các lô thay đổi đã duyệt của bạn</string>
+    <string name="batchesRetryApprovalEnded">%3$s không được gom lại nên không có gì được đẩy lên: phê duyệt của %2$s đã hết trong khi lô đang tạm giữ ở %1$s. Hãy phê duyệt lại %2$s ở phiên bản đó, hoặc gửi trả lại thay đổi đã hết phê duyệt; phiên bản được phê duyệt sau sẽ chờ trong hàng cho lô tiếp theo.</string>
     <string name="bedrockAddressInvalid">Không thể dùng địa chỉ đó: hãy nhập đầy đủ, bắt đầu bằng https://, không có thông tin đăng nhập, chuỗi truy vấn hay dấu #.</string>
     <string name="bedrockAddressMoved">%1$s hiện trỏ đến một nơi khác với lúc bạn phê duyệt. Hãy đăng nhập lại vào Amazon Bedrock để phê duyệt.</string>
     <string name="bedrockAddressNotFound">Không tìm thấy %1$s.</string>

@@ -694,6 +694,7 @@
     <string name="batchesPanelWhoStalled">このバッチを進めているものはありません。%1$s は止まっていて、実行中のチェックもありません。</string>
     <string name="batchesPanelWhoUnconfirmed">プロジェクトの保管先でマージが確認されていません。何も再送信していません。再試行すると新しいマージを送ります。</string>
     <string name="batchesReadWords">承認済みの変更をまとめた一括プルリクエスト</string>
+    <string name="batchesRetryApprovalEnded">%3$s はまとめ直されず、何も送信されていません：一括プルリクエストが %1$s で保留中に %2$s の承認が終了しました。そのバージョンで %2$s を再承認するか、承認が終了した変更を差し戻してください。あとで承認されたバージョンは次の一括プルリクエストを列で待ちます。</string>
     <string name="bedrockAddressInvalid">このアドレスは使えません。https:// から始めて全体を書き、サインイン情報、クエリ、# を含めないでください。</string>
     <string name="bedrockAddressMoved">%1$s は承認したときとは別の場所を指しています。承認し直すには Amazon Bedrock にもう一度サインインしてください。</string>
     <string name="bedrockAddressNotFound">%1$s が見つかりませんでした。</string>

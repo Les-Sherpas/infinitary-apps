@@ -492,6 +492,7 @@
   {"said":{"m":"batchesControlStopUnconfirmed","a":{"label":"‹label›"}},"words":"The merge of ‹label› was already sent, so it can no longer be stopped."},
   {"said":{"m":"batchesControlStopUnread","a":{"label":"‹label›"}},"words":"The app asked to close ‹label› but could not read it back where the project lives, so it cannot tell whether it closed. New batches are paused, and the app reads it again on its next pass."},
   {"said":{"m":"batchesReadWords"},"words":"your batches of approved changes"},
+  {"said":{"m":"batchesRetryApprovalEnded","a":{"head":"‹head›","keys":"‹keys›","label":"‹label›"}},"words":"‹label› was not combined again and nothing was pushed, because the approval of ‹keys› ended while the batch was held at ‹head›. Approve ‹keys› again at that version, or send back the change whose approval ended; a version approved later waits in line for the next batch."},
   {"said":{"m":"bedrockAddressInvalid"},"words":"That address cannot be used: write it whole, starting with https://, with no sign-in, query or # in it."},
   {"said":{"m":"bedrockAddressMoved","a":{"host":"‹host›"}},"words":"‹host› now points somewhere other than when you approved it. Sign in to Amazon Bedrock again to approve it."},
   {"said":{"m":"bedrockAddressNotFound","a":{"host":"‹host›"}},"words":"‹host› could not be found."},

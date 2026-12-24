@@ -242,6 +242,15 @@ export function hasMemberRefusal(
   );
 }
 
+/** The held members whose approval-ended refusal stands (`hasMemberRefusal`, cause `"approval"`). */
+export function approvalRefused(
+  record: BatchRecord,
+): NonNullable<BatchRecord["repairSet"]>["members"] {
+  return (record.repairSet?.members ?? []).filter((member) =>
+    hasMemberRefusal(record, "approval", member.taskId),
+  );
+}
+
 /**
  * Whether a declared fix that already joined `open.members` holds an active
  * refusal at its joined version: stops per-pass combines and keeps the
@@ -276,6 +285,17 @@ export function awaitedJoins(record: BatchRecord): boolean {
     (entry) =>
       (entry.taskId === awaits || declarationsOf(record, entry).includes(awaits)) &&
       !isRefusedFix(record, entry),
+  );
+}
+
+/**
+ * Whether a declared fix joins the held batch at the next pass, as `batches.list` says it
+ * (`fixJoins`): never while a held member's approval-ended refusal stops every combine, since
+ * the fix cannot join until that version is approved again or sent back.
+ */
+export function fixJoinsNext(record: BatchRecord): boolean {
+  return (
+    Boolean(record.open?.hold) && !hasMemberRefusal(record, "approval") && awaitedJoins(record)
   );
 }
 

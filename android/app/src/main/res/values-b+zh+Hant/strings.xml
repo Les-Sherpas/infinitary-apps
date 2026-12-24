@@ -694,6 +694,7 @@
     <string name="batchesPanelWhoStalled">沒有任何進展在推動這個批次：%1$s 已停下，也沒有檢查在執行。</string>
     <string name="batchesPanelWhoUnconfirmed">專案所在處沒有確認合併。沒有再次傳送任何內容：再試一次會傳送一次新的合併。</string>
     <string name="batchesReadWords">你已核准變更的批次</string>
+    <string name="batchesRetryApprovalEnded">%3$s 沒有重新合成，所以沒有傳送任何內容：批次暫緩在 %1$s 時，%2$s 的核准已結束。請在該版本上重新核准 %2$s，或把核准已結束的變更退回；之後核准的版本會排隊等待下一個批次。</string>
     <string name="bedrockAddressInvalid">這個位址無法使用：請寫出完整位址，以 https:// 開頭，不要包含登入資訊、查詢或 #。</string>
     <string name="bedrockAddressMoved">%1$s 現在指向的地方與你核准時不同。請重新登入 Amazon Bedrock 來核准它。</string>
     <string name="bedrockAddressNotFound">找不到 %1$s。</string>

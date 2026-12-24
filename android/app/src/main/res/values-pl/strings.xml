@@ -787,6 +787,7 @@
     <string name="batchesPanelWhoStalled">Nic nie posuwa tego pakietu naprzód: zadanie %1$s się zatrzymało i żadne kontrole nie trwają.</string>
     <string name="batchesPanelWhoUnconfirmed">Tam, gdzie znajduje się twój projekt, nie potwierdzono scalenia. Niczego nie wysłano ponownie: „Spróbuj ponownie” wyśle nowe scalenie.</string>
     <string name="batchesReadWords">twoje pakiety zatwierdzonych zmian</string>
+    <string name="batchesRetryApprovalEnded">Pakietu %3$s nie połączono ponownie, więc niczego nie wypchnięto: zatwierdzenie zadania %2$s wygasło, gdy pakiet był wstrzymany na %1$s. Zatwierdź %2$s ponownie w tej wersji albo odeślij zmianę, której zatwierdzenie wygasło; wersja zatwierdzona później czeka w kolejce na następny pakiet.</string>
     <string name="bedrockAddressInvalid">Tego adresu nie można użyć: wpisz go w całości, zaczynając od https://, bez danych logowania, zapytania i znaku #.</string>
     <string name="bedrockAddressMoved">Adres %1$s wskazuje teraz inne miejsce niż w chwili, gdy został przez ciebie zatwierdzony. Zaloguj się ponownie do Amazon Bedrock, aby go zatwierdzić.</string>
     <string name="bedrockAddressNotFound">Nie znaleziono adresu %1$s.</string>

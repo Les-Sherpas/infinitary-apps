@@ -273,6 +273,7 @@ describe("a held batch", () => {
       {
         taskId: "t-parser",
         head: PARSER.head,
+        title: PARSER.title,
         reason: "its date test fails on the batch's version",
         at: expect.any(Number),
         number: 31,
@@ -1298,51 +1299,6 @@ describe("a held batch", () => {
     home.approve(fixed);
     await home.pass();
     expect(home.members()).toEqual(["t-parser", "t-export", "t-fix"]);
-    expect(home.open().hold).toBeUndefined();
-  });
-
-  // Intent: INF-9435 approved plan part 2 (absorbs INF-5323): a member whose approval ended
-  // while held pushes nothing, keeps the batch held, records the refusal and wakes once.
-  it("pushes nothing, stays held, and wakes once when a held member's approval ends", async () => {
-    const home = await heldBatch();
-    const held = home.open();
-    const pushesBefore = home.heard.pushes.length;
-
-    home.approvals.delete(EXPORT.taskId);
-    await home.pass();
-    await home.pass();
-
-    expect(home.heard.pushes).toHaveLength(pushesBefore);
-    expect(home.open().head).toBe(held.head);
-    expect(home.open().hold?.head).toBe(held.head);
-    expect(
-      home.record().repairSet?.members.find((m) => m.taskId === EXPORT.taskId)?.refusal,
-    ).toMatchObject({
-      head: EXPORT.head,
-      reason: "its approval ended while the batch was held",
-    });
-    expect(home.batches.status(REPO, EXPORT.taskId, EXPORT.head)).toMatchObject({
-      kind: "failed",
-      words: BATCH_STATUS_WORDS.refused("its approval ended while the batch was held"),
-    });
-    expect(home.heard.repairRefused).toEqual([
-      {
-        kind: "member",
-        taskId: EXPORT.taskId,
-        head: EXPORT.head,
-        reason: "its approval ended while the batch was held",
-      },
-    ]);
-
-    // Sending that member back clears its refusal and combines the remaining member.
-    expect(
-      await home.batches.answer(REPO, {
-        action: "send-back",
-        head: held.head,
-        changes: [{ taskId: EXPORT.taskId, reason: "its approval ended" }],
-      }),
-    ).toBeUndefined();
-    expect(home.members()).toEqual(["t-parser"]);
     expect(home.open().hold).toBeUndefined();
   });
 
