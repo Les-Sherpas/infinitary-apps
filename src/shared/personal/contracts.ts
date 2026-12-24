@@ -799,7 +799,11 @@ export type SqlViewName =
   | "v_repos_v1"
   | "v_task_time_v1"
   | "v_task_links_v1"
-  | "v_task_tags_v1";
+  | "v_task_tags_v1"
+  | "v_cards_v1"
+  | "v_card_answers_v1"
+  | "v_card_threads_v1"
+  | "v_captain_messages_v1";
 
 /** A value bound to a `?` in the query, in order. */
 export type SqlParam = string | number | null;

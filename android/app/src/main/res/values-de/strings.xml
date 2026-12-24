@@ -3854,6 +3854,10 @@
     <string name="panelTitleKnowledge">Wissen</string>
     <string name="panelTitleTasks">Aufgaben</string>
     <string name="panelUnresponsiveLine">Dieses Panel reagiert nicht mehr.</string>
+    <string name="panelViewCaptainMessages">deine Nachrichten an deinen ersten Offizier</string>
+    <string name="panelViewCardAnswers">deine Antworten auf Karten</string>
+    <string name="panelViewCardThreads">den Verlauf unter deinen Karten</string>
+    <string name="panelViewCards">deine Karten und was du darauf gewählt hast</string>
     <string name="pastEndingAnOption">eine Option</string>
     <string name="pastEndingAuthorWithdrawal">Vom Verfasser zurückgezogen</string>
     <string name="pastEndingChosenAutomatically">Automatisch entschieden: %1$s</string>

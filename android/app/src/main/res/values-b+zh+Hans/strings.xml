@@ -3723,6 +3723,10 @@
     <string name="panelTitleKnowledge">知识</string>
     <string name="panelTitleTasks">任务</string>
     <string name="panelUnresponsiveLine">这个面板停止响应了。</string>
+    <string name="panelViewCaptainMessages">你发给大副的消息</string>
+    <string name="panelViewCardAnswers">你在卡片上的回答</string>
+    <string name="panelViewCardThreads">你卡片下的讨论</string>
+    <string name="panelViewCards">你的卡片和你在上面的选择</string>
     <string name="pastEndingAnOption">一个选项</string>
     <string name="pastEndingAuthorWithdrawal">已由发起者撤回</string>
     <string name="pastEndingChosenAutomatically">已自动决定“%1$s”</string>

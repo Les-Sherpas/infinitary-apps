@@ -43,6 +43,10 @@ export const SQL_VIEWS = [
   "v_task_time_v1",
   "v_task_links_v1",
   "v_task_tags_v1",
+  "v_cards_v1",
+  "v_card_answers_v1",
+  "v_card_threads_v1",
+  "v_captain_messages_v1",
 ] as const satisfies readonly SqlViewName[];
 
 /**
@@ -76,7 +80,7 @@ export function isAgentView(name: string): name is SqlAgentViewName {
 
 /** The major and minor `v_version_v1` reports; see the file comment for when each moves. */
 export const SQL_VIEWS_MAJOR = 1;
-export const SQL_VIEWS_MINOR = 4;
+export const SQL_VIEWS_MINOR = 5;
 
 /** What a versioned view name looks like, published or not. */
 export const SQL_VIEW_NAME_PATTERN = /^v_[a-z][a-z0-9_]*_v[1-9][0-9]*$/;

@@ -16,6 +16,8 @@ source:
     "ff78e25c6348225f"
   "#files-a-panel-shows":
     "6168c3b263e83377"
+  "#what-a-panel-can-read":
+    "ea4faf6d21434ec4"
   "#panels-from-your-projects":
     "ea85538008423599"
   "#turn-your-panels-off":
@@ -143,6 +145,13 @@ Infinitary 會先問你：**移除** 會把面板連同它儲存的資料一起�
 面板會為每個檔案保留自己的副本，最多 2 GB，最舊的先刪。
 移除面板時，它的副本也會刪除。
 在 iPhone 或 iPad 上，檔案會改在手機內建的檢視器中開啟，和[卡片上的檔案](/zh-hant/iphone-and-ipad/#open-a-cards-files)一樣。
+
+## 面板能讀取什麼 {#what-a-panel-can-read}
+
+面板只讀取你加入它時卡片上寫出的內容，例如你的任務或每個任務用掉的 token。
+面板也能讀取你的卡片和你在上面的選擇、你在卡片上的回答、你卡片下的討論串，以及你傳給大副的訊息。
+在你選擇 **加入** 之前，卡片會逐一寫出這些內容；想要其中某項的新版本會再問一次。
+面板從不讀取卡片的完整內容或你的設定。
 
 ## 來自你的專案的面板 {#panels-from-your-projects}
 

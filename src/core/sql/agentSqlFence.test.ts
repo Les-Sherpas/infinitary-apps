@@ -5,9 +5,11 @@ import { SQL_VIEWS, type SqlRequest } from "@shared/sql";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
-import { RUN_READER_ROW } from "../orchestrator/readerData";
+import { RUN_CARD_PREFIX } from "../orchestrator/cardIds";
+import { RUN_READER_ROW, readerWroteCard } from "../orchestrator/readerData";
 import { runCardIdOf } from "../orchestrator/runCards";
 import { CardStore } from "../storage/cardStore";
+import { CardThreadStore } from "../storage/cardThreadStore";
 import { type AppDatabase, openDatabase } from "../storage/db";
 import { agentHeldMark } from "../storage/views";
 import { seedTask } from "../tasks/seedTask";
@@ -21,7 +23,11 @@ import { SqlEngine } from "./sqlEngine";
  * in the agents' form every value drawn from an unsafe data reader's words,
  * or from a title written in one, reads `(reader words: read <KEY> by key)`
  * while its row still counts (docs/agents-reach.md, "An unsafe data
- * reader"). The agents' list is typed here from that plan.
+ * reader"). Part 2 (`card-views`) adds the captain's cards, answers,
+ * threads and attached messages, and the same rule covers a reader's card
+ * titles, action and option labels and thread replies, on a run card that
+ * draws a reader's card too, and the captain's lines and messages that
+ * carry those words. The agents' list is typed here from that plan.
  */
 const AGENT_VIEWS = [
   "v_placements_v1",
@@ -36,6 +42,10 @@ const AGENT_VIEWS = [
   "v_task_time_v1",
   "v_task_links_v1",
   "v_task_tags_v1",
+  "v_cards_v1",
+  "v_card_answers_v1",
+  "v_card_threads_v1",
+  "v_captain_messages_v1",
 ];
 
 let dir: string;
@@ -43,11 +53,15 @@ let core: AppDatabase;
 let agents: SqlEngine;
 let panels: SqlEngine;
 let tasks: TaskService;
+let cards: CardStore;
+let thread: CardThreadStore;
 
 beforeEach(() => {
   dir = scratchDir("infinitary-agent-sql-");
   core = openDatabase(dir);
   tasks = new TaskService({ db: core, strict: true });
+  cards = new CardStore(core);
+  thread = new CardThreadStore(core, { messageById: () => undefined });
   agents = new SqlEngine(join(dir, "firstmate.db"), { form: "agents" });
   panels = new SqlEngine(join(dir, "firstmate.db"));
 });
@@ -194,7 +208,6 @@ function buildRecord(seed: number): Built {
   }
   // The captain's reply under a reader's card, which the first mate took to another task: its
   // saved text carries the card's option labels, the reader's words, as CardReplies saves it.
-  const cards = new CardStore(core);
   for (const readerId of built.readers) {
     const cardId = id("card");
     cards.upsert({
@@ -260,6 +273,76 @@ function buildRecord(seed: number): Built {
   });
   tasks.capture.attachAsk(runAsk, pickFrom(next, built.plain), "tool:steer_crewmate");
   runCardAt('<ol class="inf-asks inf-run-rows"></ol>', 1_004);
+  // Cards as their authors emit them and the captain answers them: a
+  // reader's card in its own words, a follow-up's card naming the title a
+  // reader wrote, a plain task's card, and a run card that draws a reader's
+  // card among its rows. The captain's typed words are ASCII; what the app
+  // stores with them carries the card's words: a thread line and a message
+  // typed under the card both end with its settings (`replyWithSettings`),
+  // and the app's own choice closes on the author's action id (`host:<id>`).
+  const card = (
+    taskId: string | undefined,
+    title: string,
+    words: () => string,
+    author: "crewmate" | "host" = "crewmate",
+  ) => {
+    const cardId = author === "host" ? runCardIdOf(id("rule")) : id("card");
+    const [first, second] = [words(), words()];
+    const actionIds = [first.split(" ")[0] ?? "go", "later"];
+    cards.upsert({
+      id: cardId,
+      ...(taskId ? { taskId } : {}),
+      author,
+      priority: 30,
+      title,
+      meta: author,
+      body:
+        author === "host" ? `<ul><li ${RUN_READER_ROW}>${words()}</li></ul>` : `<p>${words()}</p>`,
+      actions: [
+        { id: actionIds[0] ?? "go", label: first, variant: "primary" },
+        { id: "later", label: second, variant: "ghost" },
+      ],
+      status: "ready",
+      createdAt: 1_000 + n,
+    });
+    const settings = [{ name: words(), values: [words()], labels: [words()], changed: true }];
+    const line = thread.appendMessage({
+      cardId,
+      who: "captain",
+      text: replyWithSettings("Why this one?", settings),
+      captainText: "Why this one?",
+    });
+    thread.appendMessage({ cardId, who: "crewmate", text: `Because ${words()}` });
+    thread.appendMessage({ cardId, who: "host", text: `The card now reads ${title}` });
+    const closing = next();
+    if (closing < 0.8)
+      cards.resolve(
+        cardId,
+        closing < 0.2 ? `host:${pickFrom(next, actionIds)}` : pickFrom(next, actionIds),
+        [
+          { name: words(), values: [words(), words()], labels: [words(), words()], changed: true },
+          { name: "anything_else", values: [], changed: true, written: "Keep it short" },
+        ],
+      );
+    if (!taskId) return;
+    const ask = id("ask");
+    // A message saved before the app kept the card it was typed under
+    // (migration 89) carries the same words with no card named.
+    tasks.capture.openAsk({
+      id: ask,
+      text: replyWithSettings("What did the issue ask?", settings),
+      captainText: "What did the issue ask?",
+      ...(next() < 0.5 ? { typedUnder: { cardId, line: line.id } } : {}),
+    });
+    tasks.capture.attachAsk(ask, taskId, "tool:steer_crewmate");
+  };
+  for (const readerId of built.readers) card(readerId, `Read ${reader()}`, reader);
+  for (const followUp of built.followUps) {
+    const title = tasks.get(followUp)?.title ?? "";
+    card(followUp, `Done: ${title}`, () => `${pickFrom(next, ["ship", "hold"])} ${title}`);
+  }
+  for (const plain of built.plain.slice(0, 2)) card(plain, "Merge the fix", () => "merge now");
+  card(undefined, "Runs that need you", reader, "host");
   // A task moved under a reader's follow-up: its move line names the parent's title.
   const moved = pickFrom(next, built.plain);
   tasks.setParent(moved, pickFrom(next, built.followUps), "firstmate");
@@ -312,6 +395,15 @@ const TEXT_COLUMNS = [
   { view: "v_task_events_v1", column: "text" },
   { view: "v_usage_v1", column: "title" },
   { view: "v_task_links_v1", column: "from_key" },
+  { view: "v_cards_v1", column: "title" },
+  { view: "v_cards_v1", column: "chosen_action" },
+  { view: "v_cards_v1", column: "action_label" },
+  { view: "v_card_answers_v1", column: "question" },
+  { view: "v_card_answers_v1", column: "value" },
+  { view: "v_card_answers_v1", column: "label" },
+  { view: "v_card_answers_v1", column: "written" },
+  { view: "v_card_threads_v1", column: "text" },
+  { view: "v_captain_messages_v1", column: "text" },
 ] as const;
 
 type Probe = { sql: string; leaks: (value: SqlValue) => boolean };
@@ -352,6 +444,10 @@ function probe(next: () => number): Probe {
       sql: `SELECT e.text || t.title AS v FROM v_task_events_v1 e JOIN v_tasks_v1 t ON t.task_id = e.task_id`,
       leaks: greekIn,
     },
+    {
+      sql: `SELECT c.title || ' ' || c.action_label || ' ' || a.question || ' ' || a.label || ' ' || m.text AS v FROM v_cards_v1 c JOIN v_card_answers_v1 a ON a.card_id = c.card_id JOIN v_card_threads_v1 m ON m.card_id = c.card_id`,
+      leaks: greekIn,
+    },
   ];
   return pickFrom(next, probes);
 }
@@ -365,11 +461,14 @@ describe("the agents' reader fence", () => {
     const PROBES = 40;
     let heldSeen = 0;
     let panelLeaks = 0;
+    // Each case adds to one record, so the follow-ups of every case so far.
+    const followUps = new Set<string>();
     for (let c = 0; c < CASES; c++) {
       const seed = SEED + c;
-      // Each case its own record.
+      // Each case adds to the record; only its usage starts empty.
       core.exec("DELETE FROM usage_events");
       const built = buildRecord(seed);
+      for (const followUp of built.followUps) followUps.add(followUp);
       const next = seededRandom(seed * 31);
       const sql = agentSql();
       for (let p = 0; p < PROBES; p++) {
@@ -389,13 +488,92 @@ describe("the agents' reader fence", () => {
         if (raw.rows.some((row) => leaks(row.v ?? null))) panelLeaks++;
       }
       // Held rows still count, as the stored rows do.
-      const count = "SELECT COUNT(*) AS n FROM v_task_events_v1";
-      expect(rowsOf(await sql.query({ query: count }), count).rows).toEqual(
-        rowsOf(panels.query({ sql: count, views: ["v_task_events_v1"] }), count).rows,
-      );
+      for (const view of [
+        "v_task_events_v1",
+        "v_cards_v1",
+        "v_card_answers_v1",
+        "v_card_threads_v1",
+        "v_captain_messages_v1",
+      ] as const) {
+        const count = `SELECT COUNT(*) AS n FROM ${view}`;
+        expect(rowsOf(await sql.query({ query: count }), count).rows, view).toEqual(
+          rowsOf(panels.query({ sql: count, views: [view] }), count).rows,
+        );
+      }
+      // A card's title is held exactly when the app counts the card as a
+      // reader's (`readerWroteCard`), when it is an automation run's card,
+      // held whole since an answered row leaves its body, or when, on a
+      // reader's follow-up, it names the title the reader wrote; a card of no
+      // task points at its own read.
+      const titles = "SELECT card_id, title FROM v_cards_v1";
+      for (const row of rowsOf(await sql.query({ query: titles }), titles).rows) {
+        const stored = cards.get(String(row.card_id));
+        if (!stored) throw new Error(`no card ${String(row.card_id)}`);
+        const quotesTitle = Boolean(stored.taskId && followUps.has(stored.taskId));
+        const held = String(row.title).startsWith("(reader words: read ");
+        expect(held, `seed ${seed}: ${stored.id}`).toBe(
+          readerWroteCard(tasks, stored) || stored.id.startsWith(RUN_CARD_PREFIX) || quotesTitle,
+        );
+        if (held && !stored.taskId)
+          expect(row.title).toBe(`(reader words: read card ${stored.id} by id)`);
+      }
       expect(built.readers.length).toBeGreaterThan(0);
     }
     expect(heldSeen).toBeGreaterThan(0);
     expect(panelLeaks).toBeGreaterThan(0);
+  });
+
+  it("holds a message typed under a reader's card wherever it attached", async () => {
+    // The stored text of a message typed under a card ends with the card's
+    // settings, so attached to a plain task it still carries the reader's words.
+    const readerTask = seedTask(tasks, {
+      id: "reader-1",
+      title: "Read the outside issue",
+      shape: { kind: "research", unsafe_data_reader: true },
+      status: "running",
+    });
+    const plain = seedTask(tasks, {
+      id: "plain-1",
+      title: "Fix the checks line",
+      status: "running",
+    });
+    cards.upsert({
+      id: "card-reader",
+      taskId: readerTask.id,
+      author: "crewmate",
+      priority: 30,
+      title: "Which reply?",
+      meta: "crewmate",
+      body: "<p>Pick one.</p>",
+      actions: [{ id: "send", label: "Send it", variant: "primary" }],
+      status: "ready",
+      createdAt: 1_000,
+    });
+    const settings = [{ name: "tone", values: ["warm"], labels: ["Ζεστό"], changed: true }];
+    const line = thread.appendMessage({
+      cardId: "card-reader",
+      who: "captain",
+      text: replyWithSettings("Also fix the checks line", settings),
+      captainText: "Also fix the checks line",
+    });
+    tasks.capture.openAsk({
+      id: "ask-typed",
+      text: replyWithSettings("Also fix the checks line", settings),
+      captainText: "Also fix the checks line",
+      typedUnder: { cardId: "card-reader", line: line.id },
+    });
+    tasks.capture.attachAsk("ask-typed", plain.id, "tool:steer_crewmate");
+    tasks.capture.openAsk({ id: "ask-plain", text: "How is the checks line?" });
+    tasks.capture.attachAsk("ask-plain", plain.id, "tool:steer_crewmate");
+    const query = "SELECT message_id, key, text FROM v_captain_messages_v1 ORDER BY message_id";
+    const plainKey = tasks.get(plain.id)?.key;
+    expect(rowsOf(await agentSql().query({ query }), query).rows).toEqual([
+      { message_id: "ask-plain", key: plainKey, text: "How is the checks line?" },
+      {
+        message_id: "ask-typed",
+        key: plainKey,
+        text: `(reader words: read ${plainKey} by key)`,
+      },
+    ]);
   });
 });

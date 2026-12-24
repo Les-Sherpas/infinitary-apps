@@ -366,6 +366,20 @@ export const VIEW_WORDS: Record<string, string> = {
   v_routing: "which model each task ran on",
   v_projects: "your projects",
   v_repos: "how each of your projects is set up",
+  // The captain's own words and choices, worded in the language the app
+  // speaks when the card is written, as `READ_WORDS`' own getters are.
+  get v_cards() {
+    return m.panelViewCards();
+  },
+  get v_card_answers() {
+    return m.panelViewCardAnswers();
+  },
+  get v_card_threads() {
+    return m.panelViewCardThreads();
+  },
+  get v_captain_messages() {
+    return m.panelViewCaptainMessages();
+  },
 };
 
 export function viewWords(view: string): string {

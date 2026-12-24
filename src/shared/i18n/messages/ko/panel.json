@@ -164,5 +164,9 @@
   "panelTitleBatches": "일괄 끌어오기 요청",
   "panelTitleKnowledge": "지식",
   "panelTitleTasks": "작업",
-  "panelUnresponsiveLine": "이 패널이 응답을 멈췄어요."
+  "panelUnresponsiveLine": "이 패널이 응답을 멈췄어요.",
+  "panelViewCaptainMessages": "일등항해사에게 보낸 메시지",
+  "panelViewCardAnswers": "카드에서 한 답",
+  "panelViewCardThreads": "카드의 스레드",
+  "panelViewCards": "카드와 카드에서 고른 내용"
 }

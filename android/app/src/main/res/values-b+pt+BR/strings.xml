@@ -3985,6 +3985,10 @@
     <string name="panelTitleKnowledge">Conhecimento</string>
     <string name="panelTitleTasks">Tarefas</string>
     <string name="panelUnresponsiveLine">Este painel parou de responder.</string>
+    <string name="panelViewCaptainMessages">suas mensagens ao seu imediato</string>
+    <string name="panelViewCardAnswers">suas respostas nos cartões</string>
+    <string name="panelViewCardThreads">as conversas dos seus cartões</string>
+    <string name="panelViewCards">seus cartões e o que você escolheu neles</string>
     <string name="pastEndingAnOption">uma opção</string>
     <string name="pastEndingAuthorWithdrawal">Retirado pelo autor</string>
     <string name="pastEndingChosenAutomatically">Decidido automaticamente: %1$s</string>

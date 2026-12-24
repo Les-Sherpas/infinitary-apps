@@ -3327,6 +3327,10 @@
 "panelTitleKnowledge" = "ナレッジ";
 "panelTitleTasks" = "タスク";
 "panelUnresponsiveLine" = "このパネルは応答しなくなりました。";
+"panelViewCaptainMessages" = "一等航海士へのメッセージ";
+"panelViewCardAnswers" = "カードでの回答";
+"panelViewCardThreads" = "カードのスレッド";
+"panelViewCards" = "カードと、そこで選んだ内容";
 "pastEndingAnOption" = "選択肢";
 "pastEndingAuthorWithdrawal" = "作成者が取り下げました";
 "pastEndingChosenAutomatically" = "自動で「%1$@」に決定";

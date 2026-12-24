@@ -4116,6 +4116,10 @@
     <string name="panelTitleKnowledge">Wiedza</string>
     <string name="panelTitleTasks">Zadania</string>
     <string name="panelUnresponsiveLine">Ten panel przestał odpowiadać.</string>
+    <string name="panelViewCaptainMessages">twoje wiadomości do pierwszego oficera</string>
+    <string name="panelViewCardAnswers">twoje odpowiedzi na kartach</string>
+    <string name="panelViewCardThreads">wątki pod twoimi kartami</string>
+    <string name="panelViewCards">twoje karty i wybory na nich</string>
     <string name="pastEndingAnOption">opcja</string>
     <string name="pastEndingAuthorWithdrawal">Wycofana przez autora</string>
     <string name="pastEndingChosenAutomatically">Rozstrzygnięto automatycznie: %1$s</string>
