@@ -18,8 +18,9 @@ import {
   phoneFiles,
   readCatalogs,
 } from "../scripts/generate-messages.ts";
-import { ORDER_FILE } from "../scripts/migration-order.ts";
 import { WORDING_FILE } from "../scripts/generate-review-fingerprints.ts";
+import { ORDER_FILE } from "../scripts/migration-order.ts";
+import { changeBase } from "../scripts/review-records.ts";
 import { loadYamlFile, workflowString, workflowValue } from "./helpers/releaseWorkflows.ts";
 import { scratchDir } from "./helpers/scratchDirs";
 import { SEAT_TEMPLATES_FILE } from "./helpers/seatTemplates.ts";
@@ -317,4 +318,57 @@ it("checks languages and messages in the batch's first job, after regenerating, 
     expect.arrayContaining(["batch", "sweep", "watch"]),
   );
   expect(startedAfterFirstJob("success", "true")).toEqual(["push-regenerated"]);
+});
+
+// The records check reads each changed text as it was where the batch left main.
+it("still finds where the batch left main after the first job fetches a main that has moved on", () => {
+  const dir = scratchDir("infinitary-batch-base-");
+  const env = {
+    PATH: process.env.PATH,
+    HOME: dir,
+    GIT_CONFIG_GLOBAL: "/dev/null",
+    GIT_CONFIG_NOSYSTEM: "1",
+  };
+  const git = (cwd: string, ...args: string[]) =>
+    execFileSync("git", ["-c", "user.name=batch", "-c", "user.email=batch@localhost", ...args], {
+      cwd,
+      env,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    }).trim();
+  const up = join(dir, "up");
+  git(dir, "init", "-q", "-b", "main", up);
+  git(up, "commit", "-q", "--allow-empty", "-m", "the folder");
+  const left = git(up, "rev-parse", "HEAD");
+  git(up, "switch", "-q", "-c", "infinitary-batch/one");
+  git(up, "commit", "-q", "--allow-empty", "-m", "approved");
+  // The job checks out the whole history, then main lands another commit.
+  const job = join(dir, "job");
+  git(dir, "clone", "-q", "--branch=infinitary-batch/one", `file://${up}`, job);
+  git(up, "switch", "-q", "main");
+  git(up, "commit", "-q", "--allow-empty", "-m", "main moved on");
+  const { steps } = (
+    loadYamlFile(".github/workflows/batch-checks.yml") as {
+      jobs: { regenerate: { steps: { run?: string }[] } };
+    }
+  ).jobs.regenerate;
+  execFileSync(
+    "bash",
+    [
+      "-e",
+      "-c",
+      steps.find((step) => step.run?.includes("RELEASED_MIGRATIONS_AT="))?.run ?? "false",
+    ],
+    {
+      cwd: job,
+      env: {
+        ...env,
+        TOKEN: "token",
+        GITHUB_SERVER_URL: "https://localhost",
+        GITHUB_ENV: join(dir, "github-env"),
+      },
+      stdio: "ignore",
+    },
+  );
+  expect(changeBase(job)).toBe(left);
 });
