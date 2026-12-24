@@ -121,7 +121,7 @@ export async function timeRecordPlaces(userDataDir: string, runs = 5): Promise<P
   const repos = new RepoRegistry(db, paths.fleetDir);
   const settings = new SettingsStore(db);
   // The reads `services.ts` keeps for one pass, less those about the person's
-  // other computers, since this record has none.
+  // other computers and standing directions, which no place timed here reads.
   const tasks = new TaskService({
     db,
     repos,
