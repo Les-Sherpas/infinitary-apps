@@ -89,7 +89,8 @@ export class SavedTaskUses {
 
   /**
    * Save what `current` holds when this save's turn comes, so saves that
-   * overlap end on the newest facts. True once disk and custody both hold it.
+   * overlap end on the newest facts. True once custody holds their digest: no
+   * older file counts from then on, even when the disk refused the new one.
    */
   save(current: () => readonly TaskUse[]): Promise<boolean> {
     const next = this.writing.then(() => this.write(current()));
@@ -114,7 +115,7 @@ export class SavedTaskUses {
       () => false,
     );
     if (filed && headed) this.held = digest;
-    return filed && headed;
+    return headed;
   }
 
   private async file(allowances: readonly TaskUse[]): Promise<void> {

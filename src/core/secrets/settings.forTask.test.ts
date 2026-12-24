@@ -646,6 +646,30 @@ describe("Allow for this task", () => {
     expect((await f.settings.view()).allowances ?? []).toEqual([]);
   });
 
+  // Custody's digest alone decides whether an end lasts (docs/secrets.md, "Allow for this task").
+  it("stays ended after a restart, with no warning, when End access could not write the file alone", async () => {
+    const f = fixture();
+    await f.put("release-key");
+    const w = await work();
+    const asked = await run(f, w, "upload", ["/bin/sh", w.script("upload.sh")]);
+    await f.click(SECRETS_WORDS.task);
+    await f.settled(asked.request);
+    const file = await readFile(f.savedTaskUses);
+    await rm(f.savedTaskUses);
+    await mkdir(join(f.savedTaskUses, "blocked"), { recursive: true });
+    const [kept] = (await f.settings.view()).allowances ?? [];
+    const ended = await f.settings.action({ kind: "end-allowance", id: kept?.id ?? "" });
+    expect(ended.message ?? null).toBeNull();
+    expect(ended.allowances ?? []).toEqual([]);
+
+    // The disk still holds the file from before the end.
+    await rm(f.savedTaskUses, { recursive: true });
+    await writeFile(f.savedTaskUses, file);
+    f.restart();
+    expect((await f.settings.view()).allowances ?? []).toEqual([]);
+    expect((await run(f, w, "again", ["/bin/sh", w.script("check.sh")])).state).toBe("waiting");
+  });
+
   // docs/secrets.md: any program of this user can write the file, so an edited one covers nothing.
   it("covers nothing after a restart when another program edited the saved file", async () => {
     const f = fixture();

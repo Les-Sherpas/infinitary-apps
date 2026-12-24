@@ -660,7 +660,8 @@ The file names tasks, computers, programs and secret references, and never a val
 Any program of this user can write the file, so it counts only while its seal checks and its digest is the one custody holds: an edited file, or an older one put back after its allowance ended, covers nothing and asks again, and that start saves an empty record.
 Custody takes the new digest before the file is written, so a stop between the two costs a card and never brings an ended allowance back.
 An end covers nothing from the moment it is made, and End access, a replaced or forgotten secret and a task's close each answer once the end was saved or refused.
-When End access could not be saved, Settings says so and that the access may come back when Infinitary restarts.
+Custody alone decides whether an end lasts: once it took the new digest, an end whose file the disk refused still holds after a restart.
+When custody refused it, Settings says that End access could not be saved and that the access may come back when Infinitary restarts.
 A task that closed while Infinitary was not running, or while Secrets were locked, loses its allowance as Secrets opens, even if it is open again by then: the owner reads the close from the task's saved history (`TaskService.closedSince`).
 A digest custody cannot read, as while a keyring is locked, reads as no allowance, and one that could not be saved holds until Infinitary stops.
 The use on the card runs where it is too (INF-7917's plan, the captain's choice): once the press grants the allowance, the owner binds the same run again in place and starts that, and when its facts or operation key differ from the card's it starts nothing and ends invalidated.

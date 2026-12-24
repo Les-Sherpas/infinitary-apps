@@ -975,8 +975,8 @@ export class ProtectedSecrets implements SecretsBackend {
   /**
    * Ends one task allowance by its id, or every allowance one task holds, and
    * tells whether one ended. It covers nothing from the call on. Only with
-   * `saved` is the end sure to outlast a restart: an end the disk or custody
-   * refused can come back, so a caller the person asked tells them.
+   * `saved` is the end sure to outlast a restart: an end custody refused can
+   * come back, so a caller the person asked tells them.
    */
   async endTaskAllowance(
     which: { id: string } | { task: string },
@@ -994,7 +994,7 @@ export class ProtectedSecrets implements SecretsBackend {
     if (ended) await this.saveTaskUses();
   }
 
-  /** Saves the allowances held now, retrying what an earlier save could not write; false when it could not. */
+  /** Saves the allowances held now, retrying what an earlier save could not write; false when custody refused them. */
   private async saveTaskUses(): Promise<boolean> {
     return (await this.ready?.taskUses.saved.save(() => this.taskUses.list())) ?? true;
   }
