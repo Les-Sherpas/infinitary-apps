@@ -1246,7 +1246,7 @@ describe("a task that moves", () => {
         return table.rows;
       },
       groupExists: () => true,
-      moving: (taskId) => moving.has(taskId),
+      moving: () => moving,
     });
     lines.push(line);
     if (observed) line.observe(busy, rows);
@@ -1477,7 +1477,7 @@ describe("a moved run's place", () => {
       wallClock: () => f.clock.now,
       processes: async () => rows,
       groupExists: () => true,
-      moving: (taskId) => moving.has(taskId),
+      moving: () => moving,
     });
     lines.push(line);
     line.observe(busy, rows);

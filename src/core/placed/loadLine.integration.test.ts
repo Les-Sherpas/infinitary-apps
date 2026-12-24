@@ -505,7 +505,7 @@ describe("the declared heavy-run line through its native command", () => {
     const line = new LoadLine({
       stateFile: join(dir, "load.json"),
       now: stillClock,
-      moving: (taskId) => moving.has(taskId),
+      moving: () => moving,
     });
     lines.push(line);
     const channel = await AxiChannel.open({
@@ -550,7 +550,7 @@ describe("the declared heavy-run line through its native command", () => {
     const line = new LoadLine({
       stateFile: join(dir, "load.json"),
       now: stillClock,
-      moving: (taskId) => moving.has(taskId),
+      moving: () => moving,
     });
     lines.push(line);
     // A fully busy CPU: the lone front group runs and the moving task's run waits.
