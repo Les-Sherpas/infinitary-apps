@@ -8246,6 +8246,7 @@
 "shellAmbientStyleNamed" = "Styl: %1$@";
 "shellCallAgain" = "Zavolat znovu";
 "shellCallBusy" = "V jiném okně už probíhá hovor.";
+"shellCallDismiss" = "Skrýt";
 "shellCallDropped" = "Hovor se přerušil.";
 "shellCallNotStarted" = "Hovor se nepodařilo zahájit.";
 "shellCallOpenSettings" = "Otevřít Nastavení";

@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "35e85bba896dfa0b"
+    "393e44ef19cb97f8"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -145,6 +145,7 @@ GPT-Live를 뺀 모든 라이브 음성 모델에서 돼요. GPT-Live는 말만 
 
 **통화 끝내기**를 누르거나 ⌥⌘C를 다시 누르면 전화가 끊기고, Esc로는 통화가 끝나지 않아요.
 통화가 끊기거나 시작되지 않으면 메시지 상자 아래 줄에서 이유를 알려 주고, 다음에 할 일을 위한 버튼도 보여 줘요.
+**닫기**를 누르면 그 줄이 사라져요.
 iPhone, iPad, Android 앱에서도 컴퓨터를 거쳐 같은 방법으로 일등항해사에게 전화할 수 있어요([iPhone과 iPad](/ko/iphone-and-ipad/#talk-to-your-first-mate)).
 통화가 무엇을 누구에게 보내는지는 [컴퓨터 밖으로 나가는 것](/ko/what-leaves-your-computer/#calls-with-your-first-mate)에 있어요.
 

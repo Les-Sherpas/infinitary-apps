@@ -412,7 +412,7 @@ fun MessageBox(
             }
             if (onCall.on && !onItsSide) PhoneCallRow(session.call)
         }
-        onCall.problem?.let { PhoneCallNotice(it, session.mac.collectAsState().value.name, call) }
+        onCall.problem?.let { PhoneCallNotice(it, session.mac.collectAsState().value.name, call, session.call::dismissProblem) }
         val line = when {
             loading -> PhoneMessages.`phoneComposerAddingPhotos`()
             problem != null -> problem

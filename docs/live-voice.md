@@ -221,7 +221,7 @@ After the mute one second of silence follows (`MUTE_TAIL_MS`), then nothing: the
 
 ### A call that ends by itself
 
-One line under the message box says why, with one button (`CallNotice`, `src/renderer/src/app/CallNotice.tsx`):
+One line under the message box says why, with Dismiss and one button (`CallNotice`, `src/renderer/src/app/CallNotice.tsx`):
 
 | What happened | The line | The button |
 | --- | --- | --- |
@@ -230,7 +230,8 @@ One line under the message box says why, with one button (`CallNotice`, `src/ren
 | The picked model is not there to call | The live voice model's sign-in or key is gone | Open settings |
 | Another window holds a call | A call is already on in another window | Try again |
 
-It goes once the person calls again or sends a message.
+It goes once the person presses Dismiss, calls again or sends a message.
+When Dismiss or the button held the keyboard as the line went, the keyboard lands in the message box, as it does after End.
 A microphone the system refuses shows its own line instead (`docs/composer.md`, "Voice").
 
 ### What the voice is told
@@ -473,7 +474,7 @@ Nothing said while muted leaves the phone.
 End, a lost connection, another app or a phone call taking the sound, and leaving the app each end the call and close the microphone.
 Neither app holds a call in the background or behind the lock screen; while a call is on, the screen stays awake.
 Showing another computer ends the call too.
-A call that ended without End, or could not start, leaves one line under the message box with what to do: Call again, Try again or Open Settings.
+A call that ended without End, or could not start, leaves one line under the message box with what to do: Call again, Try again or Open Settings, and an × named Dismiss that takes the line away.
 
 **The look** is the window's own in the message box ("The look" above): Call stands where Send does while the box is empty, the box takes the accent's edge and grows by a row with End, who speaks, the time and Mute, and the words of the call stand in the last round's place.
 While the message box is out of sight a small chip stands for the row.

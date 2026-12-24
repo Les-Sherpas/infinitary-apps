@@ -8246,6 +8246,7 @@
 "shellAmbientStyleNamed" = "Stil: %1$@";
 "shellCallAgain" = "Erneut anrufen";
 "shellCallBusy" = "In einem anderen Fenster läuft schon ein Anruf.";
+"shellCallDismiss" = "Ausblenden";
 "shellCallDropped" = "Der Anruf wurde unterbrochen.";
 "shellCallNotStarted" = "Der Anruf konnte nicht starten.";
 "shellCallOpenSettings" = "Einstellungen öffnen";

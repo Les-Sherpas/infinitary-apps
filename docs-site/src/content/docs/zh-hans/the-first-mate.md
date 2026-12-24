@@ -15,7 +15,7 @@ source:
   "#talk-instead-of-typing":
     "3adc744187b46873"
   "#call-your-first-mate":
-    "35e85bba896dfa0b"
+    "393e44ef19cb97f8"
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
@@ -145,6 +145,7 @@ Gemini 的实时模型和 Nova Sonic 不会标出你每次发言从哪里开始�
 
 点击“**结束通话**”或再按一次 ⌥⌘C 即可挂断；按 Esc 永远不会结束通话。
 如果通话中断或无法开始，消息框下方会有一行说明原因，并附带下一步操作的按钮。
+按“**关闭**”即可移除这一行。
 iPhone、iPad 和 Android 应用也以同样的方式经由你的电脑呼叫你的大副（[iPhone 和 iPad](/zh-hans/iphone-and-ipad/#talk-to-your-first-mate)）。
 通话会发送什么、发给谁，请参阅[哪些内容会离开你的电脑](/zh-hans/what-leaves-your-computer/#calls-with-your-first-mate)。
 
