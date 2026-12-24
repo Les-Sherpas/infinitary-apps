@@ -1224,8 +1224,10 @@ The fleet never cancels a running batch or a running main check unless the capta
 
 A saved database records a migration by its place in the list, so a migration on `main` never moves (`src/core/storage/migration-steps/README.md`).
 Changes that each add one meet first in a batch, whose first job writes `src/core/storage/migrationOrder.generated.ts` again with `scripts/migration-order.ts --write`.
-That job's checkout holds one commit,
-so it fetches `main`'s newest first and names it in `RELEASED_MIGRATIONS_AT`:
+That job's checkout holds the batch's history but not what `main` landed since,
+so it fetches `main`'s newest first,
+with no depth limit since the review records need where the batch left `main`,
+and names it in `RELEASED_MIGRATIONS_AT`:
 the generator then puts every step `main` holds first,
 in `main`'s order,
 whatever the combined file says,
