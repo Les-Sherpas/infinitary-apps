@@ -109,9 +109,11 @@ const CARDS: Record<string, (w: World) => { cardId: string; taskId: string }> = 
   "a crewmate's card": (w) => ({ cardId: w.crewCard("chart"), taskId: "chart" }),
   "a decision that names no task": (w) => {
     const cardId = w.cards.addFirstmateCard(decision);
-    const taskId = w.tasks.capture.taskForCard(cardId)?.id;
-    if (!taskId) throw new Error("the card service files a decision's own task");
-    return { cardId, taskId };
+    // The card names no task; the tool that shows it files one, whose record lists it.
+    return {
+      cardId,
+      taskId: w.tasks.capture.fileDecision({ id: "decide", ...decision, cardId }).id,
+    };
   },
 };
 

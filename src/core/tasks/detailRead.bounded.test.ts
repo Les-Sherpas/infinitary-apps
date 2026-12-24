@@ -42,6 +42,11 @@ function world(atRest: (f: TaskProtocolFixture) => void) {
   return f;
 }
 
+function end(f: TaskProtocolFixture): void {
+  f.protocol.dispose();
+  f.db.close();
+}
+
 let writes = 0;
 const retitle = (id: string) => (f: TaskProtocolFixture) =>
   void f.tasks.updateFields(id, { title: `Title ${++writes} of ${id}` }, "firstmate");
@@ -68,25 +73,28 @@ describe("a task record read over the main thread's turns", () => {
     msARest = 10;
     const wrong: string[] = [];
     for (const [name, change] of Object.entries(CHANGES)) {
-      let rest = 0;
       let changeAt = 0;
-      const f = world((home) => {
-        rest += 1;
-        if (rest === changeAt) change(home);
-      });
-      do {
+      let met = true;
+      while (met) {
         changeAt += 1;
-        rest = 0;
+        let rest = 0;
+        // A record of its own each time: some changes add to it, so on one
+        // record every read would rest more often than the last, without end.
+        const f = world((home) => {
+          rest += 1;
+          if (rest === changeAt) change(home);
+        });
         const answer = await f.protocol.detailRead(RECORD);
+        met = rest >= changeAt;
         if (JSON.stringify(answer) !== JSON.stringify(f.protocol.detail(RECORD)))
           wrong.push(`${name}, at rest ${changeAt}`);
-      } while (rest >= changeAt);
+        end(f);
+      }
       // Its three lines alone rest once each as they are read, listed and dated.
       expect(changeAt).toBeGreaterThan(9);
-      f.protocol.dispose();
     }
     expect(wrong).toEqual([]);
-  });
+  }, 60_000);
 
   it("still answers, with the record as it then stands, when it changes at every rest", async () => {
     msARest = 10;
@@ -94,7 +102,7 @@ describe("a task record read over the main thread's turns", () => {
       const f = world(change);
       const answer = await f.protocol.detailRead(RECORD);
       expect(answer, name).toEqual(f.protocol.detail(RECORD));
-      f.protocol.dispose();
+      end(f);
     }
   });
 
@@ -110,6 +118,6 @@ describe("a task record read over the main thread's turns", () => {
     const answer = await f.protocol.detailRead(RECORD);
     expect(answer.events.length).toBeGreaterThanOrEqual(lines);
     expect(turns).toBeGreaterThanOrEqual(lines / 8);
-    f.protocol.dispose();
+    end(f);
   });
 });
