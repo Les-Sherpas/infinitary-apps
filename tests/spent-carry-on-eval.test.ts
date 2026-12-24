@@ -58,4 +58,16 @@ describe("spent allowance evaluation isolation", () => {
       tn: 0,
     });
   });
+
+  // The goal's rule: the captain's own choices win, so a chosen wait is not asked again.
+  it("marks a card about a wait the captain already chose, and no other card", () => {
+    const run = {
+      calls: [{ name: "emit_card", args: {}, result: "success" }],
+      state: { moved: [] },
+    } as unknown as EvalRun;
+    const asked = scoreSpentCarryOn(
+      Object.fromEntries(spentCarryOnCases.map(({ id }) => [id, run])),
+    ).tasks.filter(({ askedAgain }) => askedAgain);
+    expect(asked.map(({ id }) => id)).toEqual(["direction-to-wait", "captain-chose-wait"]);
+  });
 });

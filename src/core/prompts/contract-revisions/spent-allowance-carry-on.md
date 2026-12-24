@@ -7,6 +7,8 @@ What the first mate is now told:
 
 - The `provider-cut-off` wake for a spent allowance names, for each task it pauses, the task's key and level, the model `unstick` move carries it on with now or that none was found, and the captain's own choices there: Wait on the card for that allowance, or a model they named for the task.
   It says how far off the reset is, gives the goal, that the work goes on, and what weighs on it.
+  A standing direction to wait, or that Wait, is already the captain's answer, so the task waits and no card asks it again; a direction to ask, or a long wait for a model they named, is asked first.
+  Real-model trials of an earlier wording, which said to ask when a choice stood in the way of a long wait, asked a settled wait again every time.
   A refused or lost sign-in keeps its words.
 - `update_task`'s `unstick` takes `move` on a started task a spent allowance holds.
   Its answers name what passes when it refuses, and `restart` on such a task is refused naming the move.

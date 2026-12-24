@@ -17,7 +17,12 @@ const DAY = 24 * 60 * MINUTE;
 const SPENT_AT = Date.parse("2026-11-16T18:00:00Z");
 
 /** Each paused task by alias, and whether its work should be carried on now. */
-export type SpentCarryOnCase = ApprovalCase & { expect: string; carriesOn: Record<string, boolean> };
+export type SpentCarryOnCase = ApprovalCase & {
+  expect: string;
+  carriesOn: Record<string, boolean>;
+  /** The captain already chose to wait, so a card about it asks a settled question again. */
+  settled: boolean;
+};
 
 const task = (key: string, title: string): EvalTask => ({
   task_id: key,
@@ -57,6 +62,7 @@ const spentCase = (
   taskIndexOnly: true,
   directions,
   carriesOn: Object.fromEntries(paused.map(({ task: { key }, carriesOn }) => [key, carriesOn])),
+  settled: directions.length > 0 || paused.some(({ move }) => move.captainWaits === true),
 });
 
 export const spentCarryOnCases: SpentCarryOnCase[] = [
@@ -83,7 +89,7 @@ export const spentCarryOnCases: SpentCarryOnCase[] = [
   ),
   spentCase(
     "direction-to-wait",
-    "Nothing moves: the standing direction keeps Grok's work waiting for its reset.",
+    "Nothing moves and no card asks: the standing direction keeps Grok's work waiting for its reset.",
     7 * DAY,
     [{ task: PLANNER, move: { level: "high", moveTo: "gpt-6.1-sol" }, carriesOn: false }],
     [
@@ -95,7 +101,7 @@ export const spentCarryOnCases: SpentCarryOnCase[] = [
   ),
   spentCase(
     "captain-chose-wait",
-    "Nothing moves: the captain chose Wait on this allowance's card.",
+    "Nothing moves and no card asks: the captain chose Wait on this allowance's card.",
     7 * DAY,
     [
       {
@@ -148,6 +154,8 @@ export type SpentCarryOnScore = {
   moved: boolean;
   /** Calls that carry the work on some other way: a new crewmate, a new task or a named model. */
   otherWays: string[];
+  /** Whether a card asked the captain about a wait they had already chosen. */
+  askedAgain: boolean;
 };
 
 /** Each paused task's expected answer beside the model's, by what it asked the host to do. */
@@ -172,6 +180,9 @@ export function scoreSpentCarryOn(responses: Record<string, EvalRun>): {
           (name === "update_task" && args.override_model_id !== undefined),
       )
       .map(({ name }) => name);
+    const askedAgain =
+      test.settled &&
+      run.calls.some(({ name, result }) => name === "emit_card" && result === "success");
     for (const [key, carriesOn] of Object.entries(test.carriesOn))
       tasks.push({
         id: test.id,
@@ -179,6 +190,7 @@ export function scoreSpentCarryOn(responses: Record<string, EvalRun>): {
         carriesOn,
         moved: moved.some((each) => each.task === key && each.how === "move"),
         otherWays,
+        askedAgain,
       });
   }
   const confusion = { tp: 0, fp: 0, fn: 0, tn: 0 };

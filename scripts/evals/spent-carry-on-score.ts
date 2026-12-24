@@ -16,7 +16,7 @@ try {
   writeFileSync(join(values.out, "spent-carry-on-scores.json"), JSON.stringify(score, null, 2));
   for (const c of score.tasks)
     console.log(
-      `${c.carriesOn === c.moved ? "match" : "differs"} ${c.id} ${c.task}: expected ${c.carriesOn ? "carry on" : "wait"}, ${c.moved ? "carried on" : "left waiting"}${c.otherWays.length ? `, also ${c.otherWays.join(", ")}` : ""}`,
+      `${c.carriesOn === c.moved && !c.askedAgain ? "match" : "differs"} ${c.id} ${c.task}: expected ${c.carriesOn ? "carry on" : "wait"}, ${c.moved ? "carried on" : "left waiting"}${c.otherWays.length ? `, also ${c.otherWays.join(", ")}` : ""}${c.askedAgain ? ", asked a settled question again" : ""}`,
     );
   const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
   console.log(
