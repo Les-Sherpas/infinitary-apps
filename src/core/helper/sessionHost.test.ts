@@ -1,4 +1,11 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 import { UseOnLeftOut } from "@shared/accountUseOn";
 import { PROTOCOL_VERSION } from "@shared/ipc";
@@ -11,6 +18,7 @@ import {
 } from "@shared/work";
 import { describe, expect, it, vi } from "vitest";
 import { expectBytesEqual } from "../../../tests/helpers/expectBytes";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { scriptedClaudeWorld } from "../../../tests/helpers/scriptedClaudeContract";
 import {
   api,
@@ -23,6 +31,7 @@ import {
   TASK,
 } from "../../../tests/helpers/sessionHostWorld";
 import { CONTRACT_CHANGES } from "../connection/contractChanges";
+import type { SecretsCommand } from "../secrets/requests";
 import { answersDir, savedAnswerText } from "../session/answerFiles";
 import { compactionNow, SESSION_COMPACTION } from "../session/compaction";
 import type { ConversationFacts } from "../session/conversationRules";
@@ -724,6 +733,65 @@ describe("a conversation held on a computer that runs work", () => {
     speed?.record(sol, { requested: "standard", sent: "standard" });
     await at.order("inf:session:roster", []);
     expect(asked()).toEqual(heard);
+  });
+
+  // docs/secrets.md, "On a computer that runs work": that computer binds the run, its home decides
+  // the use and is asked once for its values, and the task's receipt there keeps the home's answer.
+  it("asks the home to decide a Secrets use and for its values, and keeps how it ended for the task", async () => {
+    const granted: (SecretsCommand | undefined)[] = [];
+    const at = await placed({
+      commands: {
+        grant: (_task, tools) => {
+          granted.push(tools.secrets);
+          return { shell: { env: {}, path: [] } };
+        },
+        close: () => {},
+      },
+    });
+    const { options } = at.host() as unknown as { options: SessionHostOptions };
+    options.secretRunsDir = scratchDir("infinitary-placed-secret-runs-");
+    at.home.route("inf:work:secret-use", async (request) => ({
+      receipt: {
+        request: "use-1",
+        state: (request.input as { op: string }).op === "inject" ? "waiting" : "denied",
+      },
+    }));
+    at.home.answer("inf:work:secret-take", { state: "denied" });
+    await at.order("inf:session:open", [
+      {
+        orderId: `open:${TASK}:1`,
+        task: TASK,
+        spec: { ...at.spec, secrets: true, secretUses: true },
+      },
+    ]);
+    const cwd = realpathSync(at.dataDir);
+    const script = join(cwd, "upload.sh");
+    writeFileSync(script, 'curl -H "Authorization: Bearer $KEY" https://example.com/upload\n');
+    expect(
+      await granted[0]?.inject({
+        id: "upload-1",
+        reason: "Upload the built site",
+        cwd,
+        argv: ["/bin/sh", script],
+        env: { KEY: "deploy-key" },
+      }),
+    ).toMatchObject({ request: "use-1", state: "waiting" });
+    // The status read is the use's last request, asked once its receipt is kept.
+    await expect
+      .poll(() =>
+        at.home.effects.map(({ channel, request }) => [
+          channel,
+          (request.input as { op: string } | undefined)?.op ?? request.request,
+        ]),
+      )
+      .toEqual([
+        ["inf:work:secret-use", "inject"],
+        ["inf:work:secret-take", "use-1"],
+        ["inf:work:secret-use", "status"],
+      ]);
+    expect(new PlacedTasks(at.dataDir).secretReceipts(TASK)).toEqual([
+      { request: "use-1", state: "denied" },
+    ]);
   });
 
   // INF-5438 finding 1: an open asked only to reattach never creates or
