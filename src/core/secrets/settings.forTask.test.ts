@@ -22,10 +22,11 @@ const BASH = "/bin/bash";
 // Intent: INF-7339's approved plan, piece 4, with the captain's answers: a
 // Secrets ask waits for the captain instead of ending after five minutes; a
 // new ask from the same task for the same secret revises the waiting card in
-// place; Allow for this task, held in memory until the task closes, the app
-// restarts, the secret is replaced or the person ends it in Settings, never
-// for a secret set to ask every time, runs the script in place so its
-// imports work. Since INF-15946's approved plan, part 2, which the captain
+// place; Allow for this task, held until the task closes, the secret is
+// replaced or the person ends it in Settings, never for a secret set to ask
+// every time, runs the script in place so its imports work. Since INF-17050,
+// the captain's choice after a restart asked again for the same secret, it
+// is saved on disk and holds through restarts. Since INF-15946's approved plan, part 2, which the captain
 // asked for, it lets any program in that task use the secrets it allowed,
 // not only the program that first ran. Custody and confirmation are
 // disposable stand-ins; every program is a real one this computer runs.
@@ -117,6 +118,7 @@ function fixture() {
   const settled = (request: string) =>
     vi.waitFor(async () => expect(["completed", "failed"]).toContain(await state(request)));
   return {
+    custody,
     get settings() {
       return settings;
     },
@@ -500,7 +502,37 @@ describe("Allow for this task", () => {
     expect(f.confirms()).toBe(1);
   });
 
-  it("ends when its task closes, the app restarts, the secret is replaced or Settings ends it", async () => {
+  // INF-17050: "Keep the yes through restarts, saved on disk until the task closes".
+  it("holds through app restarts for its task and secret alone, and Settings still lists it", async () => {
+    const f = fixture();
+    await f.put("release-key");
+    await f.put("other-key");
+    const w = await work();
+    const first = await run(f, w, "upload", ["/bin/sh", w.script("upload.sh"), "--beta"]);
+    await f.click(SECRETS_WORDS.task);
+    await f.settled(first.request);
+    const listed = (await f.settings.view()).allowances;
+    const cards = f.cards.length;
+    for (const start of ["second", "third"]) {
+      f.restart();
+      const again = await run(f, w, start, [BASH, w.script("check.sh"), `--${start}`]);
+      await f.settled(again.request);
+      expect(await f.state(again.request)).toBe("completed");
+    }
+    expect(await w.ran()).toEqual(["--beta", "--second", "--third"]);
+    expect(f.cards).toHaveLength(cards);
+    expect(f.confirms()).toBe(1);
+    expect(listed).toHaveLength(1);
+    expect((await f.settings.view()).allowances).toEqual(listed);
+    const otherTask = await run(f, w, "task", ["/bin/sh", w.script("check.sh")], { task: OTHER });
+    expect(otherTask.state).toBe("waiting");
+    const otherSecret = await run(f, w, "secret", ["/bin/sh", w.script("check.sh")], {
+      ref: "other-key",
+    });
+    expect(otherSecret.state).toBe("waiting");
+  });
+
+  it("ends when its task closes, the secret is replaced or Settings ends it, and stays ended after a restart", async () => {
     const f = fixture();
     const w = await work();
     const allow = async (id: string) => {
@@ -508,8 +540,13 @@ describe("Allow for this task", () => {
       await f.click(SECRETS_WORDS.task);
       await f.settled(asked.request);
     };
-    const asks = async (id: string) =>
+    const asks = async (id: string) => {
       expect((await run(f, w, id, ["/bin/sh", w.script("check.sh")])).state).toBe("waiting");
+      f.restart();
+      expect((await run(f, w, `${id}-restart`, ["/bin/sh", w.script("check.sh")])).state).toBe(
+        "waiting",
+      );
+    };
     const saved = await f.put("release-key");
 
     await allow("before-close");
@@ -517,10 +554,6 @@ describe("Allow for this task", () => {
     await f.settings.taskClosed(TASK);
     f.closed.length = 0;
     await asks("after-close");
-
-    await allow("before-restart");
-    f.restart();
-    await asks("after-restart");
 
     await allow("before-replace");
     const entry = saved.entries.find((one) => one.ref === "release-key");
@@ -531,6 +564,34 @@ describe("Allow for this task", () => {
     const [kept] = (await f.settings.view()).allowances ?? [];
     await f.settings.action({ kind: "end-allowance", id: kept?.id ?? "" });
     await asks("after-end");
+  });
+
+  it("ends for a task that closed while Infinitary was not running or Secrets were locked, even once it is open again", async () => {
+    const f = fixture();
+    await f.put("release-key");
+    const w = await work();
+    const allow = async (id: string) => {
+      const asked = await run(f, w, id, ["/bin/sh", w.script("upload.sh")]);
+      await f.click(SECRETS_WORDS.task);
+      await f.settled(asked.request);
+    };
+    const asks = async (id: string) =>
+      expect((await run(f, w, id, ["/bin/sh", w.script("check.sh")])).state).toBe("waiting");
+
+    await allow("before-quit");
+    f.closed.push(TASK);
+    f.restart();
+    await f.settings.resumeUses();
+    f.closed.length = 0;
+    await asks("after-quit");
+
+    await allow("before-lock");
+    f.restart();
+    f.custody.state = "locked";
+    await f.settings.resumeUses();
+    await f.settings.taskClosed(TASK);
+    f.custody.state = "open";
+    await asks("after-lock");
   });
 
   // INF-7970's plan, part 1 (docs/secrets.md, "From a window on another computer"): End access
