@@ -157,7 +157,10 @@ describe("the phone release's dealt call", () => {
         env: {
           ...process.env,
           ...Object.fromEntries(
-            Object.entries(deal.env!).map(([name, value]) => [name, workflowString(value, context)]),
+            Object.entries(deal.env!).map(([name, value]) => [
+              name,
+              workflowString(value, context),
+            ]),
           ),
           GITHUB_REPOSITORY: "infinitary-labs/infinitary-apps",
           GITHUB_API_URL: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
@@ -174,10 +177,14 @@ describe("the phone release's dealt call", () => {
       expect(readFileSync(join(dir, "summary"), "utf8")).toContain("TestFlight run 51471799742");
       const handed = { request: { outputs: { jobs: "[]" } } };
       const native = workflow.jobs["native-phone"]!;
-      expect(workflowValue(native.if!, { inputs: { evidence_run: "" }, needs: handed })).toBe(false);
+      expect(workflowValue(native.if!, { inputs: { evidence_run: "" }, needs: handed })).toBe(
+        false,
+      );
 
       const dealsEvery = async () =>
-        expect((JSON.parse((await select()).slice("jobs=".length)) as Dealt[]).length).toBeGreaterThan(1);
+        expect(
+          (JSON.parse((await select()).slice("jobs=".length)) as Dealt[]).length,
+        ).toBeGreaterThan(1);
       earlier = { id: 51484382092, jobs: listed(3) };
       await dealsEvery();
       earlier = undefined;
