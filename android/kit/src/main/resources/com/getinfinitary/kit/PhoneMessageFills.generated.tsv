@@ -5529,9 +5529,15 @@ settingsDecisionsAnswerEventMatch
 settingsDecisionsAnswerEventUnrelated		
 settingsDecisionsAnswerJobInside		
 settingsDecisionsAnswerJobOutside		
+settingsDecisionsAnswerNextStepSays		
+settingsDecisionsAnswerNextStepUnsaid		
+settingsDecisionsAnswerNextStepUnsure		
 settingsDecisionsAnswerOpeningSays		
 settingsDecisionsAnswerOpeningUnsaid		
 settingsDecisionsAnswerOpeningUnsure		
+settingsDecisionsAnswerOrientedSays		
+settingsDecisionsAnswerOrientedUnsaid		
+settingsDecisionsAnswerOrientedUnsure		
 settingsDecisionsAnswerProposeNothing		
 settingsDecisionsAnswerProposeWorth		
 settingsDecisionsAnswerResetUse		
