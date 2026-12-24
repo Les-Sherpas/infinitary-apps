@@ -7,7 +7,7 @@ source:
   "#a-question-answered":
     "874d102d02fd1a48"
   "#a-plan-before-building":
-    "5e49c9f051684600"
+    "548101b25bfd36c2"
   "#research":
     "906ba319089d713f"
   "#a-schedule":
@@ -67,6 +67,7 @@ Um cartão que recomenda a favor ou contra uma mudança diz ao lado da recomenda
 
 Peça um protótipo ou um esboço, e o cartão traz uma prévia que você pode experimentar e ajustar antes de qualquer coisa ser construída.
 Para comparar, peça vários protótipos lado a lado e, se quiser, diga o modelo de cada um: “Me mostre duas versões da página de cadastro, uma do Claude e outra do Codex.”
+Qualquer cartão pode ter a forma que você pedir: peça ao seu imediato ou a um tripulante um cartão que se mova, responda aos seus cliques ou siga a aparência que você descrever, e ele monta o cartão inteiro assim.
 Seu imediato também planeja primeiro por conta própria quando um pedido não está claro ou mexe em várias telas.
 
 ## Pesquisa {#research}

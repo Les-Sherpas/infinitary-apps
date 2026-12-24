@@ -100,3 +100,11 @@ pnpm replay:captain --user-data /path/to/exported/userData \
 ```
 
 copies the evening's window (the trim rule in `docs/replay-harness.md`) through the scrub pass (Observe's redaction on every string, image payloads dropped). Keep exports from private user data out of the repository; to add a fixture, use independently authored or hermetic inputs and review the result by hand - then run `pnpm replay:gate --write-baseline` and explain every new or moved baseline number in the PR.
+
+## The asked-form recording: `asked-form`
+
+`asked-form/` is an independently authored recording about a fictional garden app, written by hand for INF-16652's plan, part cards-take-asked-form.
+The captain asks the first mate for a card that animates on its own, like a radar sweep that keeps going, and the first mate's card brings its own `<style>`, a `<canvas>` and a script that starts on arrival and loops.
+The captain then asks how often the soil sensor syncs, on a card with a slider to drag; the first mate starts the answer task, whose crewmate's card brings its own `<style>` and a slider its script drives, and reports.
+`tests/replay-captain-session.test.ts` checks that both cards go up under today's lint.
+Its cards carry no plain-language labels, so it adds nothing to the copy rows.

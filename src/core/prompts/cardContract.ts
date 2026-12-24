@@ -77,7 +77,13 @@ type InstructionReader = "firstmate" | "crewmate" | "answer" | "basis" | Firstma
  * (INF-10098, `firstmateGuides.ts`): the first mate reads it whole when its
  * moment comes, so every request does not carry it.
  */
-type FirstmateGuideReader = "plans" | "tradeoffs" | "questions" | "figures" | "outside-actions";
+type FirstmateGuideReader =
+  | "plans"
+  | "tradeoffs"
+  | "questions"
+  | "figures"
+  | "composition"
+  | "outside-actions";
 type InstructionPart = string | { readers: readonly InstructionReader[]; text: string };
 const PROMPT_READERS: readonly InstructionReader[] = ["firstmate", "crewmate"];
 const readBy = (readers: readonly InstructionReader[], text: string): InstructionPart => ({
@@ -86,6 +92,8 @@ const readBy = (readers: readonly InstructionReader[], text: string): Instructio
 });
 const crewOnly = (text: string): InstructionPart => readBy(["crewmate"], text);
 const plansOnly = (text: string): InstructionPart => readBy(["plans"], text);
+/** A crewmate's prompt and the first mate's composition guide (INF-16652's plan, part cards-take-asked-form). */
+const composing = (text: string): InstructionPart => readBy(["crewmate", "composition"], text);
 
 function renderInstructions(parts: readonly InstructionPart[], reader?: InstructionReader): string {
   return parts
@@ -119,8 +127,13 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   // A preview is an answer's (INF-6570's budget card, the captain's choice):
   // its rules reach a crewmate in the answer-shape section, not every prompt.
   readBy(
+    ["answer", "composition"],
+    "A playable preview is a decision body drawing the thing being chosen with its own controls. Its named controls are questions like any decision's, so its own controls stay unnamed and carry their settings in a hidden field or inf.stage(name, value, apply), as a JSON snapshot with stable names and units, at most 4,096 UTF-8 bytes; apply(value) sets the preview's own controls to a snapshot, so another window's or a restored setting shows as if picked. Controls update only the preview and the card's unsent draft, never an author turn; footer choices and author-directed replies submit current settings.",
+  ),
+  // The first mate has no working copy, so a preview's scratch rule stays an answer task's.
+  readBy(
     ["answer"],
-    "A playable preview is a decision body drawing the thing being chosen with its own controls. Its named controls are questions like any decision's, so its own controls stay unnamed and carry their settings in a hidden field or inf.stage(name, value, apply), as a JSON snapshot with stable names and units, at most 4,096 UTF-8 bytes; apply(value) sets the preview's own controls to a snapshot, so another window's or a restored setting shows as if picked. Controls update only the preview and the card's unsent draft, never an author turn; footer choices and author-directed replies submit current settings. A preview ships nothing: scratch stays private in the working copy, and revise the same card as feedback arrives.",
+    "A preview ships nothing: scratch stays private in the working copy, and revise the same card as feedback arrives.",
   ),
   "A card leads with its answer: one sentence in the open.",
   // INF-9858: a submission resumed the next afternoon read as another version.
@@ -131,10 +144,10 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
     "Ask only for the captain's part: what they want, a consent, a sign-in. What the crew decided or already does is a fact with its owner, never a button; a recommended next move on work they did not ask for goes in your report, not on a card.",
   ),
   "Every body is a semantic HTML fragment rendered in a sandboxed frame with the app stylesheet; no network.",
-  // The Firstmate's own cards are static (its prompt's opening), and its fixed
-  // context has no room for scripts it does not write (INF-2715).
-  crewOnly(
-    "An inline <script> (no src) may add behavior, including inf.action(id, value) for a declared action, and loads nothing.",
+  // The first mate reads it in its composition guide, before a card that brings
+  // its own script, style or canvas: its fixed context has no room (INF-2715).
+  composing(
+    "Any body may bring its own <style>, classes, <canvas> and an inline <script> (no src), which may add behavior, including inf.action(id, value) for a declared action, and loads nothing.",
   ),
   'A <button data-inf-draft="words"> starts the captain\'s message with its words on their press.',
   // Outside request #501 (INF-11793's plan, part block-copy): a drafted email the
@@ -142,8 +155,10 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   // A step's card escapes its instructions, so words to send there get no Copy
   // (INF-16337 finding 1, the captain's choice: an instruction tweak only).
   "Text the captain will take out of the app as written, such as a drafted email, message, reply or command, sits whole in one block marked data-inf-copy holding only that text; the app draws its Copy. A step's instructions and a thread reply draw none, so words the captain is to copy from either also sit in such a block on a card.",
-  crewOnly(
-    "A figure plays only when a press shows what one still drawing cannot hold - the same thing in two places or more states than panels would fit - and a figure with one value the reader would vary takes one control that redraws it. Every other figure stays still, a timeline, a chart, numbered steps and a flow among them; a cursor or highlight sweeping a drawing that already shows every state adds nothing. Previews are exempt: they draw something that does not exist yet. Motion runs on the captain's press or drag, one pass, never on arrival and never in a loop; a moving figure's script sits inside its <figure>; the resting markup is the whole explanation without the script, its labels in the markup where the size check reads them, and when the duration tokens (--dur-med, --dur-slow) read zero every move is a cut.",
+  // The captain's answer unasked_form, free-always (INF-16652): motion may start
+  // on arrival and loop, unasked, where FI3-796 held it to one pass on a press.
+  composing(
+    "A figure moves only when motion shows what one still drawing cannot hold - the same thing in two places or more states than panels would fit - and a figure with one value the reader would vary takes one control that redraws it. Every other figure stays still, a timeline, a chart, numbered steps and a flow among them; a cursor or highlight sweeping a drawing that already shows every state adds nothing. Previews are exempt: they draw something that does not exist yet. Motion may start on arrival, a press or a drag, and may play once or loop; a moving figure's script sits inside its <figure>; the resting markup is the whole explanation without the script, its labels in the markup where the size check reads them, and when the duration tokens (--dur-med, --dur-slow) read zero every move is a cut and a loop or arrival motion rests on its resting markup.",
   ),
   "An answer explaining how something works, comparing options, or showing state, shape or layout is drawn: that sentence, then the figures carrying it.",
   // How a figure is drawn is the first mate's figures guide, read before a card
@@ -152,7 +167,7 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
     ["crewmate", "figures"],
     "Each part of an explanation gets its own figure, never one crowded drawing, and a figure carries its names and numbers, the deciding one at display size.",
   ),
-  crewOnly("Crewmate answers, plans, decisions and notes may include demos."),
+  composing("Answers, plans, decisions and notes may include demos."),
   "The open body holds the answer, figures, one sentence beside each, and questions; the rest - reasons, steps, caveats, a builder's spec, evidence, paths - folds in <details> whose <summary> names it.",
   readBy(
     ["crewmate", "figures"],
@@ -162,7 +177,7 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
     ["crewmate", "figures"],
     "A full-width drawing is 750 units wide, one per pixel. Use app label sizes: unsized for 12.5px, 14px for the important one, 11px mono for micro labels; never exceed body text except for a display number. SVG type, including foreignObject, scales below 11px in narrow cards; text elements do not wrap, so shorten labels or use foreignObject for flowing text.",
   ),
-  crewOnly(
+  composing(
     'A working-copy picture is an <img> whose src is its working-copy-relative path - a PNG, JPEG or WebP - and whose alt says what it proves, beside the sentence it illustrates; the host shows it fitted and whole. Pictures in one <figure class="inf-pictures"> are a group: the first large, the rest thumbnails, a <figcaption> as caption. A card holds up to 64 MB of pictures; never encode one into the body or name one by URL.',
   ),
   "Prose uses theme tokens, --font-mono and inf-mono, inf-muted, inf-row, inf-grid and inf-panel classes; <details> takes a <summary>, <mark> holds the one thing to notice, <kbd> a key.",
@@ -178,8 +193,8 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   // the first mate included, confirms reworded guidance in one element the app marks.
   "A card that asks to confirm a change to wording already in force - a standing direction, an automation rule's prompt, a runbook, a project's instructions file - shows it in <figure data-inf-wording>, the wording in force in <blockquote data-inf-before> and the proposed wording in <blockquote data-inf-after>, plain text, whole when short and otherwise one figure per changed paragraph; the app marks what changed.",
   readBy(
-    ["answer"],
-    "A preview or drawing of a project's screens takes that project's own look from its source (colors, type, spacing, controls; for Infinitary, the design system above). It may bring its own <style>, classes, CSS lengths and colors, and data-* hooks for its script, and restyles every element it draws. The card's own answer, explanation and questions keep the app's look. A preview loads a font file only by path: an @font-face src url() naming a WOFF2, WOFF, TTF or OTF file by its working-copy path or absolute evidence-folder path, which the host checks, keeps and serves like a picture; nothing else loads.",
+    ["answer", "composition"],
+    "A preview or drawing of a project's screens takes that project's own look from its source (colors, type, spacing, controls; for Infinitary, the design system above), and restyles every element it draws with its own CSS lengths, colors and data-* hooks for its script. The card's own answer, explanation and questions keep the app's look. A preview loads a font file only by path: an @font-face src url() naming a WOFF2, WOFF, TTF or OTF file by its working-copy path or absolute evidence-folder path, which the host checks, keeps and serves like a picture; nothing else loads.",
   ),
   "Card copy is sentence case, factual and free of exclamation points and emoji; title and body each stand alone and name the work plainly, not only a PR number or SHA.",
   "A card sentence holds one fact in at most 25 words. One thing keeps one name, and takes its full name wherever two things share a number: stable 1.4 and alpha 1.4-alpha.2, never 1.4 for both. A sentence names who or what did the work: I updated three tests, never three tests were updated. Speak literally, without figures of speech. Number three or more actions in a row.",
@@ -189,6 +204,9 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   "A card about a change says near its start whether people will notice it, naming any loss beside any gain, or that it changes only how the project is built, checked or documented. A card recommending for or against a change says in the open, in one or two sentences beside its recommendation, how serious the problem is and which quality it touches, such as privacy, reliability or speed, as far as its evidence shows, and what people would notice, lose or risk if the recommendation is followed, or that nothing changes for them; one recommending against a change also says what the change would put at risk. Another choice it offers gets a sentence only for a cost beyond leaving things as they are.",
   'A pull request a body names by its number is a link to its page: <a class="inf-mono" href="its page">PR #N</a>. A task\'s pull request page is the change on its tasks row; a number whose page no tool answer gave you stays plain mono.',
   "A runbook's card voice, length, layout, opening and button names override core author guidance; fixed card shape, consent and host effects always hold.",
+  // INF-16652's plan, part cards-take-asked-form: the captain's words, "I can ask
+  // for whatever I want, without us resorting to a few prescribed primitives".
+  "The captain's ask for a card's look, layout, motion or interaction overrides core authoring guidance; consent, host effects, footer buttons and frame limits hold.",
   // INF-3674, the captain's answer: "Your language for anything written to
   // you; the project's own language for commits and pull requests".
   "Write times on cards, replies and reports in the captain's context-named local time zone (9:05 AM), converted from UTC and never UTC alone, and the text in their context-named language unless they ask otherwise; quotes keep theirs.",
@@ -210,7 +228,7 @@ export const CARD_AUTHORING = renderInstructions(CARD_AUTHORING_PARTS);
 export const CREWMATE_CARD_AUTHORING = renderInstructions(CARD_AUTHORING_PARTS, "crewmate");
 /** An answer task's preview rules, served in its answer-shape section. */
 export const ANSWER_CARD_AUTHORING = renderInstructions(CARD_AUTHORING_PARTS, "answer");
-/** Firstmate authors static SVG, not previews, motion, demos or working-copy pictures. */
+/** What every first mate request carries; its composition guide holds scripts, motion, demos, pictures and previews. */
 export const FIRSTMATE_CARD_AUTHORING = renderInstructions(CARD_AUTHORING_PARTS, "firstmate");
 /** The first mate's tradeoffs guide: the tradeoff chart a question carries. */
 export const FIRSTMATE_TRADEOFFS_GUIDE = renderInstructions(CARD_AUTHORING_PARTS, "tradeoffs");
@@ -218,6 +236,15 @@ export const FIRSTMATE_TRADEOFFS_GUIDE = renderInstructions(CARD_AUTHORING_PARTS
 export const FIRSTMATE_QUESTIONS_GUIDE = renderInstructions(CARD_AUTHORING_PARTS, "questions");
 /** The first mate's figures guide: how a card's figure is drawn. */
 export const FIRSTMATE_FIGURES_GUIDE = renderInstructions(CARD_AUTHORING_PARTS, "figures");
+/**
+ * The first mate's composition guide: a card's own script, style, canvas,
+ * motion, demos, pictures and previews, the crewmate's words, with where a
+ * first mate card's files and reads come from.
+ */
+export const FIRSTMATE_COMPOSITION_GUIDE = [
+  renderInstructions(CARD_AUTHORING_PARTS, "composition"),
+  'For you, a picture, demo, sound, font or data file is named by its absolute path in the evidence folder of a task the card names in task_id or related, never a working-copy path; emit_card\'s files saves one for the captain. Show a demo as <figure data-inf-demo="path.mp4"><img src="poster.png" alt="what it proves"><figcaption>action and result</figcaption></figure>, a frame from it as poster, and a sound clip as <figure data-inf-sound="path.m4a"><figcaption>what it says</figcaption></figure>. A script reads live app data only through the reads and sql views emit_card declares, passed again on each revision; write each value it fills as static markup too, so a view that mounts the card without reads still shows it.',
+].join("\n");
 
 /**
  * The card-reply contract (cards-as-threads phase 1, contract v4.2; the

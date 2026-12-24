@@ -365,17 +365,22 @@ describe("the plan-to-build handoff reaches every agent that acts on it", () => 
       "A planner never edits product code",
       "After an answer authorizes a build, report without a new captain wait",
       "A preview ships nothing: scratch stays private in the working copy",
-      "footer choices and author-directed replies submit current settings",
     ];
+    // INF-16652's approved plan: the first mate's composition guide carries the playable preview's controls rule.
+    reaches(
+      ["footer choices and author-directed replies submit current settings"],
+      ["firstmate", "planner"],
+    );
     const builderOnly = [
       "The builder records and acknowledges the resolved implementation spec",
       "A saved build first checks the plan against the current code",
     ];
-    const everyCrewmate = [
-      "Declare asking true on a question card",
-      // INF-2715: the Firstmate's own cards are static, so a card script is the crew's alone.
-      "An inline <script> (no src) may add behavior",
-    ];
+    const everyCrewmate = ["Declare asking true on a question card"];
+    // INF-16652's approved plan: the first mate reads the script line in its composition guide, as every crewmate does in its prompt.
+    reaches(
+      ["Any body may bring its own <style>, classes, <canvas> and an inline <script> (no src)"],
+      ["firstmate", "planner", "builder"],
+    );
     reaches(plannerOnly, ["planner"]);
     missing(plannerOnly, ["firstmate", "builder"]);
     reaches(builderOnly, ["builder"]);
@@ -422,7 +427,8 @@ describe("the plan-to-build handoff reaches every agent that acts on it", () => 
   it("sends an ask for a prototype to a plan with a preview, and grounds its builder", () => {
     const [, firstmate] = firstmateAgent;
     for (const fact of [
-      "an ask for a prototype, a mock-up or a try is a plan with a playable preview, relayed as the plan line says",
+      // INF-16652's approved plan keeps only a project's own screens on this route.
+      "A prototype, mock-up or try of a project's own screens is a plan with a playable preview, relayed as the plan line says",
       "When I ask for a prototype, a mock-up or to try something, it is this plan with a playable preview as the card: the thing itself, adjustable, its settings staged for the build.",
       "without planning again",
       "task as basis",
@@ -470,6 +476,21 @@ describe("the card contract is re-homed by kind (contract v3.6, captain lock 1)"
     // An answer task reads them once, in its answer-shape section.
     expect(renderAnswerShapeSection().split(ANSWER_CARD_AUTHORING).length - 1).toBe(1);
     expect(ANSWER_CARD_AUTHORING).toContain("A preview ships nothing");
+  });
+
+  // INF-16652's plan, part cards-take-asked-form: the captain's words, "I can
+  // ask for whatever I want, without us resorting to a few prescribed
+  // primitives", and their answer free-always on unasked motion.
+  it("tells every persona that the captain's asked form overrides core authoring, within the card's limits", () => {
+    const override =
+      "The captain's ask for a card's look, layout, motion or interaction overrides core authoring guidance; consent, host effects, footer buttons and frame limits hold.";
+    for (const [name, prompt] of personas) {
+      expect(prompt.split(override).length - 1, name).toBe(1);
+      expect(prompt, name).not.toContain("never on arrival and never in a loop");
+    }
+    expect(buildCrewmateSystemPrompt()).toContain(
+      "Motion may start on arrival, a press or a drag, and may play once or loop;",
+    );
   });
 
   it("gives every persona the five sentence habits for card copy, once (contract v4.58)", () => {
@@ -603,9 +624,7 @@ describe("the card contract is re-homed by kind (contract v3.6, captain lock 1)"
     expect(CARD_AUTHORING).not.toContain("statusStrip");
     expect(CARD_AUTHORING).not.toContain("quotaMeter");
     expect(CARD_AUTHORING).toContain("Draw whatever figure the explanation calls for.");
-    expect(CARD_AUTHORING).toContain(
-      "Crewmate answers, plans, decisions and notes may include demos",
-    );
+    expect(CARD_AUTHORING).toContain("Answers, plans, decisions and notes may include demos");
     expect(CARD_AUTHORING).toContain("Draw figures as inline <svg>");
     expect(CARD_AUTHORING).toContain("A full-width drawing is 750 units wide");
     expect(CARD_AUTHORING).not.toContain("350px");
@@ -617,21 +636,21 @@ describe("the card contract is re-homed by kind (contract v3.6, captain lock 1)"
     expect(CARD_AUTHORING).toContain("Each part of an explanation gets its own figure");
     expect(CARD_AUTHORING).not.toContain("an image the body carries as a data: URI renders");
     expect(CARD_AUTHORING).not.toContain("literal colors, <image>, filters");
-    // FI3-869: served guidance asks what a press adds, not the subject alone.
+    // FI3-869, reworded by INF-16652's approved plan: served guidance asks what motion adds, not the subject alone.
     for (const [name, prompt] of [
       ["crewmate/pi", buildCrewmateSystemPrompt("pi")],
       ["crewmate/claude", buildCrewmateSystemPrompt("claude")],
     ] as const) {
       for (const fact of [
-        "A figure plays only when a press shows what one still drawing cannot hold",
+        "A figure moves only when motion shows what one still drawing cannot hold",
         "a figure with one value the reader would vary takes one control that redraws it",
-        "Motion runs on the captain's press or drag, one pass, never on arrival and never in a loop",
+        "Motion may start on arrival, a press or a drag, and may play once or loop",
         "Every other figure stays still, a timeline, a chart, numbered steps and a flow among them",
         "a cursor or highlight sweeping a drawing that already shows every state adds nothing",
         "Previews are exempt: they draw something that does not exist yet",
         "a moving figure's script sits inside its <figure>",
         "the resting markup is the whole explanation without the script",
-        "when the duration tokens (--dur-med, --dur-slow) read zero every move is a cut",
+        "when the duration tokens (--dur-med, --dur-slow) read zero every move is a cut and a loop or arrival motion rests on its resting markup",
       ]) {
         expect(prompt, `${name}: ${fact}`).toContain(fact);
       }
@@ -659,9 +678,7 @@ describe("the card contract is re-homed by kind (contract v3.6, captain lock 1)"
     expect(buildCrewmateSystemPrompt("pi")).not.toContain(
       "or Verified says in one sentence why not",
     );
-    expect(FIRSTMATE_PROMPT_CORE).toContain(
-      "Your own cards carry static SVG figures, and you draw them",
-    );
+    expect(FIRSTMATE_PROMPT_CORE).toContain("Your cards carry anything a crewmate's can");
     expect(FIRSTMATE_PROMPT_CORE).not.toContain("are yours to draw");
   });
 
@@ -832,9 +849,11 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // INF-11791's approved plan (enforce: guidance) shows each option in the open, keeping <select> for a long list of like names.
   // INF-11793's approved plan (part block-copy) puts text the captain takes out whole in one block marked data-inf-copy.
   // INF-16337 finding 1 (the captain's start: an instruction tweak only) also puts words to copy from a step or a reply in such a block.
+  // INF-16652's approved plan (part cards-take-asked-form, the captain's free-always) lets any body bring style, canvas and script, frees motion
+  // and lets the captain's asked form override core authoring guidance.
   const hash = (text: string) => createHash("sha256").update(text).digest("hex");
   expect(hash(CARD_AUTHORING)).toBe(
-    "32ad6f1e9120c4796cd3299db914e3dfa11d124a70f8e0bb0789b6d884bd2e37",
+    "211d1901ca7f971e008190752e19d9f50c8a3d9a35abc044258ce55675d68d9f",
   );
   // INF-416 piece H drops HANDOFF's restatement of reading the saved plan by key; the core still says it.
   // INF-976 widens the first mate's check before a start to filing, read off the built-on work.
