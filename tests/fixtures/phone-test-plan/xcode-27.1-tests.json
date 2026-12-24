@@ -29,7 +29,7 @@
   "InfinitaryTests/PhoneCharacterTests/testShorteningDrawsTheWorkingBodyTightWithoutChangingItsState",
   "InfinitaryTests/PhoneCharacterTests/testStageClearedFidgetsNowOrRightAfterAnEmoteAndAttentionWins",
   "InfinitaryTests/PhoneCharacterTests/testThisPhonesPressOnTheLastCardFidgetsTheNextSceneAfterAnyGreeting",
-  "InfinitaryTests/PhoneFactRowTests/testALabelWithNoRoomKeepsToOneLineShortOfItsValue",
+  "InfinitaryTests/PhoneFactRowTests/testALabelWithNoRoomEndsInAnEllipsisShortOfItsValue",
   "InfinitaryTests/PhoneFactRowTests/testEveryLanguagesLabelsStandWholeBesideTheirValues",
   "InfinitaryTests/PhoneFactRowTests/testTheSummarysOwnRowsKeepTheirLabelsWholeAtTheLargestStandardSize",
   "InfinitaryTests/PhoneFixedStarsTests/testAPinEasesOutHoldsThroughAWarpAndAnUnpinReturns",
