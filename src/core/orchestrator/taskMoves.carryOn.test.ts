@@ -8,6 +8,7 @@
  */
 import type { ModelSession, SessionSpec } from "@core/session/session";
 import { offeringKey } from "@shared/modelSlots";
+import { resetWhen } from "@shared/modelWhy";
 import { describe, expect, it, vi } from "vitest";
 import {
   endTurn,
@@ -196,11 +197,15 @@ describe("a carry-on move", () => {
           a: {
             level: { m: "uiSlotHigh" },
             task: `${key} "Build the meter"`,
-            time: { time: resetsAt },
+            time: resetWhen(resetsAt, Date.now()),
           },
         },
       }),
     );
+    // Review INF-17099 (carry-on-reset-day): a reset days away names its day, not only its time.
+    const note = h.events.find((event) => event.type === "firstmate_note" && event.said);
+    const fill = note?.type === "firstmate_note" ? note.said?.a?.time : undefined;
+    expect(fill).toMatch(/, \d\d:\d\d$/);
     expect(h.tasks.get(h.taskId)?.model).toBe(offeringKey(grok));
   });
 

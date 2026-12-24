@@ -2,6 +2,7 @@ import { englishOf, type Said, type SaidPart, said, saidPart } from "@shared/i18
 import type { LeftoversReport } from "@shared/leftoverPrograms";
 import { namesOffering, offeringKey, parseOfferingKey, type Slot } from "@shared/modelSlots";
 import type { ModelSwitch, ModelSwitchView, SwitchOptions } from "@shared/modelSwitch";
+import { resetWhen } from "@shared/modelWhy";
 import { PROVIDER_CATALOG } from "@shared/providers";
 import { moveOutOfReach } from "@shared/recordBar";
 import { levelDefaultReasoning, type WorkShape } from "@shared/routingPolicy";
@@ -608,7 +609,8 @@ export class TaskMoves {
           ? said("crewmateCarryOnWaitsReset", {
               level: slotPart(level),
               task,
-              time: { time: reset },
+              // A weekly or monthly reset names its day, so it never reads as today's.
+              time: resetWhen(reset, this.host.now()),
             })
           : said("crewmateCarryOnWaitsResetUnknown", { level: slotPart(level), task }),
     };
