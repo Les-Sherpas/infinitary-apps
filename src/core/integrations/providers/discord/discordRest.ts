@@ -99,8 +99,11 @@ export type DiscordReach = {
 
 export type DiscordResult = { ok: true; data: unknown } | { ok: false; answer: IntegrationAnswer };
 
-/** What an action needs of the bot in Discord, named in a 403's answer. */
-export type DiscordNeeds = { permissions: readonly string[] };
+/**
+ * What an action needs of the bot in Discord, named in a 403's answer, or
+ * the words that say why Discord refuses it when no permission would help.
+ */
+export type DiscordNeeds = { permissions: readonly string[]; refused?: string };
 
 // i18n-exempt: words served to the crew, which stay English
 export const DISCORD_SIGNED_OUT =
@@ -172,9 +175,11 @@ export async function discordRequest(
     return refusal(DISCORD_SIGNED_OUT);
   }
   if (response.status === 403) {
-    const permissions = needs?.permissions.length
-      ? ` This needs the bot's ${listed(needs.permissions)} permission${needs.permissions.length > 1 ? "s" : ""} there; someone who manages the server can give them to the bot's role or in the channel's settings.`
-      : "";
+    const permissions = needs?.refused
+      ? ` ${needs.refused}`
+      : needs?.permissions.length
+        ? ` This needs the bot's ${listed(needs.permissions)} permission${needs.permissions.length > 1 ? "s" : ""} there; someone who manages the server can give them to the bot's role or in the channel's settings.`
+        : "";
     // i18n-exempt: words served to the crew, which stay English
     return refusal(`Discord refused it (403${said}).${permissions}`);
   }

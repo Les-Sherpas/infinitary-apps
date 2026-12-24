@@ -336,6 +336,7 @@ Thuyền phó và thủy thủ đoàn của bạn dùng được các thao tác 
 Xóa một tin nhắn lần nào cũng hỏi bạn.
 Một bài đăng chỉ nhắc tới những thành viên mà nó nêu tên, và không bao giờ nhắc @everyone, @here hay một vai trò.
 Tin nhắn trực tiếp của bạn là của chủ sở hữu ứng dụng; khi một nhóm Discord sở hữu ứng dụng, hàng sẽ hỏi bạn là thành viên nào.
+Bot chỉ nhắn trực tiếp cho bạn được khi bạn và bot cùng ở một máy chủ và bạn cho phép tin nhắn trực tiếp từ thành viên máy chủ đó, trong **Cài đặt quyền riêng tư** của máy chủ trên Discord.
 Discord cấm dùng nội dung tin nhắn để huấn luyện mô hình AI khi chưa được Discord cho phép; nhà cung cấp AI của bạn huấn luyện trên dữ liệu nào là do điều khoản riêng của nhà cung cấp đó quyết định.
 Khi Discord yêu cầu Infinitary chậm lại, thao tác đó chờ đúng khoảng Discord nói rồi mới chạy lại.
 Khi Discord không còn chấp nhận token, hàng hiển thị **cần đăng nhập lại**; hãy dán một token mới lấy từ **Reset Token** vào hàng.

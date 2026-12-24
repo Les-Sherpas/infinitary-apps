@@ -626,15 +626,55 @@ describe("a Discord row", () => {
       S.otherBot.username,
     ]);
     const kept = async () => (await world.secrets.entries()).map((entry) => entry.label).sort();
-    expect(await kept()).toEqual([
-      `${S.bot.username} bot token`,
-      `${S.otherBot.username} bot token`,
-    ]);
+    expect(await kept()).toEqual(["Harbor Helper bot token", "Harbor Notes bot token"]);
     await world.binding.remove("discord");
     expect(world.binding.connections().map((row) => [row.id, row.account])).toEqual([
       [second, S.otherBot.username],
     ]);
-    expect(await kept()).toEqual([`${S.otherBot.username} bot token`]);
+    expect(await kept()).toEqual(["Harbor Notes bot token"]);
+  });
+
+  // A real bot named "Infinitary test bot" was kept as "Infinitary test bot bot token".
+  it("names a bot's token once in Secrets when the bot's name already ends in bot", async () => {
+    const world = await discordWorld();
+    await world.binding.add({ token: world.discord.otherToken });
+    expect((await world.secrets.entries()).map((entry) => entry.label)).toEqual([
+      "Harbor Notes bot token",
+    ]);
+  });
+
+  // Real Discord's messages do not name their server, so a message sent or read by its
+  // channel's id was linked under @me, a direct message's address, and opened nothing.
+  it("links a message to its channel's server when the call named the channel by its id", async () => {
+    const world = await discordWorld();
+    await world.binding.add({ token: world.discord.token });
+    const sent = JSON.parse(
+      (await world.call("send_message", { channel: S.general, content: "Build 1.4 is out." })).text,
+    ).sent as { id: string; link: string };
+    expect(sent.link).toBe(`https://discord.com/channels/${S.server.id}/${S.general}/${sent.id}`);
+    const read = JSON.parse(
+      (await world.call("read_messages", { channel: S.general, limit: 1 })).text,
+    ) as { link: string }[];
+    expect(read.map((each) => each.link)).toEqual([
+      `https://discord.com/channels/${S.server.id}/${S.general}/${sent.id}`,
+    ]);
+    const direct = JSON.parse(
+      (await world.call("send_message", { direct: true, content: "Done." })).text,
+    ).sent as { id: string; link: string };
+    expect(direct.link).toBe(`https://discord.com/channels/@me/${S.direct}/${direct.id}`);
+  });
+
+  // Real Discord refused the bot's direct message to its owner (403, 50278) while the
+  // owner had direct messages from the shared server's members turned off.
+  it("says why Discord refuses a direct message, without naming channel permissions", async () => {
+    const world = await discordWorld();
+    await world.binding.add({ token: world.discord.token });
+    world.discord.closeDirect();
+    const refused = await world.call("send_message", { direct: true, content: "Done." });
+    expect(refused.refused).toBe("refused");
+    expect(refused.text).toBe(
+      "Discord refused it (403, 50278: Cannot send messages to this user due to having no mutual guilds). Discord would not let the bot message the person directly: they share no server with the bot, or turned off Allow DMs from other members in this server in that server's Privacy Settings in Discord.",
+    );
   });
 
   it("forgets the token in Secrets when the row is removed", async () => {

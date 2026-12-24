@@ -24,6 +24,12 @@ export type DiscordActionContext = {
   /** The person in Discord, the application's owner, whom a direct message reaches; undefined until known. */
   you: string | undefined;
   request: (call: DiscordCall, needs?: DiscordNeeds) => Promise<DiscordResult>;
+  /**
+   * The server a channel or thread is in, @me for a direct message, or
+   * undefined when Discord did not say. Discord's messages do not name their
+   * server, so a message's link needs it.
+   */
+  serverOf: (channel: string) => Promise<string | undefined>;
   /** An attachment's bytes from Discord's attachment address, and nothing else. */
   attachment: (url: string) => Promise<{ bytes: Buffer; type?: string }>;
 };
@@ -123,8 +129,13 @@ const text = (value: unknown) => (typeof value === "string" ? value : undefined)
 const ids = (value: unknown): string[] =>
   Array.isArray(value) ? value.filter((each): each is string => typeof each === "string") : [];
 
-/** A message as the crew reads it: who wrote it, when, its words, its link, its files and its thread. */
-export function messageOut(raw: unknown, server?: string) {
+/**
+ * A message as the crew reads it: who wrote it, when, its words, its link,
+ * its files and its thread. `server` is the server its channel is in, @me
+ * for a direct message; with neither known the message has no link, since
+ * a link without its server opens nothing.
+ */
+export function messageOut(raw: unknown, server: string | undefined) {
   const message = asRaw(raw);
   const author = asRaw(message.author);
   const channel = text(message.channel_id) ?? "";
@@ -133,7 +144,7 @@ export function messageOut(raw: unknown, server?: string) {
   const thread = asRaw(message.thread);
   return {
     id: messageId,
-    link: discordMessageLink(text(reference.guild_id) ?? server, channel, messageId),
+    link: linkTo(text(reference.guild_id) ?? server, channel, messageId),
     channel,
     author: {
       id: text(author.id),
@@ -363,7 +374,10 @@ const readMessages: DiscordAction = {
         },
       },
       { permissions: READ },
-      (data) => asList(data).map((message) => messageOut(message, serverOfLink(input.channel))),
+      async (data) => {
+        const server = await serverNamed(context, input.channel, channel);
+        return asList(data).map((message) => messageOut(message, server));
+      },
     );
   },
 };
@@ -371,6 +385,19 @@ const readMessages: DiscordAction = {
 function serverOfLink(value: string): string | undefined {
   const server = parseDiscordLink(value)?.server;
   return server && server !== "@me" ? server : undefined;
+}
+
+/** The server a channel the call named is in, @me for a direct message: from its link, else from Discord. */
+async function serverNamed(
+  context: DiscordActionContext,
+  value: string,
+  channel: string,
+): Promise<string | undefined> {
+  return parseDiscordLink(value)?.server ?? (await context.serverOf(channel));
+}
+
+function linkTo(server: string | undefined, channel: string, message: string) {
+  return server && channel && message ? discordMessageLink(server, channel, message) : undefined;
 }
 
 const readMessageInput = z.strictObject({
@@ -394,7 +421,7 @@ const readMessage: DiscordAction = {
       context,
       { method: "GET", path: `channels/${link.channel}/messages/${link.message}` },
       { permissions: READ },
-      (data) => messageOut(data, link.server === "@me" ? undefined : link.server),
+      (data) => messageOut(data, link.server),
     );
   },
 };
@@ -539,11 +566,13 @@ const listPins: DiscordAction = {
       context,
       { method: "GET", path: `channels/${channel}/messages/pins` },
       { permissions: READ },
-      (data) =>
-        asList(asRaw(data).items).map((pin) => ({
+      async (data) => {
+        const server = await serverNamed(context, input.channel, channel);
+        return asList(asRaw(data).items).map((pin) => ({
           pinned: text(pin.pinned_at),
-          ...messageOut(pin.message, serverOfLink(input.channel)),
-        })),
+          ...messageOut(pin.message, server),
+        }));
+      },
     );
   },
 };
@@ -642,6 +671,15 @@ async function directChannel(
   return { ok: true, channel };
 }
 
+/**
+ * Discord refuses a bot's direct message (403, 50278 or 50007) when the
+ * person shares no server with it or turned off direct messages from that
+ * server's members, which no permission of the bot's changes.
+ */
+// i18n-exempt: words served to the crew, which stay English
+const DIRECT_REFUSED =
+  "Discord would not let the bot message the person directly: they share no server with the bot, or turned off Allow DMs from other members in this server in that server's Privacy Settings in Discord.";
+
 const sendInput = z
   .strictObject({
     channel: channelField.optional(),
@@ -686,8 +724,13 @@ const sendMessage: DiscordAction = {
             : {}),
         },
       },
-      { permissions: POST },
-      (data) => ({ sent: messageOut(data, serverOfLink(input.channel ?? "")) }),
+      input.direct ? { permissions: [], refused: DIRECT_REFUSED } : { permissions: POST },
+      async (data) => ({
+        sent: messageOut(
+          data,
+          input.direct ? "@me" : await serverNamed(context, input.channel ?? "", channel),
+        ),
+      }),
     );
   },
 };
@@ -716,11 +759,13 @@ const startThread: DiscordAction = {
     const needs = { permissions: ["View Channels", "Create Public Threads"] };
     const out = (thread: unknown) => {
       const raw = asRaw(thread);
+      const home = text(raw.guild_id) ?? server;
       return {
         id: text(raw.id),
         name: text(raw.name),
         channel: text(raw.parent_id),
-        link: `https://discord.com/channels/${text(raw.guild_id) ?? server ?? "@me"}/${text(raw.id)}`,
+        server: home,
+        link: home ? `https://discord.com/channels/${home}/${text(raw.id)}` : undefined,
       };
     };
     if (input.message)
@@ -754,7 +799,10 @@ const startThread: DiscordAction = {
           },
         },
         { permissions: ["View Channels", "Send Messages"] },
-        (data) => ({ started: out(data) }),
+        (data) => {
+          const { server: _server, ...shown } = out(data);
+          return { started: shown };
+        },
       );
     }
     // i18n-exempt: words served to the crew, which stay English
@@ -785,7 +833,8 @@ async function startedWith(
 ): Promise<IntegrationAnswer> {
   if (!started.ok) return started.answer;
   const thread = out(started.data);
-  if (!input.content) return answer({ started: thread });
+  const { server, ...shown } = thread;
+  if (!input.content) return answer({ started: shown });
   const posted = await context.request(
     {
       method: "POST",
@@ -796,8 +845,11 @@ async function startedWith(
   );
   // i18n-exempt: words served to the crew, which stay English
   if (!posted.ok)
-    return { text: `Started the thread ${JSON.stringify(thread)}, but ${posted.answer.text}` };
-  return answer({ started: thread, sent: messageOut(posted.data) });
+    return { text: `Started the thread ${JSON.stringify(shown)}, but ${posted.answer.text}` };
+  return answer({
+    started: shown,
+    sent: messageOut(posted.data, typeof server === "string" ? server : undefined),
+  });
 }
 
 const messageInput = z.strictObject({ channel: channelField, message: id("message") });
@@ -880,7 +932,9 @@ const editMessage: DiscordAction = {
         body: { content: input.content, allowed_mentions: allowedMentions(input.ping) },
       },
       { permissions: POST },
-      (data) => ({ edited: messageOut(data, serverOfLink(input.channel)) }),
+      async (data) => ({
+        edited: messageOut(data, await serverNamed(context, input.channel, channel)),
+      }),
     );
   },
 };

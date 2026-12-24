@@ -297,6 +297,7 @@ Your first mate and crew reach these Discord actions: listing the servers and th
 Deleting a message asks you every time.
 A post pings only the members it names, and never @everyone, @here or a role.
 Your direct messages are the application owner's; when a Discord team owns the application, the row asks which member is you.
+The bot can message you directly only while you share a server with it and allow direct messages from that server's members, in the server's **Privacy Settings** in Discord.
 Discord forbids using the words of messages to train an AI model without its permission; what your AI provider trains on is decided by that provider's own terms.
 When Discord asks Infinitary to slow down, that action waits as long as Discord says before it runs again.
 When Discord stops accepting the token, the row says **needs a sign-in again**; paste a new token from **Reset Token** on the row.

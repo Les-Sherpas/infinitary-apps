@@ -336,6 +336,7 @@ Seu imediato e sua tripulação alcançam estas ações do Discord: listar os se
 Excluir uma mensagem pergunta a você toda vez.
 Uma publicação só menciona os membros que nomeia, e nunca @everyone, @here ou um cargo.
 Suas mensagens diretas são as do dono do aplicativo; quando uma equipe do Discord é dona do aplicativo, a linha pergunta qual membro é você.
+O bot só pode enviar mensagens diretas a você enquanto vocês compartilharem um servidor e você permitir mensagens diretas dos membros desse servidor, nas **Configurações de privacidade** do servidor no Discord.
 O Discord proíbe usar o texto das mensagens para treinar um modelo de IA sem a permissão dele; com o que o seu provedor de IA treina é decidido pelos termos desse provedor.
 Quando o Discord pede ao Infinitary para ir mais devagar, essa ação espera o tempo que o Discord disser antes de rodar de novo.
 Quando o Discord deixa de aceitar o token, a linha diz **precisa fazer login de novo**; cole na linha um token novo de **Reset Token**.

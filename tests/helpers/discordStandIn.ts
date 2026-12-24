@@ -20,7 +20,7 @@ import type { AddressInfo } from "node:net";
 export const DISCORD_STAND_IN = {
   bot: { id: "1312154487365537812", username: "Harbor Helper" },
   /** A second bot of the same owner, whose application is its own id, answering to `otherToken`. */
-  otherBot: { id: "1312170512839467018", username: "Harbor Notes" },
+  otherBot: { id: "1312170512839467018", username: "Harbor Notes Bot" },
   application: "1312154487365537812",
   owner: { id: "283751284713783296", username: "sam.rivera", global_name: "Sam Rivera" },
   teammate: { id: "412288114006171659", username: "jo.park", global_name: "Jo Park" },
@@ -81,6 +81,8 @@ export type DiscordStandIn = {
   limitNext: (retryAfter: number | undefined, global?: boolean) => void;
   /** Answer the next API request with Discord's 403 for a missing permission. */
   forbidNext: () => void;
+  /** The person turned off direct messages from the server's members: the bot's direct message answers 403, as Discord did. */
+  closeDirect: () => void;
   /** Discord no longer takes the token, as after Reset Token: every request answers 401. */
   resetToken: (next: string) => void;
   /** Turn Message Content Intent on or off, as the Bot page does. */
@@ -104,6 +106,7 @@ export async function serveDiscord(
   let content = options.messageContent ?? true;
   let team = false;
   let joined = options.inServer ?? true;
+  let directClosed = false;
   const next: NextAnswer[] = [];
   const requests: DiscordStandInRequest[] = [];
   let counter = 0;
@@ -162,37 +165,39 @@ export async function serveDiscord(
     { id: S.server.id, name: "@everyone", permissions: String(VIEW | SEND | HISTORY) },
     { id: S.botRole, name: S.bot.username, permissions: "309237763136", managed: true },
   ];
-  const channels = () => [
-    { id: S.category, type: 4, name: "Text Channels", position: 0, permission_overwrites: [] },
-    {
-      id: S.general,
-      type: 0,
-      name: "general",
-      parent_id: S.category,
-      position: 1,
-      permission_overwrites: [],
-    },
-    {
-      id: S.releases,
-      type: 5,
-      name: "releases",
-      parent_id: S.category,
-      position: 2,
-      permission_overwrites: [],
-    },
-    {
-      id: S.staff,
-      type: 0,
-      name: "staff",
-      parent_id: S.category,
-      position: 3,
-      permission_overwrites: [
-        { id: S.server.id, type: 0, allow: "0", deny: String(VIEW) },
-        { id: S.owner.id, type: 1, allow: String(VIEW), deny: "0" },
-      ],
-    },
-    { id: S.ideas, type: 15, name: "ideas", position: 4, permission_overwrites: [] },
-  ];
+  // Discord names a channel's server in the channel, never in its messages.
+  const channels = () =>
+    [
+      { id: S.category, type: 4, name: "Text Channels", position: 0, permission_overwrites: [] },
+      {
+        id: S.general,
+        type: 0,
+        name: "general",
+        parent_id: S.category,
+        position: 1,
+        permission_overwrites: [],
+      },
+      {
+        id: S.releases,
+        type: 5,
+        name: "releases",
+        parent_id: S.category,
+        position: 2,
+        permission_overwrites: [],
+      },
+      {
+        id: S.staff,
+        type: 0,
+        name: "staff",
+        parent_id: S.category,
+        position: 3,
+        permission_overwrites: [
+          { id: S.server.id, type: 0, allow: "0", deny: String(VIEW) },
+          { id: S.owner.id, type: 1, allow: String(VIEW), deny: "0" },
+        ],
+      },
+      { id: S.ideas, type: 15, name: "ideas", position: 4, permission_overwrites: [] },
+    ].map((each) => ({ ...each, guild_id: S.server.id }));
   const channel = (id: string) =>
     id === S.direct
       ? { id, type: 1, recipients: [sam] }
@@ -341,6 +346,14 @@ export async function serveDiscord(
           return { status: 200, body: inChannel.map(linkFor) };
         }
         if (method === "POST") {
+          if (id === S.direct && directClosed)
+            return {
+              status: 403,
+              body: {
+                message: "Cannot send messages to this user due to having no mutual guilds",
+                code: 50278,
+              },
+            };
           const words = typeof body.content === "string" ? body.content : "";
           if (words.length > 2000)
             return { status: 400, body: { message: "Invalid Form Body", code: 50035 } };
@@ -510,6 +523,9 @@ export async function serveDiscord(
       }),
     forbidNext: () =>
       next.push({ status: 403, body: { message: "Missing Permissions", code: 50013 } }),
+    closeDirect: () => {
+      directClosed = true;
+    },
     resetToken: (value) => {
       token = value;
     },

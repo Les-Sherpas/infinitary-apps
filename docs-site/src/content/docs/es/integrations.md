@@ -336,6 +336,7 @@ Tu primer oficial y tu tripulación llegan a estas acciones de Discord: ver los 
 Eliminar un mensaje te pregunta cada vez.
 Una publicación solo menciona a los miembros que nombra, y nunca a @everyone, @here ni a un rol.
 Tus mensajes directos son los del dueño de la aplicación; cuando un equipo de Discord es dueño de la aplicación, la fila pregunta qué miembro eres tú.
+El bot solo puede escribirte por mensaje directo mientras compartas un servidor con él y permitas mensajes directos de los miembros de ese servidor, en la **Configuración de privacidad** del servidor en Discord.
 Discord prohíbe usar el texto de los mensajes para entrenar un modelo de IA sin su permiso; con qué entrena tu proveedor de IA lo deciden las condiciones de ese proveedor.
 Cuando Discord pide a Infinitary que vaya más despacio, esa acción espera lo que Discord diga antes de volver a ejecutarse.
 Cuando Discord deja de aceptar el token, la fila dice **necesita volver a iniciar sesión**; pega en la fila un token nuevo de **Reset Token**.

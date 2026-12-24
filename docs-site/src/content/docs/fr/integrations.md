@@ -336,6 +336,7 @@ Votre second et votre équipage atteignent ces actions de Discord : lister les s
 Supprimer un message vous demande à chaque fois.
 Une publication ne notifie que les membres qu’elle nomme, et jamais @everyone, @here ou un rôle.
 Vos messages privés sont ceux du propriétaire de l’application ; quand une équipe Discord possède l’application, la ligne demande quel membre vous êtes.
+Le bot ne peut vous écrire en message privé que si vous partagez un serveur avec lui et autorisez les messages privés des membres de ce serveur, dans les **Paramètres de confidentialité** du serveur dans Discord.
 Discord interdit d’utiliser le texte des messages pour entraîner un modèle d’IA sans son autorisation ; ce sur quoi votre fournisseur d’IA s’entraîne dépend de ses propres conditions.
 Quand Discord demande à Infinitary de ralentir, cette action attend le temps que Discord indique avant de repartir.
 Quand Discord n’accepte plus le jeton, la ligne indique **doit se reconnecter** ; collez sur la ligne un nouveau jeton obtenu avec **Reset Token**.

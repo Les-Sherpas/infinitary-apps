@@ -82,6 +82,8 @@ export type DiscordIntegrationOptions = {
 };
 
 export type DiscordBinding = IntegrationBinding & {
+  /** Check a pasted token with Discord and keep its bot's row; a Discord row is only ever added this way. */
+  add: NonNullable<IntegrationBinding["add"]>;
   /** Keep a new token for a row whose token Discord refused; it must be the same bot's. */
   replaceToken: (id: string, token: string) => Promise<void>;
   /** Which member of the Discord team that owns the bot is the person. */
@@ -100,6 +102,8 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
   /** Rows Discord could not be reached for at their last check, in memory. */
   const unreachable = new Set<string>();
   const holds = new DiscordHolds(options.now);
+  /** The server each channel a row reached is in, @me for a direct message; a channel never moves. */
+  const serverOfChannel = new Map<string, string>();
 
   /**
    * Every bot, none when there is no file yet, or undefined when the file is
@@ -311,6 +315,28 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
     bot: bot.bot.id,
     you: bot.team ? bot.team.you : bot.owner?.id,
     request: (call: DiscordCall, needs) => discordRequest(reach, bot.id, call, needs),
+    serverOf: async (channel) => {
+      const key = JSON.stringify([bot.id, channel]);
+      const known = serverOfChannel.get(key);
+      if (known) return known;
+      const found = await discordRequest(reach, bot.id, {
+        method: "GET",
+        path: `channels/${channel}`,
+      });
+      if (!found.ok) return undefined;
+      const raw = (found.data && typeof found.data === "object" ? found.data : {}) as {
+        guild_id?: unknown;
+        type?: unknown;
+      };
+      const server =
+        typeof raw.guild_id === "string"
+          ? raw.guild_id
+          : raw.type === 1 || raw.type === 3
+            ? "@me"
+            : undefined;
+      if (server) serverOfChannel.set(key, server);
+      return server;
+    },
     attachment: async (url) => {
       // i18n-exempt: words served to the crew, which stay English
       if (!url.startsWith(cdn)) throw new Error(`Infinitary saves attachments only from ${cdn}.`);
@@ -352,7 +378,7 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
       // i18n-exempt: never reached with fewer than 99 bots
       if (id === undefined) throw new Error("Too many Discord bots.");
       const ref = await options.keys.keepHidden({
-        label: m.integrationsDiscordTokenLabel({ name: found.bot.name }),
+        label: tokenLabel(found.bot.name),
         value: Buffer.from(token, "utf8"),
       });
       if (!ref) throw new Error(m.integrationsDiscordNoSecrets());
@@ -410,7 +436,7 @@ export function discordIntegration(options: DiscordIntegrationOptions): DiscordB
       if (found.application !== bot.application)
         throw new Error(m.integrationsDiscordOtherBot({ name: bot.bot.name }));
       const ref = await options.keys.keepHidden({
-        label: m.integrationsDiscordTokenLabel({ name: found.bot.name }),
+        label: tokenLabel(found.bot.name),
         value: Buffer.from(value, "utf8"),
       });
       if (!ref) throw new Error(m.integrationsDiscordNoSecrets());
@@ -458,4 +484,12 @@ function record(value: unknown): Record<string, unknown> {
 function userName(user: Record<string, unknown>): string {
   const name = user.global_name ?? user.username;
   return (typeof name === "string" ? name : "").slice(0, 100);
+}
+
+/**
+ * The token's name in Secrets. Many bots' names already end in "bot"
+ * ("Release Bot"), which the label's own word for it would repeat.
+ */
+function tokenLabel(name: string): string {
+  return m.integrationsDiscordTokenLabel({ name: name.replace(/\s+bot$/i, "") || name });
 }
