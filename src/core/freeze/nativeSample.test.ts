@@ -386,6 +386,9 @@ class Order {
   noticed: number[] = [];
   asked: number[] = [];
   lines: FreezeIncident[] = [];
+  /** What an app killed here leaves on the disk, and what its main thread had heard. */
+  disk = new Map<string, string>();
+  heard: unknown[] = [];
   private readonly left: Step[];
 
   constructor(
@@ -430,6 +433,8 @@ class Order {
     this.following = this.next();
     this.asked = [...this.bench.asked];
     this.lines = this.bench.lines();
+    this.disk = new Map(this.files);
+    this.heard = [...this.bench.posted];
     this.noticed = [...this.bench.lasted, this.silence()].flatMap((ms, stall) =>
       ms >= NOTICED_MS ? [stall] : [],
     );
@@ -466,6 +471,14 @@ function everyOrder(
     if (steps.length < length) for (const step of following) walk([...steps, step]);
   };
   walk(from);
+}
+
+/** The stalls among what the threads told the main one, each of which it counts. */
+function counted(messages: unknown[]): FreezeIncident[] {
+  return messages.flatMap((message) => {
+    const line = freezeIncidentSchema.safeParse(message);
+    return line.success ? [line.data] : [];
+  });
 }
 
 function useBenchClock(): void {
@@ -536,6 +549,28 @@ describe("a stall's call path", () => {
     },
     60_000,
   );
+
+  // Rule: the main thread hears of a stall only once its line is written, so a
+  // stall is counted once even when the app is killed while a write is held.
+  it("is counted once when the app is killed with a write held, in every order of nine events", () => {
+    let completed = 0;
+    everyOrder(
+      ["time", "hold write"],
+      9,
+      4,
+      ({ held, steps, disk, heard }) => {
+        if (!held) return;
+        vi.clearAllTimers();
+        const recovering = new Bench(disk);
+        recovering.settle();
+        const stalls = counted([...heard, ...recovering.posted]).map((line) => line.incidentId);
+        expect(new Set(stalls).size, steps.join(", ")).toBe(stalls.length);
+        completed = Math.max(completed, stalls.length);
+      },
+      answeringAtOnce,
+    );
+    expect(completed).toBeGreaterThan(0);
+  }, 60_000);
 });
 
 describe("a stall's native sample", () => {
@@ -574,10 +609,7 @@ describe("a stall's native sample", () => {
     const recovering = new Bench(files);
     recovering.settle();
     const lines = recovering.lines().sort((a, b) => a.at.localeCompare(b.at));
-    const counted = [...bench.posted, ...recovering.posted].flatMap((message) => {
-      const line = freezeIncidentSchema.safeParse(message);
-      return line.success ? [line.data] : [];
-    });
+    const told = counted([...bench.posted, ...recovering.posted]);
     const joined = bench.posted.flatMap((message) =>
       message && typeof message === "object" && "sampled" in message
         ? [freezeIncidentSchema.parse(message.sampled)]
@@ -592,7 +624,7 @@ describe("a stall's native sample", () => {
           answered.has(stall) ||
           now - (bench.endedAt[stall] ?? now) >= 1_000);
       expect(line.status, words).toBe(complete ? "completed" : "interrupted");
-      const mine = counted.filter((one) => one.incidentId === line.incidentId);
+      const mine = told.filter((one) => one.incidentId === line.incidentId);
       expect(mine, words).toHaveLength(1);
       const place = bench.samplers.findIndex((sampler) => sampler.stall === stall);
       const sampler = bench.samplers[place];
