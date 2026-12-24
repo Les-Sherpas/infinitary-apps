@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "swap-and-take-back-journeys",
-      "reason": "Two end-to-end tests catch up with changes merged beside them: the Claude account swap journey says someone is at the Mac, and the take-back journey's scripted answers find the undo request when the replacement message arrives in the same turn. The journey chooser's own tests read each repository file once instead of tens of thousands of times, so their Linux group ends well inside its limit. It changes only how the app is checked."
+      "reason": "Tests only: the Claude account swap journey says someone is at the Mac, the take-back journey's scripted answers find the undo request when the replacement message shares its turn, and the journey chooser's own tests read each repository file once, so their Linux group ends inside its time limit. It changes only how the app is checked."
     }
   ]
 }
