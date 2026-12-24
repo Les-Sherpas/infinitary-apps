@@ -10,7 +10,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { readMethodTemplates } from "../scripts/intake/draft-check.mjs";
-import { ROLES, readFence, readResult, systemPrompt } from "../scripts/intake/shadow/agent.mjs";
+import {
+  ROLES,
+  readFence,
+  readResult,
+  systemPrompt,
+  uncountedAttempt,
+} from "../scripts/intake/shadow/agent.mjs";
 import {
   compareItem,
   compareShadow,
@@ -212,6 +218,68 @@ describe("Rule: however GitHub orders its artifacts, one Pacific day starts at m
     for (const before of [0, 2]) await step(0, before, [], [0, 0], `${before} before midnight:`);
     expect(broken.slice(0, 5)).toEqual([]);
     expect(cases).toBe(2 * (3 + 9 + 27 * 2 + 81 * 6 + 243 * 24));
+  });
+});
+
+/**
+ * Intent: INF-17301. On GitHub a person can start a finished run again whole, or only its failed
+ * jobs, which reuses the earlier attempt's list and leaves the ledger as it was. The expected count
+ * comes from the rule alone: a list starts what it wants up to 25 and the day's 60, and nothing
+ * else starts a batch.
+ */
+describe("Rule: whichever of a day's runs are started again, and how, every batch an agent reads is counted and the day stops at 60", () => {
+  it("holds for every order of up to 6 starts, each a new run wanting 10 or 40 batches or any earlier run again, whole or its failed jobs only", () => {
+    const STARTS = 6;
+    const now = Date.parse("2026-12-24T20:00:00Z");
+    const batches = Array.from({ length: 40 }, (_, i) => [i + 1]);
+    type Run = { want: number; attempt: number; listAttempt: number; listed: number };
+    type Day = { runs: Run[]; ledger: { day: string; batches: number } | null; read: number };
+    const broken: string[] = [];
+    let cases = 0;
+
+    const check = (day: Day, due: number, path: string) => {
+      cases++;
+      if (day.read !== due) broken.push(`${path}: agents read ${day.read} batches, not ${due}`);
+      if ((day.ledger?.batches ?? 0) !== day.read)
+        broken.push(`${path}: ${day.ledger?.batches} counted of ${day.read}`);
+      step(day, path);
+    };
+    /** One attempt's agents: they read the run's listed batches unless agent.mjs refuses them. */
+    const reads = (run: Run) =>
+      uncountedAttempt({
+        listAttempt: String(run.listAttempt),
+        runAttempt: String(run.attempt),
+      }) === null
+        ? run.listed
+        : 0;
+    const listing = (day: Day, at: number, want: number, attempt: number, path: string) => {
+      const capped = capBatches(batches.slice(0, want), { ledger: day.ledger, now });
+      const run = { want, attempt, listAttempt: attempt, listed: capped.start.length };
+      const runs = day.runs.with(at, run);
+      const due = day.read + Math.min(want, 25, 60 - day.read);
+      check({ runs, ledger: capped.ledger, read: day.read + reads(run) }, due, path);
+    };
+    const step = (day: Day, path: string) => {
+      if (path.split(",").length > STARTS) return;
+      for (const want of [10, 40])
+        listing(
+          { ...day, runs: [...day.runs, { want, attempt: 0, listAttempt: 0, listed: 0 }] },
+          day.runs.length,
+          want,
+          1,
+          `${path},new ${want}`,
+        );
+      day.runs.forEach((run, at) => {
+        listing(day, at, run.want, run.attempt + 1, `${path},all of ${at + 1}`);
+        const again = { ...run, attempt: run.attempt + 1 };
+        const runs = day.runs.with(at, again);
+        const read = day.read + reads(again);
+        check({ ...day, runs, read }, day.read, `${path},failed of ${at + 1}`);
+      });
+    };
+    step({ runs: [], ledger: null, read: 0 }, "day");
+    expect(broken.slice(0, 5)).toEqual([]);
+    expect(cases).toBe(2 * 1 + 4 * 2 + 8 * 5 + 16 * 15 + 32 * 52 + 64 * 203);
   });
 });
 

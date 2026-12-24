@@ -792,6 +792,10 @@ Each agent's usage record keeps how many tool calls its settings refused and whi
 The list takes the day's count and the window from the newest artifact of each, picked by when it was made (`newest-artifact.mjs`): GitHub lists artifacts by id, and an artifact can sort below one made most of an hour earlier.
 When GitHub does not hand one over, the run stops before it starts a batch.
 
+To start a failed run again, choose Re-run all jobs: the list runs again and counts what it starts.
+Re-run failed jobs, or starting one job again, reuses the earlier list without counting, so `agent.mjs` starts an agent only in the attempt whose list counted its batch; in any other the read, draft and check jobs fail with that advice and use none of the plan.
+The gate and the cursor job run no agent, so they can still run again on their own.
+
 `node scripts/intake/shadow/compare.mjs --shadow DIR --comments FILE --permissions FILE` compares downloaded artifacts with the replies the local rounds posted: over the outside acts the local round answered, one row for each item and act however often the shadow read it, whether the shadow would have sent the same disposition; how many tokens each item read cost; and how many items ran before a plan limit stopped runs.
 
 A change to the shadow's agents, prompts or the sections they read replays the replay set's GitHub fixtures through the shadow, each agent on its own model and on the shadow's plan token: `node scripts/evals/intake-shadow-replay.ts --out DIR` runs the shadow's own scripts against a stand-in GitHub built from each case and writes each case's digest, drafts, verdicts and gate decisions beside what the case expects of the local round.
