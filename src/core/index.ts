@@ -436,6 +436,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       services.computerLoads.dispose();
       services.computerResourceFeed.dispose();
       services.computerResources.dispose();
+      services.computers.dispose();
       services.devices.dispose();
       services.nearbyMacs.dispose();
       services.homeAnnouncement.dispose();

@@ -1398,7 +1398,7 @@ export class InboxStore {
    * lane, by lane and then oldest first, read in one statement that decodes
    * no row of another kind. The statement still reads every waiting
    * payload, so its rows are kept until the next inbox write: a read
-   * repeated on every task write, such as an update's Resuming work
+   * repeated after each turn's task writes, such as an update's Resuming work
    * (`CrewUpdates.resumingByComputer`), then decodes only its few rows.
    */
   allOfKind<K extends WakeFacts["kind"]>(

@@ -11,6 +11,7 @@ import {
   model,
   PROVIDER,
   placedWorldHooks,
+  stops,
   world,
 } from "../../../tests/helpers/placedWorld";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -267,6 +268,7 @@ describe("removing a computer that runs work", () => {
       now,
       bootedAt: () => 0,
     });
+    stops.push(() => computers.dispose());
     return { computers, pushed, problems };
   }
 

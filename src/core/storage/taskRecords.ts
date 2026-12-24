@@ -1301,7 +1301,7 @@ export class TaskStore {
   /**
    * How many active rows each computer that runs work holds, by its device
    * id, read from `task_execution` without composing a record: Settings ->
-   * Devices counts them again after every task write (`Computers.list`).
+   * Devices counts them again after each turn that wrote a task (`Computers`).
    * CROSS JOIN keeps the status index first, never a walk of execution rows.
    */
   countActiveByDevice(): Map<string, number> {

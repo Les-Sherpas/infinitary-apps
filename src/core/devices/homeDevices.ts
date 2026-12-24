@@ -949,6 +949,7 @@ export async function startHomeDevices(options: {
         stopTasks: (deviceId) => supervisor.sessions.stopTasksOn(deviceId),
         ...(awake ? { awake: (deviceId: string) => awake.line(deviceId) } : {}),
         scheduler: (deviceId: string) => switches.isOn(deviceId),
+        ...(options.step ? { step: options.step } : {}),
         runsOnMoved: (taskId) => supervisor.placement.runsOnChanged(taskId),
         bringHome: (deviceId) => placed.bringHome(deviceId),
         // Carry its tasks on (docs/devices.md, "Joined again"): the captain's
