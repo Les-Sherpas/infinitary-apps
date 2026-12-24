@@ -4,7 +4,7 @@ import type { ModelSlotsView } from "@shared/modelSlots";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
-import { freshHome } from "./freshHome";
+import { freshHome, subscribed } from "./freshHome";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -51,7 +51,7 @@ const SLOTS: ModelSlotsView = {
 };
 
 test("Call with no voice picked keeps focus on the first voice to pick once the Models board draws", async () => {
-  const bridge = fakeBridge(freshHome());
+  const bridge = fakeBridge(subscribed(freshHome()));
   bridge.answer("inf:call:shown", { shown: true });
   bridge.answer("inf:call:start", { started: false, reason: "no-model" });
   bridge.answer("inf:settings:live-voice", NO_PICK);
