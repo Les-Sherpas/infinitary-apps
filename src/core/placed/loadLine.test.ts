@@ -303,7 +303,7 @@ describe("accepted counted-once admission", () => {
     // The next start still costs four processors. A new request cannot spend
     // that same 7.6-processor budget again via claim, timer or reconsideration.
     const third = rowAt(rows, 2);
-    rows[2] = { ...third, group: third.pid }; // the same recorded identity is now an independent group
+    third.group = third.pid; // the same recorded identity is now an independent group
     const input = { pid: third.pid, demand: { cpu: 4, memoryBytes: 1024 ** 3 } };
     const queued = line.forTask("third");
     expect((await queued.claim(input)).state).toBe("waiting");

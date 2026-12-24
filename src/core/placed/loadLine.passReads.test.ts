@@ -14,6 +14,8 @@ import { type ProcessReading, processesFromPs } from "./processResources";
 // INF-17248: the list of tasks moving off the computer is read once a pass, not
 // once per waiting task, which held the thread for up to 618 ms on alpha.255
 // when every held claim asked again together.
+// INF-17257: held claims asking again in one turn share one pass and one reading of
+// the line, where a pass each held the thread for 111 ms with 153 claims held.
 
 /** The Mac mini's line on 2026-12-22: 139 waiting runs of 85 tasks, by how many runs each task had waiting. */
 const TASKS_BY_RUNS = [
@@ -144,6 +146,7 @@ async function blockedLine() {
   lines.push({ line, wrappers });
   line.observe(reading, rows);
   const answered = new Set<string>();
+  const claims = { answered: 0, refused: [] as string[] };
   const waiting = holds.filter((hold) => (hold as { state: string }).state === "waiting") as {
     taskId: string;
     pid: number;
@@ -153,13 +156,19 @@ async function blockedLine() {
     void line
       .forTask(run.taskId)
       .claim({ pid: run.pid, demand: run.demand }, { signal: wrappers.signal })
-      .then(() => answered.add(run.taskId));
+      .then(
+        () => {
+          claims.answered++;
+          answered.add(run.taskId);
+        },
+        (error: Error) => claims.refused.push(error.message),
+      );
   for (let turn = 0; turn < 10; turn++) await new Promise((resolve) => setImmediate(resolve));
   const clear = () => {
     for (const each of Object.values(reads)) each.clear();
     moving.lists = 0;
   };
-  return { line, rows, reads, moving, answered, clear, nextPid: pid };
+  return { line, rows, reads, moving, answered, claims, clear, nextPid: pid };
 }
 
 it("reads each task's facts at most twice in a sampler reading, with 139 claims held", async () => {
@@ -178,6 +187,28 @@ it("reads each task's facts at most twice in a sampler reading, with 139 claims 
   // The override: once for the admission, as the whole list of moving tasks is.
   expect(most(f.reads)).toEqual({ priority: 2, overridden: 1 });
   expect(f.moving.lists).toBe(1);
+});
+
+it("reads each task's facts at most three times when the first run leaves and 138 held claims ask again in one turn", async () => {
+  const f = await blockedLine();
+  const front = f.line.snapshot().runs.find((run) => run.state === "waiting" && run.ahead === 0);
+  const group = 30_002 + 2 * f.line.snapshot().runs.findIndex((run) => run.id === front?.id);
+  f.clear();
+  // Its group ended, so no later table lists it.
+  f.rows.splice(
+    f.rows.findIndex((row) => row.pid === group - 1),
+    2,
+  );
+  f.line.observe({ ...reading, sequence: 2 }, f.rows);
+  await new Promise((resolve) => setImmediate(resolve));
+  // Every other run's place moved, so each of their claims was answered.
+  expect(f.claims).toEqual({
+    answered: 138,
+    refused: ["The run's process is not running; nothing started."],
+  });
+  // The priority: the snapshot the held claims read as the run left, the admission's order, and
+  // the reading every claim's answer comes from. The override: once for the admission.
+  expect(most(f.reads)).toEqual({ priority: 3, overridden: 1 });
 });
 
 it("reads each task's facts at most four times when a new run joins a line of 142 runs", async () => {

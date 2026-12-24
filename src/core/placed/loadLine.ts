@@ -59,7 +59,12 @@ import {
   PEAK_WAIT_MS,
 } from "./loadRunCalls";
 import { awaitsLinux, memoryUsedBytes } from "./memoryUsed";
-import { type ProcessReading, readProcesses } from "./processResources";
+import {
+  type ProcessesByPid,
+  type ProcessReading,
+  processesByPid,
+  readProcesses,
+} from "./processResources";
 import { processRoots } from "./processRoots";
 import { nextQuietStretch, type QuietStretch } from "./quietStretch";
 import { emptyCapacity, pressureBlocksAdmission, resourceCapacity } from "./resourceCapacity";
@@ -376,7 +381,16 @@ export class LoadLine {
    * The sampler's newest process table and when its reading began, so a
    * claim verifies a caller it already lists without another listing.
    */
-  private table: { rows: ProcessReading[]; at: number } | undefined;
+  private table: { rows: ProcessReading[]; byPid: ProcessesByPid; at: number } | undefined;
+  /**
+   * The newest admission pass of this event-loop turn, kept only when it changed
+   * nothing: until the turn ends or something it read changes, another pass finds
+   * the same, so every claim asking in the turn shares it and one reading of the
+   * line. When the line's places move, every held claim asks again in one turn,
+   * and a pass for each held the main thread for 111 ms with 153 claims (INF-17257).
+   */
+  private settled: { held: readonly Held[]; runs?: ReadonlyMap<string, LoadRun> } | undefined;
+  private turnEnds = false;
   /** Held claims, each told when the line changes so it can see whether its run did. */
   private readonly listeners = new Set<LoadListener>();
   /** Runs that left the line, oldest first, until the home keeps them (`loadEnded.ts`). */
@@ -481,11 +495,12 @@ export class LoadLine {
       held: () => this.held,
       commit: (next, why) => this.commit(next, why),
       journal: (entry) => this.journal(entry),
-      admit: () => this.admit(),
+      admit: () => this.admitForClaim(),
+      rejoins: (id) => this.rejoins(id),
       watch: () => this.watch(),
       snapshot: () => this.snapshot(),
       runOf: (id) => this.runOf(id),
-      rowsFor: (pid) => this.rowsFor(pid),
+      processesFor: (pid) => this.processesFor(pid),
       most: () => this.most(),
       empty: () => this.empty(),
       scheduled: () => this.scheduled(),
@@ -501,7 +516,6 @@ export class LoadLine {
       startTold: this.startTold,
       admittedAt: this.admittedAt,
       unclaimed: this.unclaimed,
-      uncollected: this.uncollected,
       asked: this.asked,
     });
     for (const held of this.held) {
@@ -636,11 +650,11 @@ export class LoadLine {
       this.cpuSequence = observation.sequence;
     }
     this.latest = { observation, at: cpuWindow ? Math.min(started, cpuWindow.end) : started };
+    const byPid = processesByPid(processes ?? []);
     // An unreadable table leaves no older one to verify callers by.
-    this.table = processes ? { rows: processes, at: this.latest.at } : undefined;
+    this.table = processes ? { rows: processes, byPid, at: this.latest.at } : undefined;
     try {
       if (processes) {
-        const byPid = new Map(processes.map((row) => [row.pid, row]));
         // A group whose every process has exited holds only zombies a parent outside it has
         // not reaped: nothing in it runs, so it has ended, however long that parent lives (#1139).
         const living = new Map<number, number>();
@@ -910,16 +924,22 @@ export class LoadLine {
    * new listing, as for a wrapper born after the sampler's last reading.
    */
   private async rowsFor(pid: number): Promise<ProcessReading[] | null> {
+    return this.freshTable(pid)?.rows ?? (this.options.processes ?? readProcesses)();
+  }
+
+  /** `rowsFor` by process number: the sampler's table is indexed once, not once per claim. */
+  private async processesFor(pid: number): Promise<ProcessesByPid | null> {
+    const table = this.freshTable(pid);
+    if (table) return table.byPid;
+    const rows = await (this.options.processes ?? readProcesses)();
+    return rows && processesByPid(rows);
+  }
+
+  private freshTable(pid: number): LoadLine["table"] {
     const table = this.table;
-    const age = table ? this.now() - table.at : Number.NaN;
-    if (
-      table &&
-      age >= 0 &&
-      age <= RESOURCE_MAX_AGE_MS &&
-      table.rows.some((row) => row.pid === pid)
-    )
-      return table.rows;
-    return (this.options.processes ?? readProcesses)();
+    if (!table?.byPid.has(pid)) return undefined;
+    const age = this.now() - table.at;
+    return age >= 0 && age <= RESOURCE_MAX_AGE_MS ? table : undefined;
   }
 
   /** Takes every moving task's runs that no wrapper was told to start out of the line. */
@@ -1068,11 +1088,20 @@ export class LoadLine {
   }
 
   private runOf(id: string): LoadRun {
-    const run = this.snapshot().runs.find((run) => run.id === id);
+    this.check();
+    const run = this.runsById().get(id);
     if (!run) throw new Error("The requesting process group has ended.");
     // Admission age belongs to observation; a claim can withhold admission from a hold the line already runs.
     const { runningMs: _runningMs, quietMs: _quietMs, ...claim } = run;
     return claim;
+  }
+
+  private runsById(): ReadonlyMap<string, LoadRun> {
+    const settled = this.settledPass();
+    if (settled?.runs) return settled.runs;
+    const runs = new Map(this.lineRuns().runs.map((run) => [run.id, run]));
+    if (settled) settled.runs = runs;
+    return runs;
   }
 
   private observation():
@@ -1140,8 +1169,43 @@ export class LoadLine {
     return this.options.scheduler?.() !== false;
   }
 
+  /** A claim's admission: a pass, unless this turn's last one still stands (`settled`). */
+  private admitForClaim(): void {
+    this.check();
+    // Asking a task to move asks for no pass, so a claim that shares one looks for moves itself.
+    if (this.settledPass()) this.leaveForMoves();
+    if (!this.settledPass()) this.admit();
+  }
+
+  private settledPass(): LoadLine["settled"] {
+    return this.settled?.held === this.held ? this.settled : undefined;
+  }
+
+  /**
+   * Keeps the pass that just ended for the rest of this turn. The line's own
+   * changes drop it as they happen. A priority or override written in the
+   * same turn is read by the next pass: at once for a priority (`ComputerLoads.follow`),
+   * at the watch's next one for an override.
+   */
+  private settle(): void {
+    this.settled = { held: this.held };
+    if (this.turnEnds) return;
+    this.turnEnds = true;
+    setImmediate(() => {
+      this.turnEnds = false;
+      this.settled = undefined;
+    });
+  }
+
+  /** The hold's own wrapper asked, verified: an admission that lapsed uncollected is in line again. */
+  private rejoins(id: string): void {
+    if (this.uncollected.delete(id)) this.settled = undefined;
+  }
+
   private admit(): void {
     this.check();
+    this.settled = undefined;
+    const before = this.held;
     this.lapseUncollected();
     const overridden = oncePerTask((taskId) => this.options.overridden?.(taskId) === true);
     // Off, the line compares nothing: no capacity, pressure, disk or too-big check.
@@ -1355,6 +1419,8 @@ export class LoadLine {
     this.diskHeld = diskHeld;
     this.room = room;
     for (const entry of entries) this.journal(entry);
+    // A pass that started or took out a run may leave room the next one gives.
+    if (this.held === before) this.settle();
   }
 
   /**

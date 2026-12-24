@@ -37,6 +37,10 @@ export type ProcessReading = {
   exited?: boolean;
   stopped?: boolean;
 };
+/** One process table, by process number. */
+export type ProcessesByPid = Map<number, ProcessReading>;
+export const processesByPid = (rows: readonly ProcessReading[]): ProcessesByPid =>
+  new Map(rows.map((row) => [row.pid, row]));
 
 /**
  * Whether `ancestor` is above `pid` in the table: it started the program,

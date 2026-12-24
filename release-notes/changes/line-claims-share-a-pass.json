@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "line-claims-share-a-pass",
+      "kind": "improvement",
+      "area": "crewmates",
+      "title": "A long line of heavy runs moves with a much shorter pause",
+      "body": "When a hundred or more of your crew's heavy runs, such as installs, builds and checks, wait in a computer's line, each move of the line had every waiting run work out the whole line again for itself. Runs that ask together now share one answer. Your window and phone pause less while the line is long. Which run starts next, and when, is the same as before.",
+      "noPicture": "Nothing on screen changes; the line works out its order less often behind the same views.",
+      "noDocsSite": "No docs site page describes how often the heavy-run line works out its order, and every view shows the same as before.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ]
+}

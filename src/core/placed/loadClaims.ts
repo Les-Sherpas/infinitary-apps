@@ -10,7 +10,7 @@ import { callerGone, type LoadJobs } from "./loadGroup";
 import type { LoadJournalEntry, LoadLine } from "./loadLine";
 import { round, shown } from "./loadOrder";
 import type { Held } from "./loadRunCalls";
-import type { ProcessReading } from "./processResources";
+import type { ProcessesByPid } from "./processResources";
 
 /** The operating system's first process adopts a wrapper whose caller ended. */
 const ADOPTER_PID = 1;
@@ -78,11 +78,14 @@ export type LoadClaimHost = {
   held: () => Held[];
   commit: (next: Held[], why?: string) => void;
   journal: (entry: Omit<LoadJournalEntry, "at">) => void;
+  /** Admits what fits now; claims asking in one turn share a pass that changed nothing. */
   admit: () => void;
+  /** Puts a hold whose admission lapsed uncollected back in line. */
+  rejoins: (id: string) => void;
   watch: () => void;
   snapshot: () => LoadSnapshot;
   runOf: (id: string) => LoadRun;
-  rowsFor: (pid: number) => Promise<ProcessReading[] | null>;
+  processesFor: (pid: number) => Promise<ProcessesByPid | null>;
   most: () => number | undefined;
   empty: () => LoadDemand | undefined;
   /** Whether this computer's System resource scheduler is on (`LoadLine` option `scheduler`). */
@@ -103,7 +106,6 @@ export type LoadClaimHost = {
   startTold: Map<string, number>;
   admittedAt: Map<string, number>;
   unclaimed: Set<string>;
-  uncollected: Set<string>;
   asked: Map<string, number>;
 };
 
@@ -191,20 +193,20 @@ export class LoadClaims {
       throw new Error("The run has no process identity.");
     // Before the table read, so an unreadable table cannot keep the wrapper waiting.
     if (!input.parent && this.leavesForMove(taskId, input.pid)) throw this.moveRefusal();
-    const rows = await this.host.rowsFor(input.pid);
+    const byPid = await this.host.processesFor(input.pid);
     this.host.check();
     // A Windows leader's group is set below in the sampler's shared table too,
     // which is what the job it now leads makes true for later readings.
-    const row = rows?.find((row) => row.pid === input.pid);
-    if (!row) {
+    const row = byPid?.get(input.pid);
+    if (!byPid || !row) {
       // The move may have been asked during the read; a claim not yet told to start leaves.
-      if (rows === null && !input.parent && this.leavesForMove(taskId, input.pid))
+      if (byPid === null && !input.parent && this.leavesForMove(taskId, input.pid))
         throw this.moveRefusal();
       // An unavailable table does not prove that a previously verified caller
       // ended. Keep its place, but never hand out a saved admission without a
       // fresh identity check, even if observe() admitted it during this read.
       const held =
-        rows === null && !input.parent
+        byPid === null && !input.parent
           ? this.host
               .held()
               .find(
@@ -223,7 +225,7 @@ export class LoadClaims {
       // An unreadable table proves nothing about a new caller either: it asks
       // again on the next reading, and nothing is held or started until a
       // readable table checks its identity (INF-3192).
-      if (rows === null) {
+      if (byPid === null) {
         this.host.journal({ event: "unread", taskId, demand });
         return { answer: { state: "waiting", ahead: 0, reason: "unavailable" }, verified: false };
       }
@@ -261,7 +263,6 @@ export class LoadClaims {
       );
     const gone = this.host.left.get(`${row.pid}:${row.started}`);
     if (gone) throw new Error(gone);
-    const byPid = new Map(rows?.map((row) => [row.pid, row]));
     // Only a leader with no parent the system can name takes the caller the wrapper names.
     const named =
       row.parent === 0 && Number.isSafeInteger(input.caller) && (input.caller ?? 0) > 0
@@ -298,7 +299,7 @@ export class LoadClaims {
       // Its own wrapper, verified: this answer collects a running hold, and a lapsed one rejoins.
       this.host.admittedAt.delete(existing.id);
       this.host.unclaimed.delete(existing.id);
-      this.host.uncollected.delete(existing.id);
+      this.host.rejoins(existing.id);
     } else {
       const place = this.host.keptPlace(taskId, demand);
       const held: Held = {
