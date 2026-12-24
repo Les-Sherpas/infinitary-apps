@@ -70,6 +70,7 @@ type SuiteRunJson = {
   status: string;
   created_at?: string | null;
   run_started_at?: string | null;
+  updated_at?: string | null;
   head_branch?: string | null;
   head_repository?: RunRepository | null;
   pull_requests?: (Pick<BranchRequest, "number"> & Partial<Pick<BranchRequest, "head">>)[];
@@ -85,6 +86,18 @@ const ALLOCATION_RECOVERY_NOTICE =
   /^infinitary-recovered:\s*([0-9]+->[0-9]+(?:\s*,\s*[0-9]+->[0-9]+)*)$/;
 // i18n-exempt: matches GitHub's own annotation for an unplaced hosted runner, never drawn
 const HOSTED_RUNNER_NOT_ACQUIRED = "The job was not acquired by Runner of type hosted";
+
+// i18n-exempt: matches GitHub's own annotation for a check its concurrency group cancelled, never drawn
+const REPLACED_BY_NEWER_RUN = "Canceling since a higher priority waiting request for ";
+
+/**
+ * How long after a cancel GitHub's own word that a newer run replaced the check
+ * keeps it pending while no newer run is listed. A held batch
+ * read a replaced check as cancelled for about two and a half minutes (INF-17475).
+ * The bound is needed because the newer run can belong to another version or event, which never
+ * decides this check: past it the check counts as cancelled.
+ */
+export const REPLACED_RUN_WAIT_MS = 10 * 60_000;
 
 type RunRepository = { id?: number; full_name?: string };
 
@@ -573,8 +586,10 @@ export class GitHubChecks {
    * started once a later run passed: GitHub names a matrix job it cancelled
    * before expanding by its unexpanded template, which no later run makes
    * (INF-12323). A job cancelled after it started, such as one past its
-   * timeout-minutes, which GitHub reads cancelled, still holds. A check the
-   * app cannot place in a workflow run counts as it reads, facts preserved.
+   * timeout-minutes, which GitHub reads cancelled, still holds. One GitHub
+   * says a newer run replaced reads pending while that run is not listed
+   * yet (`awaitsNewerRun`). A check the app cannot place in a workflow run
+   * counts as it reads, facts preserved.
    */
   private async withoutSupersededRuns(
     runs: CheckRunJson[],
@@ -610,12 +625,27 @@ export class GitHubChecks {
     const origin = (run: CheckRunJson) =>
       run.check_suite ? bySuite.get(run.check_suite.id) : undefined;
     const unstarted = new Map<number, Promise<Set<number>>>();
+    const annotations = new Map<number, Promise<string[]>>();
+    const messagesOf = (id: number) => {
+      const known = annotations.get(id) ?? this.annotationsOf(id);
+      annotations.set(id, known);
+      return known;
+    };
+    const asRead = async (
+      run: CheckRunJson,
+      check: ForgeCheck,
+      from: SuiteRunJson,
+      later: SuiteRunJson[],
+    ): Promise<ForgeCheck[]> =>
+      check.state === "cancelled" && (await this.awaitsNewerRun(run, from, later, runs, messagesOf))
+        ? [{ name: check.name, state: "pending" }]
+        : [check];
     const kept = await Promise.all(
       read.map(async ({ run, check }): Promise<ForgeCheck[]> => {
         const from = origin(run);
         if (!from) return [check];
         const later = laterRuns(from, workflowRuns);
-        if (later.length === 0) return [check];
+        if (later.length === 0) return asRead(run, check, from, later);
         const decided = runs.some((other) => {
           const next = origin(other);
           return other.name === run.name && next !== undefined && later.includes(next);
@@ -652,10 +682,78 @@ export class GitHubChecks {
           }
           if ((await jobs).has(run.id)) return [];
         }
-        return [check];
+        return asRead(run, check, from, later);
       }),
     );
     return kept.flat();
+  }
+
+  /**
+   * Whether a cancelled check still waits for a newer run GitHub has not
+   * listed: GitHub annotates each check its concurrency group cancelled for a
+   * newer request, even before a reading lists that run (INF-17475). A person's
+   * cancel and a time limit carry other words. GitHub annotates no job still
+   * waiting for the jobs it needs, such as an unexpanded matrix, so that one
+   * takes the word of the run's other cancelled checks. A run that did not end
+   * cancelled was not replaced: a group of its own jobs cancelled one of them.
+   */
+  private async awaitsNewerRun(
+    run: CheckRunJson,
+    from: SuiteRunJson,
+    later: SuiteRunJson[],
+    runs: CheckRunJson[],
+    messagesOf: (id: number) => Promise<string[]>,
+  ): Promise<boolean> {
+    if (run.id === undefined) return false;
+    if (from.status === "completed" && from.conclusion !== "cancelled") return false;
+    // The newest listed run may itself be replaced, before it made any job to annotate.
+    const newest = later.reduce<SuiteRunJson | undefined>(
+      (last, next) => (last && last.run_number > next.run_number ? last : next),
+      undefined,
+    );
+    if (newest && newest.conclusion !== "cancelled") return false;
+    const ended = Math.max(
+      Date.parse(run.completed_at ?? "") || 0,
+      Date.parse(newest?.updated_at ?? "") || 0,
+    );
+    if (Date.now() - ended >= REPLACED_RUN_WAIT_MS) return false;
+    const replaced = (messages: string[]) =>
+      messages.some((message) => message.startsWith(REPLACED_BY_NEWER_RUN));
+    const own = await messagesOf(run.id);
+    if (own.length > 0) return replaced(own);
+    for (const other of runs)
+      if (
+        other.id !== undefined &&
+        other.id !== run.id &&
+        other.conclusion === "cancelled" &&
+        other.check_suite?.id === from.check_suite_id &&
+        replaced(await messagesOf(other.id))
+      )
+        return true;
+    return false;
+  }
+
+  /**
+   * GitHub's annotations on a check. A list GitHub refuses says nothing, so
+   * the check counts as it reads; a passing hiccup or a refused sign-in
+   * fails the reading instead.
+   */
+  private async annotationsOf(check: number): Promise<string[]> {
+    try {
+      const listed = await this.options.pages<{ message?: string }>(
+        `${this.options.repoPath}/check-runs/${check}/annotations`,
+        (page) => (Array.isArray(page) ? page : []),
+      );
+      return listed.items.map(({ message }) => message?.trim() ?? "");
+    } catch (caught) {
+      if (
+        isSignInForgeFailure(caught) ||
+        isTransientForgeFailure(caught) ||
+        allowanceResetOf(caught) !== undefined
+      )
+        throw caught;
+      return [];
+    }
   }
 
   /**
