@@ -798,7 +798,7 @@ When GitHub does not hand one over, the run stops before it starts a batch.
 
 To read a failed run's items again, start a new run with Run workflow, choose Re-run all jobs, or wait for the next timer: each lists and counts afresh, and the failed run left the window where it was.
 Re-run all jobs makes GitHub first delete the run's artifacts, its count of the day among them, but not its record of each attempt's jobs.
-So every list also reads those jobs for the runs since yesterday that were started again, and adds the batches the count it found leaves out, even after a rerun whose list never finished (`rerunBatches` and `recount` in `list.mjs`).
+So every list also reads those jobs for the workflow's own runs on `main` since yesterday that were started again, and adds the batches the count it found leaves out, even after a rerun whose list never finished (`rerunBatches` and `recount` in `list.mjs`).
 A run made before yesterday starts nothing when started again, since a later list would not look back that far; it says to start a new run.
 Re-run failed jobs, or starting one job again, reuses the run's earlier list without counting, so `agent.mjs` starts an agent only in the attempt whose list counted its batch; in any other, a job that would start one fails with that advice and uses none of the plan.
 The gate and the cursor job run no agent, so they can still run again on their own.

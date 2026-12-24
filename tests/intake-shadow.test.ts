@@ -298,7 +298,7 @@ describe("Rule: however a day's runs are started again, every batch an agent rea
   const github = (runs: Run[]) => ({
     readAll: async (path: string) => {
       if (path.includes("/workflows/intake-shadow.yml/runs?"))
-        return runs.map((run) => ({ id: run.id, run_attempt: run.attempt }));
+        return runs.map((run) => ({ ...OWN_RUN, id: run.id, run_attempt: run.attempt }));
       const id = Number(/\/actions\/runs\/(\d+)\/jobs\?filter=all&/.exec(path)?.[1]);
       return runs.find((run) => run.id === id)!.jobs;
     },
@@ -404,8 +404,9 @@ describe("Rule: however a day's runs are started again, every batch an agent rea
     });
     // Midnight in Los Angeles is 08:00 UTC. Yesterday's run was made half an hour after it, and
     // started again half an hour after today's.
-    const yesterday = { id: 51526388359, run_attempt: 2, created_at: "2026-12-23T08:30:00Z" };
-    const older = { id: 51522606652, run_attempt: 2, created_at: "2026-12-22T23:30:00Z" };
+    const again = { ...OWN_RUN, run_attempt: 2 };
+    const yesterday = { ...again, id: 51526388359, created_at: "2026-12-23T08:30:00Z" };
+    const older = { ...again, id: 51522606652, created_at: "2026-12-22T23:30:00Z" };
     const jobs = [
       job("List owed items", 1, "2026-12-23T08:31:00Z"),
       job("Read batch 1", 1, "2026-12-23T08:32:00Z"),
@@ -430,6 +431,32 @@ describe("Rule: however a day's runs are started again, every batch an agent rea
         /^Not started: .*Start a new run instead/,
       );
     }
+  });
+
+  it("counts none for an outside pull request's run started again, which can name its jobs as it likes", async () => {
+    const now = Date.parse("2026-12-24T20:00:00Z");
+    // INF-17319, for the jobs GitHub lists. At its most alike: from its fork's main, with its own copy
+    // of this workflow.
+    const outside = { ...OUTSIDE_RUN, path: OWN_RUN.path, head_branch: "main" };
+    const at = iso(now - 60_000);
+    const names = ["List owed items", ...batches.map((_, i) => `Read batch ${i + 1}`)];
+    const jobs = names.map((name) => ({
+      name: `New issue · ${name}`,
+      run_attempt: 2,
+      created_at: at,
+      started_at: at,
+    }));
+    const startedBy = (made: ListedRun) =>
+      rerunBatches(
+        {
+          readAll: async (path: string) =>
+            path.includes("/jobs?") ? jobs : [{ ...made, id: 51492174363, run_attempt: 2 }],
+        },
+        { now, run: 51594804421, attempt: 1 },
+      );
+    expect(await startedBy(outside)).toEqual({});
+    // The same jobs from this workflow's own run on main do count.
+    expect(await startedBy(OWN_RUN)).toEqual({ "51492174363/2": 40 });
   });
 });
 

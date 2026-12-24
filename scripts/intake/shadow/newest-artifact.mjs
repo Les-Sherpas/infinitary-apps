@@ -18,7 +18,7 @@ const WORKFLOW = ".github/workflows/intake-shadow.yml";
  * saves a cursor only when no job failed. GitHub documents a run's path as one that may end in "@"
  * and a ref.
  */
-const isOwnRun = (run) =>
+export const isOwnRun = (run) =>
   run.path.split("@")[0] === WORKFLOW && run.head_branch === "main" && run.head_repository?.id === run.repository.id;
 
 /**

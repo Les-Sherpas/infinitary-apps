@@ -12,6 +12,7 @@ import { tmpdir } from "node:os";
 import { delimiter, dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
+import { OWN_RUN } from "./helpers/intakeArtifacts";
 import { loadYamlFile, workflowString } from "./helpers/releaseWorkflows";
 
 type Job = {
@@ -127,7 +128,7 @@ describe("an intake shadow run started again", { timeout: 20_000 }, () => {
       github,
       `const answers = {
   "/actions/artifacts": { artifacts: [] },
-  "/actions/workflows/intake-shadow.yml/runs": { workflow_runs: [{ id: ${RUN}, run_attempt: 3 }] },
+  "/actions/workflows/intake-shadow.yml/runs": { workflow_runs: [${JSON.stringify({ ...OWN_RUN, id: RUN, run_attempt: 3 })}] },
   "/actions/runs/${RUN}/jobs": { jobs: ${JSON.stringify(recorded)} },
 };
 globalThis.fetch = async (url) =>

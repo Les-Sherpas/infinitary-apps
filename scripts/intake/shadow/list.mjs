@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { loginsToRead, owedItems } from "../owed-items.mjs";
 import { gitHubReader } from "./github.mjs";
+import { isOwnRun } from "./newest-artifact.mjs";
 
 /** At most 25 batches read at once, the plan's bound; one run starts no more than it can run at once. */
 export const BATCHES_PER_RUN = 25;
@@ -42,6 +43,8 @@ export function capBatches(batches, { ledger, now }) {
 /**
  * The batches started today by each attempt of the runs started again, by `<run>/<attempt>`. Re-run
  * all jobs deletes a run's artifacts, its ledger among them, but GitHub keeps every attempt's jobs.
+ * An outside pull request's run of an edited copy of this workflow is listed too, with any job names
+ * it likes, so only this workflow's own runs on main count.
  * Throws when GitHub does not show attempt `attempt` of run `run` among the runs read, as for one
  * made before yesterday: no later list could find what it starts.
  */
@@ -58,7 +61,7 @@ export async function rerunBatches(gh, { now, run, attempt }) {
       `Not started: GitHub's runs since ${since} do not show attempt ${attempt} of this one, so its batches could go uncounted. Start a new run instead, with Run workflow on this workflow's page: it lists and counts again.`,
     );
   const started = {};
-  for (const { id } of runs.filter((r) => r.run_attempt > 1)) {
+  for (const { id } of runs.filter((r) => r.run_attempt > 1 && isOwnRun(r))) {
     const jobs = await gh.readAll(`/{repo}/actions/runs/${id}/jobs?filter=all&per_page=100`, { key: "jobs" });
     const lists = jobs.filter((job) => job.name.endsWith("List owed items"));
     for (const list of lists) {
