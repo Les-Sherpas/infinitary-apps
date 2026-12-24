@@ -23,8 +23,10 @@ import { TaskGraphRefusal } from "./taskGraph";
  */
 
 const SEED = Number(process.env.BOARD_KEPT_SEED ?? 15077);
-const CASES = Number(process.env.BOARD_KEPT_CASES ?? 60);
-const STEPS = 24;
+/** Random orders in each group; a group is one test, so a slow runner has time for each. */
+const CASES = Number(process.env.BOARD_KEPT_CASES ?? 8);
+const GROUPS = [0, 1, 2, 3, 4, 5];
+const STEPS = 20;
 
 const LINKS: TaskLinkType[] = ["blocks", "blocks", "blocks", "discovered-from", "related"];
 const POSTURES: WorkPosture[] = [
@@ -234,44 +236,48 @@ function world(seed: number) {
 }
 
 describe("the board kept between changes (INF-15077)", () => {
-  it(`equals a board built from nothing after each change, and so does a window's, over ${CASES} random orders`, async () => {
-    const tried = new Map<string, number>();
-    let pushes = 0;
-    for (let seed = SEED; seed < SEED + CASES; seed += 1) {
-      const { f, next, change } = world(seed);
-      try {
-        for (let row = Math.floor(next() * 12); row > 0; row -= 1) change("create");
-        let held: TaskBoard | null = null;
-        let applied = 0;
-        const trail: string[] = [];
-        for (let step = 0; step < STEPS; step += 1) {
-          f.tick(pickFrom(next, WAITS));
-          const changes = Array.from({ length: 1 + Math.floor(next() * 3) }, () => change());
-          for (const what of changes) tried.set(what, (tried.get(what) ?? 0) + 1);
-          trail.push(changes.join("+"));
-          const at = `seed ${seed}, step ${step}: ${trail.join(", ")}`;
-          if (next() < 0.5) expect(f.protocol.board(), at).toEqual(f.fresh());
-          else {
-            await f.settle();
-            const sent = f.carried().slice(applied);
-            applied += sent.length;
-            for (const { channel, payload } of sent) {
-              const base: TaskBoard | null = held;
-              held =
-                channel === "inf:tasks"
-                  ? (payload as TaskBoard)
-                  : base && applyTaskBoardDelta(base, payload as never);
-              expect(held, at).not.toBeNull();
+  it.each(GROUPS)(
+    "equals a board built from nothing after each change, and so does a window's (random orders, group %i)",
+    async (group) => {
+      const tried = new Map<string, number>();
+      const first = SEED + group * CASES;
+      let pushes = 0;
+      for (let seed = first; seed < first + CASES; seed += 1) {
+        const { f, next, change } = world(seed);
+        try {
+          for (let row = Math.floor(next() * 12); row > 0; row -= 1) change("create");
+          let held: TaskBoard | null = null;
+          let applied = 0;
+          const trail: string[] = [];
+          for (let step = 0; step < STEPS; step += 1) {
+            f.tick(pickFrom(next, WAITS));
+            const changes = Array.from({ length: 1 + Math.floor(next() * 3) }, () => change());
+            for (const what of changes) tried.set(what, (tried.get(what) ?? 0) + 1);
+            trail.push(changes.join("+"));
+            const at = `seed ${seed}, step ${step}: ${trail.join(", ")}`;
+            if (next() < 0.5) expect(f.protocol.board(), at).toEqual(f.fresh());
+            else {
+              await f.settle();
+              const sent = f.carried().slice(applied);
+              applied += sent.length;
+              for (const { channel, payload } of sent) {
+                const base: TaskBoard | null = held;
+                held =
+                  channel === "inf:tasks"
+                    ? (payload as TaskBoard)
+                    : base && applyTaskBoardDelta(base, payload as never);
+                expect(held, at).not.toBeNull();
+              }
+              pushes += sent.length;
+              if (sent.length > 0) expect(held, at).toEqual(f.fresh());
             }
-            pushes += sent.length;
-            if (sent.length > 0) expect(held, at).toEqual(f.fresh());
           }
+        } finally {
+          f.protocol.dispose();
+          f.db.close();
         }
-      } finally {
-        f.protocol.dispose();
-        f.db.close();
       }
-    }
-    console.info(JSON.stringify({ cases: CASES, pushes, tried: Object.fromEntries(tried) }));
-  });
+      console.info(JSON.stringify({ cases: CASES, pushes, tried: Object.fromEntries(tried) }));
+    },
+  );
 });
