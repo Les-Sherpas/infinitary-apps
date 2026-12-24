@@ -1529,7 +1529,10 @@ export function rebuildVersions(record: BatchRecord, taskId: string): string[] {
  * a fix was built on. Only versions that carry other changes and none of
  * its own, whichever of these names one: a version carrying an earlier
  * version of the change would hide that change's own files when its
- * difference is read from it.
+ * difference is read from it. What a marked version carried is known only
+ * from a tell or while its batch is open: a batch that closes unmerged
+ * takes its versions with it (`reopened`), so a mark on one that carried
+ * the change then names it.
  */
 export function builtOnVersions(record: BatchRecord, taskId: string): string[] {
   const told = record.rebuilds?.find((entry) => entry.taskId === taskId);
