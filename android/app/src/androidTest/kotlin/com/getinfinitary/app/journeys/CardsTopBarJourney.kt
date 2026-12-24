@@ -1,6 +1,7 @@
 package com.getinfinitary.app.journeys
 
 import android.graphics.Point
+import android.graphics.Rect
 import android.view.KeyEvent
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
@@ -127,7 +128,7 @@ class CardsTopBarJourney : CardLayoutJourney() {
 
         val area = scroller(frame(card) ?: return problems + "full screen: no frame for ${card.title}\n${dump()}").visibleBounds
         device.swipe(area.centerX(), area.top + area.height() * 2 / 3, area.centerX(), area.top + area.height() / 3, SLOW_STEPS)
-        steady(area)
+        CardNodes.awaitSettled()
         if (!device.wait(Until.gone(By.res("settings-button")), 5_000)) say("the top bar stayed while the words were read")
         val left = device.findObject(By.res("message-box"))?.visibleBounds
         if (left != null && left.top < device.displayHeight && left.height() > 0) say("the message box stayed while the words were read")
@@ -137,17 +138,17 @@ class CardsTopBarJourney : CardLayoutJourney() {
         device.pressKeyCode(KeyEvent.KEYCODE_TAB)
         if (!device.wait(Until.hasObject(By.res("settings-button")), 5_000)) say("a Tab press while the chrome was aside did not bring it back")
         device.swipe(area.centerX(), area.top + area.height() * 2 / 3, area.centerX(), area.top + area.height() / 3, SLOW_STEPS)
-        steady(area)
+        CardNodes.awaitSettled()
 
         device.swipe(area.centerX(), area.top + area.height() / 3, area.centerX(), area.top + area.height() / 2, SLOW_STEPS)
-        steady(area)
+        CardNodes.awaitSettled()
         if (!device.wait(Until.hasObject(By.res("settings-button")), 5_000)) say("the top bar did not come back on a drag back")
         if (!device.wait(Until.hasObject(By.res("message-box")), 5_000)) say("the message box did not come back on a drag back")
         picture("full-screen 3 back")
         // At the end of the words everything is back: the top bar and the row.
         for (attempt in 0 until 12) {
             device.swipe(area.centerX(), area.top + area.height() * 4 / 5, area.centerX(), area.top + area.height() / 5, 10)
-            steady(area)
+            CardNodes.awaitSettled()
             if (device.hasObject(By.res("settings-button"))) break
         }
         if (!device.hasObject(By.res("settings-button"))) say("the end of the words did not bring the top bar back")
@@ -191,11 +192,16 @@ class CardsTopBarJourney : CardLayoutJourney() {
         val from = before.centerY()
         val to = if (up) from - travel else from + travel
         device.swipe(arrayOf(Point(x, from), Point(x, to), Point(x, to)), 60)
-        steady(area)
+        CardNodes.awaitSettled()
         val problems = mutableListOf<String>()
         if (device.wait(Until.hasObject(By.res("settings-button")), 5_000) == up) problems += "full screen: $step left the top bar as it was"
-        val after = device.findObjects(By.text(words)).mapNotNull { runCatching { it.visibleBounds }.getOrNull() }
-            .minByOrNull { abs(it.centerX() - before.centerX()) }
+        // The words scroll by the bar's own move while it animates, which is no scroll `awaitSettled` waits for.
+        val after = runCatching {
+            stableTarget<Rect>(interval = 250) {
+                device.findObjects(By.text(words)).mapNotNull { runCatching { it.visibleBounds }.getOrNull() }
+                    .minByOrNull { abs(it.centerX() - before.centerX()) }
+            }
+        }.getOrNull()
         // Compose takes its few dp of touch slop from the travel; the bar's height is several times that.
         val moved = after?.let { it.top - before.top }
         if (moved == null) problems += "full screen: the line \"$words\" left the screen under $step"
