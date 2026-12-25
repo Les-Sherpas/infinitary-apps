@@ -2357,7 +2357,7 @@
     <string name="devicesReachKeyUnread">Der SSH-Schlüssel von %1$s an Port %2$s konnte nicht gelesen werden.</string>
     <string name="devicesReachNone">%1$s ist nicht erreichbar.</string>
     <string name="devicesReachOrCommand">Frag dann erneut oder füge ihn mit „Dort einen Befehl ausführen“ hinzu.</string>
-    <string name="devicesReachRoute">Die Route, die deine SSH-Einstellungen für %1$s festlegen, ließ sich nicht lesen, deshalb wurde dort kein Passwort eingegeben.</string>
+    <string name="devicesReachRoute">Die Route, die deine SSH-Einstellungen für %1$s festlegen, ließ sich nicht verwenden, deshalb wurde dort kein Passwort eingegeben.</string>
     <string name="devicesReachRouteWhy">Infinitary gibt das Passwort nur ein, wenn es Proxy oder Jump-Host auf dieser Route davon fernhalten kann. Prüfe ProxyCommand oder ProxyJump für diese Adresse in deinen SSH-Einstellungen.</string>
     <string name="devicesReachSend">Die Verbindung zu %1$s ist beim Senden von Infinitary abgebrochen.</string>
     <string name="devicesReachSignIn">%1$s war nach dem Lesen seines SSH-Schlüssels zum Anmelden nicht erreichbar.</string>

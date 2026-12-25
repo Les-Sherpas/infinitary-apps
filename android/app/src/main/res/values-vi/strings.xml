@@ -2266,7 +2266,7 @@
     <string name="devicesReachKeyUnread">Không thể đọc khóa SSH của %1$s trên cổng %2$s.</string>
     <string name="devicesReachNone">Không thể liên lạc với %1$s.</string>
     <string name="devicesReachOrCommand">Sau đó hỏi lại, hoặc thêm máy bằng Chạy lệnh tại đó.</string>
-    <string name="devicesReachRoute">Không thể đọc tuyến đường mà cài đặt SSH của bạn đặt cho %1$s, nên chưa nhập mật khẩu ở đó.</string>
+    <string name="devicesReachRoute">Không thể dùng tuyến đường mà cài đặt SSH của bạn đặt cho %1$s, nên chưa nhập mật khẩu ở đó.</string>
     <string name="devicesReachRouteWhy">Infinitary chỉ nhập mật khẩu khi giữ được nó tách khỏi proxy hoặc máy nhảy trên tuyến đó. Hãy kiểm tra ProxyCommand hoặc ProxyJump cho địa chỉ này trong cài đặt SSH.</string>
     <string name="devicesReachSend">Kết nối tới %1$s bị ngắt khi đang gửi Infinitary.</string>
     <string name="devicesReachSignIn">Không thể liên lạc với %1$s để đăng nhập sau khi đã đọc khóa SSH của máy.</string>

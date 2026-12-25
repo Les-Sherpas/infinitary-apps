@@ -325,7 +325,7 @@
   "devicesReachKeyUnread": "Nie udało się odczytać klucza SSH spod adresu {address} na porcie {port}.",
   "devicesReachNone": "Nie udało się połączyć z adresem {address}.",
   "devicesReachOrCommand": "Potem poproś ponownie albo dodaj go opcją „Uruchom tam polecenie”.",
-  "devicesReachRoute": "Nie można odczytać trasy, którą ustawienia SSH wskazują dla {address}, więc nie wpisano tam żadnego hasła.",
+  "devicesReachRoute": "Nie można użyć trasy, którą ustawienia SSH wskazują dla {address}, więc nie wpisano tam żadnego hasła.",
   "devicesReachRouteWhy": "Infinitary wpisuje hasło tylko wtedy, gdy może je utrzymać z dala od serwera proxy lub hosta pośredniczącego na tej trasie. Sprawdź ProxyCommand lub ProxyJump dla tego adresu w ustawieniach SSH.",
   "devicesReachSend": "Połączenie z komputerem {name} zostało zerwane podczas wysyłania Infinitary.",
   "devicesReachSignIn": "Po odczytaniu klucza SSH nie udało się połączyć z adresem {address}, aby się zalogować.",

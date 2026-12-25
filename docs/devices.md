@@ -501,7 +501,7 @@ Then the feed says "Letting Infinitary's own key in on sam@mini.local." and one 
    a route that cannot be read, a jump host that is no host, or any proxy on a Windows PC,
    is refused with nothing typed,
    as `unreachable` with the step `route`:
-   "Could not read the route your SSH settings give sam@mini.local,
+   "Could not use the route your SSH settings give sam@mini.local,
    so no password was typed there."
    Windows reads no key through a proxy either, so a proxied address never reaches this step there.
 3. The password is never an argument, in the environment or in a file.
@@ -676,7 +676,7 @@ Its second line names what to check, the private network among it, and on an add
 | Reading its SSH key | Nothing answered there in time, on Linux and Windows, whose wait at the port starts once the name has found an address (`portAnswer`) | "Nothing answered at kun@vps on port 22 when reading its SSH key." over a check of the address, the private network and its firewall |
 | Reading its SSH key | On a Mac, which never dials the port itself, since its local network privacy would ask; or where the name finds no address, or none within five seconds of Linux's or Windows' own dial | "Could not read the SSH key of kun@vps on port 22." over a check that its SSH server listens on that port and of the private network |
 | Signing in | A key read came first, as on every add and on an update or a change of address whose key is remembered, and SSH then could not reach it, or could not reach it to let Firstmate's own key in; the port is the one the person's SSH settings resolve, left out behind a proxy | "Could not reach kun@vps on port 22 to sign in, after reading its SSH key." |
-| Using its route | The password step could not read the route the person's SSH settings give that address, or keep it apart from the password: a jump host is no host, or the computer is a Windows PC; nothing was typed | "Could not read the route your SSH settings give sam@mini.local, so no password was typed there." over "Infinitary types the password only when it can keep the proxy or jump host on that route apart from it. Check the ProxyCommand or ProxyJump for this address in your SSH settings." |
+| Using its route | The password step could not read the route the person's SSH settings give that address, or keep it apart from the password: a jump host is no host, or the computer is a Windows PC; nothing was typed | "Could not use the route your SSH settings give sam@mini.local, so no password was typed there." over "Infinitary types the password only when it can keep the proxy or jump host on that route apart from it. Check the ProxyCommand or ProxyJump for this address in your SSH settings." |
 | Sending Infinitary | The connection dropped after the sign-in: while an add sends and starts Infinitary, once an update's download answers or SSH has read more of its copy than a pipe holds, or during an Ubuntu update after its package went there | "The connection to vps dropped while sending Infinitary." |
 
 An update or a change of address to a computer whose key is not remembered reads no key first, so SSH failing there keeps the bare "Could not reach sam@mini.local." with the same second line.

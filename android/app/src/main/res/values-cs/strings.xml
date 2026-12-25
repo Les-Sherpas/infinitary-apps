@@ -2539,7 +2539,7 @@
     <string name="devicesReachKeyUnread">Klíč SSH na adrese %1$s na portu %2$s se nepodařilo přečíst.</string>
     <string name="devicesReachNone">Nepodařilo se spojit s adresou %1$s.</string>
     <string name="devicesReachOrCommand">Pak se zeptejte znovu, nebo ho přidejte pomocí „Spustit tam příkaz“.</string>
-    <string name="devicesReachRoute">Trasu, kterou vaše nastavení SSH určuje pro %1$s, nešlo přečíst, a proto tam nebylo zadáno žádné heslo.</string>
+    <string name="devicesReachRoute">Trasu, kterou vaše nastavení SSH určuje pro %1$s, nešlo použít, a proto tam nebylo zadáno žádné heslo.</string>
     <string name="devicesReachRouteWhy">Infinitary heslo zadá, jen když ho dokáže udržet mimo proxy nebo skokového hostitele na této trase. Zkontrolujte ProxyCommand nebo ProxyJump pro tuto adresu v nastavení SSH.</string>
     <string name="devicesReachSend">Při odesílání Infinitary se přerušilo spojení s počítačem %1$s.</string>
     <string name="devicesReachSignIn">Po přečtení klíče SSH se nepodařilo spojit s adresou %1$s a přihlásit se.</string>

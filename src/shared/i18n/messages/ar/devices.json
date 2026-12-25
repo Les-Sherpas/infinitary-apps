@@ -337,7 +337,7 @@
   "devicesReachKeyUnread": "تعذّرت قراءة مفتاح SSH الخاص بـ {address} في المنفذ {port}.",
   "devicesReachNone": "تعذّر الوصول إلى {address}.",
   "devicesReachOrCommand": "ثم اطلب مجددًا، أو أضفه عبر تشغيل أمر هناك.",
-  "devicesReachRoute": "تعذّرت قراءة المسار الذي تحدده إعدادات SSH لديك للعنوان {address}، لذلك لم تُكتب أي كلمة مرور هناك.",
+  "devicesReachRoute": "تعذّر استخدام المسار الذي تحدده إعدادات SSH لديك للعنوان {address}، لذلك لم تُكتب أي كلمة مرور هناك.",
   "devicesReachRouteWhy": "يكتب Infinitary كلمة المرور فقط عندما يستطيع إبقاءها بعيدًا عن الوسيط أو مضيف القفز على ذلك المسار. تحقق من ProxyCommand أو ProxyJump لهذا العنوان في إعدادات SSH.",
   "devicesReachSend": "انقطع الاتصال بـ {name} أثناء إرسال Infinitary.",
   "devicesReachSignIn": "تعذّر الوصول إلى {address} لتسجيل الدخول، بعد قراءة مفتاح SSH الخاص به.",

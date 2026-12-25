@@ -1990,7 +1990,7 @@
 "devicesReachKeyUnread" = "Could not read the SSH key of %1$@ on port %2$@.";
 "devicesReachNone" = "Could not reach %1$@.";
 "devicesReachOrCommand" = "Then ask again, or add it with Run a command there.";
-"devicesReachRoute" = "Could not read the route your SSH settings give %1$@, so no password was typed there.";
+"devicesReachRoute" = "Could not use the route your SSH settings give %1$@, so no password was typed there.";
 "devicesReachRouteWhy" = "Infinitary types the password only when it can keep the proxy or jump host on that route apart from it. Check the ProxyCommand or ProxyJump for this address in your SSH settings.";
 "devicesReachSend" = "The connection to %1$@ dropped while sending Infinitary.";
 "devicesReachSignIn" = "Could not reach %1$@ to sign in, after reading its SSH key.";

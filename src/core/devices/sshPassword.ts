@@ -145,14 +145,12 @@ export type PlaceKeyOptions = {
 const ROUTE_UNSET = ["-u", "SSH_ASKPASS", "-u", "SSH_ASKPASS_REQUIRE", "-u", "DISPLAY"];
 
 /**
- * What OpenSSH's own `ProxyJump` sets on the SSH it starts for the last hop,
- * and `ProxyUseFdpass=no` so that SSH stays a stream between the two.
+ * What OpenSSH's own `ProxyJump` sets on the SSH it starts for the last hop.
+ * Its `ProxyUseFdpass` stays the hop's own, so a proxy configured for that hop keeps its transport.
  */
 const JUMP_HELPER_OPTIONS = [
   "-o",
   "BatchMode=yes",
-  "-o",
-  "ProxyUseFdpass=no",
   "-o",
   "ForwardAgent=no",
   "-o",

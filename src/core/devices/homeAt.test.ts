@@ -292,6 +292,21 @@ describe("a root sign-in on a Linux computer", () => {
     expect(remembered.get(ACCOUNT)).toEqual(remembered.get(ROOT));
   });
 
+  // The route refusal's `route` step: a window from before it has a closed schema that rejects the step.
+  it("answers the route refusal's step only to a window that asked for it", async () => {
+    const { reach } = reachFor({}, false);
+    reach.confirmHost = (async () => ({
+      refusal: "unreachable",
+      reach: { step: "route" },
+    })) as unknown as HomeReach["confirmHost"];
+    expect(await homeAt(reach, ROOT)).toEqual({ refused: "unreachable", step: "key" });
+    expect(await homeAt(reach, ROOT, { route: true })).toEqual({
+      refused: "unreachable",
+      step: "key",
+      reach: { step: "route" },
+    });
+  });
+
   // INF-9050 part 3 (arm64-devices): Ubuntu setup over SSH passes the far computer's chip.
   it("passes arm64 to the Ubuntu package install on an aarch64 server", async () => {
     const { reach, installs } = reachFor(

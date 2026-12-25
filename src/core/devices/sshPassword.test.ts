@@ -75,7 +75,7 @@ describe("the password, once", () => {
     expect(await isolatedRoute(said("proxyjump a.test,,b.test"), "sam@worker")).toEqual({
       unsafe: true,
     });
-    // The last hop keeps its user and port, and the helper stays a stream.
+    // The last hop keeps its user and port.
     const jumped = await isolatedRoute(
       said("proxyjump sam@a.test:2222,kun@b.test:2200"),
       "sam@worker",
@@ -83,8 +83,8 @@ describe("the password, once", () => {
     if ("unsafe" in jumped) throw new Error("Refused.");
     const jumpedWords = jumped.options.join(" ");
     expect(jumpedWords).toContain("'-J' 'sam@a.test:2222' '--' 'ssh://kun@b.test:2200'");
-    expect(jumpedWords).toContain("ProxyUseFdpass=no");
-    // The outer SSH reads the translated jump as a stream too, as a native jump would.
+    // Only the outer SSH is forced to a stream, as a native jump does; the last hop keeps its own proxy transport.
+    expect(jumped.options[1]).not.toContain("ProxyUseFdpass");
     expect(jumped.options.filter((option) => option === "ProxyUseFdpass=no")).toHaveLength(1);
     // A proxy command runs in the shell SSH itself would have used.
     const shell = hostEnv().SHELL || "/bin/sh";
@@ -109,8 +109,12 @@ describe("the password, once", () => {
     // A command of the settings asks before SSH connects, with SSH's askpass in its environment
     // and nothing on its input.
     const early = `"$SSH_ASKPASS" 'early' </dev/null >/dev/null`;
-    // Whatever is written to SSH's input in the next second, as another reader of it would see.
-    const reader = (heard: string) => `: > ${heard}; cat >> ${heard} & P=$!; sleep 1; kill $P`;
+    // Whatever is written to SSH's input in the next second. A background command of a script
+    // reads nothing from it without job control, so the reader takes the pipe from a descriptor.
+    const reader = (heard: string) =>
+      `: > ${heard}; exec 3<&0; cat <&3 >> ${heard} & P=$!; sleep 1; kill $P`;
+    // A request made after the match, whose answer nothing reads: the password then waits in SSH's input.
+    const post = `"$SSH_ASKPASS" 'post' </dev/null >/dev/null`;
     const ours = (heard: string) => `"$SSH_ASKPASS" 'the password: ' > ${heard}`;
     const run = async (name: string, body: (heard: string) => string[]) => {
       const path = join(folder, name);
@@ -152,6 +156,9 @@ describe("the password, once", () => {
     const beforeMatch = await run("before", (heard) => [early, pin, reader(heard)]);
     expect(beforeMatch.started).toBe(true);
     expect(beforeMatch.heard).toBe("");
+    // The reader does see the input: a request after the match leaves the password for it.
+    const control = await run("control", (heard) => [early, pin, post, reader(heard)]);
+    expect(control.heard).toBe(`${invented}\n`);
     // SSH's own request after the match is answered, once.
     const matched = await run("matched", (heard) => [early, pin, ours(heard)]);
     expect(matched.heard).toBe(`${invented}\n`);

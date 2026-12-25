@@ -1990,7 +1990,7 @@
 "devicesReachKeyUnread" = "無法在連接埠 %2$@ 讀取 %1$@ 的 SSH 金鑰。";
 "devicesReachNone" = "無法連到 %1$@。";
 "devicesReachOrCommand" = "然後再要求一次，或用「在那裡執行指令」加入它。";
-"devicesReachRoute" = "無法讀取你的 SSH 設定為 %1$@ 指定的路由，所以沒有在那裡輸入密碼。";
+"devicesReachRoute" = "無法使用你的 SSH 設定為 %1$@ 指定的路由，所以沒有在那裡輸入密碼。";
 "devicesReachRouteWhy" = "只有能把密碼與該路由上的代理或跳板主機隔開時，Infinitary 才會輸入密碼。請在 SSH 設定中檢查此位址的 ProxyCommand 或 ProxyJump。";
 "devicesReachSend" = "傳送 Infinitary 時，與 %1$@ 的連線中斷了。";
 "devicesReachSignIn" = "讀取 SSH 金鑰後，無法連到 %1$@ 來登入。";

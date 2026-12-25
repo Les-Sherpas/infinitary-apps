@@ -412,7 +412,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
         ...(outcome.reach ? { reach: outcome.reach } : {}),
       })[0],
     ).toBe(
-      `Could not read the route your SSH settings give ${sshd.address}, so no password was typed there.`,
+      `Could not use the route your SSH settings give ${sshd.address}, so no password was typed there.`,
     );
   }, 30_000);
 

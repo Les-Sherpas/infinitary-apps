@@ -111,7 +111,7 @@ describe("a refusal that could not reach the computer", () => {
       reach: { step: "route" },
     });
     expect(what).toBe(
-      `Could not read the route your SSH settings give ${address}, so no password was typed there.`,
+      `Could not use the route your SSH settings give ${address}, so no password was typed there.`,
     );
     expect(why).toContain("ProxyCommand or ProxyJump");
     expect(why).not.toContain("handed");

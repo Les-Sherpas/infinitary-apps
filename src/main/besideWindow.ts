@@ -48,6 +48,7 @@ import { startReading } from "./startReading";
 import { LocalWindow, type LocalWindowOptions } from "./view/localWindow";
 import { answerOwnApp, OWN_APP } from "./view/ownApp";
 import { PairedClipboard } from "./view/pairedClipboard";
+import { ROUTE_REFUSAL_STEP } from "./view/routeRefusalArgs";
 import { ViewLook } from "./view/viewLook";
 import { ViewNotices } from "./view/viewNotices";
 import type { PreferenceSource } from "./windowSize";
@@ -72,7 +73,6 @@ const JOIN_BY_ADDRESS_BESIDE = contractChange("join-by-address-beside");
 /** Where a join by address could not reach (`join-by-address-reach.md`). */
 const JOIN_BY_ADDRESS_REACH = contractChange("join-by-address-reach");
 /** The route step of a reach (`route-refusal-step.md`). */
-const ROUTE_REFUSAL_STEP = contractChange("route-refusal-step");
 /** The one list of own styles and themes the first mate keeps (`shared-own-list.md`). */
 const SHARED_OWN_LIST = contractChange("shared-own-list");
 

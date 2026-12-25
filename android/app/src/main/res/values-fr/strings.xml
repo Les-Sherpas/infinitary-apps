@@ -2448,7 +2448,7 @@
     <string name="devicesReachKeyUnread">Impossible de lire la clé SSH de %1$s sur le port %2$s.</string>
     <string name="devicesReachNone">Impossible de joindre %1$s.</string>
     <string name="devicesReachOrCommand">Puis redemandez, ou ajoutez-le avec Exécuter une commande là-bas.</string>
-    <string name="devicesReachRoute">Impossible de lire la route que vos réglages SSH donnent à %1$s : aucun mot de passe n\'y a été saisi.</string>
+    <string name="devicesReachRoute">Impossible d\'utiliser la route que vos réglages SSH donnent à %1$s : aucun mot de passe n\'y a été saisi.</string>
     <string name="devicesReachRouteWhy">Infinitary ne saisit le mot de passe que s\'il peut le tenir à l\'écart du proxy ou de l\'hôte de rebond de cette route. Vérifiez ProxyCommand ou ProxyJump pour cette adresse dans vos réglages SSH.</string>
     <string name="devicesReachSend">La connexion à %1$s a été coupée pendant l’envoi d’Infinitary.</string>
     <string name="devicesReachSignIn">Impossible de joindre %1$s pour se connecter, après la lecture de sa clé SSH.</string>
