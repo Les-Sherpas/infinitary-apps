@@ -272,9 +272,9 @@ const FLOW: DeviceSignInFlow = {
 };
 
 /** The move's button for one missing account, beside the worker's group it opens. */
-async function clickMissing(
+async function mountWorker(
   worker: DeviceSignIns,
-  forge: { host: string; account: string; name: string },
+  forge: { host: string; account?: string; name: string },
 ) {
   const bridge = fakeBridge({
     "inf:devices:shown": { shown: true },
@@ -294,11 +294,8 @@ async function clickMissing(
     </>,
   );
   await shown('[data-forge-group="work"]');
-  const ready = await shown("[data-ready-list]");
-  await userEvent.click(button(ready, `Sign in to ${forge.name} there`));
-  await expect.poll(() => useShellStore.getState().pendingDeviceForgeSignIn).toBeNull();
-  await afterNextFrame();
   return {
+    ready: await shown("[data-ready-list]"),
     bridge,
     publish: (device: DeviceSignIns) => {
       bridge.answer("inf:devices:sign-ins", [device]);
@@ -309,6 +306,16 @@ async function clickMissing(
       mount.remove();
     },
   };
+}
+async function clickMissing(
+  worker: DeviceSignIns,
+  forge: { host: string; account?: string; name: string },
+) {
+  const mounted = await mountWorker(worker, forge);
+  await userEvent.click(button(mounted.ready, `Sign in to ${forge.name} there`));
+  await expect.poll(() => useShellStore.getState().pendingDeviceForgeSignIn).toBeNull();
+  await afterNextFrame();
+  return mounted;
 }
 const steps = () => document.querySelectorAll('[data-sign-in-step="github.com"]');
 
@@ -329,6 +336,7 @@ test("a missing second GitHub.com account starts the host's device flow, draws i
     publish({ ...workerWith([OCTO, OCTO_WORK]), flows: [FLOW] });
     await expect.poll(() => steps().length).toBe(1);
     expect(steps()[0]?.textContent).toContain(NOTICE.userCode);
+    expect(steps()[0]?.querySelector("[data-sign-in-url]")?.textContent).toBe(NOTICE.url);
     expect(
       steps()[0]?.closest("[data-forge-block]")?.querySelector("[data-device-forge-row]")
         ?.textContent,
@@ -362,6 +370,83 @@ test("while a host's code is drawn, its other rows cannot sign in again and a cl
     );
     expect(bridge.requests("inf:forges:sign-in")).toEqual([]);
     await expect.poll(() => steps()[0]?.contains(document.activeElement)).toBe(true);
+  } finally {
+    done();
+  }
+});
+
+const ENDED: DeviceSignInFlow = {
+  signInId: "forge-sign-in",
+  deviceId: "work",
+  providerId: "github.com",
+  target: "forge",
+  phase: "ended",
+  ended: { kind: "ended", outcome: "failed", error: "The code expired." },
+};
+
+test("a failed or expired flow no longer holds the host: the move's click starts a new one", async () => {
+  const worker = { ...workerWith([OCTO]), flows: [ENDED] } as DeviceSignIns;
+  const { bridge, done } = await clickMissing(worker, {
+    host: "github.com",
+    account: "7310442",
+    name: "GitHub (octo-work)",
+  });
+  try {
+    await expect
+      .poll(() => bridge.requests("inf:forges:sign-in"))
+      .toEqual([["github.com", "work"]]);
+  } finally {
+    done();
+  }
+});
+
+test("a fresh sign-in from a later account row lands on the host's prompt, where an error before a code shows", async () => {
+  const worker = workerWith([OCTO, { ...OCTO_WORK, state: "needs_reauth" }]);
+  const { bridge, publish, done } = await mountWorker(worker, {
+    host: "github.com",
+    account: "999",
+    name: "GitHub (another)",
+  });
+  try {
+    const again = [
+      ...document.querySelectorAll<HTMLElement>('[data-device-forge-row="work"] button'),
+    ].find((each) => each.textContent?.includes("Sign in again"));
+    await userEvent.click(again as HTMLElement);
+    await expect
+      .poll(() => bridge.requests("inf:forges:sign-in"))
+      .toEqual([["github.com", "work"]]);
+    publish({ ...worker, flows: [ENDED] } as DeviceSignIns);
+    await expect.poll(() => steps()[0]?.textContent ?? "").toContain("The code expired.");
+    // The host's landing, marked once on its first row's block, is where the error draws.
+    const block = steps()[0]?.closest("[data-forge-block]");
+    expect(block?.getAttribute("data-setting-landed")).toBe("on");
+    expect(block).toBe(document.querySelector("[data-forge-block]"));
+  } finally {
+    done();
+  }
+});
+
+test("a GitHub Enterprise host, named with no account, opens its one key form", async () => {
+  const worker = workerWith(
+    [GHE],
+    [
+      { host: "github.com", name: "GitHub" },
+      {
+        host: "ghe.example.com",
+        name: "GitHub Enterprise",
+        server: { kind: "github", name: "GitHub Enterprise" },
+      },
+    ],
+  );
+  const { bridge, done } = await clickMissing(worker, {
+    host: "ghe.example.com",
+    name: "GitHub Enterprise",
+  });
+  try {
+    const form = await shown("[data-forge-key-form]");
+    expect(form.getAttribute("data-forge-key-form")).toBe("ghe.example.com");
+    expect(document.querySelectorAll("[data-forge-key-form]")).toHaveLength(1);
+    expect(bridge.requests("inf:forges:sign-in")).toEqual([]);
   } finally {
     done();
   }

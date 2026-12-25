@@ -142,22 +142,30 @@ export function DeviceForgeRows() {
   const [form, setForm] = useState<DeviceKeyForm | null>(null);
 
   const signIn = useCallback(
-    (row: DeviceForgeRow) => {
+    (row: DeviceForgeRow, fromLaterRow = false) => {
       const flows = devices.find((device) => device.deviceId === row.deviceId)?.flows;
       if (!flows) return;
       // One sign-in at a time per host: a click on another of its rows, or a
-      // pending sign-in for it, goes to the prompt already drawn.
-      if (flows.some((entry) => entry.target === "forge" && entry.providerId === row.host)) {
+      // pending sign-in for it, goes to the prompt of the flow that runs. A flow
+      // that ended (failed, expired) is no such prompt: a new click starts afresh.
+      if (
+        flows.some(
+          (entry) => entry.target === "forge" && entry.providerId === row.host && !entry.ended,
+        )
+      ) {
         landOnForge({ host: row.host, deviceId: row.deviceId });
         return;
       }
       // A host signed in to by its address signs in again the same way.
       if (row.server) {
         setForm({ deviceId: row.deviceId, host: row.host, server: row.server });
+        if (fromLaterRow) landOnForge({ host: row.host, deviceId: row.deviceId });
         return;
       }
       setForm(null);
       void window.infinitary.forges.signIn(row.host, row.deviceId).catch(() => {});
+      // The prompt, or an error before a code, draws at the host's first row: the landing waits there for it.
+      if (fromLaterRow) landOnForge({ host: row.host, deviceId: row.deviceId });
     },
     [devices],
   );
@@ -369,7 +377,7 @@ export function DeviceForgeRows() {
                     starting={starting}
                     open={Boolean(hostFlow) || formUnderRow?.host === row.host}
                     signInOff={!flows ? REMOTE_SIGN_IN_UPDATE_NOTE : undefined}
-                    onSignIn={() => signIn(row)}
+                    onSignIn={() => signIn(row, !firstOfHost)}
                     onSignOut={() =>
                       void window.infinitary.forges
                         .signOut(row.signIn?.key ?? row.host, row.deviceId)
