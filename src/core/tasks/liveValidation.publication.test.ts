@@ -336,6 +336,8 @@ describe("INF-11911: one prerequisite publication approval covers its branch", (
 // app compared the binding with the registered id, and could then neither
 // start nor take an outcome. Failed closes it; nothing else does, and a
 // correctly bound approval still takes no outcome before it starts.
+// Closed, it never publishes, even once the task moves to the repository it
+// names: it never started, so there is no send to retry.
 describe("an approval bound to another repository than the task's registered one", () => {
   function boundByName(): LiveValidation {
     const record = approved();
@@ -351,9 +353,30 @@ describe("an approval bound to another repository than the task's registered one
     expect(() => recordValidation(kept, start(), at(first))).toThrow(route);
     for (const state of ["succeeded", "unknown"] as const)
       expect(() => recordValidation(kept, outcome(state), at(first))).toThrow(route);
-    expect(recordValidation(kept, outcome("failed"), at(first)).permissions[0]?.state).toBe(
-      "failed",
+    expect(recordValidation(kept, outcome("failed"), at(first)).permissions[0]).toMatchObject({
+      state: "expired",
+      outcome: "The push failed.",
+    });
+  });
+
+  it("publishes nothing under it once closed, after the task moves to the repository it names", () => {
+    const closed = recordValidation(boundByName(), outcome("failed"), at(first));
+    const moved = { ...branch, repoId: "infinitary-apps" };
+    expect(() => recordValidation(closed, start(), at(first, moved))).toThrow(
+      `The approval ${publish.id} is expired, so it publishes nothing. Ask with a new request.`,
     );
+    expect(earlyPublication(closed, first, false, moved)).toBeUndefined();
+    const corrected = { ...publish, id: `${publish.id}-moved`, publication: moved };
+    expect(
+      recordValidation(
+        closed,
+        { kind: "request", request: corrected },
+        at(first, moved),
+      ).permissions.map(({ request, state }) => [request.id, state]),
+    ).toEqual([
+      [publish.id, "expired"],
+      [corrected.id, "requested"],
+    ]);
   });
 
   it("leaves a correctly bound approval refusing an outcome before it starts", () => {

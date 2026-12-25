@@ -183,8 +183,8 @@ describe("a builder's publication start under its branch's approval", () => {
 // A prerequisite publication request whose repoId named the repository's name
 // instead of its registered id reached the captain's approval card, and the
 // approved request could then neither start nor take an outcome, which held
-// the corrected request behind it. The app registers a repository under an id
-// of its own, so its name is never that id.
+// the corrected request behind it. The fixture's id and name differ, so each
+// case can tell which of the two a request named.
 const REGISTERED = "5c1e09ab";
 const REPOSITORY_NAME = "meter";
 
@@ -299,7 +299,7 @@ describe("a prerequisite publication's repository binding", () => {
     ]);
   });
 
-  it("closes an approval kept bound to the repository's name as failed, so it no longer awaits review", async () => {
+  it("closes an approval kept bound to the repository's name on a failed report, so it no longer awaits review", async () => {
     const { h, spec, taskId, branch, scenario, request } = await taskInNamedRepository();
     // The record as the app kept it before the request was refused: the
     // captain approved the request bound to the name, and it never started.
@@ -328,7 +328,7 @@ describe("a prerequisite publication's repository binding", () => {
     await spec.onReport?.("Closing the publication that can never start.", undefined, {
       validation: { kind: "effect-state", request: "publish-pr", state: "failed", evidence },
     });
-    expect(kept()?.permissions[0]).toMatchObject({ state: "failed", outcome: evidence });
+    expect(kept()?.permissions[0]).toMatchObject({ state: "expired", outcome: evidence });
     expect(effectsAwaitingClearance(kept(), FIRST)).toEqual([]);
   });
 });

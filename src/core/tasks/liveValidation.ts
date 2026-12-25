@@ -101,7 +101,7 @@ export function unresolvedPublication(
  * task's, such as by the repository's name instead of its registered id, as
  * a record kept from before the request refused that binding can hold. No
  * start can ever match it (`branchPublicationRefusal`), so failed is the one
- * outcome it takes, and that closes it.
+ * outcome it takes, and that expires it.
  */
 function strandedPublication(
   permission: ValidationPermission,
@@ -684,6 +684,12 @@ export function recordValidation(
           fail(
             `An outcome belongs to an action already started, never an approval.${stranded ? ` ${strandedWords(stranded)}` : ""}`,
           );
+        // Expired, not failed: failed is retried, and a task restarted in the
+        // repository the binding names would then publish under a yes given
+        // for a request the app no longer accepts. Nothing was sent to retry.
+        permission.state = "expired";
+        permission.outcome = input.evidence;
+        break;
       }
       permission.state = input.state;
       permission.outcome = input.evidence;
