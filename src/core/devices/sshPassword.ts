@@ -227,7 +227,17 @@ export async function isolatedRoute(
   ]
     .map(shellWord)
     .join(" ");
-  return { options: ["-o", `ProxyCommand=${helper(words)}`, "-o", "ProxyJump=none"] };
+  // Native ProxyJump keeps its transport a stream; the translated one does too, at its outer SSH as at the helper.
+  return {
+    options: [
+      "-o",
+      `ProxyCommand=${helper(words)}`,
+      "-o",
+      "ProxyJump=none",
+      "-o",
+      "ProxyUseFdpass=no",
+    ],
+  };
 }
 
 /** Places Firstmate's own key there with the password, typed at most once. */

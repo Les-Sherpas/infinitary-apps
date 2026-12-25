@@ -2266,8 +2266,8 @@
     <string name="devicesReachKeyUnread">%1$s のポート %2$s で SSH キーを読み取れませんでした。</string>
     <string name="devicesReachNone">%1$s に到達できませんでした。</string>
     <string name="devicesReachOrCommand">その後、もう一度頼むか、「そちらでコマンドを実行する」で追加してください。</string>
-    <string name="devicesReachRoute">SSH 設定が %1$s に定めた経路を使えなかったため、パスワードは入力していません。</string>
-    <string name="devicesReachRouteWhy">入力すると、その経路のプロキシまたは踏み台ホストにパスワードを渡してしまいます。Infinitary が切り離せる経路を使ってください。</string>
+    <string name="devicesReachRoute">SSH 設定が %1$s に定めた経路を読み取れなかったため、パスワードは入力していません。</string>
+    <string name="devicesReachRouteWhy">Infinitary は、その経路のプロキシや踏み台ホストからパスワードを切り離せるときだけ入力します。SSH 設定でこのアドレスの ProxyCommand または ProxyJump を確認してください。</string>
     <string name="devicesReachSend">Infinitary の送信中に %1$s への接続が切れました。</string>
     <string name="devicesReachSignIn">SSH キーを読み取った後、サインインのために %1$s に到達できませんでした。</string>
     <string name="devicesReachSignInPort">SSH キーを読み取った後、サインインのために %1$s のポート %2$s に到達できませんでした。</string>

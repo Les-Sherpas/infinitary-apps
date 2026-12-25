@@ -1990,8 +1990,8 @@
 "devicesReachKeyUnread" = "Não foi possível ler a chave SSH de %1$@ na porta %2$@.";
 "devicesReachNone" = "Não foi possível alcançar %1$@.";
 "devicesReachOrCommand" = "Depois peça de novo, ou adicione-o com Executar um comando lá.";
-"devicesReachRoute" = "Não foi possível usar a rota que suas configurações de SSH dão a %1$@, então nenhuma senha foi digitada lá.";
-"devicesReachRouteWhy" = "Digitá-la teria entregue a senha ao proxy ou ao host de salto dessa rota. Use uma rota que o Infinitary consiga manter separada.";
+"devicesReachRoute" = "Não foi possível ler a rota que suas configurações de SSH dão a %1$@, então nenhuma senha foi digitada lá.";
+"devicesReachRouteWhy" = "O Infinitary só digita a senha quando consegue mantê-la longe do proxy ou do host de salto dessa rota. Confira ProxyCommand ou ProxyJump para este endereço nas suas configurações de SSH.";
 "devicesReachSend" = "A conexão com %1$@ caiu enquanto o Infinitary era enviado.";
 "devicesReachSignIn" = "Não foi possível alcançar %1$@ para entrar, depois de ler a chave SSH dele.";
 "devicesReachSignInPort" = "Não foi possível alcançar %1$@ na porta %2$@ para entrar, depois de ler a chave SSH dele.";

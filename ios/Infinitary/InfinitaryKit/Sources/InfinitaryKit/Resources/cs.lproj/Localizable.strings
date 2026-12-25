@@ -1990,8 +1990,8 @@
 "devicesReachKeyUnread" = "Klíč SSH na adrese %1$@ na portu %2$@ se nepodařilo přečíst.";
 "devicesReachNone" = "Nepodařilo se spojit s adresou %1$@.";
 "devicesReachOrCommand" = "Pak se zeptejte znovu, nebo ho přidejte pomocí „Spustit tam příkaz“.";
-"devicesReachRoute" = "Trasu, kterou vaše nastavení SSH určuje pro %1$@, nešlo použít, a proto tam nebylo zadáno žádné heslo.";
-"devicesReachRouteWhy" = "Zadání by heslo předalo proxy nebo skokovému hostiteli na této trase. Použijte trasu, kterou Infinitary dokáže oddělit.";
+"devicesReachRoute" = "Trasu, kterou vaše nastavení SSH určuje pro %1$@, nešlo přečíst, a proto tam nebylo zadáno žádné heslo.";
+"devicesReachRouteWhy" = "Infinitary heslo zadá, jen když ho dokáže udržet mimo proxy nebo skokového hostitele na této trase. Zkontrolujte ProxyCommand nebo ProxyJump pro tuto adresu v nastavení SSH.";
 "devicesReachSend" = "Při odesílání Infinitary se přerušilo spojení s počítačem %1$@.";
 "devicesReachSignIn" = "Po přečtení klíče SSH se nepodařilo spojit s adresou %1$@ a přihlásit se.";
 "devicesReachSignInPort" = "Po přečtení klíče SSH se nepodařilo spojit s adresou %1$@ na portu %2$@ a přihlásit se.";

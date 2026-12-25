@@ -34447,6 +34447,10 @@
               "reach": {
                 "type": "boolean",
                 "const": true
+              },
+              "route": {
+                "type": "boolean",
+                "const": true
               }
             },
             "additionalProperties": false

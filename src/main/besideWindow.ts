@@ -71,6 +71,8 @@ import type { PreferenceSource } from "./windowSize";
 const JOIN_BY_ADDRESS_BESIDE = contractChange("join-by-address-beside");
 /** Where a join by address could not reach (`join-by-address-reach.md`). */
 const JOIN_BY_ADDRESS_REACH = contractChange("join-by-address-reach");
+/** The route step of a reach (`route-refusal-step.md`). */
+const ROUTE_REFUSAL_STEP = contractChange("route-refusal-step");
 /** The one list of own styles and themes the first mate keeps (`shared-own-list.md`). */
 const SHARED_OWN_LIST = contractChange("shared-own-list");
 
@@ -788,11 +790,17 @@ export class BesideWindow {
     if (this.held) await this.held;
     const changes = this.window.homeChanges();
     if (!listsChange(changes, JOIN_BY_ADDRESS_BESIDE)) return { refused: "failed" };
-    // A first mate from before reads its options strictly, so it is asked no `reach`.
-    const { reach: _, ...asked } = options;
+    // A first mate from before reads its options strictly, so it is asked no `reach` or `route`.
+    const { reach: _, route: __, ...asked } = options;
     return this.window.dispatch("inf:devices:link-at", [
       address,
-      listsChange(changes, JOIN_BY_ADDRESS_REACH) ? { ...asked, reach: true } : asked,
+      listsChange(changes, JOIN_BY_ADDRESS_REACH)
+        ? {
+            ...asked,
+            reach: true,
+            ...(listsChange(changes, ROUTE_REFUSAL_STEP) ? { route: true } : {}),
+          }
+        : asked,
     ]);
   }
 

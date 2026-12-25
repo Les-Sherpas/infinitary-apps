@@ -1990,8 +1990,8 @@
 "devicesReachKeyUnread" = "Không thể đọc khóa SSH của %1$@ trên cổng %2$@.";
 "devicesReachNone" = "Không thể liên lạc với %1$@.";
 "devicesReachOrCommand" = "Sau đó hỏi lại, hoặc thêm máy bằng Chạy lệnh tại đó.";
-"devicesReachRoute" = "Không thể dùng tuyến đường mà cài đặt SSH của bạn đặt cho %1$@, nên chưa nhập mật khẩu ở đó.";
-"devicesReachRouteWhy" = "Nhập sẽ trao mật khẩu cho proxy hoặc máy nhảy trên tuyến đó. Hãy dùng tuyến mà Infinitary tách riêng được.";
+"devicesReachRoute" = "Không thể đọc tuyến đường mà cài đặt SSH của bạn đặt cho %1$@, nên chưa nhập mật khẩu ở đó.";
+"devicesReachRouteWhy" = "Infinitary chỉ nhập mật khẩu khi giữ được nó tách khỏi proxy hoặc máy nhảy trên tuyến đó. Hãy kiểm tra ProxyCommand hoặc ProxyJump cho địa chỉ này trong cài đặt SSH.";
 "devicesReachSend" = "Kết nối tới %1$@ bị ngắt khi đang gửi Infinitary.";
 "devicesReachSignIn" = "Không thể liên lạc với %1$@ để đăng nhập sau khi đã đọc khóa SSH của máy.";
 "devicesReachSignInPort" = "Không thể liên lạc với %1$@ trên cổng %2$@ để đăng nhập sau khi đã đọc khóa SSH của máy.";

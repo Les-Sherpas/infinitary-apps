@@ -2721,8 +2721,8 @@
     <string name="devicesReachKeyUnread">تعذّرت قراءة مفتاح SSH الخاص بـ %1$s في المنفذ %2$s.</string>
     <string name="devicesReachNone">تعذّر الوصول إلى %1$s.</string>
     <string name="devicesReachOrCommand">ثم اطلب مجددًا، أو أضفه عبر تشغيل أمر هناك.</string>
-    <string name="devicesReachRoute">تعذّر استخدام المسار الذي تحدده إعدادات SSH لديك للعنوان %1$s، لذلك لم تُكتب أي كلمة مرور هناك.</string>
-    <string name="devicesReachRouteWhy">كان كتابتها سيسلّم كلمة المرور إلى الوسيط أو مضيف القفز على ذلك المسار. استخدم مسارًا يستطيع Infinitary عزله.</string>
+    <string name="devicesReachRoute">تعذّرت قراءة المسار الذي تحدده إعدادات SSH لديك للعنوان %1$s، لذلك لم تُكتب أي كلمة مرور هناك.</string>
+    <string name="devicesReachRouteWhy">يكتب Infinitary كلمة المرور فقط عندما يستطيع إبقاءها بعيدًا عن الوسيط أو مضيف القفز على ذلك المسار. تحقق من ProxyCommand أو ProxyJump لهذا العنوان في إعدادات SSH.</string>
     <string name="devicesReachSend">انقطع الاتصال بـ %1$s أثناء إرسال Infinitary.</string>
     <string name="devicesReachSignIn">تعذّر الوصول إلى %1$s لتسجيل الدخول، بعد قراءة مفتاح SSH الخاص به.</string>
     <string name="devicesReachSignInPort">تعذّر الوصول إلى %1$s في المنفذ %2$s لتسجيل الدخول، بعد قراءة مفتاح SSH الخاص به.</string>

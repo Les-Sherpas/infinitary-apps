@@ -26,6 +26,22 @@ import { type PasswordMethod, passwordMethods, placeOwnKey } from "./sshPassword
 import { sshRefusal } from "./sshRefusal";
 
 /**
+ * A refusal as Join by its address answers it: only a program that reads
+ * `reach` hears where it could not reach, and the `route` step only one that
+ * also asked with `route` (`route-refusal-step.md`), since an older reader's
+ * closed schema rejects a step it does not know.
+ */
+export function joinRefusedAnswer(
+  options: JoinAtOptions,
+  refusal: JoinAtRefusal,
+  reach: RemoteLoginReach | undefined,
+): { refused: JoinAtRefusal; reach?: RemoteLoginReach } {
+  return options.reach && reach && (reach.step !== "route" || options.route)
+    ? { refused: refusal, reach }
+    : { refused: refusal };
+}
+
+/**
  * A refusal, with the two lines the feed said.
  * The message is those lines, one per line, so Settings can show them apart.
  */
@@ -143,9 +159,8 @@ export class AddressSignIn {
   async linkAt(text: string, options: JoinAtOptions, self: string | null): Promise<LinkAtAnswer> {
     const address = parseRemoteLoginAddress(text);
     if (!address) return { refused: "not-an-address" };
-    // Only a program that reads it hears where it could not reach.
     const refused = (refusal: JoinAtRefusal, reach: RemoteLoginReach | undefined) =>
-      options.reach && reach ? { refused: refusal, reach } : { refused: refusal };
+      joinRefusedAnswer(options, refusal, reach);
     const step = quietStep(address);
     try {
       const gated = await this.confirmHost(address, options.confirm);

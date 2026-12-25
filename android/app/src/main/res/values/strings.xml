@@ -2357,8 +2357,8 @@
     <string name="devicesReachKeyUnread">Could not read the SSH key of %1$s on port %2$s.</string>
     <string name="devicesReachNone">Could not reach %1$s.</string>
     <string name="devicesReachOrCommand">Then ask again, or add it with Run a command there.</string>
-    <string name="devicesReachRoute">Could not use the route your SSH settings give %1$s, so no password was typed there.</string>
-    <string name="devicesReachRouteWhy">Typing it would have handed the password to the proxy or jump host on that route. Use a route Infinitary can keep apart.</string>
+    <string name="devicesReachRoute">Could not read the route your SSH settings give %1$s, so no password was typed there.</string>
+    <string name="devicesReachRouteWhy">Infinitary types the password only when it can keep the proxy or jump host on that route apart from it. Check the ProxyCommand or ProxyJump for this address in your SSH settings.</string>
     <string name="devicesReachSend">The connection to %1$s dropped while sending Infinitary.</string>
     <string name="devicesReachSignIn">Could not reach %1$s to sign in, after reading its SSH key.</string>
     <string name="devicesReachSignInPort">Could not reach %1$s on port %2$s to sign in, after reading its SSH key.</string>

@@ -27,6 +27,7 @@ import {
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { type Socks5Proxy, startSocks5Proxy } from "../../../tests/helpers/socks5Proxy";
 import { SSH_SERVER_AVAILABLE, startSshServer } from "../../../tests/helpers/sshServer";
+import { joinRefusedAnswer } from "./addressSignIn";
 import { readHostKey } from "./hostKey";
 import { hostTrustSshOptions, knownHostsLine, preferHostKey } from "./hostTrust";
 import { OWN_KEY_COMMENT } from "./ownKey";
@@ -262,6 +263,8 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expect(savedText(root).some((text) => text.includes(INVENTED))).toBe(false);
     expect(JSON.stringify(at.said)).not.toContain(INVENTED);
     expectAskpassGone(2);
+    // The observer sees the askpass: once for the wrong password, once for the right one.
+    expect(sshd.askpassCalls()).toBe(2);
   }, 60_000);
 
   it("sends no password through a proxy to a Mac whose key is not the remembered one, though the proxy's helper and the settings ask for one", async () => {
@@ -299,6 +302,8 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expect(proxy.helperRuns()).toEqual([
       { askpass: false, required: false, display: false, asked: false },
     ]);
+    // Nothing asked the destination's askpass: no password was requested of it.
+    expect(sshd.askpassCalls()).toBe(0);
     expectAskpassGone(1);
   }, 30_000);
 
@@ -390,9 +395,13 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     // No password run started: nothing asked the askpass and no run was told to type.
     expect(sshd.askpassCalls()).toBe(0);
     expect(sshd.sshRuns().some((run) => run.args.includes("PubkeyAuthentication=no"))).toBe(false);
-    // Join by its address and Set up there carry that refusal with its step, and the words say it.
+    // Join by its address carries the step only to a reader that asked for it; an older one gets a valid bare refusal.
     if (typeof outcome === "string") throw new Error("Not refused.");
-    expect(joinAtAnswerSchema.parse({ refused: outcome.refusal, reach: outcome.reach })).toEqual({
+    const bare = joinRefusedAnswer({ reach: true }, outcome.refusal, outcome.reach);
+    expect(bare).toEqual({ refused: "unreachable" });
+    expect(joinAtAnswerSchema.parse(bare)).toEqual(bare);
+    const told = joinRefusedAnswer({ reach: true, route: true }, outcome.refusal, outcome.reach);
+    expect(joinAtAnswerSchema.parse(told)).toEqual({
       refused: "unreachable",
       reach: { step: "route" },
     });
@@ -403,7 +412,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
         ...(outcome.reach ? { reach: outcome.reach } : {}),
       })[0],
     ).toBe(
-      `Could not use the route your SSH settings give ${sshd.address}, so no password was typed there.`,
+      `Could not read the route your SSH settings give ${sshd.address}, so no password was typed there.`,
     );
   }, 30_000);
 

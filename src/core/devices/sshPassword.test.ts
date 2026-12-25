@@ -84,6 +84,8 @@ describe("the password, once", () => {
     const jumpedWords = jumped.options.join(" ");
     expect(jumpedWords).toContain("'-J' 'sam@a.test:2222' '--' 'ssh://kun@b.test:2200'");
     expect(jumpedWords).toContain("ProxyUseFdpass=no");
+    // The outer SSH reads the translated jump as a stream too, as a native jump would.
+    expect(jumped.options.filter((option) => option === "ProxyUseFdpass=no")).toHaveLength(1);
     // A proxy command runs in the shell SSH itself would have used.
     const shell = hostEnv().SHELL || "/bin/sh";
     const commanded = await isolatedRoute(
@@ -94,6 +96,7 @@ describe("the password, once", () => {
     expect(commanded.options.join(" ")).toContain(
       `${shellWord(shell)} -c 'nc -X 5 -x 127.0.0.1:1080 %h %p'`,
     );
+    expect(commanded.options).not.toContain("ProxyUseFdpass=no");
     const direct = await isolatedRoute(said("proxyjump none\nproxycommand none"), "sam@worker");
     expect(direct).toEqual({ options: ["-o", "ProxyCommand=none", "-o", "ProxyJump=none"] });
   });
@@ -107,7 +110,7 @@ describe("the password, once", () => {
     // and nothing on its input.
     const early = `"$SSH_ASKPASS" 'early' </dev/null >/dev/null`;
     // Whatever is written to SSH's input in the next second, as another reader of it would see.
-    const reader = (heard: string) => `timeout 1 cat > ${heard}`;
+    const reader = (heard: string) => `: > ${heard}; cat >> ${heard} & P=$!; sleep 1; kill $P`;
     const ours = (heard: string) => `"$SSH_ASKPASS" 'the password: ' > ${heard}`;
     const run = async (name: string, body: (heard: string) => string[]) => {
       const path = join(folder, name);
@@ -134,13 +137,20 @@ describe("the password, once", () => {
         password,
         timeoutMs: 5_000,
       });
-      return { outcome, password, heard: existsSync(heard) ? readFileSync(heard, "utf8") : "" };
+      return {
+        outcome,
+        password,
+        started: existsSync(heard),
+        heard: existsSync(heard) ? readFileSync(heard, "utf8") : "",
+      };
     };
     // A request with no match said at all, and one made before the match said, release nothing.
     const unmatched = await run("unmatched", (heard) => [early, reader(heard)]);
+    expect(unmatched.started).toBe(true);
     expect(unmatched.heard).toBe("");
     expect(unmatched.password.every((byte) => byte === 0)).toBe(true);
     const beforeMatch = await run("before", (heard) => [early, pin, reader(heard)]);
+    expect(beforeMatch.started).toBe(true);
     expect(beforeMatch.heard).toBe("");
     // SSH's own request after the match is answered, once.
     const matched = await run("matched", (heard) => [early, pin, ours(heard)]);

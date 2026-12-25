@@ -1990,8 +1990,8 @@
 "devicesReachKeyUnread" = "Nie udało się odczytać klucza SSH spod adresu %1$@ na porcie %2$@.";
 "devicesReachNone" = "Nie udało się połączyć z adresem %1$@.";
 "devicesReachOrCommand" = "Potem poproś ponownie albo dodaj go opcją „Uruchom tam polecenie”.";
-"devicesReachRoute" = "Nie można użyć trasy, którą ustawienia SSH wskazują dla %1$@, więc nie wpisano tam żadnego hasła.";
-"devicesReachRouteWhy" = "Wpisanie go przekazałoby hasło serwerowi proxy lub hostowi pośredniczącemu na tej trasie. Użyj trasy, którą Infinitary potrafi odizolować.";
+"devicesReachRoute" = "Nie można odczytać trasy, którą ustawienia SSH wskazują dla %1$@, więc nie wpisano tam żadnego hasła.";
+"devicesReachRouteWhy" = "Infinitary wpisuje hasło tylko wtedy, gdy może je utrzymać z dala od serwera proxy lub hosta pośredniczącego na tej trasie. Sprawdź ProxyCommand lub ProxyJump dla tego adresu w ustawieniach SSH.";
 "devicesReachSend" = "Połączenie z komputerem %1$@ zostało zerwane podczas wysyłania Infinitary.";
 "devicesReachSignIn" = "Po odczytaniu klucza SSH nie udało się połączyć z adresem %1$@, aby się zalogować.";
 "devicesReachSignInPort" = "Po odczytaniu klucza SSH nie udało się połączyć z adresem %1$@ na porcie %2$@, aby się zalogować.";
