@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { stripVTControlCharacters } from "node:util";
 import { RUNS_DIR, runName } from "../tests/e2e/runEvidence.ts";
 import { MAC_ONLY_TAG } from "../tests/e2e/tags.ts";
+import { playwrightCommand } from "./playwright-command.ts";
 
 /**
  * The run-alone pass (docs/testing.md, "Each test owns its prerequisites"):
@@ -181,14 +182,16 @@ function childEnv(json?: string): NodeJS.ProcessEnv {
 
 function listLater(files: string[]): AloneTest[] {
   if (files.length === 0) return [];
-  const listed = spawnSync(
-    "pnpm",
-    // --no-deps: a teardown lane ignores the file filter (tests/e2e/lanes.ts).
-    ["exec", "playwright", "test", "--list", "--no-deps", "--reporter=json", ...files],
-    { cwd: REPO_ROOT, env: childEnv(), encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
-  );
+  // --no-deps: a teardown lane ignores the file filter (tests/e2e/lanes.ts).
+  const list = playwrightCommand(["test", "--list", "--no-deps", "--reporter=json", ...files], childEnv());
+  const listed = spawnSync(list.command, list.args, {
+    cwd: REPO_ROOT,
+    env: list.env,
+    encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024,
+  });
   if (listed.status !== 0) {
-    throw new Error(`Listing the tests failed:\n${listed.stderr || listed.stdout}`);
+    throw new Error(`Listing the tests failed:\n${listed.error?.message || listed.stderr || listed.stdout}`);
   }
   return laterTests(JSON.parse(listed.stdout) as ListReport);
 }
@@ -239,8 +242,6 @@ function firstError(json: string): string | undefined {
  */
 export function aloneRunArguments(test: AloneTest, dir: string, tag?: string): string[] {
   return [
-    "exec",
-    "playwright",
     "test",
     `${E2E_DIR}/${test.file}:${test.line}`,
     `--project=${test.lane}`,
@@ -253,11 +254,16 @@ export function aloneRunArguments(test: AloneTest, dir: string, tag?: string): s
 function runAlone(test: AloneTest, out: string, tag: string | undefined): Promise<AloneResult> {
   const dir = join(out, `${basename(test.file, ".spec.ts")}-${test.line}-${test.lane}`);
   const json = join(dir, "e2e-results.json");
-  const args = aloneRunArguments(test, dir, tag);
+  const playwright = playwrightCommand(aloneRunArguments(test, dir, tag), childEnv(json));
   const started = Date.now();
   return new Promise((done) => {
-    const child = spawn("pnpm", args, { cwd: REPO_ROOT, env: childEnv(json) });
+    const child = spawn(playwright.command, playwright.args, { cwd: REPO_ROOT, env: playwright.env });
     let output = "";
+    // A failed start emits error, then close with a negative code: close reports this cause.
+    let startFailure: string | undefined;
+    child.on("error", (error) => {
+      startFailure = `Playwright did not start: ${error.message}`;
+    });
     child.stdout.on("data", (chunk) => {
       output += chunk;
     });
@@ -276,7 +282,7 @@ function runAlone(test: AloneTest, out: string, tag: string | undefined): Promis
         done({ ...test, status: "passed", seconds });
         return;
       }
-      const error = firstError(json) ?? output.trim().split("\n").slice(-20).join("\n");
+      const error = startFailure ?? firstError(json) ?? output.trim().split("\n").slice(-20).join("\n");
       done({ ...test, status: "failed", error: stripVTControlCharacters(error), seconds });
     });
   });

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "local-mac-journeys-playwright-group",
+      "reason": "Internal: the project's own journey runs start Playwright through its own command rather than pnpm, so on a Mac whose pnpm switches to the pinned version the local Mac journey route's Playwright runs stay in its load hold's process group and the line admits them; nothing a person using the app sees changes."
+    }
+  ]
+}
