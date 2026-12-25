@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "devices-md-one-sentence-per-line",
+      "reason": "Internal docs work: rewraps docs/devices.md to one sentence per line so the docs check passes again; no change to what people see."
+    }
+  ]
+}
