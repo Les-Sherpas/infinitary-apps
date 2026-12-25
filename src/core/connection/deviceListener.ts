@@ -3,22 +3,64 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { createServer, type Server } from "node:https";
 import { Server as NetServer, type Socket } from "node:net";
 import type { Duplex } from "node:stream";
+import { createSecureContext } from "node:tls";
 import { socketPeerAddress } from "../tailscale/callerTag";
 import type { PairedDevices } from "./connectionTypes";
 import { checkWhileWaiting, REQUEST_CHECKS_IDLE_MS } from "./requestChecks";
+
+// The signature algorithms a request for a device's key names. macOS's curl
+// (LibreSSL 3.3.6), with which a Mac being added reaches this home, reads at
+// most 32 and ends the handshake with a decode error past that: OpenSSL 4
+// (Node 26) names 33 of its own, adding SLH-DSA and SM2 to these 20, which
+// OpenSSL 3.5 (Node 24) names. BoringSSL, Electron's, refuses the list,
+// having no ML-DSA or ed448, so the app keeps its own nine; an OpenSSL
+// without ML-DSA refuses it too and keeps its own list, as before.
+const CLIENT_KEY_SIGALGS = [
+  "mldsa65",
+  "mldsa87",
+  "mldsa44",
+  "ecdsa_secp256r1_sha256",
+  "ecdsa_secp384r1_sha384",
+  "ecdsa_secp521r1_sha512",
+  "ed25519",
+  "ed448",
+  "ecdsa_brainpoolP256r1tls13_sha256",
+  "ecdsa_brainpoolP384r1tls13_sha384",
+  "ecdsa_brainpoolP512r1tls13_sha512",
+  "rsa_pss_pss_sha256",
+  "rsa_pss_pss_sha384",
+  "rsa_pss_pss_sha512",
+  "rsa_pss_rsae_sha256",
+  "rsa_pss_rsae_sha384",
+  "rsa_pss_rsae_sha512",
+  "rsa_pkcs1_sha256",
+  "rsa_pkcs1_sha384",
+  "rsa_pkcs1_sha512",
+].join(":");
+let clientKeySigalgs: { sigalgs?: string } | undefined;
+function clientKeySignatures(): { sigalgs?: string } {
+  if (!clientKeySigalgs) {
+    try {
+      createSecureContext({ sigalgs: CLIENT_KEY_SIGALGS });
+      clientKeySigalgs = { sigalgs: CLIENT_KEY_SIGALGS };
+    } catch {
+      clientKeySigalgs = {};
+    }
+  }
+  return clientKeySigalgs;
+}
 
 // TLS 1.3 only, with the key it is given - the home's own for devices,
 // the door's own for the local door - on every address including
 // loopback: a device checks the key before it sends anything, and
 // shows its own, which pairing reads. No session is resumed, so every
 // connection shows both keys again.
-// The local door asks for no client key: its folder's key admits, and
-// macOS's curl (LibreSSL 3.3.6), which infinitary-axi dials it with, ends
-// the handshake with a decode error when OpenSSL 4 (Node 26) asks for one.
+// The local door asks for no client key: its folder's key admits.
 const tlsWith = (identity: { key: string; cert: string }, asksClientKey: boolean) => ({
   key: identity.key,
   cert: identity.cert,
   requestCert: asksClientKey,
+  ...(asksClientKey ? clientKeySignatures() : {}),
   rejectUnauthorized: false,
   secureOptions: cryptoConstants.SSL_OP_NO_TICKET,
   minVersion: "TLSv1.3" as const,
