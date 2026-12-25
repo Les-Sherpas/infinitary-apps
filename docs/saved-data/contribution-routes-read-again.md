@@ -5,8 +5,9 @@ JSON null is the mark an earlier build saved after reading a project with no con
 That earlier rule recorded a fork only when the signed-in person owned it, so a fork another owner keeps, such as a team's, was marked read with no route.
 JSON false reads as checked with no route, as JSON null does, so the project's tasks start and publish as they did.
 Its next publication reads the host once more, and `RepoRegistry.readsContributionAgain` is the only reader that tells the two marks apart.
-A read that succeeds replaces the mark with whatever the current rule finds: JSON null for no route, or a saved route.
-For a project the sign-in can no longer push to, that route sends its tasks through a fork.
+A read that finds such a team's fork saves its route, which shows My fork in Settings and changes nothing about where the project's tasks go until the person picks a target.
+A read with any other answer replaces the mark with JSON null, so the project goes on as the earlier build left it,
+even when the sign-in can no longer push to it or the project is now the person's own fork.
 A read that fails keeps JSON false, so the publication goes on and the next one reads again.
 A saved route, with or without a fork, is left as it is.
 `RepoRegistry` is the only writer of routes and read marks after the migration.

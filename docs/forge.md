@@ -154,12 +154,15 @@ Not now on that card moves the change tasks it holds, those with no branch or wo
 The project keeps the confirmed fork and reuses it; its route stores host project identities, not credentials.
 A create request is marked attempted before sending, so a lost response is reconciled by reading for the fork and is never automatically repeated.
 A definite refusal clears that attempt and permits another explicit consent-button attempt.
-A fork that the person adds as a project asks once whether changes should contribute to its original project or stay in the fork.
+A fork of the person's own that they add as a project asks once whether changes should contribute to its original project or stay in the fork.
 Not now on that question does the same as on the fork card: the change tasks it holds move to local-only delivery, and a later task asks again.
 A fork another owner keeps, such as a team's, that the sign-in can push to records its original project and shows My fork as its target without asking.
-Until the person picks a target, that route only informs Settings: its tasks keep the project's own address, push settings and checks, and none waits.
+Until the person picks a target, that route only informs Settings:
+its tasks keep the project's own address, the person's own push settings, a push rewrite included, and the project's checks, and none waits.
+An address change that leaves that fork, even for its original project, drops the unpicked route, and the next publication reads the new address as an add would.
 A project an earlier build read with no route is read again at its next publication (`docs/saved-data/contribution-routes-read-again.md`).
-That read applies the rule above, so a project the sign-in can no longer push to gets the fork card; a host that cannot be read leaves the publication as it was, and the next one reads again.
+That read records only a team's fork, as above;
+any other answer leaves the project as the earlier build read it, and a host that cannot be read leaves the publication as it was, with the next one reading again.
 Settings → Projects exposes that choice as Target project, with Original project and My fork.
 The first destination choice works for an imported project with prepared working copies; those tasks keep their previous push and publication targets.
 A later destination change, including a team's fork's first switch to Original project, waits until the project's current code working copies finish.

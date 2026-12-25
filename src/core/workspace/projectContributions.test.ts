@@ -203,6 +203,52 @@ async function configuredTaskRemote(dir: string): Promise<string> {
   return git(dir, ["config", "--get", `branch.${branch}.remote`]);
 }
 
+/**
+ * Opens a task's pull request through the app's publication entry, which
+ * prepares its contribution first as the app's does, against a GitHub stand-in
+ * that records where it was asked to open.
+ */
+async function publishThroughApp(
+  tasks: TaskService,
+  repos: RepoRegistry,
+  service: ProjectContributions,
+  task: { id: string; branch: string; head: string },
+) {
+  const locations: ForgeLocation[] = [];
+  const open = vi.fn(async () => ({
+    number: 1,
+    url: "https://github.com/contributor/project/pull/1",
+    branch: task.branch,
+    headSha: task.head,
+  }));
+  const forgeFor = createForgeResolver({
+    github: (location) => {
+      locations.push(location);
+      return {
+        kind: "github",
+        host: "github.com",
+        place: "GitHub",
+        changeFor: async () => null,
+        defaultBranch: async () => "main",
+        openChange: open,
+      } as unknown as Forge;
+    },
+  });
+  const said = await createChangeDelivery({
+    tasks,
+    repos,
+    forgeFor,
+    prepareContribution: (taskId) => service.prepareTask(taskId, tasks),
+  }).publication.open(task.id, {
+    title: "docs: update an example",
+    body: "An example change.",
+  });
+  const opened = locations.at(-1);
+  const located = new ChangeContext({ tasks, repos, forgeFor }).locate(task.id);
+  if ("said" in located) throw new Error(located.said);
+  return { said, open, opened, checksOf: projectOf(located) };
+}
+
 describe("approved once-per-project contribution consent", () => {
   // Regression: an effective local-only delivery never needs contribution discovery or loses its ordinary completion path.
   it("leaves local-only publication independent of host reads and an inherited contribution route", async () => {
@@ -1255,25 +1301,26 @@ describe("approved once-per-project contribution consent", () => {
       branch: team.branch,
       status: "idle",
     });
-    expect(await service.prepareTask(first.id, tasks)).toBeUndefined();
-    expect(tasks.get(first.id)?.delivery?.publicationOrigin).toBeUndefined();
-    expect(tasks.get(first.id)?.delivery?.contribution).toBeUndefined();
-    const context = new ChangeContext({
-      tasks,
-      repos: world.repos,
-      forgeFor: createForgeResolver({
-        github: () => ({ kind: "github" }) as unknown as Forge,
-      }),
-    });
-    const located = context.locate(first.id);
-    if ("said" in located) throw new Error(located.said);
-    expect(projectOf(located)).toEqual({ project: world.repo.id });
     const teamHead = await world.commit(team.cwd, "A change in the team's fork\n");
     await git(team.cwd, ["push", "--quiet", "origin", "HEAD"]);
     expect(await git(pushedDir, ["rev-parse", `refs/heads/${team.branch}`])).toBe(teamHead);
     await expect(
       git(world.forkDir, ["show-ref", "--verify", `refs/heads/${team.branch}`]),
     ).rejects.toThrow();
+    const published = await publishThroughApp(tasks, world.repos, service, {
+      id: first.id,
+      branch: team.branch,
+      head: teamHead,
+    });
+    expect(published.open, published.said).toHaveBeenCalledWith(
+      expect.objectContaining({ branch: team.branch, base: "main" }),
+    );
+    expect(published.opened).toMatchObject({ owner: "contributor", name: "project" });
+    expect(published.opened?.source).toBeUndefined();
+    expect(tasks.get(first.id)?.delivery?.publicationOrigin).toBeUndefined();
+    expect(tasks.get(first.id)?.delivery?.contribution).toBeUndefined();
+    // The project, not an address, owns the task's checks, so its check policy applies.
+    expect(published.checksOf).toEqual({ project: world.repo.id });
     await workspace.removeTaskWorktree(team);
     await service.choose(world.repo.id, "upstream");
     expect(world.repos.get(world.repo.id)?.origin).toBe(world.upstream.origin);
@@ -1396,17 +1443,37 @@ describe("approved once-per-project contribution consent", () => {
     expect(repos.readsContributionAgain("other")).toBe(false);
     const tasks = new TaskService({ db, strict: true });
     const service = world.make(undefined, tasks, repos);
-    const task = seedTask(tasks, {
-      id: "upgraded-publication",
-      title: "Update an example",
-      repoId: world.repo.id,
-      status: "queued",
-    });
+    const workspace = new WorkspaceService(world.paths, { pool: false });
+    const published = async (id: string) => {
+      const copy = await workspace.createTaskWorktree(id, world.folder);
+      seedTask(tasks, {
+        id: copy.taskId,
+        title: "Update an example",
+        repoId: world.repo.id,
+        repoDir: world.folder,
+        worktreeDir: copy.cwd,
+        branch: copy.branch,
+        status: "idle",
+      });
+      const head = await world.commit(copy.cwd, `A change for ${id}\n`);
+      const result = await publishThroughApp(tasks, repos, service, {
+        id: copy.taskId,
+        branch: copy.branch,
+        head,
+      });
+      expect(result.open, result.said).toHaveBeenCalledWith(
+        expect.objectContaining({ branch: copy.branch, base: "main" }),
+      );
+      expect(result.opened).toMatchObject({ owner: "contributor", name: "project" });
+      expect(tasks.get(copy.taskId)?.delivery?.publicationOrigin).toBeUndefined();
+      expect(result.checksOf).toEqual({ project: world.repo.id });
+      await workspace.removeTaskWorktree(copy);
+    };
     // A host that cannot be read keeps the earlier answer, so the publication goes on.
     world.operations.inspect = async () => {
       throw new Error("GitHub did not answer");
     };
-    expect(await service.prepareTask(task.id, tasks)).toBeUndefined();
+    await published("upgraded-unread");
     expect(repos.get(world.repo.id)?.contribution).toBeUndefined();
     expect(repos.readsContributionAgain(world.repo.id)).toBe(true);
     world.operations.inspect = async () => ({
@@ -1415,7 +1482,7 @@ describe("approved once-per-project contribution consent", () => {
       owned: false,
       parent: world.upstream,
     });
-    expect(await service.prepareTask(task.id, tasks)).toBeUndefined();
+    await published("upgraded-read");
     expect(repos.get(world.repo.id)?.contribution).toEqual({
       upstream: world.upstream,
       fork: world.fork,
@@ -1423,7 +1490,82 @@ describe("approved once-per-project contribution consent", () => {
       chosen: false,
     });
     expect(repos.readsContributionAgain(world.repo.id)).toBe(false);
-    expect(tasks.get(task.id)?.delivery?.publicationOrigin).toBeUndefined();
+  });
+
+  // The upgrade's read looks only for the team's fork the earlier rule
+  // missed: a project it read with no route keeps publishing as it did,
+  // whatever else the host answers now.
+  it.each([
+    { reading: "push access lost", facts: { canPush: false, owned: false } },
+    { reading: "now an owned fork", facts: { canPush: true, owned: true, parent: true } },
+  ])(
+    "keeps an upgraded project read with no route as it was when the host reads $reading",
+    async ({ facts }) => {
+      const dir = tmpUserData();
+      const older = openDatabase(dir, MIGRATIONS.indexOf(readRoutesAgain));
+      const world = await fixture(true, "github.com", older);
+      world.repos.markContributionChecked(world.repo.id);
+      older.close();
+      const db = openDatabase(dir);
+      databases.push(db);
+      const repos = new RepoRegistry(db, world.paths.fleetDir);
+      const tasks = new TaskService({ db, strict: true });
+      const service = world.make(undefined, tasks, repos);
+      world.operations.inspect = async () => ({
+        project: world.fork,
+        canPush: facts.canPush,
+        owned: facts.owned,
+        ...(facts.parent ? { parent: world.upstream } : {}),
+      });
+      const findFork = vi.spyOn(world.operations, "findFork");
+      const workspace = new WorkspaceService(world.paths, { pool: false });
+      const copy = await workspace.createTaskWorktree("upgraded-direct", world.folder);
+      seedTask(tasks, {
+        id: copy.taskId,
+        title: "Update an example",
+        repoId: world.repo.id,
+        repoDir: world.folder,
+        worktreeDir: copy.cwd,
+        branch: copy.branch,
+        status: "idle",
+      });
+      const head = await world.commit(copy.cwd, "A change in an upgraded project\n");
+      const result = await publishThroughApp(tasks, repos, service, {
+        id: copy.taskId,
+        branch: copy.branch,
+        head,
+      });
+      expect(result.open, result.said).toHaveBeenCalledWith(
+        expect.objectContaining({ branch: copy.branch, base: "main" }),
+      );
+      expect(result.opened).toMatchObject({ owner: "contributor", name: "project" });
+      expect(repos.get(world.repo.id)?.contribution).toBeUndefined();
+      expect(repos.get(world.repo.id)?.contributionChecked).toBe(true);
+      expect(repos.readsContributionAgain(world.repo.id)).toBe(false);
+      expect(repos.get(world.repo.id)?.origin).toBe(world.fork.origin);
+      expect(world.cards).toEqual([]);
+      expect(findFork).not.toHaveBeenCalled();
+      expect(tasks.get(copy.taskId)?.delivery?.publicationOrigin).toBeUndefined();
+      await workspace.removeTaskWorktree(copy);
+    },
+  );
+
+  // An unchosen route describes the fork it was read from, so Settings must
+  // not keep showing My fork once the project's address is the original's.
+  it("drops a team fork's unchosen route when the project's address moves to its original", async () => {
+    const world = await fixture();
+    world.operations.inspect = async () => ({
+      project: world.fork,
+      canPush: true,
+      owned: false,
+      parent: world.upstream,
+    });
+    await world.make().discover(world.repo.id);
+    world.repos.configure(world.repo.id, { origin: "git@github.com:contributor/project.git" });
+    expect(world.repos.get(world.repo.id)?.contribution?.chosen).toBe(false);
+    world.repos.configure(world.repo.id, { origin: world.upstream.origin });
+    expect(world.repos.get(world.repo.id)?.contribution).toBeUndefined();
+    expect(world.repos.get(world.repo.id)?.contributionChecked).toBeUndefined();
   });
 
   // The captain chose Build locally for the fork card's Not now.

@@ -37,8 +37,41 @@ const offerCardId = (repoId: string) => `card-project-contribution-${repoId}`;
 function forkRoute(facts: ContributionFacts): ContributionRoute | undefined {
   if (!facts.parent) return undefined;
   if (facts.owned) return { upstream: facts.parent, fork: facts.project, destination: null };
-  if (facts.canPush === true)
-    return { upstream: facts.parent, fork: facts.project, destination: "fork", chosen: false };
+  return teamForkRoute(facts);
+}
+
+function teamForkRoute(facts: ContributionFacts): ContributionRoute | undefined {
+  return facts.parent && !facts.owned && facts.canPush === true
+    ? { upstream: facts.parent, fork: facts.project, destination: "fork", chosen: false }
+    : undefined;
+}
+
+/** Why a route cannot be this project's; undefined when it can. */
+function hostRefusal(repo: RepoView, route: ContributionRoute): Error | undefined {
+  if (
+    ![route.upstream, route.fork].some(
+      (project) => project && contributionOriginMatches(project, repo.origin, repo.host?.kind),
+    )
+  )
+    return new Error(
+      "The project's address changed. Read its contribution settings again before creating or using a fork.",
+    );
+  for (const project of [route.upstream, route.fork].filter((item) => item !== null)) {
+    const where = forgeOf(project.origin);
+    const url = new URL(project.origin);
+    if (
+      url.protocol !== "https:" ||
+      url.origin !==
+        (repo.origin?.startsWith("https://")
+          ? new URL(repo.origin).origin
+          : `https://${repo.host?.name}`) ||
+      url.username ||
+      url.password ||
+      where.host !== repo.host?.name ||
+      !contributionOriginMatches(project, project.origin, repo.host?.kind)
+    )
+      return new Error("The host did not confirm a fork on this project's own host.");
+  }
   return undefined;
 }
 
@@ -158,13 +191,11 @@ export class ProjectContributions {
     }
     const contributions = this.options.forgeFor(repo).contributions;
     if (!contributions) return;
-    // An earlier build's answer stands while the host cannot be read again,
-    // so the project publishes as it did and its next publication reads again.
-    const read = await readRoute(contributions).catch((error: unknown) => {
-      if (refresh) return undefined;
-      throw error;
-    });
-    if (!read) return;
+    if (refresh) {
+      await this.readAgainAfterUpgrade(repo, contributions);
+      return;
+    }
+    const read = await readRoute(contributions);
     if (!read.route) {
       this.options.repos.markContributionChecked(repo.id);
       return;
@@ -216,31 +247,28 @@ export class ProjectContributions {
   }
 
   private checkHost(repo: RepoView, raw: ContributionRoute): void {
-    const route = contributionRouteSchema.parse(raw);
-    if (
-      ![route.upstream, route.fork].some(
-        (project) => project && contributionOriginMatches(project, repo.origin, repo.host?.kind),
-      )
-    )
-      throw new Error(
-        "The project's address changed. Read its contribution settings again before creating or using a fork.",
-      );
-    for (const project of [route.upstream, route.fork].filter((item) => item !== null)) {
-      const where = forgeOf(project.origin);
-      const url = new URL(project.origin);
-      if (
-        url.protocol !== "https:" ||
-        url.origin !==
-          (repo.origin?.startsWith("https://")
-            ? new URL(repo.origin).origin
-            : `https://${repo.host?.name}`) ||
-        url.username ||
-        url.password ||
-        where.host !== repo.host?.name ||
-        !contributionOriginMatches(project, project.origin, repo.host?.kind)
-      )
-        throw new Error("The host did not confirm a fork on this project's own host.");
-    }
+    const refusal = hostRefusal(repo, contributionRouteSchema.parse(raw));
+    if (refusal) throw refusal;
+  }
+
+  /**
+   * The upgrade's read of a project an earlier build read with no route
+   * (docs/saved-data/contribution-routes-read-again.md) records only the
+   * team's fork that rule missed, whose route moves nothing until the person
+   * picks a target. Any other answer keeps the project as that build left
+   * it: a fork route or a fork card here would change where its existing work
+   * goes, or hold it, with nobody having chosen. A host that cannot be read
+   * keeps the mark, so the publication goes on and the next one reads again.
+   */
+  private async readAgainAfterUpgrade(
+    repo: RepoView,
+    contributions: NonNullable<Pick<Forge, "contributions">["contributions"]>,
+  ): Promise<void> {
+    const facts = await contributions.inspect().catch(() => undefined);
+    if (!facts) return;
+    const route = contributionRouteSchema.safeParse(teamForkRoute(facts));
+    if (route.success && !hostRefusal(repo, route.data)) this.saveRoute(repo.id, route.data);
+    else this.options.repos.markContributionChecked(repo.id);
   }
 
   private offer(repo: RepoView): void {

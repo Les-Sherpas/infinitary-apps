@@ -17,6 +17,7 @@ import {
   type ContributionRoute,
   contributionOriginMatches,
   contributionRouteSchema,
+  routesWork,
 } from "@shared/contributions";
 import { forgeOf, type KnownForgeHost } from "@shared/forge";
 import * as m from "@shared/i18n/messages.generated";
@@ -904,13 +905,17 @@ export class RepoRegistry {
             id,
           );
         forgetProjectServers(this.db);
+        // An unchosen route describes the fork it was read from, so an
+        // address that leaves the fork, even for its original, drops it.
         if (
           changes.origin !== undefined &&
           origin !== repo.origin &&
           (!repo.contribution ||
-            ![repo.contribution.upstream, repo.contribution.fork].some(
-              (project) => project && contributionOriginMatches(project, origin, where.kind),
-            ))
+            !(
+              routesWork(repo.contribution)
+                ? [repo.contribution.upstream, repo.contribution.fork]
+                : [repo.contribution.fork]
+            ).some((project) => project && contributionOriginMatches(project, origin, where.kind)))
         )
           this.db.prepare("UPDATE repos SET contribution_json = NULL WHERE id = ?").run(id);
         if (changes.costLimit !== undefined)

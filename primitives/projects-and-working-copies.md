@@ -46,7 +46,8 @@ A dispatch starts the task's worktree from `origin`'s default branch fetched at 
 A contributing project's origin fetches the original project and pushes task branches to its verified fork, leaving the fork's own default branch unchanged.
 That fork is the person's own, or a team's the sign-in can push to ([the forge seam](../docs/forge.md), "Contributing through an owned fork").
 Its app-authored project-change card owns fork creation consent and an imported owned fork's destination choice, including an existing project whose prepared tasks keep their original targets.
-A team's fork the sign-in can push to asks nothing: it shows My fork, unchosen, and its tasks keep the project's own addresses until Target project changes.
+A team's fork the sign-in can push to asks nothing: it shows My fork, unchosen, and its tasks keep the project's own addresses until Target project changes;
+an address that leaves the fork drops that route.
 Target project in Settings changes a previously selected destination once existing code working copies finish.
 Task-owned native remotes bind prepared task branches independently of the shared folder, including a new, pooled or moved copy.
 The host's `git worktree` commands and task-remote configuration writes run one at a time per canonical common Git directory, so concurrent starts and pool maintenance never read another command's unfinished administrative files.
