@@ -289,6 +289,7 @@ const PROXY_PROGRAM = /^(?:\/[A-Za-z0-9._+/-]+\/)?(nc|ncat|netcat|connect)$/;
  */
 function socks5Client(tools: SystemTools, proxy: Socks5Endpoint, target: Socks5Endpoint): string {
   const [dd, od, tr, cat] = [tools.dd, tools.od, tools.tr, tools.cat].map(shellWord);
+  // i18n-exempt: a shell script run by the system's bash, never shown to a person.
   return [
     `#!${tools.bash}`,
     `PATH=${NO_SEARCH_PATH}`,
@@ -404,6 +405,7 @@ export async function isolatedRoute(
 
 /** The `ProxyCommand` of the run's own: the script at `client` in a bounded environment with no askpass in reach, and no word of the route. */
 function socks5ProxyCommand(tools: SystemTools, client: string): string {
+  // i18n-exempt: an ssh option handed to the client, never shown to a person.
   return `ProxyCommand=${shellWord(tools.env)} -i PATH=${NO_SEARCH_PATH} ${shellWord(tools.bash)} ${shellWord(client)} 2>/dev/null`;
 }
 

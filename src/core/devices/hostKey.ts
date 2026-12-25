@@ -93,6 +93,7 @@ export function resolveDestination(
     const user = /^user (\S+)$/m.exec(ran.stdout)?.[1];
     const fdpass = /^proxyusefdpass (yes|no)$/m.exec(ran.stdout)?.[1];
     const transport = [
+      // i18n-exempt: ssh option names, never shown to a person.
       ["ciphers", "Ciphers"],
       ["macs", "MACs"],
       ["kexalgorithms", "KexAlgorithms"],
@@ -163,6 +164,7 @@ function readThroughProxy(
       // SSH fills in %t and %K itself, the key's type and its base64, and
       // reads the command's output as known hosts: it prints nothing.
       "-o",
+      // i18n-exempt: an ssh option running a shell snippet, never shown to a person.
       `KnownHostsCommand=/bin/sh -c 'echo "$0 $1" >> "$${OFFERED_FILE}"' %t %K`,
       "-o",
       "ForwardAgent=no",
