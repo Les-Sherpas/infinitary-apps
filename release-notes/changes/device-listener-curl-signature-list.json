@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "device-listener-curl-signature-list",
+      "reason": "Internal: under plain Node the device listener's request for a client key names the 20 signature algorithms OpenSSL 3.5 names, so the Remote Login and join tests pass on Node 26, whose 33 macOS's curl cannot read; the app's own runtime refuses that list and keeps its own request, so nothing a person sees changes."
+    }
+  ]
+}
