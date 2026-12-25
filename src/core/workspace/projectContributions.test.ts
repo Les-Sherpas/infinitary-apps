@@ -1405,6 +1405,49 @@ describe("approved once-per-project contribution consent", () => {
     expect(world.create).not.toHaveBeenCalled();
   });
 
+  // Kept from before team forks were read: a held project the host now reads
+  // as the person's own fork stays on its hold and fork card. Recording that
+  // fork here would save its route after a working-copy wait in which
+  // Settings can change the project's address.
+  it("keeps a held project on its fork card when the host now reads it as the person's own fork", async () => {
+    const world = await fixture(false);
+    const tasks = new TaskService({ db: world.db, strict: true });
+    const service = world.make(undefined, tasks);
+    await service.discover(world.repo.id);
+    const task = seedTask(tasks, {
+      id: "held-start",
+      title: "Update an example",
+      repoId: world.repo.id,
+      status: "queued",
+    });
+    expect(await service.prepareTask(task.id, tasks, false)).toContain(
+      "contribution card needs the captain's choice",
+    );
+    const held = world.repos.get(world.repo.id)?.contribution;
+    const card = world.offer();
+    world.operations.inspect = async () => ({
+      project: world.upstream,
+      canPush: true,
+      owned: true,
+      parent: {
+        id: 7,
+        fullName: "maintainers/project",
+        origin: "https://github.com/maintainers/project.git",
+      },
+    });
+    expect(await service.prepareTask(task.id, tasks, false)).toContain(
+      "contribution card needs the captain's choice",
+    );
+    expect(world.repos.get(world.repo.id)?.contribution).toEqual(held);
+    expect(world.offer().id).toBe(card.id);
+    expect(world.offer().actions.map((action) => action.id)).toEqual(
+      card.actions.map((action) => action.id),
+    );
+    expect(world.withdrawn).toEqual([]);
+    expect(tasks.get(task.id)?.delivery?.publicationOrigin).toBeUndefined();
+    expect(world.create).not.toHaveBeenCalled();
+  });
+
   // The same ask for a team fork added before the fix, which the earlier rule
   // marked read with no route: the upgrade has it read again.
   it("reads a project marked read with no route again after the upgrade, and keeps saved routes", async () => {

@@ -177,7 +177,11 @@ export class ProjectContributions {
       if (!repo.contribution.fork) {
         const facts = await this.readAgain(repo);
         if (!this.answersFor(repo)) return;
-        if (facts?.canPush === true) await this.release(repo, facts);
+        // A project now read as the person's own fork keeps its hold: its
+        // route would be saved only after its working copies are prepared, a
+        // wait in which Settings can change the address.
+        if (facts?.canPush === true && !(facts.owned && facts.parent))
+          await this.release(repo, facts);
         else this.offer(repo);
       } else if (repo.contribution.destination === null) this.offer(repo);
       else if (routesWork(repo.contribution)) {
@@ -235,17 +239,16 @@ export class ProjectContributions {
   }
 
   /**
-   * Push access granted: a project that is itself a fork records it as a
-   * first read would. The fork card goes only once the new answer is saved,
-   * so a refused route keeps both the hold and the card that explains it.
+   * Push access granted: a team's fork records its original project, and any
+   * other project drops the hold. The fork card goes only once the new answer
+   * is saved, so a refused route keeps both the hold and the card that
+   * explains it.
    */
   private async release(repo: RepoView, facts: ContributionFacts): Promise<void> {
-    const route = forkRoute(facts);
+    const route = teamForkRoute(facts);
     if (route) await this.record(repo, facts.project, route);
     else this.announce(this.options.repos.markContributionChecked(repo.id));
-    // The question about the person's own fork has revised the fork card in place, under its id.
-    if (route?.destination !== null)
-      this.options.withdraw?.(offerCardId(repo.id), "push-access-granted");
+    this.options.withdraw?.(offerCardId(repo.id), "push-access-granted");
   }
 
   /**

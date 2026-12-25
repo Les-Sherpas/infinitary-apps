@@ -147,9 +147,9 @@ Its project identity names the repository by its HTTPS clone address, `scm/<key>
 Its fork is a repository whose parent is the project, in a workspace the person administers (`/forks?role=admin`); a new fork goes to the person's own workspace, or the only one they administer, and with several to choose from nothing is sent and the refusal asks the person to make the fork on Bitbucket.
 A project the sign-in cannot push to uses an existing verified owned fork, or asks on an app-authored project-change card before creating one.
 Until that card is answered, every start and publication in the project waits, and each one reads the sign-in's push access again.
-Once the sign-in can push, the project is read as a first add would read it.
-A project that is no fork drops its route, and its tasks go on as ordinary pull requests; one that is itself a fork records its original project, as below.
-The fork card is taken down only once that answer is saved, or revised in place into the question for the person's own fork.
+Once the sign-in can push, a project that is no fork drops its route, and its tasks go on as ordinary pull requests; a team's fork records its original project, as below.
+A project the host now reads as the person's own fork keeps the hold and the fork card.
+The fork card is taken down only once that answer is saved.
 Not now on that card moves the change tasks it holds, those with no branch or working copy yet, to local-only delivery, so they start and end as local branches; the route stays, and a later task asks again.
 The project keeps the confirmed fork and reuses it; its route stores host project identities, not credentials.
 A create request is marked attempted before sending, so a lost response is reconciled by reading for the fork and is never automatically repeated.
