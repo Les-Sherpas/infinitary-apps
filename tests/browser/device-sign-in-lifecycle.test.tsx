@@ -217,8 +217,6 @@ test("a card's sign-in for another computer lands on its row in that computer's 
   }
 });
 
-// The bug (INA-8): a move's second GitHub.com account reached the window as the home's own key
-// and opened the GitHub Enterprise key form; a worker signed in as another account started nothing.
 const OCTO = {
   host: "github.com",
   key: "github.com",
@@ -231,22 +229,56 @@ const OCTO = {
   accountAddress: { name: "octo", email: "583231+octo@users.noreply.github.com" },
   since: 1798154893862,
 } as const;
-const withOcto: DeviceSignIns = {
-  ...DEVICE,
-  signIns: {
-    ...(DEVICE.signIns as NonNullable<DeviceSignIns["signIns"]>),
-    forges: {
-      signIns: [OCTO],
-      hosts: [{ host: "github.com", name: "GitHub" }],
-      servers: [{ kind: "github", name: "GitHub Enterprise" }],
+const OCTO_WORK = {
+  ...OCTO,
+  key: "github.com+f7f4507bf1a9ee6f",
+  user: "7310442",
+  login: "octo-work",
+} as const;
+const GHE = {
+  host: "ghe.example.com",
+  key: "ghe.example.com",
+  user: "42",
+  name: "GitHub Enterprise",
+  login: "ghe-user",
+  state: "ok",
+  commitIdentity: null,
+  identityRevision: OCTO.identityRevision,
+  since: OCTO.since,
+} as const;
+const workerWith = (
+  signIns: readonly object[],
+  hosts: readonly object[] = [{ host: "github.com", name: "GitHub" }],
+): DeviceSignIns =>
+  ({
+    ...DEVICE,
+    signIns: {
+      ...(DEVICE.signIns as NonNullable<DeviceSignIns["signIns"]>),
+      forges: {
+        signIns,
+        hosts,
+        servers: [{ kind: "github", name: "GitHub Enterprise" }],
+      },
     },
-  },
-} as unknown as DeviceSignIns;
+  }) as unknown as DeviceSignIns;
+const FLOW: DeviceSignInFlow = {
+  signInId: "forge-sign-in",
+  deviceId: "work",
+  providerId: "github.com",
+  target: "forge",
+  phase: "running",
+  notice: NOTICE,
+  link: NOTICE.url,
+};
 
-async function openPending(account: string, name: string) {
+/** The move's button for one missing account, beside the worker's group it opens. */
+async function clickMissing(
+  worker: DeviceSignIns,
+  forge: { host: string; account: string; name: string },
+) {
   const bridge = fakeBridge({
     "inf:devices:shown": { shown: true },
-    "inf:devices:sign-ins": [withOcto],
+    "inf:devices:sign-ins": [worker],
     "inf:forges:sign-in": () => ({ signInId: "forge-sign-in" }),
   });
   Object.defineProperty(window, "infinitary", { configurable: true, value: bridge.api });
@@ -256,45 +288,111 @@ async function openPending(account: string, name: string) {
   root.render(
     <>
       <div data-ready-list>
-        <SignInsThere
-          deviceId="work"
-          missing={{ providers: [], forges: [{ host: "github.com", account, name }] }}
-        />
+        <SignInsThere deviceId="work" missing={{ providers: [], forges: [forge] }} />
       </div>
       <DeviceForgeRows />
     </>,
   );
   await shown('[data-forge-group="work"]');
   const ready = await shown("[data-ready-list]");
-  await userEvent.click(button(ready, `Sign in to ${name} there`));
+  await userEvent.click(button(ready, `Sign in to ${forge.name} there`));
   await expect.poll(() => useShellStore.getState().pendingDeviceForgeSignIn).toBeNull();
   await afterNextFrame();
   return {
     bridge,
+    publish: (device: DeviceSignIns) => {
+      bridge.answer("inf:devices:sign-ins", [device]);
+      bridge.push("inf:devices:sign-ins", [device]);
+    },
     done: () => {
       root.unmount();
       mount.remove();
     },
   };
 }
+const steps = () => document.querySelectorAll('[data-sign-in-step="github.com"]');
 
-test("a missing second GitHub.com account starts the host's device flow on a worker signed in as the first", async () => {
-  const { bridge, done } = await openPending("7310442", "GitHub (octo-work)");
+// The bug (INA-8): the home's own key for a second account reached the window as the host and
+// opened the GitHub Enterprise key form; a worker signed in as another account started nothing.
+test("a missing second GitHub.com account starts the host's device flow, draws its code once and ends with both accounts", async () => {
+  const { bridge, publish, done } = await clickMissing(workerWith([OCTO]), {
+    host: "github.com",
+    account: "7310442",
+    name: "GitHub (octo-work)",
+  });
   try {
     await expect
       .poll(() => bridge.requests("inf:forges:sign-in"))
       .toEqual([["github.com", "work"]]);
     expect(document.querySelector("[data-forge-key-form]")).toBeNull();
+    // The worker's flow runs while it holds two github.com rows: the code shows under the first alone.
+    publish({ ...workerWith([OCTO, OCTO_WORK]), flows: [FLOW] });
+    await expect.poll(() => steps().length).toBe(1);
+    expect(steps()[0]?.textContent).toContain(NOTICE.userCode);
+    expect(
+      steps()[0]?.closest("[data-forge-block]")?.querySelector("[data-device-forge-row]")
+        ?.textContent,
+    ).toContain("octo");
+    // The approval completes: both accounts show and no code is left.
+    publish({ ...workerWith([OCTO, OCTO_WORK]), flows: [] });
+    await expect.poll(() => steps().length).toBe(0);
+    expect(document.querySelectorAll('[data-device-forge-row="work"]')).toHaveLength(2);
   } finally {
     done();
   }
 });
 
 test("an account the worker already holds starts no flow", async () => {
-  const { bridge, done } = await openPending("583231", "GitHub (octo)");
+  const { bridge, done } = await clickMissing(workerWith([OCTO, OCTO_WORK]), {
+    host: "github.com",
+    account: "583231",
+    name: "GitHub (octo)",
+  });
   try {
     expect(bridge.requests("inf:forges:sign-in")).toEqual([]);
     expect(document.querySelector("[data-forge-key-form]")).toBeNull();
+  } finally {
+    done();
+  }
+});
+
+test("the first account, named with its number, starts the host's device flow on a worker with no sign-in", async () => {
+  const { bridge, done } = await clickMissing(workerWith([]), {
+    host: "github.com",
+    account: "583231",
+    name: "GitHub",
+  });
+  try {
+    await expect
+      .poll(() => bridge.requests("inf:forges:sign-in"))
+      .toEqual([["github.com", "work"]]);
+  } finally {
+    done();
+  }
+});
+
+test("a GitHub Enterprise account, named with its number, opens that host's key form once", async () => {
+  const worker = workerWith(
+    [GHE],
+    [
+      { host: "github.com", name: "GitHub" },
+      {
+        host: "ghe.example.com",
+        name: "GitHub Enterprise",
+        server: { kind: "github", name: "GitHub Enterprise" },
+      },
+    ],
+  );
+  const { bridge, done } = await clickMissing(worker, {
+    host: "ghe.example.com",
+    account: "42",
+    name: "GitHub Enterprise",
+  });
+  try {
+    const form = await shown("[data-forge-key-form]");
+    expect(form.getAttribute("data-forge-key-form")).toBe("ghe.example.com");
+    expect(document.querySelectorAll("[data-forge-key-form]")).toHaveLength(1);
+    expect(bridge.requests("inf:forges:sign-in")).toEqual([]);
   } finally {
     done();
   }

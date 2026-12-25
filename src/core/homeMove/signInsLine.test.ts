@@ -101,6 +101,24 @@ describe("the move's Ready list note on sign-ins", () => {
       ]);
     });
 
+    it("offers a further GitHub Enterprise account by its server's name and number", async () => {
+      const read = await signInsLine(
+        {
+          providers: () => [],
+          forges: () => [
+            { host: "ghe.example.com+0a1b2c3d4e5f6a7b", user: "42", name: "GitHub Enterprise" },
+          ],
+          firstMateProvider: () => null,
+          signInsThere: async () => ({ providers: [], forges: [] }),
+        },
+        "mini",
+        "Mac mini",
+      );
+      expect(read.missing?.forges).toEqual([
+        { host: "ghe.example.com", account: "42", name: "GitHub Enterprise" },
+      ]);
+    });
+
     it("keeps the warning while the destination holds only the other account, and clears it once it holds both", async () => {
       // The host-only name "github.com" held there by another account never counts for this one.
       expect((await there(["github.com#583231"])).gaps[0]?.text).toBe(

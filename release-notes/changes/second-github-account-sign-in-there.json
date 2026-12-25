@@ -6,8 +6,14 @@
       "area": "devices",
       "title": "Moving your first mate: a second GitHub account signs in on the new computer",
       "body": "When the computer you move to is signed in to only one of your GitHub.com accounts, Sign in to GitHub there now shows that computer's GitHub link and code for the other account, instead of a GitHub Enterprise form. The warning clears once that account, not another one, is signed in there.",
-      "noPicture": "The new code appears only on a second computer in the middle of a move, which cannot be staged as a still picture here.",
-      "provenance": { "origin": "change" }
+      "provenance": {
+        "origin": "change"
+      },
+      "picture": {
+        "dark": "second-github-account-sign-in-there-dark.webp",
+        "light": "second-github-account-sign-in-there-light.webp",
+        "alt": "Settings, Integrations, a Debian worker signed in as octo, showing a GitHub link and one code to enter for the second account, under the Sign in to GitHub (octo-work) there button"
+      }
     }
   ],
   "exclusions": []

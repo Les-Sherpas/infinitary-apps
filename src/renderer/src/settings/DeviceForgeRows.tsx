@@ -178,9 +178,12 @@ export function DeviceForgeRows() {
       landOnForge(pending);
       // A requested account is signed in there when one of the host's rows holds
       // it; another account's row leaves it to sign in beside that one.
-      const startsHere = pending.account
-        ? !onHost.some((entry) => entry.signIn?.user === pending.account)
-        : !row.signIn || row.server;
+      // A host signed in to by its address (Enterprise) keeps opening its key form.
+      const startsHere = row.server
+        ? true
+        : pending.account
+          ? !onHost.some((entry) => entry.signIn?.user === pending.account)
+          : !row.signIn;
       if (startsHere && row.inReach) signIn(row);
       return;
     }
@@ -341,11 +344,14 @@ export function DeviceForgeRows() {
             line={DEVICE_SIGN_INS_WORDS.own(worded.where)}
             foot={foot || undefined}
           >
-            {own.map((row) => {
+            {own.map((row, at) => {
               const key = `${row.deviceId}:${row.signIn?.key ?? row.host}`;
-              const flow = flows?.find(
-                (entry) => entry.target === "forge" && entry.providerId === row.host,
-              );
+              // A host's flow and key form belong to the host, not to one of its
+              // accounts: they draw once, at its first row, where landOnForge focuses.
+              const firstOfHost = own.findIndex((entry) => entry.host === row.host) === at;
+              const flow = firstOfHost
+                ? flows?.find((entry) => entry.target === "forge" && entry.providerId === row.host)
+                : undefined;
               const starting = Boolean(flow && !flow.notice && !flow.ended);
               const step = flow ? computerFlow(flow, now) : null;
               return (
@@ -353,7 +359,7 @@ export function DeviceForgeRows() {
                   <DeviceForgeRowLine
                     row={row}
                     starting={starting}
-                    open={Boolean(flow) || formUnderRow?.host === row.host}
+                    open={Boolean(flow) || (firstOfHost && formUnderRow?.host === row.host)}
                     signInOff={!flows ? REMOTE_SIGN_IN_UPDATE_NOTE : undefined}
                     onSignIn={() => signIn(row)}
                     onSignOut={() =>
@@ -400,7 +406,7 @@ export function DeviceForgeRows() {
                       )}
                     </SignInStep>
                   )}
-                  {formUnderRow?.host === row.host && formFor(device, formUnderRow)}
+                  {firstOfHost && formUnderRow?.host === row.host && formFor(device, formUnderRow)}
                 </div>
               );
             })}
