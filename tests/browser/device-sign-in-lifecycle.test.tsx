@@ -388,22 +388,73 @@ test("a move's click with the host's flow already running lands on its prompt on
   const worker = { ...workerWith([OCTO]), flows: [FLOW] } as DeviceSignIns;
   let landings = 0;
   const scroll = Element.prototype.scrollIntoView;
-  Element.prototype.scrollIntoView = function counted(this: Element, ...args) {
-    if (this.hasAttribute("data-forge-block")) landings += 1;
-    return scroll.apply(this, args);
-  };
-  const { bridge, done } = await clickMissing(worker, {
+  let mounted: Awaited<ReturnType<typeof clickMissing>> | undefined;
+  try {
+    Element.prototype.scrollIntoView = function counted(this: Element, ...args) {
+      if (this.hasAttribute("data-forge-block")) landings += 1;
+      return scroll.apply(this, args);
+    };
+    mounted = await clickMissing(worker, {
+      host: "github.com",
+      account: "7310442",
+      name: "GitHub (octo-work)",
+    });
+    await expect.poll(() => steps()[0]?.contains(document.activeElement)).toBe(true);
+    await afterNextFrame();
+    expect(landings).toBe(1);
+    expect(mounted.bridge.requests("inf:forges:sign-in")).toEqual([]);
+  } finally {
+    Element.prototype.scrollIntoView = scroll;
+    mounted?.done();
+  }
+});
+
+const LOADING: DeviceSignInFlow = {
+  signInId: "forge-sign-in",
+  deviceId: "work",
+  providerId: "github.com",
+  target: "forge",
+  phase: "running",
+};
+
+// The real worker publishes a loading step (no code yet) whose Cancel takes the focus, then the failure replaces it.
+test("when the loading step fails, the focus that Cancel held moves to the error's action", async () => {
+  const worker = workerWith([OCTO]);
+  const { publish, done } = await clickMissing(worker, {
     host: "github.com",
     account: "7310442",
     name: "GitHub (octo-work)",
   });
   try {
+    publish({ ...worker, flows: [LOADING] } as DeviceSignIns);
     await expect.poll(() => steps()[0]?.contains(document.activeElement)).toBe(true);
-    await afterNextFrame();
-    expect(landings).toBe(1);
-    expect(bridge.requests("inf:forges:sign-in")).toEqual([]);
+    expect(document.activeElement?.textContent).toContain("Cancel");
+    publish({ ...worker, flows: [ENDED] } as DeviceSignIns);
+    await expect.poll(() => steps()[0]?.textContent ?? "").toContain("The code expired.");
+    await expect.poll(() => steps()[0]?.contains(document.activeElement)).toBe(true);
+    expect(document.activeElement?.tagName).toBe("BUTTON");
   } finally {
-    Element.prototype.scrollIntoView = scroll;
+    done();
+  }
+});
+
+test("when the loading step fails after the person moved focus elsewhere, the focus stays where they put it", async () => {
+  const worker = workerWith([OCTO]);
+  const { publish, done } = await clickMissing(worker, {
+    host: "github.com",
+    account: "7310442",
+    name: "GitHub (octo-work)",
+  });
+  try {
+    publish({ ...worker, flows: [LOADING] } as DeviceSignIns);
+    await expect.poll(() => steps()[0]?.contains(document.activeElement)).toBe(true);
+    const elsewhere = document.querySelector<HTMLElement>("[data-ready-list] button");
+    elsewhere?.focus();
+    publish({ ...worker, flows: [ENDED] } as DeviceSignIns);
+    await expect.poll(() => steps()[0]?.textContent ?? "").toContain("The code expired.");
+    await afterNextFrame();
+    expect(document.activeElement).toBe(elsewhere);
+  } finally {
     done();
   }
 });

@@ -193,7 +193,6 @@ export function DeviceForgeRows() {
     const row = onHost[0];
     if (row) {
       useShellStore.getState().clearPendingDeviceForgeSignIn();
-      landOnForge(pending);
       // A requested account is signed in there when one of the host's rows holds
       // it; another account's row leaves it to sign in beside that one.
       // A host signed in to by its address (Enterprise) keeps opening its key form.
@@ -202,6 +201,8 @@ export function DeviceForgeRows() {
         : pending.account
           ? !onHost.some((entry) => entry.signIn?.user === pending.account)
           : !row.signIn;
+      // A sign-in about to start lands with the focus held for its prompt.
+      landOnForge(pending, { prompt: startsHere && row.inReach });
       if (startsHere && row.inReach) signIn(row, { landed: true });
       return;
     }
