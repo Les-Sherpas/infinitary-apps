@@ -546,8 +546,12 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
       // One read at a time, each from where the last stopped: a read asked for while another runs waits for it,
       // so the lines SSH wrote before a request are all seen before the password is typed on it.
       let reading: Promise<void> = Promise.resolve();
+      let queued = 0;
       const readLog = (): Promise<void> => {
-        reading = reading.then(readMore);
+        queued += 1;
+        reading = reading.then(readMore).finally(() => {
+          queued -= 1;
+        });
         return reading;
       };
       const readMore = async () => {
@@ -596,7 +600,10 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
         }
         if (held.length > KEEP_BYTES) held = "";
       });
-      const watch = setInterval(() => void readLog(), LOG_POLL_MS);
+      const watch = setInterval(() => {
+        // A tick that finds a read still queued adds none: a stale read must not wait ahead of the release and the last read.
+        if (queued === 0) void readLog();
+      }, LOG_POLL_MS);
       // The whole group is ended, not only SSH: a descendant that holds SSH's streams would keep them open and this run waiting.
       const stop = () => {
         endGroup();
