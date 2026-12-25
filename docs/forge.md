@@ -160,6 +160,7 @@ A fork another owner keeps, such as a team's, that the sign-in can push to recor
 Until the person picks a target, that route only informs Settings:
 its tasks keep the project's own address, the person's own push settings, a push rewrite included, and the project's checks, and none waits.
 An address change that leaves that fork, even for its original project, drops the unpicked route, and the next publication reads the new address as an add would.
+A host read still waiting when the address changes saves nothing, so its answer for the old address never lands on the new one.
 A project an earlier build read with no route is read again at its next publication (`docs/saved-data/contribution-routes-read-again.md`).
 That read records only a team's fork, as above;
 any other answer leaves the project as the earlier build read it, and a host that cannot be read leaves the publication as it was, with the next one reading again.

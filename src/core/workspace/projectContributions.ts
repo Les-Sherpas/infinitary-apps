@@ -176,6 +176,7 @@ export class ProjectContributions {
     if (repo.contribution) {
       if (!repo.contribution.fork) {
         const facts = await this.readAgain(repo);
+        if (!this.answersFor(repo)) return;
         if (facts?.canPush === true) await this.release(repo, facts);
         else this.offer(repo);
       } else if (repo.contribution.destination === null) this.offer(repo);
@@ -196,6 +197,7 @@ export class ProjectContributions {
       return;
     }
     const read = await readRoute(contributions);
+    if (!this.answersFor(repo)) return;
     if (!read.route) {
       this.options.repos.markContributionChecked(repo.id);
       return;
@@ -246,6 +248,17 @@ export class ProjectContributions {
       this.options.withdraw?.(offerCardId(repo.id), "push-access-granted");
   }
 
+  /**
+   * A host read answers for the address it was asked about, and Settings can
+   * change that address while the read waits (RepoRegistry.configure keeps or
+   * clears the saved route by its own rule). Each read checks this before it
+   * writes what it learned, so an answer for an address the project left saves
+   * no route, card or read mark on the address it has now.
+   */
+  private answersFor(repo: RepoView): boolean {
+    return this.options.repos.get(repo.id)?.origin === repo.origin;
+  }
+
   private checkHost(repo: RepoView, raw: ContributionRoute): void {
     const refusal = hostRefusal(repo, contributionRouteSchema.parse(raw));
     if (refusal) throw refusal;
@@ -265,7 +278,11 @@ export class ProjectContributions {
     contributions: NonNullable<Pick<Forge, "contributions">["contributions"]>,
   ): Promise<void> {
     const facts = await contributions.inspect().catch(() => undefined);
-    if (!facts) return;
+    // The read replaces only the mark it was asked about: an address change
+    // clears that mark, even when the address is set back, and the project
+    // then waits for a first read.
+    if (!facts || !this.answersFor(repo) || !this.options.repos.readsContributionAgain(repo.id))
+      return;
     const route = contributionRouteSchema.safeParse(teamForkRoute(facts));
     if (route.success && !hostRefusal(repo, route.data)) this.saveRoute(repo.id, route.data);
     else this.options.repos.markContributionChecked(repo.id);

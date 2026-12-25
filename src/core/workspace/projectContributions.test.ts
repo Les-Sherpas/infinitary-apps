@@ -32,7 +32,7 @@ import {
   type ForgePull,
   ForgeWriteError,
 } from "../forge";
-import type { ForgeContributions } from "../forge/contributions";
+import type { ContributionFacts, ForgeContributions } from "../forge/contributions";
 import { WorkingCopies } from "../helper/workingCopies";
 import { ChangeContext, projectOf } from "../orchestrator/changeContext";
 import { createChangeDelivery } from "../orchestrator/changeDelivery";
@@ -1567,6 +1567,76 @@ describe("approved once-per-project contribution consent", () => {
     expect(world.repos.get(world.repo.id)?.contribution).toBeUndefined();
     expect(world.repos.get(world.repo.id)?.contributionChecked).toBeUndefined();
   });
+
+  // The bug: a host read that waited while Settings changed the project's
+  // address saved the answer it got for the old address on the new one.
+  it.each([
+    { case: "the upgrade's read finding a team's fork", read: "upgrade", answer: "team" },
+    { case: "the upgrade's read finding no route", read: "upgrade", answer: "direct" },
+    {
+      case: "the upgrade's read finding a team's fork once the address is set back",
+      read: "upgrade",
+      answer: "team",
+      back: true,
+    },
+    { case: "a first read finding a team's fork", read: "first", answer: "team" },
+    { case: "a first read finding no route", read: "first", answer: "direct" },
+    { case: "a held project's read finding push access", read: "held", answer: "pushable" },
+  ] as const)(
+    "keeps $case off a project whose address Settings changed while it waited",
+    async (row) => {
+      let world: Awaited<ReturnType<typeof fixture>>;
+      let repos: RepoRegistry;
+      if (row.read === "upgrade") {
+        const dir = tmpUserData();
+        const older = openDatabase(dir, MIGRATIONS.indexOf(readRoutesAgain));
+        world = await fixture(true, "github.com", older);
+        world.repos.markContributionChecked(world.repo.id);
+        older.close();
+        const db = openDatabase(dir);
+        databases.push(db);
+        repos = new RepoRegistry(db, world.paths.fleetDir);
+        expect(repos.readsContributionAgain(world.repo.id)).toBe(true);
+      } else {
+        world = await fixture(row.read === "first");
+        repos = world.repos;
+      }
+      const service = world.make(undefined, undefined, repos);
+      if (row.read === "held") {
+        await service.discover(world.repo.id);
+        expect(repos.get(world.repo.id)?.contribution?.fork).toBeNull();
+      }
+      const raised = world.cards.length;
+      const facts: ContributionFacts =
+        row.answer === "team"
+          ? { project: world.fork, canPush: true, owned: false, parent: world.upstream }
+          : row.answer === "direct"
+            ? { project: world.fork, canPush: true, owned: false }
+            : { project: world.upstream, canPush: true, owned: false };
+      let answer: (facts: ContributionFacts) => void = () => {};
+      let asked: () => void = () => {};
+      const reading = new Promise<void>((resolve) => {
+        asked = resolve;
+      });
+      world.operations.inspect = () =>
+        new Promise((resolve) => {
+          answer = resolve;
+          asked();
+        });
+      const discovery = service.discover(world.repo.id);
+      await reading;
+      const before = repos.get(world.repo.id)?.origin;
+      repos.configure(world.repo.id, { origin: "https://github.com/maintainers/elsewhere.git" });
+      if ("back" in row) repos.configure(world.repo.id, { origin: before });
+      answer(facts);
+      await discovery;
+      expect(repos.get(world.repo.id)?.contribution).toBeUndefined();
+      expect(repos.get(world.repo.id)?.contributionChecked).toBeUndefined();
+      expect(repos.readsContributionAgain(world.repo.id)).toBe(false);
+      expect(world.cards).toHaveLength(raised);
+      expect(world.withdrawn).toEqual([]);
+    },
+  );
 
   // The captain chose Build locally for the fork card's Not now.
   it("builds the fork card's held tasks locally after Not now, and asks again for a later task", async () => {
