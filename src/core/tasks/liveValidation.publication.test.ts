@@ -164,11 +164,11 @@ describe("INF-11911: one prerequisite publication approval covers its branch", (
     const cleared = clear(published(), second);
     const moved = { repoId: branch.repoId, branch: "inf/managed-remote-access-wider-d71d" };
     expect(() => recordValidation(cleared, start(), at(second, moved))).toThrow(
-      "Another branch or project asks with a new request",
+      "Another branch of this task's repository asks with a new request",
     );
     expect(() =>
       recordValidation(cleared, start(), at(second, { ...branch, repoId: "a0000001" })),
-    ).toThrow("of another project");
+    ).toThrow("of another repository");
     expect(() => recordValidation(cleared, start(), at(second, null))).toThrow(
       "this version is published from no branch",
     );
@@ -329,5 +329,61 @@ describe("INF-11911: one prerequisite publication approval covers its branch", (
                 });
               }
     expect(cases).toBe(256);
+  });
+});
+
+// A request whose repoId named the repository's name was approved before the
+// app compared the binding with the registered id, and could then neither
+// start nor take an outcome. Failed closes it; nothing else does, and a
+// correctly bound approval still takes no outcome before it starts.
+// Closed, it never publishes, even once the task moves to the repository it
+// names: it never started, so there is no send to retry.
+describe("an approval bound to another repository than the task's registered one", () => {
+  function boundByName(): LiveValidation {
+    const record = approved();
+    const request = record.permissions[0]?.request;
+    if (request?.kind !== "effect" || !request.publication) throw new Error("no publication");
+    request.publication = { ...request.publication, repoId: "infinitary-apps" };
+    return record;
+  }
+
+  it("refuses a start and every outcome but failed on it, naming failed as the way to close it", () => {
+    const kept = boundByName();
+    const route = `Record effect-state failed on ${publish.id}, with what the host shows as evidence, to close it; a corrected request on this task names repoId ${branch.repoId} or omits publication.`;
+    expect(() => recordValidation(kept, start(), at(first))).toThrow(route);
+    for (const state of ["succeeded", "unknown"] as const)
+      expect(() => recordValidation(kept, outcome(state), at(first))).toThrow(route);
+    expect(recordValidation(kept, outcome("failed"), at(first)).permissions[0]).toMatchObject({
+      state: "expired",
+      outcome: "The push failed.",
+    });
+  });
+
+  it("publishes nothing under it once closed, after the task moves to the repository it names", () => {
+    const closed = recordValidation(boundByName(), outcome("failed"), at(first));
+    const moved = { ...branch, repoId: "infinitary-apps" };
+    expect(() => recordValidation(closed, start(), at(first, moved))).toThrow(
+      `The approval ${publish.id} is expired, so it publishes nothing. Ask with a new request.`,
+    );
+    expect(earlyPublication(closed, first, false, moved)).toBeUndefined();
+    const corrected = { ...publish, id: `${publish.id}-moved`, publication: moved };
+    expect(
+      recordValidation(
+        closed,
+        { kind: "request", request: corrected },
+        at(first, moved),
+      ).permissions.map(({ request, state }) => [request.id, state]),
+    ).toEqual([
+      [publish.id, "expired"],
+      [corrected.id, "requested"],
+    ]);
+  });
+
+  it("leaves a correctly bound approval refusing an outcome before it starts", () => {
+    expect(() => recordValidation(approved(), outcome("failed"), at(first))).toThrow(
+      new Error(
+        "Live validation refused: An outcome belongs to an action already started, never an approval.",
+      ),
+    );
   });
 });

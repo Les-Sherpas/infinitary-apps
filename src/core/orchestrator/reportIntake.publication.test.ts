@@ -18,6 +18,8 @@ import {
   tick,
 } from "../../../tests/helpers/crewHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { seedDelivery } from "../../../tests/helpers/taskDelivery";
+import { effectsAwaitingClearance } from "../tasks/liveValidation";
 import { seedProject } from "../workspace/seedProject";
 
 // This file chains real git and is not about the utility-QoS clamp (tests/helpers/unclampedQos.ts).
@@ -175,5 +177,158 @@ describe("a builder's publication start under its branch's approval", () => {
     checkOut(dir, own);
     await expect(start()).rejects.toThrow(`this version is published from ${own}`);
     expect(h.tasks.get(taskId)?.delivery?.liveValidation?.permissions[0]?.state).toBe("succeeded");
+  });
+});
+
+// A prerequisite publication request whose repoId named the repository's name
+// instead of its registered id reached the captain's approval card, and the
+// approved request could then neither start nor take an outcome, which held
+// the corrected request behind it. The fixture's id and name differ, so each
+// case can tell which of the two a request named.
+const REGISTERED = "5c1e09ab";
+const REPOSITORY_NAME = "meter";
+
+async function taskInNamedRepository() {
+  const crewmate = fakeCrewmate();
+  const h = setup(crewmate);
+  seedProject(h.db, {
+    id: REGISTERED,
+    name: REPOSITORY_NAME,
+    path: scratchDir("infinitary-meter-"),
+    origin: "https://github.com/octo/meter.git",
+    delivery: "direct-pr",
+    rigor: "reviewed",
+  });
+  const { taskId } = await h.supervisor.intake.commission({
+    title: "Correct the meter",
+    intent: intentOf("make the meter count every press"),
+    repoId: REGISTERED,
+  });
+  await tick();
+  const spec = h.specs.at(-1);
+  if (!spec?.onReport || !spec.onCard) throw new Error("the crewmate's tools are not bound");
+  vi.mocked(h.workspace.taskWorkStatus).mockResolvedValue({ dirty: false, unlandedCommits: 1 });
+  vi.mocked(h.workspace.branchHead).mockResolvedValue(FIRST);
+  const branch = h.tasks.get(taskId)?.branch;
+  if (!branch) throw new Error("the task's own branch is missing");
+  const scenario = {
+    id: "count-press",
+    source: "make the meter count every press",
+    importance: "required" as const,
+    action: "Run the meter check on the published pull request",
+    expected: "The meter reads 8 after eight presses",
+    adverse: "A missed press reads 7",
+    environment: "The project's pull request check",
+    signal: "The check's count",
+    boundary: "Actual forge publication",
+  };
+  h.tasks.delivery.recordLiveValidation(
+    taskId,
+    { kind: "plan", previousRevision: 0, reason: "The check runs there.", scenarios: [scenario] },
+    { head: FIRST },
+  );
+  const request = (id: string, publication?: { repoId: string; branch: string }) => ({
+    kind: "effect" as const,
+    id,
+    head: FIRST,
+    scenario: scenario.id,
+    action: `Push branch ${branch} to octo/meter and open a draft pull request for it`,
+    destination: "octo/meter on GitHub",
+    audience: "People who can read the repository",
+    visibility: "others" as const,
+    persistent: true,
+    purpose: "Run the meter check on the exact head",
+    lastingEffects: "A branch and a draft pull request remain until merged or closed",
+    cleanup: "Close the pull request and delete the branch if the change is dropped",
+    access: "The app's sign-in where the project lives",
+    preChange: false,
+    prerequisitePublication: true,
+    ...(publication ? { publication } : {}),
+  });
+  const ask = (id: string, publication?: { repoId: string; branch: string }) =>
+    spec.onReport?.("Asking to publish the branch for its check.", undefined, {
+      validation: { kind: "request", request: request(id, publication) },
+    });
+  const permissions = () => h.tasks.get(taskId)?.delivery?.liveValidation?.permissions ?? [];
+  return { h, spec, taskId, branch, scenario, request, ask, permissions };
+}
+
+describe("a prerequisite publication's repository binding", () => {
+  it("refuses a binding that names the repository's name before any approval card, recording nothing", async () => {
+    const { h, spec, branch, ask, permissions } = await taskInNamedRepository();
+    await expect(ask("publish-pr", { repoId: REPOSITORY_NAME, branch })).rejects.toThrow(
+      `publication.repoId is ${REPOSITORY_NAME}, and this task's repository is registered as ${REGISTERED}. A prerequisite publication on this task publishes this task's own repository: name repoId ${REGISTERED}, or omit publication`,
+    );
+    expect(permissions()).toEqual([]);
+    const title = "Publish the meter fix as a draft pull request?";
+    await expect(
+      Promise.resolve(
+        spec.onCard?.({
+          title,
+          body: "<p>The check runs only on a pull request, so the branch goes up as a draft.</p>",
+          actions: [
+            { id: "publish", label: "Publish the draft pull request", default: true },
+            { id: "hold", label: "Not now" },
+          ],
+          validationDecision: { request: "publish-pr", action: "publish" },
+        }),
+      ),
+    ).rejects.toThrow("Bind an open decision to a current unanswered request");
+    expect(h.supervisor.cards.snapshot().some((card) => card.title === title)).toBe(false);
+  });
+
+  it("records a binding that names the registered id, and one that names none, on this repository and branch", async () => {
+    const { branch, ask, permissions } = await taskInNamedRepository();
+    await ask("publish-pr", { repoId: REGISTERED, branch });
+    await ask("publish-pr-unnamed");
+    expect(permissions().map(({ state, request }) => ({ state, request }))).toEqual([
+      {
+        state: "requested",
+        request: expect.objectContaining({
+          id: "publish-pr",
+          publication: { repoId: REGISTERED, branch },
+        }),
+      },
+      {
+        state: "requested",
+        request: expect.objectContaining({
+          id: "publish-pr-unnamed",
+          publication: { repoId: REGISTERED, branch },
+        }),
+      },
+    ]);
+  });
+
+  it("closes an approval kept bound to the repository's name on a failed report, so it no longer awaits review", async () => {
+    const { h, spec, taskId, branch, scenario, request } = await taskInNamedRepository();
+    // The record as the app kept it before the request was refused: the
+    // captain approved the request bound to the name, and it never started.
+    const recorded = h.tasks.get(taskId)?.delivery?.liveValidation;
+    if (!recorded) throw new Error("the plan was not recorded");
+    seedDelivery(h.tasks, taskId, {
+      liveValidation: {
+        ...recorded,
+        permissions: [
+          {
+            request: request("publish-pr", { repoId: REPOSITORY_NAME, branch }),
+            scenario,
+            state: "approved",
+            at: 1,
+            decision: { card: "publish-card", offer: "shown", action: "publish" },
+            answer: { at: 2, action: "publish", label: "Publish the draft pull request" },
+          },
+        ],
+      },
+    });
+    const kept = () => h.tasks.get(taskId)?.delivery?.liveValidation;
+    expect(effectsAwaitingClearance(kept(), FIRST).map(({ request }) => request.id)).toEqual([
+      "publish-pr",
+    ]);
+    const evidence = "The host lists no branch and no pull request for the change.";
+    await spec.onReport?.("Closing the publication that can never start.", undefined, {
+      validation: { kind: "effect-state", request: "publish-pr", state: "failed", evidence },
+    });
+    expect(kept()?.permissions[0]).toMatchObject({ state: "expired", outcome: evidence });
+    expect(effectsAwaitingClearance(kept(), FIRST)).toEqual([]);
   });
 });

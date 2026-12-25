@@ -4,7 +4,7 @@ import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { git } from "../workspace/git";
 
 // INF-11899's part E, approved by the captain: an approved prerequisite
-// publication is tied to the task's project and branch (docs/delivery-rigor.md),
+// publication is tied to the task's repository and branch (docs/delivery-rigor.md),
 // so open_change publishes a later version of that branch under it once the
 // reviewer clears the code there, and another branch or an unknown earlier
 // outcome does not.
@@ -208,7 +208,51 @@ describe("open_change under a branch's publication approval", () => {
     forge.opened = { ...forge.opened, headSha: second };
     seedDelivery(tasks, task.id, { reviewVerdict: "pass", reviewSha: second });
     clearCode(tasks, task.id, second);
-    expect(await service.publication.open(task.id, input)).toContain("unknown outcome");
+    // Named, so the crewmate reconciles this request and not another one
+    // the task holds for the same branch.
+    expect(await service.publication.open(task.id, input)).toContain(
+      "The earlier prerequisite publication publish-branch has an unknown outcome. Read the host and record effect-state succeeded or failed on publish-branch",
+    );
     expect(forge.drafts).toEqual([true]);
   });
+
+  // The records a task kept before the request refused the binding: the
+  // captain approved a request naming the repository's name, or one an older
+  // build kept with no binding at all, then a corrected one naming its
+  // registered id, and the review cleared both.
+  it.each([
+    ["bound to the repository's name", "name"],
+    ["kept with no binding", "none"],
+  ] as const)(
+    "opens the draft under the corrected approval when an approval %s precedes it",
+    async (_shape, binding) => {
+      const { tasks, repos, service, forge, task, first } = await approvedAtFirstVersion();
+      const name = repos.get(task.repoId!)?.name;
+      if (!name || name === task.repoId) throw new Error("the repository's name is its id");
+      const kept = tasks.get(task.id)!.delivery!.liveValidation!;
+      const corrected = kept.permissions[0]!;
+      if (corrected.request.kind !== "effect") throw new Error("no publication request");
+      const { publication: _bound, ...unbound } = corrected.request;
+      const legacy = {
+        ...structuredClone(corrected),
+        request: {
+          ...unbound,
+          id: "publish-branch-legacy",
+          ...(binding === "name" ? { publication: { repoId: name, branch: task.branch! } } : {}),
+        },
+      };
+      seedDelivery(tasks, task.id, {
+        liveValidation: { ...kept, permissions: [legacy, corrected] },
+      });
+      clearCode(tasks, task.id, first);
+      forge.opened = { ...forge.opened, headSha: first };
+      expect(await service.publication.open(task.id, input)).not.toContain("Cannot");
+      expect(forge.drafts).toEqual([true]);
+      const permissions = tasks.get(task.id)!.delivery!.liveValidation!.permissions;
+      expect(permissions.map(({ request, state }) => [request.id, state])).toEqual([
+        ["publish-branch-legacy", "approved"],
+        ["publish-branch", "succeeded"],
+      ]);
+    },
+  );
 });
