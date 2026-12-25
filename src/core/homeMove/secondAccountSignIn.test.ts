@@ -109,11 +109,13 @@ describe("a second GitHub.com account the move's destination lacks", () => {
     });
     const startWorker = async (host: string, token: string) => {
       github.approve(token);
-      await new Promise<void>((resolve) => {
+      const outcome = await new Promise<string>((resolve) => {
         void worker.start(host, (step) => {
-          if (step.kind === "ended") resolve();
+          if (step.kind === "ended") resolve(step.outcome);
         });
       });
+      // A refused approval would leave the rows unchanged and pass the wrong-account check for nothing.
+      expect(outcome).toBe("signed-in");
     };
     await startWorker("github.com", FIRST.token);
 

@@ -143,7 +143,14 @@ export function DeviceForgeRows() {
 
   const signIn = useCallback(
     (row: DeviceForgeRow) => {
-      if (!devices.find((device) => device.deviceId === row.deviceId)?.flows) return;
+      const flows = devices.find((device) => device.deviceId === row.deviceId)?.flows;
+      if (!flows) return;
+      // One sign-in at a time per host: a click on another of its rows, or a
+      // pending sign-in for it, goes to the prompt already drawn.
+      if (flows.some((entry) => entry.target === "forge" && entry.providerId === row.host)) {
+        landOnForge({ host: row.host, deviceId: row.deviceId });
+        return;
+      }
       // A host signed in to by its address signs in again the same way.
       if (row.server) {
         setForm({ deviceId: row.deviceId, host: row.host, server: row.server });
@@ -349,9 +356,10 @@ export function DeviceForgeRows() {
               // A host's flow and key form belong to the host, not to one of its
               // accounts: they draw once, at its first row, where landOnForge focuses.
               const firstOfHost = own.findIndex((entry) => entry.host === row.host) === at;
-              const flow = firstOfHost
-                ? flows?.find((entry) => entry.target === "forge" && entry.providerId === row.host)
-                : undefined;
+              const hostFlow = flows?.find(
+                (entry) => entry.target === "forge" && entry.providerId === row.host,
+              );
+              const flow = firstOfHost ? hostFlow : undefined;
               const starting = Boolean(flow && !flow.notice && !flow.ended);
               const step = flow ? computerFlow(flow, now) : null;
               return (
@@ -359,7 +367,7 @@ export function DeviceForgeRows() {
                   <DeviceForgeRowLine
                     row={row}
                     starting={starting}
-                    open={Boolean(flow) || (firstOfHost && formUnderRow?.host === row.host)}
+                    open={Boolean(hostFlow) || formUnderRow?.host === row.host}
                     signInOff={!flows ? REMOTE_SIGN_IN_UPDATE_NOTE : undefined}
                     onSignIn={() => signIn(row)}
                     onSignOut={() =>

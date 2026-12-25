@@ -342,6 +342,31 @@ test("a missing second GitHub.com account starts the host's device flow, draws i
   }
 });
 
+test("while a host's code is drawn, its other rows cannot sign in again and a click for the host lands on the one prompt", async () => {
+  const worker = {
+    ...workerWith([OCTO, { ...OCTO_WORK, state: "needs_reauth" }]),
+    flows: [FLOW],
+  } as DeviceSignIns;
+  const { bridge, done } = await clickMissing(worker, {
+    host: "github.com",
+    account: "999",
+    name: "GitHub (another)",
+  });
+  try {
+    await expect.poll(() => steps().length).toBe(1);
+    const again = [
+      ...document.querySelectorAll<HTMLElement>('[data-device-forge-row="work"] button'),
+    ].find((each) => each.textContent?.includes("Sign in again"));
+    expect(again?.hasAttribute("disabled") || again?.getAttribute("aria-disabled") === "true").toBe(
+      true,
+    );
+    expect(bridge.requests("inf:forges:sign-in")).toEqual([]);
+    await expect.poll(() => steps()[0]?.contains(document.activeElement)).toBe(true);
+  } finally {
+    done();
+  }
+});
+
 test("an account the worker already holds starts no flow", async () => {
   const { bridge, done } = await clickMissing(workerWith([OCTO, OCTO_WORK]), {
     host: "github.com",
