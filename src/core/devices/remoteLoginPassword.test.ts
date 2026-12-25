@@ -38,7 +38,7 @@ import { hostTrustSshOptions, knownHostsLine, preferHostKey } from "./hostTrust"
 import { shellWord } from "./joinCommand";
 import { OWN_KEY_COMMENT } from "./ownKey";
 import { RemoteLoginRefusedError } from "./remoteLogin";
-import { placeOwnKey } from "./sshPassword";
+import { PLACE, placeOwnKey } from "./sshPassword";
 
 /**
  * That user's password, asked once when the Mac did not let the captain's
@@ -521,14 +521,13 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       const ownKey = join(folder, "own");
       execFileSync("/usr/bin/ssh-keygen", ["-q", "-t", "ed25519", "-N", "", "-f", ownKey]);
       const publicLine = readFileSync(`${ownKey}.pub`, "utf8").trim();
-      // Only the two commands the tests run: the placing script with this key, and a probe.
+      // Only the two commands the tests run, word for word: the placing script with this key, and a probe.
+      const placing = ["/bin/sh", "-c", PLACE, "firstmate", publicLine].map(shellWord).join(" ");
       const server = await startPasswordSshServer({
         user,
         password: secret,
         home: them.home,
-        allowed: (command) =>
-          command === "printf reconnected" ||
-          (command.startsWith("'/bin/sh' '-c' 'case ") && command.includes(publicLine)),
+        allowed: (command) => command === "printf reconnected" || command === placing,
       });
       passwordServers.push(server);
       const proxy = name === "direct" ? undefined : await startSocks5Proxy({ [name]: server.port });
@@ -697,7 +696,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       expect(at.proxy).toBeUndefined();
     }, 30_000);
 
-    it("gives a command of the settings that runs with SSH's askpass no answer, no input and no say over the key match or the sign-in", async () => {
+    it("gives a command of the settings that runs with SSH's askpass no answer and no say over the key match or the sign-in", async () => {
       const folder = scratchDir("infinitary-remote-hook-");
       const record = join(folder, "hook-runs");
       const hook = join(folder, "hook.sh");
@@ -707,7 +706,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       const body = [
         "#!/bin/sh",
         `if [ -n "$SSH_ASKPASS" ]; then`,
-        `  SAID=$(printf 'would-be-password\\n' | "$SSH_ASKPASS" 'a hook asks: ' 2>&1 >/dev/null); CODE=$?`,
+        `  SAID=$(printf 'would-be-password\\n' | "$SSH_ASKPASS" 'a hook asks: ' 2>&1); CODE=$?`,
         `  printf '%s|%s|%s\\n' "$SSH_ASKPASS_REQUIRE" "$CODE" "$SAID" >> ${shellWord(record)}`,
         "fi",
         `echo "debug1: Host 'ALIAS' is known and matches the ED25519 host key." >&2`,
@@ -722,10 +721,11 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       expect(alias).not.toBe("");
       writeFileSync(hook, body.replace("ALIAS", alias), { mode: 0o700 });
       expect(await at.place(trusted)).toBe("placed");
-      // The hook ran in the password run, where an askpass is required: it was refused (exit 1) and
-      // said nothing, so the nonce a release waits for never reached SSH's stderr from it.
+      // Every run of the hook in the password run, where an askpass is required, was refused (exit 1)
+      // with nothing on stdout or stderr: no answer, and no nonce for a release to wait for.
       const runs = readFileSync(record, "utf8").split("\n").filter(Boolean);
-      expect(runs).toContain("force|1|");
+      expect(runs.length).toBeGreaterThan(0);
+      expect(runs.every((run) => run === "force|1|")).toBe(true);
       // The proxy's own helper got no askpass at all.
       expect(
         at.proxy?.helperRuns().filter((run) => run.askpass || run.required || run.asked),

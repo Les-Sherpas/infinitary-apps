@@ -112,7 +112,7 @@ export function passwordSshOptions(
  * Firstmate is set up on over SSH only (`FAR_SYSTEMS`): anything else is said
  * and nothing is written.
  */
-const PLACE = [
+export const PLACE = [
   `case "$(uname -s 2>/dev/null)" in ${FAR_SYSTEMS.map((far) => far.uname).join("|")}) ;; *) printf 'infinitary:other-system\\n'; exit 0 ;; esac`,
   "umask 077",
   'S="$HOME/.ssh"',
