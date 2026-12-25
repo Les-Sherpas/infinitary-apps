@@ -72,6 +72,13 @@ describe("the password, once", () => {
       expect(await isolatedRoute(said(`proxyjump ${jump}`), "sam@worker")).toEqual({
         unsafe: true,
       });
+    // A jump host beside a plain SOCKS5 client is still a jump host's SSH beside the password.
+    expect(
+      await isolatedRoute(
+        said("proxyjump jump.test\nproxycommand nc -X 5 -x 127.0.0.1:1080 %h %p"),
+        "sam@worker",
+      ),
+    ).toEqual({ unsafe: true });
     // Any proxy command that is not a plain SOCKS5 client is another program of the person's account beside the password.
     for (const command of [
       "ssh -W %h:%p gateway",
