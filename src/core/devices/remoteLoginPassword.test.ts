@@ -397,6 +397,8 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       refusal: "unreachable",
       reach: { step: "route" },
     });
+    // Join by its address and Set up there share the question: the same refusal, no password asked.
+    expect(await at.remote.linkAt(address)).toEqual({ refused: "unreachable" });
     expect(sshd.askpassCalls()).toBe(0);
   }, 30_000);
 
