@@ -82,7 +82,10 @@ test("Another computer sets the first mate up there over SSH, step by step, from
   expect(key.querySelector("[data-home-key-line]")?.textContent).toBe(LINE);
   expect(document.activeElement).toBe(button(key, m.devicesJoinCancel()));
   await userEvent.keyboard("{Shift>}{Tab}{/Shift}{Enter}");
-  expect(bridge.requests("inf:devices:home-at")[1]).toEqual(["sam@studio", { confirm: LINE, route: true }]);
+  expect(bridge.requests("inf:devices:home-at")[1]).toEqual([
+    "sam@studio",
+    { confirm: LINE, route: true },
+  ]);
 
   // Section: the steps follow the first mate's progress, the copy's megabytes beside Send.
   await shown("[data-home-steps]");

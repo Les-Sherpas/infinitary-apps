@@ -1,18 +1,7 @@
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import {
-  accessSync,
-  chmodSync,
-  closeSync,
-  constants,
-  lstatSync,
-  mkdtempSync,
-  openSync,
-  readlinkSync,
-  readSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
+import { accessSync, constants, lstatSync, readFileSync, readlinkSync } from "node:fs";
+import { chmod, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { isIP } from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -439,14 +428,14 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
     return { refusal: "host-unknown" };
   }
   const nonce = randomBytes(16).toString("hex");
-  const folder = mkdtempSync(join(tmpdir(), "infinitary-p-"));
+  const folder = await mkdtemp(join(tmpdir(), "infinitary-p-"));
   try {
-    chmodSync(folder, 0o700);
+    await chmod(folder, 0o700);
     const askpass = join(folder, "askpass");
     const log = join(folder, "ssh.log");
     const client = join(folder, "socks5");
     if (route.socks)
-      writeFileSync(
+      await writeFile(
         client,
         socks5Client(route.socks.tools, route.socks.proxy, route.socks.target),
         { mode: 0o700 },
@@ -458,7 +447,7 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
     // Anything that runs this before the log says the key matched (a hook of the settings, the
     // shell that starts a proxy) is answered with nothing and reads nothing.
     // i18n-exempt: the text of a shell script
-    writeFileSync(
+    await writeFile(
       askpass,
       [
         "#!/bin/sh",
@@ -482,7 +471,7 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
       ].join("\n"),
       { mode: 0o700 },
     );
-    chmodSync(askpass, 0o700);
+    await chmod(askpass, 0o700);
     const args = sshArguments(
       options.ssh,
       route.destination,
@@ -557,15 +546,10 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
       const readLog = () => {
         let fresh = "";
         try {
-          const fd = openSync(log, "r");
-          try {
-            const chunk = Buffer.alloc(KEEP_BYTES);
-            const got = readSync(fd, chunk, 0, chunk.length, readAt);
-            readAt += got;
-            fresh = chunk.subarray(0, got).toString("utf8");
-          } finally {
-            closeSync(fd);
-          }
+          // Read from the file's start each time: one synchronous call on a log of a few kilobytes, answered before the password is typed.
+          const chunk = readFileSync(log).subarray(readAt, readAt + KEEP_BYTES);
+          readAt += chunk.length;
+          fresh = chunk.toString("utf8");
         } catch {
           return;
         }
@@ -646,7 +630,7 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
     return { refusal: "failed" };
   } finally {
     password.fill(0);
-    rmSync(folder, { recursive: true, force: true });
+    await rm(folder, { recursive: true, force: true });
   }
 }
 
