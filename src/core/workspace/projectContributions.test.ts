@@ -1240,11 +1240,22 @@ describe("approved once-per-project contribution consent", () => {
       status: "queued",
     });
     expect(await service.prepareTask(later.id, tasks, false)).toBeUndefined();
-    expect(tasks.get(later.id)?.delivery).toMatchObject({
-      contribution: { destination: "upstream", fork: world.fork },
-      publicationOrigin: world.upstream.origin,
-      publicationPushOrigin: world.fork.origin,
-    });
+    expect(tasks.get(later.id)?.delivery?.contribution?.destination).toBe("upstream");
+    const workspace = new WorkspaceService(world.paths, { pool: false });
+    const copy = await workspace.createTaskWorktree(
+      later.id,
+      world.folder,
+      undefined,
+      preparedPublicationRemote(tasks.get(later.id)),
+    );
+    expect(await git(copy.cwd, ["rev-parse", "HEAD"])).toBe(world.upstreamMain);
+    const changed = await world.commit(copy.cwd, "A contribution from the team's fork\n");
+    await git(copy.cwd, ["push", "--quiet"]);
+    expect(await git(world.forkDir, ["rev-parse", `refs/heads/${copy.branch}`])).toBe(changed);
+    await expect(
+      git(world.upstreamDir, ["show-ref", "--verify", `refs/heads/${copy.branch}`]),
+    ).rejects.toThrow();
+    await workspace.removeTaskWorktree(copy);
   });
 
   // The same ask for a project held by the fork card: once its sign-in can push
