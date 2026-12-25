@@ -77,7 +77,7 @@ describe("the move's Ready list note on sign-ins", () => {
     });
   });
 
-  // The bug (INA-8): a further account's key, random per computer, went to the destination as its host.
+  // Guards the bug where a further account's key, random per computer, went to the destination as its host.
   describe("a second account on one host", () => {
     const home = {
       providers: () => [],
