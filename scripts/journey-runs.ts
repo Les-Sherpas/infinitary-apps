@@ -136,6 +136,7 @@ function main(): void {
       console.log(JSON.stringify({ head, platform: process.platform, base, round, lane, files: part }));
       const playwright = playwrightCommand(command, { ...process.env, ...(report ? { PLAYWRIGHT_JSON_OUTPUT_FILE: report } : {}) });
       const result = spawnSync(playwright.command, playwright.args, { stdio: "inherit", env: playwright.env });
+      if (result.error) console.error(`Playwright did not start: ${result.error.message}`);
       const reportPresent = Boolean(report && existsSync(report));
       if (reportPresent && report) reports.push(JSON.parse(readFileSync(report, "utf8")));
       outcomes.push({ head, round, lane, files: part, exit: result.status, reportPresent });

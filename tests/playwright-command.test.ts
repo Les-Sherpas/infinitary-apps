@@ -34,13 +34,17 @@ console.log("runner group " + execFileSync("ps", ["-o", "pgid=", "-p", String(pr
 export default {};
 `,
   );
-  const playwright = playwrightCommand(["test", "--list", "--config", config], {
-    ...process.env,
-    PATH: `${dir}${delimiter}${process.env.PATH}`,
-  });
+  const playwright = playwrightCommand(
+    ["test", "--list", "--pass-with-no-tests", "--config", config],
+    {
+      ...process.env,
+      PATH: `${dir}${delimiter}${process.env.PATH}`,
+    },
+  );
   const run = spawnSync(playwright.command, playwright.args, {
     env: playwright.env,
     encoding: "utf8",
   });
   expect(run.stdout).toContain(`runner group ${groupOf(process.pid)}\n`);
-}, 10_000);
+  expect(run.status).toBe(0);
+});

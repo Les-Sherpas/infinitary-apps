@@ -191,7 +191,7 @@ function listLater(files: string[]): AloneTest[] {
     maxBuffer: 64 * 1024 * 1024,
   });
   if (listed.status !== 0) {
-    throw new Error(`Listing the tests failed:\n${listed.stderr || listed.stdout}`);
+    throw new Error(`Listing the tests failed:\n${listed.error?.message || listed.stderr || listed.stdout}`);
   }
   return laterTests(JSON.parse(listed.stdout) as ListReport);
 }
@@ -259,6 +259,11 @@ function runAlone(test: AloneTest, out: string, tag: string | undefined): Promis
   return new Promise((done) => {
     const child = spawn(playwright.command, playwright.args, { cwd: REPO_ROOT, env: playwright.env });
     let output = "";
+    // A failed start emits error, then close with a negative code: close reports this cause.
+    let startFailure: string | undefined;
+    child.on("error", (error) => {
+      startFailure = `Playwright did not start: ${error.message}`;
+    });
     child.stdout.on("data", (chunk) => {
       output += chunk;
     });
@@ -277,7 +282,7 @@ function runAlone(test: AloneTest, out: string, tag: string | undefined): Promis
         done({ ...test, status: "passed", seconds });
         return;
       }
-      const error = firstError(json) ?? output.trim().split("\n").slice(-20).join("\n");
+      const error = startFailure ?? firstError(json) ?? output.trim().split("\n").slice(-20).join("\n");
       done({ ...test, status: "failed", error: stripVTControlCharacters(error), seconds });
     });
   });
