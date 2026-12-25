@@ -381,7 +381,6 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/phone-release-process.test.ts` | the dispatched release command, temporary key fixtures and stand-in Xcode/upload commands; no signing or network | 5 s default |
 | `tests/run-evidence-playwright.test.ts` | two overlapping Playwright runs of a fixture config through the e2e global setup, its microphone check off; the build guard (node, `ps`) under one held run | 15 s |
 | `tests/playwright-transform-cache.test.ts` | one Playwright run of a fixture config per case, with Node's module hooks and with Playwright's loader thread, each compiling its files anew | 10 s (Mac fastest per case 0.7 s) |
-| `tests/playwright-command.test.ts` | one Playwright listing of a fixture config through the journey runs' Playwright command, beside a stand-in pnpm that starts its programs in a process group of their own; `ps` | 5 s default (Mac fastest of three 0.26 s) |
 | `src/core/orchestrator/captainOverrides.checks.test.ts` | real git in the kept merge fixture's project folder, at the run's own priority | 5 s default (Mac slowest case 0.6 s) |
 | `src/core/orchestrator/crewBrief.context.test.ts` | real git in scratch projects for the brief's directions and knowledge, at the run's own priority | 5 s default (Mac slowest case 0.6 s) |
 | `src/core/orchestrator/crewPrograms.test.ts` | real git and each program's own child process, at the run's own priority | 15 s on the two tests that combine parts' work (Linux check fastest 2.3 and 2.6 s); 5 s default elsewhere (Mac slowest case 0.8 s) |
