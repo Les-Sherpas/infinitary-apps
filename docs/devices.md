@@ -494,9 +494,11 @@ Then the feed says "Letting Infinitary's own key in on sam@mini.local." and one 
    `ncat --proxy host:port --proxy-type socks5 %h %p` or `connect -S host:port %h %p` describe it,
    and nothing but the proxy's host (a name, an address or a bracketed IPv6 address) and its port, 1 to 65535, is read from them.
    The run never starts the program the settings name:
-   its own `ProxyCommand` starts a small script of the run's (`SOCKS5_CLIENT`,
+   its own `ProxyCommand` starts a small script of the run's (`socks5Client`, written with the proxy and the destination as its own quoted data,
+   so no word of the route is on a command line a shell reads;
+   a destination that is no name or address is refused,
    in its 0700 folder,
-   `bash` with `/dev/tcp`) through `env -i PATH=/usr/bin:/bin`,
+   `bash` with `/dev/tcp`) through `env -i PATH=<the system folders>`,
    a bounded environment with no askpass, display or search path of the person's account, so its `dd`, `od`, `tr` and `cat` are the system's,
    which asks the proxy to connect to the destination by name, as `nc -X 5` does, and then only copies bytes, with its stderr thrown away.
    Any other proxy command,
@@ -508,8 +510,14 @@ Then the feed says "Letting Infinitary's own key in on sam@mini.local." and one 
    SSH's own notes go to a file of the run's (`ssh -E`),
    apart from the stderr every program SSH starts shares,
    so what the run's SOCKS5 client prints there can neither say the key matched nor that SSH signed in.
-   The run's relay and the askpass itself find `grep` and the other utilities only in `/usr/bin:/bin`.
+   The run's relay and the askpass itself find `grep` and the other utilities only in the system's folders (`systemTools`:
+   of `/usr/bin`,
+   `/bin`,
+   `/usr/local/bin` and a Nix profile,
+   those that exist and only root can write;
+   a SOCKS5 route with no system `bash` and `env` there is refused).
    The run starts SSH in its own process group and ends the whole group when SSH ends, is stopped or times out,
+   without waiting on a stream a descendant holds,
    so a relay waiting on a proxy that does not answer never outlives it.
    The askpass itself answers nothing until that file says the remembered key matched under its alias (`Host '…' is known and matches`),
    so a program that runs it earlier gets no answer and reads no input.

@@ -2,7 +2,13 @@ import { chmodSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { isolatedRoute, passwordMethods, passwordSshOptions, placeOwnKey } from "./sshPassword";
+import {
+  isolatedRoute,
+  passwordMethods,
+  passwordSshOptions,
+  placeOwnKey,
+  systemTools,
+} from "./sshPassword";
 
 /**
  * The password, once (docs/devices.md): which way a Mac takes a password,
@@ -107,7 +113,8 @@ describe("the password, once", () => {
     ] as const) {
       const route = await isolatedRoute(said(`proxycommand ${command}`), "sam@worker");
       if ("unsafe" in route) throw new Error(`Refused ${command}.`);
-      expect(route.socks).toEqual(address);
+      expect(route.socks?.proxy).toEqual(address);
+      expect(route.socks?.target).toEqual({ host: "worker.example.test", port: 22 });
       expect(route.options.some((option) => option.startsWith("ProxyCommand="))).toBe(false);
     }
     // A proxy port outside 1 to 65535, and a bracket that holds no IPv6 address, name no proxy.
@@ -122,6 +129,19 @@ describe("the password, once", () => {
       expect(
         await isolatedRoute(said(`proxycommand nc -X 5 -x ${proxy} %h %p`), "sam@worker"),
         proxy,
+      ).toEqual({ unsafe: true });
+    // A destination that is no name or address is never put in a script, whatever else the route is.
+    for (const host of ["a;id", "$(id)", "a b", "a'b", "-oProxyCommand=x", "a.test\\"])
+      expect(
+        await isolatedRoute(
+          said(
+            "proxycommand nc -X 5 -x 127.0.0.1:1080 %h %p",
+            0,
+            `hostname ${host}\nport 22\nuser sam`,
+          ),
+          "sam@worker",
+        ),
+        host,
       ).toEqual({ unsafe: true });
     // Otherwise valid SOCKS5 routes that differ in one word are refused: the typed name, a descriptor-passing transport.
     expect(
@@ -170,6 +190,24 @@ describe("the password, once", () => {
       unsafe: true,
     });
   });
+
+  it.skipIf(process.platform === "win32")(
+    "finds the system's bash and env in the folders only root writes, on a layout with /usr/bin alone as on one with /bin beside it",
+    () => {
+      // A folder of the account's own, with a bash and an env in it, is never a place to find them.
+      const mine = scratchDir("infinitary-system-tools-");
+      for (const name of ["bash", "env"])
+        writeFileSync(join(mine, name), "#!/bin/sh\n", { mode: 0o755 });
+      expect(systemTools([mine])).toBeNull();
+      expect(systemTools(["/nowhere-at-all", mine])).toBeNull();
+      const usrOnly = systemTools(["/nowhere-at-all", "/usr/bin"]);
+      expect(usrOnly?.path).toBe("/usr/bin");
+      expect(usrOnly?.bash).toBe("/usr/bin/bash");
+      expect(usrOnly?.env).toBe("/usr/bin/env");
+      // Folders in the order given, the account's own left out.
+      expect(systemTools([mine, "/usr/bin"])?.path).toBe("/usr/bin");
+    },
+  );
 
   it("writes the password only to a request SSH makes after its own log said the remembered key matched, whatever a program it started says on stderr", async () => {
     const folder = scratchDir("infinitary-asked-");

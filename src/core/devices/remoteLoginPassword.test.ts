@@ -247,8 +247,10 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expect(routes).toHaveLength(2);
     for (const route of routes) {
       expect(route).toMatch(
-        /^ProxyCommand=\/usr\/bin\/env -i PATH=\/usr\/bin:\/bin \/bin\/bash '[^']+\/socks5' 127\.0\.0\.1 \d+ %h %p 2>\/dev\/null$/,
+        /^ProxyCommand='\/[^']+\/env' -i PATH='[^']+' '\/[^']+\/bash' '[^']+\/socks5' 2>\/dev\/null$/,
       );
+      // No word of the route, the destination or the proxy is in the command line a shell reads.
+      expect(route).not.toMatch(/%|127\.0\.0\.1|tailnet/);
       expect(route).not.toContain("ProxyCommand=none");
     }
     // The proxy's helper never saw an askpass, a required one or a display, in any run.
@@ -317,7 +319,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expectAskpassGone(1);
   }, 30_000);
 
-  it("refuses a jump host route and a proxy command that is no plain SOCKS5 client with nothing typed, and says which, since each runs a program of the account beside the password", async () => {
+  it("refuses a jump host route and a proxy command that is no plain SOCKS5 client with nothing typed and no password run started, since each runs a program of the account beside the password", async () => {
     const jump = await startSshServer();
     servers.push(jump);
     const sshd = await startSshServer({ passwords: true });
@@ -372,7 +374,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expect(jump.sshRuns()).toEqual([]);
   }, 60_000);
 
-  it("does not ask for a password in an add whose route the password step would refuse, and says why instead", async () => {
+  it("does not ask for a password in an add, Join by its address or Set up there whose route the password step would refuse, and refuses with the route step instead", async () => {
     const them = otherUser();
     const sshd = await startSshServer({ passwords: true, home: them.home });
     servers.push(sshd);
@@ -885,6 +887,50 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       },
       30_000,
     );
+
+    it("ends a run that times out without waiting on the streams a descendant of SSH holds, and ends that descendant", async () => {
+      const folder = scratchDir("infinitary-remote-descendant-");
+      const pidFile = join(folder, "descendant");
+      const program = join(folder, "ssh");
+      // A stand-in for SSH: it answers the settings read, then starts a descendant that inherits its
+      // output streams and outlives it, and waits.
+      writeFileSync(
+        program,
+        [
+          "#!/bin/sh",
+          'case " $* " in *" -G "*) printf "hostname direct.test\\nport 22\\nuser sam\\n"; exit 0;; esac',
+          `sleep 300 & echo $! > ${shellWord(pidFile)}`,
+          "exec sleep 300",
+          "",
+        ].join("\n"),
+        { mode: 0o700 },
+      );
+      const password = Buffer.from(INVENTED);
+      const outcome = await Promise.race([
+        placeOwnKey({
+          ssh: { program, args: [] },
+          address: "sam@direct.test",
+          trusted: ["-o", "HostKeyAlias=fm0123456789abcdef", "-o", "StrictHostKeyChecking=yes"],
+          methods: ["password"],
+          publicLine: "ssh-ed25519 AAAA firstmate-3000",
+          password,
+          timeoutMs: 500,
+        }),
+        new Promise((resolve) => setTimeout(() => resolve("still waiting"), 10_000)),
+      ]);
+      expect(outcome, "the run waited on a stream a descendant of SSH held").not.toBe(
+        "still waiting",
+      );
+      expect(password.every((byte) => byte === 0)).toBe(true);
+      const pid = readFileSync(pidFile, "utf8").trim();
+      await vi.waitFor(() => {
+        const state = execFileSync("/bin/sh", ["-c", `ps -o stat= -p ${pid}; true`], {
+          encoding: "utf8",
+        }).trim();
+        // Gone, or dead and not yet collected.
+        expect(state === "" || state.startsWith("Z"), "the descendant outlived the run").toBe(true);
+      });
+    }, 30_000);
 
     it("explains a route it cannot isolate, with nothing typed and no direct connection", async () => {
       const at = await lab(TAILNET, [`Host ${TAILNET}`, "  ProxyJump -oProxyCommand=evil"]);
