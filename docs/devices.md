@@ -1179,7 +1179,10 @@ which the note on sign-ins already names (`forgeSignInHost`,
 or a project has uncommitted changes.
 Dictation follows the computer, not the first mate, so the move leaves it working in the same window.
 When the destination holds none of the subscriptions the first mate runs on - its chosen model's provider, or any subscription when it has not chosen one - the sign-in note shows in `--warn` and adds that the first mate cannot answer there until one is signed in there (`devicesMoveFirstMateStops`, `firstMateStops`, `src/core/homeMove/signInsLine.ts`); a destination that has not said what it holds gets no such warning.
-Where the destination said what it holds, the list carries what it lacks (`missing`, contract change `home-move-sign-ins-there`), and under the note one button per sign-in opens Settings on that computer's own sign-ins with that sign-in started there, as the Ready to take over list's does (`SignInsThere`); it does not block the move. A further account on a host is named by the host and its permanent number (`account`, contract change `home-move-missing-account`), never by this home's own key: its button starts the host's own sign-in there and the note clears only once that account is signed in there, when the Ready list is next read; Ready to take over still compares hosts, not accounts (`src/core/standby/wiring.ts`).
+Where the destination said what it holds, the list carries what it lacks (`missing`, contract change `home-move-sign-ins-there`), and under the note one button per sign-in opens Settings on that computer's own sign-ins with that sign-in started there, as the Ready to take over list's does (`SignInsThere`); it does not block the move.
+A further account on a host is named by the host and its permanent number (`account`, contract change `home-move-missing-account`), never by this home's own key:
+its button starts the host's own sign-in there, and the note clears only once that account is signed in there, when the Ready list is next read.
+Ready to take over still compares hosts, not accounts (`src/core/standby/wiring.ts`).
 When that computer says the first mate started there could not update itself (`selfUpdate`,
 contract change `home-move-self-update`),
 a note shown in `--warn` says it would run from a copy outside Applications and why (`devicesMoveNoSelfUpdate`);
