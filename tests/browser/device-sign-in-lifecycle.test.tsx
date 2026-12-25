@@ -384,6 +384,30 @@ const ENDED: DeviceSignInFlow = {
   ended: { kind: "ended", outcome: "failed", error: "The code expired." },
 };
 
+test("a move's click with the host's flow already running lands on its prompt once", async () => {
+  const worker = { ...workerWith([OCTO]), flows: [FLOW] } as DeviceSignIns;
+  let landings = 0;
+  const scroll = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function counted(this: Element, ...args) {
+    if (this.hasAttribute("data-forge-block")) landings += 1;
+    return scroll.apply(this, args);
+  };
+  const { bridge, done } = await clickMissing(worker, {
+    host: "github.com",
+    account: "7310442",
+    name: "GitHub (octo-work)",
+  });
+  try {
+    await expect.poll(() => steps()[0]?.contains(document.activeElement)).toBe(true);
+    await afterNextFrame();
+    expect(landings).toBe(1);
+    expect(bridge.requests("inf:forges:sign-in")).toEqual([]);
+  } finally {
+    Element.prototype.scrollIntoView = scroll;
+    done();
+  }
+});
+
 test("a failed or expired flow no longer holds the host: the move's click starts a new one", async () => {
   const worker = { ...workerWith([OCTO]), flows: [ENDED] } as DeviceSignIns;
   const { bridge, done } = await clickMissing(worker, {
@@ -421,6 +445,8 @@ test("a fresh sign-in from a later account row lands on the host's prompt, where
     const block = steps()[0]?.closest("[data-forge-block]");
     expect(block?.getAttribute("data-setting-landed")).toBe("on");
     expect(block).toBe(document.querySelector("[data-forge-block]"));
+    // The focus waited for the prompt: it is in the step, not on the first row's Change button.
+    await expect.poll(() => steps()[0]?.contains(document.activeElement)).toBe(true);
   } finally {
     done();
   }

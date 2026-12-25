@@ -142,7 +142,7 @@ export function DeviceForgeRows() {
   const [form, setForm] = useState<DeviceKeyForm | null>(null);
 
   const signIn = useCallback(
-    (row: DeviceForgeRow, fromLaterRow = false) => {
+    (row: DeviceForgeRow, via: { fromLaterRow?: boolean; landed?: boolean } = {}) => {
       const flows = devices.find((device) => device.deviceId === row.deviceId)?.flows;
       if (!flows) return;
       // One sign-in at a time per host: a click on another of its rows, or a
@@ -153,19 +153,22 @@ export function DeviceForgeRows() {
           (entry) => entry.target === "forge" && entry.providerId === row.host && !entry.ended,
         )
       ) {
-        landOnForge({ host: row.host, deviceId: row.deviceId });
+        if (!via.landed) landOnForge({ host: row.host, deviceId: row.deviceId });
         return;
       }
       // A host signed in to by its address signs in again the same way.
       if (row.server) {
         setForm({ deviceId: row.deviceId, host: row.host, server: row.server });
-        if (fromLaterRow) landOnForge({ host: row.host, deviceId: row.deviceId });
+        if (via.fromLaterRow && !via.landed)
+          landOnForge({ host: row.host, deviceId: row.deviceId });
         return;
       }
       setForm(null);
       void window.infinitary.forges.signIn(row.host, row.deviceId).catch(() => {});
-      // The prompt, or an error before a code, draws at the host's first row: the landing waits there for it.
-      if (fromLaterRow) landOnForge({ host: row.host, deviceId: row.deviceId });
+      // The prompt, or an error before a code, draws at the host's first row: the
+      // landing holds its focus until that prompt mounts, never a button before it.
+      if (via.fromLaterRow && !via.landed)
+        landOnForge({ host: row.host, deviceId: row.deviceId }, { prompt: true });
     },
     [devices],
   );
@@ -199,7 +202,7 @@ export function DeviceForgeRows() {
         : pending.account
           ? !onHost.some((entry) => entry.signIn?.user === pending.account)
           : !row.signIn;
-      if (startsHere && row.inReach) signIn(row);
+      if (startsHere && row.inReach) signIn(row, { landed: true });
       return;
     }
     const servers = deviceForgeServers(device);
@@ -377,7 +380,7 @@ export function DeviceForgeRows() {
                     starting={starting}
                     open={Boolean(hostFlow) || formUnderRow?.host === row.host}
                     signInOff={!flows ? REMOTE_SIGN_IN_UPDATE_NOTE : undefined}
-                    onSignIn={() => signIn(row, !firstOfHost)}
+                    onSignIn={() => signIn(row, { fromLaterRow: !firstOfHost })}
                     onSignOut={() =>
                       void window.infinitary.forges
                         .signOut(row.signIn?.key ?? row.host, row.deviceId)
