@@ -1,6 +1,6 @@
 // A first mate's move to a worker signed in to only one of two GitHub.com accounts: the real sign-in
 // services on both sides and the real `outgoingHomeMove` host closures into `signInsLine`, with every
-// account and OAuth answer made up. INA-8 reproduced the bug here: the Mac's own key for the second
+// account and OAuth answer made up. It guards the bug where the Mac's own key for the second
 // account went to the worker as its host.
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";

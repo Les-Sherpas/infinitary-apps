@@ -319,7 +319,7 @@ async function clickMissing(
 }
 const steps = () => document.querySelectorAll('[data-sign-in-step="github.com"]');
 
-// The bug (INA-8): the home's own key for a second account reached the window as the host and
+// Guards the bug where the home's own key for a second account reached the window as the host and
 // opened the GitHub Enterprise key form; a worker signed in as another account started nothing.
 test("a missing second GitHub.com account starts the host's device flow, draws its code once and ends with both accounts", async () => {
   const { bridge, publish, done } = await clickMissing(workerWith([OCTO]), {
