@@ -10,9 +10,9 @@
         "origin": "change"
       },
       "picture": {
-        "dark": "team-fork-original-project-dark.png",
-        "light": "team-fork-original-project-light.png",
-        "alt": "Settings, Projects, a project's Changes rows: Working branch, Where changes go set to pull requests, Target project with Original project and My fork, My fork chosen, and Require pull request checks"
+        "dark": "team-fork-original-project-dark.webp",
+        "light": "team-fork-original-project-light.webp",
+        "alt": "Settings, Projects, a project's repository tab and Changes rows: Working branch, Where changes go set to pull requests, Target project with Original project and My fork, My fork chosen, Require pull request checks and Merges need a review"
       }
     }
   ],
