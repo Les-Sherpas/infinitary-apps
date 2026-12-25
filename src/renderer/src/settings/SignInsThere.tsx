@@ -8,7 +8,10 @@ import { Button } from "../design";
  * Settings, Subscriptions, in that computer's group, a host's where
  * projects live in Settings, Integrations. Settings starts it there.
  */
-export function signInThere(deviceId: string, to: { providerId: string } | { host: string }): void {
+export function signInThere(
+  deviceId: string,
+  to: { providerId: string } | { host: string; account?: string | undefined },
+): void {
   useShellStore.setState(
     "providerId" in to
       ? {
@@ -19,7 +22,11 @@ export function signInThere(deviceId: string, to: { providerId: string } | { hos
       : {
           view: "settings",
           settingsSection: "integrations",
-          pendingDeviceForgeSignIn: { deviceId, host: to.host },
+          pendingDeviceForgeSignIn: {
+            deviceId,
+            host: to.host,
+            ...(to.account ? { account: to.account } : {}),
+          },
         },
   );
 }
@@ -44,10 +51,10 @@ export function SignInsThere({ deviceId, missing }: { deviceId: string; missing:
       ))}
       {missing.forges.map((forge) => (
         <Button
-          key={forge.host}
+          key={`${forge.host}#${forge.account ?? ""}`}
           variant="ghost"
           size="sm"
-          onClick={() => signInThere(deviceId, { host: forge.host })}
+          onClick={() => signInThere(deviceId, { host: forge.host, account: forge.account })}
         >
           {m.settingsDevicesStandbySignInThere({ name: forge.name })}
         </Button>
