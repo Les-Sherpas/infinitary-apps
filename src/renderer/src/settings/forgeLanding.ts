@@ -1,4 +1,3 @@
-import { focusWithRing } from "../design/focus";
 import { landOn } from "./settingsLanding";
 
 /** What takes the focus on a landed sign-in: its code's first button or its form's field once drawn, else its row's own button. */
@@ -37,46 +36,5 @@ export function landOnForge(
     // A code or form already drawn takes the focus before the row's own buttons, such as Commits as.
     const drawn = block.querySelector(".fm-sign-in-step, [data-forge-key-form]");
     landOn(block, drawn || options.prompt ? PROMPT_CONTROLS : SIGN_IN_CONTROLS);
-    keepFocusInStep(block);
   });
-}
-
-/**
- * The computer's flow publishes a loading step whose Cancel takes the focus
- * and, on a failure, replaces it with the error's own actions. Cancel
- * leaving takes the focus with it: hand it to the step's next control, but
- * only if Cancel still held it, never from where the person moved on.
- */
-function keepFocusInStep(block: HTMLElement): void {
-  const doc = block.ownerDocument;
-  let held: Element | null = null;
-  const note = () => {
-    const active = doc.activeElement;
-    held = active && block.querySelector(".fm-sign-in-step")?.contains(active) ? active : null;
-  };
-  const watch = new MutationObserver(() => {
-    if (!held || held.isConnected) {
-      note();
-      return;
-    }
-    held = null;
-    if (doc.activeElement && doc.activeElement !== doc.body) return;
-    const next = block.querySelector<HTMLElement>(PROMPT_CONTROLS);
-    if (next) {
-      focusWithRing(next);
-      note();
-    }
-  });
-  const stop = (event: Event) => {
-    if (event.target instanceof Node && block.contains(event.target)) return;
-    watch.disconnect();
-    block.removeEventListener("focusin", note);
-    doc.removeEventListener("focusin", stop, true);
-    doc.removeEventListener("pointerdown", stop, true);
-  };
-  note();
-  watch.observe(block, { childList: true, subtree: true });
-  block.addEventListener("focusin", note);
-  doc.addEventListener("focusin", stop, true);
-  doc.addEventListener("pointerdown", stop, true);
 }
