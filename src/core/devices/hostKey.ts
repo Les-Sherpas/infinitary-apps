@@ -81,7 +81,14 @@ export function readOwnHostKey(host = "127.0.0.1", port = 22): Promise<HostKeyRe
 export function resolveDestination(
   ssh: SshProgram,
   address: string,
-): Promise<{ host: string; port: number; proxied: boolean } | null> {
+): Promise<{
+  host: string;
+  port: number;
+  proxied: boolean;
+  /** The settings' own `ProxyCommand` and `ProxyJump` words, when they name one. */
+  proxyCommand?: string;
+  proxyJump?: string;
+} | null> {
   return run(
     ssh.program,
     [...ssh.args, "-G", "--", address],
@@ -95,7 +102,15 @@ export function resolveDestination(
     if (!host || host.startsWith("-") || !Number.isInteger(port) || port < 1 || port > 65535)
       return null;
     const proxied = /^(proxycommand|proxyjump) (?!none$)\S/m.test(ran.stdout);
-    return { host: host.replace(/^\[|\]$/g, ""), port, proxied };
+    const proxyCommand = /^proxycommand (?!none$)(\S.*)$/m.exec(ran.stdout)?.[1];
+    const proxyJump = /^proxyjump (?!none$)(\S.*)$/m.exec(ran.stdout)?.[1];
+    return {
+      host: host.replace(/^\[|\]$/g, ""),
+      port,
+      proxied,
+      ...(proxyCommand === undefined ? {} : { proxyCommand }),
+      ...(proxyJump === undefined ? {} : { proxyJump }),
+    };
   });
 }
 

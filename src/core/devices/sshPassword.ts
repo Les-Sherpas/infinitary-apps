@@ -5,10 +5,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { RemoteLoginReach, RemoteLoginRefusal } from "@shared/remoteLogin";
 import { cutTextEnd } from "@shared/textCut";
+import { hostEnv } from "../hostEnv";
 import { hostPlatform } from "../platform";
 import { FAR_SYSTEMS } from "./farSystems";
+import { resolveDestination } from "./hostKey";
 import { shellWord } from "./joinCommand";
-import { runSsh, SSH_FAILED, SSH_OPTIONS, type SshProgram, sshArguments, sshEnv } from "./ssh";
+import { SSH_FAILED, SSH_OPTIONS, type SshProgram, sshArguments, sshEnv } from "./ssh";
 import { sshRefusal } from "./sshRefusal";
 
 /**
@@ -143,49 +145,80 @@ export type PlaceKeyOptions = {
 const ROUTE_UNSET = ["-u", "SSH_ASKPASS", "-u", "SSH_ASKPASS_REQUIRE", "-u", "DISPLAY"];
 
 /**
+ * What OpenSSH's own `ProxyJump` sets on the SSH it starts for the last hop,
+ * and `ProxyUseFdpass=no` so that SSH stays a stream between the two.
+ */
+const JUMP_HELPER_OPTIONS = [
+  "-o",
+  "BatchMode=yes",
+  "-o",
+  "ProxyUseFdpass=no",
+  "-o",
+  "ForwardAgent=no",
+  "-o",
+  "PermitLocalCommand=no",
+  "-o",
+  "ClearAllForwardings=yes",
+  "-o",
+  "RemoteCommand=none",
+  "-o",
+  "RequestTTY=no",
+];
+
+/** `[user@]host[:port]`, as `ProxyJump` writes a hop, or an `ssh://` form, as SSH's own destination. */
+function jumpDestination(hop: string): string | null {
+  if (/^ssh:\/\/[^\s/]+$/.test(hop)) return hop;
+  const parts =
+    /^(?:([^@\s:/]+)@)?(\[[0-9A-Fa-f:.]+\]|[^@\s:/[\]-][^@\s:/[\]]*)(?::(\d{1,5}))?$/.exec(hop);
+  if (!parts) return null;
+  const [, user, host, port] = parts;
+  return `ssh://${user ? `${user}@` : ""}${host}${port ? `:${port}` : ""}`;
+}
+
+/**
  * The route the password run takes to `address`, as the person's own SSH
- * settings give it (`ssh -G`): a proxy command or jump hosts are kept, as a
- * `ProxyCommand` of the run's own that starts them without `SSH_ASKPASS`,
- * `SSH_ASKPASS_REQUIRE` or `DISPLAY` and with their stderr thrown away. The
- * password is written only to the SSH that checks the remembered key, which
- * reads it from its own input; a helper has none of that, and nothing a
- * helper prints reaches the notes `placeOwnKey` reads (the sign-in note of a
- * jump's own SSH would otherwise end the run before the password question).
- * Jump hosts become one `ssh -W` helper of the same kind, signed in to as
- * the settings say and never asked for a password. `unsafe` when a route
- * cannot be rebuilt that way: a Windows PC has no `env -u`, and a jump host
- * named like an option would be read as one.
+ * settings give it (`resolveDestination`, the reader the key read uses): a
+ * proxy command or jump hosts are kept, as a `ProxyCommand` of the run's own
+ * that starts them without `SSH_ASKPASS`, `SSH_ASKPASS_REQUIRE` or `DISPLAY`
+ * and with their stderr thrown away, so nothing a helper prints reaches the
+ * notes `placeOwnKey` reads (the sign-in note of a jump's own SSH would
+ * otherwise end the run before the password question). The proxy command
+ * runs in the shell SSH itself would have used. Jump hosts become one
+ * `ssh -W` helper of the same kind, signed in to as the settings say and
+ * never asked for a password; the last hop keeps its user and port.
+ * `unsafe` when the route cannot be read or rebuilt that way: a settings
+ * file that cannot be read never means a direct connection, a Windows PC has
+ * no `env -u`, and a jump host that is no host would be read as an option.
  */
 export async function isolatedRoute(
   ssh: SshProgram,
   address: string,
 ): Promise<{ options: readonly string[] } | { unsafe: true }> {
-  const ran = await runSsh({ ssh, address, options: ["-G"], timeoutMs: 15_000 });
-  if (ran.code !== 0) return { options: DIRECT_ROUTE };
-  const command = /^proxycommand (?!none$)(.+)$/m.exec(ran.stdout)?.[1];
-  const jump = /^proxyjump (?!none$)(.+)$/m.exec(ran.stdout)?.[1];
-  if (command === undefined && jump === undefined) return { options: DIRECT_ROUTE };
+  const where = await resolveDestination(ssh, address);
+  if (!where) return { unsafe: true };
+  if (where.proxyCommand === undefined && where.proxyJump === undefined)
+    return { options: DIRECT_ROUTE };
   if (hostPlatform() === "win32") return { unsafe: true };
-  const quiet = "2>/dev/null";
   const helper = (words: string): string =>
-    `/usr/bin/env ${ROUTE_UNSET.join(" ")} ${words} ${quiet}`;
-  if (command !== undefined)
+    `/usr/bin/env ${ROUTE_UNSET.join(" ")} ${words} 2>/dev/null`;
+  if (where.proxyCommand !== undefined) {
+    const shell = hostEnv().SHELL || "/bin/sh";
     return {
       options: [
         "-o",
-        `ProxyCommand=${helper(`/bin/sh -c ${shellWord(command)}`)}`,
+        `ProxyCommand=${helper(`${shellWord(shell)} -c ${shellWord(where.proxyCommand)}`)}`,
         "-o",
         "ProxyJump=none",
       ],
     };
-  const hops = (jump ?? "").split(",").map((hop) => hop.trim());
-  if (hops.some((hop) => hop === "" || hop.startsWith("-"))) return { unsafe: true };
-  const last = hops.pop() ?? "";
+  }
+  const hops = (where.proxyJump ?? "").split(",").map((hop) => hop.trim());
+  const last = jumpDestination(hops.pop() ?? "");
+  if (last === null || hops.some((hop) => jumpDestination(hop) === null)) return { unsafe: true };
   const words = [
     ssh.program,
     ...ssh.args,
-    "-o",
-    "BatchMode=yes",
+    ...JUMP_HELPER_OPTIONS,
     "-W",
     "[%h]:%p",
     ...(hops.length > 0 ? ["-J", hops.join(",")] : []),
@@ -267,13 +300,12 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
       let held = "";
       let typed = false;
       let signedIn = false;
-      let asked = false;
       let pinned = false;
       const input = child.stdin;
       input?.on("error", () => {});
-      // The password goes only once this SSH has matched the remembered key and asks for it.
+      // The password goes only to a request this SSH makes after it matched the remembered key.
       const type = () => {
-        if (typed || signedIn || !asked || !pinned || !input) return;
+        if (typed || signedIn || !input) return;
         typed = true;
         const once = Buffer.concat([password, Buffer.from("\n")]);
         password.fill(0);
@@ -296,11 +328,10 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
           if (SIGNED_IN.test(line)) {
             signedIn = true;
             if (!typed) letGo();
-          } else if (line === `infinitary:askpass=${nonce}`) {
-            asked = true;
-            type();
           } else if (pinnedNote.test(line)) {
             pinned = true;
+          } else if (line === `infinitary:askpass=${nonce}` && pinned) {
+            // A request before the match comes from a hook of the settings, never SSH's sign-in.
             type();
           }
         }

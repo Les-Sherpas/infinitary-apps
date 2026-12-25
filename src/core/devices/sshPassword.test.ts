@@ -2,6 +2,8 @@ import { chmodSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { hostEnv } from "../hostEnv";
+import { shellWord } from "./joinCommand";
 import { isolatedRoute, passwordMethods, passwordSshOptions, placeOwnKey } from "./sshPassword";
 
 /**
@@ -52,17 +54,20 @@ describe("the password, once", () => {
     );
   });
 
-  it("refuses a route it cannot start apart from the password, and keeps one it can", async () => {
+  it("refuses a route it cannot read or start apart from the password, and keeps one it can", async () => {
     const folder = scratchDir("infinitary-route-");
-    const said = (lines: string) => {
-      const program = join(folder, `ssh-${Math.abs(lines.length)}`);
+    let made = 0;
+    const said = (lines: string, code = 0) => {
+      const program = join(folder, `ssh-${++made}`);
       writeFileSync(
         program,
-        `#!/bin/sh\ncat <<'EOF'\nhostname worker.example.test\nport 22\n${lines}\nEOF\n`,
+        `#!/bin/sh\ncat <<'EOF'\nhostname worker.example.test\nport 22\n${lines}\nEOF\nexit ${code}\n`,
       );
       chmodSync(program, 0o755);
       return { program, args: [] };
     };
+    // A settings file SSH cannot read says nothing of a route, and never means going there directly.
+    expect(await isolatedRoute(said("", 255), "sam@worker")).toEqual({ unsafe: true });
     // A jump host named like an option would be read as one by the helper's SSH.
     expect(await isolatedRoute(said("proxyjump -oProxyCommand=evil"), "sam@worker")).toEqual({
       unsafe: true,
@@ -70,57 +75,75 @@ describe("the password, once", () => {
     expect(await isolatedRoute(said("proxyjump a.test,,b.test"), "sam@worker")).toEqual({
       unsafe: true,
     });
-    const jumped = await isolatedRoute(said("proxyjump sam@a.test:2222,b.test"), "sam@worker");
+    // The last hop keeps its user and port, and the helper stays a stream.
+    const jumped = await isolatedRoute(
+      said("proxyjump sam@a.test:2222,kun@b.test:2200"),
+      "sam@worker",
+    );
     if ("unsafe" in jumped) throw new Error("Refused.");
-    expect(jumped.options.join(" ")).toContain("'-J' 'sam@a.test:2222' '--' 'b.test'");
+    const jumpedWords = jumped.options.join(" ");
+    expect(jumpedWords).toContain("'-J' 'sam@a.test:2222' '--' 'ssh://kun@b.test:2200'");
+    expect(jumpedWords).toContain("ProxyUseFdpass=no");
+    // A proxy command runs in the shell SSH itself would have used.
+    const shell = hostEnv().SHELL || "/bin/sh";
+    const commanded = await isolatedRoute(
+      said("proxycommand nc -X 5 -x 127.0.0.1:1080 %h %p"),
+      "sam@worker",
+    );
+    if ("unsafe" in commanded) throw new Error("Refused.");
+    expect(commanded.options.join(" ")).toContain(
+      `${shellWord(shell)} -c 'nc -X 5 -x 127.0.0.1:1080 %h %p'`,
+    );
     const direct = await isolatedRoute(said("proxyjump none\nproxycommand none"), "sam@worker");
     expect(direct).toEqual({ options: ["-o", "ProxyCommand=none", "-o", "ProxyJump=none"] });
   });
 
-  it("writes the password only once SSH has said the remembered key matched, whoever else asks for it first", async () => {
+  it("writes the password only to a request SSH makes after it said the remembered key matched", async () => {
     const folder = scratchDir("infinitary-asked-");
     const alias = "fm0123456789abcdef";
     const invented = "invented-pw-9d2e";
-    // An SSH that lets its askpass ask before it says anything of the key, as a command
-    // of the person's settings does, and says the match only when told to.
-    const program = (name: string, matched: boolean) => {
+    const pin = `echo "debug1: Host '${alias}' is known and matches the ED25519 host key." >&2`;
+    // A command of the settings asks before SSH connects, with SSH's askpass in its environment
+    // and nothing on its input.
+    const early = `"$SSH_ASKPASS" 'early' </dev/null >/dev/null`;
+    // Whatever is written to SSH's input in the next second, as another reader of it would see.
+    const reader = (heard: string) => `timeout 1 cat > ${heard}`;
+    const ours = (heard: string) => `"$SSH_ASKPASS" 'the password: ' > ${heard}`;
+    const run = async (name: string, body: (heard: string) => string[]) => {
       const path = join(folder, name);
       const heard = join(folder, `${name}.heard`);
       writeFileSync(
         path,
         [
           "#!/bin/sh",
-          matched
-            ? `echo "debug1: Host '${alias}' is known and matches the ED25519 host key." >&2`
-            : "",
-          `"$SSH_ASKPASS" 'the password: ' > ${heard}`,
+          'case " $* " in *" -G "*) printf \'hostname mini.local\\nport 22\\n\'; exit 0;; esac',
+          ...body(heard),
           "echo 'sam@mini.local: Permission denied (password).' >&2",
           "exit 255",
           "",
         ].join("\n"),
       );
       chmodSync(path, 0o755);
-      return { ssh: { program: path, args: [] }, heard };
-    };
-    const run = async (name: string, matched: boolean) => {
-      const { ssh, heard } = program(name, matched);
       const password = Buffer.from(invented);
       const outcome = await placeOwnKey({
-        ssh,
+        ssh: { program: path, args: [] },
         address: "sam@mini.local",
         trusted: ["-o", `HostKeyAlias=${alias}`],
         methods: ["password"],
         publicLine: "ssh-ed25519 AAAA infinitary",
         password,
-        // An askpass nobody answers waits on its input until the run is stopped.
-        timeoutMs: 1_000,
+        timeoutMs: 5_000,
       });
       return { outcome, password, heard: existsSync(heard) ? readFileSync(heard, "utf8") : "" };
     };
-    const unmatched = await run("unmatched", false);
+    // A request with no match said at all, and one made before the match said, release nothing.
+    const unmatched = await run("unmatched", (heard) => [early, reader(heard)]);
     expect(unmatched.heard).toBe("");
     expect(unmatched.password.every((byte) => byte === 0)).toBe(true);
-    const matched = await run("matched", true);
+    const beforeMatch = await run("before", (heard) => [early, pin, reader(heard)]);
+    expect(beforeMatch.heard).toBe("");
+    // SSH's own request after the match is answered, once.
+    const matched = await run("matched", (heard) => [early, pin, ours(heard)]);
     expect(matched.heard).toBe(`${invented}\n`);
     expect(matched.outcome).toBe("wrong");
   });

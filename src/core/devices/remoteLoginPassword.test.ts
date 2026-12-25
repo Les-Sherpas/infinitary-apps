@@ -12,6 +12,7 @@ import {
 import { userInfo } from "node:os";
 import { basename, join } from "node:path";
 import type { DeviceView } from "@shared/devices";
+import { joinAtAnswerSchema } from "@shared/joinByAddress";
 import { remoteLoginWords } from "@shared/remoteLogin";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -175,7 +176,10 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       .map((run) => run.args.find((arg) => arg.startsWith("ProxyCommand=")) ?? "");
   }
 
-  it("pairs by a name only a SOCKS5 proxy resolves: the pinned key is checked through it, the password is typed once there, and the placed key signs in through it again", async () => {
+  // This server, run as the test's own user, can check no password: the stand-in ssh reads what
+  // the real ssh typed, then signs in with the key the server lets in. It shows the route, the pin
+  // and the one typing, not a password the server accepted in the same session.
+  it("routes the password step of an add by a name only a SOCKS5 proxy resolves through that proxy, under the remembered key, and signs in through it again with the key placed", async () => {
     // The fixture is honest only while nothing but the proxy knows the name.
     await expect(lookup(TAILNET_NAME)).rejects.toMatchObject({
       code: expect.stringMatching(/ENOTFOUND|EAI_AGAIN|ENODATA/),
@@ -231,7 +235,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expect(routes).toHaveLength(2);
     for (const route of routes) {
       expect(route).toMatch(
-        /^ProxyCommand=\/usr\/bin\/env -u SSH_ASKPASS -u SSH_ASKPASS_REQUIRE -u DISPLAY \/bin\/sh -c /,
+        /^ProxyCommand=\/usr\/bin\/env -u SSH_ASKPASS -u SSH_ASKPASS_REQUIRE -u DISPLAY '[^']+' -c /,
       );
       expect(route).not.toContain("ProxyCommand=none");
     }
@@ -314,6 +318,8 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
         "  HostName 127.0.0.1",
         `  Port ${jump.port}`,
         `  IdentityFile ${jump.goodKey}`,
+        // The jump's own SSH says it signed in on its stderr, as the run's own SSH does.
+        "  LogLevel DEBUG1",
         `  UserKnownHostsFile ${jump.knownHostsFile}`,
         "Host dest.test",
         "  HostName 127.0.0.1",
@@ -353,6 +359,53 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expect(runs.some((run) => run.envHeldPassword)).toBe(false);
     expectAskpassGone(1);
   }, 60_000);
+
+  it("refuses with nothing typed, and says why, when the route its settings give cannot be read, rather than connecting directly", async () => {
+    const sshd = await startSshServer({ passwords: true });
+    servers.push(sshd);
+    const folder = join(scratchDir("infinitary-remote-trust-"), "a folder");
+    mkdirSync(folder);
+    const known = join(folder, "known_hosts");
+    execFileSync("/usr/bin/ssh-keygen", ["-q", "-t", "ed25519", "-N", "", "-f", join(folder, "k")]);
+    const [type = "", publicKey = ""] = readFileSync(join(folder, "k.pub"), "utf8").split(" ");
+    const key = preferHostKey([{ type, publicKey }]);
+    if (!key) throw new Error("No key.");
+    writeFileSync(known, `${knownHostsLine(sshd.address, key)}\n`, { mode: 0o600 });
+    const password = Buffer.from(INVENTED);
+    const outcome = await placeOwnKey({
+      // SSH reads this jump host as no host, so it can say no route; the server is reachable directly.
+      ssh: sshd.ssh({
+        key: "refused",
+        password: INVENTED,
+        settings: ["ProxyJump -not-a-host", ""],
+      }),
+      address: sshd.address,
+      trusted: hostTrustSshOptions(known, sshd.address, key),
+      methods: ["password"],
+      publicLine: "ssh-ed25519 AAAA firstmate-3000",
+      password,
+    });
+    expect(outcome).toEqual({ refusal: "unreachable", reach: { step: "route" } });
+    expect(password.every((byte) => byte === 0)).toBe(true);
+    // No password run started: nothing asked the askpass and no run was told to type.
+    expect(sshd.askpassCalls()).toBe(0);
+    expect(sshd.sshRuns().some((run) => run.args.includes("PubkeyAuthentication=no"))).toBe(false);
+    // Join by its address and Set up there carry that refusal with its step, and the words say it.
+    if (typeof outcome === "string") throw new Error("Not refused.");
+    expect(joinAtAnswerSchema.parse({ refused: outcome.refusal, reach: outcome.reach })).toEqual({
+      refused: "unreachable",
+      reach: { step: "route" },
+    });
+    expect(
+      remoteLoginWords.refused(outcome.refusal, {
+        address: sshd.address,
+        doing: "add",
+        ...(outcome.reach ? { reach: outcome.reach } : {}),
+      })[0],
+    ).toBe(
+      `Could not use the route your SSH settings give ${sshd.address}, so no password was typed there.`,
+    );
+  }, 30_000);
 
   it("says a wrong password the Mac's own SSH typed, and that a Mac taking no password does not, with nothing kept", async () => {
     const takes = await startSshServer({ passwords: true });

@@ -83,6 +83,8 @@ export type SshServer = {
    * arguments, whether its environment held the invented password, and
    * whether it named an askpass at all.
    */
+  /** How many times the askpass the home gave a password run was asked, by any process. */
+  askpassCalls: () => number;
   sshRuns: () => { args: string[]; envHeldPassword: boolean; askpassSet: boolean }[];
   /** What the person's known hosts say of this server: its own key, nothing, or another key. */
   knownHosts: (state: "known" | "unknown" | "changed") => void;
@@ -436,8 +438,8 @@ export async function startSshServer(
         `  const typedFile = ${JSON.stringify(join(dir, `typed-${made}`))};`,
         "  rmSync(typedFile, { force: true });",
         `  const noting = ${JSON.stringify(join(dir, `noting-askpass-${made}`))};`,
-        '  writeFileSync(noting, \'#!/bin/sh\\nA=$("$REAL_ASKPASS" "$@") || exit 1\\nprintf "%s" "$A" > "$TYPED_FILE"\\nprintf "%s\\\\n" "$A"\\n\', { mode: 0o700 });',
-        `  const first = spawnSync("/usr/bin/ssh", ["-F", ${JSON.stringify(settings)}, ...args], { stdio: "inherit", env: { ...env, REAL_ASKPASS: process.env.SSH_ASKPASS, TYPED_FILE: typedFile, SSH_ASKPASS: noting } });`,
+        '  writeFileSync(noting, \'#!/bin/sh\\necho asked >> "$CALLS_FILE"\\nA=$("$REAL_ASKPASS" "$@") || exit 1\\nprintf "%s" "$A" > "$TYPED_FILE"\\nprintf "%s\\\\n" "$A"\\n\', { mode: 0o700 });',
+        `  const first = spawnSync("/usr/bin/ssh", ["-F", ${JSON.stringify(settings)}, ...args], { stdio: "inherit", env: { ...env, REAL_ASKPASS: process.env.SSH_ASKPASS, TYPED_FILE: typedFile, CALLS_FILE: ${JSON.stringify(join(dir, "askpass-calls"))}, SSH_ASKPASS: noting } });`,
         "  const typed = existsSync(typedFile) ? readFileSync(typedFile, 'utf8') : null;",
         "  rmSync(typedFile, { force: true });",
         "  if (typed !== PASSWORD) process.exit(first.status ?? 255);",
@@ -487,6 +489,10 @@ export async function startSshServer(
     knownHosts,
     knownHostsFile,
     goodKey: join(dir, "good"),
+    askpassCalls: () => {
+      const calls = join(dir, "askpass-calls");
+      return existsSync(calls) ? readFileSync(calls, "utf8").split("\n").filter(Boolean).length : 0;
+    },
     sshRuns: () =>
       existsSync(runs)
         ? readFileSync(runs, "utf8")

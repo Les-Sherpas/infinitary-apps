@@ -484,16 +484,21 @@ Then the feed says "Letting Infinitary's own key in on sam@mini.local." and one 
    one method (`password`,
    else `keyboard-interactive`),
    `NumberOfPasswordPrompts=1` and its own connection (`ControlPath=none`).
-   It keeps the route the captain's SSH settings give that address (`isolatedRoute`, `src/core/devices/sshPassword.ts`), read with `ssh -G`.
-   A `ProxyCommand` runs as the run's own `ProxyCommand` through `env -u SSH_ASKPASS -u SSH_ASKPASS_REQUIRE -u DISPLAY` and a shell, with its stderr thrown away.
-   A `ProxyJump` becomes one `ssh -W` helper of the same kind, signed in to as the settings say and never asked for a password.
+   It keeps the route the captain's SSH settings give that address (`isolatedRoute`,
+   `src/core/devices/sshPassword.ts`),
+   read as the key read reads it (`resolveDestination`);
+   a route that cannot be read is refused,
+   never connected to directly.
+   A `ProxyCommand` runs as the run's own `ProxyCommand` through `env -u SSH_ASKPASS -u SSH_ASKPASS_REQUIRE -u DISPLAY` and the shell SSH would have used, with its stderr thrown away.
+   A `ProxyJump` becomes one `ssh -W` helper of the same kind, signed in to as the settings say and never asked for a password; its last hop keeps its user and port.
+   A jump host's own sign-in note on the look is still read as a locked key until that is fixed, so an add over jump hosts stops there before the password question.
    So no process on the route gets the askpass, or can write the notes the run reads: its sign-in note, such as a jump host's, would otherwise be read as this run's.
    The password is written only after that same SSH said the remembered key matched under its alias (`Host '…' is known and matches`),
    so a Mac that answers unlike it,
    and a route that asks early,
    never gets it.
    A route this cannot rebuild safely,
-   a jump host named like an option or any proxy on a Windows PC,
+   a route that cannot be read, a jump host that is no host, or any proxy on a Windows PC,
    is refused with nothing typed,
    as `unreachable` with the step `route`:
    "Could not use the route your SSH settings give sam@mini.local,
@@ -671,6 +676,7 @@ Its second line names what to check, the private network among it, and on an add
 | Reading its SSH key | Nothing answered there in time, on Linux and Windows, whose wait at the port starts once the name has found an address (`portAnswer`) | "Nothing answered at kun@vps on port 22 when reading its SSH key." over a check of the address, the private network and its firewall |
 | Reading its SSH key | On a Mac, which never dials the port itself, since its local network privacy would ask; or where the name finds no address, or none within five seconds of Linux's or Windows' own dial | "Could not read the SSH key of kun@vps on port 22." over a check that its SSH server listens on that port and of the private network |
 | Signing in | A key read came first, as on every add and on an update or a change of address whose key is remembered, and SSH then could not reach it, or could not reach it to let Firstmate's own key in; the port is the one the person's SSH settings resolve, left out behind a proxy | "Could not reach kun@vps on port 22 to sign in, after reading its SSH key." |
+| Using its route | The password step could not keep the route the person's SSH settings give that address apart from the password: the route could not be read, a jump host is no host, or the computer is a Windows PC; nothing was typed | "Could not use the route your SSH settings give sam@mini.local, so no password was typed there." over "Typing it would have handed the password to the proxy or jump host on that route. Use a route Infinitary can keep apart." |
 | Sending Infinitary | The connection dropped after the sign-in: while an add sends and starts Infinitary, once an update's download answers or SSH has read more of its copy than a pipe holds, or during an Ubuntu update after its package went there | "The connection to vps dropped while sending Infinitary." |
 
 An update or a change of address to a computer whose key is not remembered reads no key first, so SSH failing there keeps the bare "Could not reach sam@mini.local." with the same second line.

@@ -66,6 +66,7 @@ export const reachSchema: z.ZodType<RemoteLoginReach> = z.discriminatedUnion("st
     port: z.number().int().min(1).max(65535).optional(),
   }),
   z.strictObject({ step: z.literal("send") }),
+  z.strictObject({ step: z.literal("route") }),
 ]);
 
 /**

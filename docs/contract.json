@@ -18370,6 +18370,18 @@
                     "required": [
                       "step"
                     ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "type": "string",
+                        "const": "route"
+                      }
+                    },
+                    "required": [
+                      "step"
+                    ]
                   }
                 ]
               },
@@ -34644,6 +34656,18 @@
                       "step": {
                         "type": "string",
                         "const": "send"
+                      }
+                    },
+                    "required": [
+                      "step"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "type": "string",
+                        "const": "route"
                       }
                     },
                     "required": [
