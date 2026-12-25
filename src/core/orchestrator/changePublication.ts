@@ -695,15 +695,18 @@ export class ChangePublication {
         return "Cannot open the change: its delivery policy changed. Read the current task record.";
       let prerequisite: string | undefined;
       let validationHead: string | undefined;
-      if (
-        !existing &&
-        current.repoId &&
-        unresolvedPublication(current.delivery?.liveValidation, {
-          repoId: current.repoId,
-          branch,
-        })
-      )
-        return "The earlier prerequisite publication has an unknown outcome. Reconcile it before another publication; a missing result does not prove it failed.";
+      const unresolved =
+        !existing && current.repoId
+          ? unresolvedPublication(current.delivery?.liveValidation, {
+              repoId: current.repoId,
+              branch,
+            })
+          : undefined;
+      // Named, since a task can hold several requests for one branch and the
+      // crewmate reconciles only the one that started.
+      if (unresolved)
+        // i18n-exempt: a tool refusal served to the crewmate
+        return `The earlier prerequisite publication ${unresolved.request.id} has an unknown outcome. Read the host and record effect-state succeeded or failed on ${unresolved.request.id} before another publication; a missing result does not prove it failed.`;
       // A task with a review or a live-validation record carries it to the
       // version being opened, at any care: the care's name holds nothing
       // here, and a task with neither record has nothing to read. The

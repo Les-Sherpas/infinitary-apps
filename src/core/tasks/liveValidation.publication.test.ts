@@ -331,3 +331,36 @@ describe("INF-11911: one prerequisite publication approval covers its branch", (
     expect(cases).toBe(256);
   });
 });
+
+// A request whose repoId named the project's name was approved before the
+// app compared the binding with the registered id, and could then neither
+// start nor take an outcome. Failed closes it; nothing else does, and a
+// correctly bound approval still takes no outcome before it starts.
+describe("an approval bound to another project than the task's registered one", () => {
+  function boundByName(): LiveValidation {
+    const record = approved();
+    const request = record.permissions[0]?.request;
+    if (request?.kind !== "effect" || !request.publication) throw new Error("no publication");
+    request.publication = { ...request.publication, repoId: "infinitary-apps" };
+    return record;
+  }
+
+  it("refuses a start and every outcome but failed on it, naming failed as the way to close it", () => {
+    const kept = boundByName();
+    const route = `Record effect-state failed on ${publish.id}, with what the host shows as evidence, to close it; a corrected request names repoId ${branch.repoId} or omits publication.`;
+    expect(() => recordValidation(kept, start(), at(first))).toThrow(route);
+    for (const state of ["succeeded", "unknown"] as const)
+      expect(() => recordValidation(kept, outcome(state), at(first))).toThrow(route);
+    expect(recordValidation(kept, outcome("failed"), at(first)).permissions[0]?.state).toBe(
+      "failed",
+    );
+  });
+
+  it("leaves a correctly bound approval refusing an outcome before it starts", () => {
+    expect(() => recordValidation(approved(), outcome("failed"), at(first))).toThrow(
+      new Error(
+        "Live validation refused: An outcome belongs to an action already started, never an approval.",
+      ),
+    );
+  });
+});

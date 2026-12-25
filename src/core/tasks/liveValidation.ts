@@ -96,6 +96,35 @@ export function unresolvedPublication(
   );
 }
 
+/**
+ * An approved prerequisite publication bound to another project than the
+ * task's registered one, such as by the project's name, as a record kept
+ * from before the request refused that binding can hold. No start can ever
+ * match it (`branchPublicationRefusal`), so failed is the one outcome it
+ * takes, and that closes it.
+ */
+function strandedPublication(
+  permission: ValidationPermission,
+  current: BranchPublication | undefined,
+): { id: string; named: string; registered: string } | undefined {
+  const { request } = permission;
+  if (
+    permission.state !== "approved" ||
+    request.kind !== "effect" ||
+    !request.prerequisitePublication ||
+    !request.publication ||
+    !current ||
+    request.publication.repoId === current.repoId
+  )
+    return undefined;
+  return { id: request.id, named: request.publication.repoId, registered: current.repoId };
+}
+
+function strandedWords(stranded: { id: string; named: string; registered: string }): string {
+  // i18n-exempt: served only to the crewmate as its report tool's refusal
+  return `The approval ${stranded.id} names project ${stranded.named}, and this task's project is registered as ${stranded.registered}, so it can never start. Record effect-state failed on ${stranded.id}, with what the host shows as evidence, to close it; a corrected request names repoId ${stranded.registered} or omits publication.`;
+}
+
 /** States in which the captain's yes to publishing a branch still stands for its later versions. */
 const BRANCH_APPROVAL_STATES: readonly ValidationPermission["state"][] = [
   "approved",
@@ -334,6 +363,21 @@ export function recordValidation(
       if (request.head !== context.head)
         fail(
           `request.head is ${request.head}, and this task's branch head is ${context.head}. Send request.head ${context.head}.`,
+        );
+      // The start reads the task's project by its registered id
+      // (`branchPublicationRefusal`), so a binding that names anything else,
+      // such as the project's name, could never start: refused here, before a
+      // card asks the captain for a yes that could never be used.
+      if (
+        request.kind === "effect" &&
+        request.prerequisitePublication &&
+        request.publication &&
+        context.publication &&
+        request.publication.repoId !== context.publication.repoId
+      )
+        // i18n-exempt: served only to the crewmate as its report tool's refusal
+        fail(
+          `publication.repoId is ${request.publication.repoId}, and this task's project is registered as ${context.publication.repoId}. A prerequisite publication publishes this task's own project: name repoId ${context.publication.repoId}, or omit publication to take this task's project and the branch its version is published from, ${context.publication.branch}. Nothing was recorded.`,
         );
       const scenario = state.scenarios.find((item) => item.id === request.scenario);
       if (!scenario) fail("Name a scenario in the current plan.");
@@ -633,8 +677,14 @@ export function recordValidation(
           permission.yes = yes.card;
           permission.answer = { at: context.at, action: "kept-yes", label: yes.words };
         }
-      } else if (permission.state !== "started" && permission.state !== "unknown")
-        fail("An outcome belongs to an action already started, never an approval.");
+      } else if (permission.state !== "started" && permission.state !== "unknown") {
+        const stranded = strandedPublication(permission, context.publication);
+        if (!stranded || input.state !== "failed")
+          // i18n-exempt: served only to the crewmate as its report tool's refusal
+          fail(
+            `An outcome belongs to an action already started, never an approval.${stranded ? ` ${strandedWords(stranded)}` : ""}`,
+          );
+      }
       permission.state = input.state;
       permission.outcome = input.evidence;
       break;
@@ -1152,9 +1202,10 @@ export function branchPublicationRefusal(
     // i18n-exempt: served only to the crewmate as its report tool's refusal
     return `${request.id} is not a prerequisite publication of a named branch.`;
   const { publication } = request;
+  const stranded = strandedPublication(permission, current);
   if (current?.repoId !== publication.repoId || current.branch !== publication.branch)
     // i18n-exempt: served only to the crewmate as its report tool's refusal
-    return `The approval ${request.id} publishes ${publication.branch} of its project, and this version is published from ${current?.branch ?? "no branch"}${current && current.repoId !== publication.repoId ? " of another project" : ""}. Another branch or project asks with a new request.`;
+    return `The approval ${request.id} publishes ${publication.branch} of its project, and this version is published from ${current?.branch ?? "no branch"}${current && current.repoId !== publication.repoId ? " of another project" : ""}. Another branch or project asks with a new request.${stranded ? ` ${strandedWords(stranded)}` : ""}`;
   const unresolved = unresolvedPublication(state, publication);
   if (unresolved)
     // i18n-exempt: served only to the crewmate as its report tool's refusal
@@ -1214,6 +1265,12 @@ export function earlyPublication(
       permission.request.kind === "effect" &&
       permission.request.prerequisitePublication &&
       permission.request.head === head &&
+      // An approval bound to another project or branch never stands in for
+      // the one bound to this publication, or the draft would open outside
+      // the publication record while the corrected approval stays unused.
+      (!publication ||
+        !permission.request.publication ||
+        publishesBranch(permission, publication)) &&
       (permission.state === "approved" ||
         (existing && ["started", "unknown", "succeeded"].includes(permission.state))) &&
       validationCodeClearance(state, head)?.effects.includes(permission.request.id),

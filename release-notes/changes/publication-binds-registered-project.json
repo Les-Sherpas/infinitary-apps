@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "publication-binds-registered-project",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A publication approval always names the project it can publish",
+      "body": "When a carefully reviewed change has to go where your project lives before its proof can run, you are no longer asked to approve a publication that names your project wrongly and could never go ahead. A crewmate can now close such an approval if one was already given, so the corrected one publishes the change instead of waiting forever.",
+      "noPicture": "This removes an approval card that could never be used and unblocks a stuck publication; the cards that still ask look the same.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
