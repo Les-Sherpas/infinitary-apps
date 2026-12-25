@@ -718,7 +718,10 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       expect(before.length).toBeGreaterThan(0);
       // Each record names the SSH that ran it: the reads of the settings, none of them the password run.
       const fields = (run: string) => run.split("\t");
-      expect(before.every((run) => fields(run).slice(0, 4).join("\t") === "\t\t1\t")).toBe(true);
+      expect(
+        before.every((run) => fields(run).slice(0, 4).join("	") === "		1	"),
+        "a read of the settings gave its hook an askpass or an answer",
+      ).toBe(true);
       expect(before.every((run) => /\bssh\b/.test(fields(run)[4] ?? ""))).toBe(true);
       expect(before.some((run) => (fields(run)[4] ?? "").includes("-G"))).toBe(true);
       expect(await at.place(trusted)).toBe("placed");
@@ -726,11 +729,15 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       // every run, the reads of the route included, saw none.
       const after = readFileSync(record, "utf8").split("\n").filter(Boolean);
       expect(after.length).toBeGreaterThan(before.length);
-      expect(after.every((run) => fields(run).slice(0, 4).join("\t") === "\t\t1\t")).toBe(true);
+      expect(
+        after.every((run) => fields(run).slice(0, 4).join("	") === "		1	"),
+        "a hook run saw an askpass or got an answer from it",
+      ).toBe(true);
       // None was started by the password run's SSH.
-      expect(after.some((run) => (fields(run)[4] ?? "").includes("PubkeyAuthentication=no"))).toBe(
-        false,
-      );
+      expect(
+        after.some((run) => (fields(run)[4] ?? "").includes("PubkeyAuthentication=no")),
+        "the SSH that types the password started a hook of the settings",
+      ).toBe(false);
       expect(
         at.proxy?.helperRuns().filter((run) => run.askpass || run.required || run.asked),
       ).toEqual([]);

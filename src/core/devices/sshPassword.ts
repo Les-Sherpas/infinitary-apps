@@ -32,18 +32,17 @@ import { sshRefusal } from "./sshRefusal";
  * then says so on stderr with a word only this run knows, reads the password
  * from SSH's input, which it shares, and hands it straight to SSH. SSH's own
  * log goes to a file of this run's (`-E`), so what a program the settings
- * start prints on stderr (a proxy, a jump host's SSH, a `Match exec`
- * command) can neither say the key matched nor that SSH signed in. The run
+ * start prints on stderr (a `Match exec` command, a proxy) can neither say the key matched nor that SSH signed in. The run
  * reads no settings file of its own (`isolatedRoute` takes the destination and
  * route from them beforehand), so no command in them runs beside the password.
  * Firstmate writes the password there once, only when that program asks,
  * only after the log said the remembered key matched, and only before SSH
  * has signed in, then ends that input. The remote command is a fixed script that
  * adds the public half to that user's `authorized_keys`. A route the
- * person's settings give that address (a proxy command or jump hosts) is
- * kept, as an isolated copy (`isolatedRoute`): the password never goes
- * further than the one SSH that checks the key, and a route that cannot be
- * isolated that way is refused by name before the password is asked for.
+ * person's settings give that address is kept only as a plain SOCKS5 client
+ * (`socks5Words`), which reads no password and starts no program; every other
+ * proxy command and every jump host runs a program of the person's account
+ * beside the password, so it is refused by name before the password is asked for.
  */
 
 /** An address the settings give no route to: SSH goes straight there. */

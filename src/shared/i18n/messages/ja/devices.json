@@ -308,7 +308,7 @@
   "devicesReachNone": "{address} に到達できませんでした。",
   "devicesReachOrCommand": "その後、もう一度頼むか、「そちらでコマンドを実行する」で追加してください。",
   "devicesReachRoute": "SSH 設定が {address} に定めた経路を使えなかったため、パスワードは入力していません。",
-  "devicesReachRouteWhy": "Infinitary は、その経路のプロキシや踏み台ホストからパスワードを切り離せるときだけ入力します。SSH 設定でこのアドレスの ProxyCommand または ProxyJump を確認してください。",
+  "devicesReachRouteWhy": "Infinitary がパスワードを入力するのは、直接の経路か nc -X 5 -x のような SOCKS5 クライアント経由のときだけです。経路上のほかのプログラムはパスワードの隣で動いてしまうためです。SSH 設定でこのアドレスの ProxyCommand または ProxyJump を確認してください。",
   "devicesReachSend": "Infinitary の送信中に {name} への接続が切れました。",
   "devicesReachSignIn": "SSH キーを読み取った後、サインインのために {address} に到達できませんでした。",
   "devicesReachSignInPort": "SSH キーを読み取った後、サインインのために {address} のポート {port} に到達できませんでした。",

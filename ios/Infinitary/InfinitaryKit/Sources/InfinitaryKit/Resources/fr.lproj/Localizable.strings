@@ -1991,7 +1991,7 @@
 "devicesReachNone" = "Impossible de joindre %1$@.";
 "devicesReachOrCommand" = "Puis redemandez, ou ajoutez-le avec Exécuter une commande là-bas.";
 "devicesReachRoute" = "Impossible d'utiliser la route que vos réglages SSH donnent à %1$@ : aucun mot de passe n'y a été saisi.";
-"devicesReachRouteWhy" = "Infinitary ne saisit le mot de passe que s'il peut le tenir à l'écart du proxy ou de l'hôte de rebond de cette route. Vérifiez ProxyCommand ou ProxyJump pour cette adresse dans vos réglages SSH.";
+"devicesReachRouteWhy" = "Infinitary ne saisit le mot de passe que sur une route directe ou via un client SOCKS5 comme nc -X 5 -x, car tout autre programme de la route s'exécuterait à côté. Vérifiez ProxyCommand ou ProxyJump pour cette adresse dans vos réglages SSH.";
 "devicesReachSend" = "La connexion à %1$@ a été coupée pendant l’envoi d’Infinitary.";
 "devicesReachSignIn" = "Impossible de joindre %1$@ pour se connecter, après la lecture de sa clé SSH.";
 "devicesReachSignInPort" = "Impossible de joindre %1$@ sur le port %2$@ pour se connecter, après la lecture de sa clé SSH.";

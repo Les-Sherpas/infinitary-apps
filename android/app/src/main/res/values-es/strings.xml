@@ -2449,7 +2449,7 @@
     <string name="devicesReachNone">No se pudo conectar con %1$s.</string>
     <string name="devicesReachOrCommand">Luego vuelve a pedirlo, o agrégalo con Ejecutar un comando allí.</string>
     <string name="devicesReachRoute">No se pudo usar la ruta que tus ajustes de SSH dan a %1$s, así que no se escribió ninguna contraseña allí.</string>
-    <string name="devicesReachRouteWhy">Infinitary solo escribe la contraseña si puede mantenerla lejos del proxy o del host intermedio de esa ruta. Revisa ProxyCommand o ProxyJump para esta dirección en tus ajustes de SSH.</string>
+    <string name="devicesReachRouteWhy">Infinitary solo escribe la contraseña en una ruta directa o con un cliente SOCKS5 como nc -X 5 -x, porque cualquier otro programa de la ruta se ejecutaría junto a ella. Revisa ProxyCommand o ProxyJump para esta dirección en tus ajustes de SSH.</string>
     <string name="devicesReachSend">La conexión con %1$s se cortó mientras se enviaba Infinitary.</string>
     <string name="devicesReachSignIn">No se pudo conectar con %1$s para iniciar sesión, tras leer su clave SSH.</string>
     <string name="devicesReachSignInPort">No se pudo conectar con %1$s en el puerto %2$s para iniciar sesión, tras leer su clave SSH.</string>

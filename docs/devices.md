@@ -489,31 +489,30 @@ Then the feed says "Letting Infinitary's own key in on sam@mini.local." and one 
    read as the key read reads it (`resolveDestination`);
    a route that cannot be read is refused,
    never connected to directly.
-   A `ProxyCommand` runs as the run's own `ProxyCommand` through `env -u SSH_ASKPASS -u SSH_ASKPASS_REQUIRE -u DISPLAY` and the shell SSH would have used, with its stderr thrown away.
-   A `ProxyJump` becomes one `ssh -W` helper of the same kind, signed in to as the settings say and never asked for a password; its last hop keeps its user and port.
-   A jump host's own sign-in note on the look is still read as a locked key until that is fixed, so an add over jump hosts stops there before the password question.
+   Only a plain SOCKS5 client is kept (`socks5Words`): `nc -X 5 -x host:port %h %p`, `ncat --proxy host:port --proxy-type socks5 %h %p` or `connect -S host:port %h %p`.
+   It runs as the run's own `ProxyCommand` through `env -u SSH_ASKPASS -u SSH_ASKPASS_REQUIRE -u DISPLAY`, from its parsed words with no shell words of the person's, and with its stderr thrown away.
+   Any other proxy command and every `ProxyJump` runs a program of the person's account beside the password, which no file mode wall can keep from it, so each is refused by name instead (below).
    So no process on the route gets the askpass.
    SSH's own notes go to a file of the run's (`ssh -E`),
    apart from the stderr every program SSH starts shares,
-   so what a proxy,
-   or a jump host's SSH prints there can neither say the key matched nor that SSH signed in.
+   so what the SOCKS5 client prints there can neither say the key matched nor that SSH signed in.
    The askpass itself answers nothing until that file says the remembered key matched under its alias (`Host '…' is known and matches`),
    so a program that runs it earlier gets no answer and reads no input.
-   The run reads no SSH settings file of its own (`-F /dev/null`) and starts its proxy command with `SHELL=/bin/sh`,
+   The run reads no SSH settings file of its own (`-F /dev/null`) and starts its SOCKS5 client with `SHELL=/bin/sh`,
    so no `Match exec` command,
    `Include`d file or shell startup file of the person's settings runs beside the password.
    The destination,
    port,
-   user and route come from `ssh -G` on the person's settings,
+   user,
+   algorithm lists,
+   source binding and route come from `ssh -G` on the person's settings,
    read before the run with no askpass in that SSH's environment.
-   A proxy command that names the typed name (`%n`) is refused,
-   since the run has no such name.
    Infinitary writes the password only after the same file said so,
    so a Mac that answers unlike the remembered key,
    and a route that asks early,
    never gets it.
-   A route this cannot rebuild safely,
-   a route that cannot be read, a jump host that is no host, or any proxy on a Windows PC,
+   A route this cannot keep apart from the password,
+   a route that cannot be read, a jump host, a proxy command that is no plain SOCKS5 client, or any proxy on a Windows PC,
    is refused with nothing typed,
    as `unreachable` with the step `route`:
    "Could not use the route your SSH settings give sam@mini.local,
@@ -696,7 +695,7 @@ Its second line names what to check, the private network among it, and on an add
 | Reading its SSH key | Nothing answered there in time, on Linux and Windows, whose wait at the port starts once the name has found an address (`portAnswer`) | "Nothing answered at kun@vps on port 22 when reading its SSH key." over a check of the address, the private network and its firewall |
 | Reading its SSH key | On a Mac, which never dials the port itself, since its local network privacy would ask; or where the name finds no address, or none within five seconds of Linux's or Windows' own dial | "Could not read the SSH key of kun@vps on port 22." over a check that its SSH server listens on that port and of the private network |
 | Signing in | A key read came first, as on every add and on an update or a change of address whose key is remembered, and SSH then could not reach it, or could not reach it to let Firstmate's own key in; the port is the one the person's SSH settings resolve, left out behind a proxy | "Could not reach kun@vps on port 22 to sign in, after reading its SSH key." |
-| Using its route | The password step could not read the route the person's SSH settings give that address, or keep it apart from the password: a jump host is no host, or the computer is a Windows PC; nothing was typed | "Could not use the route your SSH settings give sam@mini.local, so no password was typed there." over "Infinitary types the password only when it can keep the proxy or jump host on that route apart from it. Check the ProxyCommand or ProxyJump for this address in your SSH settings." |
+| Using its route | The password step could not read the route the person's SSH settings give that address, or keep it apart from the password: it is a jump host or a proxy command that is no plain SOCKS5 client, or the computer is a Windows PC; nothing was typed | "Could not use the route your SSH settings give sam@mini.local, so no password was typed there." over "Infinitary types the password only on a direct route or through a SOCKS5 client such as nc -X 5 -x, because any other program on the route would run beside it. Check the ProxyCommand or ProxyJump for this address in your SSH settings." |
 | Sending Infinitary | The connection dropped after the sign-in: while an add sends and starts Infinitary, once an update's download answers or SSH has read more of its copy than a pipe holds, or during an Ubuntu update after its package went there | "The connection to vps dropped while sending Infinitary." |
 
 An update or a change of address to a computer whose key is not remembered reads no key first, so SSH failing there keeps the bare "Could not reach sam@mini.local." with the same second line.
@@ -1113,16 +1112,8 @@ The map shows the destination’s own paired work service as part of Home, not a
 After the move it is part of Home: the first mate arriving there takes its work over (below, "The work already there").
 A note says what will differ after the move: started tasks here move there first, that computer's own first mate's record is set aside there, the captain signs in again there to each subscription and host where projects live this computer is signed in to and that computer does not hold itself, the destination, when it was added over SSH, needs that connection no more once the first mate there takes its work over (`devicesMoveDestinationSsh`), while any other SSH-only computer is out of reach until it is added again from there, whether the Secrets go along or stay here (below, "Secrets in a move"), integrations are signed in here only, except one whose sign-in Secrets keep, such as Google's or a server's added in Integrations, while the Secrets go along, except one that is a host's own sign-in, such as GitHub's, which the note on sign-ins already names (`forgeSignInHost`, `src/shared/integrations.ts`), a project has uncommitted changes, and dictation stays off in this computer's window once it is a window of another computer.
 When the destination holds none of the subscriptions the first mate runs on - its chosen model's provider, or any subscription when it has not chosen one - the sign-in note shows in `--warn` and adds that the first mate cannot answer there until one is signed in there (`devicesMoveFirstMateStops`, `firstMateStops`, `src/core/homeMove/signInsLine.ts`); a destination that has not said what it holds gets no such warning.
-Where the destination said what it holds,
-the list carries what it lacks (`missing`,
-contract change `home-move-sign-ins-there`),
-and under the note one button per sign-in opens Settings on that computer's own sign-ins with that sign-in started there,
-as the Ready to take over list's does (`SignInsThere`);
-it does not block the move.
-A further account on a host is named by the host and its permanent number (`account`,
-contract change `home-move-missing-account`),
-never by this home's own key:
-its button starts the host's own sign-in there and the note clears only once that account is signed in there.
+Where the destination said what it holds, the list carries what it lacks (`missing`, contract change `home-move-sign-ins-there`), and under the note one button per sign-in opens Settings on that computer's own sign-ins with that sign-in started there, as the Ready to take over list's does (`SignInsThere`); it does not block the move.
+A further account on a host is named by the host and its permanent number (`account`, contract change `home-move-missing-account`), never by this home's own key: its button starts the host's own sign-in there and the note clears only once that account is signed in there.
 A move keeps each local server's command as written, so the old home asks that computer, by the order `inf:home:programs` (contract change `home-move-programs`), whether it has each program those commands start, found as the first mate there would start it: a path read from its home folder when relative, or a name on the search path the command sets or its own (`findProgram`, `src/core/integrations/providers/mcp/program.ts`).
 A note shown in `--warn` names each server whose program it does not have, with the program in full, and says to install it there or change the server's command in Settings, Integrations, after the move (`devicesMoveProgramMissing`); it does not block the move, and a computer without the change is not asked.
 The room counts what the move writes (`spaceShort`, `src/core/homeMove/space.ts`), the record's sizes summed with no list kept and no file opened, by a walk that gives the turn back after every 8 ms of work (`walkRecordInTurns`, `WALK_SLICE_MS`), so the sheet never holds up the core or the pings that keep a computer that runs work connected.
