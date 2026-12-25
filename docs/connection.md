@@ -24,9 +24,9 @@ With `allowRemoteAccess` it admits only the kinds the list allows ("Who gets in"
   A change to where devices are listened for restarts only the devices' listeners and closes only devices; the door and its clients stay.
 - **TLS 1.3 only, on every address.**
   Each listener serves the home's own key (`docs/devices.md`, "Keys") and asks the device for its own; it accepts no older protocol, resumes no session, and has no plain listener, loopback included.
-  The ask names at most 32 signature algorithms, the most macOS's curl reads, and a Mac being added reaches the home with that curl.
-  Where the TLS library takes them, it names the 20 that OpenSSL 3.5 (Node 24) names of its own, since OpenSSL 4 (Node 26) would name 33.
-  Electron's BoringSSL refuses that list and asks with its own nine (`src/core/connection/deviceListener.ts`).
+  Where its TLS library takes the list, a device listener's ask names the 20 signature algorithms OpenSSL 3.5 (Node 24) names of its own.
+  The curl macOS ships (LibreSSL 3.3.6), with which a Mac being added reaches the home, reads at most 32 in that ask, and OpenSSL 4 (Node 26) would name 33.
+  A library that refuses the list asks with its own, as Electron's BoringSSL does with nine (`src/core/connection/deviceListener.ts`).
   Its key exchange is the hybrid X25519MLKEM768 (X25519 plus ML-KEM-768), with X25519 for a peer that lacks it: the app sets that as the default for every TLS connection it makes or accepts when it starts (`src/main/hybridKeyExchange.ts`), and no listener or dial names a curve of its own.
   A seam with `identityFor(address)` picks the key per connection instead, before the handshake, by the address it comes from, since a device that dials an address names no key: the app's does so to show a reset's old key to a computer that reset could not reach (`docs/reset.md`, "Computers out of reach").
   It hears each handshake that finished (`noticed`) and each that ended before it did (`abandoned`), as a device's does when it was shown a key it does not expect, and listens anew when `identityTag()` names another key.
