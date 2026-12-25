@@ -61,7 +61,7 @@ describe("the password, once", () => {
       const program = join(folder, `ssh-${++made}`);
       writeFileSync(
         program,
-        `#!/bin/sh\ncat <<'EOF'\nhostname worker.example.test\nport 22\n${lines}\nEOF\nexit ${code}\n`,
+        `#!/bin/sh\ncat <<'EOF'\nhostname worker.example.test\nport 22\nuser sam\n${lines}\nEOF\nexit ${code}\n`,
       );
       chmodSync(program, 0o755);
       return { program, args: [] };
@@ -98,7 +98,14 @@ describe("the password, once", () => {
     );
     expect(commanded.options).not.toContain("ProxyUseFdpass=no");
     const direct = await isolatedRoute(said("proxyjump none\nproxycommand none"), "sam@worker");
-    expect(direct).toEqual({ options: ["-o", "ProxyCommand=none", "-o", "ProxyJump=none"] });
+    expect(direct).toEqual({
+      destination: "sam@worker.example.test",
+      options: ["-o", "Port=22", "-o", "ProxyCommand=none", "-o", "ProxyJump=none"],
+    });
+    // A run with no settings file has no name as typed to put in a proxy command's `%n`.
+    expect(await isolatedRoute(said("proxycommand nc %n %p"), "sam@worker")).toEqual({
+      unsafe: true,
+    });
   });
 
   it("writes the password only to a request SSH makes after its own log said the remembered key matched, whatever a program it started says on stderr", async () => {
@@ -127,7 +134,7 @@ describe("the password, once", () => {
         path,
         [
           "#!/bin/sh",
-          'case " $* " in *" -G "*) printf \'hostname mini.local\\nport 22\\n\'; exit 0;; esac',
+          'case " $* " in *" -G "*) printf \'hostname mini.local\\nport 22\\nuser sam\\n\'; exit 0;; esac',
           ...body(heard),
           "echo 'sam@mini.local: Permission denied (password).' >&2",
           "exit 255",

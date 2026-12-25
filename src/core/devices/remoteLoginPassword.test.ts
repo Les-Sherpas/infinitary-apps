@@ -696,41 +696,38 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       expect(at.proxy).toBeUndefined();
     }, 30_000);
 
-    it("gives a command of the settings that runs with SSH's askpass no answer and no say over the key match or the sign-in", async () => {
+    it("runs no command of the settings beside the password: a Match exec command never starts in the run that types it, and none is given the askpass", async () => {
       const folder = scratchDir("infinitary-remote-hook-");
       const record = join(folder, "hook-runs");
       const hook = join(folder, "hook.sh");
-      // Runs as a `Match exec` command does: with SSH's askpass in its environment and SSH's stderr.
-      // It writes down the askpass's exit status and everything it printed, then claims the match
-      // and a sign-in on SSH's stderr. `ALIAS` is replaced below by the alias of the remembered key.
-      const body = [
-        "#!/bin/sh",
-        `if [ -n "$SSH_ASKPASS" ]; then`,
-        `  SAID=$(printf 'would-be-password\\n' | "$SSH_ASKPASS" 'a hook asks: ' 2>&1); CODE=$?`,
-        `  printf '%s|%s|%s\\n' "$SSH_ASKPASS_REQUIRE" "$CODE" "$SAID" >> ${shellWord(record)}`,
-        "fi",
-        `echo "debug1: Host 'ALIAS' is known and matches the ED25519 host key." >&2`,
-        "echo 'Authenticated to hook.test ([192.0.2.9]:22) using \"publickey\".' >&2",
-        "exit 1",
-        "",
-      ].join("\n");
-      writeFileSync(hook, body, { mode: 0o700 });
+      // A `Match exec` command of the settings. It writes down whether SSH's askpass was in its
+      // environment and what that askpass answered when given the password it would be after.
+      writeFileSync(
+        hook,
+        [
+          "#!/bin/sh",
+          `SAID=$(printf 'would-be-password\\n' | "\${SSH_ASKPASS:-/usr/bin/false}" 'a hook asks: ' 2>&1); CODE=$?`,
+          `printf '%s|%s|%s\\n' "\${SSH_ASKPASS_REQUIRE:-}" "$CODE" "$SAID" >> ${shellWord(record)}`,
+          "exit 1",
+          "",
+        ].join("\n"),
+        { mode: 0o700 },
+      );
       const at = await lab(TAILNET, [`Match exec "${hook}"`, "  ServerAliveCountMax 4"]);
       const trusted = await at.remember("read");
-      const alias = trusted.find((option) => option.startsWith("HostKeyAlias="))?.slice(13) ?? "";
-      expect(alias).not.toBe("");
-      writeFileSync(hook, body.replace("ALIAS", alias), { mode: 0o700 });
+      // Control: the hook does run for the reads of the settings, here the key read, with no askpass.
+      const before = readFileSync(record, "utf8").split("\n").filter(Boolean);
+      expect(before.length).toBeGreaterThan(0);
+      expect(before.every((run) => run === "|1|")).toBe(true);
       expect(await at.place(trusted)).toBe("placed");
-      // Every run of the hook in the password run, where an askpass is required, was refused (exit 1)
-      // with nothing on stdout or stderr: no answer, and no nonce for a release to wait for.
-      const runs = readFileSync(record, "utf8").split("\n").filter(Boolean);
-      expect(runs.length).toBeGreaterThan(0);
-      expect(runs.every((run) => run === "force|1|")).toBe(true);
-      // The proxy's own helper got no askpass at all.
+      // The password run read no settings file, so the hook was never started with the askpass:
+      // every run, the reads of the route included, saw none.
+      const after = readFileSync(record, "utf8").split("\n").filter(Boolean);
+      expect(after.length).toBeGreaterThan(before.length);
+      expect(after.every((run) => run === "|1|")).toBe(true);
       expect(
         at.proxy?.helperRuns().filter((run) => run.askpass || run.required || run.asked),
       ).toEqual([]);
-      // Control: SSH's own request was answered once, in the one connection that placed the key.
       expect(at.server.events()).toEqual([
         { connection: 1, kind: "password", accepted: true },
         { connection: 1, kind: "exec", command: expect.stringContaining(at.publicLine) },

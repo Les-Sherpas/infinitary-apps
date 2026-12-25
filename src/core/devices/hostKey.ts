@@ -85,6 +85,8 @@ export function resolveDestination(
   host: string;
   port: number;
   proxied: boolean;
+  /** The user the settings sign in as, when they say. */
+  user?: string;
   /** The settings' own `ProxyCommand` and `ProxyJump` words, when they name one. */
   proxyCommand?: string;
   proxyJump?: string;
@@ -104,10 +106,12 @@ export function resolveDestination(
     const proxied = /^(proxycommand|proxyjump) (?!none$)\S/m.test(ran.stdout);
     const proxyCommand = /^proxycommand (?!none$)(\S.*)$/m.exec(ran.stdout)?.[1];
     const proxyJump = /^proxyjump (?!none$)(\S.*)$/m.exec(ran.stdout)?.[1];
+    const user = /^user (\S+)$/m.exec(ran.stdout)?.[1];
     return {
       host: host.replace(/^\[|\]$/g, ""),
       port,
       proxied,
+      ...(user === undefined ? {} : { user }),
       ...(proxyCommand === undefined ? {} : { proxyCommand }),
       ...(proxyJump === undefined ? {} : { proxyJump }),
     };

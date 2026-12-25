@@ -496,16 +496,18 @@ Then the feed says "Letting Infinitary's own key in on sam@mini.local." and one 
    SSH's own notes go to a file of the run's (`ssh -E`),
    apart from the stderr every program SSH starts shares,
    so what a proxy,
-   a jump host's SSH or a `Match exec` command prints there can neither say the key matched nor that SSH signed in.
+   or a jump host's SSH prints there can neither say the key matched nor that SSH signed in.
    The askpass itself answers nothing until that file says the remembered key matched under its alias (`Host '…' is known and matches`),
-   so a program of the settings that runs it earlier,
-   such as the shell that starts a proxy command or a `Match exec` command,
-   gets no answer and reads no input.
-   This keeps the password from a proxy,
-   a jump host and the programs that start them by accident.
-   A command the person's own settings run on this computer runs as that user,
-   so it is trusted as theirs: no file mode walls it from the log,
-   and a settings file that runs a hostile command is outside what this run can defend.
+   so a program that runs it earlier gets no answer and reads no input.
+   The run reads no SSH settings file of its own (`-F /dev/null`) and starts its proxy command with `SHELL=/bin/sh`,
+   so no `Match exec` command,
+   `Include`d file or shell startup file of the person's settings runs beside the password.
+   The destination,
+   port,
+   user and route come from `ssh -G` on the person's settings,
+   read before the run with no askpass in that SSH's environment.
+   A proxy command that names the typed name (`%n`) is refused,
+   since the run has no such name.
    Infinitary writes the password only after the same file said so,
    so a Mac that answers unlike the remembered key,
    and a route that asks early,

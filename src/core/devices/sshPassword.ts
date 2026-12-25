@@ -34,9 +34,9 @@ import { sshRefusal } from "./sshRefusal";
  * from SSH's input, which it shares, and hands it straight to SSH. SSH's own
  * log goes to a file of this run's (`-E`), so what a program the settings
  * start prints on stderr (a proxy, a jump host's SSH, a `Match exec`
- * command) can neither say the key matched nor that SSH signed in. That keeps
- * the password from a proxy, a jump host and what starts them by accident;
- * a command of the person's own settings runs as them and is trusted as theirs.
+ * command) can neither say the key matched nor that SSH signed in. The run
+ * reads no settings file of its own (`isolatedRoute` takes the destination and
+ * route from them beforehand), so no command in them runs beside the password.
  * Firstmate writes the password there once, only when that program asks,
  * only after the log said the remembered key matched, and only before SSH
  * has signed in, then ends that input. The remote command is a fixed script that
@@ -86,6 +86,9 @@ export function passwordSshOptions(
     ...SSH_OPTIONS.map((option) => (option === "BatchMode=yes" ? "BatchMode=no" : option)),
     "-o",
     "ControlPath=none",
+    // Later than the settings file the program names, so none is read.
+    "-F",
+    "/dev/null",
     ...route,
     "-o",
     "PubkeyAuthentication=no",
@@ -206,23 +209,32 @@ function jumpDestination(hop: string): string | null {
 export async function isolatedRoute(
   ssh: SshProgram,
   address: string,
-): Promise<{ options: readonly string[] } | { unsafe: true }> {
+): Promise<{ options: readonly string[]; destination: string } | { unsafe: true }> {
   const where = await resolveDestination(ssh, address);
-  if (!where) return { unsafe: true };
+  if (!where || where.user === undefined || !/^[^\s@:/-][^\s@:/]*$/.test(where.user))
+    return { unsafe: true };
+  // The run reads no settings file (`-F /dev/null`), so a command in one (`Match exec`) never
+  // runs beside the password: what it needs of them is the destination, port and route, here.
+  const destination = `${where.user}@${where.host}`;
+  const placed = ["-o", `Port=${where.port}`];
   if (where.proxyCommand === undefined && where.proxyJump === undefined)
-    return { options: DIRECT_ROUTE };
+    return { options: [...placed, ...DIRECT_ROUTE], destination };
   if (hostPlatform() === "win32") return { unsafe: true };
+  // `%n` is the name as typed, which a run with no settings no longer has.
+  if (where.proxyCommand?.includes("%n")) return { unsafe: true };
   const helper = (words: string): string =>
     `/usr/bin/env ${ROUTE_UNSET.join(" ")} ${words} 2>/dev/null`;
   if (where.proxyCommand !== undefined) {
     const shell = hostEnv().SHELL || "/bin/sh";
     return {
       options: [
+        ...placed,
         "-o",
         `ProxyCommand=${helper(`${shellWord(shell)} -c ${shellWord(where.proxyCommand)}`)}`,
         "-o",
         "ProxyJump=none",
       ],
+      destination,
     };
   }
   const hops = (where.proxyJump ?? "").split(",").map((hop) => hop.trim());
@@ -243,6 +255,7 @@ export async function isolatedRoute(
   // Native ProxyJump keeps the outer SSH's transport a stream; the translated one does too. The last hop's own transport is left as configured.
   return {
     options: [
+      ...placed,
       "-o",
       `ProxyCommand=${helper(words)}`,
       "-o",
@@ -250,6 +263,7 @@ export async function isolatedRoute(
       "-o",
       "ProxyUseFdpass=no",
     ],
+    destination,
   };
 }
 
@@ -310,14 +324,23 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
     chmodSync(askpass, 0o700);
     const args = sshArguments(
       options.ssh,
-      options.address,
+      route.destination,
       ["/bin/sh", "-c", PLACE, "firstmate", options.publicLine],
       [...passwordSshOptions(options.methods, route.options), ...options.trusted],
     );
     // `-E`: SSH's own notes go to this file, apart from the stderr every program it starts shares.
     args.unshift("-E", log);
     const pinnedNote = new RegExp(`${pinnedLine}$`);
-    const env = { ...sshEnv(), SSH_ASKPASS: askpass, SSH_ASKPASS_REQUIRE: "force" };
+    // SSH starts a proxy command with $SHELL: a plain `sh` reads no startup file, so nothing of the
+    // person's reaches the askpass before the helper's own scrub.
+    const env: NodeJS.ProcessEnv = {
+      ...sshEnv(),
+      SSH_ASKPASS: askpass,
+      SSH_ASKPASS_REQUIRE: "force",
+      SHELL: "/bin/sh",
+    };
+    delete env.BASH_ENV;
+    delete env.ENV;
     const ran = await new Promise<{
       code: number | null;
       stdout: string;
