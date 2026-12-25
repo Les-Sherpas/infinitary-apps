@@ -30,11 +30,16 @@ export type PasswordSshServer = {
   stop: () => Promise<void>;
 };
 
-/** Starts the server for `user`, whose home is `home`; `password` is the only one it takes. */
+/**
+ * Starts the server for `user`, whose home is `home`; `password` is the only one it takes, and
+ * `allowed` names the only commands a session may run (any other is refused, so a stray local client
+ * is given no shell).
+ */
 export async function startPasswordSshServer(options: {
   user: string;
   password: string;
   home: string;
+  allowed: (command: string) => boolean;
 }): Promise<PasswordSshServer> {
   const dir = scratchDir("infinitary-password-sshd-");
   const keyFile = join(dir, "host");
@@ -92,7 +97,8 @@ export async function startPasswordSshServer(options: {
     client.on("ready", () => {
       client.on("session", (accept) => {
         const session = accept();
-        session.on("exec", (acceptExec, _reject, info) => {
+        session.on("exec", (acceptExec, reject, info) => {
+          if (!options.allowed(info.command)) return reject();
           const stream = acceptExec();
           record({ kind: "exec", command: info.command });
           const shell = spawn("/bin/sh", ["-c", info.command], {

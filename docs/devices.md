@@ -501,6 +501,11 @@ Then the feed says "Letting Infinitary's own key in on sam@mini.local." and one 
    so a program of the settings that runs it earlier,
    such as the shell that starts a proxy command or a `Match exec` command,
    gets no answer and reads no input.
+   This keeps the password from a proxy,
+   a jump host and the programs that start them by accident.
+   A command the person's own settings run on this computer runs as that user,
+   so it is trusted as theirs: no file mode walls it from the log,
+   and a settings file that runs a hostile command is outside what this run can defend.
    Infinitary writes the password only after the same file said so,
    so a Mac that answers unlike the remembered key,
    and a route that asks early,

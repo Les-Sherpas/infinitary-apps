@@ -34,7 +34,9 @@ import { sshRefusal } from "./sshRefusal";
  * from SSH's input, which it shares, and hands it straight to SSH. SSH's own
  * log goes to a file of this run's (`-E`), so what a program the settings
  * start prints on stderr (a proxy, a jump host's SSH, a `Match exec`
- * command) can neither say the key matched nor that SSH signed in.
+ * command) can neither say the key matched nor that SSH signed in. That keeps
+ * the password from a proxy, a jump host and what starts them by accident;
+ * a command of the person's own settings runs as them and is trusted as theirs.
  * Firstmate writes the password there once, only when that program asks,
  * only after the log said the remembered key matched, and only before SSH
  * has signed in, then ends that input. The remote command is a fixed script that

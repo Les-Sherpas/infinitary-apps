@@ -1,4 +1,5 @@
 import { execFile, execFileSync } from "node:child_process";
+import { randomBytes } from "node:crypto";
 import { lookup } from "node:dns/promises";
 import {
   existsSync,
@@ -513,12 +514,25 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     async function lab(name: string | "direct", extra: string[] = []) {
       const them = otherUser();
       const user = userInfo().username;
-      const server = await startPasswordSshServer({ user, password: INVENTED, home: them.home });
+      // A fresh credential for each fixture: nothing in the source opens any server it starts.
+      const secret = `pw-${randomBytes(9).toString("hex")}`;
+      const folder = join(scratchDir("infinitary-remote-lab-"), "a folder");
+      mkdirSync(folder);
+      const ownKey = join(folder, "own");
+      execFileSync("/usr/bin/ssh-keygen", ["-q", "-t", "ed25519", "-N", "", "-f", ownKey]);
+      const publicLine = readFileSync(`${ownKey}.pub`, "utf8").trim();
+      // Only the two commands the tests run: the placing script with this key, and a probe.
+      const server = await startPasswordSshServer({
+        user,
+        password: secret,
+        home: them.home,
+        allowed: (command) =>
+          command === "printf reconnected" ||
+          (command.startsWith("'/bin/sh' '-c' 'case ") && command.includes(publicLine)),
+      });
       passwordServers.push(server);
       const proxy = name === "direct" ? undefined : await startSocks5Proxy({ [name]: server.port });
       if (proxy) proxies.push(proxy);
-      const folder = join(scratchDir("infinitary-remote-lab-"), "a folder");
-      mkdirSync(folder);
       const settings = join(folder, "ssh_config");
       writeFileSync(
         settings,
@@ -532,9 +546,6 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
           "",
         ].join("\n"),
       );
-      const ownKey = join(folder, "own");
-      execFileSync("/usr/bin/ssh-keygen", ["-q", "-t", "ed25519", "-N", "", "-f", ownKey]);
-      const publicLine = readFileSync(`${ownKey}.pub`, "utf8").trim();
       const address = `${user}@${name === "direct" ? "127.0.0.1" : name}`;
       const ssh = { program: "/usr/bin/ssh", args: ["-F", settings] };
       const known = join(folder, "known_hosts");
@@ -565,7 +576,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
         writeFileSync(known, `${knownHostsLine(address, key)}\n`, { mode: 0o600 });
         return hostTrustSshOptions(known, address, key);
       };
-      const place = (trusted: readonly string[], password = INVENTED) =>
+      const place = (trusted: readonly string[], password = secret) =>
         placeOwnKey({
           ssh,
           address,
@@ -598,7 +609,18 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
             (_error, stdout) => resolve({ stdout }),
           );
         });
-      return { them, server, proxy, publicLine, address, remember, place, reconnect, folder };
+      return {
+        them,
+        server,
+        proxy,
+        secret,
+        publicLine,
+        address,
+        remember,
+        place,
+        reconnect,
+        folder,
+      };
     }
 
     const placedFile = (home: string) => join(home, ".ssh", "authorized_keys");
@@ -637,7 +659,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     it("sends no password through the proxy when the host key is not the remembered one", async () => {
       const at = await lab(TAILNET);
       const trusted = await at.remember("other");
-      const password = Buffer.from(INVENTED);
+      const password = Buffer.from(at.secret);
       const outcome = await placeOwnKey({
         ssh: { program: "/usr/bin/ssh", args: ["-F", join(at.folder, "ssh_config")] },
         address: at.address,
@@ -675,38 +697,62 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       expect(at.proxy).toBeUndefined();
     }, 30_000);
 
-    it("keeps the password from a command of the settings that asks for it and claims the key matched and SSH signed in", async () => {
+    it("gives a command of the settings that runs with SSH's askpass no answer, no input and no say over the key match or the sign-in", async () => {
       const folder = scratchDir("infinitary-remote-hook-");
       const record = join(folder, "hook-runs");
       const hook = join(folder, "hook.sh");
       // Runs as a `Match exec` command does: with SSH's askpass in its environment and SSH's stderr.
-      // The match note is the alias of the remembered key, so it is read back from the options below.
-      writeFileSync(
-        hook,
-        [
-          "#!/bin/sh",
-          `echo "$SSH_ASKPASS_REQUIRE" >> ${shellWord(record)}`,
-          `"$SSH_ASKPASS" 'a hook asks: ' </dev/null >/dev/null 2>&1`,
-          `echo "debug1: Host '$1' is known and matches the ED25519 host key." >&2`,
-          "echo 'Authenticated to hook.test ([192.0.2.9]:22) using \"publickey\".' >&2",
-          "exit 1",
-          "",
-        ].join("\n"),
-        { mode: 0o700 },
-      );
-      const at = await lab(TAILNET, [`Match exec "${hook} %n"`, "  ServerAliveCountMax 4"]);
+      // It writes down what the askpass said and whether it read the input, then claims the match
+      // and a sign-in on SSH's stderr. `$1` is the alias of the remembered key, filled in below.
+      const body = [
+        "#!/bin/sh",
+        `if [ -n "$SSH_ASKPASS" ]; then`,
+        `  SAID=$(printf 'would-be-password\\n' | "$SSH_ASKPASS" 'a hook asks: ' 2>&1 >/dev/null); CODE=$?`,
+        `  printf '%s|%s|%s\\n' "$SSH_ASKPASS_REQUIRE" "$CODE" "$SAID" >> ${shellWord(record)}`,
+        "fi",
+        `echo "debug1: Host 'ALIAS' is known and matches the ED25519 host key." >&2`,
+        "echo 'Authenticated to hook.test ([192.0.2.9]:22) using \"publickey\".' >&2",
+        "exit 1",
+        "",
+      ].join("\n");
+      writeFileSync(hook, body, { mode: 0o700 });
+      const at = await lab(TAILNET, [`Match exec "${hook}"`, "  ServerAliveCountMax 4"]);
       const trusted = await at.remember("read");
       const alias = trusted.find((option) => option.startsWith("HostKeyAlias="))?.slice(13) ?? "";
       expect(alias).not.toBe("");
-      // The hook is given the alias to claim, in place of the host name it would be given.
-      writeFileSync(hook, readFileSync(hook, "utf8").replace(/\$1/g, alias), { mode: 0o700 });
+      writeFileSync(hook, body.replace("ALIAS", alias), { mode: 0o700 });
       expect(await at.place(trusted)).toBe("placed");
-      // The hook ran in the password run, with an askpass required, and got no password from it.
-      expect(readFileSync(record, "utf8")).toContain("force");
+      // The hook ran in the password run, where an askpass is required: it was refused (exit 1) and
+      // said nothing, so the nonce a release waits for never reached SSH's stderr from it.
+      const runs = readFileSync(record, "utf8").split("\n").filter(Boolean);
+      expect(runs).toContain("force|1|");
+      // The proxy's own helper got no askpass at all.
+      expect(
+        at.proxy?.helperRuns().filter((run) => run.askpass || run.required || run.asked),
+      ).toEqual([]);
+      // Control: SSH's own request was answered once, in the one connection that placed the key.
       expect(at.server.events()).toEqual([
         { connection: 1, kind: "password", accepted: true },
         { connection: 1, kind: "exec", command: expect.stringContaining(at.publicLine) },
       ]);
+    }, 30_000);
+
+    it("explains a route it cannot isolate, with nothing typed and no direct connection", async () => {
+      const at = await lab(TAILNET, [`Host ${TAILNET}`, "  ProxyJump -oProxyCommand=evil"]);
+      const trusted = await at.remember("read").catch(() => undefined);
+      // A jump host that is no host is not read as a hop: the key read is refused with it too.
+      const password = Buffer.from(at.secret);
+      const outcome = await placeOwnKey({
+        ssh: { program: "/usr/bin/ssh", args: ["-F", join(at.folder, "ssh_config")] },
+        address: at.address,
+        trusted: trusted ?? ["-o", "HostKeyAlias=fm0123456789abcdef"],
+        methods: ["password"],
+        publicLine: at.publicLine,
+        password,
+      });
+      expect(outcome).toEqual({ refusal: "unreachable", reach: { step: "route" } });
+      expect(password.every((byte) => byte === 0)).toBe(true);
+      expect(at.server.events()).toEqual([]);
     }, 30_000);
   });
 });
