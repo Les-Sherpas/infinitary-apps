@@ -4,6 +4,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { changedPaths } from "./affected-probes.ts";
 import { type JourneyLane, laneFiles } from "./journey-groups.ts";
+import { playwrightCommand } from "./playwright-command.ts";
 
 /** INF-2259: ordinary proof once; directly edited selected files twice more.
  * Each round is fresh, without retries. A failure or interruption stops later rounds.
@@ -49,7 +50,7 @@ export function laneRuns(files: readonly string[]): { lane: JourneyLane; files: 
 }
 
 export function journeyArguments(files: readonly string[], extra: readonly string[] = []): string[] {
-  return ["exec", "playwright", "test", "--no-deps", "--retries", "0", "--max-failures", "1", ...extra, ...files];
+  return ["test", "--no-deps", "--retries", "0", "--max-failures", "1", ...extra, ...files];
 }
 
 /** INF-2340 (captain's route "alone-at-author"): the run-alone pass belongs to
@@ -133,10 +134,8 @@ function main(): void {
       if (!command) continue;
       const report = destination ? `${destination}.round-${round}-${lane}.json` : undefined;
       console.log(JSON.stringify({ head, platform: process.platform, base, round, lane, files: part }));
-      const result = spawnSync("pnpm", command, {
-        stdio: "inherit",
-        env: { ...process.env, ...(report ? { PLAYWRIGHT_JSON_OUTPUT_FILE: report } : {}) },
-      });
+      const playwright = playwrightCommand(command, { ...process.env, ...(report ? { PLAYWRIGHT_JSON_OUTPUT_FILE: report } : {}) });
+      const result = spawnSync(playwright.command, playwright.args, { stdio: "inherit", env: playwright.env });
       const reportPresent = Boolean(report && existsSync(report));
       if (reportPresent && report) reports.push(JSON.parse(readFileSync(report, "utf8")));
       outcomes.push({ head, round, lane, files: part, exit: result.status, reportPresent });

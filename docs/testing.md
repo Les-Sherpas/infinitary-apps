@@ -51,6 +51,7 @@ Record the version, selection reasons, files or parts, required platforms or dev
 - Selected Mac-required cases run locally through `node scripts/local-mac-journeys.ts <file>... [--base <ref>]`, even while this computer remains in CI mode.
   The route requires explicit existing files with native cases, filters to `@mac-only`, rebuilds from current source and dependencies, and admits build through cleanup under one declared load.
   Nested launchers reuse that hold, with the existing two-worker default and measured memory declaration.
+  Its rounds and run-alone pass start Playwright through the project's own `node_modules/.bin/playwright`, never `pnpm exec` (`scripts/playwright-command.ts`), so the e2e global setup asks the line from the hold's process group, the only group the line admits a nested place from: a pnpm that switches to the project's pinned version, as Homebrew's does, starts that version in a process group of its own.
   It uses Electron's supplied signature for isolated source tests, not custom development-signing preparation.
   Genuine signing, Keychain, microphone and quiet-host performance checks retain their own prerequisites and consent.
   Mixed files retain Linux coverage and their Mac-required cases: those prove different platform behavior.
