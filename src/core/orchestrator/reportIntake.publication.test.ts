@@ -180,20 +180,20 @@ describe("a builder's publication start under its branch's approval", () => {
   });
 });
 
-// A prerequisite publication request whose repoId named the project's name
+// A prerequisite publication request whose repoId named the repository's name
 // instead of its registered id reached the captain's approval card, and the
 // approved request could then neither start nor take an outcome, which held
-// the corrected request behind it. The app registers a project under an id of
-// its own, so its name is never that id.
+// the corrected request behind it. The app registers a repository under an id
+// of its own, so its name is never that id.
 const REGISTERED = "5c1e09ab";
-const PROJECT_NAME = "meter";
+const REPOSITORY_NAME = "meter";
 
-async function taskInNamedProject() {
+async function taskInNamedRepository() {
   const crewmate = fakeCrewmate();
   const h = setup(crewmate);
   seedProject(h.db, {
     id: REGISTERED,
-    name: PROJECT_NAME,
+    name: REPOSITORY_NAME,
     path: scratchDir("infinitary-meter-"),
     origin: "https://github.com/octo/meter.git",
     delivery: "direct-pr",
@@ -253,11 +253,11 @@ async function taskInNamedProject() {
   return { h, spec, taskId, branch, scenario, request, ask, permissions };
 }
 
-describe("a prerequisite publication's project binding", () => {
-  it("refuses a binding that names the project's name before any approval card, recording nothing", async () => {
-    const { h, spec, branch, ask, permissions } = await taskInNamedProject();
-    await expect(ask("publish-pr", { repoId: PROJECT_NAME, branch })).rejects.toThrow(
-      `publication.repoId is ${PROJECT_NAME}, and this task's project is registered as ${REGISTERED}. A prerequisite publication publishes this task's own project: name repoId ${REGISTERED}, or omit publication`,
+describe("a prerequisite publication's repository binding", () => {
+  it("refuses a binding that names the repository's name before any approval card, recording nothing", async () => {
+    const { h, spec, branch, ask, permissions } = await taskInNamedRepository();
+    await expect(ask("publish-pr", { repoId: REPOSITORY_NAME, branch })).rejects.toThrow(
+      `publication.repoId is ${REPOSITORY_NAME}, and this task's repository is registered as ${REGISTERED}. A prerequisite publication on this task publishes this task's own repository: name repoId ${REGISTERED}, or omit publication`,
     );
     expect(permissions()).toEqual([]);
     const title = "Publish the meter fix as a draft pull request?";
@@ -277,8 +277,8 @@ describe("a prerequisite publication's project binding", () => {
     expect(h.supervisor.cards.snapshot().some((card) => card.title === title)).toBe(false);
   });
 
-  it("records a binding that names the registered id, and one that names none, on this project and branch", async () => {
-    const { branch, ask, permissions } = await taskInNamedProject();
+  it("records a binding that names the registered id, and one that names none, on this repository and branch", async () => {
+    const { branch, ask, permissions } = await taskInNamedRepository();
     await ask("publish-pr", { repoId: REGISTERED, branch });
     await ask("publish-pr-unnamed");
     expect(permissions().map(({ state, request }) => ({ state, request }))).toEqual([
@@ -299,8 +299,8 @@ describe("a prerequisite publication's project binding", () => {
     ]);
   });
 
-  it("closes an approval kept bound to the project's name as failed, so it no longer awaits review", async () => {
-    const { h, spec, taskId, branch, scenario, request } = await taskInNamedProject();
+  it("closes an approval kept bound to the repository's name as failed, so it no longer awaits review", async () => {
+    const { h, spec, taskId, branch, scenario, request } = await taskInNamedRepository();
     // The record as the app kept it before the request was refused: the
     // captain approved the request bound to the name, and it never started.
     const recorded = h.tasks.get(taskId)?.delivery?.liveValidation;
@@ -310,7 +310,7 @@ describe("a prerequisite publication's project binding", () => {
         ...recorded,
         permissions: [
           {
-            request: request("publish-pr", { repoId: PROJECT_NAME, branch }),
+            request: request("publish-pr", { repoId: REPOSITORY_NAME, branch }),
             scenario,
             state: "approved",
             at: 1,

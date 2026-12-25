@@ -164,11 +164,11 @@ describe("INF-11911: one prerequisite publication approval covers its branch", (
     const cleared = clear(published(), second);
     const moved = { repoId: branch.repoId, branch: "inf/managed-remote-access-wider-d71d" };
     expect(() => recordValidation(cleared, start(), at(second, moved))).toThrow(
-      "Another branch or project asks with a new request",
+      "Another branch of this task's repository asks with a new request",
     );
     expect(() =>
       recordValidation(cleared, start(), at(second, { ...branch, repoId: "a0000001" })),
-    ).toThrow("of another project");
+    ).toThrow("of another repository");
     expect(() => recordValidation(cleared, start(), at(second, null))).toThrow(
       "this version is published from no branch",
     );
@@ -332,11 +332,11 @@ describe("INF-11911: one prerequisite publication approval covers its branch", (
   });
 });
 
-// A request whose repoId named the project's name was approved before the
+// A request whose repoId named the repository's name was approved before the
 // app compared the binding with the registered id, and could then neither
 // start nor take an outcome. Failed closes it; nothing else does, and a
 // correctly bound approval still takes no outcome before it starts.
-describe("an approval bound to another project than the task's registered one", () => {
+describe("an approval bound to another repository than the task's registered one", () => {
   function boundByName(): LiveValidation {
     const record = approved();
     const request = record.permissions[0]?.request;
@@ -347,7 +347,7 @@ describe("an approval bound to another project than the task's registered one", 
 
   it("refuses a start and every outcome but failed on it, naming failed as the way to close it", () => {
     const kept = boundByName();
-    const route = `Record effect-state failed on ${publish.id}, with what the host shows as evidence, to close it; a corrected request names repoId ${branch.repoId} or omits publication.`;
+    const route = `Record effect-state failed on ${publish.id}, with what the host shows as evidence, to close it; a corrected request on this task names repoId ${branch.repoId} or omits publication.`;
     expect(() => recordValidation(kept, start(), at(first))).toThrow(route);
     for (const state of ["succeeded", "unknown"] as const)
       expect(() => recordValidation(kept, outcome(state), at(first))).toThrow(route);

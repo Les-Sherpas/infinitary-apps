@@ -4,7 +4,7 @@ import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { git } from "../workspace/git";
 
 // INF-11899's part E, approved by the captain: an approved prerequisite
-// publication is tied to the task's project and branch (docs/delivery-rigor.md),
+// publication is tied to the task's repository and branch (docs/delivery-rigor.md),
 // so open_change publishes a later version of that branch under it once the
 // reviewer clears the code there, and another branch or an unknown earlier
 // outcome does not.
@@ -216,35 +216,43 @@ describe("open_change under a branch's publication approval", () => {
     expect(forge.drafts).toEqual([true]);
   });
 
-  it("opens the draft under the corrected approval when an approval bound to the project's name precedes it", async () => {
-    // The record a task kept before the request refused the binding: the
-    // captain approved a request naming the project's name, then a corrected
-    // one naming its registered id, and the review cleared both.
-    const { tasks, repos, service, forge, task, first } = await approvedAtFirstVersion();
-    const name = repos.get(task.repoId!)?.name;
-    if (!name || name === task.repoId) throw new Error("the project's name is its id");
-    const kept = tasks.get(task.id)!.delivery!.liveValidation!;
-    const corrected = kept.permissions[0]!;
-    if (corrected.request.kind !== "effect") throw new Error("no publication request");
-    const byName = {
-      ...structuredClone(corrected),
-      request: {
-        ...corrected.request,
-        id: "publish-branch-by-name",
-        publication: { repoId: name, branch: task.branch! },
-      },
-    };
-    seedDelivery(tasks, task.id, {
-      liveValidation: { ...kept, permissions: [byName, corrected] },
-    });
-    clearCode(tasks, task.id, first);
-    forge.opened = { ...forge.opened, headSha: first };
-    expect(await service.publication.open(task.id, input)).not.toContain("Cannot");
-    expect(forge.drafts).toEqual([true]);
-    const permissions = tasks.get(task.id)!.delivery!.liveValidation!.permissions;
-    expect(permissions.map(({ request, state }) => [request.id, state])).toEqual([
-      ["publish-branch-by-name", "approved"],
-      ["publish-branch", "succeeded"],
-    ]);
-  });
+  // The records a task kept before the request refused the binding: the
+  // captain approved a request naming the repository's name, or one an older
+  // build kept with no binding at all, then a corrected one naming its
+  // registered id, and the review cleared both.
+  it.each([
+    ["bound to the repository's name", "name"],
+    ["kept with no binding", "none"],
+  ] as const)(
+    "opens the draft under the corrected approval when an approval %s precedes it",
+    async (_shape, binding) => {
+      const { tasks, repos, service, forge, task, first } = await approvedAtFirstVersion();
+      const name = repos.get(task.repoId!)?.name;
+      if (!name || name === task.repoId) throw new Error("the repository's name is its id");
+      const kept = tasks.get(task.id)!.delivery!.liveValidation!;
+      const corrected = kept.permissions[0]!;
+      if (corrected.request.kind !== "effect") throw new Error("no publication request");
+      const { publication: _bound, ...unbound } = corrected.request;
+      const legacy = {
+        ...structuredClone(corrected),
+        request: {
+          ...unbound,
+          id: "publish-branch-legacy",
+          ...(binding === "name" ? { publication: { repoId: name, branch: task.branch! } } : {}),
+        },
+      };
+      seedDelivery(tasks, task.id, {
+        liveValidation: { ...kept, permissions: [legacy, corrected] },
+      });
+      clearCode(tasks, task.id, first);
+      forge.opened = { ...forge.opened, headSha: first };
+      expect(await service.publication.open(task.id, input)).not.toContain("Cannot");
+      expect(forge.drafts).toEqual([true]);
+      const permissions = tasks.get(task.id)!.delivery!.liveValidation!.permissions;
+      expect(permissions.map(({ request, state }) => [request.id, state])).toEqual([
+        ["publish-branch-legacy", "approved"],
+        ["publish-branch", "succeeded"],
+      ]);
+    },
+  );
 });

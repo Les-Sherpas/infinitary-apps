@@ -1245,17 +1245,25 @@ An action that is a check's run also covers the observation of that run ("Check 
 An uncertain result stays unknown and is reconciled, never repeated.
 Existing write-approval and browser-handoff boundaries still apply.
 The task's own pull request, ordinary checks and attachments are delivery rather than validation.
-A prerequisite publication uses its own exact-action card, not an `allowance`, and names this task's project and branch, the one its version is published from when the request names none; the opening guard consumes its permission and opens a draft where supported, without granting final proof or merge.
-Its `publication.repoId` is the project's registered id, never its name: the host refuses a request naming any other when it is recorded, before a card can ask about it, and names the registered id to use or says to omit `publication`.
+A prerequisite publication uses its own exact-action card, not an `allowance`, and names this task's repository and branch, the one its version is published from when the request names none;
+the opening guard consumes its permission and opens a draft where supported, without granting final proof or merge.
+Its `publication.repoId` is the registered id of the task's repository, never the repository's name.
+The host refuses a request naming any other when it is recorded, before a card can ask about it, and names the registered id to use or says to omit `publication`.
 After proof a review accepted at the current head and a passed review cover it, the host marks that draft ready through the forge owner: GitHub's private GraphQL mutation or GitLab's removal of the `Draft: ` title prefix, never `github_write`.
-The prerequisite publication permission remains tied to the task's project and branch; later commits need their proof accepted at their own version, not another publication permission.
+The prerequisite publication permission remains tied to the task's repository and branch; later commits need their proof accepted at their own version, not another publication permission.
 A later version of that branch publishes under the same permission once the independent review clears its code at that version, with no new request or card (`branchPublicationRefusal`).
 The current branch is the one the version is published from: the branch the task's working copy has checked out, read beside its head, or the branch `open_change` publishes, not only the task record's branch.
 While nothing is open for the branch and the approval is unused or its publication failed, `open_change` consumes it at the cleared version, so a failed opening is retried without a new request; to push a branch already published, the builder records `effect-state: started` on the earlier request at the new version, pushes, then records the outcome.
-The host checks the current project and branch, the code clearance at that version, and that no publication of the branch is started or unknown; at the version the captain was asked about, a failed publication may be retried once its code is cleared.
-A new prerequisite publication request for the current branch that an approval already covers, at the same destination and audience, is refused with the id to use instead; another branch, destination or audience asks with its own request and card.
-An approval a record kept from before the binding was checked, bound to another project than the task's registered one, can never start: `effect-state: failed` with what the host shows closes it, the host refuses any other outcome or a start on it with that route, and `open_change` passes over it for the approval bound to the task's project and branch.
-While a publication of the branch is started or unknown, `open_change` refuses with that publication's request id, so the builder reconciles that request and no other.
+The host checks the current repository and branch, the code clearance at that version, and that no publication of the branch is started or unknown;
+at the version the captain was asked about, a failed publication may be retried once its code is cleared.
+A new prerequisite publication request for the current branch that an approval already covers, at the same destination and audience, is refused with the id to use instead;
+another branch, destination or audience asks with its own request and card.
+A record kept from before that refusal can hold an approval bound to another repository than the task's, which can never start.
+`effect-state: failed` with what the host shows closes it; the host refuses any other outcome or a start on it, naming that route.
+`open_change` picks only an approval bound to the task's repository and branch, so one bound to another or to none never stands in for it.
+While a publication of the branch is started or unknown and the host finds no change open for it, `open_change` refuses a new opening with that publication's request id,
+so the builder reconciles that request and no other.
+When the host finds the branch's change already open, `open_change` takes it up instead, and records a started or unknown publication of that version as succeeded from the change it found.
 A later ready reading settles an unknown readiness result as applied; a later still-draft reading settles it as not applied and permits a new idempotent readiness request.
 Overlapping readiness attempts do not send concurrently, and readiness failures never replace or prevent check readings.
 Readiness recorded as applied for a change number and head stops further readiness requests for that version, preserving a person's later return to draft; a newer commit still needs its own accepted proof and review.
