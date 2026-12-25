@@ -663,7 +663,15 @@ export const signInsMissingSchema = z.object({
     .array(z.object({ id: z.string().min(1).max(64), name: z.string().min(1).max(64) }))
     .max(32),
   forges: z
-    .array(z.object({ host: z.string().min(1).max(200), name: z.string().min(1).max(64) }))
+    .array(
+      z.object({
+        /** The host's own name, never a computer-local sign-in key. */
+        host: z.string().min(1).max(200),
+        /** The host's permanent number for the account, where the home knew it; an older home sends none. */
+        account: z.string().min(1).max(100).optional(),
+        name: z.string().min(1).max(64),
+      }),
+    )
     .max(16),
 });
 export type SignInsMissing = z.infer<typeof signInsMissingSchema>;
