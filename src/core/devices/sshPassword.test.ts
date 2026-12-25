@@ -7,6 +7,7 @@ import {
   passwordMethods,
   passwordSshOptions,
   placeOwnKey,
+  systemOwned,
   systemTools,
 } from "./sshPassword";
 
@@ -130,8 +131,30 @@ describe("the password, once", () => {
         await isolatedRoute(said(`proxycommand nc -X 5 -x ${proxy} %h %p`), "sam@worker"),
         proxy,
       ).toEqual({ unsafe: true });
+    // A computer without the relay's tools refuses a SOCKS5 route, and keeps a direct one: that prerequisite is the route's, not the release gate's.
+    expect(
+      await isolatedRoute(
+        said("proxycommand nc -X 5 -x 127.0.0.1:1080 %h %p"),
+        "sam@worker",
+        () => null,
+      ),
+    ).toEqual({ unsafe: true });
+    expect(await isolatedRoute(said(""), "sam@worker", () => null)).toMatchObject({
+      destination: "sam@worker.example.test",
+    });
+    // A fully qualified name keeps its final dot, which the proxy then resolves as the absolute name it is.
+    const absolute = await isolatedRoute(
+      said(
+        "proxycommand nc -X 5 -x 127.0.0.1:1080 %h %p",
+        0,
+        "hostname worker.example.test.\nport 22\nuser sam",
+      ),
+      "sam@worker",
+    );
+    if ("unsafe" in absolute) throw new Error("Refused an absolute name.");
+    expect(absolute.socks?.target).toEqual({ host: "worker.example.test.", port: 22 });
     // A destination that is no name or address is never put in a script, whatever else the route is.
-    for (const host of ["a;id", "$(id)", "a b", "a'b", "-oProxyCommand=x", "a.test\\"])
+    for (const host of ["a;id", "$(id)", "a b", "a'b", "-oProxyCommand=x", "a.test\\", ".", ".a"])
       expect(
         await isolatedRoute(
           said(
@@ -191,23 +214,111 @@ describe("the password, once", () => {
     });
   });
 
-  it.skipIf(process.platform === "win32")(
-    "finds the system's bash and env in the folders only root writes, on a layout with /usr/bin alone as on one with /bin beside it",
-    () => {
-      // A folder of the account's own, with a bash and an env in it, is never a place to find them.
-      const mine = scratchDir("infinitary-system-tools-");
-      for (const name of ["bash", "env"])
-        writeFileSync(join(mine, name), "#!/bin/sh\n", { mode: 0o755 });
-      expect(systemTools([mine])).toBeNull();
-      expect(systemTools(["/nowhere-at-all", mine])).toBeNull();
-      const usrOnly = systemTools(["/nowhere-at-all", "/usr/bin"]);
-      expect(usrOnly?.path).toBe("/usr/bin");
-      expect(usrOnly?.bash).toBe("/usr/bin/bash");
-      expect(usrOnly?.env).toBe("/usr/bin/env");
-      // Folders in the order given, the account's own left out.
-      expect(systemTools([mine, "/usr/bin"])?.path).toBe("/usr/bin");
-    },
-  );
+  /** A folder holding every tool the relay runs, as the files a lookup finds. */
+  function toolFolder(names: readonly string[] = ["bash", "env", "dd", "od", "tr", "cat"]) {
+    const folder = scratchDir("infinitary-system-tools-");
+    for (const name of names) writeFileSync(join(folder, name), "#!/bin/sh\n", { mode: 0o755 });
+    return folder;
+  }
+
+  it("selects each tool of the relay from the first folder that holds a trusted one, by the path it was found at, whatever layout the system has", () => {
+    const first = toolFolder(["env", "dd", "od"]);
+    const second = toolFolder();
+    const trusted = (path: string) => path.startsWith(first) || path.startsWith(second);
+    // bash, tr and cat live in the second folder only, as on a layout that keeps them apart.
+    expect(systemTools([first, second], trusted)).toEqual({
+      bash: join(second, "bash"),
+      env: join(first, "env"),
+      dd: join(first, "dd"),
+      od: join(first, "od"),
+      tr: join(second, "tr"),
+      cat: join(second, "cat"),
+    });
+    // No folder trusted, or a tool nowhere: no relay, never a lookup of the account's.
+    expect(systemTools([first, second], () => false)).toBeNull();
+    expect(systemTools([first], trusted)).toBeNull();
+    // A folder that looks acceptable does not make an untrusted executable in it acceptable.
+    const only = toolFolder();
+    expect(systemTools([only], (path) => !path.endsWith("/dd"))).toBeNull();
+    expect(
+      systemTools([only, second], (path) => !path.startsWith(only) || !path.endsWith("/dd"))?.dd,
+    ).toBe(join(second, "dd"));
+  });
+
+  it("trusts a tool only when root owns it and every folder above it, and its link target and the folders above that", () => {
+    const entry = (
+      uid: number,
+      mode: number,
+      extra: Partial<{ link: boolean; dir: boolean }> = {},
+    ) => ({
+      uid,
+      mode,
+      link: false,
+      dir: false,
+      ...extra,
+    });
+    const folder = (uid = 0, mode = 0o755) => entry(uid, mode, { dir: true });
+    const fsOf = (
+      entries: Record<string, ReturnType<typeof entry>>,
+      links: Record<string, string> = {},
+    ) => ({
+      stat: (path: string) => {
+        const found = entries[path];
+        if (!found) throw new Error(path);
+        return found;
+      },
+      realpath: (path: string) => links[path] ?? path,
+    });
+    const system = {
+      "/": folder(),
+      "/usr": folder(),
+      "/usr/bin": folder(),
+      "/usr/bin/dd": entry(0, 0o755),
+    };
+    expect(systemOwned("/usr/bin/dd", fsOf(system))).toBe(true);
+    // An ancestor the account owns, though the folder holding the tool looks right.
+    expect(systemOwned("/usr/bin/dd", fsOf({ ...system, "/usr": folder(1000) }))).toBe(false);
+    // The tool itself, or a folder others may write.
+    expect(systemOwned("/usr/bin/dd", fsOf({ ...system, "/usr/bin/dd": entry(1000, 0o755) }))).toBe(
+      false,
+    );
+    expect(systemOwned("/usr/bin/dd", fsOf({ ...system, "/usr/bin/dd": entry(0, 0o775) }))).toBe(
+      false,
+    );
+    expect(systemOwned("/usr/bin/dd", fsOf({ ...system, "/usr/bin": folder(0, 0o777) }))).toBe(
+      false,
+    );
+    // A sticky folder others may write cannot have a root-owned entry replaced, as the Nix store.
+    expect(systemOwned("/usr/bin/dd", fsOf({ ...system, "/usr/bin": folder(0, 0o1775) }))).toBe(
+      true,
+    );
+    // A link root owns that resolves to the account's file, or through the account's folder.
+    const linked = {
+      ...system,
+      "/usr/bin/dd": entry(0, 0o777, { link: true }),
+      "/home": folder(1000),
+      "/home/me": folder(1000),
+      "/home/me/dd": entry(1000, 0o755),
+      "/store": folder(),
+      "/store/dd": entry(0, 0o555),
+    };
+    expect(systemOwned("/usr/bin/dd", fsOf(linked, { "/usr/bin/dd": "/home/me/dd" }))).toBe(false);
+    expect(systemOwned("/usr/bin/dd", fsOf(linked, { "/usr/bin/dd": "/store/dd" }))).toBe(true);
+    expect(
+      systemOwned(
+        "/usr/bin/dd",
+        fsOf(
+          { ...linked, "/usr/bin/dd": entry(1000, 0o777, { link: true }) },
+          { "/usr/bin/dd": "/store/dd" },
+        ),
+      ),
+    ).toBe(false);
+    // The real thing: a system tool is root's, a file of this account's own is not.
+    if (process.platform !== "win32") {
+      expect(systemOwned("/usr/bin/env")).toBe(true);
+      expect(systemOwned(join(toolFolder(), "dd"))).toBe(false);
+    }
+  });
 
   it("writes the password only to a request SSH makes after its own log said the remembered key matched, whatever a program it started says on stderr", async () => {
     const folder = scratchDir("infinitary-asked-");

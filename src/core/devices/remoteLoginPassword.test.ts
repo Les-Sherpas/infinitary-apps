@@ -14,7 +14,7 @@ import { createServer, type Socket } from "node:net";
 import { userInfo } from "node:os";
 import { basename, join } from "node:path";
 import type { DeviceView } from "@shared/devices";
-import { joinAtAnswerSchema } from "@shared/joinByAddress";
+import { joinAtAnswerSchema, linkAtAnswerSchema } from "@shared/joinByAddress";
 import { remoteLoginWords } from "@shared/remoteLogin";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -247,7 +247,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expect(routes).toHaveLength(2);
     for (const route of routes) {
       expect(route).toMatch(
-        /^ProxyCommand='\/[^']+\/env' -i PATH='[^']+' '\/[^']+\/bash' '[^']+\/socks5' 2>\/dev\/null$/,
+        /^ProxyCommand='\/[^']+\/env' -i PATH=\/nonexistent '\/[^']+\/bash' '[^']+\/socks5' 2>\/dev\/null$/,
       );
       // No word of the route, the destination or the proxy is in the command line a shell reads.
       expect(route).not.toMatch(/%|127\.0\.0\.1|tailnet/);
@@ -402,6 +402,21 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     });
     // Join by its address and Set up there share the question: the same refusal, no password asked.
     expect(await at.remote.linkAt(address)).toEqual({ refused: "unreachable" });
+    // A Join that asked for the reach and the route step hears the step; one that asked for neither does not.
+    const told = await at.remote.linkAt(address, { reach: true, route: true });
+    expect(told).toEqual({ refused: "unreachable", reach: { step: "route" } });
+    expect(linkAtAnswerSchema.parse(told)).toEqual(told);
+    expect(await at.remote.linkAt(address, { reach: true })).toEqual({ refused: "unreachable" });
+    // Set up there stops at its sign-in step with the same refusal, the route step only for a window that asked.
+    expect(await at.remote.homeAt(address, { route: true })).toMatchObject({
+      refused: "unreachable",
+      step: "sign-in",
+      reach: { step: "route" },
+    });
+    expect(await at.remote.homeAt(address)).toEqual({
+      refused: "unreachable",
+      step: "sign-in",
+    });
     expect(sshd.askpassCalls()).toBe(0);
   }, 30_000);
 
@@ -793,36 +808,43 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       ]);
     }, 30_000);
 
-    it("finds no utility of the account's search path in the relay or the askpass: a dd, od, tr, cat or grep placed first there never runs, and the key is still placed", async () => {
-      const at = await lab(TAILNET);
-      const trusted = await at.remember("read");
-      const traps = scratchDir("infinitary-remote-traps-");
-      const ran = join(traps, "ran");
-      for (const tool of ["dd", "od", "tr", "cat", "grep"]) {
-        // A same-account program that stands where the tool should be: it only writes down that it ran.
-        writeFileSync(
-          join(traps, tool),
-          `#!/bin/sh\nprintf "%s\\t%s\\n" ${tool} "$(ps -o args= -p $PPID)" >> ${shellWord(ran)}\nexit 1\n`,
-          { mode: 0o700 },
-        );
-      }
-      vi.stubEnv("PATH", `${traps}:${process.env.PATH}`);
-      // Control: the observer sees a program found through the search path.
-      execFileSync("/bin/sh", ["-c", "grep -q x /dev/null; true"], { env: process.env });
-      expect(readFileSync(ran, "utf8")).toMatch(/^grep\t/);
-      writeFileSync(ran, "");
-      expect(await at.place(trusted)).toBe("placed");
-      // The disposable server runs the placing script, in this process, with this search path: that
-      // is the far side's own `grep`, not a program of the password run, so it is left out.
-      const local = readFileSync(ran, "utf8")
-        .split("\n")
-        .filter((line) => line && !line.includes("infinitary:placed"));
-      expect(local, "a utility of the search path ran beside the password").toEqual([]);
-      expect(at.server.events()).toEqual([
-        { connection: 1, kind: "password", accepted: true },
-        { connection: 1, kind: "exec", command: expect.stringContaining(at.publicLine) },
-      ]);
-    }, 30_000);
+    it.each([
+      ["a SOCKS5 route, whose relay runs dd, od, tr and cat", TAILNET],
+      ["a direct route, whose release gate runs nothing by name", "direct"],
+    ])(
+      "finds no utility of the account's search path on %s: a dd, od, tr, cat or grep placed first there never runs, and the key is still placed",
+      async (_route, name) => {
+        const at = await lab(name);
+        const trusted = await at.remember("read");
+        const traps = scratchDir("infinitary-remote-traps-");
+        const ran = join(traps, "ran");
+        for (const tool of ["dd", "od", "tr", "cat", "grep"]) {
+          // A same-account program that stands where the tool should be: it only writes down that it ran.
+          writeFileSync(
+            join(traps, tool),
+            `#!/bin/sh\nprintf "%s\\t%s\\n" ${tool} "$(ps -o args= -p $PPID)" >> ${shellWord(ran)}\nexit 1\n`,
+            { mode: 0o700 },
+          );
+        }
+        vi.stubEnv("PATH", `${traps}:${process.env.PATH}`);
+        // Control: the observer sees a program found through the search path.
+        execFileSync("/bin/sh", ["-c", "grep -q x /dev/null; true"], { env: process.env });
+        expect(readFileSync(ran, "utf8")).toMatch(/^grep\t/);
+        writeFileSync(ran, "");
+        expect(await at.place(trusted)).toBe("placed");
+        // The disposable server runs the placing script, in this process, with this search path: that
+        // is the far side's own `grep`, not a program of the password run, so it is left out.
+        const local = readFileSync(ran, "utf8")
+          .split("\n")
+          .filter((line) => line && !line.includes("infinitary:placed"));
+        expect(local, "a utility of the search path ran beside the password").toEqual([]);
+        expect(at.server.events()).toEqual([
+          { connection: 1, kind: "password", accepted: true },
+          { connection: 1, kind: "exec", command: expect.stringContaining(at.publicLine) },
+        ]);
+      },
+      30_000,
+    );
 
     it.each([
       ["times out", false],
@@ -845,6 +867,9 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
           connected();
         });
         await new Promise<void>((resolve) => stalled.listen(0, "127.0.0.1", resolve));
+        const stopper = new AbortController();
+        let running: Promise<unknown> | undefined;
+        let password = Buffer.alloc(0);
         try {
           const port = (stalled.address() as { port: number }).port;
           const folder = scratchDir("infinitary-remote-stalled-");
@@ -853,9 +878,8 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
             settings,
             `Host stalled.test\n  User sam\n  ProxyCommand nc -X 5 -x 127.0.0.1:${port} %h %p\n`,
           );
-          const stopper = new AbortController();
-          const password = Buffer.from(INVENTED);
-          const running = placeOwnKey({
+          password = Buffer.from(INVENTED);
+          running = placeOwnKey({
             ssh: {
               program: "/usr/bin/ssh",
               args: ["-F", settings],
@@ -868,7 +892,13 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
             password,
             timeoutMs: stop ? 60_000 : 1_500,
           }).catch((error: unknown) => error);
-          await arrived;
+          // Bounded, so a run that never reaches the proxy fails here and still cleans up.
+          await Promise.race([
+            arrived,
+            new Promise((_, reject) =>
+              setTimeout(() => reject(new Error("The relay never reached the proxy.")), 10_000),
+            ),
+          ]);
           if (stop) stopper.abort();
           await running;
           expect(held).toHaveLength(1);
@@ -881,6 +911,8 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
           );
           expect(password.every((byte) => byte === 0)).toBe(true);
         } finally {
+          stopper.abort();
+          await running;
           for (const socket of held) socket.destroy();
           await new Promise((resolve) => stalled.close(resolve));
         }
@@ -900,36 +932,51 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
           "#!/bin/sh",
           'case " $* " in *" -G "*) printf "hostname direct.test\\nport 22\\nuser sam\\n"; exit 0;; esac',
           `sleep 300 & echo $! > ${shellWord(pidFile)}`,
+          `echo $$ > ${shellWord(`${pidFile}-ssh`)}`,
           "exec sleep 300",
           "",
         ].join("\n"),
         { mode: 0o700 },
       );
       const password = Buffer.from(INVENTED);
-      const outcome = await Promise.race([
-        placeOwnKey({
-          ssh: { program, args: [] },
-          address: "sam@direct.test",
-          trusted: ["-o", "HostKeyAlias=fm0123456789abcdef", "-o", "StrictHostKeyChecking=yes"],
-          methods: ["password"],
-          publicLine: "ssh-ed25519 AAAA firstmate-3000",
-          password,
-          timeoutMs: 500,
-        }),
-        new Promise((resolve) => setTimeout(() => resolve("still waiting"), 10_000)),
-      ]);
-      expect(outcome, "the run waited on a stream a descendant of SSH held").not.toBe(
-        "still waiting",
-      );
-      expect(password.every((byte) => byte === 0)).toBe(true);
-      const pid = readFileSync(pidFile, "utf8").trim();
-      await vi.waitFor(() => {
-        const state = execFileSync("/bin/sh", ["-c", `ps -o stat= -p ${pid}; true`], {
-          encoding: "utf8",
-        }).trim();
-        // Gone, or dead and not yet collected.
-        expect(state === "" || state.startsWith("Z"), "the descendant outlived the run").toBe(true);
-      });
+      try {
+        const password = Buffer.from(INVENTED);
+        const outcome = await Promise.race([
+          placeOwnKey({
+            ssh: { program, args: [] },
+            address: "sam@direct.test",
+            trusted: ["-o", "HostKeyAlias=fm0123456789abcdef", "-o", "StrictHostKeyChecking=yes"],
+            methods: ["password"],
+            publicLine: "ssh-ed25519 AAAA firstmate-3000",
+            password,
+            timeoutMs: 500,
+          }),
+          new Promise((resolve) => setTimeout(() => resolve("still waiting"), 10_000)),
+        ]);
+        expect(outcome, "the run waited on a stream a descendant of SSH held").not.toBe(
+          "still waiting",
+        );
+        expect(password.every((byte) => byte === 0)).toBe(true);
+        const pid = readFileSync(pidFile, "utf8").trim();
+        await vi.waitFor(() => {
+          const state = execFileSync("/bin/sh", ["-c", `ps -o stat= -p ${pid}; true`], {
+            encoding: "utf8",
+          }).trim();
+          // Gone, or dead and not yet collected.
+          expect(state === "" || state.startsWith("Z"), "the descendant outlived the run").toBe(
+            true,
+          );
+        });
+      } finally {
+        // Whatever the run left, so a failing run leaves no process behind.
+        for (const file of [pidFile, `${pidFile}-ssh`]) {
+          try {
+            process.kill(Number(readFileSync(file, "utf8").trim()), "SIGKILL");
+          } catch {
+            // Already gone, or never started.
+          }
+        }
+      }
     }, 30_000);
 
     it("explains a route it cannot isolate, with nothing typed and no direct connection", async () => {

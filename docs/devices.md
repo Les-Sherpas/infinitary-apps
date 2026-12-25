@@ -498,8 +498,9 @@ Then the feed says "Letting Infinitary's own key in on sam@mini.local." and one 
    so no word of the route is on a command line a shell reads;
    a destination that is no name or address is refused,
    in its 0700 folder,
-   `bash` with `/dev/tcp`) through `env -i PATH=<the system folders>`,
-   a bounded environment with no askpass, display or search path of the person's account, so its `dd`, `od`, `tr` and `cat` are the system's,
+   `bash` with `/dev/tcp`) through `env -i PATH=/nonexistent`,
+   a bounded environment with no askpass, display or search path of the person's account,
+   which starts its `dd`, `od`, `tr` and `cat` only by the absolute paths `systemTools` verified,
    which asks the proxy to connect to the destination by name, as `nc -X 5` does, and then only copies bytes, with its stderr thrown away.
    Any other proxy command,
    a jump host and a proxy command that passes the connection as a descriptor (`ProxyUseFdpass yes`) would run a program of the person's account beside the password,
@@ -510,12 +511,18 @@ Then the feed says "Letting Infinitary's own key in on sam@mini.local." and one 
    SSH's own notes go to a file of the run's (`ssh -E`),
    apart from the stderr every program SSH starts shares,
    so what the run's SOCKS5 client prints there can neither say the key matched nor that SSH signed in.
-   The run's relay and the askpass itself find `grep` and the other utilities only in the system's folders (`systemTools`:
-   of `/usr/bin`,
+   `systemTools` takes each of the relay's tools (`bash`, `env`, `dd`, `od`, `tr`, `cat`) from the first of `/usr/bin`,
    `/bin`,
-   `/usr/local/bin` and a Nix profile,
-   those that exist and only root can write;
-   a SOCKS5 route with no system `bash` and `env` there is refused).
+   `/usr/local/bin` and a Nix profile's folder that holds one only root can change (`systemOwned`):
+   the file,
+   every folder above it,
+   and, for a link,
+   its target and the folders above that,
+   with a folder others may write allowed only when sticky,
+   as the Nix store is.
+   A route through a SOCKS5 proxy on a computer missing one is refused before the password is asked,
+   with the other unsupported routes; a direct route needs none.
+   The askpass names no tool at all: it reads the log with the shell's own `read` and matches the pin note itself.
    The run starts SSH in its own process group and ends the whole group when SSH ends, is stopped or times out,
    without waiting on a stream a descendant holds,
    so a relay waiting on a proxy that does not answer never outlives it.

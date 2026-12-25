@@ -5,16 +5,17 @@ import {
   chmodSync,
   closeSync,
   constants,
+  lstatSync,
   mkdtempSync,
   openSync,
   readSync,
+  realpathSync,
   rmSync,
-  statSync,
   writeFileSync,
 } from "node:fs";
 import { isIP } from "node:net";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import type { RemoteLoginReach, RemoteLoginRefusal } from "@shared/remoteLogin";
 import { cutTextEnd } from "@shared/textCut";
 import { hostPlatform } from "../platform";
@@ -162,45 +163,102 @@ export type PlaceKeyOptions = {
 };
 
 /**
- * The folders the system's own tools live in, on a Mac and on the Linux layouts that keep them
- * apart (`/usr/bin` beside `/bin`, a Nix profile): only those that exist and that only root
- * can write, never the account's search path, which a program of the same account can put its
- * own `dd` or `grep` on.
+ * Where the run looks for the system's own tools: on a Mac and on the Linux layouts that keep
+ * them apart (`/usr/bin` beside `/bin`, a Nix profile). Never the account's search path, which a
+ * program of the same account can put its own `dd` on.
  */
 const SYSTEM_FOLDERS = ["/usr/bin", "/bin", "/usr/local/bin", "/run/current-system/sw/bin"];
 
-export type SystemTools = { path: string; bash: string; env: string };
+/** What one path is, as far as who may change it. */
+type Owned = { uid: number; mode: number; link: boolean; dir: boolean };
+export type ToolFs = { stat: (path: string) => Owned; realpath: (path: string) => string };
+const realFs: ToolFs = {
+  stat: (path) => {
+    const at = lstatSync(path);
+    return { uid: at.uid, mode: at.mode, link: at.isSymbolicLink(), dir: at.isDirectory() };
+  },
+  realpath: (path) => realpathSync(path),
+};
 
-/** The system's tool folders as a search path, with the `bash` and `env` found in them, or null when either is missing. */
-export function systemTools(folders: readonly string[] = SYSTEM_FOLDERS): SystemTools | null {
-  const kept = folders.filter((folder) => {
-    try {
-      const at = statSync(folder);
-      return at.isDirectory() && at.uid === 0 && (at.mode & 0o022) === 0;
-    } catch {
-      return false;
+/**
+ * Whether only root can change `path`: the file or link itself, every folder above it, and, when
+ * it is a link, the file it resolves to and every folder above that. A folder others may write
+ * is no wall unless it is sticky (an entry there that root owns cannot be replaced, as in the
+ * Nix store). Checking only the folder a tool is found in would trust an account-owned link or
+ * parent.
+ */
+export function systemOwned(path: string, fs: ToolFs = realFs): boolean {
+  const open = (at: Owned) => !at.link && (at.mode & 0o022) !== 0 && !(at.dir && at.mode & 0o1000);
+  const chain = (from: string) => {
+    for (let at = dirname(from); ; at = dirname(at)) {
+      const entry = fs.stat(at);
+      if (entry.uid !== 0 || open(entry)) return false;
+      if (dirname(at) === at) return true;
     }
-  });
-  const find = (name: string) =>
-    kept
+  };
+  try {
+    const own = fs.stat(path);
+    if (own.uid !== 0 || open(own) || !chain(path)) return false;
+    const real = fs.realpath(path);
+    if (real === path) return true;
+    const target = fs.stat(real);
+    return target.uid === 0 && !open(target) && chain(real);
+  } catch {
+    return false;
+  }
+}
+
+/** The system's own tools the SOCKS5 relay runs, each by the absolute path it was found at. */
+export type SystemTools = {
+  bash: string;
+  env: string;
+  dd: string;
+  od: string;
+  tr: string;
+  cat: string;
+};
+
+/**
+ * The relay's tools, each the first executable of its name in `folders` that only root can
+ * change (`systemOwned`), or null when any is missing: a route that needs them is refused
+ * before a password is asked, never run with the account's. A link keeps its own name, since a
+ * multi-call binary behaves by it.
+ */
+export function systemTools(
+  folders: readonly string[] = SYSTEM_FOLDERS,
+  trusted: (path: string) => boolean = systemOwned,
+): SystemTools | null {
+  const find = (name: string): string | undefined =>
+    folders
       .map((folder) => join(folder, name))
       .find((candidate) => {
         try {
           accessSync(candidate, constants.X_OK);
-          return true;
         } catch {
           return false;
         }
+        return trusted(candidate);
       });
-  const bash = find("bash");
-  const env = find("env");
-  return bash && env && kept.length > 0 ? { path: kept.join(":"), bash, env } : null;
+  const found = {
+    bash: find("bash"),
+    env: find("env"),
+    dd: find("dd"),
+    od: find("od"),
+    tr: find("tr"),
+    cat: find("cat"),
+  };
+  const { bash, env, dd, od, tr, cat } = found;
+  return bash && env && dd && od && tr && cat ? { bash, env, dd, od, tr, cat } : null;
 }
+
+/** A search path that holds nothing: the relay starts no tool by name. */
+const NO_SEARCH_PATH = "/nonexistent";
 
 /** A name or an address (IPv6 without brackets) a SOCKS5 client may be handed as data, never as shell words. */
 function safeHost(host: string): boolean {
   if (isIP(host) === 6) return true;
-  return host.length <= 253 && /^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?$/.test(host);
+  // A fully qualified name may end in a dot.
+  return host.length <= 254 && /^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?\.?$/.test(host);
 }
 
 /** A proxy host (a name, an address or a bracketed IPv6 address) and a port. */
@@ -211,25 +269,26 @@ const PROXY_PROGRAM = /^(?:\/[A-Za-z0-9._+/-]+\/)?(nc|ncat|netcat|connect)$/;
  * this script, written to the run's own folder with the proxy and the destination as
  * its own data (validated, quoted), so no word of the route reaches a shell command line.
  * It asks the proxy to connect to the destination by name (so the proxy resolves it) and then
- * only copies bytes. It uses nothing of the person's account but the system's `bash`, `dd`,
- * `od`, `tr` and `cat`, found only in `path`.
+ * only copies bytes. It starts only the system's `dd`, `od`, `tr` and `cat`, each by the
+ * absolute path `systemTools` verified, never by name.
  */
 function socks5Client(tools: SystemTools, proxy: Socks5Endpoint, target: Socks5Endpoint): string {
+  const [dd, od, tr, cat] = [tools.dd, tools.od, tools.tr, tools.cat].map(shellWord);
   return [
     `#!${tools.bash}`,
-    `PATH=${shellWord(tools.path)}`,
+    `PATH=${NO_SEARCH_PATH}`,
     `proxy=${shellWord(proxy.host)}; proxyport=${proxy.port}`,
     `host=${shellWord(target.host)}; port=${target.port}`,
     'exec 3<>"/dev/tcp/$proxy/$proxyport" || exit 1',
     "exec 4<&0",
-    "hex() { dd bs=1 count=\"$1\" <&3 2>/dev/null | od -An -v -tx1 | tr -d ' \\n'; }",
+    `hex() { ${dd} bs=1 count="$1" <&3 2>/dev/null | ${od} -An -v -tx1 | ${tr} -d ' \\n'; }`,
     "printf '\\x05\\x01\\x00' >&3",
     '[ "$(hex 2)" = 0500 ] || exit 1',
     'printf "\\x05\\x01\\x00\\x03\\x$(printf %02x "${#host}")%s\\x$(printf %02x $((port >> 8)))\\x$(printf %02x $((port & 255)))" "$host" >&3',
     "head=$(hex 4)",
     'case "$head" in 05000001) hex 6 >/dev/null;; 05000004) hex 18 >/dev/null;; 05000003) n=$(hex 1); hex $((0x$n + 2)) >/dev/null;; *) exit 1;; esac',
-    "cat <&4 >&3 &",
-    "cat <&3",
+    `${cat} <&4 >&3 &`,
+    `${cat} <&3`,
     "kill $! 2>/dev/null",
     "",
   ].join("\n");
@@ -290,12 +349,13 @@ export function socks5Address(command: string): Socks5Endpoint | null {
 export async function isolatedRoute(
   ssh: SshProgram,
   address: string,
+  findTools: () => SystemTools | null = systemTools,
 ): Promise<
   | {
       options: readonly string[];
       destination: string;
       user: string;
-      socks?: { proxy: Socks5Endpoint; target: Socks5Endpoint };
+      socks?: { proxy: Socks5Endpoint; target: Socks5Endpoint; tools: SystemTools };
     }
   | { unsafe: true }
 > {
@@ -316,18 +376,20 @@ export async function isolatedRoute(
   // A descriptor-passing proxy is a different transport from the stream the SOCKS5 client gives.
   if (where.fdpass) return { unsafe: true };
   const proxy = socks5Address(where.proxyCommand ?? "");
-  if (proxy === null || !safeHost(where.host)) return { unsafe: true };
+  // The relay's tools are a prerequisite of the route, so a computer without them is refused before a password is asked.
+  const tools = findTools();
+  if (proxy === null || !safeHost(where.host) || !tools) return { unsafe: true };
   return {
     options: [...placed, "-o", "ProxyJump=none"],
     destination,
     user: where.user,
-    socks: { proxy, target: { host: where.host, port: where.port } },
+    socks: { proxy, target: { host: where.host, port: where.port }, tools },
   };
 }
 
 /** The `ProxyCommand` of the run's own: the script at `client` in a bounded environment with no askpass in reach, and no word of the route. */
 function socks5ProxyCommand(tools: SystemTools, client: string): string {
-  return `ProxyCommand=${shellWord(tools.env)} -i PATH=${shellWord(tools.path)} ${shellWord(tools.bash)} ${shellWord(client)} 2>/dev/null`;
+  return `ProxyCommand=${shellWord(tools.env)} -i PATH=${NO_SEARCH_PATH} ${shellWord(tools.bash)} ${shellWord(client)} 2>/dev/null`;
 }
 
 /** Places Firstmate's own key there with the password, typed at most once. */
@@ -350,9 +412,7 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
     return { refusal: "host-unknown" };
   }
   const route = await isolatedRoute(options.ssh, options.address);
-  const tools = systemTools();
-  // A route through a SOCKS5 proxy needs the system's own `bash` and `env`: without them it is refused, not run with the account's.
-  if ("unsafe" in route || (route.socks && !tools)) {
+  if ("unsafe" in route) {
     password.fill(0);
     return { refusal: "unreachable", reach: { step: "route" } };
   }
@@ -368,10 +428,12 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
     const askpass = join(folder, "askpass");
     const log = join(folder, "ssh.log");
     const client = join(folder, "socks5");
-    if (route.socks && tools)
-      writeFileSync(client, socks5Client(tools, route.socks.proxy, route.socks.target), {
-        mode: 0o700,
-      });
+    if (route.socks)
+      writeFileSync(
+        client,
+        socks5Client(route.socks.tools, route.socks.proxy, route.socks.target),
+        { mode: 0o700 },
+      );
     // SSH's own note that the key under that alias matched, as it writes it to its log.
     // i18n-exempt: SSH's own debug note, read and never shown
     const pinnedLine = `^debug1: Host '${alias}' is known and matches the [^ ]* host key\\.`;
@@ -383,8 +445,19 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
       askpass,
       [
         "#!/bin/sh",
-        `PATH=${shellWord(tools?.path ?? "/usr/bin:/bin")}`,
-        `grep -q ${shellWord(`${pinnedLine}[[:space:]]*$`)} ${shellWord(log)} 2>/dev/null || exit 1`,
+        // The shell's own `read` and `case`, no tool by name: nothing of the account's search path is ever asked.
+        `[ -r ${shellWord(log)} ] || exit 1`,
+        "found=",
+        // SSH's own log ends its lines with a carriage return in some builds.
+        "cr=$(printf '\\r')",
+        "while read -r line; do",
+        '  line=${line%"$cr"}',
+        `  rest=\${line#"debug1: Host '${alias}' is known and matches the "}`,
+        '  [ "$rest" != "$line" ] || continue',
+        "  word=${rest%% *}",
+        '  [ -n "$word" ] && [ "${rest#"$word"}" = " host key." ] && found=1 && break',
+        `done < ${shellWord(log)}`,
+        '[ -n "$found" ] || exit 1',
         `printf 'infinitary:askpass=%s\\n' '${nonce}' >&2`,
         "IFS= read -r P || exit 1",
         "printf '%s\\n' \"$P\"",
@@ -400,7 +473,7 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
       [
         ...passwordSshOptions(options.methods, [
           ...route.options,
-          ...(route.socks && tools ? ["-o", socks5ProxyCommand(tools, client)] : []),
+          ...(route.socks ? ["-o", socks5ProxyCommand(route.socks.tools, client)] : []),
         ]),
         ...options.trusted,
       ],
