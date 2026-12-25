@@ -245,7 +245,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expect(routes).toHaveLength(2);
     for (const route of routes) {
       expect(route).toMatch(
-        /^ProxyCommand=\/usr\/bin\/env -u SSH_ASKPASS -u SSH_ASKPASS_REQUIRE -u DISPLAY '[^']+' -c /,
+        /^ProxyCommand=\/usr\/bin\/env -u SSH_ASKPASS -u SSH_ASKPASS_REQUIRE -u DISPLAY '[^']+\/nc' '-X' '5' '-x' '127\.0\.0\.1:\d+' '%h' '%p' 2>\/dev\/null$/,
       );
       expect(route).not.toContain("ProxyCommand=none");
     }
@@ -316,62 +316,59 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expectAskpassGone(1);
   }, 30_000);
 
-  it("pairs through jump hosts without giving the jump's SSH an askpass, and without its sign-in ending the password run", async () => {
+  it("refuses a jump host route and a proxy command that is no plain SOCKS5 client with nothing typed, and says which, since each runs a program of the account beside the password", async () => {
     const jump = await startSshServer();
     servers.push(jump);
-    const them = otherUser();
-    const sshd = await startSshServer({ passwords: true, home: them.home });
+    const sshd = await startSshServer({ passwords: true });
     servers.push(sshd);
-    const address = `${userInfo().username}@dest.test`;
-    const ssh = sshd.ssh({
-      key: "refused",
-      password: INVENTED,
-      remote: them.env,
-      settings: [
+    const proxy = await startSocks5Proxy({ [TAILNET_NAME]: sshd.port });
+    proxies.push(proxy);
+    const folder = join(scratchDir("infinitary-remote-trust-"), "a folder");
+    mkdirSync(folder);
+    const known = join(folder, "known_hosts");
+    execFileSync("/usr/bin/ssh-keygen", ["-q", "-t", "ed25519", "-N", "", "-f", join(folder, "k")]);
+    const [type = "", publicKey = ""] = readFileSync(join(folder, "k.pub"), "utf8").split(" ");
+    const key = preferHostKey([{ type, publicKey }]);
+    if (!key) throw new Error("No key.");
+    const routes: Record<string, string[]> = {
+      "a jump host": [
         "Host jump.test",
         "  HostName 127.0.0.1",
         `  Port ${jump.port}`,
         `  IdentityFile ${jump.goodKey}`,
-        // The jump's own SSH says it signed in on its stderr, as the run's own SSH does.
-        "  LogLevel DEBUG1",
         `  UserKnownHostsFile ${jump.knownHostsFile}`,
         "Host dest.test",
         "  HostName 127.0.0.1",
         "  ProxyJump jump.test",
-        "",
       ],
-    });
-    // The key the jump route leads to, read as the first reach reads it, is the one remembered.
-    const read = await readHostKey(ssh, address);
-    if ("refusal" in read) throw new Error(`No key: ${read.refusal}`);
-    const folder = scratchDir("infinitary-remote-trust-");
-    const known = join(folder, "known_hosts");
-    writeFileSync(known, `${knownHostsLine(address, read)}\n`, { mode: 0o600 });
-    const placedKeys = join(them.home, ".ssh", "authorized_keys");
-    const publicLine = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIInvented firstmate-3000";
-    const outcome = await placeOwnKey({
-      ssh,
-      address,
-      trusted: hostTrustSshOptions(known, address, read),
-      methods: ["password"],
-      publicLine,
-      password: Buffer.from(INVENTED),
-    });
-    // The jump's own SSH signed in on the same notes, and that did not end the password run.
-    expect(outcome).toBe("placed");
-    expect(readFileSync(placedKeys, "utf8")).toBe(`${publicLine}\n`);
-    const runs = sshd.sshRuns();
-    // The password run's jump ran as one `ssh -W` of its own, in no askpass's reach.
-    const passwordRoute = passwordRoutes(runs)[0] ?? "";
-    expect(passwordRoute).toMatch(
-      /^ProxyCommand=\/usr\/bin\/env -u SSH_ASKPASS -u SSH_ASKPASS_REQUIRE -u DISPLAY /,
-    );
-    expect(passwordRoute).toContain("'-W' '[%h]:%p'");
-    const jumps = runs.filter((run) => run.args.includes("-W"));
-    expect(jumps.length).toBe(2);
-    expect(jumps.filter((run) => run.askpassSet)).toEqual([]);
-    expect(runs.some((run) => run.envHeldPassword)).toBe(false);
-    expectAskpassGone(1);
+      "a proxy command that is another program": [
+        "Host dest.test",
+        `  ProxyCommand ${proxy.otherCommand}`,
+      ],
+    };
+    for (const [route, settings] of Object.entries(routes)) {
+      const address = `${userInfo().username}@dest.test`;
+      writeFileSync(known, `${knownHostsLine(address, key)}\n`, { mode: 0o600 });
+      const password = Buffer.from(INVENTED);
+      const outcome = await placeOwnKey({
+        ssh: sshd.ssh({ key: "refused", password: INVENTED, settings: [...settings, ""] }),
+        address,
+        trusted: hostTrustSshOptions(known, address, key),
+        methods: ["password"],
+        publicLine: "ssh-ed25519 AAAA firstmate-3000",
+        password,
+      });
+      expect(outcome, route).toEqual({ refusal: "unreachable", reach: { step: "route" } });
+      expect(
+        password.every((byte) => byte === 0),
+        route,
+      ).toBe(true);
+      expect(sshd.askpassCalls(), route).toBe(0);
+    }
+    expect(sshd.sshRuns().some((run) => run.args.includes("PubkeyAuthentication=no"))).toBe(false);
+    expect(proxy.requests()).toEqual([]);
+    expect(proxy.helperRuns()).toEqual([]);
+    expect(jump.sshRuns()).toEqual([]);
   }, 60_000);
 
   it("refuses with nothing typed, and says why, when the route its settings give cannot be read, rather than connecting directly", async () => {
@@ -707,7 +704,8 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
         [
           "#!/bin/sh",
           `SAID=$(printf 'would-be-password\\n' | "\${SSH_ASKPASS:-/usr/bin/false}" 'a hook asks: ' 2>&1); CODE=$?`,
-          `printf '%s|%s|%s|%s\\n' "\${SSH_ASKPASS:+askpass}" "\${SSH_ASKPASS_REQUIRE:-}" "$CODE" "$SAID" >> ${shellWord(record)}`,
+          // The SSH that started this hook, by its own arguments: the password run is the one that has PubkeyAuthentication=no.
+          `printf '%s\\t%s\\t%s\\t%s\\t%s\\n' "\${SSH_ASKPASS:+askpass}" "\${SSH_ASKPASS_REQUIRE:-}" "$CODE" "$SAID" "$(ps -o args= -p $PPID)" >> ${shellWord(record)}`,
           "exit 1",
           "",
         ].join("\n"),
@@ -718,13 +716,21 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       // Control: the hook does run for the reads of the settings, here the key read, with no askpass.
       const before = readFileSync(record, "utf8").split("\n").filter(Boolean);
       expect(before.length).toBeGreaterThan(0);
-      expect(before.every((run) => run === "||1|")).toBe(true);
+      // Each record names the SSH that ran it: the reads of the settings, none of them the password run.
+      const fields = (run: string) => run.split("\t");
+      expect(before.every((run) => fields(run).slice(0, 4).join("\t") === "\t\t1\t")).toBe(true);
+      expect(before.every((run) => /\bssh\b/.test(fields(run)[4] ?? ""))).toBe(true);
+      expect(before.some((run) => (fields(run)[4] ?? "").includes("-G"))).toBe(true);
       expect(await at.place(trusted)).toBe("placed");
       // The password run read no settings file, so the hook was never started with the askpass:
       // every run, the reads of the route included, saw none.
       const after = readFileSync(record, "utf8").split("\n").filter(Boolean);
       expect(after.length).toBeGreaterThan(before.length);
-      expect(after.every((run) => run === "||1|")).toBe(true);
+      expect(after.every((run) => fields(run).slice(0, 4).join("\t") === "\t\t1\t")).toBe(true);
+      // None was started by the password run's SSH.
+      expect(after.some((run) => (fields(run)[4] ?? "").includes("PubkeyAuthentication=no"))).toBe(
+        false,
+      );
       expect(
         at.proxy?.helperRuns().filter((run) => run.askpass || run.required || run.asked),
       ).toEqual([]);

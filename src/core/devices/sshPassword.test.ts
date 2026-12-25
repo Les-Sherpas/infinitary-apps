@@ -2,8 +2,6 @@ import { chmodSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { hostEnv } from "../hostEnv";
-import { shellWord } from "./joinCommand";
 import { isolatedRoute, passwordMethods, passwordSshOptions, placeOwnKey } from "./sshPassword";
 
 /**
@@ -69,39 +67,43 @@ describe("the password, once", () => {
     };
     // A settings file SSH cannot read says nothing of a route, and never means going there directly.
     expect(await isolatedRoute(said("", 255), "sam@worker")).toEqual({ unsafe: true });
-    // A jump host named like an option would be read as one by the helper's SSH.
-    expect(await isolatedRoute(said("proxyjump -oProxyCommand=evil"), "sam@worker")).toEqual({
-      unsafe: true,
-    });
-    expect(await isolatedRoute(said("proxyjump a.test,,b.test"), "sam@worker")).toEqual({
-      unsafe: true,
-    });
-    // The last hop keeps its user and port.
-    const jumped = await isolatedRoute(
-      said("proxyjump sam@a.test:2222,kun@b.test:2200"),
-      "sam@worker",
-    );
-    if ("unsafe" in jumped) throw new Error("Refused.");
-    const jumpedWords = jumped.options.join(" ");
-    expect(jumpedWords).toContain("'-J' 'sam@a.test:2222' '--' 'ssh://kun@b.test:2200'");
-    // Only the outer SSH is forced to a stream, as a native jump does; the last hop keeps its own proxy transport.
-    expect(jumped.options[1]).not.toContain("ProxyUseFdpass");
-    expect(jumped.options.filter((option) => option === "ProxyUseFdpass=no")).toHaveLength(1);
-    // A proxy command runs in the shell SSH itself would have used.
-    const shell = hostEnv().SHELL || "/bin/sh";
-    const commanded = await isolatedRoute(
-      said("proxycommand nc -X 5 -x 127.0.0.1:1080 %h %p"),
-      "sam@worker",
-    );
-    if ("unsafe" in commanded) throw new Error("Refused.");
-    expect(commanded.options.join(" ")).toContain(
-      `${shellWord(shell)} -c 'nc -X 5 -x 127.0.0.1:1080 %h %p'`,
-    );
-    expect(commanded.options).not.toContain("ProxyUseFdpass=no");
-    // The settings file is not read, so what the route and the server need of it is carried: the configured user and port, a descriptor-passing proxy and the algorithm lists.
+    // A jump host runs an SSH of the person's account beside the password, so every one is refused, named like an option or not.
+    for (const jump of ["-oProxyCommand=evil", "a.test,,b.test", "sam@a.test:2222,kun@b.test:2200"])
+      expect(await isolatedRoute(said(`proxyjump ${jump}`), "sam@worker")).toEqual({
+        unsafe: true,
+      });
+    // Any proxy command that is not a plain SOCKS5 client is another program of the person's account beside the password.
+    for (const command of [
+      "ssh -W %h:%p gateway",
+      "nc -X connect -x 127.0.0.1:1080 %h %p",
+      "nc -X 5 -x 127.0.0.1:1080 -P sam %h %p",
+      "nc -X 5 -x 127.0.0.1:1080 %h %p; true",
+      "sh -c 'nc -X 5 -x 127.0.0.1:1080 %h %p'",
+      "/tmp/evil/proxy -X 5 -x 127.0.0.1:1080 %h %p",
+      "nc -X 5 -x $(id):1080 %h %p",
+    ])
+      expect(await isolatedRoute(said(`proxycommand ${command}`), "sam@worker")).toEqual({
+        unsafe: true,
+      });
+    // A plain SOCKS5 client runs as itself with no shell words of the person's.
+    for (const [command, words] of [
+      ["nc -X 5 -x 127.0.0.1:1080 %h %p", "'nc' '-X' '5' '-x' '127.0.0.1:1080' '%h' '%p'"],
+      [
+        "ncat --proxy proxy.test:1080 --proxy-type socks5 %h %p",
+        "'ncat' '--proxy' 'proxy.test:1080' '--proxy-type' 'socks5' '%h' '%p'",
+      ],
+      ["connect -S [::1]:1080 %h %p", "'connect' '-S' '[::1]:1080' '%h' '%p'"],
+    ] as const) {
+      const route = await isolatedRoute(said(`proxycommand ${command}`), "sam@worker");
+      if ("unsafe" in route) throw new Error(`Refused ${command}.`);
+      expect(route.options).toContain(
+        `ProxyCommand=/usr/bin/env -u SSH_ASKPASS -u SSH_ASKPASS_REQUIRE -u DISPLAY ${words} 2>/dev/null`,
+      );
+    }
+    // The settings file is not read, so what the server needs of it is carried: the configured user, port, algorithm lists and source binding.
     const configured = await isolatedRoute(
       said(
-        "proxycommand nc -X 5 -x 127.0.0.1:1080 %h %p\nproxyusefdpass yes\nciphers aes256-ctr,aes128-ctr\nmacs hmac-sha2-256",
+        "proxycommand nc -X 5 -x 127.0.0.1:1080 %h %p\nciphers aes256-ctr,aes128-ctr\nmacs hmac-sha2-256\nkexalgorithms curve25519-sha256\nbindaddress 192.0.2.5",
         0,
         "hostname worker.example.test\nport 2200\nuser kun",
       ),
@@ -114,8 +116,14 @@ describe("the password, once", () => {
         "Port=2200",
         "Ciphers=aes256-ctr,aes128-ctr",
         "MACs=hmac-sha2-256",
-        "ProxyUseFdpass=yes",
+        "KexAlgorithms=curve25519-sha256",
+        "BindAddress=192.0.2.5",
       ]),
+    );
+    const directBound = await isolatedRoute(said("bindinterface eth9"), "worker");
+    if ("unsafe" in directBound) throw new Error("Refused.");
+    expect(directBound.options).toEqual(
+      expect.arrayContaining(["BindInterface=eth9", "ProxyCommand=none"]),
     );
     const direct = await isolatedRoute(said("proxyjump none\nproxycommand none"), "sam@worker");
     expect(direct).toEqual({

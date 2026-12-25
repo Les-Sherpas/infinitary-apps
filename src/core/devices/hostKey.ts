@@ -4,7 +4,6 @@ import { createConnection, isIP } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { addressParts, type RemoteLoginReach, type RemoteLoginRefusal } from "@shared/remoteLogin";
-import { hostEnv } from "../hostEnv";
 import { hostPlatform } from "../platform";
 import { type HostKey, preferHostKey, RSA_HOST_KEY_ALGORITHMS } from "./hostTrust";
 import { type SshProgram, sshEnv, systemSshTool } from "./ssh";
@@ -90,9 +89,7 @@ export function resolveDestination(
   /** The settings' own `ProxyCommand` and `ProxyJump` words, when they name one. */
   proxyCommand?: string;
   proxyJump?: string;
-  /** Whether the settings let a proxy command pass the connection as a descriptor. */
-  fdpass?: boolean;
-  /** The settings' own algorithm lists, as `Name=list` options: transport, never a command or a key. */
+  /** The settings' own algorithm lists and source binding, as `Name=value` options: transport, never a command or a key. */
   transport?: string[];
 } | null> {
   return run(
@@ -111,13 +108,14 @@ export function resolveDestination(
     const proxyCommand = /^proxycommand (?!none$)(\S.*)$/m.exec(ran.stdout)?.[1];
     const proxyJump = /^proxyjump (?!none$)(\S.*)$/m.exec(ran.stdout)?.[1];
     const user = /^user (\S+)$/m.exec(ran.stdout)?.[1];
-    const fdpass = /^proxyusefdpass (yes|no)$/m.exec(ran.stdout)?.[1];
     const transport = [
       ["ciphers", "Ciphers"],
       ["macs", "MACs"],
       ["kexalgorithms", "KexAlgorithms"],
+      ["bindaddress", "BindAddress"],
+      ["bindinterface", "BindInterface"],
     ].flatMap(([key, name]) => {
-      const list = new RegExp(`^${key} ([A-Za-z0-9@.,+-]+)$`, "m").exec(ran.stdout)?.[1];
+      const list = new RegExp(`^${key} ([A-Za-z0-9@.,:+\\[\\]-]+)$`, "m").exec(ran.stdout)?.[1];
       return list === undefined ? [] : [`${name}=${list}`];
     });
     return {
@@ -127,7 +125,6 @@ export function resolveDestination(
       ...(user === undefined ? {} : { user }),
       ...(proxyCommand === undefined ? {} : { proxyCommand }),
       ...(proxyJump === undefined ? {} : { proxyJump }),
-      ...(fdpass === undefined ? {} : { fdpass: fdpass === "yes" }),
       ...(transport.length === 0 ? {} : { transport }),
     };
   });
@@ -443,7 +440,7 @@ function run(
   program: string,
   args: readonly string[],
   timeoutMs: number,
-  env: NodeJS.ProcessEnv = hostEnv(),
+  env: NodeJS.ProcessEnv = sshEnv(),
   signal?: AbortSignal,
 ): Promise<{ code: number | null; stdout: string; stderr: string }> {
   if (signal?.aborted) return Promise.resolve({ code: 255, stdout: "", stderr: "" });

@@ -13,7 +13,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { RemoteLoginReach, RemoteLoginRefusal } from "@shared/remoteLogin";
 import { cutTextEnd } from "@shared/textCut";
-import { hostEnv } from "../hostEnv";
 import { hostPlatform } from "../platform";
 import { FAR_SYSTEMS } from "./farSystems";
 import { resolveDestination } from "./hostKey";
@@ -162,49 +161,46 @@ export type PlaceKeyOptions = {
 /** What a helper on the route never inherits: nothing there may ask for, or be handed, the password. */
 const ROUTE_UNSET = ["-u", "SSH_ASKPASS", "-u", "SSH_ASKPASS_REQUIRE", "-u", "DISPLAY"];
 
-/**
- * What OpenSSH's own `ProxyJump` sets on the SSH it starts for the last hop.
- * Its `ProxyUseFdpass` stays the hop's own, so a proxy configured for that hop keeps its transport.
- */
-const JUMP_HELPER_OPTIONS = [
-  "-o",
-  "BatchMode=yes",
-  "-o",
-  "ForwardAgent=no",
-  "-o",
-  "PermitLocalCommand=no",
-  "-o",
-  "ClearAllForwardings=yes",
-  "-o",
-  "RemoteCommand=none",
-  "-o",
-  "RequestTTY=no",
-];
+const PROXY_ADDRESS = /^(?:\[[0-9A-Fa-f:.]+\]|[A-Za-z0-9][A-Za-z0-9._-]*):\d{1,5}$/;
+const PROXY_PROGRAM = /^(?:\/[A-Za-z0-9._+/-]+\/)?(nc|ncat|netcat|connect)$/;
 
-/** `[user@]host[:port]`, as `ProxyJump` writes a hop, or an `ssh://` form, as SSH's own destination. */
-function jumpDestination(hop: string): string | null {
-  if (/^ssh:\/\/[^\s/]+$/.test(hop)) return hop;
-  const parts =
-    /^(?:([^@\s:/]+)@)?(\[[0-9A-Fa-f:.]+\]|[^@\s:/[\]-][^@\s:/[\]]*)(?::(\d{1,5}))?$/.exec(hop);
-  if (!parts) return null;
-  const [, user, host, port] = parts;
-  return `ssh://${user ? `${user}@` : ""}${host}${port ? `:${port}` : ""}`;
+/**
+ * The words of a proxy command that is a plain SOCKS5 client and nothing else, or
+ * null: `nc -X 5 -x host:port %h %p`, `ncat --proxy host:port --proxy-type socks5 %h %p`
+ * or `connect -S host:port %h %p`. Nothing is shell-quoted in it, and only those words are
+ * known to read no password and start no other program; any other command could read
+ * what the password run shares with the person's account, so it is refused, not run.
+ */
+export function socks5Words(command: string): string[] | null {
+  const words = command.trim().split(/ +/);
+  const program = PROXY_PROGRAM.exec(words[0] ?? "")?.[1];
+  if (!program || words.slice(-2).join(" ") !== "%h %p") return null;
+  const rest = words.slice(1, -2);
+  const same = (expected: readonly string[]) =>
+    rest.length === expected.length &&
+    expected.every((word, at) =>
+      word === "*" ? PROXY_ADDRESS.test(rest[at] ?? "") : word === rest[at],
+    );
+  const ok =
+    program === "connect"
+      ? same(["-S", "*"])
+      : program === "ncat"
+        ? same(["--proxy", "*", "--proxy-type", "socks5"]) ||
+          same(["--proxy-type", "socks5", "--proxy", "*"])
+        : same(["-X", "5", "-x", "*"]) || same(["-x", "*", "-X", "5"]);
+  return ok ? words : null;
 }
 
 /**
  * The route the password run takes to `address`, as the person's own SSH
- * settings give it (`resolveDestination`, the reader the key read uses): a
- * proxy command or jump hosts are kept, as a `ProxyCommand` of the run's own
- * that starts them without `SSH_ASKPASS`, `SSH_ASKPASS_REQUIRE` or `DISPLAY`
- * and with their stderr thrown away (`placeOwnKey` also keeps SSH's own notes
- * in a file of its own, so what any program prints on stderr cannot pass for
- * them). The proxy command
- * runs in the shell SSH itself would have used. Jump hosts become one
- * `ssh -W` helper of the same kind, signed in to as the settings say and
- * never asked for a password; the last hop keeps its user and port.
- * `unsafe` when the route cannot be read or rebuilt that way: a settings
- * file that cannot be read never means a direct connection, a Windows PC has
- * no `env -u`, and a jump host that is no host would be read as an option.
+ * settings give it (`resolveDestination`, the reader the key read uses): none,
+ * or a SOCKS5 client the settings name (`socks5Words`), run as the `ProxyCommand`
+ * of the run's own without `SSH_ASKPASS`, `SSH_ASKPASS_REQUIRE` or `DISPLAY`, no
+ * shell words of the person's and its stderr thrown away. `unsafe` for every other
+ * route, which Infinitary cannot keep apart from the password: a jump host or
+ * any other proxy command runs a program of the person's account beside it, a
+ * settings file that cannot be read never means a direct connection, a Windows
+ * PC has no `env -u`, and a name as typed (`%n`) is not known to a run with no settings.
  */
 export async function isolatedRoute(
   ssh: SshProgram,
@@ -214,9 +210,8 @@ export async function isolatedRoute(
   if (!where || where.user === undefined || !/^[^\s@:/-][^\s@:/]*$/.test(where.user))
     return { unsafe: true };
   // The run reads no settings file (`-F /dev/null`), so a command in one (`Match exec`) never
-  // runs beside the password: what it needs of them is the destination, port and route, here.
+  // runs beside the password: what it needs of them is carried here, as options.
   const destination = `${where.user}@${where.host}`;
-  // The settings file is not read, so the algorithm lists a server may need are carried from it.
   const placed = [
     "-o",
     `Port=${where.port}`,
@@ -224,51 +219,16 @@ export async function isolatedRoute(
   ];
   if (where.proxyCommand === undefined && where.proxyJump === undefined)
     return { options: [...placed, ...DIRECT_ROUTE], destination };
-  if (hostPlatform() === "win32") return { unsafe: true };
-  // `%n` is the name as typed, which a run with no settings no longer has.
-  if (where.proxyCommand?.includes("%n")) return { unsafe: true };
-  const helper = (words: string): string =>
-    `/usr/bin/env ${ROUTE_UNSET.join(" ")} ${words} 2>/dev/null`;
-  if (where.proxyCommand !== undefined) {
-    const shell = hostEnv().SHELL || "/bin/sh";
-    return {
-      options: [
-        ...placed,
-        "-o",
-        `ProxyCommand=${helper(`${shellWord(shell)} -c ${shellWord(where.proxyCommand)}`)}`,
-        "-o",
-        "ProxyJump=none",
-        // A proxy command that hands the connection over as a descriptor keeps doing so.
-        ...(where.fdpass ? ["-o", "ProxyUseFdpass=yes"] : []),
-      ],
-      destination,
-    };
-  }
-  const hops = (where.proxyJump ?? "").split(",").map((hop) => hop.trim());
-  const last = jumpDestination(hops.pop() ?? "");
-  if (last === null || hops.some((hop) => jumpDestination(hop) === null)) return { unsafe: true };
-  const words = [
-    ssh.program,
-    ...ssh.args,
-    ...JUMP_HELPER_OPTIONS,
-    "-W",
-    "[%h]:%p",
-    ...(hops.length > 0 ? ["-J", hops.join(",")] : []),
-    "--",
-    last,
-  ]
-    .map(shellWord)
-    .join(" ");
-  // Native ProxyJump keeps the outer SSH's transport a stream; the translated one does too. The last hop's own transport is left as configured.
+  if (hostPlatform() === "win32" || where.proxyJump !== undefined) return { unsafe: true };
+  const words = socks5Words(where.proxyCommand ?? "");
+  if (words === null) return { unsafe: true };
   return {
     options: [
       ...placed,
       "-o",
-      `ProxyCommand=${helper(words)}`,
+      `ProxyCommand=/usr/bin/env ${ROUTE_UNSET.join(" ")} ${words.map(shellWord).join(" ")} 2>/dev/null`,
       "-o",
       "ProxyJump=none",
-      "-o",
-      "ProxyUseFdpass=no",
     ],
     destination,
   };

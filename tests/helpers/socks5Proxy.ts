@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { connect, createServer, type Server, type Socket } from "node:net";
 import { join } from "node:path";
 import { shellWord } from "../../src/core/devices/joinCommand";
@@ -14,7 +14,7 @@ import { scratchDir } from "./scratchDirs";
  * records each request by name, never any bytes, since what follows is SSH.
  *
  * `command` is the `ProxyCommand` a person's settings give such a name: a
- * small SOCKS5 client standing in for `nc -X 5 -x`. It writes down each run's
+ * `nc -X 5 -x` stand-in (a small SOCKS5 client). It writes down each run's
  * facts, never a secret, and, when its environment names an askpass program,
  * asks it first, as a client that asks for the proxy's own password does.
  */
@@ -25,6 +25,8 @@ export type Socks5Proxy = {
   port: number;
   /** The `ProxyCommand` that dials through this proxy, for `%h` and `%p`. */
   command: string;
+  /** A proxy command that is the same client under no SOCKS5 client's name, which the password run refuses. */
+  otherCommand: string;
   /** Each request the proxy answered, in order. */
   requests: () => Socks5Request[];
   /** Each run of `command`: whether its environment named an askpass, a required one, or a display. */
@@ -134,9 +136,27 @@ export async function startSocks5Proxy(names: Record<string, number>): Promise<S
   const record = join(dir, "helper-runs");
   writeFileSync(script, CLIENT);
   writeFileSync(record, "");
+  // A stand-in named and called as `nc -X 5 -x host:port %h %p`, which is what the run keeps.
+  const bin = join(dir, "bin");
+  mkdirSync(bin);
+  const nc = join(bin, "nc");
+  writeFileSync(
+    nc,
+    [
+      "#!/bin/sh",
+      'while getopts "X:x:" o; do case $o in x) via=${OPTARG##*:};; esac; done',
+      "shift $((OPTIND - 1))",
+      `exec ${shellWord(process.execPath)} ${shellWord(script)} "$via" "$1" "$2" ${shellWord(record)}`,
+      "",
+    ].join("\n"),
+    { mode: 0o755 },
+  );
   return {
     port,
-    command: [process.execPath, script, String(port), "%h", "%p", record].map(shellWord).join(" "),
+    command: `${nc} -X 5 -x 127.0.0.1:${port} %h %p`,
+    otherCommand: [process.execPath, script, String(port), "%h", "%p", record]
+      .map(shellWord)
+      .join(" "),
     requests: () => [...seen],
     helperRuns: () =>
       existsSync(record)
