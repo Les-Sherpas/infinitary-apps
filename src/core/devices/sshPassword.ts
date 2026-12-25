@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { accessSync, constants, lstatSync, readFileSync, readlinkSync } from "node:fs";
-import { chmod, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { accessSync, constants, lstatSync, readlinkSync } from "node:fs";
+import { chmod, mkdtemp, open, rm, writeFile } from "node:fs/promises";
 import { isIP } from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -532,7 +532,7 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
       input?.on("error", () => {});
       // The password goes only to a request this SSH makes after its own log said the remembered key matched.
       const type = () => {
-        if (typed || signedIn || !pinned || !input) return;
+        if (settled || typed || signedIn || !pinned || !input) return;
         typed = true;
         const once = Buffer.concat([password, Buffer.from("\n")]);
         password.fill(0);
@@ -543,13 +543,25 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
         if (input && !input.writableEnded) input.end();
       };
       // What SSH itself logged: only that process writes the file, so only it can say the key matched or that it signed in.
-      const readLog = () => {
+      // One read at a time, each from where the last stopped: a read asked for while another runs waits for it,
+      // so the lines SSH wrote before a request are all seen before the password is typed on it.
+      let reading: Promise<void> = Promise.resolve();
+      const readLog = (): Promise<void> => {
+        reading = reading.then(readMore);
+        return reading;
+      };
+      const readMore = async () => {
         let fresh = "";
         try {
-          // Read from the file's start each time: one synchronous call on a log of a few kilobytes, answered before the password is typed.
-          const chunk = readFileSync(log).subarray(readAt, readAt + KEEP_BYTES);
-          readAt += chunk.length;
-          fresh = chunk.toString("utf8");
+          const file = await open(log, "r");
+          try {
+            const chunk = Buffer.alloc(KEEP_BYTES);
+            const { bytesRead } = await file.read(chunk, 0, chunk.length, readAt);
+            readAt += bytesRead;
+            fresh = chunk.subarray(0, bytesRead).toString("utf8");
+          } finally {
+            await file.close();
+          }
         } catch {
           return;
         }
@@ -579,13 +591,12 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
           held = held.slice(at + 1);
           if (line === `infinitary:askpass=${nonce}`) {
             // The request is the askpass's own, which answers only once the log says the key matched.
-            readLog();
-            type();
+            void readLog().then(type);
           }
         }
         if (held.length > KEEP_BYTES) held = "";
       });
-      const watch = setInterval(readLog, LOG_POLL_MS);
+      const watch = setInterval(() => void readLog(), LOG_POLL_MS);
       // The whole group is ended, not only SSH: a descendant that holds SSH's streams would keep them open and this run waiting.
       const stop = () => {
         endGroup();
@@ -604,9 +615,9 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
         signal?.removeEventListener("abort", endGroup);
         // A relay that SSH's stop left waiting on its proxy holds the socket until this ends it.
         endGroup();
-        readLog();
+        // The last of SSH's notes are read before the run answers; the password is already out of reach of a late request.
         letGo();
-        resolve({ code, stdout, stderr: `${notes}\n${stderr}`, typed });
+        void readLog().then(() => resolve({ code, stdout, stderr: `${notes}\n${stderr}`, typed }));
       };
       child.once("error", (error) => {
         stderr += `\n${error.message}`;
