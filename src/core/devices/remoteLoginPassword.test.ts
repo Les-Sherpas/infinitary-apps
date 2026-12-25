@@ -900,7 +900,11 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
             ),
           ]);
           if (stop) stopper.abort();
-          await running;
+          const ended = await Promise.race([
+            running,
+            new Promise((resolve) => setTimeout(() => resolve("pending"), 15_000)),
+          ]);
+          expect(ended, "the run never ended").not.toBe("pending");
           expect(held).toHaveLength(1);
           const state = await Promise.race([
             Promise.all(closed).then(() => "closed"),
@@ -973,8 +977,14 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
         for (const file of [pidFile, `${pidFile}-ssh`]) {
           try {
             const text = readFileSync(file, "utf8").trim();
-            // Only a number this fixture's own shell wrote is ever signalled.
-            if (/^[1-9][0-9]{0,8}$/.test(text)) process.kill(Number(text), "SIGKILL");
+            // A number in a file is no proof the process is still the fixture's: signal it only while
+            // it is the `sleep 300` this fixture started, and never another process that took its id.
+            if (/^[1-9][0-9]{0,8}$/.test(text)) {
+              const running = execFileSync("/bin/sh", ["-c", `ps -o args= -p ${text}; true`], {
+                encoding: "utf8",
+              }).trim();
+              if (running === "sleep 300") process.kill(Number(text), "SIGKILL");
+            }
           } catch {
             // Already gone, or never started.
           }
