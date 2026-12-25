@@ -938,7 +938,6 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
         ].join("\n"),
         { mode: 0o700 },
       );
-      const password = Buffer.from(INVENTED);
       try {
         const password = Buffer.from(INVENTED);
         const outcome = await Promise.race([
