@@ -57,7 +57,7 @@ function fakeGitHub() {
         : new Response("{}", { status: 401 });
     }
     return new Response("{}", { status: 404 });
-  }) as typeof fetch;
+  }) as typeof globalThis.fetch;
   return { fetch, approve: (token: string) => approves.push(token), codes: () => codes };
 }
 
@@ -66,14 +66,14 @@ const noCli = { find: () => undefined, token: async () => ({ ok: false }) } as n
 describe("a second GitHub.com account the move's destination lacks", () => {
   it("reaches the window as github.com and the account's number, and only that account clears it", async () => {
     const github = fakeGitHub();
-    const provider = () => forgeSignInProviders({ packaged: false, githubFetch: github.fetch })[0];
+    const providers = () => forgeSignInProviders({ packaged: false, githubFetch: github.fetch });
     const servers = () => forgeSignInServers({ packaged: false, githubFetch: github.fetch });
 
     // The Mac: the home, signed in to both accounts through the device flow.
     const homeDir = scratchDir("repro-home-");
     const home = new ForgeSignIns({
       store: new ForgeSignInStore(join(homeDir, "forges")),
-      providers: [provider()],
+      providers: providers(),
       servers: servers(),
       cli: noCli,
       projectsOn: () => 0,
@@ -101,7 +101,7 @@ describe("a second GitHub.com account the move's destination lacks", () => {
     const worker = startComputerForges({
       dataDir: workerDir,
       packaged: false,
-      providers: [provider()],
+      providers: providers(),
       servers: servers(),
       cli: noCli,
       onChange: () => {},
