@@ -1260,11 +1260,13 @@ A new prerequisite publication request for the current branch that an approval a
 another branch, destination or audience asks with its own request and card.
 A record kept from before that refusal can hold an approval bound to another repository than the task's, which can never start.
 `effect-state: failed` with what the host shows closes it; the host refuses any other outcome or a start on it, naming that route.
-The host keeps that approval as expired, with the evidence, rather than failed: it never started, so it has no send to retry, and no later request, start or `open_change` reuses it, even after the task moves to the repository it names.
+The host keeps that approval as expired, with the evidence, rather than failed:
+it never started, so it has no send to retry, and no later request, start or `open_change` reuses it, even after the task moves to the repository it names.
 `open_change` picks only an approval bound to the task's repository and branch, so one bound to another or to none never stands in for it.
 While a publication of the branch is started or unknown and the host finds no change open for it, `open_change` refuses a new opening with that publication's request id,
 so the builder reconciles that request and no other.
-When the host finds the branch's change already open, `open_change` takes it up instead; when the publication it selects for this repository, branch and version is started or unknown, it records that one as succeeded from the change it found.
+When the host finds the branch's change already open, `open_change` takes it up instead;
+when the publication it selects for this repository, branch and version is started or unknown, it records that one as succeeded from the change it found.
 A later ready reading settles an unknown readiness result as applied; a later still-draft reading settles it as not applied and permits a new idempotent readiness request.
 Overlapping readiness attempts do not send concurrently, and readiness failures never replace or prevent check readings.
 Readiness recorded as applied for a change number and head stops further readiness requests for that version, preserving a person's later return to draft; a newer commit still needs its own accepted proof and review.
