@@ -12,7 +12,7 @@ export async function startContributionForge(holder: "person" | "team" = "person
     id: 101,
     full_name: "examples/project",
     clone_url: "https://github.com/examples/project.git",
-    owner: { id: 1 },
+    owner: { id: 1, login: "examples", type: "Organization" },
     permissions: { push: false },
     default_branch: "main",
     private: false,
@@ -20,13 +20,16 @@ export async function startContributionForge(holder: "person" | "team" = "person
   };
   // Match the disposable sign-in fixture's identity, rather than another account.
   const user = { id: 2, login: STUB_LOGIN };
-  const owner = holder === "person" ? user : { id: 3, login: "examples-team" };
+  const owner =
+    holder === "person"
+      ? { ...user, type: "User" }
+      : { id: 3, login: "examples-team", type: "Organization" };
   const fork = {
     ...upstream,
     id: 102,
     full_name: `${owner.login}/project`,
     clone_url: `https://github.com/${owner.login}/project.git`,
-    owner: { id: owner.id },
+    owner,
     permissions: { push: true },
     fork: true,
     parent: upstream,

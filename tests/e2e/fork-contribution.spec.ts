@@ -138,6 +138,7 @@ test("a team's fork records its original project and Target project switches to 
       );
     await expect.poll(async () => (await added())?.contribution?.destination).toBe("fork");
     expect((await added())?.contribution?.upstream.fullName).toBe(world.forge.upstream.full_name);
+    expect((await added())?.contribution?.chosen).toBe(false);
     await expectNoCard(page, CONTRIBUTION_WORDS.destinationTitle(world.repo.name));
     await expectNoCard(page, CONTRIBUTION_WORDS.consentTitle(world.repo.name));
     await page.getByRole("button", { name: "Settings", exact: true }).click();
@@ -151,6 +152,7 @@ test("a team's fork records its original project and Target project switches to 
     await expect(original).toBeChecked();
     await expect.poll(async () => (await added())?.origin).toBe(world.forge.upstream.clone_url);
     expect((await added())?.contribution?.destination).toBe("upstream");
+    expect((await added())?.contribution?.chosen).toBeUndefined();
     expect(world.forge.createCalls()).toBe(0);
   } finally {
     await world.close();

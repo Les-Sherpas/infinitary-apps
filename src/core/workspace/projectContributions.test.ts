@@ -34,7 +34,7 @@ import {
 } from "../forge";
 import type { ForgeContributions } from "../forge/contributions";
 import { WorkingCopies } from "../helper/workingCopies";
-import { ChangeContext } from "../orchestrator/changeContext";
+import { ChangeContext, projectOf } from "../orchestrator/changeContext";
 import { createChangeDelivery } from "../orchestrator/changeDelivery";
 import { contributionStatusLine } from "../orchestrator/settleWords";
 import { taskContributesUpstream } from "../orchestrator/workShape";
@@ -427,27 +427,43 @@ describe("approved once-per-project contribution consent", () => {
         branch: old.branch,
         headSha: oldHead,
       }));
-      const context = new ChangeContext({
-        tasks,
-        repos: world.repos,
-        forgeFor: createForgeResolver({
-          github: (location) => {
-            locations.push(location);
-            return { kind: "github", openChange: open } as unknown as Forge;
-          },
-        }),
+      const forgeFor = createForgeResolver({
+        github: (location) => {
+          locations.push(location);
+          return {
+            kind: "github",
+            host: "github.com",
+            place: "GitHub",
+            changeFor: async () => null,
+            defaultBranch: async () => "main",
+            openChange: open,
+          } as unknown as Forge;
+        },
       });
-      const located = context.locate(record.id);
-      if ("said" in located) throw new Error(located.said);
-      await located.forge.openChange({
-        branch: old.branch,
-        base: "main",
-        title: "docs: keep prepared work in its original project",
-        body: "A prepared task keeps its target.",
-      });
-      expect(locations[0]).toMatchObject({ owner: "contributor", name: "project" });
-      expect(locations[0]?.source).toBeUndefined();
-      expect(open).toHaveBeenCalledWith(expect.objectContaining({ branch: old.branch }));
+      if (scoped && destination === "fork") {
+        // Publication refuses a folder whose origin is set both shared and per
+        // worktree, even to one address, so this case reads only where it would open.
+        const located = new ChangeContext({ tasks, repos: world.repos, forgeFor }).locate(
+          record.id,
+          "open",
+          "own",
+        );
+        if ("said" in located) throw new Error(located.said);
+      } else {
+        const said = await createChangeDelivery({
+          tasks,
+          repos: world.repos,
+          forgeFor,
+        }).publication.open(record.id, {
+          title: "docs: keep prepared work in its original project",
+          body: "A prepared task keeps its target.",
+        });
+        expect(open, said).toHaveBeenCalledWith(
+          expect.objectContaining({ branch: old.branch, base: "main" }),
+        );
+      }
+      expect(locations.at(-1)).toMatchObject({ owner: "contributor", name: "project" });
+      expect(locations.at(-1)?.source).toBeUndefined();
       const next = seedTask(tasks, {
         id: "after-first-choice",
         title: "New work",
@@ -1220,17 +1236,45 @@ describe("approved once-per-project contribution consent", () => {
       upstream: world.upstream,
       fork: world.fork,
       destination: "fork",
+      chosen: false,
     });
     expect(world.cards).toEqual([]);
     expect(world.repos.get(world.repo.id)?.origin).toBe(world.fork.origin);
+    // The person's own push setting, which an address the app wrote would override.
+    const pushedDir = join(world.root, "pushed.git");
+    await git(world.root, ["clone", "--bare", "--quiet", world.forkDir, pushedDir]);
+    await git(world.folder, ["config", `url.${pushedDir}.pushInsteadOf`, world.fork.origin]);
+    const workspace = new WorkspaceService(world.paths, { pool: false });
+    const team = await workspace.createTaskWorktree("team-start", world.folder);
     const first = seedTask(tasks, {
-      id: "team-start",
+      id: team.taskId,
       title: "Update an example",
       repoId: world.repo.id,
-      status: "queued",
+      repoDir: world.folder,
+      worktreeDir: team.cwd,
+      branch: team.branch,
+      status: "idle",
     });
-    expect(await service.prepareTask(first.id, tasks, false)).toBeUndefined();
-    expect(tasks.get(first.id)?.delivery?.publicationOrigin).toBe(world.fork.origin);
+    expect(await service.prepareTask(first.id, tasks)).toBeUndefined();
+    expect(tasks.get(first.id)?.delivery?.publicationOrigin).toBeUndefined();
+    expect(tasks.get(first.id)?.delivery?.contribution).toBeUndefined();
+    const context = new ChangeContext({
+      tasks,
+      repos: world.repos,
+      forgeFor: createForgeResolver({
+        github: () => ({ kind: "github" }) as unknown as Forge,
+      }),
+    });
+    const located = context.locate(first.id);
+    if ("said" in located) throw new Error(located.said);
+    expect(projectOf(located)).toEqual({ project: world.repo.id });
+    const teamHead = await world.commit(team.cwd, "A change in the team's fork\n");
+    await git(team.cwd, ["push", "--quiet", "origin", "HEAD"]);
+    expect(await git(pushedDir, ["rev-parse", `refs/heads/${team.branch}`])).toBe(teamHead);
+    await expect(
+      git(world.forkDir, ["show-ref", "--verify", `refs/heads/${team.branch}`]),
+    ).rejects.toThrow();
+    await workspace.removeTaskWorktree(team);
     await service.choose(world.repo.id, "upstream");
     expect(world.repos.get(world.repo.id)?.origin).toBe(world.upstream.origin);
     const later = seedTask(tasks, {
@@ -1240,8 +1284,11 @@ describe("approved once-per-project contribution consent", () => {
       status: "queued",
     });
     expect(await service.prepareTask(later.id, tasks, false)).toBeUndefined();
-    expect(tasks.get(later.id)?.delivery?.contribution?.destination).toBe("upstream");
-    const workspace = new WorkspaceService(world.paths, { pool: false });
+    expect(tasks.get(later.id)?.delivery?.contribution).toEqual({
+      upstream: world.upstream,
+      fork: world.fork,
+      destination: "upstream",
+    });
     const copy = await workspace.createTaskWorktree(
       later.id,
       world.folder,
@@ -1275,11 +1322,23 @@ describe("approved once-per-project contribution consent", () => {
       "contribution card needs the captain's choice",
     );
     const raised = world.cards.length;
+    const held = world.repos.get(world.repo.id)?.contribution;
     const original: ContributionProject = {
       id: 7,
       fullName: "maintainers/project",
       origin: "https://github.com/maintainers/project.git",
     };
+    // A parent on another host is refused before anything is saved, so the
+    // card that explains the hold stays.
+    world.operations.inspect = async () => ({
+      project: world.upstream,
+      canPush: true,
+      owned: false,
+      parent: { ...original, origin: "https://gitlab.com/maintainers/project.git" },
+    });
+    await expect(service.prepareTask(task.id, tasks, false)).rejects.toThrow("own host");
+    expect(world.repos.get(world.repo.id)?.contribution).toEqual(held);
+    expect(world.withdrawn).toEqual([]);
     world.operations.inspect = async () => ({
       project: world.upstream,
       canPush: true,
@@ -1291,10 +1350,11 @@ describe("approved once-per-project contribution consent", () => {
       upstream: original,
       fork: world.upstream,
       destination: "fork",
+      chosen: false,
     });
     expect(world.withdrawn).toEqual([world.offer().id]);
     expect(world.cards).toHaveLength(raised);
-    expect(tasks.get(task.id)?.delivery?.publicationOrigin).toBe(world.upstream.origin);
+    expect(tasks.get(task.id)?.delivery?.publicationOrigin).toBeUndefined();
     expect(world.create).not.toHaveBeenCalled();
   });
 
@@ -1330,20 +1390,40 @@ describe("approved once-per-project contribution consent", () => {
     const db = openDatabase(dir);
     databases.push(db);
     const repos = new RepoRegistry(db, world.paths.fleetDir);
-    expect(repos.get(world.repo.id)?.contributionChecked).toBeUndefined();
+    expect(repos.get(world.repo.id)?.contributionChecked).toBe(true);
+    expect(repos.readsContributionAgain(world.repo.id)).toBe(true);
     expect(repos.get("other")?.contribution).toEqual(ownedFork);
+    expect(repos.readsContributionAgain("other")).toBe(false);
+    const tasks = new TaskService({ db, strict: true });
+    const service = world.make(undefined, tasks, repos);
+    const task = seedTask(tasks, {
+      id: "upgraded-publication",
+      title: "Update an example",
+      repoId: world.repo.id,
+      status: "queued",
+    });
+    // A host that cannot be read keeps the earlier answer, so the publication goes on.
+    world.operations.inspect = async () => {
+      throw new Error("GitHub did not answer");
+    };
+    expect(await service.prepareTask(task.id, tasks)).toBeUndefined();
+    expect(repos.get(world.repo.id)?.contribution).toBeUndefined();
+    expect(repos.readsContributionAgain(world.repo.id)).toBe(true);
     world.operations.inspect = async () => ({
       project: world.fork,
       canPush: true,
       owned: false,
       parent: world.upstream,
     });
-    await world.make(undefined, undefined, repos).discover(world.repo.id);
+    expect(await service.prepareTask(task.id, tasks)).toBeUndefined();
     expect(repos.get(world.repo.id)?.contribution).toEqual({
       upstream: world.upstream,
       fork: world.fork,
       destination: "fork",
+      chosen: false,
     });
+    expect(repos.readsContributionAgain(world.repo.id)).toBe(false);
+    expect(tasks.get(task.id)?.delivery?.publicationOrigin).toBeUndefined();
   });
 
   // The captain chose Build locally for the fork card's Not now.

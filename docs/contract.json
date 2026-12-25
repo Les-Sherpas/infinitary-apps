@@ -4038,6 +4038,10 @@
                 },
                 "creationAttempted": {
                   "type": "boolean"
+                },
+                "chosen": {
+                  "type": "boolean",
+                  "const": false
                 }
               },
               "required": [
@@ -6677,6 +6681,10 @@
                   },
                   "creationAttempted": {
                     "type": "boolean"
+                  },
+                  "chosen": {
+                    "type": "boolean",
+                    "const": false
                   }
                 },
                 "required": [
@@ -9693,6 +9701,10 @@
               },
               "creationAttempted": {
                 "type": "boolean"
+              },
+              "chosen": {
+                "type": "boolean",
+                "const": false
               }
             },
             "required": [
@@ -12200,6 +12212,10 @@
               },
               "creationAttempted": {
                 "type": "boolean"
+              },
+              "chosen": {
+                "type": "boolean",
+                "const": false
               }
             },
             "required": [
@@ -26175,6 +26191,10 @@
               },
               "creationAttempted": {
                 "type": "boolean"
+              },
+              "chosen": {
+                "type": "boolean",
+                "const": false
               }
             },
             "required": [

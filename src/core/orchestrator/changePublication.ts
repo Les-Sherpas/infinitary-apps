@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import type { OpenChangeInput, StagedChangePresentation } from "@shared/changePresentation";
-import { contributesUpstream } from "@shared/contributions";
+import { contributesUpstream, routesWork } from "@shared/contributions";
 import { contributorDisclosureLine } from "@shared/contributorDisclosure";
 import { forgeOf, hasChangeRequests } from "@shared/forge";
 import { overridePasses, softHoldWords } from "@shared/holds";
@@ -240,7 +240,7 @@ export class ChangePublication {
                   origin,
                   current: () => this.context.approvedOrigin(taskId) === origin,
                   recover:
-                    !repo.contribution &&
+                    !routesWork(repo.contribution) &&
                     !located.record.delivery?.publicationOrigin &&
                     !(fork && isForkReview(fork)),
                 },

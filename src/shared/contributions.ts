@@ -58,8 +58,19 @@ export const contributionRouteSchema = z.strictObject({
   destination: contributionDestinationSchema.nullable(),
   /** Written before a create request; an uncertain request is never sent twice. */
   creationAttempted: z.boolean().optional(),
+  /**
+   * False on a route read from the host, such as a team's fork the sign-in
+   * can push to, until the person picks a target: its tasks keep the
+   * project's own addresses, push settings and checks, as with no route.
+   */
+  chosen: z.literal(false).optional(),
 });
 export type ContributionRoute = z.infer<typeof contributionRouteSchema>;
+
+/** Whether the project's route decides where its tasks push and publish. */
+export function routesWork(route: ContributionRoute | undefined): boolean {
+  return route !== undefined && route.chosen !== false;
+}
 export const contributionStateSchema = z.strictObject({
   number: z.number().int().positive(),
   state: z.enum(["open", "merged", "closed"]),
