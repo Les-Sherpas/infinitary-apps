@@ -2449,7 +2449,7 @@
     <string name="devicesReachNone">Não foi possível alcançar %1$s.</string>
     <string name="devicesReachOrCommand">Depois peça de novo, ou adicione-o com Executar um comando lá.</string>
     <string name="devicesReachRoute">Não foi possível usar a rota que suas configurações de SSH dão a %1$s, então nenhuma senha foi digitada lá.</string>
-    <string name="devicesReachRouteWhy">O Infinitary só digita a senha em uma rota direta ou pelo próprio fluxo SOCKS5 até o proxy que um comando como nc -X 5 -x descreve, porque qualquer outro programa da rota, ou uma conexão que outro programa entrega ao SSH, rodaria ao lado dela. Confira ProxyCommand, ProxyJump ou ProxyUseFdpass para este endereço nas suas configurações de SSH.</string>
+    <string name="devicesReachRouteWhy">O Infinitary só digita a senha em uma rota direta ou pelo próprio fluxo SOCKS5 até o proxy que um comando como nc -X 5 -x descreve, porque qualquer outro programa da rota, ou uma conexão que outro programa entrega ao SSH, rodaria ao lado dela. Confira ProxyCommand, ProxyJump ou ProxyUseFdpass para este endereço nas suas configurações de SSH. Uma rota SOCKS5 também precisa dos programas do sistema bash, env, dd, od, tr e cat, então confira se estão instalados.</string>
     <string name="devicesReachSend">A conexão com %1$s caiu enquanto o Infinitary era enviado.</string>
     <string name="devicesReachSignIn">Não foi possível alcançar %1$s para entrar, depois de ler a chave SSH dele.</string>
     <string name="devicesReachSignInPort">Não foi possível alcançar %1$s na porta %2$s para entrar, depois de ler a chave SSH dele.</string>

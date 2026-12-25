@@ -8,8 +8,8 @@ import {
   lstatSync,
   mkdtempSync,
   openSync,
+  readlinkSync,
   readSync,
-  realpathSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -171,38 +171,53 @@ const SYSTEM_FOLDERS = ["/usr/bin", "/bin", "/usr/local/bin", "/run/current-syst
 
 /** What one path is, as far as who may change it. */
 type Owned = { uid: number; mode: number; link: boolean; dir: boolean };
-export type ToolFs = { stat: (path: string) => Owned; realpath: (path: string) => string };
+export type ToolFs = { stat: (path: string) => Owned; readlink: (path: string) => string };
 const realFs: ToolFs = {
   stat: (path) => {
     const at = lstatSync(path);
     return { uid: at.uid, mode: at.mode, link: at.isSymbolicLink(), dir: at.isDirectory() };
   },
-  realpath: (path) => realpathSync(path),
+  readlink: (path) => readlinkSync(path),
 };
 
 /**
- * Whether only root can change `path`: the file or link itself, every folder above it, and, when
- * it is a link, the file it resolves to and every folder above that. A folder others may write
- * is no wall unless it is sticky (an entry there that root owns cannot be replaced, as in the
- * Nix store). Checking only the folder a tool is found in would trust an account-owned link or
- * parent.
+ * Whether only root can change what launching `path` runs: every entry on the way, in order,
+ * root-owned and not writable by others, and each link followed one step at a time with the
+ * same test on where it points. Resolving the whole path at once would skip an intermediate
+ * link, and the launch uses the path as written. A folder others may write is no wall unless
+ * it is sticky (an entry there that root owns cannot be replaced, as in the Nix store).
  */
 export function systemOwned(path: string, fs: ToolFs = realFs): boolean {
   const open = (at: Owned) => !at.link && (at.mode & 0o022) !== 0 && !(at.dir && at.mode & 0o1000);
-  const chain = (from: string) => {
-    for (let at = dirname(from); ; at = dirname(at)) {
-      const entry = fs.stat(at);
-      if (entry.uid !== 0 || open(entry)) return false;
-      if (dirname(at) === at) return true;
-    }
-  };
+  const LINK_LIMIT = 40;
   try {
-    const own = fs.stat(path);
-    if (own.uid !== 0 || open(own) || !chain(path)) return false;
-    const real = fs.realpath(path);
-    if (real === path) return true;
-    const target = fs.stat(real);
-    return target.uid === 0 && !open(target) && chain(real);
+    let rest = path.split("/").filter(Boolean);
+    let at = "/";
+    if (path[0] !== "/") return false;
+    const root = fs.stat("/");
+    if (root.uid !== 0 || open(root)) return false;
+    for (let followed = 0; rest.length > 0; ) {
+      const [name, ...after] = rest;
+      // `at` is always a resolved folder, so stepping up is exact, unlike a lexical join.
+      if (name === "." || name === "..") {
+        rest = after;
+        if (name === "..") at = dirname(at);
+        continue;
+      }
+      const next = join(at, name as string);
+      const entry = fs.stat(next);
+      if (entry.uid !== 0 || open(entry)) return false;
+      if (entry.link) {
+        if (++followed > LINK_LIMIT) return false;
+        const target = fs.readlink(next);
+        rest = [...target.split("/").filter(Boolean), ...after];
+        if (target.startsWith("/")) at = "/";
+      } else {
+        rest = after;
+        at = next;
+      }
+    }
+    return true;
   } catch {
     return false;
   }

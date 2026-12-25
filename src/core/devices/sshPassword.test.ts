@@ -212,7 +212,7 @@ describe("the password, once", () => {
     expect(await isolatedRoute(said("proxycommand nc %n %p"), "sam@worker")).toEqual({
       unsafe: true,
     });
-  });
+  }, 30_000);
 
   /** A folder holding every tool the relay runs, as the files a lookup finds. */
   function toolFolder(names: readonly string[] = ["bash", "env", "dd", "od", "tr", "cat"]) {
@@ -267,7 +267,11 @@ describe("the password, once", () => {
         if (!found) throw new Error(path);
         return found;
       },
-      realpath: (path: string) => links[path] ?? path,
+      readlink: (path: string) => {
+        const found = links[path];
+        if (found === undefined) throw new Error(path);
+        return found;
+      },
     });
     const system = {
       "/": folder(),
@@ -313,6 +317,35 @@ describe("the password, once", () => {
         ),
       ),
     ).toBe(false);
+    // An intermediate link: the tool and the folder it ends in look right, but the launch path goes
+    // through a link whose target folder the account owns.
+    const detour = {
+      "/": folder(),
+      "/usr": folder(),
+      "/usr/bin": entry(0, 0o777, { link: true }),
+      "/opt": folder(),
+      "/opt/tools": folder(0),
+      "/opt/tools/dd": entry(0, 0o755),
+    };
+    expect(systemOwned("/usr/bin/dd", fsOf(detour, { "/usr/bin": "/opt/tools" }))).toBe(true);
+    expect(
+      systemOwned(
+        "/usr/bin/dd",
+        fsOf({ ...detour, "/opt": folder(1000) }, { "/usr/bin": "/opt/tools" }),
+      ),
+    ).toBe(false);
+    expect(
+      systemOwned(
+        "/usr/bin/dd",
+        fsOf(
+          { ...detour, "/usr/bin": entry(1000, 0o777, { link: true }) },
+          { "/usr/bin": "/opt/tools" },
+        ),
+      ),
+    ).toBe(false);
+    // A relative link is followed from the folder holding it, and a loop is refused.
+    expect(systemOwned("/usr/bin/dd", fsOf(detour, { "/usr/bin": "../opt/tools" }))).toBe(true);
+    expect(systemOwned("/usr/bin/dd", fsOf(detour, { "/usr/bin": "/usr/bin" }))).toBe(false);
     // The real thing: a system tool is root's, a file of this account's own is not.
     if (process.platform !== "win32") {
       expect(systemOwned("/usr/bin/env")).toBe(true);

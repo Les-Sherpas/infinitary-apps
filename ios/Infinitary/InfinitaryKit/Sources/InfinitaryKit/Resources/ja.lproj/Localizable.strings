@@ -1991,7 +1991,7 @@
 "devicesReachNone" = "%1$@ に到達できませんでした。";
 "devicesReachOrCommand" = "その後、もう一度頼むか、「そちらでコマンドを実行する」で追加してください。";
 "devicesReachRoute" = "SSH 設定が %1$@ に定めた経路を使えなかったため、パスワードは入力していません。";
-"devicesReachRouteWhy" = "Infinitary がパスワードを入力するのは、直接の経路か、nc -X 5 -x のようなコマンドが示すプロキシへの自前の SOCKS5 ストリーム経由のときだけです。経路上のほかのプログラムや、ほかのプログラムが SSH に渡す接続は、パスワードの隣で動いてしまうためです。SSH 設定でこのアドレスの ProxyCommand、ProxyJump または ProxyUseFdpass を確認してください。";
+"devicesReachRouteWhy" = "Infinitary がパスワードを入力するのは、直接の経路か、nc -X 5 -x のようなコマンドが示すプロキシへの自前の SOCKS5 ストリーム経由のときだけです。経路上のほかのプログラムや、ほかのプログラムが SSH に渡す接続は、パスワードの隣で動いてしまうためです。SSH 設定でこのアドレスの ProxyCommand、ProxyJump または ProxyUseFdpass を確認してください。SOCKS5 経路にはシステムの bash、env、dd、od、tr、cat も必要なので、インストールされているか確認してください。";
 "devicesReachSend" = "Infinitary の送信中に %1$@ への接続が切れました。";
 "devicesReachSignIn" = "SSH キーを読み取った後、サインインのために %1$@ に到達できませんでした。";
 "devicesReachSignInPort" = "SSH キーを読み取った後、サインインのために %1$@ のポート %2$@ に到達できませんでした。";

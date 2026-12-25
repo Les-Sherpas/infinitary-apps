@@ -1991,7 +1991,7 @@
 "devicesReachNone" = "Nie udało się połączyć z adresem %1$@.";
 "devicesReachOrCommand" = "Potem poproś ponownie albo dodaj go opcją „Uruchom tam polecenie”.";
 "devicesReachRoute" = "Nie można użyć trasy, którą ustawienia SSH wskazują dla %1$@, więc nie wpisano tam żadnego hasła.";
-"devicesReachRouteWhy" = "Infinitary wpisuje hasło tylko na trasie bezpośredniej lub własnym strumieniem SOCKS5 do proxy opisanego poleceniem takim jak nc -X 5 -x, bo każdy inny program na trasie albo połączenie przekazane SSH przez inny program działałyby obok niego. Sprawdź ProxyCommand, ProxyJump lub ProxyUseFdpass dla tego adresu w ustawieniach SSH.";
+"devicesReachRouteWhy" = "Infinitary wpisuje hasło tylko na trasie bezpośredniej lub własnym strumieniem SOCKS5 do proxy opisanego poleceniem takim jak nc -X 5 -x, bo każdy inny program na trasie albo połączenie przekazane SSH przez inny program działałyby obok niego. Sprawdź ProxyCommand, ProxyJump lub ProxyUseFdpass dla tego adresu w ustawieniach SSH. Trasa SOCKS5 wymaga też programów systemowych bash, env, dd, od, tr i cat, więc sprawdź, czy są zainstalowane.";
 "devicesReachSend" = "Połączenie z komputerem %1$@ zostało zerwane podczas wysyłania Infinitary.";
 "devicesReachSignIn" = "Po odczytaniu klucza SSH nie udało się połączyć z adresem %1$@, aby się zalogować.";
 "devicesReachSignInPort" = "Po odczytaniu klucza SSH nie udało się połączyć z adresem %1$@ na porcie %2$@, aby się zalogować.";

@@ -1991,7 +1991,7 @@
 "devicesReachNone" = "無法連到 %1$@。";
 "devicesReachOrCommand" = "然後再要求一次，或用「在那裡執行指令」加入它。";
 "devicesReachRoute" = "無法使用你的 SSH 設定為 %1$@ 指定的路由，所以沒有在那裡輸入密碼。";
-"devicesReachRouteWhy" = "只有在直連路由，或透過 Infinitary 自己連到 nc -X 5 -x 這類指令所指代理的 SOCKS5 串流時，Infinitary 才會輸入密碼，因為路由上的其他程式，或其他程式交給 SSH 的連線，會在密碼旁邊執行。請在 SSH 設定中檢查此位址的 ProxyCommand、ProxyJump 或 ProxyUseFdpass。";
+"devicesReachRouteWhy" = "只有在直連路由，或透過 Infinitary 自己連到 nc -X 5 -x 這類指令所指代理的 SOCKS5 串流時，Infinitary 才會輸入密碼，因為路由上的其他程式，或其他程式交給 SSH 的連線，會在密碼旁邊執行。請在 SSH 設定中檢查此位址的 ProxyCommand、ProxyJump 或 ProxyUseFdpass。SOCKS5 路由還需要系統程式 bash、env、dd、od、tr 和 cat，請確認它們已安裝。";
 "devicesReachSend" = "傳送 Infinitary 時，與 %1$@ 的連線中斷了。";
 "devicesReachSignIn" = "讀取 SSH 金鑰後，無法連到 %1$@ 來登入。";
 "devicesReachSignInPort" = "讀取 SSH 金鑰後，無法透過連接埠 %2$@ 連到 %1$@ 來登入。";

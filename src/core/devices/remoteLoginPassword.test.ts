@@ -883,7 +883,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
             ssh: {
               program: "/usr/bin/ssh",
               args: ["-F", settings],
-              ...(stop ? { remoteAccessSignal: () => stopper.signal } : {}),
+              remoteAccessSignal: () => stopper.signal,
             },
             address: "sam@stalled.test",
             trusted: ["-o", "HostKeyAlias=fm0123456789abcdef", "-o", "StrictHostKeyChecking=yes"],
@@ -911,10 +911,12 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
           );
           expect(password.every((byte) => byte === 0)).toBe(true);
         } finally {
+          // Each resource is closed on its own, and the last wait is bounded, so one that fails
+          // cannot keep the rest open.
           stopper.abort();
-          await running;
           for (const socket of held) socket.destroy();
-          await new Promise((resolve) => stalled.close(resolve));
+          stalled.close();
+          await Promise.race([running, new Promise((resolve) => setTimeout(resolve, 5_000))]);
         }
       },
       30_000,
@@ -970,7 +972,9 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
         // Whatever the run left, so a failing run leaves no process behind.
         for (const file of [pidFile, `${pidFile}-ssh`]) {
           try {
-            process.kill(Number(readFileSync(file, "utf8").trim()), "SIGKILL");
+            const text = readFileSync(file, "utf8").trim();
+            // Only a number this fixture's own shell wrote is ever signalled.
+            if (/^[1-9][0-9]{0,8}$/.test(text)) process.kill(Number(text), "SIGKILL");
           } catch {
             // Already gone, or never started.
           }

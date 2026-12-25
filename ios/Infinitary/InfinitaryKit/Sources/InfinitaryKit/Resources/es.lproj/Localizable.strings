@@ -1991,7 +1991,7 @@
 "devicesReachNone" = "No se pudo conectar con %1$@.";
 "devicesReachOrCommand" = "Luego vuelve a pedirlo, o agrégalo con Ejecutar un comando allí.";
 "devicesReachRoute" = "No se pudo usar la ruta que tus ajustes de SSH dan a %1$@, así que no se escribió ninguna contraseña allí.";
-"devicesReachRouteWhy" = "Infinitary solo escribe la contraseña en una ruta directa o por su propio flujo SOCKS5 hacia el proxy que describe un comando como nc -X 5 -x, porque cualquier otro programa de la ruta, o una conexión que otro programa entrega a SSH, se ejecutaría junto a ella. Revisa ProxyCommand, ProxyJump o ProxyUseFdpass para esta dirección en tus ajustes de SSH.";
+"devicesReachRouteWhy" = "Infinitary solo escribe la contraseña en una ruta directa o por su propio flujo SOCKS5 hacia el proxy que describe un comando como nc -X 5 -x, porque cualquier otro programa de la ruta, o una conexión que otro programa entrega a SSH, se ejecutaría junto a ella. Revisa ProxyCommand, ProxyJump o ProxyUseFdpass para esta dirección en tus ajustes de SSH. Una ruta SOCKS5 también necesita los programas del sistema bash, env, dd, od, tr y cat, así que comprueba que estén instalados.";
 "devicesReachSend" = "La conexión con %1$@ se cortó mientras se enviaba Infinitary.";
 "devicesReachSignIn" = "No se pudo conectar con %1$@ para iniciar sesión, tras leer su clave SSH.";
 "devicesReachSignInPort" = "No se pudo conectar con %1$@ en el puerto %2$@ para iniciar sesión, tras leer su clave SSH.";
