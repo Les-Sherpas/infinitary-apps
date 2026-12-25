@@ -942,6 +942,24 @@ describe("the window beside a command's first mate, restarts and joins", () => {
     expect(at.startCore).not.toHaveBeenCalled();
   });
 
+  // The route refusal's `route` option: a command from before it refuses a request that carries it.
+  it("sends Set up there's route option only to a command whose first mate lists it", async () => {
+    for (const [changes, expected] of [
+      [undefined, { password: "x", route: true }],
+      [[], { password: "x" }],
+    ] as const) {
+      const command = commandRun();
+      await command.open(undefined, changes).settled();
+      const at = besideShell(command.doorDir, { starts: true });
+      await at.start();
+      await at.shell.dispatch("inf:devices:home-at", [
+        "kun@studio",
+        { password: "x", route: true },
+      ]);
+      expect(command.asked("inf:devices:home-at")).toEqual([["kun@studio", expected]]);
+    }
+  });
+
   // The review of INF-4930: following along stops the command beside the window by itself, so
   // only a command this window's starter owns - this window or this app's own agent started it -
   // and never one the person started by hand, though a grant waits in the work folder. It stops

@@ -102,7 +102,6 @@ import { PairedClipboard } from "./pairedClipboard";
 import { PairedRecovery } from "./pairedRecovery";
 import { panelReadArgsFor } from "./panelReadNames";
 import { projectsListedFrom } from "./projectsListed";
-import { routeRefusalArgsFor } from "./routeRefusalArgs";
 import { taskUseReadArgsFor } from "./taskUseReadings";
 import { FollowedLook, ViewLook } from "./viewLook";
 import type { ViewNetworkOptions } from "./viewNetworkOptions";
@@ -993,17 +992,9 @@ export class ViewBackend {
           channel,
           crewTranscriptArgsFor(
             channel,
-            routeRefusalArgsFor(
+            skippedAnswersFor(
               channel,
-              skippedAnswersFor(
-                channel,
-                pressInputFor(
-                  channel,
-                  previewArgsFor(channel, forwarded, homeChanges),
-                  homeChanges,
-                ),
-                homeChanges,
-              ),
+              pressInputFor(channel, previewArgsFor(channel, forwarded, homeChanges), homeChanges),
               homeChanges,
             ),
             homeChanges,

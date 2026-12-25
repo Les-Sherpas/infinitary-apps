@@ -225,7 +225,7 @@ export async function isolatedRoute(
   ]
     .map(shellWord)
     .join(" ");
-  // Native ProxyJump keeps its transport a stream; the translated one does too, at its outer SSH as at the helper.
+  // Native ProxyJump keeps the outer SSH's transport a stream; the translated one does too. The last hop's own transport is left as configured.
   return {
     options: [
       "-o",
