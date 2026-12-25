@@ -18,7 +18,9 @@ export function focusWithRing(element: HTMLElement, options: FocusOptions = {}):
  * Where focus goes when a control goes away while it holds it, as a call's
  * End does on its own press: without this the keyboard is left nowhere.
  */
-export type LeavesFocusTo = (leaving: HTMLElement) => HTMLElement | null | undefined;
+export type LeavesFocusTo = (
+  leaving: HTMLElement,
+) => HTMLElement | null | undefined | (() => HTMLElement | null | undefined);
 
 /** Gives focus to `to`'s answer when the element `ref` holds at mount leaves while focus is inside it. */
 export function useLeavesFocusTo(
@@ -31,9 +33,11 @@ export function useLeavesFocusTo(
     const leaving = ref.current;
     return () => {
       if (!leaving?.contains(document.activeElement)) return;
-      const element = next.current?.(leaving);
+      const answer = next.current?.(leaving);
       // React hears no focus while it takes the control out, so this waits until it has.
+      // A function answer is read then too, for a control the same commit draws.
       queueMicrotask(() => {
+        const element = typeof answer === "function" ? answer() : answer;
         if (element && document.activeElement === document.body) focusWithRing(element);
       });
     };

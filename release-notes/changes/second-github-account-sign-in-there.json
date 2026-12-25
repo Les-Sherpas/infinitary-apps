@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "second-github-account-sign-in-there",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Moving your first mate: a second GitHub account signs in on the new computer",
+      "body": "When the computer you move to is signed in to only one of your GitHub.com accounts, Sign in to GitHub there now shows that computer's GitHub link and code for the other account, instead of a GitHub Enterprise form. The warning clears once that account, not another one, is signed in there.",
+      "provenance": {
+        "origin": "change"
+      },
+      "picture": {
+        "dark": "second-github-account-sign-in-there-dark.webp",
+        "light": "second-github-account-sign-in-there-light.webp",
+        "alt": "Settings, Integrations, Where your projects live: the first mate's computer and a worker running as Builder, each signed in to GitHub as octo, with one GitHub link and code to enter for a second account under the Builder row"
+      }
+    }
+  ],
+  "exclusions": []
+}

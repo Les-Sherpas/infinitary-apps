@@ -7,8 +7,9 @@ import {
 } from "@shared/providers";
 import { returnsToLoopback, type SignInPlace } from "@shared/signIns";
 import type React from "react";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Button, Input } from "../design";
+import { useLeavesFocusTo } from "../design/focus";
 import { useFirstMatePlace } from "../devices/useFirstMatePlace";
 import { AuthPromptPanel } from "./ConnectChips";
 import { CopyCodeButton, useCopyCode } from "./CopyCode";
@@ -239,12 +240,7 @@ function StepBody({
             provider: providerName,
           })}
         </div>
-        <div className="fm-code-step-actions">
-          {flow.link && <OpenLink link={flow.link} />}
-          <Button variant="ghost" size="sm" onClick={onCancel}>
-            {m.settingsDevicesCancel()}
-          </Button>
-        </div>
+        <LoadingActions link={flow.link} onCancel={onCancel} />
       </>
     );
   }
@@ -259,6 +255,27 @@ function StepBody({
       }
       onCancel={onCancel}
     />
+  );
+}
+
+/**
+ * The loading step's actions. Cancel may hold the focus when the flow fails
+ * and this step gives way to the error's own actions; the focus goes to the
+ * first of them then, and stays where the person put it otherwise.
+ */
+function LoadingActions({ link, onCancel }: { link: SignInView["link"]; onCancel: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLeavesFocusTo(ref, (leaving) => {
+    const step = leaving.closest(".fm-sign-in-step");
+    return () => step?.querySelector<HTMLElement>(".fm-code-step button:not([disabled])");
+  });
+  return (
+    <div ref={ref} className="fm-code-step-actions">
+      {link && <OpenLink link={link} />}
+      <Button variant="ghost" size="sm" onClick={onCancel}>
+        {m.settingsDevicesCancel()}
+      </Button>
+    </div>
   );
 }
 
