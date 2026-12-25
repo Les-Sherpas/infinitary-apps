@@ -492,9 +492,17 @@ Then the feed says "Letting Infinitary's own key in on sam@mini.local." and one 
    A `ProxyCommand` runs as the run's own `ProxyCommand` through `env -u SSH_ASKPASS -u SSH_ASKPASS_REQUIRE -u DISPLAY` and the shell SSH would have used, with its stderr thrown away.
    A `ProxyJump` becomes one `ssh -W` helper of the same kind, signed in to as the settings say and never asked for a password; its last hop keeps its user and port.
    A jump host's own sign-in note on the look is still read as a locked key until that is fixed, so an add over jump hosts stops there before the password question.
-   So no process on the route gets the askpass, or can write the notes the run reads: its sign-in note, such as a jump host's, would otherwise be read as this run's.
-   The password is written only after that same SSH said the remembered key matched under its alias (`Host '…' is known and matches`),
-   so a Mac that answers unlike it,
+   So no process on the route gets the askpass.
+   SSH's own notes go to a file of the run's (`ssh -E`),
+   apart from the stderr every program SSH starts shares,
+   so what a proxy,
+   a jump host's SSH or a `Match exec` command prints there can neither say the key matched nor that SSH signed in.
+   The askpass itself answers nothing until that file says the remembered key matched under its alias (`Host '…' is known and matches`),
+   so a program of the settings that runs it earlier,
+   such as the shell that starts a proxy command or a `Match exec` command,
+   gets no answer and reads no input.
+   Infinitary writes the password only after the same file said so,
+   so a Mac that answers unlike the remembered key,
    and a route that asks early,
    never gets it.
    A route this cannot rebuild safely,
@@ -505,8 +513,13 @@ Then the feed says "Letting Infinitary's own key in on sam@mini.local." and one 
    so no password was typed there."
    Windows reads no key through a proxy either, so a proxied address never reaches this step there.
 3. The password is never an argument, in the environment or in a file.
-   SSH asks for it through a small askpass script in a fresh 0700 folder (`SSH_ASKPASS`, `SSH_ASKPASS_REQUIRE=force`), which prints a word only this run knows on SSH's notes and reads one line from SSH's input, which it shares.
-   Infinitary writes the password there once, only on that word and only before SSH says it signed in, then ends that input and zeroes its copy.
+   SSH asks for it through a small askpass script in a fresh 0700 folder (`SSH_ASKPASS`,
+   `SSH_ASKPASS_REQUIRE=force`),
+   which,
+   after the log said the key matched,
+   prints a word only this run knows on stderr and reads one line from SSH's input,
+   which it shares.
+   Infinitary writes the password there once, only on that word and only before SSH's log says it signed in, then ends that input and zeroes its copy.
    The folder is deleted whatever happens.
 4. The remote command adds Infinitary's public key line to that user's `~/.ssh/authorized_keys` once, with the folder and the file only that user may change, on a system Infinitary is set up on over SSH only: a Mac or Linux (`other-system` otherwise).
 

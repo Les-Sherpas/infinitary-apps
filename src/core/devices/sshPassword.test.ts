@@ -101,19 +101,23 @@ describe("the password, once", () => {
     expect(direct).toEqual({ options: ["-o", "ProxyCommand=none", "-o", "ProxyJump=none"] });
   });
 
-  it("writes the password only to a request SSH makes after it said the remembered key matched", async () => {
+  it("writes the password only to a request SSH makes after its own log said the remembered key matched, whatever a program it started says on stderr", async () => {
     const folder = scratchDir("infinitary-asked-");
     const alias = "fm0123456789abcdef";
     const invented = "invented-pw-9d2e";
-    const pin = `echo "debug1: Host '${alias}' is known and matches the ED25519 host key." >&2`;
-    // A command of the settings asks before SSH connects, with SSH's askpass in its environment
-    // and nothing on its input.
-    const early = `"$SSH_ASKPASS" 'early' </dev/null >/dev/null`;
+    // SSH's own note, appended to the log file named by its `-E` argument, as SSH writes it.
+    const pin = `echo "debug1: Host '${alias}' is known and matches the ED25519 host key." >> "$2"`;
+    const signed = `echo 'Authenticated to mini.local ([192.0.2.7]:22) using "password".' >> "$2"`;
+    // The same notes as a program the settings start prints them: on the stderr everything shares.
+    const forgedPin = `echo "debug1: Host '${alias}' is known and matches the ED25519 host key." >&2`;
+    const forgedSigned = `echo 'Authenticated to jump.test ([192.0.2.9]:22) using "publickey".' >&2`;
+    // A command of the settings that asks with SSH's askpass in its environment and nothing on its input.
+    const hook = `"$SSH_ASKPASS" 'hook' </dev/null >/dev/null 2>&1`;
     // Whatever is written to SSH's input in the next second. A background command of a script
     // reads nothing from it without job control, so the reader takes the pipe from a descriptor.
     const reader = (heard: string) =>
       `: > ${heard}; exec 3<&0; cat <&3 >> ${heard} & P=$!; sleep 1; kill $P`;
-    // A request made after the match, whose answer nothing reads: the password then waits in SSH's input.
+    // A request made after the match whose answer nothing reads: the password then waits in SSH's input.
     const post = `"$SSH_ASKPASS" 'post' </dev/null >/dev/null`;
     const ours = (heard: string) => `"$SSH_ASKPASS" 'the password: ' > ${heard}`;
     const run = async (name: string, body: (heard: string) => string[]) => {
@@ -148,20 +152,24 @@ describe("the password, once", () => {
         heard: existsSync(heard) ? readFileSync(heard, "utf8") : "",
       };
     };
-    // A request with no match said at all, and one made before the match said, release nothing.
-    const unmatched = await run("unmatched", (heard) => [early, reader(heard)]);
-    expect(unmatched.started).toBe(true);
-    expect(unmatched.heard).toBe("");
-    expect(unmatched.password.every((byte) => byte === 0)).toBe(true);
-    const beforeMatch = await run("before", (heard) => [early, pin, reader(heard)]);
-    expect(beforeMatch.started).toBe(true);
-    expect(beforeMatch.heard).toBe("");
+    // A request before the log says the key matched releases nothing, and nothing is read from SSH's input.
+    const early = await run("early", (heard) => [hook, pin, reader(heard)]);
+    expect(early.started).toBe(true);
+    expect(early.heard).toBe("");
+    expect(early.password.every((byte) => byte === 0)).toBe(true);
+    // The match said on stderr, as a proxy or a command of the settings could, is no match.
+    const forged = await run("forged", (heard) => [forgedPin, ours(heard)]);
+    expect(forged.heard).toBe("");
+    expect(forged.outcome).toBe("off");
     // The reader does see the input: a request after the match leaves the password for it.
-    const control = await run("control", (heard) => [early, pin, post, reader(heard)]);
+    const control = await run("control", (heard) => [hook, pin, post, reader(heard)]);
     expect(control.heard).toBe(`${invented}\n`);
-    // SSH's own request after the match is answered, once.
-    const matched = await run("matched", (heard) => [early, pin, ours(heard)]);
+    // SSH's own request after the match is answered, once, though a program of the settings said it signed in.
+    const matched = await run("matched", (heard) => [hook, forgedSigned, pin, ours(heard)]);
     expect(matched.heard).toBe(`${invented}\n`);
     expect(matched.outcome).toBe("wrong");
+    // SSH's own note that it signed in ends the run's input before any request.
+    const signedIn = await run("signed", (heard) => [pin, signed, "sleep 0.2", ours(heard)]);
+    expect(signedIn.heard).toBe("");
   });
 });

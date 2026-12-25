@@ -37,6 +37,9 @@ allowBuilds:
   dugite: false
   # The X text parser uses the bundled polyfills, not the core-js postinstall.
   core-js: false
+  # The test SSH server (tests/helpers/passwordSshServer.ts) uses ssh2's JavaScript crypto, not its optional native addon.
+  cpu-features: false
+  ssh2: false
 minimumReleaseAge: 0
 # The @electron/osx-sign, @electron/universal, @vitest/runner, vitest,
 # playwright, electron-updater, @earendil-works/pi-ai and

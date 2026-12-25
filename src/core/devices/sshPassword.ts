@@ -1,6 +1,14 @@
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { chmodSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  closeSync,
+  mkdtempSync,
+  openSync,
+  readSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { RemoteLoginReach, RemoteLoginRefusal } from "@shared/remoteLogin";
@@ -21,15 +29,20 @@ import { sshRefusal } from "./sshRefusal";
  * before it signs in, so a Mac that answers unlike it never sees the
  * password. The password is never in an argument, the environment or a file:
  * SSH asks for it through a small program of Firstmate's (`SSH_ASKPASS`),
- * which says so on SSH's own notes with a word only this run knows, then
- * reads it from SSH's input, which it shares, and hands it straight to SSH.
- * Firstmate writes it there once, only when that program asks, only after
- * that SSH reported the remembered key matched, and only before SSH has
- * signed in, then ends that input. The remote command is a fixed script that
+ * which answers nothing until SSH's own log says the remembered key matched,
+ * then says so on stderr with a word only this run knows, reads the password
+ * from SSH's input, which it shares, and hands it straight to SSH. SSH's own
+ * log goes to a file of this run's (`-E`), so what a program the settings
+ * start prints on stderr (a proxy, a jump host's SSH, a `Match exec`
+ * command) can neither say the key matched nor that SSH signed in.
+ * Firstmate writes the password there once, only when that program asks,
+ * only after the log said the remembered key matched, and only before SSH
+ * has signed in, then ends that input. The remote command is a fixed script that
  * adds the public half to that user's `authorized_keys`. A route the
  * person's settings give that address (a proxy command or jump hosts) is
  * kept, as an isolated copy (`isolatedRoute`): the password never goes
- * further than the one SSH that checks the key.
+ * further than the one SSH that checks the key, and a route that cannot be
+ * isolated that way is refused by name before the password is asked for.
  */
 
 /** An address the settings give no route to: SSH goes straight there. */
@@ -178,9 +191,9 @@ function jumpDestination(hop: string): string | null {
  * settings give it (`resolveDestination`, the reader the key read uses): a
  * proxy command or jump hosts are kept, as a `ProxyCommand` of the run's own
  * that starts them without `SSH_ASKPASS`, `SSH_ASKPASS_REQUIRE` or `DISPLAY`
- * and with their stderr thrown away, so nothing a helper prints reaches the
- * notes `placeOwnKey` reads (the sign-in note of a jump's own SSH would
- * otherwise end the run before the password question). The proxy command
+ * and with their stderr thrown away (`placeOwnKey` also keeps SSH's own notes
+ * in a file of its own, so what any program prints on stderr cannot pass for
+ * them). The proxy command
  * runs in the shell SSH itself would have used. Jump hosts become one
  * `ssh -W` helper of the same kind, signed in to as the settings say and
  * never asked for a password; the last hop keeps its user and port.
@@ -262,16 +275,29 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
     password.fill(0);
     return { refusal: "unreachable", reach: { step: "route" } };
   }
+  // The alias is a hash under a fixed prefix; anything else is no alias of this app's.
+  if (!/^[A-Za-z0-9._-]+$/.test(alias)) {
+    password.fill(0);
+    return { refusal: "host-unknown" };
+  }
   const nonce = randomBytes(16).toString("hex");
   const folder = mkdtempSync(join(tmpdir(), "infinitary-p-"));
   try {
     chmodSync(folder, 0o700);
     const askpass = join(folder, "askpass");
+    const log = join(folder, "ssh.log");
+    // SSH's own note that the key under that alias matched, as it writes it to its log.
+    // i18n-exempt: SSH's own debug note, read and never shown
+    const pinnedLine = `^debug1: Host '${alias}' is known and matches the [^ ]* host key\\.`;
     // The shell's own read and printf: the password is never a process's argument.
+    // Anything that runs this before the log says the key matched (a hook of the settings, the
+    // shell that starts a proxy) is answered with nothing and reads nothing.
+    // i18n-exempt: the text of a shell script
     writeFileSync(
       askpass,
       [
         "#!/bin/sh",
+        `grep -q ${shellWord(`${pinnedLine}[[:space:]]*$`)} ${shellWord(log)} 2>/dev/null || exit 1`,
         `printf 'infinitary:askpass=%s\\n' '${nonce}' >&2`,
         "IFS= read -r P || exit 1",
         "printf '%s\\n' \"$P\"",
@@ -286,11 +312,9 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
       ["/bin/sh", "-c", PLACE, "firstmate", options.publicLine],
       [...passwordSshOptions(options.methods, route.options), ...options.trusted],
     );
-    // SSH's own note that the key under that alias matched; the route's helpers cannot write it.
-    // i18n-exempt: SSH's own debug note, read and never shown
-    const pinnedNote = new RegExp(
-      `^debug1: Host '${alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}' is known and matches the \\S+ host key\\.$`,
-    );
+    // `-E`: SSH's own notes go to this file, apart from the stderr every program it starts shares.
+    args.unshift("-E", log);
+    const pinnedNote = new RegExp(`${pinnedLine}$`);
     const env = { ...sshEnv(), SSH_ASKPASS: askpass, SSH_ASKPASS_REQUIRE: "force" };
     const ran = await new Promise<{
       code: number | null;
@@ -305,15 +329,18 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
       });
       let stdout = "";
       let stderr = "";
+      let notes = "";
       let held = "";
+      let heldNotes = "";
+      let readAt = 0;
       let typed = false;
       let signedIn = false;
       let pinned = false;
       const input = child.stdin;
       input?.on("error", () => {});
-      // The password goes only to a request this SSH makes after it matched the remembered key.
+      // The password goes only to a request this SSH makes after its own log said the remembered key matched.
       const type = () => {
-        if (typed || signedIn || !input) return;
+        if (typed || signedIn || !pinned || !input) return;
         typed = true;
         const once = Buffer.concat([password, Buffer.from("\n")]);
         password.fill(0);
@@ -322,6 +349,36 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
       const letGo = () => {
         password.fill(0);
         if (input && !input.writableEnded) input.end();
+      };
+      // What SSH itself logged: only that process writes the file, so only it can say the key matched or that it signed in.
+      const readLog = () => {
+        let fresh = "";
+        try {
+          const fd = openSync(log, "r");
+          try {
+            const chunk = Buffer.alloc(KEEP_BYTES);
+            const got = readSync(fd, chunk, 0, chunk.length, readAt);
+            readAt += got;
+            fresh = chunk.subarray(0, got).toString("utf8");
+          } finally {
+            closeSync(fd);
+          }
+        } catch {
+          return;
+        }
+        notes = keepEnd(notes + fresh);
+        heldNotes += fresh;
+        for (let at = heldNotes.indexOf("\n"); at >= 0; at = heldNotes.indexOf("\n")) {
+          const line = heldNotes.slice(0, at).trim();
+          heldNotes = heldNotes.slice(at + 1);
+          if (SIGNED_IN.test(line)) {
+            signedIn = true;
+            if (!typed) letGo();
+          } else if (pinnedNote.test(line)) {
+            pinned = true;
+          }
+        }
+        if (heldNotes.length > KEEP_BYTES) heldNotes = "";
       };
       child.stdout?.on("data", (chunk: Buffer) => {
         stdout = keepEnd(stdout + chunk.toString("utf8"));
@@ -333,18 +390,15 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
         for (let at = held.indexOf("\n"); at >= 0; at = held.indexOf("\n")) {
           const line = held.slice(0, at).trim();
           held = held.slice(at + 1);
-          if (SIGNED_IN.test(line)) {
-            signedIn = true;
-            if (!typed) letGo();
-          } else if (pinnedNote.test(line)) {
-            pinned = true;
-          } else if (line === `infinitary:askpass=${nonce}` && pinned) {
-            // A request before the match comes from a hook of the settings, never SSH's sign-in.
+          if (line === `infinitary:askpass=${nonce}`) {
+            // The request is the askpass's own, which answers only once the log says the key matched.
+            readLog();
             type();
           }
         }
         if (held.length > KEEP_BYTES) held = "";
       });
+      const watch = setInterval(readLog, LOG_POLL_MS);
       const timer = setTimeout(() => child.kill("SIGTERM"), options.timeoutMs ?? PLACE_TIMEOUT_MS);
       timer.unref?.();
       let settled = false;
@@ -352,8 +406,10 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
         if (settled) return;
         settled = true;
         clearTimeout(timer);
+        clearInterval(watch);
+        readLog();
         letGo();
-        resolve({ code, stdout, stderr, typed });
+        resolve({ code, stdout, stderr: `${notes}\n${stderr}`, typed });
       };
       child.once("error", (error) => {
         stderr += `\n${error.message}`;
@@ -376,6 +432,7 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
 }
 
 const KEEP_BYTES = 64 * 1024;
+const LOG_POLL_MS = 20;
 
 function keepEnd(text: string): string {
   return cutTextEnd(text, KEEP_BYTES);

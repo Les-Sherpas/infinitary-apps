@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import { lookup } from "node:dns/promises";
 import {
   existsSync,
@@ -16,6 +16,10 @@ import { joinAtAnswerSchema } from "@shared/joinByAddress";
 import { remoteLoginWords } from "@shared/remoteLogin";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  type PasswordSshServer,
+  startPasswordSshServer,
+} from "../../../tests/helpers/passwordSshServer";
+import {
   addChecked,
   closeEach,
   home,
@@ -30,6 +34,7 @@ import { SSH_SERVER_AVAILABLE, startSshServer } from "../../../tests/helpers/ssh
 import { joinRefusedAnswer } from "./addressSignIn";
 import { readHostKey } from "./hostKey";
 import { hostTrustSshOptions, knownHostsLine, preferHostKey } from "./hostTrust";
+import { shellWord } from "./joinCommand";
 import { OWN_KEY_COMMENT } from "./ownKey";
 import { RemoteLoginRefusedError } from "./remoteLogin";
 import { placeOwnKey } from "./sshPassword";
@@ -62,8 +67,10 @@ beforeEach(() => {
   vi.mocked(mkdtempSync).mockClear();
 });
 const proxies: Socks5Proxy[] = [];
+const passwordServers: PasswordSshServer[] = [];
 afterEach(async () => {
   await Promise.all(proxies.splice(0).map((proxy) => proxy.stop()));
+  await Promise.all(passwordServers.splice(0).map((server) => server.stop()));
   await closeEach();
 });
 
@@ -179,7 +186,8 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
 
   // This server, run as the test's own user, can check no password: the stand-in ssh reads what
   // the real ssh typed, then signs in with the key the server lets in. It shows the route, the pin
-  // and the one typing, not a password the server accepted in the same session.
+  // and the one typing; the password the server itself accepts in the same session is checked
+  // below, over a server that checks passwords (`tests/helpers/passwordSshServer.ts`).
   it("routes the password step of an add by a name only a SOCKS5 proxy resolves through that proxy, under the remembered key, and signs in through it again with the key placed", async () => {
     // The fixture is honest only while nothing but the proxy knows the name.
     await expect(lookup(TAILNET_NAME)).rejects.toMatchObject({
@@ -495,4 +503,210 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expect(none.every((byte) => byte === 0)).toBe(true);
     expectAskpassGone(1);
   }, 30_000);
+  describe("over a server that checks the password itself", () => {
+    const TAILNET = "worker.tailnet-only.test";
+
+    /**
+     * A disposable server for the test's own user, a settings file that reaches `name` through the
+     * proxy (or straight to loopback with none), and Firstmate's own key pair.
+     */
+    async function lab(name: string | "direct", extra: string[] = []) {
+      const them = otherUser();
+      const user = userInfo().username;
+      const server = await startPasswordSshServer({ user, password: INVENTED, home: them.home });
+      passwordServers.push(server);
+      const proxy = name === "direct" ? undefined : await startSocks5Proxy({ [name]: server.port });
+      if (proxy) proxies.push(proxy);
+      const folder = join(scratchDir("infinitary-remote-lab-"), "a folder");
+      mkdirSync(folder);
+      const settings = join(folder, "ssh_config");
+      writeFileSync(
+        settings,
+        [
+          ...extra,
+          ...(proxy ? [`Host ${name}`, `  ProxyCommand ${proxy.command}`] : []),
+          "Host *",
+          `  Port ${server.port}`,
+          "  IdentityAgent none",
+          "  GlobalKnownHostsFile /dev/null",
+          "",
+        ].join("\n"),
+      );
+      const ownKey = join(folder, "own");
+      execFileSync("/usr/bin/ssh-keygen", ["-q", "-t", "ed25519", "-N", "", "-f", ownKey]);
+      const publicLine = readFileSync(`${ownKey}.pub`, "utf8").trim();
+      const address = `${user}@${name === "direct" ? "127.0.0.1" : name}`;
+      const ssh = { program: "/usr/bin/ssh", args: ["-F", settings] };
+      const known = join(folder, "known_hosts");
+      /** The remembered key: the server's own as the first reach reads it, or another one. */
+      const remember = async (which: "read" | "other") => {
+        let key: ReturnType<typeof preferHostKey>;
+        if (which === "read") {
+          const read = await readHostKey(ssh, address);
+          if ("refusal" in read) throw new Error(`No key: ${read.refusal}`);
+          expect(read.publicKey).toBe(server.hostKey.publicKey);
+          key = read;
+        } else {
+          execFileSync("/usr/bin/ssh-keygen", [
+            "-q",
+            "-t",
+            "ed25519",
+            "-N",
+            "",
+            "-f",
+            join(folder, "k"),
+          ]);
+          const [type = "", publicKey = ""] = readFileSync(join(folder, "k.pub"), "utf8").split(
+            " ",
+          );
+          key = preferHostKey([{ type, publicKey }]);
+        }
+        if (!key) throw new Error("No key.");
+        writeFileSync(known, `${knownHostsLine(address, key)}\n`, { mode: 0o600 });
+        return hostTrustSshOptions(known, address, key);
+      };
+      const place = (trusted: readonly string[], password = INVENTED) =>
+        placeOwnKey({
+          ssh,
+          address,
+          trusted,
+          methods: ["password"],
+          publicLine,
+          password: Buffer.from(password),
+        });
+      /** The sign-in the password run made possible: the placed key, by the same route, remembered key only. */
+      // Asynchronous: the server runs in this process, and a blocked process answers nothing.
+      const reconnect = (trusted: readonly string[]) =>
+        new Promise<{ stdout: string }>((resolve) => {
+          execFile(
+            "/usr/bin/ssh",
+            [
+              "-F",
+              settings,
+              "-o",
+              "BatchMode=yes",
+              "-o",
+              "IdentitiesOnly=yes",
+              "-i",
+              ownKey,
+              ...trusted,
+              "--",
+              address,
+              "printf reconnected",
+            ],
+            { encoding: "utf8" },
+            (_error, stdout) => resolve({ stdout }),
+          );
+        });
+      return { them, server, proxy, publicLine, address, remember, place, reconnect, folder };
+    }
+
+    const placedFile = (home: string) => join(home, ".ssh", "authorized_keys");
+
+    it("pairs a name only a SOCKS5 proxy resolves: the pinned key is checked, the password signs in once and places the key in that session, and the key signs in again through the proxy", async () => {
+      await expect(lookup(TAILNET)).rejects.toMatchObject({
+        code: expect.stringMatching(/ENOTFOUND|EAI_AGAIN|ENODATA/),
+      });
+      const at = await lab(TAILNET);
+      const trusted = await at.remember("read");
+      const outcome = await at.place(trusted);
+      expect(outcome).toBe("placed");
+      expect(readFileSync(placedFile(at.them.home), "utf8")).toBe(`${at.publicLine}\n`);
+      // One password sign-in, and the key was placed by the command of that same connection.
+      expect(at.server.events()).toEqual([
+        { connection: 1, kind: "password", accepted: true },
+        { connection: 1, kind: "exec", command: expect.stringContaining(at.publicLine) },
+      ]);
+      const back = await at.reconnect(trusted);
+      expect(back.stdout).toBe("reconnected");
+      // Then the key alone signs in, on another connection, with no second password.
+      expect(at.server.events().slice(2)).toEqual([
+        { connection: 2, kind: "publickey", accepted: true },
+        { connection: 2, kind: "exec", command: "printf reconnected" },
+      ]);
+      // The key read, the password run and the reconnect each reached the name through the proxy.
+      expect(at.proxy?.requests()).toEqual(
+        [1, 2, 3].map(() => ({ host: TAILNET, port: at.server.port, reached: true })),
+      );
+      expect(
+        at.proxy?.helperRuns().filter((run) => run.askpass || run.required || run.asked),
+      ).toEqual([]);
+      expectAskpassGone(1);
+    }, 30_000);
+
+    it("sends no password through the proxy when the host key is not the remembered one", async () => {
+      const at = await lab(TAILNET);
+      const trusted = await at.remember("other");
+      const password = Buffer.from(INVENTED);
+      const outcome = await placeOwnKey({
+        ssh: { program: "/usr/bin/ssh", args: ["-F", join(at.folder, "ssh_config")] },
+        address: at.address,
+        trusted,
+        methods: ["password"],
+        publicLine: at.publicLine,
+        password,
+      });
+      expect(outcome).toEqual({ refusal: "host-changed" });
+      expect(password.every((byte) => byte === 0)).toBe(true);
+      // The server never saw a password sign-in or a command, though the route was used.
+      expect(at.server.events()).toEqual([]);
+      expect(at.proxy?.requests()).toHaveLength(1);
+      expect(existsSync(placedFile(at.them.home))).toBe(false);
+      expectAskpassGone(1);
+    }, 30_000);
+
+    it("says a wrong password through the proxy was refused by the server, and places nothing", async () => {
+      const at = await lab(TAILNET);
+      const trusted = await at.remember("read");
+      expect(await at.place(trusted, "not-the-password")).toBe("wrong");
+      expect(at.server.events()).toEqual([{ connection: 1, kind: "password", accepted: false }]);
+      expect(existsSync(placedFile(at.them.home))).toBe(false);
+    }, 30_000);
+
+    it("still pairs directly by an address no settings route", async () => {
+      const at = await lab("direct");
+      const trusted = await at.remember("read");
+      expect(await at.place(trusted)).toBe("placed");
+      expect(at.server.events()).toEqual([
+        { connection: 1, kind: "password", accepted: true },
+        { connection: 1, kind: "exec", command: expect.stringContaining(at.publicLine) },
+      ]);
+      expect((await at.reconnect(trusted)).stdout).toBe("reconnected");
+      expect(at.proxy).toBeUndefined();
+    }, 30_000);
+
+    it("keeps the password from a command of the settings that asks for it and claims the key matched and SSH signed in", async () => {
+      const folder = scratchDir("infinitary-remote-hook-");
+      const record = join(folder, "hook-runs");
+      const hook = join(folder, "hook.sh");
+      // Runs as a `Match exec` command does: with SSH's askpass in its environment and SSH's stderr.
+      // The match note is the alias of the remembered key, so it is read back from the options below.
+      writeFileSync(
+        hook,
+        [
+          "#!/bin/sh",
+          `echo "$SSH_ASKPASS_REQUIRE" >> ${shellWord(record)}`,
+          `"$SSH_ASKPASS" 'a hook asks: ' </dev/null >/dev/null 2>&1`,
+          `echo "debug1: Host '$1' is known and matches the ED25519 host key." >&2`,
+          "echo 'Authenticated to hook.test ([192.0.2.9]:22) using \"publickey\".' >&2",
+          "exit 1",
+          "",
+        ].join("\n"),
+        { mode: 0o700 },
+      );
+      const at = await lab(TAILNET, [`Match exec "${hook} %n"`, "  ServerAliveCountMax 4"]);
+      const trusted = await at.remember("read");
+      const alias = trusted.find((option) => option.startsWith("HostKeyAlias="))?.slice(13) ?? "";
+      expect(alias).not.toBe("");
+      // The hook is given the alias to claim, in place of the host name it would be given.
+      writeFileSync(hook, readFileSync(hook, "utf8").replace(/\$1/g, alias), { mode: 0o700 });
+      expect(await at.place(trusted)).toBe("placed");
+      // The hook ran in the password run, with an askpass required, and got no password from it.
+      expect(readFileSync(record, "utf8")).toContain("force");
+      expect(at.server.events()).toEqual([
+        { connection: 1, kind: "password", accepted: true },
+        { connection: 1, kind: "exec", command: expect.stringContaining(at.publicLine) },
+      ]);
+    }, 30_000);
+  });
 });
