@@ -33,7 +33,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { type Socks5Proxy, startSocks5Proxy } from "../../../tests/helpers/socks5Proxy";
 import { SSH_SERVER_AVAILABLE, startSshServer } from "../../../tests/helpers/sshServer";
 import { joinRefusedAnswer } from "./addressSignIn";
-import { readHostKey } from "./hostKey";
+import { readHostKey, signInUser } from "./hostKey";
 import { hostTrustSshOptions, knownHostsLine, preferHostKey } from "./hostTrust";
 import { shellWord } from "./joinCommand";
 import { OWN_KEY_COMMENT } from "./ownKey";
@@ -70,6 +70,7 @@ beforeEach(() => {
 const proxies: Socks5Proxy[] = [];
 const passwordServers: PasswordSshServer[] = [];
 afterEach(async () => {
+  vi.unstubAllEnvs();
   await Promise.all(proxies.splice(0).map((proxy) => proxy.stop()));
   await Promise.all(passwordServers.splice(0).map((server) => server.stop()));
   await closeEach();
@@ -245,12 +246,13 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expect(routes).toHaveLength(2);
     for (const route of routes) {
       expect(route).toMatch(
-        /^ProxyCommand=\/usr\/bin\/env -u SSH_ASKPASS -u SSH_ASKPASS_REQUIRE -u DISPLAY '[^']+\/nc' '-X' '5' '-x' '127\.0\.0\.1:\d+' '%h' '%p' 2>\/dev\/null$/,
+        /^ProxyCommand=\/usr\/bin\/env -u SSH_ASKPASS -u SSH_ASKPASS_REQUIRE -u DISPLAY \/bin\/bash '[^']+\/socks5' 127\.0\.0\.1 \d+ %h %p 2>\/dev\/null$/,
       );
       expect(route).not.toContain("ProxyCommand=none");
     }
     // The proxy's helper never saw an askpass, a required one or a display, in any run.
-    expect(proxy.helperRuns().length).toBeGreaterThanOrEqual(sent + 4);
+    // The reads of the route ran the settings' helper; the password runs ran the run's own client, never it.
+    expect(proxy.helperRuns().length).toBeGreaterThanOrEqual(sent + 2);
     expect(proxy.helperRuns().filter((run) => run.askpass || run.required || run.asked)).toEqual(
       [],
     );
@@ -306,11 +308,9 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     // SSH refused the Mac before it signed in, so nothing was typed.
     expect(outcome).toEqual({ refusal: "host-changed" });
     expect(password.every((byte) => byte === 0)).toBe(true);
-    // The route was really used, and its helper, which asks through any askpass it is given, got none.
+    // The route was really used, by the run's own client: the settings' helper, which asks through any askpass it is given, never ran in the password run.
     expect(proxy.requests()).toEqual([{ host: TAILNET_NAME, port: sshd.port, reached: true }]);
-    expect(proxy.helperRuns()).toEqual([
-      { askpass: false, required: false, display: false, asked: false },
-    ]);
+    expect(proxy.helperRuns()).toEqual([]);
     // Nothing asked the destination's askpass: no password was requested of it.
     expect(sshd.askpassCalls()).toBe(0);
     expectAskpassGone(1);
@@ -370,6 +370,35 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expect(proxy.helperRuns()).toEqual([]);
     expect(jump.sshRuns()).toEqual([]);
   }, 60_000);
+
+  it("does not ask for a password in an add whose route the password step would refuse, and says why instead", async () => {
+    const them = otherUser();
+    const sshd = await startSshServer({ passwords: true, home: them.home });
+    servers.push(sshd);
+    const proxy = await startSocks5Proxy({ [TAILNET_NAME]: sshd.port });
+    proxies.push(proxy);
+    const address = `${userInfo().username}@${TAILNET_NAME}`;
+    const ssh = sshd.ssh({
+      key: "refused",
+      password: INVENTED,
+      remote: them.env,
+      // A client that is no `nc`: the reads of the route work, the password step could not use it.
+      settings: [`Host ${TAILNET_NAME}`, `  ProxyCommand ${proxy.otherCommand}`, ""],
+    });
+    const root = scratchDir("infinitary-remote-home-");
+    const at = await home({
+      ssh,
+      bundle: standInBundle(join(scratchDir("infinitary-remote-record-"), "started")),
+      dir: join(root, "Application Support", "devices"),
+    });
+    const checked = await at.remote.addOrAsk(address);
+    if (!("asks" in checked) || checked.asks !== "confirm") throw new Error("No check line.");
+    await expect(at.remote.addOrAsk(address, { confirm: checked.line })).rejects.toMatchObject({
+      refusal: "unreachable",
+      reach: { step: "route" },
+    });
+    expect(sshd.askpassCalls()).toBe(0);
+  }, 30_000);
 
   it("refuses with nothing typed, and says why, when the route its settings give cannot be read, rather than connecting directly", async () => {
     const sshd = await startSshServer({ passwords: true });
@@ -616,6 +645,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
         place,
         reconnect,
         folder,
+        ssh,
       };
     }
 
@@ -711,6 +741,9 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
         ].join("\n"),
         { mode: 0o700 },
       );
+      // An askpass in this app's own environment, which no read of the settings may hand a hook.
+      vi.stubEnv("SSH_ASKPASS", "/usr/bin/false");
+      vi.stubEnv("SSH_ASKPASS_REQUIRE", "force");
       const at = await lab(TAILNET, [`Match exec "${hook}"`, "  ServerAliveCountMax 4"]);
       const trusted = await at.remember("read");
       // Control: the hook does run for the reads of the settings, here the key read, with no askpass.
@@ -724,6 +757,14 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       ).toBe(true);
       expect(before.every((run) => /\bssh\b/.test(fields(run)[4] ?? ""))).toBe(true);
       expect(before.some((run) => (fields(run)[4] ?? "").includes("-G"))).toBe(true);
+      // The two readers of the settings: where the address resolves, and the user it signs in as when none was typed.
+      await signInUser(at.ssh, TAILNET);
+      expect(
+        readFileSync(record, "utf8")
+          .split("\n")
+          .filter((run) => run.includes("-G") && run.includes(TAILNET)).length,
+        "signInUser did not read the settings",
+      ).toBeGreaterThan(0);
       expect(await at.place(trusted)).toBe("placed");
       // The password run read no settings file, so the hook was never started with the askpass:
       // every run, the reads of the route included, saw none.

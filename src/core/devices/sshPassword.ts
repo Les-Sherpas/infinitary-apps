@@ -40,8 +40,8 @@ import { sshRefusal } from "./sshRefusal";
  * has signed in, then ends that input. The remote command is a fixed script that
  * adds the public half to that user's `authorized_keys`. A route the
  * person's settings give that address is kept only as a plain SOCKS5 client
- * (`socks5Words`), which reads no password and starts no program; every other
- * proxy command and every jump host runs a program of the person's account
+ * (`socks5Address`) and reached by `SOCKS5_CLIENT`; every other
+ * proxy command and every jump host would run a program of the person's account
  * beside the password, so it is refused by name before the password is asked for.
  */
 
@@ -160,41 +160,73 @@ export type PlaceKeyOptions = {
 /** What a helper on the route never inherits: nothing there may ask for, or be handed, the password. */
 const ROUTE_UNSET = ["-u", "SSH_ASKPASS", "-u", "SSH_ASKPASS_REQUIRE", "-u", "DISPLAY"];
 
-const PROXY_ADDRESS = /^(?:\[[0-9A-Fa-f:.]+\]|[A-Za-z0-9][A-Za-z0-9._-]*):\d{1,5}$/;
+const PROXY_ADDRESS = /^[A-Za-z0-9][A-Za-z0-9._-]*:\d{1,5}$/;
 const PROXY_PROGRAM = /^(?:\/[A-Za-z0-9._+/-]+\/)?(nc|ncat|netcat|connect)$/;
+/**
+ * The SOCKS5 client the password run starts, whatever program the settings name:
+ * this script, written to the run's own folder, which asks the proxy to connect to
+ * the destination by name (so the proxy resolves it) and then only copies bytes.
+ * It uses nothing of the person's account but the system's `bash`, `dd`, `od` and `cat`.
+ */
+const SOCKS5_CLIENT = [
+  "#!/bin/bash",
+  "# usage: socks5 proxy-host proxy-port host port",
+  'exec 3<>"/dev/tcp/$1/$2" || exit 1',
+  "exec 4<&0",
+  "hex() { dd bs=1 count=\"$1\" <&3 2>/dev/null | od -An -v -tx1 | tr -d ' \\n'; }",
+  "printf '\\x05\\x01\\x00' >&3",
+  '[ "$(hex 2)" = 0500 ] || exit 1',
+  "host=$3; port=$4",
+  'printf "\\x05\\x01\\x00\\x03\\x$(printf %02x "${#host}")%s\\x$(printf %02x $((port >> 8)))\\x$(printf %02x $((port & 255)))" "$host" >&3',
+  "head=$(hex 4)",
+  'case "$head" in 05000001) hex 6 >/dev/null;; 05000004) hex 18 >/dev/null;; 05000003) n=$(hex 1); hex $((0x$n + 2)) >/dev/null;; *) exit 1;; esac',
+  "cat <&4 >&3 &",
+  "cat <&3",
+  "kill $! 2>/dev/null",
+  "",
+].join("\n");
 
 /**
- * The words of a proxy command that is a plain SOCKS5 client and nothing else, or
- * null: `nc -X 5 -x host:port %h %p`, `ncat --proxy host:port --proxy-type socks5 %h %p`
- * or `connect -S host:port %h %p`. Nothing is shell-quoted in it, and only those words are
- * known to read no password and start no other program; any other command could read
- * what the password run shares with the person's account, so it is refused, not run.
+ * The `host:port` of the SOCKS5 proxy a proxy command describes, or null when
+ * it describes anything else: `nc -X 5 -x host:port %h %p`,
+ * `ncat --proxy host:port --proxy-type socks5 %h %p` or `connect -S host:port %h %p`.
+ * The settings are only a description of the route here: the program they name is
+ * never run by the password run, which starts `SOCKS5_CLIENT` for that address, so
+ * no program of the person's account runs beside the password.
  */
-export function socks5Words(command: string): string[] | null {
+export function socks5Address(command: string): string | null {
   const words = command.trim().split(/ +/);
   const program = PROXY_PROGRAM.exec(words[0] ?? "")?.[1];
   if (!program || words.slice(-2).join(" ") !== "%h %p") return null;
   const rest = words.slice(1, -2);
-  const same = (expected: readonly string[]) =>
-    rest.length === expected.length &&
-    expected.every((word, at) =>
-      word === "*" ? PROXY_ADDRESS.test(rest[at] ?? "") : word === rest[at],
-    );
-  const ok =
+  const shapes: readonly (readonly string[])[] =
     program === "connect"
-      ? same(["-S", "*"])
+      ? [["-S", "*"]]
       : program === "ncat"
-        ? same(["--proxy", "*", "--proxy-type", "socks5"]) ||
-          same(["--proxy-type", "socks5", "--proxy", "*"])
-        : same(["-X", "5", "-x", "*"]) || same(["-x", "*", "-X", "5"]);
-  return ok ? words : null;
+        ? [
+            ["--proxy", "*", "--proxy-type", "socks5"],
+            ["--proxy-type", "socks5", "--proxy", "*"],
+          ]
+        : [
+            ["-X", "5", "-x", "*"],
+            ["-x", "*", "-X", "5"],
+          ];
+  for (const shape of shapes) {
+    if (rest.length !== shape.length) continue;
+    const at = shape.indexOf("*");
+    if (
+      shape.every((word, i) => i === at || word === rest[i]) &&
+      PROXY_ADDRESS.test(rest[at] ?? "")
+    )
+      return rest[at] ?? null;
+  }
+  return null;
 }
 
 /**
  * The route the password run takes to `address`, as the person's own SSH
  * settings give it (`resolveDestination`, the reader the key read uses): none,
- * or a SOCKS5 client the settings name (`socks5Words`), run as the `ProxyCommand`
- * of the run's own without `SSH_ASKPASS`, `SSH_ASKPASS_REQUIRE` or `DISPLAY`, no
+ * or the SOCKS5 proxy the settings describe (`socks5Address`), reached by `SOCKS5_CLIENT` as the `ProxyCommand` of the run's own without `SSH_ASKPASS`, `SSH_ASKPASS_REQUIRE` or `DISPLAY`, no
  * shell words of the person's and its stderr thrown away. `unsafe` for every other
  * route, which Infinitary cannot keep apart from the password: a jump host or
  * any other proxy command runs a program of the person's account beside it, a
@@ -204,7 +236,7 @@ export function socks5Words(command: string): string[] | null {
 export async function isolatedRoute(
   ssh: SshProgram,
   address: string,
-): Promise<{ options: readonly string[]; destination: string } | { unsafe: true }> {
+): Promise<{ options: readonly string[]; destination: string; socks?: string } | { unsafe: true }> {
   const where = await resolveDestination(ssh, address);
   if (!where || where.user === undefined || !/^[^\s@:/-][^\s@:/]*$/.test(where.user))
     return { unsafe: true };
@@ -219,18 +251,17 @@ export async function isolatedRoute(
   if (where.proxyCommand === undefined && where.proxyJump === undefined)
     return { options: [...placed, ...DIRECT_ROUTE], destination };
   if (hostPlatform() === "win32" || where.proxyJump !== undefined) return { unsafe: true };
-  const words = socks5Words(where.proxyCommand ?? "");
-  if (words === null) return { unsafe: true };
-  return {
-    options: [
-      ...placed,
-      "-o",
-      `ProxyCommand=/usr/bin/env ${ROUTE_UNSET.join(" ")} ${words.map(shellWord).join(" ")} 2>/dev/null`,
-      "-o",
-      "ProxyJump=none",
-    ],
-    destination,
-  };
+  // A descriptor-passing proxy is a different transport from the stream the SOCKS5 client gives.
+  if (where.fdpass) return { unsafe: true };
+  const proxy = socks5Address(where.proxyCommand ?? "");
+  if (proxy === null) return { unsafe: true };
+  return { options: [...placed, "-o", "ProxyJump=none"], destination, socks: proxy };
+}
+
+/** The `ProxyCommand` of the run's own for a SOCKS5 proxy: the script at `client`, with no askpass in reach. */
+function socks5ProxyCommand(client: string, proxy: string): string {
+  const [host = "", port = ""] = proxy.split(":");
+  return `ProxyCommand=/usr/bin/env ${ROUTE_UNSET.join(" ")} /bin/bash ${shellWord(client)} ${host} ${port} %h %p 2>/dev/null`;
 }
 
 /** Places Firstmate's own key there with the password, typed at most once. */
@@ -268,6 +299,8 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
     chmodSync(folder, 0o700);
     const askpass = join(folder, "askpass");
     const log = join(folder, "ssh.log");
+    const client = join(folder, "socks5");
+    writeFileSync(client, SOCKS5_CLIENT, { mode: 0o700 });
     // SSH's own note that the key under that alias matched, as it writes it to its log.
     // i18n-exempt: SSH's own debug note, read and never shown
     const pinnedLine = `^debug1: Host '${alias}' is known and matches the [^ ]* host key\\.`;
@@ -292,7 +325,13 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
       options.ssh,
       route.destination,
       ["/bin/sh", "-c", PLACE, "firstmate", options.publicLine],
-      [...passwordSshOptions(options.methods, route.options), ...options.trusted],
+      [
+        ...passwordSshOptions(options.methods, [
+          ...route.options,
+          ...(route.socks ? ["-o", socks5ProxyCommand(client, route.socks)] : []),
+        ]),
+        ...options.trusted,
+      ],
     );
     // `-E`: SSH's own notes go to this file, apart from the stderr every program it starts shares.
     args.unshift("-E", log);

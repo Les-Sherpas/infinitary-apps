@@ -89,6 +89,8 @@ export function resolveDestination(
   /** The settings' own `ProxyCommand` and `ProxyJump` words, when they name one. */
   proxyCommand?: string;
   proxyJump?: string;
+  /** Whether the settings let a proxy command pass the connection as a descriptor. */
+  fdpass?: boolean;
   /** The settings' own algorithm lists and source binding, as `Name=value` options: transport, never a command or a key. */
   transport?: string[];
 } | null> {
@@ -108,6 +110,7 @@ export function resolveDestination(
     const proxyCommand = /^proxycommand (?!none$)(\S.*)$/m.exec(ran.stdout)?.[1];
     const proxyJump = /^proxyjump (?!none$)(\S.*)$/m.exec(ran.stdout)?.[1];
     const user = /^user (\S+)$/m.exec(ran.stdout)?.[1];
+    const fdpass = /^proxyusefdpass (yes|no)$/m.exec(ran.stdout)?.[1];
     const transport = [
       ["ciphers", "Ciphers"],
       ["macs", "MACs"],
@@ -125,6 +128,7 @@ export function resolveDestination(
       ...(user === undefined ? {} : { user }),
       ...(proxyCommand === undefined ? {} : { proxyCommand }),
       ...(proxyJump === undefined ? {} : { proxyJump }),
+      ...(fdpass === undefined ? {} : { fdpass: fdpass === "yes" }),
       ...(transport.length === 0 ? {} : { transport }),
     };
   });

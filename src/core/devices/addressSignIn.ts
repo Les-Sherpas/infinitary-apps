@@ -22,7 +22,7 @@ import { sameHostKey } from "./hostTrust";
 import { writePrivate } from "./identity";
 import { PairingHostTrust } from "./pairingHostTrust";
 import { runSsh, SSH_FAILED, SSH_OPTIONS, type SshProgram, systemSsh } from "./ssh";
-import { type PasswordMethod, passwordMethods, placeOwnKey } from "./sshPassword";
+import { isolatedRoute, type PasswordMethod, passwordMethods, placeOwnKey } from "./sshPassword";
 import { sshRefusal } from "./sshRefusal";
 
 /**
@@ -211,6 +211,7 @@ export class AddressSignIn {
     const methods = ran.methods ?? null;
     if (methods?.length === 0) return { keyStop: "password-off" };
     if (hostPlatform() === "win32") return { keyStop: "key-refused" };
+    await this.requireRoute(address, step);
     const user = await signInUser(this.options.ssh, address);
     const question = { asks: "password" as const, address, ...(user ? { user } : {}) };
     if (!password) return question;
@@ -219,6 +220,15 @@ export class AddressSignIn {
     ran = await attempt();
     if (keyRefused(ran)) return { keyStop: "key-not-taken" };
     return { ran };
+  }
+
+  /**
+   * Refuses, before any password is asked for, a route the password run would
+   * refuse (`isolatedRoute`): a question the run cannot use is not asked.
+   */
+  async requireRoute(address: string, step: SignInStep): Promise<void> {
+    if ("unsafe" in (await isolatedRoute(this.options.ssh, address)))
+      step.refuse("unreachable", { reach: { step: "route" } });
   }
 
   /** One run of the fixed command there: its answer, or why SSH did not sign in. */

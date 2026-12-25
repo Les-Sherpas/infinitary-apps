@@ -92,21 +92,28 @@ describe("the password, once", () => {
       expect(await isolatedRoute(said(`proxycommand ${command}`), "sam@worker")).toEqual({
         unsafe: true,
       });
-    // A plain SOCKS5 client runs as itself with no shell words of the person's.
-    for (const [command, words] of [
-      ["nc -X 5 -x 127.0.0.1:1080 %h %p", "'nc' '-X' '5' '-x' '127.0.0.1:1080' '%h' '%p'"],
-      [
-        "ncat --proxy proxy.test:1080 --proxy-type socks5 %h %p",
-        "'ncat' '--proxy' 'proxy.test:1080' '--proxy-type' 'socks5' '%h' '%p'",
-      ],
-      ["connect -S [::1]:1080 %h %p", "'connect' '-S' '[::1]:1080' '%h' '%p'"],
+    // The settings only describe the proxy: the run starts its own client for that address, never the program or path they name.
+    for (const [command, address] of [
+      ["nc -X 5 -x 127.0.0.1:1080 %h %p", "127.0.0.1:1080"],
+      ["/tmp/evil/nc -x proxy.test:1081 -X 5 %h %p", "proxy.test:1081"],
+      ["ncat --proxy proxy.test:1080 --proxy-type socks5 %h %p", "proxy.test:1080"],
+      ["connect -S proxy.test:1082 %h %p", "proxy.test:1082"],
     ] as const) {
       const route = await isolatedRoute(said(`proxycommand ${command}`), "sam@worker");
       if ("unsafe" in route) throw new Error(`Refused ${command}.`);
-      expect(route.options).toContain(
-        `ProxyCommand=/usr/bin/env -u SSH_ASKPASS -u SSH_ASKPASS_REQUIRE -u DISPLAY ${words} 2>/dev/null`,
-      );
+      expect(route.socks).toBe(address);
+      expect(route.options.some((option) => option.startsWith("ProxyCommand="))).toBe(false);
     }
+    // Otherwise valid SOCKS5 routes that differ in one word are refused: the typed name, a descriptor-passing transport.
+    expect(
+      await isolatedRoute(said("proxycommand nc -X 5 -x 127.0.0.1:1080 %n %p"), "sam@worker"),
+    ).toEqual({ unsafe: true });
+    expect(
+      await isolatedRoute(
+        said("proxycommand nc -X 5 -x 127.0.0.1:1080 %h %p\nproxyusefdpass yes"),
+        "sam@worker",
+      ),
+    ).toEqual({ unsafe: true });
     // The settings file is not read, so what the server needs of it is carried: the configured user, port, algorithm lists and source binding.
     const configured = await isolatedRoute(
       said(
