@@ -337,10 +337,13 @@ test("a missing second GitHub.com account starts the host's device flow, draws i
     await expect.poll(() => steps().length).toBe(1);
     expect(steps()[0]?.textContent).toContain(NOTICE.userCode);
     expect(steps()[0]?.querySelector("[data-sign-in-url]")?.textContent).toBe(NOTICE.url);
-    expect(
-      steps()[0]?.closest("[data-forge-block]")?.querySelector("[data-device-forge-row]")
-        ?.textContent,
-    ).toContain("octo");
+    // "octo" alone is also inside "octo-work": the code sits in the first account's block, not the second's.
+    const rows = [...document.querySelectorAll('[data-device-forge-row="work"]')];
+    expect(rows).toHaveLength(2);
+    expect(rows[0]?.textContent).toMatch(/octo(?!-work)/);
+    expect(rows[1]?.textContent).toContain("octo-work");
+    expect(rows[0]?.closest("[data-forge-block]")?.contains(steps()[0] ?? null)).toBe(true);
+    expect(rows[1]?.closest("[data-forge-block]")?.contains(steps()[0] ?? null)).toBe(false);
     // The approval completes: both accounts show and no code is left.
     publish({ ...workerWith([OCTO, OCTO_WORK]), flows: [] });
     await expect.poll(() => steps().length).toBe(0);
