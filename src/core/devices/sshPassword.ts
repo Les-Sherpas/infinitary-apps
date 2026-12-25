@@ -216,7 +216,12 @@ export async function isolatedRoute(
   // The run reads no settings file (`-F /dev/null`), so a command in one (`Match exec`) never
   // runs beside the password: what it needs of them is the destination, port and route, here.
   const destination = `${where.user}@${where.host}`;
-  const placed = ["-o", `Port=${where.port}`];
+  // The settings file is not read, so the algorithm lists a server may need are carried from it.
+  const placed = [
+    "-o",
+    `Port=${where.port}`,
+    ...(where.transport ?? []).flatMap((option) => ["-o", option]),
+  ];
   if (where.proxyCommand === undefined && where.proxyJump === undefined)
     return { options: [...placed, ...DIRECT_ROUTE], destination };
   if (hostPlatform() === "win32") return { unsafe: true };
@@ -233,6 +238,8 @@ export async function isolatedRoute(
         `ProxyCommand=${helper(`${shellWord(shell)} -c ${shellWord(where.proxyCommand)}`)}`,
         "-o",
         "ProxyJump=none",
+        // A proxy command that hands the connection over as a descriptor keeps doing so.
+        ...(where.fdpass ? ["-o", "ProxyUseFdpass=yes"] : []),
       ],
       destination,
     };

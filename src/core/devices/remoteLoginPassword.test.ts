@@ -707,7 +707,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
         [
           "#!/bin/sh",
           `SAID=$(printf 'would-be-password\\n' | "\${SSH_ASKPASS:-/usr/bin/false}" 'a hook asks: ' 2>&1); CODE=$?`,
-          `printf '%s|%s|%s\\n' "\${SSH_ASKPASS_REQUIRE:-}" "$CODE" "$SAID" >> ${shellWord(record)}`,
+          `printf '%s|%s|%s|%s\\n' "\${SSH_ASKPASS:+askpass}" "\${SSH_ASKPASS_REQUIRE:-}" "$CODE" "$SAID" >> ${shellWord(record)}`,
           "exit 1",
           "",
         ].join("\n"),
@@ -718,13 +718,13 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       // Control: the hook does run for the reads of the settings, here the key read, with no askpass.
       const before = readFileSync(record, "utf8").split("\n").filter(Boolean);
       expect(before.length).toBeGreaterThan(0);
-      expect(before.every((run) => run === "|1|")).toBe(true);
+      expect(before.every((run) => run === "||1|")).toBe(true);
       expect(await at.place(trusted)).toBe("placed");
       // The password run read no settings file, so the hook was never started with the askpass:
       // every run, the reads of the route included, saw none.
       const after = readFileSync(record, "utf8").split("\n").filter(Boolean);
       expect(after.length).toBeGreaterThan(before.length);
-      expect(after.every((run) => run === "|1|")).toBe(true);
+      expect(after.every((run) => run === "||1|")).toBe(true);
       expect(
         at.proxy?.helperRuns().filter((run) => run.askpass || run.required || run.asked),
       ).toEqual([]);

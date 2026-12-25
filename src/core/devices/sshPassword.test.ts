@@ -57,12 +57,13 @@ describe("the password, once", () => {
   it("refuses a route it cannot read or start apart from the password, and keeps one it can", async () => {
     const folder = scratchDir("infinitary-route-");
     let made = 0;
-    const said = (lines: string, code = 0) => {
+    const said = (
+      lines: string,
+      code = 0,
+      head = "hostname worker.example.test\nport 22\nuser sam",
+    ) => {
       const program = join(folder, `ssh-${++made}`);
-      writeFileSync(
-        program,
-        `#!/bin/sh\ncat <<'EOF'\nhostname worker.example.test\nport 22\nuser sam\n${lines}\nEOF\nexit ${code}\n`,
-      );
+      writeFileSync(program, `#!/bin/sh\ncat <<'EOF'\n${head}\n${lines}\nEOF\nexit ${code}\n`);
       chmodSync(program, 0o755);
       return { program, args: [] };
     };
@@ -97,6 +98,25 @@ describe("the password, once", () => {
       `${shellWord(shell)} -c 'nc -X 5 -x 127.0.0.1:1080 %h %p'`,
     );
     expect(commanded.options).not.toContain("ProxyUseFdpass=no");
+    // The settings file is not read, so what the route and the server need of it is carried: the configured user and port, a descriptor-passing proxy and the algorithm lists.
+    const configured = await isolatedRoute(
+      said(
+        "proxycommand nc -X 5 -x 127.0.0.1:1080 %h %p\nproxyusefdpass yes\nciphers aes256-ctr,aes128-ctr\nmacs hmac-sha2-256",
+        0,
+        "hostname worker.example.test\nport 2200\nuser kun",
+      ),
+      "worker",
+    );
+    if ("unsafe" in configured) throw new Error("Refused.");
+    expect(configured.destination).toBe("kun@worker.example.test");
+    expect(configured.options).toEqual(
+      expect.arrayContaining([
+        "Port=2200",
+        "Ciphers=aes256-ctr,aes128-ctr",
+        "MACs=hmac-sha2-256",
+        "ProxyUseFdpass=yes",
+      ]),
+    );
     const direct = await isolatedRoute(said("proxyjump none\nproxycommand none"), "sam@worker");
     expect(direct).toEqual({
       destination: "sam@worker.example.test",
