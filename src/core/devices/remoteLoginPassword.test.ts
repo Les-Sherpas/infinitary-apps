@@ -701,8 +701,8 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       const record = join(folder, "hook-runs");
       const hook = join(folder, "hook.sh");
       // Runs as a `Match exec` command does: with SSH's askpass in its environment and SSH's stderr.
-      // It writes down what the askpass said and whether it read the input, then claims the match
-      // and a sign-in on SSH's stderr. `$1` is the alias of the remembered key, filled in below.
+      // It writes down the askpass's exit status and everything it printed, then claims the match
+      // and a sign-in on SSH's stderr. `ALIAS` is replaced below by the alias of the remembered key.
       const body = [
         "#!/bin/sh",
         `if [ -n "$SSH_ASKPASS" ]; then`,
