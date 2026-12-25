@@ -22,6 +22,7 @@ import {
   SETTLE_MERGE,
   setup,
 } from "../../../tests/helpers/crewHarness";
+import { tmpUserData } from "../../../tests/helpers/migrations";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   createForgeResolver,
@@ -38,13 +39,16 @@ import { createChangeDelivery } from "../orchestrator/changeDelivery";
 import { contributionStatusLine } from "../orchestrator/settleWords";
 import { taskContributesUpstream } from "../orchestrator/workShape";
 import { appPathsFor } from "../paths";
-import { openInMemoryDatabase } from "../storage/db";
+import { type AppDatabase, openDatabase, openInMemoryDatabase } from "../storage/db";
+import { migration as readRoutesAgain } from "../storage/migration-steps/contribution-routes-read-again";
+import { MIGRATIONS } from "../storage/migrations";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { git, preserveWorktreeRemotes, taskRemoteName } from "./git";
 import * as gitProcesses from "./gitProcess";
 import { ProjectContributions } from "./projectContributions";
 import { RepoRegistry } from "./repoRegistry";
+import { seedProject } from "./seedProject";
 import { WorkspaceService } from "./workspaceService";
 
 vi.mock("../utilityQos", async (original) =>
@@ -63,7 +67,7 @@ afterEach(() => {
 });
 
 /** Approved change D: real repositories prove the upstream base and fork-only branch push. */
-async function fixture(imported = true, host = "github.com") {
+async function fixture(imported = true, host = "github.com", saved?: AppDatabase) {
   const root = scratchDir("infinitary-contribution-route-");
   const gitConfig = join(root, "gitconfig");
   writeFileSync(gitConfig, "");
@@ -119,8 +123,8 @@ async function fixture(imported = true, host = "github.com") {
   }
   await git(folder, ["remote", "set-url", "origin", imported ? fork.origin : upstream.origin]);
   mkdirSync(paths.fleetDir, { recursive: true });
-  const db = openInMemoryDatabase();
-  databases.push(db);
+  const db = saved ?? openInMemoryDatabase();
+  if (!saved) databases.push(db);
   const repos = new RepoRegistry(db, paths.fleetDir);
   const { repo } = await repos.setup({ kind: "adopt", path: folder });
   let existing: ContributionProject | null = imported ? fork : null;
@@ -141,10 +145,14 @@ async function fixture(imported = true, host = "github.com") {
   const withdrawn: string[] = [];
   const events: FmEvent[] = [];
   const branchReader = vi.fn(async () => "main");
-  const make = (hasWorkingCopy?: (repoId: string) => boolean, tasks?: TaskService) =>
+  const make = (
+    hasWorkingCopy?: (repoId: string) => boolean,
+    tasks?: TaskService,
+    registry = repos,
+  ) =>
     new ProjectContributions({
       hasWorkingCopy,
-      repos,
+      repos: registry,
       tasks,
       broadcastEvent: (event) => events.push(event),
       forgeFor: (_repo: RepoView) => ({ contributions: operations, defaultBranch: branchReader }),
@@ -1190,6 +1198,141 @@ describe("approved once-per-project contribution consent", () => {
     expect(world.repos.get(world.repo.id)?.contribution).toBeUndefined();
     expect(world.withdrawn).toEqual([world.offer().id]);
     expect(world.create).not.toHaveBeenCalled();
+  });
+
+  // The ask: a project whose origin is a fork another owner keeps, such as a
+  // team's, which the sign-in can push to, records the repository it was forked
+  // from, so Settings, Projects, Target project offers Original project.
+  it("records a team fork's original project, holding nothing, and contributes upstream once chosen", async () => {
+    const world = await fixture();
+    // What GitHub reads for an organization's fork a member can push to
+    // (providers/github/contributions.test.ts).
+    world.operations.inspect = async () => ({
+      project: world.fork,
+      canPush: true,
+      owned: false,
+      parent: world.upstream,
+    });
+    const tasks = new TaskService({ db: world.db, strict: true });
+    const service = world.make(undefined, tasks);
+    await service.discover(world.repo.id);
+    expect(world.repos.get(world.repo.id)?.contribution).toEqual({
+      upstream: world.upstream,
+      fork: world.fork,
+      destination: "fork",
+    });
+    expect(world.cards).toEqual([]);
+    expect(world.repos.get(world.repo.id)?.origin).toBe(world.fork.origin);
+    const first = seedTask(tasks, {
+      id: "team-start",
+      title: "Update an example",
+      repoId: world.repo.id,
+      status: "queued",
+    });
+    expect(await service.prepareTask(first.id, tasks, false)).toBeUndefined();
+    expect(tasks.get(first.id)?.delivery?.publicationOrigin).toBe(world.fork.origin);
+    await service.choose(world.repo.id, "upstream");
+    expect(world.repos.get(world.repo.id)?.origin).toBe(world.upstream.origin);
+    const later = seedTask(tasks, {
+      id: "contribution-start",
+      title: "Contribute an example",
+      repoId: world.repo.id,
+      status: "queued",
+    });
+    expect(await service.prepareTask(later.id, tasks, false)).toBeUndefined();
+    expect(tasks.get(later.id)?.delivery).toMatchObject({
+      contribution: { destination: "upstream", fork: world.fork },
+      publicationOrigin: world.upstream.origin,
+      publicationPushOrigin: world.fork.origin,
+    });
+  });
+
+  // The same ask for a project held by the fork card: once its sign-in can push
+  // and it is itself a fork, it records its original project as a first read would.
+  it("records the original project of a held project that is a fork once the sign-in can push to it", async () => {
+    const world = await fixture(false);
+    const tasks = new TaskService({ db: world.db, strict: true });
+    const service = world.make(undefined, tasks);
+    await service.discover(world.repo.id);
+    const task = seedTask(tasks, {
+      id: "held-start",
+      title: "Update an example",
+      repoId: world.repo.id,
+      status: "queued",
+    });
+    expect(await service.prepareTask(task.id, tasks, false)).toContain(
+      "contribution card needs the captain's choice",
+    );
+    const raised = world.cards.length;
+    const original: ContributionProject = {
+      id: 7,
+      fullName: "maintainers/project",
+      origin: "https://github.com/maintainers/project.git",
+    };
+    world.operations.inspect = async () => ({
+      project: world.upstream,
+      canPush: true,
+      owned: false,
+      parent: original,
+    });
+    expect(await service.prepareTask(task.id, tasks, false)).toBeUndefined();
+    expect(world.repos.get(world.repo.id)?.contribution).toEqual({
+      upstream: original,
+      fork: world.upstream,
+      destination: "fork",
+    });
+    expect(world.withdrawn).toEqual([world.offer().id]);
+    expect(world.cards).toHaveLength(raised);
+    expect(tasks.get(task.id)?.delivery?.publicationOrigin).toBe(world.upstream.origin);
+    expect(world.create).not.toHaveBeenCalled();
+  });
+
+  // The same ask for a team fork added before the fix, which the earlier rule
+  // marked read with no route: the upgrade has it read again.
+  it("reads a project marked read with no route again after the upgrade, and keeps saved routes", async () => {
+    const dir = tmpUserData();
+    const older = openDatabase(dir, MIGRATIONS.indexOf(readRoutesAgain));
+    const world = await fixture(true, "github.com", older);
+    world.repos.markContributionChecked(world.repo.id);
+    const ownedFork = {
+      upstream: {
+        id: 50,
+        fullName: "examples/other",
+        origin: "https://github.com/examples/other.git",
+      },
+      fork: {
+        id: 51,
+        fullName: "contributor/other",
+        origin: "https://github.com/contributor/other.git",
+      },
+      destination: null,
+    };
+    seedProject(older, {
+      id: "other",
+      name: "other",
+      path: join(world.root, "other"),
+      setupKind: "adopt",
+      origin: ownedFork.fork.origin,
+    });
+    world.repos.setContribution("other", ownedFork);
+    older.close();
+    const db = openDatabase(dir);
+    databases.push(db);
+    const repos = new RepoRegistry(db, world.paths.fleetDir);
+    expect(repos.get(world.repo.id)?.contributionChecked).toBeUndefined();
+    expect(repos.get("other")?.contribution).toEqual(ownedFork);
+    world.operations.inspect = async () => ({
+      project: world.fork,
+      canPush: true,
+      owned: false,
+      parent: world.upstream,
+    });
+    await world.make(undefined, undefined, repos).discover(world.repo.id);
+    expect(repos.get(world.repo.id)?.contribution).toEqual({
+      upstream: world.upstream,
+      fork: world.fork,
+      destination: "fork",
+    });
   });
 
   // The captain chose Build locally for the fork card's Not now.

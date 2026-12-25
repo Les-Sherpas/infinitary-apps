@@ -138,6 +138,31 @@ describe("approved fork contribution route on GitHub", () => {
     expect(calls.every((call) => call.method === "GET")).toBe(true);
   });
 
+  // A project that is an organization's fork records its original project
+  // when the sign-in can push to it: GitHub reads such a fork as pushable,
+  // owned by someone other than the signed-in person, with its parent named.
+  it("reads an organization's fork a member can push to as pushable and not owned, with its parent", async () => {
+    const { forge, response } = fixture();
+    response.set("/repos/octocat/Hello-World", {
+      ...fork,
+      id: 220,
+      full_name: "examples-team/Hello-World",
+      clone_url: "https://github.com/examples-team/Hello-World.git",
+      owner: { id: 30, type: "Organization" },
+      permissions: { admin: true, maintain: true, push: true, triage: true, pull: true },
+    });
+    expect(await forge.contributions.inspect()).toEqual({
+      project: {
+        id: 220,
+        fullName: "examples-team/Hello-World",
+        origin: "https://github.com/examples-team/Hello-World.git",
+      },
+      canPush: true,
+      owned: false,
+      parent: { id: upstream.id, fullName: upstream.full_name, origin: upstream.clone_url },
+    });
+  });
+
   it("opens upstream using the fork's owner and repository, reads its branch, and keeps pictures local", async () => {
     const { forge, response, calls } = fixture(true);
     const branch = "contribute/fix";

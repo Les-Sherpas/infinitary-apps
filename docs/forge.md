@@ -147,12 +147,15 @@ Its project identity names the repository by its HTTPS clone address, `scm/<key>
 Its fork is a repository whose parent is the project, in a workspace the person administers (`/forks?role=admin`); a new fork goes to the person's own workspace, or the only one they administer, and with several to choose from nothing is sent and the refusal asks the person to make the fork on Bitbucket.
 A project the sign-in cannot push to uses an existing verified owned fork, or asks on an app-authored project-change card before creating one.
 Until that card is answered, every start and publication in the project waits, and each one reads the sign-in's push access again: once the sign-in can push, the saved route is cleared, the card is taken down and the project's tasks go on as ordinary pull requests.
+A project that is itself a fork records its original project instead, as a fork added as a project would.
 Not now on that card moves the change tasks it holds, those with no branch or working copy yet, to local-only delivery, so they start and end as local branches; the route stays, and a later task asks again.
 The project keeps the confirmed fork and reuses it; its route stores host project identities, not credentials.
 A create request is marked attempted before sending, so a lost response is reconciled by reading for the fork and is never automatically repeated.
 A definite refusal clears that attempt and permits another explicit consent-button attempt.
 A fork that the person adds as a project asks once whether changes should contribute to its original project or stay in the fork.
 Not now on that question does the same as on the fork card: the change tasks it holds move to local-only delivery, and a later task asks again.
+A fork another owner keeps, such as a team's, that the sign-in can push to records its original project with My fork as its target and asks nothing, so its tasks go where they went and none waits.
+A project an earlier build read with no route is read again once, at its next publication (`docs/saved-data/contribution-routes-read-again.md`).
 Settings → Projects exposes that choice as Target project, with Original project and My fork.
 The first destination choice works for an imported project with prepared working copies; those tasks keep their previous push and publication targets.
 A later destination change waits until the project's current code working copies finish.
