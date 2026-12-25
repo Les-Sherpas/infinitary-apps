@@ -2267,7 +2267,7 @@
     <string name="devicesReachNone">無法連到 %1$s。</string>
     <string name="devicesReachOrCommand">然後再要求一次，或用「在那裡執行指令」加入它。</string>
     <string name="devicesReachRoute">無法使用你的 SSH 設定為 %1$s 指定的路由，所以沒有在那裡輸入密碼。</string>
-    <string name="devicesReachRouteWhy">只有在直連路由或透過 nc -X 5 -x 這類 SOCKS5 用戶端時，Infinitary 才會輸入密碼，因為路由上的其他程式會在密碼旁邊執行。請在 SSH 設定中檢查此位址的 ProxyCommand 或 ProxyJump。</string>
+    <string name="devicesReachRouteWhy">只有在直連路由，或透過 Infinitary 自己連到 nc -X 5 -x 這類指令所指代理的 SOCKS5 串流時，Infinitary 才會輸入密碼，因為路由上的其他程式，或其他程式交給 SSH 的連線，會在密碼旁邊執行。請在 SSH 設定中檢查此位址的 ProxyCommand、ProxyJump 或 ProxyUseFdpass。</string>
     <string name="devicesReachSend">傳送 Infinitary 時，與 %1$s 的連線中斷了。</string>
     <string name="devicesReachSignIn">讀取 SSH 金鑰後，無法連到 %1$s 來登入。</string>
     <string name="devicesReachSignInPort">讀取 SSH 金鑰後，無法透過連接埠 %2$s 連到 %1$s 來登入。</string>

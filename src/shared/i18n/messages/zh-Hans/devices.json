@@ -308,7 +308,7 @@
   "devicesReachNone": "无法连接 {address}。",
   "devicesReachOrCommand": "然后再请求一次，或通过“在那里运行命令”添加它。",
   "devicesReachRoute": "无法使用你的 SSH 设置为 {address} 指定的路由，所以没有在那里输入密码。",
-  "devicesReachRouteWhy": "只有在直连路由或通过 nc -X 5 -x 这类 SOCKS5 客户端时，Infinitary 才会输入密码，因为路由上的其他程序会在密码旁边运行。请在 SSH 设置中检查此地址的 ProxyCommand 或 ProxyJump。",
+  "devicesReachRouteWhy": "只有在直连路由，或通过 Infinitary 自己连到 nc -X 5 -x 这类命令所指代理的 SOCKS5 流时，Infinitary 才会输入密码，因为路由上的其他程序，或其他程序交给 SSH 的连接，会在密码旁边运行。请在 SSH 设置中检查此地址的 ProxyCommand、ProxyJump 或 ProxyUseFdpass。",
   "devicesReachSend": "发送 Infinitary 时，与 {name} 的连接断开了。",
   "devicesReachSignIn": "读取 SSH 密钥后，无法连接 {address} 进行登录。",
   "devicesReachSignInPort": "读取 SSH 密钥后，无法通过端口 {port} 连接 {address} 进行登录。",

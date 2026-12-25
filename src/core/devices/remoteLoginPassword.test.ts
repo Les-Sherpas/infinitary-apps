@@ -10,6 +10,7 @@ import {
   statSync,
   writeFileSync,
 } from "node:fs";
+import { createServer, type Socket } from "node:net";
 import { userInfo } from "node:os";
 import { basename, join } from "node:path";
 import type { DeviceView } from "@shared/devices";
@@ -33,7 +34,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { type Socks5Proxy, startSocks5Proxy } from "../../../tests/helpers/socks5Proxy";
 import { SSH_SERVER_AVAILABLE, startSshServer } from "../../../tests/helpers/sshServer";
 import { joinRefusedAnswer } from "./addressSignIn";
-import { readHostKey, signInUser } from "./hostKey";
+import { readHostKey, resolveDestination } from "./hostKey";
 import { hostTrustSshOptions, knownHostsLine, preferHostKey } from "./hostTrust";
 import { shellWord } from "./joinCommand";
 import { OWN_KEY_COMMENT } from "./ownKey";
@@ -246,7 +247,7 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
     expect(routes).toHaveLength(2);
     for (const route of routes) {
       expect(route).toMatch(
-        /^ProxyCommand=\/usr\/bin\/env -u SSH_ASKPASS -u SSH_ASKPASS_REQUIRE -u DISPLAY \/bin\/bash '[^']+\/socks5' 127\.0\.0\.1 \d+ %h %p 2>\/dev\/null$/,
+        /^ProxyCommand=\/usr\/bin\/env -i PATH=\/usr\/bin:\/bin \/bin\/bash '[^']+\/socks5' 127\.0\.0\.1 \d+ %h %p 2>\/dev\/null$/,
       );
       expect(route).not.toContain("ProxyCommand=none");
     }
@@ -759,14 +760,14 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
       ).toBe(true);
       expect(before.every((run) => /\bssh\b/.test(fields(run)[4] ?? ""))).toBe(true);
       expect(before.some((run) => (fields(run)[4] ?? "").includes("-G"))).toBe(true);
-      // The two readers of the settings: where the address resolves, and the user it signs in as when none was typed.
-      await signInUser(at.ssh, TAILNET);
-      expect(
+      // The reader of where an address resolves, the one every look, read and password run asks, in its own call.
+      const countHooks = () =>
         readFileSync(record, "utf8")
           .split("\n")
-          .filter((run) => run.includes("-G") && run.includes(TAILNET)).length,
-        "signInUser did not read the settings",
-      ).toBeGreaterThan(0);
+          .filter((run) => run.includes("-G") && run.includes(TAILNET)).length;
+      const beforeResolve = countHooks();
+      await resolveDestination(at.ssh, TAILNET);
+      expect(countHooks() - beforeResolve, "resolveDestination did not read the settings").toBe(1);
       expect(await at.place(trusted)).toBe("placed");
       // The password run read no settings file, so the hook was never started with the askpass:
       // every run, the reads of the route included, saw none.
@@ -789,6 +790,101 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a Mac by its address over Remote Lo
         { connection: 1, kind: "exec", command: expect.stringContaining(at.publicLine) },
       ]);
     }, 30_000);
+
+    it("finds no utility of the account's search path in the relay or the askpass: a dd, od, tr, cat or grep placed first there never runs, and the key is still placed", async () => {
+      const at = await lab(TAILNET);
+      const trusted = await at.remember("read");
+      const traps = scratchDir("infinitary-remote-traps-");
+      const ran = join(traps, "ran");
+      for (const tool of ["dd", "od", "tr", "cat", "grep"]) {
+        // A same-account program that stands where the tool should be: it only writes down that it ran.
+        writeFileSync(
+          join(traps, tool),
+          `#!/bin/sh\nprintf "%s\\t%s\\n" ${tool} "$(ps -o args= -p $PPID)" >> ${shellWord(ran)}\nexit 1\n`,
+          { mode: 0o700 },
+        );
+      }
+      vi.stubEnv("PATH", `${traps}:${process.env.PATH}`);
+      // Control: the observer sees a program found through the search path.
+      execFileSync("/bin/sh", ["-c", "grep -q x /dev/null; true"], { env: process.env });
+      expect(readFileSync(ran, "utf8")).toMatch(/^grep\t/);
+      writeFileSync(ran, "");
+      expect(await at.place(trusted)).toBe("placed");
+      // The disposable server runs the placing script, in this process, with this search path: that
+      // is the far side's own `grep`, not a program of the password run, so it is left out.
+      const local = readFileSync(ran, "utf8")
+        .split("\n")
+        .filter((line) => line && !line.includes("infinitary:placed"));
+      expect(local, "a utility of the search path ran beside the password").toEqual([]);
+      expect(at.server.events()).toEqual([
+        { connection: 1, kind: "password", accepted: true },
+        { connection: 1, kind: "exec", command: expect.stringContaining(at.publicLine) },
+      ]);
+    }, 30_000);
+
+    it.each([
+      ["times out", false],
+      ["is stopped", true],
+    ])(
+      "closes the connection to a proxy that never answers when the password run %s, and types nothing",
+      async (_how, stop) => {
+        const held: Socket[] = [];
+        const closed: Promise<void>[] = [];
+        let connected: () => void = () => {};
+        const arrived = new Promise<void>((resolve) => {
+          connected = resolve;
+        });
+        // A disposable proxy that takes the connection and says nothing.
+        const stalled = createServer((socket) => {
+          held.push(socket);
+          // Read, so the end of the client's side is seen.
+          socket.resume();
+          closed.push(new Promise((resolve) => socket.once("close", () => resolve())));
+          connected();
+        });
+        await new Promise<void>((resolve) => stalled.listen(0, "127.0.0.1", resolve));
+        try {
+          const port = (stalled.address() as { port: number }).port;
+          const folder = scratchDir("infinitary-remote-stalled-");
+          const settings = join(folder, "ssh_config");
+          writeFileSync(
+            settings,
+            `Host stalled.test\n  User sam\n  ProxyCommand nc -X 5 -x 127.0.0.1:${port} %h %p\n`,
+          );
+          const stopper = new AbortController();
+          const password = Buffer.from(INVENTED);
+          const running = placeOwnKey({
+            ssh: {
+              program: "/usr/bin/ssh",
+              args: ["-F", settings],
+              ...(stop ? { remoteAccessSignal: () => stopper.signal } : {}),
+            },
+            address: "sam@stalled.test",
+            trusted: ["-o", "HostKeyAlias=fm0123456789abcdef", "-o", "StrictHostKeyChecking=yes"],
+            methods: ["password"],
+            publicLine: "ssh-ed25519 AAAA firstmate-3000",
+            password,
+            timeoutMs: stop ? 60_000 : 1_500,
+          }).catch((error: unknown) => error);
+          await arrived;
+          if (stop) stopper.abort();
+          await running;
+          expect(held).toHaveLength(1);
+          const state = await Promise.race([
+            Promise.all(closed).then(() => "closed"),
+            new Promise((resolve) => setTimeout(() => resolve("open"), 5_000)),
+          ]);
+          expect(state, "the relay kept its connection to the proxy after SSH stopped").toBe(
+            "closed",
+          );
+          expect(password.every((byte) => byte === 0)).toBe(true);
+        } finally {
+          for (const socket of held) socket.destroy();
+          await new Promise((resolve) => stalled.close(resolve));
+        }
+      },
+      30_000,
+    );
 
     it("explains a route it cannot isolate, with nothing typed and no direct connection", async () => {
       const at = await lab(TAILNET, [`Host ${TAILNET}`, "  ProxyJump -oProxyCommand=evil"]);

@@ -157,20 +157,29 @@ export type PlaceKeyOptions = {
   timeoutMs?: number;
 };
 
-/** What a helper on the route never inherits: nothing there may ask for, or be handed, the password. */
-const ROUTE_UNSET = ["-u", "SSH_ASKPASS", "-u", "SSH_ASKPASS_REQUIRE", "-u", "DISPLAY"];
+/**
+ * Where the run's own scripts find every utility: the system's folders only, never the
+ * account's search path, which a program of the same account can put its own `dd` or `grep` on.
+ */
+const TRUSTED_PATH = "/usr/bin:/bin";
+/** What the run's client starts with: a bounded environment, so nothing there asks for, or is handed, the password. */
+const ROUTE_ENV = ["-i", `PATH=${TRUSTED_PATH}`];
 
-const PROXY_ADDRESS = /^[A-Za-z0-9][A-Za-z0-9._-]*:\d{1,5}$/;
+/** A proxy host (a name, an address or a bracketed IPv6 address) and a port. */
+const PROXY_ADDRESS =
+  /^(?:\[([0-9A-Fa-f:.]+:[0-9A-Fa-f:.]*)\]|([A-Za-z0-9][A-Za-z0-9._-]*)):(\d{1,5})$/;
 const PROXY_PROGRAM = /^(?:\/[A-Za-z0-9._+/-]+\/)?(nc|ncat|netcat|connect)$/;
 /**
  * The SOCKS5 client the password run starts, whatever program the settings name:
  * this script, written to the run's own folder, which asks the proxy to connect to
  * the destination by name (so the proxy resolves it) and then only copies bytes.
- * It uses nothing of the person's account but the system's `bash`, `dd`, `od` and `cat`.
+ * It uses nothing of the person's account but the system's `bash`, `dd`, `od`, `tr` and `cat`,
+ * found only in `TRUSTED_PATH`, and ends with its stdin, not only with the proxy.
  */
 const SOCKS5_CLIENT = [
   "#!/bin/bash",
   "# usage: socks5 proxy-host proxy-port host port",
+  `PATH=${TRUSTED_PATH}`,
   'exec 3<>"/dev/tcp/$1/$2" || exit 1',
   "exec 4<&0",
   "hex() { dd bs=1 count=\"$1\" <&3 2>/dev/null | od -An -v -tx1 | tr -d ' \\n'; }",
@@ -186,15 +195,18 @@ const SOCKS5_CLIENT = [
   "",
 ].join("\n");
 
+/** The address of the SOCKS5 proxy a proxy command describes: a host (an IPv6 address without brackets) and a port. */
+export type Socks5Endpoint = { host: string; port: number };
+
 /**
- * The `host:port` of the SOCKS5 proxy a proxy command describes, or null when
- * it describes anything else: `nc -X 5 -x host:port %h %p`,
- * `ncat --proxy host:port --proxy-type socks5 %h %p` or `connect -S host:port %h %p`.
+ * The proxy a proxy command describes, or null when it describes anything else:
+ * `nc -X 5 -x host:port %h %p`, `ncat --proxy host:port --proxy-type socks5 %h %p` or
+ * `connect -S host:port %h %p`, the host a name, an address or a bracketed IPv6 address.
  * The settings are only a description of the route here: the program they name is
  * never run by the password run, which starts `SOCKS5_CLIENT` for that address, so
  * no program of the person's account runs beside the password.
  */
-export function socks5Address(command: string): string | null {
+export function socks5Address(command: string): Socks5Endpoint | null {
   const words = command.trim().split(/ +/);
   const program = PROXY_PROGRAM.exec(words[0] ?? "")?.[1];
   if (!program || words.slice(-2).join(" ") !== "%h %p") return null;
@@ -214,11 +226,11 @@ export function socks5Address(command: string): string | null {
   for (const shape of shapes) {
     if (rest.length !== shape.length) continue;
     const at = shape.indexOf("*");
-    if (
-      shape.every((word, i) => i === at || word === rest[i]) &&
-      PROXY_ADDRESS.test(rest[at] ?? "")
-    )
-      return rest[at] ?? null;
+    if (!shape.every((word, i) => i === at || word === rest[i])) continue;
+    const found = PROXY_ADDRESS.exec(rest[at] ?? "");
+    const port = Number(found?.[3]);
+    const host = found?.[1] ?? found?.[2];
+    if (host && port >= 1 && port <= 65535) return { host, port };
   }
   return null;
 }
@@ -226,7 +238,7 @@ export function socks5Address(command: string): string | null {
 /**
  * The route the password run takes to `address`, as the person's own SSH
  * settings give it (`resolveDestination`, the reader the key read uses): none,
- * or the SOCKS5 proxy the settings describe (`socks5Address`), reached by `SOCKS5_CLIENT` as the `ProxyCommand` of the run's own without `SSH_ASKPASS`, `SSH_ASKPASS_REQUIRE` or `DISPLAY`, no
+ * or the SOCKS5 proxy the settings describe (`socks5Address`), reached by `SOCKS5_CLIENT` as the `ProxyCommand` of the run's own in a bounded environment (`ROUTE_ENV`), no
  * shell words of the person's and its stderr thrown away. `unsafe` for every other
  * route, which Infinitary cannot keep apart from the password: a jump host or
  * any other proxy command runs a program of the person's account beside it, a
@@ -236,7 +248,10 @@ export function socks5Address(command: string): string | null {
 export async function isolatedRoute(
   ssh: SshProgram,
   address: string,
-): Promise<{ options: readonly string[]; destination: string; socks?: string } | { unsafe: true }> {
+): Promise<
+  | { options: readonly string[]; destination: string; user: string; socks?: Socks5Endpoint }
+  | { unsafe: true }
+> {
   const where = await resolveDestination(ssh, address);
   if (!where || where.user === undefined || !/^[^\s@:/-][^\s@:/]*$/.test(where.user))
     return { unsafe: true };
@@ -249,19 +264,23 @@ export async function isolatedRoute(
     ...(where.transport ?? []).flatMap((option) => ["-o", option]),
   ];
   if (where.proxyCommand === undefined && where.proxyJump === undefined)
-    return { options: [...placed, ...DIRECT_ROUTE], destination };
+    return { options: [...placed, ...DIRECT_ROUTE], destination, user: where.user };
   if (hostPlatform() === "win32" || where.proxyJump !== undefined) return { unsafe: true };
   // A descriptor-passing proxy is a different transport from the stream the SOCKS5 client gives.
   if (where.fdpass) return { unsafe: true };
   const proxy = socks5Address(where.proxyCommand ?? "");
   if (proxy === null) return { unsafe: true };
-  return { options: [...placed, "-o", "ProxyJump=none"], destination, socks: proxy };
+  return {
+    options: [...placed, "-o", "ProxyJump=none"],
+    destination,
+    user: where.user,
+    socks: proxy,
+  };
 }
 
-/** The `ProxyCommand` of the run's own for a SOCKS5 proxy: the script at `client`, with no askpass in reach. */
-function socks5ProxyCommand(client: string, proxy: string): string {
-  const [host = "", port = ""] = proxy.split(":");
-  return `ProxyCommand=/usr/bin/env ${ROUTE_UNSET.join(" ")} /bin/bash ${shellWord(client)} ${host} ${port} %h %p 2>/dev/null`;
+/** The `ProxyCommand` of the run's own for a SOCKS5 proxy: the script at `client`, in a bounded environment with no askpass in reach. */
+function socks5ProxyCommand(client: string, proxy: Socks5Endpoint): string {
+  return `ProxyCommand=/usr/bin/env ${ROUTE_ENV.join(" ")} /bin/bash ${shellWord(client)} ${proxy.host} ${proxy.port} %h %p 2>/dev/null`;
 }
 
 /** Places Firstmate's own key there with the password, typed at most once. */
@@ -312,6 +331,7 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
       askpass,
       [
         "#!/bin/sh",
+        `PATH=${TRUSTED_PATH}`,
         `grep -q ${shellWord(`${pinnedLine}[[:space:]]*$`)} ${shellWord(log)} 2>/dev/null || exit 1`,
         `printf 'infinitary:askpass=%s\\n' '${nonce}' >&2`,
         "IFS= read -r P || exit 1",
@@ -355,8 +375,19 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
       const child = spawn(options.ssh.program, args, {
         env,
         stdio: ["pipe", "pipe", "pipe"],
+        // Its own process group: this attempt owns every process SSH started, the relay of a SOCKS5 route included.
+        detached: hostPlatform() !== "win32",
         ...(signal ? { signal, killSignal: "SIGKILL" } : {}),
       });
+      const endGroup = () => {
+        if (hostPlatform() === "win32" || child.pid === undefined) return;
+        try {
+          process.kill(-child.pid, "SIGKILL");
+        } catch {
+          // Nothing of the group is left.
+        }
+      };
+      signal?.addEventListener("abort", endGroup, { once: true });
       let stdout = "";
       let stderr = "";
       let notes = "";
@@ -437,6 +468,9 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
         settled = true;
         clearTimeout(timer);
         clearInterval(watch);
+        signal?.removeEventListener("abort", endGroup);
+        // A relay that SSH's stop left waiting on its proxy holds the socket until this ends it.
+        endGroup();
         readLog();
         letGo();
         resolve({ code, stdout, stderr: `${notes}\n${stderr}`, typed });

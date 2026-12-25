@@ -1991,7 +1991,7 @@
 "devicesReachNone" = "%1$@ ist nicht erreichbar.";
 "devicesReachOrCommand" = "Frag dann erneut oder füge ihn mit „Dort einen Befehl ausführen“ hinzu.";
 "devicesReachRoute" = "Die Route, die deine SSH-Einstellungen für %1$@ festlegen, ließ sich nicht verwenden, deshalb wurde dort kein Passwort eingegeben.";
-"devicesReachRouteWhy" = "Infinitary gibt das Passwort nur auf einer direkten Route oder über einen SOCKS5-Client wie nc -X 5 -x ein, weil jedes andere Programm auf der Route daneben liefe. Prüfe ProxyCommand oder ProxyJump für diese Adresse in deinen SSH-Einstellungen.";
+"devicesReachRouteWhy" = "Infinitary gibt das Passwort nur auf einer direkten Route oder über einen eigenen SOCKS5-Strom zu dem Proxy ein, den ein Befehl wie nc -X 5 -x beschreibt, weil jedes andere Programm auf der Route oder eine Verbindung, die ein Programm an SSH übergibt, daneben liefe. Prüfe ProxyCommand, ProxyJump oder ProxyUseFdpass für diese Adresse in deinen SSH-Einstellungen.";
 "devicesReachSend" = "Die Verbindung zu %1$@ ist beim Senden von Infinitary abgebrochen.";
 "devicesReachSignIn" = "%1$@ war nach dem Lesen seines SSH-Schlüssels zum Anmelden nicht erreichbar.";
 "devicesReachSignInPort" = "%1$@ war an Port %2$@ nach dem Lesen seines SSH-Schlüssels zum Anmelden nicht erreichbar.";

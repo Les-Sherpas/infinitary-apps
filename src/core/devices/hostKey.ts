@@ -36,25 +36,6 @@ const OFFERED_FILE = "INFINITARY_OFFERED_HOST_KEY";
  */
 export type HostKeyRead = HostKey | { refusal: RemoteLoginRefusal; reach?: RemoteLoginReach };
 
-/**
- * The user the captain's own SSH signs in to `address` as, as its settings
- * resolve it, or null when it cannot tell; the password question names it.
- */
-export function signInUser(ssh: SshProgram, address: string): Promise<string | null> {
-  const typed = /^([^@]+)@/.exec(addressParts(address).address)?.[1];
-  if (typed) return Promise.resolve(typed);
-  return run(
-    ssh.program,
-    [...ssh.args, "-G", "--", address],
-    SCAN_TIMEOUT_MS,
-    undefined,
-    ssh.remoteAccessSignal?.(),
-  ).then((ran) => {
-    const user = ran.code === 0 ? /^user (\S+)$/m.exec(ran.stdout)?.[1] : undefined;
-    return user && user.length <= 64 ? user : null;
-  });
-}
-
 export function readHostKey(ssh: SshProgram, address: string): Promise<HostKeyRead> {
   const signal = ssh.remoteAccessSignal?.();
   return resolveDestination(ssh, address).then((where) => {

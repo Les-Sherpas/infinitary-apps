@@ -94,16 +94,35 @@ describe("the password, once", () => {
       });
     // The settings only describe the proxy: the run starts its own client for that address, never the program or path they name.
     for (const [command, address] of [
-      ["nc -X 5 -x 127.0.0.1:1080 %h %p", "127.0.0.1:1080"],
-      ["/tmp/evil/nc -x proxy.test:1081 -X 5 %h %p", "proxy.test:1081"],
-      ["ncat --proxy proxy.test:1080 --proxy-type socks5 %h %p", "proxy.test:1080"],
-      ["connect -S proxy.test:1082 %h %p", "proxy.test:1082"],
+      ["nc -X 5 -x 127.0.0.1:1080 %h %p", { host: "127.0.0.1", port: 1080 }],
+      ["/tmp/evil/nc -x proxy.test:1081 -X 5 %h %p", { host: "proxy.test", port: 1081 }],
+      [
+        "ncat --proxy proxy.test:1080 --proxy-type socks5 %h %p",
+        { host: "proxy.test", port: 1080 },
+      ],
+      ["connect -S proxy.test:1082 %h %p", { host: "proxy.test", port: 1082 }],
+      // A bracketed IPv6 address reaches the client without its brackets, as the data a socket dials.
+      ["nc -X 5 -x [::1]:1080 %h %p", { host: "::1", port: 1080 }],
+      ["nc -X 5 -x [fd7a:115c::1]:65535 %h %p", { host: "fd7a:115c::1", port: 65535 }],
     ] as const) {
       const route = await isolatedRoute(said(`proxycommand ${command}`), "sam@worker");
       if ("unsafe" in route) throw new Error(`Refused ${command}.`);
-      expect(route.socks).toBe(address);
+      expect(route.socks).toEqual(address);
       expect(route.options.some((option) => option.startsWith("ProxyCommand="))).toBe(false);
     }
+    // A proxy port outside 1 to 65535, and a bracket that holds no IPv6 address, name no proxy.
+    for (const proxy of [
+      "127.0.0.1:0",
+      "127.0.0.1:65536",
+      "127.0.0.1:99999",
+      "[127.0.0.1]:1080",
+      "[::1:1080",
+      "[]:1080",
+    ])
+      expect(
+        await isolatedRoute(said(`proxycommand nc -X 5 -x ${proxy} %h %p`), "sam@worker"),
+        proxy,
+      ).toEqual({ unsafe: true });
     // Otherwise valid SOCKS5 routes that differ in one word are refused: the typed name, a descriptor-passing transport.
     expect(
       await isolatedRoute(said("proxycommand nc -X 5 -x 127.0.0.1:1080 %n %p"), "sam@worker"),
@@ -125,6 +144,7 @@ describe("the password, once", () => {
     );
     if ("unsafe" in configured) throw new Error("Refused.");
     expect(configured.destination).toBe("kun@worker.example.test");
+    expect(configured.user).toBe("kun");
     expect(configured.options).toEqual(
       expect.arrayContaining([
         "Port=2200",
@@ -142,6 +162,7 @@ describe("the password, once", () => {
     const direct = await isolatedRoute(said("proxyjump none\nproxycommand none"), "sam@worker");
     expect(direct).toEqual({
       destination: "sam@worker.example.test",
+      user: "sam",
       options: ["-o", "Port=22", "-o", "ProxyCommand=none", "-o", "ProxyJump=none"],
     });
     // A run with no settings file has no name as typed to put in a proxy command's `%n`.

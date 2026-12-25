@@ -326,7 +326,7 @@
   "devicesReachNone": "Nepodařilo se spojit s adresou {address}.",
   "devicesReachOrCommand": "Pak se zeptejte znovu, nebo ho přidejte pomocí „Spustit tam příkaz“.",
   "devicesReachRoute": "Trasu, kterou vaše nastavení SSH určuje pro {address}, nešlo použít, a proto tam nebylo zadáno žádné heslo.",
-  "devicesReachRouteWhy": "Infinitary zadá heslo jen na přímé trase nebo přes klienta SOCKS5, například nc -X 5 -x, protože jakýkoli jiný program na trase by běžel vedle něj. Zkontrolujte ProxyCommand nebo ProxyJump pro tuto adresu v nastavení SSH.",
+  "devicesReachRouteWhy": "Infinitary zadá heslo jen na přímé trase nebo přes vlastní proud SOCKS5 k proxy, kterou popisuje příkaz jako nc -X 5 -x, protože jakýkoli jiný program na trase nebo spojení, které SSH předá jiný program, by běželo vedle něj. Zkontrolujte ProxyCommand, ProxyJump nebo ProxyUseFdpass pro tuto adresu v nastavení SSH.",
   "devicesReachSend": "Při odesílání Infinitary se přerušilo spojení s počítačem {name}.",
   "devicesReachSignIn": "Po přečtení klíče SSH se nepodařilo spojit s adresou {address} a přihlásit se.",
   "devicesReachSignInPort": "Po přečtení klíče SSH se nepodařilo spojit s adresou {address} na portu {port} a přihlásit se.",

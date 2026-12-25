@@ -2540,7 +2540,7 @@
     <string name="devicesReachNone">Nie udało się połączyć z adresem %1$s.</string>
     <string name="devicesReachOrCommand">Potem poproś ponownie albo dodaj go opcją „Uruchom tam polecenie”.</string>
     <string name="devicesReachRoute">Nie można użyć trasy, którą ustawienia SSH wskazują dla %1$s, więc nie wpisano tam żadnego hasła.</string>
-    <string name="devicesReachRouteWhy">Infinitary wpisuje hasło tylko na trasie bezpośredniej lub przez klienta SOCKS5, na przykład nc -X 5 -x, bo każdy inny program na trasie działałby obok niego. Sprawdź ProxyCommand lub ProxyJump dla tego adresu w ustawieniach SSH.</string>
+    <string name="devicesReachRouteWhy">Infinitary wpisuje hasło tylko na trasie bezpośredniej lub własnym strumieniem SOCKS5 do proxy opisanego poleceniem takim jak nc -X 5 -x, bo każdy inny program na trasie albo połączenie przekazane SSH przez inny program działałyby obok niego. Sprawdź ProxyCommand, ProxyJump lub ProxyUseFdpass dla tego adresu w ustawieniach SSH.</string>
     <string name="devicesReachSend">Połączenie z komputerem %1$s zostało zerwane podczas wysyłania Infinitary.</string>
     <string name="devicesReachSignIn">Po odczytaniu klucza SSH nie udało się połączyć z adresem %1$s, aby się zalogować.</string>
     <string name="devicesReachSignInPort">Po odczytaniu klucza SSH nie udało się połączyć z adresem %1$s na porcie %2$s, aby się zalogować.</string>

@@ -338,7 +338,7 @@
   "devicesReachNone": "تعذّر الوصول إلى {address}.",
   "devicesReachOrCommand": "ثم اطلب مجددًا، أو أضفه عبر تشغيل أمر هناك.",
   "devicesReachRoute": "تعذّر استخدام المسار الذي تحدده إعدادات SSH لديك للعنوان {address}، لذلك لم تُكتب أي كلمة مرور هناك.",
-  "devicesReachRouteWhy": "يكتب Infinitary كلمة المرور فقط على مسار مباشر أو عبر عميل SOCKS5 مثل nc -X 5 -x، لأن أي برنامج آخر على المسار سيعمل بجانبها. تحقق من ProxyCommand أو ProxyJump لهذا العنوان في إعدادات SSH.",
+  "devicesReachRouteWhy": "يكتب Infinitary كلمة المرور فقط على مسار مباشر أو عبر تدفق SOCKS5 خاص به إلى الوكيل الذي يصفه أمر مثل nc -X 5 -x، لأن أي برنامج آخر على المسار، أو اتصال يمرره برنامج آخر إلى SSH، سيعمل بجانبها. تحقق من ProxyCommand أو ProxyJump أو ProxyUseFdpass لهذا العنوان في إعدادات SSH.",
   "devicesReachSend": "انقطع الاتصال بـ {name} أثناء إرسال Infinitary.",
   "devicesReachSignIn": "تعذّر الوصول إلى {address} لتسجيل الدخول، بعد قراءة مفتاح SSH الخاص به.",
   "devicesReachSignInPort": "تعذّر الوصول إلى {address} في المنفذ {port} لتسجيل الدخول، بعد قراءة مفتاح SSH الخاص به.",

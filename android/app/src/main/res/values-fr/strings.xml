@@ -2449,7 +2449,7 @@
     <string name="devicesReachNone">Impossible de joindre %1$s.</string>
     <string name="devicesReachOrCommand">Puis redemandez, ou ajoutez-le avec Exécuter une commande là-bas.</string>
     <string name="devicesReachRoute">Impossible d\'utiliser la route que vos réglages SSH donnent à %1$s : aucun mot de passe n\'y a été saisi.</string>
-    <string name="devicesReachRouteWhy">Infinitary ne saisit le mot de passe que sur une route directe ou via un client SOCKS5 comme nc -X 5 -x, car tout autre programme de la route s\'exécuterait à côté. Vérifiez ProxyCommand ou ProxyJump pour cette adresse dans vos réglages SSH.</string>
+    <string name="devicesReachRouteWhy">Infinitary ne saisit le mot de passe que sur une route directe ou par son propre flux SOCKS5 vers le proxy que décrit une commande comme nc -X 5 -x, car tout autre programme de la route, ou une connexion qu\'un autre programme confie à SSH, s\'exécuterait à côté. Vérifiez ProxyCommand, ProxyJump ou ProxyUseFdpass pour cette adresse dans vos réglages SSH.</string>
     <string name="devicesReachSend">La connexion à %1$s a été coupée pendant l’envoi d’Infinitary.</string>
     <string name="devicesReachSignIn">Impossible de joindre %1$s pour se connecter, après la lecture de sa clé SSH.</string>
     <string name="devicesReachSignInPort">Impossible de joindre %1$s sur le port %2$s pour se connecter, après la lecture de sa clé SSH.</string>
