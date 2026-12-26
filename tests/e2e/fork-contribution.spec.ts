@@ -14,7 +14,7 @@ import {
   forkContribution,
   READ_CONTRIBUTION_STATUS,
 } from "./scenarios/forkContribution";
-import { showCard, shownCard } from "./stack";
+import { expectNoCard, showCard, shownCard } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
 
 /**
@@ -86,7 +86,7 @@ test("a contribution asks once for its fork, publishes text upstream and waits w
 });
 
 test("an imported owned fork asks its destination and the target setting works from the keyboard", async () => {
-  const world = await startContributionWorld(true);
+  const world = await startContributionWorld("own fork");
   try {
     const { page } = world.app;
     const title = CONTRIBUTION_WORDS.destinationTitle(world.repo.name);
@@ -119,6 +119,40 @@ test("an imported owned fork asks its destination and the target setting works f
           )?.origin,
       )
       .toBe(world.forge.fork.clone_url);
+    expect(world.forge.createCalls()).toBe(0);
+  } finally {
+    await world.close();
+  }
+});
+
+// The ask: a project whose origin is a team's fork, which the sign-in can push
+// to, records the repository it was forked from, so Settings, Projects, Target
+// project offers Original project.
+test("a team's fork records its original project and Target project switches to it from the keyboard", async () => {
+  const world = await startContributionWorld("team fork");
+  try {
+    const { page } = world.app;
+    const added = async () =>
+      (await page.evaluate(() => window.infinitary.repos.list())).find(
+        (repo) => repo.id === world.repo.id,
+      );
+    await expect.poll(async () => (await added())?.contribution?.destination).toBe("fork");
+    expect((await added())?.contribution?.upstream.fullName).toBe(world.forge.upstream.full_name);
+    expect((await added())?.contribution?.chosen).toBe(false);
+    await expectNoCard(page, CONTRIBUTION_WORDS.destinationTitle(world.repo.name));
+    await expectNoCard(page, CONTRIBUTION_WORDS.consentTitle(world.repo.name));
+    await page.getByRole("button", { name: "Settings", exact: true }).click();
+    await page.getByRole("tab", { name: "Projects", exact: true }).click();
+    const row = await openProject(page, world.repo.id);
+    const original = row.getByRole("radio", { name: CONTRIBUTION_WORDS.upstream, exact: true });
+    const fork = row.getByRole("radio", { name: CONTRIBUTION_WORDS.fork, exact: true });
+    await expect(fork).toBeChecked();
+    await focusOn(fork, { focusVisible: true });
+    await pressKey(fork, "ArrowLeft");
+    await expect(original).toBeChecked();
+    await expect.poll(async () => (await added())?.origin).toBe(world.forge.upstream.clone_url);
+    expect((await added())?.contribution?.destination).toBe("upstream");
+    expect((await added())?.contribution?.chosen).toBeUndefined();
     expect(world.forge.createCalls()).toBe(0);
   } finally {
     await world.close();

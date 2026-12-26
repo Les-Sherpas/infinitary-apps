@@ -8,12 +8,14 @@ import {
   contributionOriginMatches,
   contributionRouteSchema,
   contributionTransport,
+  routesWork,
 } from "@shared/contributions";
 import type { FmEvent } from "@shared/events";
 import { forgeOf } from "@shared/forge";
 import { type Said, said } from "@shared/i18n/said";
 import { deliveryForRecord, opensPullRequest, type RepoView } from "@shared/repos";
 import { type Forge, ForgeAllowanceSpent, ForgeError, ForgeWriteError } from "../forge";
+import type { ContributionFacts } from "../forge/contributions";
 import { escapeCardText } from "../orchestrator/cardText";
 import type { TaskService } from "../tasks/taskService";
 import { clearManagedOriginPush, git, preserveWorktreeRemotes, setManagedOriginPush } from "./git";
@@ -24,6 +26,69 @@ const stamp = (route: ContributionRoute) =>
   createHash("sha256").update(JSON.stringify(route)).digest("hex");
 
 const offerCardId = (repoId: string) => `card-project-contribution-${repoId}`;
+
+/**
+ * A fork the sign-in can push to records its parent as the original project.
+ * The person's own fork waits for their choice, as one they made to
+ * contribute. Another owner's, such as a team's, shows My fork unchosen: its
+ * tasks keep the project's own push settings and checks, nothing waits, and
+ * Settings offers Original project.
+ */
+function forkRoute(facts: ContributionFacts): ContributionRoute | undefined {
+  if (!facts.parent) return undefined;
+  if (facts.owned) return { upstream: facts.parent, fork: facts.project, destination: null };
+  return teamForkRoute(facts);
+}
+
+function teamForkRoute(facts: ContributionFacts): ContributionRoute | undefined {
+  return facts.parent && !facts.owned && facts.canPush === true
+    ? { upstream: facts.parent, fork: facts.project, destination: "fork", chosen: false }
+    : undefined;
+}
+
+/** Why a route cannot be this project's; undefined when it can. */
+function hostRefusal(repo: RepoView, route: ContributionRoute): Error | undefined {
+  if (
+    ![route.upstream, route.fork].some(
+      (project) => project && contributionOriginMatches(project, repo.origin, repo.host?.kind),
+    )
+  )
+    return new Error(
+      "The project's address changed. Read its contribution settings again before creating or using a fork.",
+    );
+  for (const project of [route.upstream, route.fork].filter((item) => item !== null)) {
+    const where = forgeOf(project.origin);
+    const url = new URL(project.origin);
+    if (
+      url.protocol !== "https:" ||
+      url.origin !==
+        (repo.origin?.startsWith("https://")
+          ? new URL(repo.origin).origin
+          : `https://${repo.host?.name}`) ||
+      url.username ||
+      url.password ||
+      where.host !== repo.host?.name ||
+      !contributionOriginMatches(project, project.origin, repo.host?.kind)
+    )
+      return new Error("The host did not confirm a fork on this project's own host.");
+  }
+  return undefined;
+}
+
+/** A project the sign-in cannot push to contributes through the person's fork, once there is one. */
+async function readRoute(
+  contributions: NonNullable<Pick<Forge, "contributions">["contributions"]>,
+): Promise<{ facts: ContributionFacts; route: ContributionRoute | undefined }> {
+  const facts = await contributions.inspect();
+  return {
+    facts,
+    route:
+      forkRoute(facts) ??
+      (facts.canPush === false
+        ? { upstream: facts.project, fork: await contributions.findFork(), destination: "upstream" }
+        : undefined),
+  };
+}
 
 /** Project-owned fork routing, with creation reachable only from an app-authored consent card. */
 export class ProjectContributions {
@@ -75,7 +140,7 @@ export class ProjectContributions {
       return undefined;
     const selected = this.options.repos.get(record.repoId);
     const route = selected?.contribution;
-    if (!route || !selected) return undefined;
+    if (!route || !selected || !routesWork(route)) return undefined;
     if (route.destination === null || !route.fork)
       return "The project's contribution card needs the captain's choice before this task can start, push or publish. Nothing was opened.";
     const preferredPush = await git(selected.path, [
@@ -106,11 +171,20 @@ export class ProjectContributions {
   private async discoverOnce(repoId: string): Promise<void> {
     const repo = this.options.repos.get(repoId);
     if (!repo?.origin || repo.kind !== "project") return;
-    if (!repo.contribution && repo.contributionChecked) return;
+    const refresh = !repo.contribution && repo.contributionChecked === true;
+    if (refresh && !this.options.repos.readsContributionAgain(repo.id)) return;
     if (repo.contribution) {
-      if (!repo.contribution.fork && (await this.canPushNow(repo))) this.release(repo);
-      else if (repo.contribution.destination === null || !repo.contribution.fork) this.offer(repo);
-      else {
+      if (!repo.contribution.fork) {
+        const facts = await this.readAgain(repo);
+        if (!this.answersFor(repo)) return;
+        // A project now read as the person's own fork keeps its hold: its
+        // route would be saved only after its working copies are prepared, a
+        // wait in which Settings can change the address.
+        if (facts?.canPush === true && !(facts.owned && facts.parent))
+          await this.release(repo, facts);
+        else this.offer(repo);
+      } else if (repo.contribution.destination === null) this.offer(repo);
+      else if (routesWork(repo.contribution)) {
         const project =
           repo.contribution.destination === "upstream"
             ? repo.contribution.upstream
@@ -122,28 +196,34 @@ export class ProjectContributions {
     }
     const contributions = this.options.forgeFor(repo).contributions;
     if (!contributions) return;
-    const facts = await contributions.inspect();
-    let route: ContributionRoute;
-    if (facts.owned && facts.parent) {
-      route = { upstream: facts.parent, fork: facts.project, destination: null };
-    } else if (facts.canPush === false) {
-      route = {
-        upstream: facts.project,
-        fork: await contributions.findFork(),
-        destination: "upstream",
-      };
-    } else {
+    if (refresh) {
+      await this.readAgainAfterUpgrade(repo, contributions);
+      return;
+    }
+    const read = await readRoute(contributions);
+    if (!this.answersFor(repo)) return;
+    if (!read.route) {
       this.options.repos.markContributionChecked(repo.id);
       return;
     }
+    await this.record(repo, read.facts.project, read.route);
+  }
+
+  private async record(
+    repo: RepoView,
+    project: ContributionProject,
+    route: ContributionRoute,
+  ): Promise<void> {
     this.checkHost(repo, route);
-    // Live tasks are recorded against the route being saved: recorded against
-    // the unrouted project instead, they would keep the original's push
-    // address and no contribution, and their story would need write access upstream.
-    await this.preservePrepared(repo, facts.project, route);
+    // Live tasks are recorded against a route that decides where work goes:
+    // recorded against the unrouted project instead, they would keep the
+    // original's push address and no contribution, and their story would need
+    // write access upstream. An unchosen route leaves them as they are.
+    if (routesWork(route)) await this.preservePrepared(repo, project, route);
     const saved = this.saveRoute(repo.id, route);
-    if (route.destination && route.fork) await this.choose(repo.id, route.destination);
-    else this.offer(saved);
+    if (route.destination === null || !route.fork) this.offer(saved);
+    // A route read as My fork is the project's own address, so nothing moves.
+    else if (route.destination === "upstream") await this.choose(repo.id, "upstream");
   }
 
   /**
@@ -151,46 +231,64 @@ export class ProjectContributions {
    * reads push access again: a sign-in granted push since the add needs no fork.
    * A host that cannot be read keeps the hold the saved route already makes.
    */
-  private async canPushNow(repo: RepoView): Promise<boolean> {
-    const facts = await this.options
+  private async readAgain(repo: RepoView): Promise<ContributionFacts | undefined> {
+    return this.options
       .forgeFor(repo)
       .contributions?.inspect()
       .catch(() => undefined);
-    return facts?.canPush === true && !(facts.owned && facts.parent);
   }
 
-  private release(repo: RepoView): void {
-    const updated = this.options.repos.markContributionChecked(repo.id);
+  /**
+   * Push access granted: a team's fork records its original project, and any
+   * other project drops the hold. The fork card goes only once the new answer
+   * is saved, so a refused route keeps both the hold and the card that
+   * explains it.
+   */
+  private async release(repo: RepoView, facts: ContributionFacts): Promise<void> {
+    const route = teamForkRoute(facts);
+    if (route) await this.record(repo, facts.project, route);
+    else this.announce(this.options.repos.markContributionChecked(repo.id));
     this.options.withdraw?.(offerCardId(repo.id), "push-access-granted");
-    this.announce(updated);
+  }
+
+  /**
+   * A host read answers for the address it was asked about, and Settings can
+   * change that address while the read waits (RepoRegistry.configure keeps or
+   * clears the saved route by its own rule). Each read checks this before it
+   * writes what it learned, so an answer for an address the project left saves
+   * no route, card or read mark on the address it has now.
+   */
+  private answersFor(repo: RepoView): boolean {
+    return this.options.repos.get(repo.id)?.origin === repo.origin;
   }
 
   private checkHost(repo: RepoView, raw: ContributionRoute): void {
-    const route = contributionRouteSchema.parse(raw);
-    if (
-      ![route.upstream, route.fork].some(
-        (project) => project && contributionOriginMatches(project, repo.origin, repo.host?.kind),
-      )
-    )
-      throw new Error(
-        "The project's address changed. Read its contribution settings again before creating or using a fork.",
-      );
-    for (const project of [route.upstream, route.fork].filter((item) => item !== null)) {
-      const where = forgeOf(project.origin);
-      const url = new URL(project.origin);
-      if (
-        url.protocol !== "https:" ||
-        url.origin !==
-          (repo.origin?.startsWith("https://")
-            ? new URL(repo.origin).origin
-            : `https://${repo.host?.name}`) ||
-        url.username ||
-        url.password ||
-        where.host !== repo.host?.name ||
-        !contributionOriginMatches(project, project.origin, repo.host?.kind)
-      )
-        throw new Error("The host did not confirm a fork on this project's own host.");
-    }
+    const refusal = hostRefusal(repo, contributionRouteSchema.parse(raw));
+    if (refusal) throw refusal;
+  }
+
+  /**
+   * The upgrade's read of a project an earlier build read with no route
+   * (docs/saved-data/contribution-routes-read-again.md) records only the
+   * team's fork that rule missed, whose route moves nothing until the person
+   * picks a target. Any other answer keeps the project as that build left
+   * it: a fork route or a fork card here would change where its existing work
+   * goes, or hold it, with nobody having chosen. A host that cannot be read
+   * keeps the mark, so the publication goes on and the next one reads again.
+   */
+  private async readAgainAfterUpgrade(
+    repo: RepoView,
+    contributions: NonNullable<Pick<Forge, "contributions">["contributions"]>,
+  ): Promise<void> {
+    const facts = await contributions.inspect().catch(() => undefined);
+    // The read replaces only the mark it was asked about: an address change
+    // clears that mark, even when the address is set back, and the project
+    // then waits for a first read.
+    if (!facts || !this.answersFor(repo) || !this.options.repos.readsContributionAgain(repo.id))
+      return;
+    const route = contributionRouteSchema.safeParse(teamForkRoute(facts));
+    if (route.success && !hostRefusal(repo, route.data)) this.saveRoute(repo.id, route.data);
+    else this.options.repos.markContributionChecked(repo.id);
   }
 
   private offer(repo: RepoView): void {
@@ -449,7 +547,7 @@ export class ProjectContributions {
       };
       this.options.tasks?.delivery.recordChangeEvidence(record.id, {
         ...evidence,
-        ...(route?.destination ? { contribution: route } : {}),
+        ...(route && routesWork(route) && route.destination ? { contribution: route } : {}),
       });
       if (copy)
         copies.push(
@@ -470,7 +568,7 @@ export class ProjectContributions {
   /** Before Settings changes an address/route or removes a project, release its managed push address. */
   async clearPushAddress(repoId: string): Promise<void> {
     const repo = this.options.repos.get(repoId);
-    if (!repo?.contribution) return;
+    if (!repo || !routesWork(repo.contribution)) return;
     await this.preservePrepared(repo);
     await clearManagedOriginPush(repo.path);
   }
@@ -543,9 +641,10 @@ export class ProjectContributions {
       ]);
     }
     this.options.repos.configure(repo.id, { origin });
+    const { chosen: _read, ...kept } = route;
     const updated = this.saveRoute(
       repo.id,
-      { ...route, destination },
+      { ...kept, destination },
       { notify, originChanged: repo.origin !== origin },
     );
     this.options.note(

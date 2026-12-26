@@ -10,7 +10,7 @@ Release names alone are not compatibility evidence.
 
 ## Contribution routes
 
-`repos.contribution_json` stores the verified upstream and owned fork identities, the selected destination, and whether a fork-creation request was attempted.
+`repos.contribution_json` stores the verified upstream and fork identities, the selected destination, whether the person chose it, and whether a fork-creation request was attempted.
 Existing projects have no route until discovery succeeds; adding the column changes no existing remote or destination on its own.
 An imported owned fork keeps a null destination until the person's choice, and an uncertain create request is reconciled by reading rather than sent again.
 A task captures its selected route and the host's contribution state on its delivery record.

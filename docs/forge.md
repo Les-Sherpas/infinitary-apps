@@ -146,16 +146,27 @@ Its fork is a repository forked from the project in the person's own project, fo
 Its project identity names the repository by its HTTPS clone address, `scm/<key>/<slug>`, so only a project read over HTTPS is offered a fork.
 Its fork is a repository whose parent is the project, in a workspace the person administers (`/forks?role=admin`); a new fork goes to the person's own workspace, or the only one they administer, and with several to choose from nothing is sent and the refusal asks the person to make the fork on Bitbucket.
 A project the sign-in cannot push to uses an existing verified owned fork, or asks on an app-authored project-change card before creating one.
-Until that card is answered, every start and publication in the project waits, and each one reads the sign-in's push access again: once the sign-in can push, the saved route is cleared, the card is taken down and the project's tasks go on as ordinary pull requests.
+Until that card is answered, every start and publication in the project waits, and each one reads the sign-in's push access again.
+Once the sign-in can push, a project that is no fork drops its route, and its tasks go on as ordinary pull requests; a team's fork records its original project, as below.
+A project the host now reads as the person's own fork keeps the hold and the fork card.
+The fork card is taken down only once that answer is saved.
 Not now on that card moves the change tasks it holds, those with no branch or working copy yet, to local-only delivery, so they start and end as local branches; the route stays, and a later task asks again.
 The project keeps the confirmed fork and reuses it; its route stores host project identities, not credentials.
 A create request is marked attempted before sending, so a lost response is reconciled by reading for the fork and is never automatically repeated.
 A definite refusal clears that attempt and permits another explicit consent-button attempt.
-A fork that the person adds as a project asks once whether changes should contribute to its original project or stay in the fork.
+A fork of the person's own that they add as a project asks once whether changes should contribute to its original project or stay in the fork.
 Not now on that question does the same as on the fork card: the change tasks it holds move to local-only delivery, and a later task asks again.
+A fork another owner keeps, such as a team's, that the sign-in can push to records its original project and shows My fork as its target without asking.
+Until the person picks a target, that route only informs Settings:
+its tasks keep the project's own address, the person's own push settings, a push rewrite included, and the project's checks, and none waits.
+An address change that leaves that fork, even for its original project, drops the unpicked route, and the next publication reads the new address as an add would.
+A host read still waiting when the address changes saves nothing, so its answer for the old address never lands on the new one.
+A project an earlier build read with no route is read again at its next publication (`docs/saved-data/contribution-routes-read-again.md`).
+That read records only a team's fork, as above;
+any other answer leaves the project as the earlier build read it, and a host that cannot be read leaves the publication as it was, with the next one reading again.
 Settings → Projects exposes that choice as Target project, with Original project and My fork.
 The first destination choice works for an imported project with prepared working copies; those tasks keep their previous push and publication targets.
-A later destination change waits until the project's current code working copies finish.
+A later destination change, including a team's fork's first switch to Original project, waits until the project's current code working copies finish.
 Equivalent origins retain their existing Git transport, while Settings address changes and project removal clear only contribution-managed push addresses.
 
 Contributing fetches the original project's default branch and pushes task branches through the fork using a task-owned native Git remote.
@@ -662,7 +673,8 @@ A project's clone address is the server's own HTTPS clone link with the account'
 - **Closing** declines the pull request at its version, and a branch is deleted through `branch-utils`.
 - **Its comments** are read from the pull request's activity ("Comments on a pull request"); the app's own marked comments are listed there too, posted (`POST .../comments` with `text`), and replaced or deleted at the version the server names, read just before (`PUT` with `version`, `DELETE ?version=`); a commit's files come from `GET .../commits/<id>/changes`.
 - **Its main branch's checks** are the build statuses on the default branch's head ("A main failure's wake").
-- **A contribution** opens its pull request from the person's fork (`fromRef.repository` names the fork), reads its branch there, and leaves its merge to the project's maintainers ("Contributing through an owned fork").
+- **A contribution** opens its pull request from the fork the sign-in pushes to (`fromRef.repository` names the fork) and reads its branch there.
+  It leaves its merge to the project's maintainers ("Contributing through an owned fork").
 - **No runs, logs or release files**: a check on Data Center is a build status another service posts, whose link names where its log is.
   `read_workflow` and `download_artifact` answer that in words naming the server (`Forge.noRunsWords`), and so does a release file sent through `github_write`.
 

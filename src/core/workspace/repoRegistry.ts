@@ -17,6 +17,7 @@ import {
   type ContributionRoute,
   contributionOriginMatches,
   contributionRouteSchema,
+  routesWork,
 } from "@shared/contributions";
 import { forgeOf, type KnownForgeHost } from "@shared/forge";
 import * as m from "@shared/i18n/messages.generated";
@@ -813,6 +814,19 @@ export class RepoRegistry {
   }
 
   /**
+   * JSON false is an earlier build's inspection with no route
+   * (`docs/saved-data/contribution-routes-read-again.md`): it reads as checked,
+   * and the next read under the current rule replaces it.
+   */
+  readsContributionAgain(id: string): boolean {
+    // i18n-exempt: a database statement, read by no person
+    const row = this.db.prepare("SELECT contribution_json FROM repos WHERE id = ?").get(id) as
+      | Pick<Row, "contribution_json">
+      | undefined;
+    return row?.contribution_json === "false";
+  }
+
+  /**
    * Change a repo's delivery posture, autonomy flag, and/or standing rigor
    * (delivery rigor phase 3). Standard is the standing default. The personal
    * workspace takes no policy at all: it is
@@ -891,13 +905,17 @@ export class RepoRegistry {
             id,
           );
         forgetProjectServers(this.db);
+        // An unchosen route describes the fork it was read from, so an
+        // address that leaves the fork, even for its original, drops it.
         if (
           changes.origin !== undefined &&
           origin !== repo.origin &&
           (!repo.contribution ||
-            ![repo.contribution.upstream, repo.contribution.fork].some(
-              (project) => project && contributionOriginMatches(project, origin, where.kind),
-            ))
+            !(
+              routesWork(repo.contribution)
+                ? [repo.contribution.upstream, repo.contribution.fork]
+                : [repo.contribution.fork]
+            ).some((project) => project && contributionOriginMatches(project, origin, where.kind)))
         )
           this.db.prepare("UPDATE repos SET contribution_json = NULL WHERE id = ?").run(id);
         if (changes.costLimit !== undefined)

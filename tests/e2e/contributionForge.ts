@@ -2,14 +2,17 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { STUB_LOGIN, startGitHubStub } from "./githubStub";
 
-/** Host-owned fork facts for the contribution journey, beside the shared ordinary forge. */
-export async function startContributionForge() {
+/**
+ * Host-owned fork facts for the contribution journey, beside the shared ordinary forge.
+ * The fork is the sign-in's own, or a team's that the sign-in can push to as a member.
+ */
+export async function startContributionForge(holder: "person" | "team" = "person") {
   const base = await startGitHubStub();
   const upstream = {
     id: 101,
     full_name: "examples/project",
     clone_url: "https://github.com/examples/project.git",
-    owner: { id: 1 },
+    owner: { id: 1, login: "examples", type: "Organization" },
     permissions: { push: false },
     default_branch: "main",
     private: false,
@@ -17,12 +20,16 @@ export async function startContributionForge() {
   };
   // Match the disposable sign-in fixture's identity, rather than another account.
   const user = { id: 2, login: STUB_LOGIN };
+  const owner =
+    holder === "person"
+      ? { ...user, type: "User" }
+      : { id: 3, login: "examples-team", type: "Organization" };
   const fork = {
     ...upstream,
     id: 102,
-    full_name: `${user.login}/project`,
-    clone_url: `https://github.com/${user.login}/project.git`,
-    owner: { id: user.id },
+    full_name: `${owner.login}/project`,
+    clone_url: `https://github.com/${owner.login}/project.git`,
+    owner,
     permissions: { push: true },
     fork: true,
     parent: upstream,

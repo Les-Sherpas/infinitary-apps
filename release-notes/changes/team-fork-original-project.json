@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "team-fork-original-project",
+      "kind": "fix",
+      "area": "projects",
+      "title": "A team's fork now offers its original project as Target project",
+      "body": "When a project is a fork that your sign-in can push to but that you don't own, such as your team's, Settings → Projects now shows Target project with My fork chosen, so you can send its changes to the project it was forked from. Until you pick Original project, its tasks push and open pull requests as they did before, with your own push settings, and a fork you added before this update is read again the next time it opens a pull request.",
+      "provenance": {
+        "origin": "change"
+      },
+      "picture": {
+        "dark": "team-fork-original-project-dark.webp",
+        "light": "team-fork-original-project-light.webp",
+        "alt": "Settings, Projects, a project's repository tab and Changes rows: Working branch, Where changes go set to pull requests, Target project with Original project and My fork, My fork chosen, Require pull request checks and Merges need a review"
+      }
+    }
+  ],
+  "exclusions": []
+}

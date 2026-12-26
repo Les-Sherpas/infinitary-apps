@@ -6,7 +6,7 @@ const upstream = {
   id: 1296269,
   full_name: "octocat/Hello-World",
   clone_url: "https://github.com/octocat/Hello-World.git",
-  owner: { id: 1 },
+  owner: { id: 1, login: "octocat", type: "User" },
   permissions: { push: false },
   default_branch: "main",
   visibility: "public",
@@ -17,7 +17,7 @@ const fork = {
   id: 210,
   full_name: "contributor/renamed-fork",
   clone_url: "https://github.com/contributor/renamed-fork.git",
-  owner: { id: 2 },
+  owner: { id: 2, login: "contributor", type: "User" },
   permissions: { push: true },
   fork: true,
   parent: upstream,
@@ -28,6 +28,7 @@ const head = "5a0874c2a566e422e3373b42c7e2c994cd3a5ab1";
 function fixture(
   source = false,
   token: () => Promise<string | undefined> = async () => "disposable-test-sign-in",
+  project = { owner: "octocat", name: "Hello-World" },
 ) {
   const calls: { path: string; method: string; body?: Record<string, unknown> }[] = [];
   const response = new Map<string, unknown>([
@@ -41,8 +42,7 @@ function fixture(
     {
       kind: "github",
       host: "github.com",
-      owner: "octocat",
-      name: "Hello-World",
+      ...project,
       dir: "",
       ...(source ? { source: { id: fork.id, fullName: fork.full_name } } : {}),
     },
@@ -136,6 +136,35 @@ describe("approved fork contribution route on GitHub", () => {
       parent: { id: upstream.id },
     });
     expect(calls.every((call) => call.method === "GET")).toBe(true);
+  });
+
+  // A project that is an organization's fork records its original project
+  // when the sign-in can push to it: GitHub reads such a fork as pushable,
+  // owned by someone other than the signed-in person, with its parent named.
+  it("reads an organization's fork a member can push to as pushable and not owned, with its parent", async () => {
+    const { forge, response, calls } = fixture(false, undefined, {
+      owner: "examples-team",
+      name: "Hello-World",
+    });
+    response.set("/repos/examples-team/Hello-World", {
+      ...fork,
+      id: 220,
+      full_name: "examples-team/Hello-World",
+      clone_url: "https://github.com/examples-team/Hello-World.git",
+      owner: { id: 30, login: "examples-team", type: "Organization" },
+      permissions: { admin: true, maintain: true, push: true, triage: true, pull: true },
+    });
+    expect(await forge.contributions.inspect()).toEqual({
+      project: {
+        id: 220,
+        fullName: "examples-team/Hello-World",
+        origin: "https://github.com/examples-team/Hello-World.git",
+      },
+      canPush: true,
+      owned: false,
+      parent: { id: upstream.id, fullName: upstream.full_name, origin: upstream.clone_url },
+    });
+    expect(calls.map((call) => call.path)).toContain("/repos/examples-team/Hello-World");
   });
 
   it("opens upstream using the fork's owner and repository, reads its branch, and keeps pictures local", async () => {

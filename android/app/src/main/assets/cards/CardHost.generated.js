@@ -350281,7 +350281,13 @@ ${startersHtml()}`;
     /** An imported owned fork waits for the person's choice, never a host guess. */
     destination: contributionDestinationSchema.nullable(),
     /** Written before a create request; an uncertain request is never sent twice. */
-    creationAttempted: boolean().optional()
+    creationAttempted: boolean().optional(),
+    /**
+     * False on a route read from the host, such as a team's fork the sign-in
+     * can push to, until the person picks a target: its tasks keep the
+     * project's own addresses, push settings and checks, as with no route.
+     */
+    chosen: literal(false).optional()
   });
   strictObject({
     number: number().int().positive(),

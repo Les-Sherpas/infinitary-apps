@@ -9,8 +9,14 @@ import { contributionGitHome } from "./homeFixtures";
 import { launchApp } from "./launch";
 import type { Scenario } from "./mockProvider";
 
-/** One isolated contributor, a public-looking upstream and a real local fork, with no real sign-ins. */
-export async function startContributionWorld(imported = false, scenarios: Scenario[] = []) {
+/**
+ * One isolated contributor, a public-looking upstream and a real local fork, with no real sign-ins.
+ * The project added is the upstream, or a fork that already exists: the person's own or a team's.
+ */
+export async function startContributionWorld(
+  imported: false | "own fork" | "team fork" = false,
+  scenarios: Scenario[] = [],
+) {
   const root = scratchDir("infinitary-fork-journey-");
   const homeDir = scratchDir("infinitary-fork-home-");
   const userDataDir = scratchDir("infinitary-fork-app-");
@@ -33,7 +39,7 @@ export async function startContributionWorld(imported = false, scenarios: Scenar
     "docs: improve the upstream example",
   ]);
   await git(seed.repoDir, ["push", "--quiet", upstreamDir, "main"]);
-  const forge = await startContributionForge();
+  const forge = await startContributionForge(imported === "team fork" ? "team" : "person");
   if (imported) forge.setExistingFork();
   contributionGitHome(homeDir, [
     { origin: forge.upstream.clone_url, local: upstreamDir },
