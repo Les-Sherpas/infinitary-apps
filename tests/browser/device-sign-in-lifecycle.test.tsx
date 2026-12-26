@@ -321,7 +321,7 @@ const steps = () => document.querySelectorAll('[data-sign-in-step="github.com"]'
 
 // Guards the bug where the home's own key for a second account reached the window as the host and
 // opened the GitHub Enterprise key form; a worker signed in as another account started nothing.
-test("a missing second GitHub.com account starts the host's device flow, draws its code once and ends with both accounts", async () => {
+test("a click on a missing second GitHub.com account's Sign in starts the host's device flow and draws its code once", async () => {
   const { bridge, publish, done } = await clickMissing(workerWith([OCTO]), {
     host: "github.com",
     account: "7310442",
@@ -792,7 +792,7 @@ test("a card's Sign in for an account on another computer starts its sign-in the
   }
 });
 
-// INF-8749: a card's Sign in for an account on a computer that is not in reach
+// A card's Sign in for an account on a computer that is not in reach
 // lands on its row, says why it waits under it, and starts once when the
 // computer is back while Settings stays open; a start the computer refuses
 // leaves its words under the row.

@@ -135,6 +135,7 @@ describe("a second GitHub.com account the move's destination lacks", () => {
       },
       secrets: {},
       devices: { keyPinOf: () => undefined },
+      leftovers: { keptJobs: () => () => {} },
     } as unknown as CoreServices;
     const hostCaps = { app: { packaged: false, version: "0.8.21-alpha.260" } } as HostCapabilities;
     const move = outgoingHomeMove(
