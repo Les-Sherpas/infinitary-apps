@@ -513,5 +513,7 @@ describe("the password, once", () => {
     expect(stopped.password.every((byte) => byte === 0)).toBe(true);
     expect(stopped.opens).toBeLessThanOrEqual(10);
     expect(stopped.took).toBeLessThan(5_000);
-  });
+    // Without the guard 75 reads queue behind each other and the run ends only after all of them: the
+    // time here lets it end and remove its folder, so a failing check says what broke and leaves nothing behind.
+  }, 90_000);
 });
