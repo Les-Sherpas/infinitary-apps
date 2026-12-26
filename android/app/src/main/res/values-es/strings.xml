@@ -5287,6 +5287,10 @@
         <item quantity="many">%1$s tareas de %2$s ahora se hacen en local, sin solicitud de incorporación de cambios.</item>
         <item quantity="other">%1$s tareas de %2$s ahora se hacen en local, sin solicitud de incorporación de cambios.</item>
     </plurals>
+    <string name="projectsContributionFork">Mi bifurcación</string>
+    <string name="projectsContributionNotSet">Sin definir</string>
+    <string name="projectsContributionTarget">Proyecto de destino</string>
+    <string name="projectsContributionUpstream">Proyecto original</string>
     <string name="projectsFolderHoldsSignIns">%1$s contiene inicios de sesión o claves propios de la app, que nunca se copian: indica una carpeta que no los contenga.</string>
     <string name="projectsFolderIsFile">%1$s es un archivo, no una carpeta: indica la carpeta del proyecto.</string>
     <string name="projectsFolderNotBundled">No se pudo empaquetar %1$s: %2$s.</string>

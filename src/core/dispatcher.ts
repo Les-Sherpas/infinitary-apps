@@ -532,13 +532,16 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:repos:batch-control": (repoId, control) =>
       services.batches.controlOrThrow(repoId, control),
     "inf:batches:list": () => batchesViewOf(services),
-    "inf:repos:configure": async (repoId, changes) => {
+    "inf:repos:configure": async (repoId, changes, fromSettings) => {
       if (changes.contributionDestination !== undefined) {
         const { contributionDestination, ...rest } = changes;
         const updated = await services.projectContributions.choose(
           repoId,
           contributionDestination,
-          false,
+          {
+            notify: false,
+            source: fromSettings ? "settings" : undefined,
+          },
         );
         if (Object.keys(rest).length === 0) return updated;
         changes = rest;

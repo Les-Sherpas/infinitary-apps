@@ -5,6 +5,10 @@
     "plural": "count",
     "other": "{count} tác vụ trong {project} hiện xây dựng cục bộ, không tạo pull request."
   },
+  "projectsContributionFork": "Bản fork của tôi",
+  "projectsContributionNotSet": "Chưa đặt",
+  "projectsContributionTarget": "Dự án đích",
+  "projectsContributionUpstream": "Dự án gốc",
   "projectsFolderHoldsSignIns": "{path} chứa thông tin đăng nhập hoặc khóa riêng của ứng dụng, vốn không bao giờ được sao chép: hãy chỉ ra một thư mục không chứa chúng.",
   "projectsFolderIsFile": "{path} là một tệp, không phải thư mục: hãy chỉ ra thư mục của dự án.",
   "projectsFolderNotBundled": "Không thể đóng gói {path}: {reason}.",

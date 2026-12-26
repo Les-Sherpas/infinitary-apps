@@ -295,6 +295,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | tag (a name a project gives one commit, such as v1.2.0) | тег | Git's own word, as Russian developer tools say it; "тег достигнут" for work a tag holds. |
 | tag (a project's name for a kind of task) | метка | As GitHub's Russian docs name labels; tagging a task is "пометить меткой", and a task "носит" its tags. |
 | Take over (become your first mate's computer) | Принять роль | The button; "взять работу на себя" or "подхватить" in a sentence. |
+| Target project / Original project / My fork / Not set | Целевой проект / Исходный проект / Мой форк / Не задано | The contribution target and the three values the change card shows. |
 | task | задача | Feminine. |
 | task board | доска задач | "Доска" alone for the board itself. |
 | task key (a project's task numbering, "INF") | префикс задач | Kept apart from "ключ", which unlocks something. |

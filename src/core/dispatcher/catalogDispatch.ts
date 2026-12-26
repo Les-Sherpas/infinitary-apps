@@ -57,7 +57,9 @@ import type { createActionTrail } from "./actionTrail";
 /** Each core request's handler, by channel, as `createCoreDispatcher` builds them. */
 export type CoreHandlers = {
   [C in Exclude<CoreInvokeChannel, WorkInvokeChannel>]: (
-    ...args: InvokeRequest<C>
+    ...args: C extends "inf:repos:configure"
+      ? [...InvokeRequest<C>, fromSettings?: boolean]
+      : InvokeRequest<C>
   ) => Promise<InvokeResponse<C>> | InvokeResponse<C>;
 };
 
@@ -203,6 +205,12 @@ export function createCatalogDispatch({
                   if (asked === channel)
                     keepSeveralTimes(channel, callArgs, actor, (id) =>
                       services.scheduler.saved(id),
+                    );
+                  // The exact-change card carries its snapshot and reports its own outcome.
+                  if (asked === channel && asked === "inf:repos:configure")
+                    return handlers[asked](
+                      ...(callArgs as InvokeRequest<"inf:repos:configure">),
+                      actor.kind === "captain" && actor.projectBefore === undefined,
                     );
                   return (handlers[asked as keyof CoreHandlers] as (...a: unknown[]) => unknown)(
                     ...callArgs,

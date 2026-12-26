@@ -4603,6 +4603,10 @@ projectSummaryWorking	count	count
 projectsAddressDiffers		
 projectsAddressKept		
 projectsContributionBuildLocally	count,project	count
+projectsContributionFork		
+projectsContributionNotSet		
+projectsContributionTarget		
+projectsContributionUpstream		
 projectsFolderHoldsSignIns	path	
 projectsFolderIsFile	path	
 projectsFolderNotBundled	path,reason	

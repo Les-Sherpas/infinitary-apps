@@ -4434,6 +4434,10 @@
 "projectSummaryRepositories" = "仓库";
 "projectsAddressDiffers" = "应用在此项目的文件夹中发现了与已保存地址不同的地址。";
 "projectsAddressKept" = "在你应用此更改之前，项目保留已保存的地址。";
+"projectsContributionFork" = "我的派生仓库";
+"projectsContributionNotSet" = "未设置";
+"projectsContributionTarget" = "目标项目";
+"projectsContributionUpstream" = "原始项目";
 "projectsFolderHoldsSignIns" = "%1$@ 包含应用自己的登录信息或密钥，这些永远不会被复制：请指定不含它们的文件夹。";
 "projectsFolderIsFile" = "%1$@ 是文件，不是文件夹：请指定项目的文件夹。";
 "projectsFolderNotBundled" = "无法打包 %1$@：%2$@。";

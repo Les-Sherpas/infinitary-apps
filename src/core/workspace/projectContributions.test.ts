@@ -142,6 +142,7 @@ async function fixture(imported = true, host = "github.com", saved?: AppDatabase
   };
   const cards: Omit<Card, "author" | "priority" | "status" | "createdAt">[] = [];
   const notes: string[] = [];
+  const noteOutcomes: string[] = [];
   const withdrawn: string[] = [];
   const events: FmEvent[] = [];
   const branchReader = vi.fn(async () => "main");
@@ -158,7 +159,10 @@ async function fixture(imported = true, host = "github.com", saved?: AppDatabase
       forgeFor: (_repo: RepoView) => ({ contributions: operations, defaultBranch: branchReader }),
       raise: (card) => cards.push(card),
       withdraw: (id) => withdrawn.push(id),
-      note: (text) => notes.push(typeof text === "string" ? text : englishOf(text)),
+      note: (text, outcome) => {
+        notes.push(typeof text === "string" ? text : englishOf(text));
+        if (outcome) noteOutcomes.push(outcome.outcome);
+      },
     });
   const offer = () => {
     const card = cards.at(-1);
@@ -190,6 +194,7 @@ async function fixture(imported = true, host = "github.com", saved?: AppDatabase
     branchReader,
     cards,
     notes,
+    noteOutcomes,
     withdrawn,
     events,
     make,
@@ -1173,6 +1178,7 @@ describe("approved once-per-project contribution consent", () => {
     expect(world.repos.get(world.repo.id)?.contribution?.destination).toBeNull();
     expect(world.create).not.toHaveBeenCalled();
     await service.answer(world.choose(world.cards[0], "contribute-upstream"));
+    expect(world.noteOutcomes).toEqual(["applied"]);
     expect(await service.prepareTask(snapshot.id, tasks, false)).toBeUndefined();
     expect(tasks.get(snapshot.id)?.delivery?.contribution?.destination).toBe("upstream");
     expect(world.repos.get(world.repo.id)?.origin).toBe(world.upstream.origin);
@@ -1215,6 +1221,7 @@ describe("approved once-per-project contribution consent", () => {
       CONTRIBUTION_WORDS.makeFork,
     );
     await service.answer(world.choose(world.cards[0], "make-fork"));
+    expect(world.noteOutcomes).toEqual(["applied"]);
     expect(world.create).toHaveBeenCalledTimes(1);
     await world.make().discover(world.repo.id);
     expect(world.create).toHaveBeenCalledTimes(1);

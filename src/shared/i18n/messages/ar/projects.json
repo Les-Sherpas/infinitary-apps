@@ -10,6 +10,10 @@
     "many": "{count} مهمةً في {project} تُنفَّذ الآن محليًا، دون طلب سحب.",
     "other": "{count} مهمة في {project} تُنفَّذ الآن محليًا، دون طلب سحب."
   },
+  "projectsContributionFork": "نسختي المتفرعة",
+  "projectsContributionNotSet": "غير محدد",
+  "projectsContributionTarget": "المشروع المستهدف",
+  "projectsContributionUpstream": "المشروع الأصلي",
   "projectsFolderHoldsSignIns": "يحوي {path} عمليات تسجيل الدخول أو المفاتيح الخاصة بالتطبيق، وهي لا تُنسخ أبدًا: سمِّ مجلدًا لا يحويها.",
   "projectsFolderIsFile": "‏{path} ملف وليس مجلدًا: سمِّ مجلد المشروع.",
   "projectsFolderNotBundled": "تعذّر تجميع {path}: {reason}.",

@@ -65,7 +65,7 @@ export function startHomeProjects({
     note: (text, outcome) => {
       const line = typeof text === "string" ? { text } : saidLine(text);
       broadcastEvent({ type: "firstmate_note", ...line });
-      notify({ facts: { kind: "project-change", outcome, title: line.text } });
+      if (outcome) notify({ facts: { kind: "project-change", ...outcome, title: line.text } });
     },
   });
   const projectSetups = new ProjectSetups({

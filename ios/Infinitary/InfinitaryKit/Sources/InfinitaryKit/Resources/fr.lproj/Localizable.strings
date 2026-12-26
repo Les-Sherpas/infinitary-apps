@@ -4434,6 +4434,10 @@
 "projectSummaryRepositories" = "Dépôts";
 "projectsAddressDiffers" = "L’app a trouvé dans le dossier de ce projet une adresse différente de celle qu’elle a enregistrée.";
 "projectsAddressKept" = "Tant que vous n’appliquez pas la modification, le projet garde son adresse enregistrée.";
+"projectsContributionFork" = "Mon fork";
+"projectsContributionNotSet" = "Non défini";
+"projectsContributionTarget" = "Projet cible";
+"projectsContributionUpstream" = "Projet d’origine";
 "projectsFolderHoldsSignIns" = "%1$@ contient les connexions ou les clés propres à l’app, qui ne sont jamais copiées : indique un dossier qui n’en contient pas.";
 "projectsFolderIsFile" = "%1$@ est un fichier, pas un dossier : indique le dossier du projet.";
 "projectsFolderNotBundled" = "%1$@ n’a pas pu être empaqueté : %2$@.";

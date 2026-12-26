@@ -5457,6 +5457,10 @@
         <item quantity="many">%1$s zadań w projekcie %2$s jest teraz budowanych lokalnie, bez pull requesta.</item>
         <item quantity="other">%1$s zadania w projekcie %2$s jest teraz budowane lokalnie, bez pull requesta.</item>
     </plurals>
+    <string name="projectsContributionFork">Mój fork</string>
+    <string name="projectsContributionNotSet">Nie ustawiono</string>
+    <string name="projectsContributionTarget">Projekt docelowy</string>
+    <string name="projectsContributionUpstream">Projekt oryginalny</string>
     <string name="projectsFolderHoldsSignIns">%1$s zawiera własne logowania lub klucze aplikacji, których nigdy się nie kopiuje: podaj folder, który ich nie zawiera.</string>
     <string name="projectsFolderIsFile">%1$s to plik, nie folder: podaj folder projektu.</string>
     <string name="projectsFolderNotBundled">Nie udało się spakować %1$s: %2$s.</string>

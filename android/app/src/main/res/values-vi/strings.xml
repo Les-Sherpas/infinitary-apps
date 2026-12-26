@@ -4947,6 +4947,10 @@
     <plurals name="projectsContributionBuildLocally">
         <item quantity="other">%1$s tác vụ trong %2$s hiện xây dựng cục bộ, không tạo pull request.</item>
     </plurals>
+    <string name="projectsContributionFork">Bản fork của tôi</string>
+    <string name="projectsContributionNotSet">Chưa đặt</string>
+    <string name="projectsContributionTarget">Dự án đích</string>
+    <string name="projectsContributionUpstream">Dự án gốc</string>
     <string name="projectsFolderHoldsSignIns">%1$s chứa thông tin đăng nhập hoặc khóa riêng của ứng dụng, vốn không bao giờ được sao chép: hãy chỉ ra một thư mục không chứa chúng.</string>
     <string name="projectsFolderIsFile">%1$s là một tệp, không phải thư mục: hãy chỉ ra thư mục của dự án.</string>
     <string name="projectsFolderNotBundled">Không thể đóng gói %1$s: %2$s.</string>

@@ -4434,6 +4434,10 @@
 "projectSummaryRepositories" = "存放庫";
 "projectsAddressDiffers" = "應用程式在此專案的資料夾中發現了與已儲存位址不同的位址。";
 "projectsAddressKept" = "在你套用此變更之前，專案會保留已儲存的位址。";
+"projectsContributionFork" = "我的衍生儲存庫";
+"projectsContributionNotSet" = "未設定";
+"projectsContributionTarget" = "目標專案";
+"projectsContributionUpstream" = "原始專案";
 "projectsFolderHoldsSignIns" = "%1$@ 包含應用程式自己的登入資訊或金鑰，這些永遠不會被複製：請指定不含它們的資料夾。";
 "projectsFolderIsFile" = "%1$@ 是檔案，不是資料夾：請指定專案的資料夾。";
 "projectsFolderNotBundled" = "無法打包 %1$@：%2$@。";

@@ -279,6 +279,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | tag (a name a project gives one commit, such as v1.2.0) | 標籤 | Git's word in GitHub's Traditional Chinese; the sentence names a pattern or the work it holds, which keeps it apart from a task's tag. |
 | tag (a project's name for a kind of task) | 標籤 | The catalog's word, as in 新增標籤 and 依標籤; Taiwan's everyday word for a label. A tab stays 分頁. Counter 個. |
 | take over (another computer's first mate) | 接手 | The Devices button and its confirm say the same. |
+| Target project / Original project / My fork / Not set | 目標專案 / 原始專案 / 我的衍生儲存庫 / 未設定 | The contribution target and the three values the change card shows. |
 | task | 任務 | Counter 項, as in 另一項任務. |
 | task board | 任務看板 | 看板 alone for the Board view. |
 | task key | 任務編號前綴 | The letters tasks are numbered with, such as {key}-1; 鍵 alone would read as a keyboard key. |

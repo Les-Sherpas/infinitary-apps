@@ -267,6 +267,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | tablet | 태블릿 | An iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | 태그 | Git's word, as Korean developer tools say it; the sentence names commits or patterns, which keeps it apart from a task's tag. |
 | tag (a project's name for a kind of task) | 태그 | The app's own word and the usual Korean software loanword, never 라벨; no plural form. "Tag a task" is 작업에 태그를 붙이다, taking one off is 태그를 떼다, "By tag" is 태그별. |
+| Target project / Original project / My fork / Not set | 대상 프로젝트 / 원본 프로젝트 / 내 포크 / 설정 안 됨 | The contribution target and the three values the change card shows. |
 | task | 작업 | |
 | task board | 작업 보드 | 보드 alone for the board itself. |
 | task key (a project's task numbering, "INF") | 작업 키 | The project's own key is 프로젝트의 키 |

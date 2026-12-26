@@ -5,6 +5,10 @@
     "plural": "count",
     "other": "{project} 中的 {count} 個任務現在改為在本機建置，不建立 pull request。"
   },
+  "projectsContributionFork": "我的衍生儲存庫",
+  "projectsContributionNotSet": "未設定",
+  "projectsContributionTarget": "目標專案",
+  "projectsContributionUpstream": "原始專案",
   "projectsFolderHoldsSignIns": "{path} 包含應用程式自己的登入資訊或金鑰，這些永遠不會被複製：請指定不含它們的資料夾。",
   "projectsFolderIsFile": "{path} 是檔案，不是資料夾：請指定專案的資料夾。",
   "projectsFolderNotBundled": "無法打包 {path}：{reason}。",

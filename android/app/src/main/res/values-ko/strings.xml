@@ -4947,6 +4947,10 @@
     <plurals name="projectsContributionBuildLocally">
         <item quantity="other">%2$s의 작업 %1$s개는 이제 끌어오기 요청 없이 로컬에서 진행됩니다.</item>
     </plurals>
+    <string name="projectsContributionFork">내 포크</string>
+    <string name="projectsContributionNotSet">설정 안 됨</string>
+    <string name="projectsContributionTarget">대상 프로젝트</string>
+    <string name="projectsContributionUpstream">원본 프로젝트</string>
     <string name="projectsFolderHoldsSignIns">%1$s에는 앱 자체의 로그인이나 키가 있으며, 이는 절대 복사되지 않습니다. 이를 포함하지 않는 폴더를 지정하세요.</string>
     <string name="projectsFolderIsFile">%1$s은(는) 폴더가 아니라 파일입니다. 프로젝트 폴더를 지정하세요.</string>
     <string name="projectsFolderNotBundled">%1$s을(를) 번들로 만들 수 없습니다: %2$s.</string>

@@ -8,6 +8,10 @@
     "many": "{count} úkolu v projektu {project} se teď zpracuje lokálně, bez pull requestu.",
     "other": "{count} úkolů v projektu {project} se teď zpracuje lokálně, bez pull requestu."
   },
+  "projectsContributionFork": "Můj fork",
+  "projectsContributionNotSet": "Nenastaveno",
+  "projectsContributionTarget": "Cílový projekt",
+  "projectsContributionUpstream": "Původní projekt",
   "projectsFolderHoldsSignIns": "{path} obsahuje vlastní přihlášení nebo klíče aplikace, které se nikdy nekopírují: zadejte složku, která je neobsahuje.",
   "projectsFolderIsFile": "{path} je soubor, ne složka: zadejte složku projektu.",
   "projectsFolderNotBundled": "{path} se nepodařilo zabalit: {reason}.",

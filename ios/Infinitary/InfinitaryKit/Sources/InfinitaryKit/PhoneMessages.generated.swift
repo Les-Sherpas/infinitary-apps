@@ -4609,6 +4609,10 @@ public enum PhoneMessages {
     public static func `projectsAddressDiffers`() -> String { PhoneWords.format("projectsAddressDiffers", []) }
     public static func `projectsAddressKept`() -> String { PhoneWords.format("projectsAddressKept", []) }
     public static func `projectsContributionBuildLocally`(`count`: Int, `project`: String) -> String { PhoneWords.format("projectsContributionBuildLocally", [`count`, `project`]) }
+    public static func `projectsContributionFork`() -> String { PhoneWords.format("projectsContributionFork", []) }
+    public static func `projectsContributionNotSet`() -> String { PhoneWords.format("projectsContributionNotSet", []) }
+    public static func `projectsContributionTarget`() -> String { PhoneWords.format("projectsContributionTarget", []) }
+    public static func `projectsContributionUpstream`() -> String { PhoneWords.format("projectsContributionUpstream", []) }
     public static func `projectsFolderHoldsSignIns`(`path`: String) -> String { PhoneWords.format("projectsFolderHoldsSignIns", [`path`]) }
     public static func `projectsFolderIsFile`(`path`: String) -> String { PhoneWords.format("projectsFolderIsFile", [`path`]) }
     public static func `projectsFolderNotBundled`(`path`: String, `reason`: String) -> String { PhoneWords.format("projectsFolderNotBundled", [`path`, `reason`]) }
@@ -14060,6 +14064,10 @@ extension PhoneWords {
         "projectsAddressDiffers": [],
         "projectsAddressKept": [],
         "projectsContributionBuildLocally": ["count", "project"],
+        "projectsContributionFork": [],
+        "projectsContributionNotSet": [],
+        "projectsContributionTarget": [],
+        "projectsContributionUpstream": [],
         "projectsFolderHoldsSignIns": ["path"],
         "projectsFolderIsFile": ["path"],
         "projectsFolderNotBundled": ["path", "reason"],
