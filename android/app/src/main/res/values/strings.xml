@@ -2357,6 +2357,8 @@
     <string name="devicesReachKeyUnread">Could not read the SSH key of %1$s on port %2$s.</string>
     <string name="devicesReachNone">Could not reach %1$s.</string>
     <string name="devicesReachOrCommand">Then ask again, or add it with Run a command there.</string>
+    <string name="devicesReachRoute">Could not use the route your SSH settings give %1$s, so no password was typed there.</string>
+    <string name="devicesReachRouteWhy">Infinitary types the password only on a direct route, or over its own SOCKS5 stream to the proxy a command such as nc -X 5 -x describes, because any other program on the route, or a connection another program hands to SSH, would run beside it. Check the ProxyCommand, ProxyJump or ProxyUseFdpass for this address in your SSH settings. A SOCKS5 route also needs the system programs bash, env, dd, od, tr and cat, so check that they are installed.</string>
     <string name="devicesReachSend">The connection to %1$s dropped while sending Infinitary.</string>
     <string name="devicesReachSignIn">Could not reach %1$s to sign in, after reading its SSH key.</string>
     <string name="devicesReachSignInPort">Could not reach %1$s on port %2$s to sign in, after reading its SSH key.</string>

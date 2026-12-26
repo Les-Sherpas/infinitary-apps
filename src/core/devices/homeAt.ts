@@ -93,6 +93,8 @@ export async function homeAt(
     ...(name ? { name } : {}),
     ...(changed ? { changed: true as const } : {}),
     ...more,
+    // A window that did not ask with `route` has a closed schema that does not know the step.
+    ...(more.reach?.step === "route" && !options.route ? { reach: undefined } : {}),
   });
   const asked = typed;
   const cancelled = () => reach.cancels.has(asked);

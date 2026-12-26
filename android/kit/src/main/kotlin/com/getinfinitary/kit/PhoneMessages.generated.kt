@@ -2086,6 +2086,8 @@ object PhoneMessages {
     fun `devicesReachKeyUnread`(`address`: String, `port`: String): String = PhoneWords.format("devicesReachKeyUnread", listOf(`address`, `port`))
     fun `devicesReachNone`(`address`: String): String = PhoneWords.format("devicesReachNone", listOf(`address`))
     fun `devicesReachOrCommand`(): String = PhoneWords.format("devicesReachOrCommand", listOf())
+    fun `devicesReachRoute`(`address`: String): String = PhoneWords.format("devicesReachRoute", listOf(`address`))
+    fun `devicesReachRouteWhy`(): String = PhoneWords.format("devicesReachRouteWhy", listOf())
     fun `devicesReachSend`(`name`: String): String = PhoneWords.format("devicesReachSend", listOf(`name`))
     fun `devicesReachSignIn`(`address`: String): String = PhoneWords.format("devicesReachSignIn", listOf(`address`))
     fun `devicesReachSignInPort`(`address`: String, `port`: String): String = PhoneWords.format("devicesReachSignInPort", listOf(`address`, `port`))

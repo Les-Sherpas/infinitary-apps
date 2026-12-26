@@ -319,6 +319,8 @@
   "devicesReachKeyUnread": "Não foi possível ler a chave SSH de {address} na porta {port}.",
   "devicesReachNone": "Não foi possível alcançar {address}.",
   "devicesReachOrCommand": "Depois peça de novo, ou adicione-o com Executar um comando lá.",
+  "devicesReachRoute": "Não foi possível usar a rota que suas configurações de SSH dão a {address}, então nenhuma senha foi digitada lá.",
+  "devicesReachRouteWhy": "O Infinitary só digita a senha em uma rota direta ou pelo próprio fluxo SOCKS5 até o proxy que um comando como nc -X 5 -x descreve, porque qualquer outro programa da rota, ou uma conexão que outro programa entrega ao SSH, rodaria ao lado dela. Confira ProxyCommand, ProxyJump ou ProxyUseFdpass para este endereço nas suas configurações de SSH. Uma rota SOCKS5 também precisa dos programas do sistema bash, env, dd, od, tr e cat, então confira se estão instalados.",
   "devicesReachSend": "A conexão com {name} caiu enquanto o Infinitary era enviado.",
   "devicesReachSignIn": "Não foi possível alcançar {address} para entrar, depois de ler a chave SSH dele.",
   "devicesReachSignInPort": "Não foi possível alcançar {address} na porta {port} para entrar, depois de ler a chave SSH dele.",

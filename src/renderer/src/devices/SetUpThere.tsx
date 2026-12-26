@@ -179,7 +179,11 @@ export function SetUpThere({ onCommands, onConnect, requests, ...props }: SetUpT
     let answer: HomeAtAnswer;
     underWay.current = at;
     try {
-      answer = await ask().homeAt(at, { ...agreed.current, ...(password ? { password } : {}) });
+      answer = await ask().homeAt(at, {
+        ...agreed.current,
+        ...(password ? { password } : {}),
+        route: true,
+      });
     } catch {
       answer = { refused: "failed", step: "key" };
     } finally {

@@ -313,6 +313,8 @@
   "devicesReachKeyUnread": "Der SSH-Schlüssel von {address} an Port {port} konnte nicht gelesen werden.",
   "devicesReachNone": "{address} ist nicht erreichbar.",
   "devicesReachOrCommand": "Frag dann erneut oder füge ihn mit „Dort einen Befehl ausführen“ hinzu.",
+  "devicesReachRoute": "Die Route, die deine SSH-Einstellungen für {address} festlegen, ließ sich nicht verwenden, deshalb wurde dort kein Passwort eingegeben.",
+  "devicesReachRouteWhy": "Infinitary gibt das Passwort nur auf einer direkten Route oder über einen eigenen SOCKS5-Strom zu dem Proxy ein, den ein Befehl wie nc -X 5 -x beschreibt, weil jedes andere Programm auf der Route oder eine Verbindung, die ein Programm an SSH übergibt, daneben liefe. Prüfe ProxyCommand, ProxyJump oder ProxyUseFdpass für diese Adresse in deinen SSH-Einstellungen. Eine SOCKS5-Route braucht außerdem die Systemprogramme bash, env, dd, od, tr und cat; prüfe, dass sie installiert sind.",
   "devicesReachSend": "Die Verbindung zu {name} ist beim Senden von Infinitary abgebrochen.",
   "devicesReachSignIn": "{address} war nach dem Lesen seines SSH-Schlüssels zum Anmelden nicht erreichbar.",
   "devicesReachSignInPort": "{address} war an Port {port} nach dem Lesen seines SSH-Schlüssels zum Anmelden nicht erreichbar.",

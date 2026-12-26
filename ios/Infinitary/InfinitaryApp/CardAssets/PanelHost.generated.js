@@ -81382,6 +81382,77 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Then ask again, or add it with Run a command there.`;
   }
+  function devicesReachRoute(input2) {
+    const address = input2.address;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر استخدام المسار الذي تحدده إعدادات SSH لديك للعنوان ${address}، لذلك لم تُكتب أي كلمة مرور هناك.`;
+      case "cs":
+        return `Trasu, kterou vaše nastavení SSH určuje pro ${address}, nešlo použít, a proto tam nebylo zadáno žádné heslo.`;
+      case "de":
+        return `Die Route, die deine SSH-Einstellungen für ${address} festlegen, ließ sich nicht verwenden, deshalb wurde dort kein Passwort eingegeben.`;
+      case "es":
+        return `No se pudo usar la ruta que tus ajustes de SSH dan a ${address}, así que no se escribió ninguna contraseña allí.`;
+      case "fr":
+        return `Impossible d'utiliser la route que vos réglages SSH donnent à ${address} : aucun mot de passe n'y a été saisi.`;
+      case "ja":
+        return `SSH 設定が ${address} に定めた経路を使えなかったため、パスワードは入力していません。`;
+      case "ko":
+        return `SSH 설정이 ${address}에 지정한 경로를 사용할 수 없어서 비밀번호를 입력하지 않았어요.`;
+      case "pl":
+        return `Nie można użyć trasy, którą ustawienia SSH wskazują dla ${address}, więc nie wpisano tam żadnego hasła.`;
+      case "pt-BR":
+        return `Não foi possível usar a rota que suas configurações de SSH dão a ${address}, então nenhuma senha foi digitada lá.`;
+      case "ru":
+        return `Не удалось использовать маршрут, который ваши настройки SSH задают для ${address}, поэтому пароль там не вводился.`;
+      case "vi":
+        return `Không thể dùng tuyến đường mà cài đặt SSH của bạn đặt cho ${address}, nên chưa nhập mật khẩu ở đó.`;
+      case "zh-Hans":
+        return `无法使用你的 SSH 设置为 ${address} 指定的路由，所以没有在那里输入密码。`;
+      case "zh-Hant":
+        return `無法使用你的 SSH 設定為 ${address} 指定的路由，所以沒有在那裡輸入密碼。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ ûšé ţĥé ŕöûţé ýöûŕ ŠŠĤ šéţţîñĝš ĝîṽé ${address}, šö ñö þáššŵöŕð ŵáš ţýþéð ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not use the route your SSH settings give ‬${address}‮, so no password was typed there.‬`;
+    }
+    return `Could not use the route your SSH settings give ${address}, so no password was typed there.`;
+  }
+  function devicesReachRouteWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يكتب Infinitary كلمة المرور فقط على مسار مباشر أو عبر تدفق SOCKS5 خاص به إلى الوكيل الذي يصفه أمر مثل nc -X 5 -x، لأن أي برنامج آخر على المسار، أو اتصال يمرره برنامج آخر إلى SSH، سيعمل بجانبها. تحقق من ProxyCommand أو ProxyJump أو ProxyUseFdpass لهذا العنوان في إعدادات SSH. ويحتاج مسار SOCKS5 أيضًا إلى برامج النظام bash وenv وdd وod وtr وcat، فتأكد من تثبيتها.`;
+      case "cs":
+        return `Infinitary zadá heslo jen na přímé trase nebo přes vlastní proud SOCKS5 k proxy, kterou popisuje příkaz jako nc -X 5 -x, protože jakýkoli jiný program na trase nebo spojení, které SSH předá jiný program, by běželo vedle něj. Zkontrolujte ProxyCommand, ProxyJump nebo ProxyUseFdpass pro tuto adresu v nastavení SSH. Trasa SOCKS5 navíc potřebuje systémové programy bash, env, dd, od, tr a cat, proto zkontrolujte, že jsou nainstalované.`;
+      case "de":
+        return `Infinitary gibt das Passwort nur auf einer direkten Route oder über einen eigenen SOCKS5-Strom zu dem Proxy ein, den ein Befehl wie nc -X 5 -x beschreibt, weil jedes andere Programm auf der Route oder eine Verbindung, die ein Programm an SSH übergibt, daneben liefe. Prüfe ProxyCommand, ProxyJump oder ProxyUseFdpass für diese Adresse in deinen SSH-Einstellungen. Eine SOCKS5-Route braucht außerdem die Systemprogramme bash, env, dd, od, tr und cat; prüfe, dass sie installiert sind.`;
+      case "es":
+        return `Infinitary solo escribe la contraseña en una ruta directa o por su propio flujo SOCKS5 hacia el proxy que describe un comando como nc -X 5 -x, porque cualquier otro programa de la ruta, o una conexión que otro programa entrega a SSH, se ejecutaría junto a ella. Revisa ProxyCommand, ProxyJump o ProxyUseFdpass para esta dirección en tus ajustes de SSH. Una ruta SOCKS5 también necesita los programas del sistema bash, env, dd, od, tr y cat, así que comprueba que estén instalados.`;
+      case "fr":
+        return `Infinitary ne saisit le mot de passe que sur une route directe ou par son propre flux SOCKS5 vers le proxy que décrit une commande comme nc -X 5 -x, car tout autre programme de la route, ou une connexion qu'un autre programme confie à SSH, s'exécuterait à côté. Vérifiez ProxyCommand, ProxyJump ou ProxyUseFdpass pour cette adresse dans vos réglages SSH. Une route SOCKS5 exige aussi les programmes système bash, env, dd, od, tr et cat ; vérifiez qu'ils sont installés.`;
+      case "ja":
+        return `Infinitary がパスワードを入力するのは、直接の経路か、nc -X 5 -x のようなコマンドが示すプロキシへの自前の SOCKS5 ストリーム経由のときだけです。経路上のほかのプログラムや、ほかのプログラムが SSH に渡す接続は、パスワードの隣で動いてしまうためです。SSH 設定でこのアドレスの ProxyCommand、ProxyJump または ProxyUseFdpass を確認してください。SOCKS5 経路にはシステムの bash、env、dd、od、tr、cat も必要なので、インストールされているか確認してください。`;
+      case "ko":
+        return `Infinitary는 직접 경로이거나 nc -X 5 -x 같은 명령이 가리키는 프록시로 가는 자체 SOCKS5 스트림을 거칠 때만 비밀번호를 입력해요. 경로의 다른 프로그램이나 다른 프로그램이 SSH에 넘기는 연결은 비밀번호 옆에서 실행되기 때문이에요. SSH 설정에서 이 주소의 ProxyCommand, ProxyJump 또는 ProxyUseFdpass를 확인하세요. SOCKS5 경로에는 시스템 프로그램 bash, env, dd, od, tr, cat도 필요하니 설치되어 있는지 확인하세요.`;
+      case "pl":
+        return `Infinitary wpisuje hasło tylko na trasie bezpośredniej lub własnym strumieniem SOCKS5 do proxy opisanego poleceniem takim jak nc -X 5 -x, bo każdy inny program na trasie albo połączenie przekazane SSH przez inny program działałyby obok niego. Sprawdź ProxyCommand, ProxyJump lub ProxyUseFdpass dla tego adresu w ustawieniach SSH. Trasa SOCKS5 wymaga też programów systemowych bash, env, dd, od, tr i cat, więc sprawdź, czy są zainstalowane.`;
+      case "pt-BR":
+        return `O Infinitary só digita a senha em uma rota direta ou pelo próprio fluxo SOCKS5 até o proxy que um comando como nc -X 5 -x descreve, porque qualquer outro programa da rota, ou uma conexão que outro programa entrega ao SSH, rodaria ao lado dela. Confira ProxyCommand, ProxyJump ou ProxyUseFdpass para este endereço nas suas configurações de SSH. Uma rota SOCKS5 também precisa dos programas do sistema bash, env, dd, od, tr e cat, então confira se estão instalados.`;
+      case "ru":
+        return `Infinitary вводит пароль только на прямом маршруте или по собственному потоку SOCKS5 к прокси, который описывает команда вроде nc -X 5 -x, потому что любая другая программа на маршруте или соединение, которое другая программа передаёт SSH, работали бы рядом с ним. Проверьте ProxyCommand, ProxyJump или ProxyUseFdpass для этого адреса в настройках SSH. Маршруту SOCKS5 также нужны системные программы bash, env, dd, od, tr и cat, поэтому проверьте, что они установлены.`;
+      case "vi":
+        return `Infinitary chỉ nhập mật khẩu trên tuyến trực tiếp hoặc qua luồng SOCKS5 riêng của nó tới proxy mà một lệnh như nc -X 5 -x mô tả, vì mọi chương trình khác trên tuyến, hoặc kết nối mà chương trình khác trao cho SSH, sẽ chạy ngay cạnh nó. Hãy kiểm tra ProxyCommand, ProxyJump hoặc ProxyUseFdpass cho địa chỉ này trong cài đặt SSH. Tuyến SOCKS5 còn cần các chương trình hệ thống bash, env, dd, od, tr và cat, nên hãy kiểm tra chúng đã được cài đặt.`;
+      case "zh-Hans":
+        return `只有在直连路由，或通过 Infinitary 自己连到 nc -X 5 -x 这类命令所指代理的 SOCKS5 流时，Infinitary 才会输入密码，因为路由上的其他程序，或其他程序交给 SSH 的连接，会在密码旁边运行。请在 SSH 设置中检查此地址的 ProxyCommand、ProxyJump 或 ProxyUseFdpass。SOCKS5 路由还需要系统程序 bash、env、dd、od、tr 和 cat，请确认它们已安装。`;
+      case "zh-Hant":
+        return `只有在直連路由，或透過 Infinitary 自己連到 nc -X 5 -x 這類指令所指代理的 SOCKS5 串流時，Infinitary 才會輸入密碼，因為路由上的其他程式，或其他程式交給 SSH 的連線，會在密碼旁邊執行。請在 SSH 設定中檢查此位址的 ProxyCommand、ProxyJump 或 ProxyUseFdpass。SOCKS5 路由還需要系統程式 bash、env、dd、od、tr 和 cat，請確認它們已安裝。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ţýþéš ţĥé þáššŵöŕð öñļý öñ á ðîŕéçţ ŕöûţé, öŕ öṽéŕ îţš öŵñ ŠÖÇĶŠ5 šţŕéáɱ ţö ţĥé þŕöẋý á çöɱɱáñð šûçĥ áš ñç -Ẋ 5 -ẋ ðéšçŕîƀéš, ƀéçáûšé áñý öţĥéŕ þŕöĝŕáɱ öñ ţĥé ŕöûţé, öŕ á çöññéçţîöñ áñöţĥéŕ þŕöĝŕáɱ ĥáñðš ţö ŠŠĤ, ŵöûļð ŕûñ ƀéšîðé îţ. Çĥéçķ ţĥé ÞŕöẋýÇöɱɱáñð, ÞŕöẋýĴûɱþ öŕ ÞŕöẋýÛšéƑðþášš ƒöŕ ţĥîš áððŕéšš îñ ýöûŕ ŠŠĤ šéţţîñĝš. Å ŠÖÇĶŠ5 ŕöûţé áļšö ñééðš ţĥé šýšţéɱ þŕöĝŕáɱš ƀášĥ, éñṽ, ðð, öð, ţŕ áñð çáţ, šö çĥéçķ ţĥáţ ţĥéý áŕé îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary types the password only on a direct route, or over its own SOCKS5 stream to the proxy a command such as nc -X 5 -x describes, because any other program on the route, or a connection another program hands to SSH, would run beside it. Check the ProxyCommand, ProxyJump or ProxyUseFdpass for this address in your SSH settings. A SOCKS5 route also needs the system programs bash, env, dd, od, tr and cat, so check that they are installed.‬`;
+    }
+    return `Infinitary types the password only on a direct route, or over its own SOCKS5 stream to the proxy a command such as nc -X 5 -x describes, because any other program on the route, or a connection another program hands to SSH, would run beside it. Check the ProxyCommand, ProxyJump or ProxyUseFdpass for this address in your SSH settings. A SOCKS5 route also needs the system programs bash, env, dd, od, tr and cat, so check that they are installed.`;
+  }
   function devicesReachSend(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -318698,6 +318769,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesReachKeyUnread,
     devicesReachNone,
     devicesReachOrCommand,
+    devicesReachRoute,
+    devicesReachRouteWhy,
     devicesReachSend,
     devicesReachSignIn,
     devicesReachSignInPort,
@@ -326754,6 +326827,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesReachKeyUnread": ["address", "port"],
     "devicesReachNone": ["address"],
     "devicesReachOrCommand": [],
+    "devicesReachRoute": ["address"],
+    "devicesReachRouteWhy": [],
     "devicesReachSend": ["name"],
     "devicesReachSignIn": ["address"],
     "devicesReachSignInPort": ["address", "port"],

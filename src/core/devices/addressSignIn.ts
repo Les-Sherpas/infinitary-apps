@@ -17,13 +17,29 @@ import {
 } from "@shared/remoteLogin";
 import { hostPlatform } from "../platform";
 import { readStandIns } from "../standIns";
-import { readHostKey, resolveDestination, signInUser } from "./hostKey";
+import { readHostKey, resolveDestination } from "./hostKey";
 import { sameHostKey } from "./hostTrust";
 import { writePrivate } from "./identity";
 import { PairingHostTrust } from "./pairingHostTrust";
 import { runSsh, SSH_FAILED, SSH_OPTIONS, type SshProgram, systemSsh } from "./ssh";
-import { type PasswordMethod, passwordMethods, placeOwnKey } from "./sshPassword";
+import { isolatedRoute, type PasswordMethod, passwordMethods, placeOwnKey } from "./sshPassword";
 import { sshRefusal } from "./sshRefusal";
+
+/**
+ * A refusal as Join by its address answers it: only a program that reads
+ * `reach` hears where it could not reach, and the `route` step only one that
+ * also asked with `route` (`route-refusal-step.md`), since an older reader's
+ * closed schema rejects a step it does not know.
+ */
+export function joinRefusedAnswer(
+  options: JoinAtOptions,
+  refusal: JoinAtRefusal,
+  reach: RemoteLoginReach | undefined,
+): { refused: JoinAtRefusal; reach?: RemoteLoginReach } {
+  return options.reach && reach && (reach.step !== "route" || options.route)
+    ? { refused: refusal, reach }
+    : { refused: refusal };
+}
 
 /**
  * A refusal, with the two lines the feed said.
@@ -143,9 +159,8 @@ export class AddressSignIn {
   async linkAt(text: string, options: JoinAtOptions, self: string | null): Promise<LinkAtAnswer> {
     const address = parseRemoteLoginAddress(text);
     if (!address) return { refused: "not-an-address" };
-    // Only a program that reads it hears where it could not reach.
     const refused = (refusal: JoinAtRefusal, reach: RemoteLoginReach | undefined) =>
-      options.reach && reach ? { refused: refusal, reach } : { refused: refusal };
+      joinRefusedAnswer(options, refusal, reach);
     const step = quietStep(address);
     try {
       const gated = await this.confirmHost(address, options.confirm);
@@ -196,7 +211,7 @@ export class AddressSignIn {
     const methods = ran.methods ?? null;
     if (methods?.length === 0) return { keyStop: "password-off" };
     if (hostPlatform() === "win32") return { keyStop: "key-refused" };
-    const user = await signInUser(this.options.ssh, address);
+    const user = await this.requireRoute(address, step);
     const question = { asks: "password" as const, address, ...(user ? { user } : {}) };
     if (!password) return question;
     const letIn = await this.letIn(address, methods, password, step);
@@ -204,6 +219,18 @@ export class AddressSignIn {
     ran = await attempt();
     if (keyRefused(ran)) return { keyStop: "key-not-taken" };
     return { ran };
+  }
+
+  /**
+   * Refuses, before any password is asked for, a route the password run would
+   * refuse (`isolatedRoute`): a question the run cannot use is not asked. It gives the user
+   * the question names, as that one reading of the settings resolved it, or null past the
+   * length a question shows.
+   */
+  async requireRoute(address: string, step: SignInStep): Promise<string | null> {
+    const route = await isolatedRoute(this.options.ssh, address);
+    if ("unsafe" in route) return step.refuse("unreachable", { reach: { step: "route" } });
+    return route.user.length <= 64 ? route.user : null;
   }
 
   /** One run of the fixed command there: its answer, or why SSH did not sign in. */
@@ -267,7 +294,9 @@ export class AddressSignIn {
       if (outcome === "off") return step.refuse("password-off");
       if (outcome === "other-system") return step.refuse("other-system");
       if (outcome !== "placed") {
-        const refused = await this.refusedOver(address, outcome.refusal);
+        const refused = outcome.reach
+          ? { refusal: outcome.refusal, reach: outcome.reach }
+          : await this.refusedOver(address, outcome.refusal);
         return step.refuse(refused.refusal, refused.reach ? { reach: refused.reach } : {});
       }
       try {

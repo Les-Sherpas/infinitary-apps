@@ -307,6 +307,8 @@
   "devicesReachKeyUnread": "Không thể đọc khóa SSH của {address} trên cổng {port}.",
   "devicesReachNone": "Không thể liên lạc với {address}.",
   "devicesReachOrCommand": "Sau đó hỏi lại, hoặc thêm máy bằng Chạy lệnh tại đó.",
+  "devicesReachRoute": "Không thể dùng tuyến đường mà cài đặt SSH của bạn đặt cho {address}, nên chưa nhập mật khẩu ở đó.",
+  "devicesReachRouteWhy": "Infinitary chỉ nhập mật khẩu trên tuyến trực tiếp hoặc qua luồng SOCKS5 riêng của nó tới proxy mà một lệnh như nc -X 5 -x mô tả, vì mọi chương trình khác trên tuyến, hoặc kết nối mà chương trình khác trao cho SSH, sẽ chạy ngay cạnh nó. Hãy kiểm tra ProxyCommand, ProxyJump hoặc ProxyUseFdpass cho địa chỉ này trong cài đặt SSH. Tuyến SOCKS5 còn cần các chương trình hệ thống bash, env, dd, od, tr và cat, nên hãy kiểm tra chúng đã được cài đặt.",
   "devicesReachSend": "Kết nối tới {name} bị ngắt khi đang gửi Infinitary.",
   "devicesReachSignIn": "Không thể liên lạc với {address} để đăng nhập sau khi đã đọc khóa SSH của máy.",
   "devicesReachSignInPort": "Không thể liên lạc với {address} trên cổng {port} để đăng nhập sau khi đã đọc khóa SSH của máy.",

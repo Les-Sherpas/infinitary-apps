@@ -476,10 +476,86 @@ Then the feed says "Letting Infinitary's own key in on sam@mini.local." and one 
 
 1. It runs only with the remembered check line (`hostTrustSshOptions`): with none, it is `host-unknown` and nothing starts.
    SSH checks the host key before it signs in, so a Mac that answers unlike the remembered one never sees the password.
-2. It asks nothing but the password, once: `BatchMode=no`, `PubkeyAuthentication=no`, `IdentityAgent=none`, one method (`password`, else `keyboard-interactive`), `NumberOfPasswordPrompts=1`, its own connection (`ControlPath=none`) and no proxy.
+2. It asks nothing but the password,
+   once:
+   `BatchMode=no`,
+   `PubkeyAuthentication=no`,
+   `IdentityAgent=none`,
+   one method (`password`,
+   else `keyboard-interactive`),
+   `NumberOfPasswordPrompts=1` and its own connection (`ControlPath=none`).
+   It keeps the route the captain's SSH settings give that address (`isolatedRoute`,
+   `src/core/devices/sshPassword.ts`),
+   read as the key read reads it (`resolveDestination`);
+   a route that cannot be read is refused,
+   never connected to directly.
+   Only a SOCKS5 proxy is kept (`socks5Address`):
+   the settings' `nc -X 5 -x host:port %h %p`,
+   `ncat --proxy host:port --proxy-type socks5 %h %p` or `connect -S host:port %h %p` describe it,
+   and nothing but the proxy's host (a name, an address or a bracketed IPv6 address) and its port, 1 to 65535, is read from them.
+   The run never starts the program the settings name:
+   its own `ProxyCommand` starts a small script of the run's (`socks5Client`, written with the proxy and the destination as its own quoted data,
+   so no word of the route is on a command line a shell reads;
+   a destination that is no name or address is refused,
+   in its 0700 folder,
+   `bash` with `/dev/tcp`) through `env -i PATH=/nonexistent`,
+   a bounded environment with no askpass, display or search path of the person's account,
+   which starts its `dd`, `od`, `tr` and `cat` only by the absolute paths `systemTools` verified,
+   which asks the proxy to connect to the destination by name, as `nc -X 5` does, and then only copies bytes, with its stderr thrown away.
+   Any other proxy command,
+   a jump host and a proxy command that passes the connection as a descriptor (`ProxyUseFdpass yes`) would run a program of the person's account beside the password,
+   which no file mode wall can keep from it,
+   so each is refused by name instead (below).
+   The refusal comes before the password question, in an add, Set up there and Join by its address alike, so a password is never asked for that the run could not use.
+   So no process on the route gets the askpass.
+   SSH's own notes go to a file of the run's (`ssh -E`),
+   apart from the stderr every program SSH starts shares,
+   so what the run's SOCKS5 client prints there can neither say the key matched nor that SSH signed in.
+   `systemTools` takes each of the relay's tools (`bash`, `env`, `dd`, `od`, `tr`, `cat`) from the first of `/usr/bin`,
+   `/bin`,
+   `/usr/local/bin` and a Nix profile's folder that holds one only root can change (`systemOwned`):
+   the file,
+   every folder above it,
+   and, for a link,
+   its target and the folders above that,
+   with a folder others may write allowed only when sticky,
+   as the Nix store is.
+   A route through a SOCKS5 proxy on a computer missing one is refused before the password is asked,
+   with the other unsupported routes; a direct route needs none.
+   The askpass names no tool at all: it reads the log with the shell's own `read` and matches the pin note itself.
+   The run starts SSH in its own process group and ends the whole group when SSH ends, is stopped or times out,
+   without waiting on a stream a descendant holds,
+   so a relay waiting on a proxy that does not answer never outlives it.
+   The askpass itself answers nothing until that file says the remembered key matched under its alias (`Host '…' is known and matches`),
+   so a program that runs it earlier gets no answer and reads no input.
+   The run reads no SSH settings file of its own (`-F /dev/null`) and starts its proxy command with `SHELL=/bin/sh`,
+   so no `Match exec` command,
+   `Include`d file or shell startup file of the person's settings runs beside the password.
+   The destination,
+   port,
+   user,
+   algorithm lists,
+   source binding and route come from `ssh -G` on the person's settings,
+   read before the run with no askpass in that SSH's environment.
+   Infinitary writes the password only after the same file said so,
+   so a Mac that answers unlike the remembered key,
+   and a route that asks early,
+   never gets it.
+   A route this cannot keep apart from the password,
+   a route that cannot be read, a jump host, a proxy command that is no SOCKS5 proxy or passes a descriptor, or any proxy on a Windows PC,
+   is refused with nothing typed,
+   as `unreachable` with the step `route`:
+   "Could not use the route your SSH settings give sam@mini.local,
+   so no password was typed there."
+   Windows reads no key through a proxy either, so a proxied address never reaches this step there.
 3. The password is never an argument, in the environment or in a file.
-   SSH asks for it through a small askpass script in a fresh 0700 folder (`SSH_ASKPASS`, `SSH_ASKPASS_REQUIRE=force`), which prints a word only this run knows on SSH's notes and reads one line from SSH's input, which it shares.
-   Infinitary writes the password there once, only on that word and only before SSH says it signed in, then ends that input and zeroes its copy.
+   SSH asks for it through a small askpass script in a fresh 0700 folder (`SSH_ASKPASS`,
+   `SSH_ASKPASS_REQUIRE=force`),
+   which,
+   after the log said the key matched,
+   prints a word only this run knows on stderr and reads one line from SSH's input,
+   which it shares.
+   Infinitary writes the password there once, only on that word and only before SSH's log says it signed in, then ends that input and zeroes its copy.
    The folder is deleted whatever happens.
 4. The remote command adds Infinitary's public key line to that user's `~/.ssh/authorized_keys` once, with the folder and the file only that user may change, on a system Infinitary is set up on over SSH only: a Mac or Linux (`other-system` otherwise).
 
@@ -649,6 +725,7 @@ Its second line names what to check, the private network among it, and on an add
 | Reading its SSH key | Nothing answered there in time, on Linux and Windows, whose wait at the port starts once the name has found an address (`portAnswer`) | "Nothing answered at kun@vps on port 22 when reading its SSH key." over a check of the address, the private network and its firewall |
 | Reading its SSH key | On a Mac, which never dials the port itself, since its local network privacy would ask; or where the name finds no address, or none within five seconds of Linux's or Windows' own dial | "Could not read the SSH key of kun@vps on port 22." over a check that its SSH server listens on that port and of the private network |
 | Signing in | A key read came first, as on every add and on an update or a change of address whose key is remembered, and SSH then could not reach it, or could not reach it to let Firstmate's own key in; the port is the one the person's SSH settings resolve, left out behind a proxy | "Could not reach kun@vps on port 22 to sign in, after reading its SSH key." |
+| Using its route | The password step could not read the route the person's SSH settings give that address, or keep it apart from the password: it is a jump host or a proxy command that is no SOCKS5 proxy, or the computer is a Windows PC, or the system programs the SOCKS5 stream needs are missing; nothing was typed | "Could not use the route your SSH settings give sam@mini.local, so no password was typed there." over "Infinitary types the password only on a direct route, or over its own SOCKS5 stream to the proxy a command such as nc -X 5 -x describes, because any other program on the route, or a connection another program hands to SSH, would run beside it. Check the ProxyCommand, ProxyJump or ProxyUseFdpass for this address in your SSH settings." |
 | Sending Infinitary | The connection dropped after the sign-in: while an add sends and starts Infinitary, once an update's download answers or SSH has read more of its copy than a pipe holds, or during an Ubuntu update after its package went there | "The connection to vps dropped while sending Infinitary." |
 
 An update or a change of address to a computer whose key is not remembered reads no key first, so SSH failing there keeps the bare "Could not reach sam@mini.local." with the same second line.

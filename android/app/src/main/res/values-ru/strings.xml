@@ -2539,6 +2539,8 @@
     <string name="devicesReachKeyUnread">Не удалось прочитать ключ SSH по адресу %1$s на порту %2$s.</string>
     <string name="devicesReachNone">Не удалось подключиться к адресу %1$s.</string>
     <string name="devicesReachOrCommand">Затем спросите снова или добавьте его через «Выполнить команду там».</string>
+    <string name="devicesReachRoute">Не удалось использовать маршрут, который ваши настройки SSH задают для %1$s, поэтому пароль там не вводился.</string>
+    <string name="devicesReachRouteWhy">Infinitary вводит пароль только на прямом маршруте или по собственному потоку SOCKS5 к прокси, который описывает команда вроде nc -X 5 -x, потому что любая другая программа на маршруте или соединение, которое другая программа передаёт SSH, работали бы рядом с ним. Проверьте ProxyCommand, ProxyJump или ProxyUseFdpass для этого адреса в настройках SSH. Маршруту SOCKS5 также нужны системные программы bash, env, dd, od, tr и cat, поэтому проверьте, что они установлены.</string>
     <string name="devicesReachSend">Подключение к компьютеру %1$s прервалось во время отправки Infinitary.</string>
     <string name="devicesReachSignIn">После чтения ключа SSH не удалось подключиться к адресу %1$s для входа.</string>
     <string name="devicesReachSignInPort">После чтения ключа SSH не удалось подключиться к адресу %1$s на порту %2$s для входа.</string>

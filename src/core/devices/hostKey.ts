@@ -4,7 +4,6 @@ import { createConnection, isIP } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { addressParts, type RemoteLoginReach, type RemoteLoginRefusal } from "@shared/remoteLogin";
-import { hostEnv } from "../hostEnv";
 import { hostPlatform } from "../platform";
 import { type HostKey, preferHostKey, RSA_HOST_KEY_ALGORITHMS } from "./hostTrust";
 import { type SshProgram, sshEnv, systemSshTool } from "./ssh";
@@ -37,25 +36,6 @@ const OFFERED_FILE = "INFINITARY_OFFERED_HOST_KEY";
  */
 export type HostKeyRead = HostKey | { refusal: RemoteLoginRefusal; reach?: RemoteLoginReach };
 
-/**
- * The user the captain's own SSH signs in to `address` as, as its settings
- * resolve it, or null when it cannot tell; the password question names it.
- */
-export function signInUser(ssh: SshProgram, address: string): Promise<string | null> {
-  const typed = /^([^@]+)@/.exec(addressParts(address).address)?.[1];
-  if (typed) return Promise.resolve(typed);
-  return run(
-    ssh.program,
-    [...ssh.args, "-G", "--", address],
-    SCAN_TIMEOUT_MS,
-    undefined,
-    ssh.remoteAccessSignal?.(),
-  ).then((ran) => {
-    const user = ran.code === 0 ? /^user (\S+)$/m.exec(ran.stdout)?.[1] : undefined;
-    return user && user.length <= 64 ? user : null;
-  });
-}
-
 export function readHostKey(ssh: SshProgram, address: string): Promise<HostKeyRead> {
   const signal = ssh.remoteAccessSignal?.();
   return resolveDestination(ssh, address).then((where) => {
@@ -81,7 +61,20 @@ export function readOwnHostKey(host = "127.0.0.1", port = 22): Promise<HostKeyRe
 export function resolveDestination(
   ssh: SshProgram,
   address: string,
-): Promise<{ host: string; port: number; proxied: boolean } | null> {
+): Promise<{
+  host: string;
+  port: number;
+  proxied: boolean;
+  /** The user the settings sign in as, when they say. */
+  user?: string;
+  /** The settings' own `ProxyCommand` and `ProxyJump` words, when they name one. */
+  proxyCommand?: string;
+  proxyJump?: string;
+  /** Whether the settings let a proxy command pass the connection as a descriptor. */
+  fdpass?: boolean;
+  /** The settings' own algorithm lists and source binding, as `Name=value` options: transport, never a command or a key. */
+  transport?: string[];
+} | null> {
   return run(
     ssh.program,
     [...ssh.args, "-G", "--", address],
@@ -95,7 +88,31 @@ export function resolveDestination(
     if (!host || host.startsWith("-") || !Number.isInteger(port) || port < 1 || port > 65535)
       return null;
     const proxied = /^(proxycommand|proxyjump) (?!none$)\S/m.test(ran.stdout);
-    return { host: host.replace(/^\[|\]$/g, ""), port, proxied };
+    const proxyCommand = /^proxycommand (?!none$)(\S.*)$/m.exec(ran.stdout)?.[1];
+    const proxyJump = /^proxyjump (?!none$)(\S.*)$/m.exec(ran.stdout)?.[1];
+    const user = /^user (\S+)$/m.exec(ran.stdout)?.[1];
+    const fdpass = /^proxyusefdpass (yes|no)$/m.exec(ran.stdout)?.[1];
+    const transport = [
+      // i18n-exempt: ssh option names, never shown to a person.
+      ["ciphers", "Ciphers"],
+      ["macs", "MACs"],
+      ["kexalgorithms", "KexAlgorithms"],
+      ["bindaddress", "BindAddress"],
+      ["bindinterface", "BindInterface"],
+    ].flatMap(([key, name]) => {
+      const list = new RegExp(`^${key} ([A-Za-z0-9@.,:+\\[\\]-]+)$`, "m").exec(ran.stdout)?.[1];
+      return list === undefined ? [] : [`${name}=${list}`];
+    });
+    return {
+      host: host.replace(/^\[|\]$/g, ""),
+      port,
+      proxied,
+      ...(user === undefined ? {} : { user }),
+      ...(proxyCommand === undefined ? {} : { proxyCommand }),
+      ...(proxyJump === undefined ? {} : { proxyJump }),
+      ...(fdpass === undefined ? {} : { fdpass: fdpass === "yes" }),
+      ...(transport.length === 0 ? {} : { transport }),
+    };
   });
 }
 
@@ -147,6 +164,7 @@ function readThroughProxy(
       // SSH fills in %t and %K itself, the key's type and its base64, and
       // reads the command's output as known hosts: it prints nothing.
       "-o",
+      // i18n-exempt: an ssh option running a shell snippet, never shown to a person.
       `KnownHostsCommand=/bin/sh -c 'echo "$0 $1" >> "$${OFFERED_FILE}"' %t %K`,
       "-o",
       "ForwardAgent=no",
@@ -409,7 +427,7 @@ function run(
   program: string,
   args: readonly string[],
   timeoutMs: number,
-  env: NodeJS.ProcessEnv = hostEnv(),
+  env: NodeJS.ProcessEnv = sshEnv(),
   signal?: AbortSignal,
 ): Promise<{ code: number | null; stdout: string; stderr: string }> {
   if (signal?.aborted) return Promise.resolve({ code: 255, stdout: "", stderr: "" });

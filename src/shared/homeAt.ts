@@ -31,6 +31,8 @@ export const homeAtOptionsSchema = z.strictObject({
   password: z.string().min(1).max(1024).optional(),
   /** Their yes to making an ordinary account named infinitary there, after a root sign-in. */
   account: z.literal(true).optional(),
+  /** The window reads the `route` step of a refusal's reach (`route-refusal-step.md`). */
+  route: z.literal(true).optional(),
 });
 export type HomeAtOptions = z.infer<typeof homeAtOptionsSchema>;
 

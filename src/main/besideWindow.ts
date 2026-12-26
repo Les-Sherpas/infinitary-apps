@@ -48,6 +48,7 @@ import { startReading } from "./startReading";
 import { LocalWindow, type LocalWindowOptions } from "./view/localWindow";
 import { answerOwnApp, OWN_APP } from "./view/ownApp";
 import { PairedClipboard } from "./view/pairedClipboard";
+import { ROUTE_REFUSAL_STEP, routeRefusalArgsFor } from "./view/routeRefusalArgs";
 import { ViewLook } from "./view/viewLook";
 import { ViewNotices } from "./view/viewNotices";
 import type { PreferenceSource } from "./windowSize";
@@ -771,7 +772,12 @@ export class BesideWindow {
           : answer
       ) as InvokeResponse<C>;
     }
-    const answer = await this.ask(channel, rawArgs, viewer);
+    // A first mate from before the route step refuses the option that asks for it.
+    const answer = await this.ask(
+      channel,
+      routeRefusalArgsFor(channel, rawArgs, this.window.homeChanges()),
+      viewer,
+    );
     if (channel === "inf:settings:dictation:get" || channel === "inf:settings:dictation:set")
       this.dictation = (answer as InvokeResponse<"inf:settings:dictation:get">).enabled;
     return answer;
@@ -788,11 +794,17 @@ export class BesideWindow {
     if (this.held) await this.held;
     const changes = this.window.homeChanges();
     if (!listsChange(changes, JOIN_BY_ADDRESS_BESIDE)) return { refused: "failed" };
-    // A first mate from before reads its options strictly, so it is asked no `reach`.
-    const { reach: _, ...asked } = options;
+    // A first mate from before reads its options strictly, so it is asked no `reach` or `route`.
+    const { reach: _, route: __, ...asked } = options;
     return this.window.dispatch("inf:devices:link-at", [
       address,
-      listsChange(changes, JOIN_BY_ADDRESS_REACH) ? { ...asked, reach: true } : asked,
+      listsChange(changes, JOIN_BY_ADDRESS_REACH)
+        ? {
+            ...asked,
+            reach: true,
+            ...(listsChange(changes, ROUTE_REFUSAL_STEP) ? { route: true } : {}),
+          }
+        : asked,
     ]);
   }
 

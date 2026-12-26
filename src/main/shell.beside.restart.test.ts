@@ -931,15 +931,33 @@ describe("the window beside a command's first mate, restarts and joins", () => {
     await expect(at.shell.joinAt("kun@studio", { confirm: "ED25519 SHA256:abc" })).resolves.toEqual(
       expect.objectContaining({ asks: "join" }),
     );
-    // That first mate lists `join-by-address-reach`, so it is asked where a refusal stopped too.
+    // That first mate lists `join-by-address-reach` and `route-refusal-step`, so it is asked where a refusal stopped, the route step included.
     expect(command.asked("inf:devices:link-at")).toEqual([
-      ["kun@studio", { confirm: "ED25519 SHA256:abc", reach: true }],
+      ["kun@studio", { confirm: "ED25519 SHA256:abc", reach: true, route: true }],
     ]);
     await expect(at.shell.joinHeld("join")).resolves.toEqual({ ok: true });
     await expect.poll(() => at.shell.thisMac().role).toBe("view");
     expect(at.starter.stop.mock.calls).toEqual([[{ forget: true, run: OWNED }]]);
     expect(at.starter.stopped).toEqual([OWNED]);
     expect(at.startCore).not.toHaveBeenCalled();
+  });
+
+  // The route refusal's `route` option: a command from before it refuses a request that carries it.
+  it("sends Set up there's route option only to a command whose first mate lists it", async () => {
+    for (const [changes, expected] of [
+      [undefined, { password: "x", route: true }],
+      [[], { password: "x" }],
+    ] as const) {
+      const command = commandRun();
+      await command.open(undefined, changes).settled();
+      const at = besideShell(command.doorDir, { starts: true });
+      await at.start();
+      await at.shell.dispatch("inf:devices:home-at", [
+        "kun@studio",
+        { password: "x", route: true },
+      ]);
+      expect(command.asked("inf:devices:home-at")).toEqual([["kun@studio", expected]]);
+    }
   });
 
   // The review of INF-4930: following along stops the command beside the window by itself, so

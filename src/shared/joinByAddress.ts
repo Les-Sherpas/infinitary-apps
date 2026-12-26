@@ -26,6 +26,11 @@ export const joinAtOptionsSchema = z.strictObject({
    * (`join-by-address-reach`); a first mate answers `reach` only when asked.
    */
   reach: z.literal(true).optional(),
+  /**
+   * The asking program also reads the `route` step of a reach
+   * (`route-refusal-step`); without it the refusal carries no reach.
+   */
+  route: z.literal(true).optional(),
 });
 export type JoinAtOptions = z.infer<typeof joinAtOptionsSchema>;
 
@@ -66,6 +71,7 @@ export const reachSchema: z.ZodType<RemoteLoginReach> = z.discriminatedUnion("st
     port: z.number().int().min(1).max(65535).optional(),
   }),
   z.strictObject({ step: z.literal("send") }),
+  z.strictObject({ step: z.literal("route") }),
 ]);
 
 /**

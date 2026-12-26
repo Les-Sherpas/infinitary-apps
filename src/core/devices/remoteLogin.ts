@@ -51,7 +51,6 @@ import {
 } from "./farSystems";
 import { fuseMountLimit } from "./fuseMountLimit";
 import { type HomeReach, homeAt } from "./homeAt";
-import { signInUser } from "./hostKey";
 import { type Locality, type LocalityChallenge, placeLocalityChallenge } from "./locality";
 import type { DevicePairing, SshCleanup } from "./pairing";
 import {
@@ -332,7 +331,7 @@ export class RemoteLogin {
         if ("refusal" in look && look.refusal === "key-refused") {
           const methods = look.methods ?? null;
           if (methods?.length === 0) return step.refuse("password-off");
-          const user = await signInUser(this.options.ssh, address);
+          const user = await this.signIn.requireRoute(address, step);
           const asked = { asks: "password" as const, address, ...(user ? { user } : {}) };
           if (!options.password) return asked;
           const letIn = await this.signIn.letIn(address, methods, options.password, step);

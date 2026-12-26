@@ -18106,6 +18106,10 @@
               "account": {
                 "type": "boolean",
                 "const": true
+              },
+              "route": {
+                "type": "boolean",
+                "const": true
               }
             },
             "additionalProperties": false
@@ -18381,6 +18385,18 @@
                       "step": {
                         "type": "string",
                         "const": "send"
+                      }
+                    },
+                    "required": [
+                      "step"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "type": "string",
+                        "const": "route"
                       }
                     },
                     "required": [
@@ -34455,6 +34471,10 @@
               "reach": {
                 "type": "boolean",
                 "const": true
+              },
+              "route": {
+                "type": "boolean",
+                "const": true
               }
             },
             "additionalProperties": false
@@ -34664,6 +34684,18 @@
                       "step": {
                         "type": "string",
                         "const": "send"
+                      }
+                    },
+                    "required": [
+                      "step"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "type": "string",
+                        "const": "route"
                       }
                     },
                     "required": [

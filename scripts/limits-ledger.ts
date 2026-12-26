@@ -530,6 +530,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/devices/relay.ts": {
     SAID_MAX: physical("clipped to 1 KiB; the rest of nc's stderr is not kept"),
   },
+  "src/core/devices/sshPassword.ts": {
+    LINK_LIMIT: outside(
+      "a tool path through more than 40 links (Linux's own limit) is not trusted; the run refuses the route before the password question, naming the missing relay tool",
+    ),
+  },
   "src/core/devices/ssh.ts": {
     SOCKET_PATH_LIMIT: outside("refused in words: folder too deep for a socket; it lives under /tmp"),
   },

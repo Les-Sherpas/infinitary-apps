@@ -2124,6 +2124,8 @@
   {"said":{"m":"devicesReachKeyUnread","a":{"address":"‹address›","port":"‹port›"}},"words":"Could not read the SSH key of ‹address› on port ‹port›."},
   {"said":{"m":"devicesReachNone","a":{"address":"‹address›"}},"words":"Could not reach ‹address›."},
   {"said":{"m":"devicesReachOrCommand"},"words":"Then ask again, or add it with Run a command there."},
+  {"said":{"m":"devicesReachRoute","a":{"address":"‹address›"}},"words":"Could not use the route your SSH settings give ‹address›, so no password was typed there."},
+  {"said":{"m":"devicesReachRouteWhy"},"words":"Infinitary types the password only on a direct route, or over its own SOCKS5 stream to the proxy a command such as nc -X 5 -x describes, because any other program on the route, or a connection another program hands to SSH, would run beside it. Check the ProxyCommand, ProxyJump or ProxyUseFdpass for this address in your SSH settings. A SOCKS5 route also needs the system programs bash, env, dd, od, tr and cat, so check that they are installed."},
   {"said":{"m":"devicesReachSend","a":{"name":"‹name›"}},"words":"The connection to ‹name› dropped while sending Infinitary."},
   {"said":{"m":"devicesReachSignIn","a":{"address":"‹address›"}},"words":"Could not reach ‹address› to sign in, after reading its SSH key."},
   {"said":{"m":"devicesReachSignInPort","a":{"address":"‹address›","port":"‹port›"}},"words":"Could not reach ‹address› on port ‹port› to sign in, after reading its SSH key."},

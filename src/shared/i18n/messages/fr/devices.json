@@ -319,6 +319,8 @@
   "devicesReachKeyUnread": "Impossible de lire la clé SSH de {address} sur le port {port}.",
   "devicesReachNone": "Impossible de joindre {address}.",
   "devicesReachOrCommand": "Puis redemandez, ou ajoutez-le avec Exécuter une commande là-bas.",
+  "devicesReachRoute": "Impossible d'utiliser la route que vos réglages SSH donnent à {address} : aucun mot de passe n'y a été saisi.",
+  "devicesReachRouteWhy": "Infinitary ne saisit le mot de passe que sur une route directe ou par son propre flux SOCKS5 vers le proxy que décrit une commande comme nc -X 5 -x, car tout autre programme de la route, ou une connexion qu'un autre programme confie à SSH, s'exécuterait à côté. Vérifiez ProxyCommand, ProxyJump ou ProxyUseFdpass pour cette adresse dans vos réglages SSH. Une route SOCKS5 exige aussi les programmes système bash, env, dd, od, tr et cat ; vérifiez qu'ils sont installés.",
   "devicesReachSend": "La connexion à {name} a été coupée pendant l’envoi d’Infinitary.",
   "devicesReachSignIn": "Impossible de joindre {address} pour se connecter, après la lecture de sa clé SSH.",
   "devicesReachSignInPort": "Impossible de joindre {address} sur le port {port} pour se connecter, après la lecture de sa clé SSH.",

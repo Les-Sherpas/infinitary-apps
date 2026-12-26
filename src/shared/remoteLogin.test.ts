@@ -103,6 +103,20 @@ describe("a refusal that could not reach the computer", () => {
     expect(bare[1]).toContain("Tailscale");
     expect(bare[1]).not.toContain(command);
   });
+
+  it("says a route it could not keep apart from the password, not that the computer was out of reach", () => {
+    const [what, why] = remoteLoginWords.refused("unreachable", {
+      address,
+      doing: "add",
+      reach: { step: "route" },
+    });
+    expect(what).toBe(
+      `Could not use the route your SSH settings give ${address}, so no password was typed there.`,
+    );
+    expect(why).toContain("ProxyCommand, ProxyJump or ProxyUseFdpass");
+    expect(why).not.toContain("handed");
+    expect(what).not.toContain("Could not reach");
+  });
 });
 
 describe("work removal outcomes", () => {

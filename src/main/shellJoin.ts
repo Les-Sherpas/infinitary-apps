@@ -294,12 +294,13 @@ export class ShellJoins {
     const signIn = mode.kind === "view" ? (this.options.signIn?.() ?? null) : null;
     const ask =
       mode.kind === "home" && this.joinable()
-        ? () => mode.core.services.remoteLogin.linkAt(address, { ...options, reach: true })
+        ? () =>
+            mode.core.services.remoteLogin.linkAt(address, { ...options, reach: true, route: true })
         : mode.kind === "beside" && this.joinable()
           ? () => mode.beside.linkAt(address, options)
           : signIn
             ? // With no first mate here, no link this computer made can come back.
-              () => signIn.linkAt(address, { ...options, reach: true }, null)
+              () => signIn.linkAt(address, { ...options, reach: true, route: true }, null)
             : null;
     if (!ask) return { refused: "failed" };
     this.signingIn = true;

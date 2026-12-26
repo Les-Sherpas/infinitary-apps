@@ -494,12 +494,15 @@ export type RemoteLoginDoing = z.infer<typeof remoteLoginDoingSchema>;
  * key before any sign-in, at the port the person's SSH settings resolve
  * (`answered` when something took the connection there and sent no key,
  * false when nothing did, absent when this computer cannot tell); signing in
- * after the key was read; or sending Infinitary after the sign-in.
+ * after the key was read; sending Infinitary after the sign-in; or the
+ * route the settings give that address, which the password's one sign-in
+ * could not use without handing the password on (`route`).
  */
 export type RemoteLoginReach =
   | { step: "key"; port: number; answered?: boolean }
   | { step: "sign-in"; port?: number }
-  | { step: "send" };
+  | { step: "send" }
+  | { step: "route" };
 
 /**
  * An `unreachable` refusal's two lines: the step and port it stopped at,
@@ -542,6 +545,8 @@ function unreachableLines(
       ];
     case "send":
       return [m.devicesReachSend({ name }), `${m.devicesReachCheckStay()} ${next}`];
+    case "route":
+      return [m.devicesReachRoute({ address }), `${m.devicesReachRouteWhy()} ${next}`];
   }
 }
 

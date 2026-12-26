@@ -2266,6 +2266,8 @@
     <string name="devicesReachKeyUnread">无法在端口 %2$s 读取 %1$s 的 SSH 密钥。</string>
     <string name="devicesReachNone">无法连接 %1$s。</string>
     <string name="devicesReachOrCommand">然后再请求一次，或通过“在那里运行命令”添加它。</string>
+    <string name="devicesReachRoute">无法使用你的 SSH 设置为 %1$s 指定的路由，所以没有在那里输入密码。</string>
+    <string name="devicesReachRouteWhy">只有在直连路由，或通过 Infinitary 自己连到 nc -X 5 -x 这类命令所指代理的 SOCKS5 流时，Infinitary 才会输入密码，因为路由上的其他程序，或其他程序交给 SSH 的连接，会在密码旁边运行。请在 SSH 设置中检查此地址的 ProxyCommand、ProxyJump 或 ProxyUseFdpass。SOCKS5 路由还需要系统程序 bash、env、dd、od、tr 和 cat，请确认它们已安装。</string>
     <string name="devicesReachSend">发送 Infinitary 时，与 %1$s 的连接断开了。</string>
     <string name="devicesReachSignIn">读取 SSH 密钥后，无法连接 %1$s 进行登录。</string>
     <string name="devicesReachSignInPort">读取 SSH 密钥后，无法通过端口 %2$s 连接 %1$s 进行登录。</string>
