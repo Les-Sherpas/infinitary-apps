@@ -8,6 +8,10 @@
     "many": "{count} zadań w projekcie {project} jest teraz budowanych lokalnie, bez pull requesta.",
     "other": "{count} zadania w projekcie {project} jest teraz budowane lokalnie, bez pull requesta."
   },
+  "projectsContributionFork": "Mój fork",
+  "projectsContributionNotSet": "Nie ustawiono",
+  "projectsContributionTarget": "Projekt docelowy",
+  "projectsContributionUpstream": "Projekt oryginalny",
   "projectsFolderHoldsSignIns": "{path} zawiera własne logowania lub klucze aplikacji, których nigdy się nie kopiuje: podaj folder, który ich nie zawiera.",
   "projectsFolderIsFile": "{path} to plik, nie folder: podaj folder projektu.",
   "projectsFolderNotBundled": "Nie udało się spakować {path}: {reason}.",

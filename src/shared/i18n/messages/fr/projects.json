@@ -7,6 +7,10 @@
     "many": "{count} tâches de {project} se font désormais en local, sans demande de tirage.",
     "other": "{count} tâches de {project} se font désormais en local, sans demande de tirage."
   },
+  "projectsContributionFork": "Mon fork",
+  "projectsContributionNotSet": "Non défini",
+  "projectsContributionTarget": "Projet cible",
+  "projectsContributionUpstream": "Projet d’origine",
   "projectsFolderHoldsSignIns": "{path} contient les connexions ou les clés propres à l’app, qui ne sont jamais copiées : indique un dossier qui n’en contient pas.",
   "projectsFolderIsFile": "{path} est un fichier, pas un dossier : indique le dossier du projet.",
   "projectsFolderNotBundled": "{path} n’a pas pu être empaqueté : {reason}.",

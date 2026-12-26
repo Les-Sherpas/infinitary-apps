@@ -4947,6 +4947,10 @@
     <plurals name="projectsContributionBuildLocally">
         <item quantity="other">%2$s のタスク%1$s件は、プルリクエストを作らずにローカルで作業するようになりました。</item>
     </plurals>
+    <string name="projectsContributionFork">自分のフォーク</string>
+    <string name="projectsContributionNotSet">未設定</string>
+    <string name="projectsContributionTarget">変更先のプロジェクト</string>
+    <string name="projectsContributionUpstream">元のプロジェクト</string>
     <string name="projectsFolderHoldsSignIns">%1$s にはアプリ自身のサインインやキーが含まれており、それらはコピーされません。含まないフォルダを指定してください。</string>
     <string name="projectsFolderIsFile">%1$s はフォルダではなくファイルです。プロジェクトのフォルダを指定してください。</string>
     <string name="projectsFolderNotBundled">%1$s をバンドルできませんでした: %2$s。</string>

@@ -4947,6 +4947,10 @@
     <plurals name="projectsContributionBuildLocally">
         <item quantity="other">%2$s 中的 %1$s 個任務現在改為在本機建置，不建立 pull request。</item>
     </plurals>
+    <string name="projectsContributionFork">我的衍生儲存庫</string>
+    <string name="projectsContributionNotSet">未設定</string>
+    <string name="projectsContributionTarget">目標專案</string>
+    <string name="projectsContributionUpstream">原始專案</string>
     <string name="projectsFolderHoldsSignIns">%1$s 包含應用程式自己的登入資訊或金鑰，這些永遠不會被複製：請指定不含它們的資料夾。</string>
     <string name="projectsFolderIsFile">%1$s 是檔案，不是資料夾：請指定專案的資料夾。</string>
     <string name="projectsFolderNotBundled">無法打包 %1$s：%2$s。</string>

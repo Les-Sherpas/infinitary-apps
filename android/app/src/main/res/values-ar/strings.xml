@@ -5797,6 +5797,10 @@
         <item quantity="many">%1$s مهمةً في %2$s تُنفَّذ الآن محليًا، دون طلب سحب.</item>
         <item quantity="other">%1$s مهمة في %2$s تُنفَّذ الآن محليًا، دون طلب سحب.</item>
     </plurals>
+    <string name="projectsContributionFork">نسختي المتفرعة</string>
+    <string name="projectsContributionNotSet">غير محدد</string>
+    <string name="projectsContributionTarget">المشروع المستهدف</string>
+    <string name="projectsContributionUpstream">المشروع الأصلي</string>
     <string name="projectsFolderHoldsSignIns">يحوي %1$s عمليات تسجيل الدخول أو المفاتيح الخاصة بالتطبيق، وهي لا تُنسخ أبدًا: سمِّ مجلدًا لا يحويها.</string>
     <string name="projectsFolderIsFile">‏%1$s ملف وليس مجلدًا: سمِّ مجلد المشروع.</string>
     <string name="projectsFolderNotBundled">تعذّر تجميع %1$s: %2$s.</string>

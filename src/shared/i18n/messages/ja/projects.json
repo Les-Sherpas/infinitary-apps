@@ -5,6 +5,10 @@
     "plural": "count",
     "other": "{project} のタスク{count}件は、プルリクエストを作らずにローカルで作業するようになりました。"
   },
+  "projectsContributionFork": "自分のフォーク",
+  "projectsContributionNotSet": "未設定",
+  "projectsContributionTarget": "変更先のプロジェクト",
+  "projectsContributionUpstream": "元のプロジェクト",
   "projectsFolderHoldsSignIns": "{path} にはアプリ自身のサインインやキーが含まれており、それらはコピーされません。含まないフォルダを指定してください。",
   "projectsFolderIsFile": "{path} はフォルダではなくファイルです。プロジェクトのフォルダを指定してください。",
   "projectsFolderNotBundled": "{path} をバンドルできませんでした: {reason}。",

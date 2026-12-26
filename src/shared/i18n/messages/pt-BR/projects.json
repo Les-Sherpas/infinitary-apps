@@ -7,6 +7,10 @@
     "many": "{count} tarefas em {project} agora são feitas localmente, sem solicitação de pull.",
     "other": "{count} tarefas em {project} agora são feitas localmente, sem solicitação de pull."
   },
+  "projectsContributionFork": "Meu fork",
+  "projectsContributionNotSet": "Não definido",
+  "projectsContributionTarget": "Projeto de destino",
+  "projectsContributionUpstream": "Projeto original",
   "projectsFolderHoldsSignIns": "{path} contém logins ou chaves do próprio app, que nunca são copiados: indique uma pasta que não os contenha.",
   "projectsFolderIsFile": "{path} é um arquivo, não uma pasta: indique a pasta do projeto.",
   "projectsFolderNotBundled": "Não foi possível empacotar {path}: {reason}.",

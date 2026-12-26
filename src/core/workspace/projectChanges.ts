@@ -398,6 +398,12 @@ function moveBody(plan: RepositoryMove, joining: MoveImpact): string {
   return `${saidMark(said("projectsMoveAsks", { count: plan.repos.length }), "p")}<table><thead><tr>${saidMark(said("projectsMoveColumnRepository"), "th")}${saidMark(said("projectsMoveColumnNow"), "th")}${saidMark(said("projectsMoveColumnAfter"), "th")}</tr></thead><tbody>${rows}</tbody></table>${saidMark(said("projectsMoveKeeps"), "p")}${parts.join("")}`;
 }
 
+function targetWords(value: unknown) {
+  if (value === "upstream") return said("projectsContributionUpstream");
+  if (value === "fork") return said("projectsContributionFork");
+  return said("projectsContributionNotSet");
+}
+
 function changeRows(offer: Offer, devices: readonly DeviceView[]): string {
   const previous = offer.before as RepoView & { path?: string };
   const changes: Record<string, unknown> =
@@ -490,9 +496,10 @@ function changeRows(offer: Offer, devices: readonly DeviceView[]): string {
   return `<table><thead><tr><th>Detail</th><th>Now</th><th>After your click</th></tr></thead><tbody>${Object.entries(
     changes,
   )
-    .map(
-      ([key, value]) =>
-        `<tr><th>${escapeCardText(labels[key] ?? key)}</th><td class="inf-mono">${escapeCardText(words(key, now(key)))}</td><td class="inf-mono">${escapeCardText(words(key, value))}</td></tr>`,
-    )
+    .map(([key, value]) => {
+      if (key === "contributionDestination")
+        return `<tr>${saidMark(said("projectsContributionTarget"), "th")}${saidMark(targetWords(previous.contribution?.destination), "td", 'class="inf-mono"')}${saidMark(targetWords(value), "td", 'class="inf-mono"')}</tr>`;
+      return `<tr><th>${escapeCardText(labels[key] ?? key)}</th><td class="inf-mono">${escapeCardText(words(key, now(key)))}</td><td class="inf-mono">${escapeCardText(words(key, value))}</td></tr>`;
+    })
     .join("")}</tbody></table>`;
 }

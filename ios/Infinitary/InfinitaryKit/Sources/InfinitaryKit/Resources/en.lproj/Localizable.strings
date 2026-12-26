@@ -4434,6 +4434,10 @@
 "projectSummaryRepositories" = "Repositories";
 "projectsAddressDiffers" = "The app found a different address in this project's folder than the one it saved.";
 "projectsAddressKept" = "Until you apply the change, the project keeps its saved address.";
+"projectsContributionFork" = "My fork";
+"projectsContributionNotSet" = "Not set";
+"projectsContributionTarget" = "Target project";
+"projectsContributionUpstream" = "Original project";
 "projectsFolderHoldsSignIns" = "%1$@ holds the app's own sign-ins or keys, which are never copied: name a folder that does not hold them.";
 "projectsFolderIsFile" = "%1$@ is a file, not a folder: name the project's folder.";
 "projectsFolderNotBundled" = "%1$@ could not be bundled: %2$@.";

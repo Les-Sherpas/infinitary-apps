@@ -4434,6 +4434,10 @@
 "projectSummaryRepositories" = "Repozytoria";
 "projectsAddressDiffers" = "Aplikacja znalazła w folderze tego projektu inny adres niż ten, który zapisała.";
 "projectsAddressKept" = "Dopóki nie zastosujesz zmiany, projekt zachowuje zapisany adres.";
+"projectsContributionFork" = "Mój fork";
+"projectsContributionNotSet" = "Nie ustawiono";
+"projectsContributionTarget" = "Projekt docelowy";
+"projectsContributionUpstream" = "Projekt oryginalny";
 "projectsFolderHoldsSignIns" = "%1$@ zawiera własne logowania lub klucze aplikacji, których nigdy się nie kopiuje: podaj folder, który ich nie zawiera.";
 "projectsFolderIsFile" = "%1$@ to plik, nie folder: podaj folder projektu.";
 "projectsFolderNotBundled" = "Nie udało się spakować %1$@: %2$@.";

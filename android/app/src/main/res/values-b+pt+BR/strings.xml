@@ -5287,6 +5287,10 @@
         <item quantity="many">%1$s tarefas em %2$s agora são feitas localmente, sem solicitação de pull.</item>
         <item quantity="other">%1$s tarefas em %2$s agora são feitas localmente, sem solicitação de pull.</item>
     </plurals>
+    <string name="projectsContributionFork">Meu fork</string>
+    <string name="projectsContributionNotSet">Não definido</string>
+    <string name="projectsContributionTarget">Projeto de destino</string>
+    <string name="projectsContributionUpstream">Projeto original</string>
     <string name="projectsFolderHoldsSignIns">%1$s contém logins ou chaves do próprio app, que nunca são copiados: indique uma pasta que não os contenha.</string>
     <string name="projectsFolderIsFile">%1$s é um arquivo, não uma pasta: indique a pasta do projeto.</string>
     <string name="projectsFolderNotBundled">Não foi possível empacotar %1$s: %2$s.</string>

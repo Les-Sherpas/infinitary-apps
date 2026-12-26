@@ -6,6 +6,10 @@
     "one": "{count} task in {project} now builds locally, without a pull request.",
     "other": "{count} tasks in {project} now build locally, without a pull request."
   },
+  "projectsContributionFork": "My fork",
+  "projectsContributionNotSet": "Not set",
+  "projectsContributionTarget": "Target project",
+  "projectsContributionUpstream": "Original project",
   "projectsFolderHoldsSignIns": "{path} holds the app's own sign-ins or keys, which are never copied: name a folder that does not hold them.",
   "projectsFolderIsFile": "{path} is a file, not a folder: name the project's folder.",
   "projectsFolderNotBundled": "{path} could not be bundled: {reason}.",

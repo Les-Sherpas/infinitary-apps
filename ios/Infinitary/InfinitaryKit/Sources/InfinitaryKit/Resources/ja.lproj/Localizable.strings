@@ -4434,6 +4434,10 @@
 "projectSummaryRepositories" = "リポジトリ";
 "projectsAddressDiffers" = "このプロジェクトのフォルダに、保存済みとは異なるアドレスが見つかりました。";
 "projectsAddressKept" = "変更を適用するまで、プロジェクトは保存済みのアドレスのままです。";
+"projectsContributionFork" = "自分のフォーク";
+"projectsContributionNotSet" = "未設定";
+"projectsContributionTarget" = "変更先のプロジェクト";
+"projectsContributionUpstream" = "元のプロジェクト";
 "projectsFolderHoldsSignIns" = "%1$@ にはアプリ自身のサインインやキーが含まれており、それらはコピーされません。含まないフォルダを指定してください。";
 "projectsFolderIsFile" = "%1$@ はフォルダではなくファイルです。プロジェクトのフォルダを指定してください。";
 "projectsFolderNotBundled" = "%1$@ をバンドルできませんでした: %2$@。";

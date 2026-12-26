@@ -4434,6 +4434,10 @@
 "projectSummaryRepositories" = "Репозитории";
 "projectsAddressDiffers" = "Приложение нашло в папке этого проекта адрес, отличный от сохранённого.";
 "projectsAddressKept" = "Пока вы не примените изменение, у проекта остаётся сохранённый адрес.";
+"projectsContributionFork" = "Мой форк";
+"projectsContributionNotSet" = "Не задано";
+"projectsContributionTarget" = "Целевой проект";
+"projectsContributionUpstream" = "Исходный проект";
 "projectsFolderHoldsSignIns" = "%1$@ содержит собственные входы или ключи приложения, которые никогда не копируются: укажите папку без них.";
 "projectsFolderIsFile" = "%1$@ — это файл, а не папка: укажите папку проекта.";
 "projectsFolderNotBundled" = "Не удалось упаковать %1$@: %2$@.";

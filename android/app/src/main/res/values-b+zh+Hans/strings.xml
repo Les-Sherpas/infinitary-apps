@@ -4947,6 +4947,10 @@
     <plurals name="projectsContributionBuildLocally">
         <item quantity="other">%2$s 中的 %1$s 个任务现在改为在本地构建，不创建拉取请求。</item>
     </plurals>
+    <string name="projectsContributionFork">我的派生仓库</string>
+    <string name="projectsContributionNotSet">未设置</string>
+    <string name="projectsContributionTarget">目标项目</string>
+    <string name="projectsContributionUpstream">原始项目</string>
     <string name="projectsFolderHoldsSignIns">%1$s 包含应用自己的登录信息或密钥，这些永远不会被复制：请指定不含它们的文件夹。</string>
     <string name="projectsFolderIsFile">%1$s 是文件，不是文件夹：请指定项目的文件夹。</string>
     <string name="projectsFolderNotBundled">无法打包 %1$s：%2$s。</string>

@@ -4434,6 +4434,10 @@
 "projectSummaryRepositories" = "Repozitáře";
 "projectsAddressDiffers" = "Aplikace našla ve složce tohoto projektu jinou adresu, než jakou má uloženou.";
 "projectsAddressKept" = "Dokud změnu nepoužijete, projekt si ponechá uloženou adresu.";
+"projectsContributionFork" = "Můj fork";
+"projectsContributionNotSet" = "Nenastaveno";
+"projectsContributionTarget" = "Cílový projekt";
+"projectsContributionUpstream" = "Původní projekt";
 "projectsFolderHoldsSignIns" = "%1$@ obsahuje vlastní přihlášení nebo klíče aplikace, které se nikdy nekopírují: zadejte složku, která je neobsahuje.";
 "projectsFolderIsFile" = "%1$@ je soubor, ne složka: zadejte složku projektu.";
 "projectsFolderNotBundled" = "%1$@ se nepodařilo zabalit: %2$@.";

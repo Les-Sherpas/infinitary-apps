@@ -8,6 +8,10 @@
     "many": "{count} задач в проекте {project} теперь собираются локально, без пул-реквеста.",
     "other": "{count} задачи в проекте {project} теперь собираются локально, без пул-реквеста."
   },
+  "projectsContributionFork": "Мой форк",
+  "projectsContributionNotSet": "Не задано",
+  "projectsContributionTarget": "Целевой проект",
+  "projectsContributionUpstream": "Исходный проект",
   "projectsFolderHoldsSignIns": "{path} содержит собственные входы или ключи приложения, которые никогда не копируются: укажите папку без них.",
   "projectsFolderIsFile": "{path} — это файл, а не папка: укажите папку проекта.",
   "projectsFolderNotBundled": "Не удалось упаковать {path}: {reason}.",

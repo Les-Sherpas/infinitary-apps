@@ -6,6 +6,10 @@
     "one": "{count} Aufgabe in {project} wird jetzt lokal erledigt, ohne Pull Request.",
     "other": "{count} Aufgaben in {project} werden jetzt lokal erledigt, ohne Pull Request."
   },
+  "projectsContributionFork": "Mein Fork",
+  "projectsContributionNotSet": "Nicht festgelegt",
+  "projectsContributionTarget": "Zielprojekt",
+  "projectsContributionUpstream": "Ursprüngliches Projekt",
   "projectsFolderHoldsSignIns": "{path} enthält eigene Anmeldungen oder Schlüssel der App, die nie kopiert werden: Nenne einen Ordner, der sie nicht enthält.",
   "projectsFolderIsFile": "{path} ist eine Datei, kein Ordner: Nenne den Ordner des Projekts.",
   "projectsFolderNotBundled": "{path} konnte nicht gebündelt werden: {reason}.",

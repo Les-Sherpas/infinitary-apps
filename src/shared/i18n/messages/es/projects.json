@@ -7,6 +7,10 @@
     "many": "{count} tareas de {project} ahora se hacen en local, sin solicitud de incorporación de cambios.",
     "other": "{count} tareas de {project} ahora se hacen en local, sin solicitud de incorporación de cambios."
   },
+  "projectsContributionFork": "Mi bifurcación",
+  "projectsContributionNotSet": "Sin definir",
+  "projectsContributionTarget": "Proyecto de destino",
+  "projectsContributionUpstream": "Proyecto original",
   "projectsFolderHoldsSignIns": "{path} contiene inicios de sesión o claves propios de la app, que nunca se copian: indica una carpeta que no los contenga.",
   "projectsFolderIsFile": "{path} es un archivo, no una carpeta: indica la carpeta del proyecto.",
   "projectsFolderNotBundled": "No se pudo empaquetar {path}: {reason}.",

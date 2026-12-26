@@ -287,6 +287,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | tag (a name a project gives one commit, such as v1.2.0) | tag | Kept as Git says it so it never collides with a task's "nhãn". |
 | tag (a project's name for a kind of task) | nhãn | "Nhãn", "Thêm nhãn", "Chưa gắn nhãn". |
 | Take control / Return control (browser) | Tiếp quản / Trả lại quyền điều khiển | |
+| Target project / Original project / My fork / Not set | Dự án đích / Dự án gốc / Bản fork của tôi / Chưa đặt | The contribution target and the three values the change card shows. |
 | task | tác vụ | |
 | task board / its lanes | bảng tác vụ / Đang chờ bạn, Kho chờ, Đang xếp hàng, Đang làm, Xong · 7 ng | |
 | tenant (a Microsoft Entra tenant) | đối tượng thuê | Microsoft's own Vietnamese word ("hạn chế đối tượng thuê"); in the administrator guide's section on the crew's browser. |

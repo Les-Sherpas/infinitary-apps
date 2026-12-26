@@ -5287,6 +5287,10 @@
         <item quantity="many">%1$s tâches de %2$s se font désormais en local, sans demande de tirage.</item>
         <item quantity="other">%1$s tâches de %2$s se font désormais en local, sans demande de tirage.</item>
     </plurals>
+    <string name="projectsContributionFork">Mon fork</string>
+    <string name="projectsContributionNotSet">Non défini</string>
+    <string name="projectsContributionTarget">Projet cible</string>
+    <string name="projectsContributionUpstream">Projet d’origine</string>
     <string name="projectsFolderHoldsSignIns">%1$s contient les connexions ou les clés propres à l’app, qui ne sont jamais copiées : indique un dossier qui n’en contient pas.</string>
     <string name="projectsFolderIsFile">%1$s est un fichier, pas un dossier : indique le dossier du projet.</string>
     <string name="projectsFolderNotBundled">%1$s n’a pas pu être empaqueté : %2$s.</string>
