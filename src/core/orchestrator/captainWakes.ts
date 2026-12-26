@@ -1062,7 +1062,8 @@ export const CAPTAIN_WORDS: KindWords<CaptainFacts> = {
         : `${CARD_CLOSED_STEER_PREFIX}"${facts.card.title}" (${facts.card.id}) without choosing.`,
   "project-change": (facts) =>
     facts.source === "settings"
-      ? `The captain changed Target project in Settings. ${facts.title} Read the current project values before starting work. This is an outcome, not permission for another change.`
+      ? // i18n-exempt: a wake served to the first mate, never shown to a person
+        `The captain changed Target project in Settings. ${facts.title} Read the current project values before starting work. This is an outcome, not permission for another change.`
       : `The captain answered the app’s project change card “${facts.title}”: ${facts.outcome}.${facts.reason ? ` ${facts.reason}` : ""} Read the current project values before starting work. This is an outcome, not permission for another change.`,
   "project-setup": (facts) => renderProjectSetup(facts),
   "forge-sign-in": (facts) =>
