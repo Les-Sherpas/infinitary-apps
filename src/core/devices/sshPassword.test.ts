@@ -388,7 +388,12 @@ describe("the password, once", () => {
     // A request made after the match whose answer nothing reads: the password then waits in SSH's input.
     const post = `"$SSH_ASKPASS" 'post' </dev/null >/dev/null`;
     const ours = (heard: string) => `"$SSH_ASKPASS" 'the password: ' > ${heard}`;
-    const run = async (name: string, body: (heard: string) => string[]) => {
+    const denied = "echo 'sam@mini.local: Permission denied (password).'";
+    const run = async (
+      name: string,
+      body: (heard: string) => string[],
+      destinationDenied = true,
+    ) => {
       const path = join(folder, name);
       const heard = join(folder, `${name}.heard`);
       writeFileSync(
@@ -397,7 +402,7 @@ describe("the password, once", () => {
           "#!/bin/sh",
           'case " $* " in *" -G "*) printf \'hostname mini.local\\nport 22\\nuser sam\\n\'; exit 0;; esac',
           ...body(heard),
-          "echo 'sam@mini.local: Permission denied (password).' >&2",
+          destinationDenied ? `${denied} >> "$2"` : `${denied} >&2`,
           "exit 255",
           "",
         ].join("\n"),
@@ -425,10 +430,10 @@ describe("the password, once", () => {
     expect(early.started).toBe(true);
     expect(early.heard).toBe("");
     expect(early.password.every((byte) => byte === 0)).toBe(true);
-    // The match said on stderr, as a proxy or a command of the settings could, is no match.
-    const forged = await run("forged", (heard) => [forgedPin, ours(heard)]);
+    // A pin or refusal on shared stderr is not the destination client's.
+    const forged = await run("forged", (heard) => [forgedPin, ours(heard)], false);
     expect(forged.heard).toBe("");
-    expect(forged.outcome).toBe("off");
+    expect(forged.outcome).toEqual({ refusal: "unreachable" });
     // The reader does see the input: a request after the match leaves the password for it.
     const control = await run("control", (heard) => [hook, pin, post, reader(heard)]);
     expect(control.heard).toBe(`${invented}\n`);
@@ -458,7 +463,7 @@ describe("the password, once", () => {
           "#!/bin/sh",
           'case " $* " in *" -G "*) printf \'hostname mini.local\nport 22\nuser sam\n\'; exit 0;; esac',
           ...body.map((line) => line.replaceAll("HEARD", heard)),
-          "echo 'sam@mini.local: Permission denied (password).' >&2",
+          `echo 'sam@mini.local: Permission denied (password).' >> "$2"`,
           "exit 255",
           "",
         ].join("\n"),

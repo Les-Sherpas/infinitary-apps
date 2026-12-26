@@ -9,17 +9,19 @@ import {
 } from "../../../tests/helpers/remoteLoginHome";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { SSH_SERVER_AVAILABLE, startSshServer } from "../../../tests/helpers/sshServer";
+import { SSH_FAILED, SshMaster } from "./ssh";
+import { sshRefusal } from "./sshRefusal";
 
 afterEach(closeEach);
 
-describe.runIf(SSH_SERVER_AVAILABLE)("adding a computer by its address through a jump host", () => {
-  // Adding by address reads the destination, not the jump that accepted its own key.
+describe.runIf(SSH_SERVER_AVAILABLE)("signing in by address through a jump host", () => {
+  // Add, Join and Set up by address must refuse the same route alike (docs/devices.md, "The password, once").
   it.each([
-    { passwords: true, expected: { refusal: "unreachable", reach: { step: "route" } } },
-    { passwords: false, expected: { refusal: "password-off" } },
+    { passwords: true, refusal: "unreachable", reach: { step: "route" } },
+    { passwords: false, refusal: "password-off", reach: undefined },
   ])(
     "uses the destination's sign-in result when PasswordAuthentication=$passwords",
-    async ({ passwords, expected }) => {
+    async ({ passwords, refusal, reach }) => {
       const jump = await startSshServer({ passwords: true });
       servers.push(jump);
       const worker = await startSshServer({ passwords });
@@ -41,7 +43,33 @@ describe.runIf(SSH_SERVER_AVAILABLE)("adding a computer by its address through a
         ssh,
         bundle: standInBundle(join(scratchDir("infinitary-remote-jump-"), "started")),
       });
-      await expect(addChecked(at.remote, "worker.test")).rejects.toMatchObject(expected);
+      const address = "worker.test";
+      await expect(addChecked(at.remote, address)).rejects.toMatchObject({ refusal, reach });
+      const answer = { refused: refusal, ...(reach ? { reach } : {}) };
+      await expect(at.remote.linkAt(address, { reach: true, route: true })).resolves.toEqual(
+        answer,
+      );
+      await expect(at.remote.homeAt(address, { route: true })).resolves.toEqual({
+        ...answer,
+        step: "sign-in",
+      });
+
+      const trusted = at.pairing.sshOptions(address);
+      if (!trusted) throw new Error("Add did not remember the destination's check line.");
+      const kept = new SshMaster({
+        ssh,
+        address,
+        options: trusted,
+        command: ["true"],
+        onLine: () => {},
+      });
+      try {
+        const ended = await kept.exited;
+        expect(ended.code).toBe(SSH_FAILED);
+        expect(sshRefusal(ended.notes)).toBe("key-refused");
+      } finally {
+        await kept.stop();
+      }
     },
     15_000,
   );

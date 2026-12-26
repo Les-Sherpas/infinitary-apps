@@ -463,8 +463,8 @@ A development run may stand in its own program with `INFINITARY_SSH`; a packaged
 ### The password, once
 
 A Mac that lets the captain's key in never asks for a password.
-The look reads the destination client's own notes from a temporary `ssh -E` log, not the shared stderr where a jump host also reports whether it accepted a key.
-When the look is refused with `key-refused`, the same destination notes say which ways that Mac lets a user in (`passwordMethods`, `src/core/devices/sshPassword.ts`).
+An SSH refusal reads the destination client's own notes from its private `ssh -E` log, not the shared stderr where a jump host also reports whether it accepted a key.
+When a key is refused in Add, Set up there or Join by its address, the same destination notes say which ways that computer lets the user in (`passwordMethods`, `src/core/devices/sshPassword.ts`).
 A Mac that takes no password is refused as `password-off`, and nothing is asked.
 Otherwise `inf:devices:add` answers the password question (`{ asks: "password", address, user }`, `remoteLoginAddAnswerSchema`), and nothing else happens there.
 Settings -> Devices shows it in the aside: "sam@mini.local did not let your SSH key in." and "Infinitary can let its own key in with that user's password.

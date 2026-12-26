@@ -650,7 +650,7 @@ export class SshConnections {
       line.beat = null;
       if (line.phase === "closed" || line.phase === "held") return;
       if (ended.code === SSH_FAILED && !routed && !stopFor)
-        stopFor = stopForSsh(sshRefusal(ended.stderr));
+        stopFor = stopForSsh(sshRefusal(ended.notes));
       if (stopFor) {
         this.stopped(line, stopFor);
         return;

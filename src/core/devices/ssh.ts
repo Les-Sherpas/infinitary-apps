@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { chmodSync, mkdtempSync, rmSync } from "node:fs";
-import { mkdtemp, open, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, open, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, win32 } from "node:path";
 import type { Writable } from "node:stream";
@@ -97,8 +97,10 @@ export type SshResult = {
   /** The remote command's exit code, `SSH_FAILED` when SSH itself failed, null when stopped. */
   code: number | null;
   stdout: string;
-  /** The end of stderr: SSH's own notes and what the remote command said there. */
+  /** The end of stderr from the remote command or processes SSH starts. */
   stderr: string;
+  /** The end of the destination client’s own log when SSH failed. */
+  notes?: string;
   stopped?: "timeout" | "inactive";
 };
 
@@ -153,12 +155,26 @@ export function sshEnv(): NodeJS.ProcessEnv {
 }
 
 /** Runs one remote command over the captain's own SSH; never rejects for what the other Mac answered. */
-export function runSsh(options: RunSshOptions): Promise<SshResult> {
+export async function runSsh(options: RunSshOptions): Promise<SshResult> {
   const signal = options.ssh.remoteAccessSignal?.();
-  if (signal?.aborted)
-    return Promise.resolve({ code: SSH_FAILED, stdout: "", stderr: String(signal.reason) });
-  const args = sshArguments(options.ssh, options.address, options.command, options.options);
-  return new Promise((resolve) => {
+  if (signal?.aborted) return { code: SSH_FAILED, stdout: "", stderr: String(signal.reason) };
+  const folder = await mkdtemp(join(tmpdir(), "infinitary-ssh-"));
+  try {
+    const log = join(folder, "ssh.log");
+    const args = sshArguments(options.ssh, options.address, options.command, [
+      "-E",
+      log,
+      ...(options.options ?? SSH_OPTIONS),
+    ]);
+    const ran = await sshProcess(options, args, signal);
+    return await withFailureNotes(log, ran);
+  } finally {
+    await rm(folder, { recursive: true, force: true });
+  }
+}
+
+function sshProcess(options: RunSshOptions, args: string[], signal: AbortSignal | undefined) {
+  return new Promise<SshResult>((resolve) => {
     const child = spawn(options.ssh.program, args, {
       env: sshEnv(),
       stdio: [options.stdin ? "pipe" : "ignore", "pipe", "pipe"],
@@ -250,19 +266,10 @@ export function runSsh(options: RunSshOptions): Promise<SshResult> {
   });
 }
 
-/** SSH's `-E` log belongs to this client; a ProxyJump's SSH still writes to shared stderr. */
-export async function runSshWithFailureNotes(
-  options: RunSshOptions,
-): Promise<SshResult & { notes: string }> {
-  const folder = await mkdtemp(join(tmpdir(), "infinitary-ssh-"));
+/** Only this client writes to its `-E` log; a jump host's SSH writes to shared stderr. */
+async function withFailureNotes(log: string, ran: SshResult): Promise<SshResult> {
+  if (ran.code !== SSH_FAILED) return ran;
   try {
-    const log = join(folder, "ssh.log");
-    await writeFile(log, "", { mode: 0o600 });
-    const ran = await runSsh({
-      ...options,
-      options: ["-E", log, ...(options.options ?? SSH_OPTIONS)],
-    });
-    if (ran.code !== SSH_FAILED) return { ...ran, notes: "" };
     const file = await open(log, "r");
     try {
       const start = Math.max(0, (await file.stat()).size - KEEP_BYTES);
@@ -272,8 +279,9 @@ export async function runSshWithFailureNotes(
     } finally {
       await file.close();
     }
-  } finally {
-    await rm(folder, { recursive: true, force: true });
+  } catch (error) {
+    // SSH may not have started; an unreadable log cannot diagnose a refusal.
+    return { ...ran, stderr: cutTextEnd(`${ran.stderr}\n${String(error)}`, KEEP_BYTES) };
   }
 }
 
@@ -347,8 +355,11 @@ export class SshMaster {
       rmSync(this.folder, { recursive: true, force: true });
       throw new Error("The folder for the app's own SSH connection is too deep for a socket.");
     }
+    const log = join(this.folder, "ssh.log");
     const args = [
       ...options.ssh.args,
+      "-E",
+      log,
       ...SSH_MASTER_OPTIONS,
       ...(options.options ?? []),
       "-S",
@@ -388,8 +399,14 @@ export class SshMaster {
         if (settled) return;
         settled = true;
         this.gone = true;
-        rmSync(this.folder, { recursive: true, force: true });
-        resolve({ code, stdout, stderr });
+        void withFailureNotes(log, { code, stdout, stderr }).then(async (ended) => {
+          try {
+            await rm(this.folder, { recursive: true, force: true });
+          } catch (error) {
+            ended.stderr = cutTextEnd(`${ended.stderr}\n${String(error)}`, KEEP_BYTES);
+          }
+          resolve(ended);
+        });
       };
       this.child.once("error", (error) => {
         stderr += `\n${error.message}`;

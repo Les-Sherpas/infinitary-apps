@@ -510,7 +510,7 @@ export class RemoteLoginUbuntu {
       if (ran.stopped || (justInstalled && lost(ran))) return step.uncertain(deviceLabel(device));
       // The package is already there: a connection lost now is lost while sending.
       if (ran.code === SSH_FAILED) {
-        const refused = await this.host.refusedOver(address, sshRefusal(ran.stderr), true);
+        const refused = await this.host.refusedOver(address, sshRefusal(ran.notes), true);
         return step.refuse(refused.refusal, reachOf(refused.reach));
       }
       return step.refuse("failed");

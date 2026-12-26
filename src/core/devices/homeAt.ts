@@ -154,7 +154,7 @@ export async function homeAt(
         timeoutMs: reach.options.lookTimeoutMs ?? LOOK_TIMEOUT_MS,
       });
       if (made.code === SSH_FAILED) {
-        const refused = await reach.refusedOver(address, sshRefusal(made.stderr));
+        const refused = await reach.refusedOver(address, sshRefusal(made.notes));
         return stop(refused.refusal, reachOf(refused.reach));
       }
       if (made.code !== 0 || !made.stdout.includes(`infinitary:account=${HOME_ACCOUNT}`))
@@ -255,7 +255,7 @@ export async function homeAt(
       });
       copy.end();
       if (sent.code === SSH_FAILED) {
-        const refused = await reach.refusedOver(address, sshRefusal(sent.stderr), true);
+        const refused = await reach.refusedOver(address, sshRefusal(sent.notes), true);
         return stop(refused.refusal, reachOf(refused.reach));
       }
       kept = /^infinitary:kept=(.+)$/m.exec(sent.stdout)?.[1]?.trim() ?? null;
@@ -284,7 +284,7 @@ export async function homeAt(
       timeoutMs: reach.options.lookTimeoutMs ?? LOOK_TIMEOUT_MS,
     });
     if (started.code === SSH_FAILED) {
-      const refused = await reach.refusedOver(address, sshRefusal(started.stderr));
+      const refused = await reach.refusedOver(address, sshRefusal(started.notes));
       return stop(refused.refusal, reachOf(refused.reach));
     }
     const said = readHomeStarted(started.stdout);

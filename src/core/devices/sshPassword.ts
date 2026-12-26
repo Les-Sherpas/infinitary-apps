@@ -500,7 +500,7 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
     const ran = await new Promise<{
       code: number | null;
       stdout: string;
-      stderr: string;
+      notes: string;
       typed: boolean;
     }>((resolve) => {
       const child = spawn(options.ssh.program, args, {
@@ -520,7 +520,6 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
       };
       signal?.addEventListener("abort", endGroup, { once: true });
       let stdout = "";
-      let stderr = "";
       let notes = "";
       let held = "";
       let heldNotes = "";
@@ -587,9 +586,7 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
         stdout = keepEnd(stdout + chunk.toString("utf8"));
       });
       child.stderr?.on("data", (chunk: Buffer) => {
-        const text = chunk.toString("utf8");
-        stderr = keepEnd(stderr + text);
-        held += text;
+        held += chunk.toString("utf8");
         for (let at = held.indexOf("\n"); at >= 0; at = held.indexOf("\n")) {
           const line = held.slice(0, at).trim();
           held = held.slice(at + 1);
@@ -624,12 +621,9 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
         endGroup();
         // The last of SSH's notes are read before the run answers; the password is already out of reach of a late request.
         letGo();
-        void readLog().then(() => resolve({ code, stdout, stderr: `${notes}\n${stderr}`, typed }));
+        void readLog().then(() => resolve({ code, stdout, notes, typed }));
       };
-      child.once("error", (error) => {
-        stderr += `\n${error.message}`;
-        finish(SSH_FAILED);
-      });
+      child.once("error", () => finish(SSH_FAILED));
       child.once("exit", (code) => {
         // SSH is gone: whatever of its group is left is ended, so its streams close; this run does not wait on them past a short grace.
         endGroup();
@@ -641,9 +635,9 @@ export async function placeOwnKey(options: PlaceKeyOptions): Promise<PlaceKeyOut
     if (/^infinitary:other-system$/m.test(ran.stdout)) return "other-system";
     if (ran.code === 0 && /^infinitary:placed$/m.test(ran.stdout)) return "placed";
     if (ran.code === SSH_FAILED) {
-      if (/Permission denied|Too many authentication failures/.test(ran.stderr))
+      if (/Permission denied|Too many authentication failures/.test(ran.notes))
         return ran.typed ? "wrong" : "off";
-      return { refusal: sshRefusal(ran.stderr) };
+      return { refusal: sshRefusal(ran.notes) };
     }
     return { refusal: "failed" };
   } finally {
