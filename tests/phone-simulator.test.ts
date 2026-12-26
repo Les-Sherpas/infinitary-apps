@@ -106,7 +106,7 @@ describe("the phone check's pinned simulator", () => {
       `needs Xcode ${PHONE_PIN.xcode}, not 26.4`,
     );
     expect(() => phoneXcode("")).toThrow("not an unreadable Xcode");
-    // A crewmate's MacBook.
+    // The pinned Xcode version is accepted regardless of its build number.
     expect(() => phoneXcode(`Xcode ${PHONE_PIN.xcode}\nBuild version 27A9275\n`)).not.toThrow();
   });
 });

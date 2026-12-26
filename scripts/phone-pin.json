@@ -1,5 +1,5 @@
 {
-  "xcode": "27.1",
+  "xcode": "27.3",
   "devices": {
     "iphone": { "name": "iPhone 16", "ios": "27.0", "iosBuild": "24A434" },
     "ipad": { "name": "iPad Pro 11-inch (M4)", "ios": "27.0", "iosBuild": "24A434" },
