@@ -1,5 +1,7 @@
 import { spawn } from "node:child_process";
 import { chmodSync, mkdtempSync, rmSync } from "node:fs";
+import { mkdtemp, open, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join, win32 } from "node:path";
 import type { Writable } from "node:stream";
 import { cutTextEnd } from "@shared/textCut";
@@ -59,7 +61,7 @@ export function systemSsh(): SshProgram {
 
 /**
  * What every ssh the home starts carries before the address. `-v` keeps
- * SSH's own notes on stderr, which are read only to tell a key locked with
+ * SSH's own notes, which are read only to tell a key locked with
  * a passphrase, one its agent did not sign with, or an agent that did not
  * answer, from a key the other Mac refused (`sshRefusal`).
  */
@@ -246,6 +248,33 @@ export function runSsh(options: RunSshOptions): Promise<SshResult> {
         .finally(() => sink.end());
     }
   });
+}
+
+/** SSH's `-E` log belongs to this client; a ProxyJump's SSH still writes to shared stderr. */
+export async function runSshWithFailureNotes(
+  options: RunSshOptions,
+): Promise<SshResult & { notes: string }> {
+  const folder = await mkdtemp(join(tmpdir(), "infinitary-ssh-"));
+  try {
+    const log = join(folder, "ssh.log");
+    await writeFile(log, "", { mode: 0o600 });
+    const ran = await runSsh({
+      ...options,
+      options: ["-E", log, ...(options.options ?? SSH_OPTIONS)],
+    });
+    if (ran.code !== SSH_FAILED) return { ...ran, notes: "" };
+    const file = await open(log, "r");
+    try {
+      const start = Math.max(0, (await file.stat()).size - KEEP_BYTES);
+      const data = Buffer.alloc(KEEP_BYTES);
+      const { bytesRead } = await file.read(data, 0, data.length, start);
+      return { ...ran, notes: data.toString("utf8", 0, bytesRead) };
+    } finally {
+      await file.close();
+    }
+  } finally {
+    await rm(folder, { recursive: true, force: true });
+  }
 }
 
 /**

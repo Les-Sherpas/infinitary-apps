@@ -2,7 +2,7 @@ import type { RemoteLoginRefusal } from "@shared/remoteLogin";
 
 /**
  * Why SSH itself could not reach or sign in to the other Mac, read from its
- * own words on stderr after it exited `SSH_FAILED`. These are SSH's fixed
+ * own diagnostic notes after it exited `SSH_FAILED`. These are SSH's fixed
  * messages, not a person's words: a changed or unknown host first, since
  * SSH says it failed to verify both; then, once it could not sign in, the
  * agent the person's settings name not answering at all, as `-v` shows

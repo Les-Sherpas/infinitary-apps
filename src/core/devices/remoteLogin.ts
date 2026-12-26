@@ -63,7 +63,14 @@ import {
   UPDATE_STARTING,
 } from "./remoteDownload";
 import { afterLogoutLines, type BeforeUpdateSteps, RemoteLoginUbuntu } from "./remoteLoginUbuntu";
-import { runSsh, SSH_FAILED, SshMaster, type SshProgram, type SshResult } from "./ssh";
+import {
+  runSsh,
+  runSshWithFailureNotes,
+  SSH_FAILED,
+  SshMaster,
+  type SshProgram,
+  type SshResult,
+} from "./ssh";
 import { type PasswordMethod, passwordMethods } from "./sshPassword";
 import { sshRefusal } from "./sshRefusal";
 import { PACKAGE_SETUP, type SudoRight, ubuntuPackageRelease } from "./ubuntuPackage";
@@ -1294,14 +1301,14 @@ export class RemoteLogin {
     | Look
     | { refusal: RemoteLoginRefusal; methods?: PasswordMethod[] | null; reach?: RemoteLoginReach }
   > {
-    const ran = await runSsh({
+    const ran = await runSshWithFailureNotes({
       ...this.sshFor(address),
       command: ["/bin/sh", "-c", LOOK, "firstmate", ...this.folder(), here],
       timeoutMs: this.options.lookTimeoutMs ?? LOOK_TIMEOUT_MS,
     });
     if (ran.code === SSH_FAILED) {
-      const refusal = sshRefusal(ran.stderr);
-      if (refusal === "key-refused") return { refusal, methods: passwordMethods(ran.stderr) };
+      const refusal = sshRefusal(ran.notes);
+      if (refusal === "key-refused") return { refusal, methods: passwordMethods(ran.notes) };
       return this.refusedOver(address, refusal);
     }
     const said = new Map<string, string>();

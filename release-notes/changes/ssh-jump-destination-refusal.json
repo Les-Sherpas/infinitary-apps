@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "ssh-jump-destination-refusal",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Adding a computer through an SSH jump host no longer mistakes a refused key for a locked one",
+      "body": "Devices checks what the computer you are adding accepts, not what the jump host accepts. If the computer takes passwords, Devices explains why the route cannot be used for password pairing and asks for no password.",
+      "picture": {
+        "dark": "ssh-jump-destination-refusal-dark.webp",
+        "light": "ssh-jump-destination-refusal-light.webp",
+        "alt": "In Devices, the address form explains that the SSH route cannot be used and no password was typed."
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
