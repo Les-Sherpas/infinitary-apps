@@ -1,0 +1,8 @@
+{
+  "exclusions": [
+    {
+      "id": "phone-pin-xcode-27-3",
+      "reason": "Internal: phone checks now pin Xcode 27.3. The iPhone and iPad remain on iOS 27.0, and the iPhone Duo remains on iOS 27.1. Nothing visible in the app changes."
+    }
+  ]
+}
