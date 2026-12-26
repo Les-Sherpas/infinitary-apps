@@ -135,6 +135,53 @@ describe("the app's exact-change card", () => {
     ).toEqual(["On", "Off"]);
   });
 
+  // INA-43: a proposal without exact words names the saved and proposed targets in Settings terms.
+  it.each([
+    ["fork", "upstream", "My fork", "Original project"],
+    ["upstream", "fork", "Original project", "My fork"],
+    [null, "fork", "Not set", "My fork"],
+  ] as const)(
+    "shows the target change from %s to %s on the confirmation card",
+    async (destination, next, now, after) => {
+      const project: RepoView = {
+        ...WEBSITE,
+        contribution: {
+          upstream: {
+            id: 8,
+            fullName: "website-org/website",
+            origin: "https://github.com/website-org/website.git",
+          },
+          fork: {
+            id: 9,
+            fullName: "someone/website",
+            origin: "https://github.com/someone/website.git",
+          },
+          destination,
+        },
+      };
+      const raised: Omit<Card, "author" | "priority" | "status" | "createdAt">[] = [];
+      const changes = new ProjectChanges({
+        repos: { get: () => project, checkDetails: async () => {} } as unknown as RepoRegistry,
+        devices: () => [],
+        raiseCard: (card) => raised.push(card),
+        tell: () => {},
+      });
+      changes.bindDispatch((async (channel: string) => {
+        if (channel === "inf:repos:list") return [project];
+        throw new Error(`No ${channel} here.`);
+      }) as CoreDispatch);
+      await changes.request(
+        "project-settings",
+        { repoId: project.id, changes: { contributionDestination: next } },
+        { kind: "firstmate", wake: "other" },
+      );
+      const cells = raised[0]?.body.match(
+        /<tr><th[^>]*>([^<]*)<\/th><td[^>]*>([^<]*)<\/td><td[^>]*>([^<]*)<\/td><\/tr>/,
+      );
+      expect(cells?.slice(1)).toEqual(["Target project", now, after]);
+    },
+  );
+
   it("offers a primary Apply change as the default and a ghost Not now", async () => {
     const raised: Omit<Card, "author" | "priority" | "status" | "createdAt">[] = [];
     const changes = new ProjectChanges({

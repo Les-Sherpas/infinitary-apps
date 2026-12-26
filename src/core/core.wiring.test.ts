@@ -316,6 +316,7 @@ describe("the app wiring's own answers, through the booted core", () => {
       login: "fixture",
       createdAt: 1,
     });
+    const wakes = vi.spyOn(core.services.firstmate, "notifyOp").mockImplementation(() => null);
     try {
       const repo = await init("team-handbook");
       await git(repo.path, ["branch", "-M", "main"]);
@@ -336,6 +337,9 @@ describe("the app wiring's own answers, through the booted core", () => {
       };
       repos.configure(pending.id, { origin: personal.origin });
       repos.setContribution(pending.id, { upstream, fork: personal, destination: null });
+      const held = await init("reference-handbook");
+      repos.configure(held.id, { origin: upstream.origin });
+      repos.setContribution(held.id, { upstream, fork: null, destination: "upstream" });
       const plain = await init("workshop-notes");
       const tools = createAppTools({
         dispatch: core.dispatch,
@@ -355,7 +359,7 @@ describe("the app wiring's own answers, through the booted core", () => {
       const read = JSON.parse((await state.run({ area: "projects" })).text).find(
         (action: { action: string }) => action.action === "project-settings",
       );
-      const current = [repo, pending, plain].map(({ id, name }) => ({
+      const current = [repo, pending, held, plain].map(({ id, name }) => ({
         name,
         contribution: routeOf(read.current, id),
       }));
@@ -363,14 +367,13 @@ describe("the app wiring's own answers, through the booted core", () => {
       expect
         .soft(read.line)
         .toMatch(/contributionDestination[^.]*upstream \(Original project\)[^.]*fork \(My fork\)/);
-      expect(current.map(({ contribution }) => contribution)).toEqual([
-        { upstream: upstream.fullName, fork: fork.fullName, destination: "fork", chosen: false },
-        { upstream: upstream.fullName, fork: personal.fullName, destination: null, chosen: false },
-        null,
-      ]);
-      for (const [destination, label, origin] of [
-        ["upstream", "Original project", upstream.origin],
-        ["fork", "My fork", fork.origin],
+      const projectChangeWakes = () =>
+        wakes.mock.calls.flatMap(([wake]) =>
+          wake.facts.kind === "project-change" ? [wake.facts] : [],
+        );
+      for (const [destination, label, origin, note] of [
+        ["upstream", "Original project", upstream.origin, "the original project's maintainers"],
+        ["fork", "My fork", fork.origin, "your fork"],
       ] as const) {
         const input = {
           action: "project-settings",
@@ -382,12 +385,17 @@ describe("the app wiring's own answers, through the booted core", () => {
         const savedOrigin = repos.get(repo.id)?.origin;
         const gitOrigin = await git(repo.path, ["config", "--get", "remote.origin.url"]);
         const route = routeOf(reply.current, repo.id);
+        const feedLine = (await core.dispatch("inf:feed:recent", [])).find(
+          ({ text }) => text === `New tasks in team-handbook now go to ${note}.`,
+        )?.text;
         await annotate(
           JSON.stringify({
             input,
             route,
             savedOrigin,
             gitOrigin,
+            feedLine,
+            projectChangeWakes: projectChangeWakes(),
             newCards: cards().filter((id) => !before.includes(id)),
           }),
           "app_change project-settings",
@@ -401,10 +409,27 @@ describe("the app wiring's own answers, through the booted core", () => {
         expect(savedOrigin).toBe(origin);
         expect(gitOrigin).toBe(origin);
         expect(routeOf(reply.current, pending.id)).toEqual(current[1]?.contribution);
+        expect(routeOf(reply.current, held.id)).toEqual(current[2]?.contribution);
         expect(routeOf(reply.current, plain.id)).toBeNull();
         expect(cards()).toEqual(before);
+        expect(feedLine).toBe(`New tasks in team-handbook now go to ${note}.`);
       }
+      expect
+        .soft(current.map(({ contribution }) => contribution))
+        .toEqual([
+          { upstream: upstream.fullName, fork: fork.fullName, destination: "fork", chosen: false },
+          {
+            upstream: upstream.fullName,
+            fork: personal.fullName,
+            destination: null,
+            chosen: false,
+          },
+          { upstream: upstream.fullName, fork: null, destination: "upstream", chosen: false },
+          null,
+        ]);
+      expect(projectChangeWakes()).toEqual([]);
     } finally {
+      wakes.mockRestore();
       for (const id of ids) repos.unregister(id);
       if (signedIn && signedIn !== "unreadable") forgeStore.write("github.com", signedIn);
       else forgeStore.remove("github.com");

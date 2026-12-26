@@ -538,7 +538,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         const updated = await services.projectContributions.choose(
           repoId,
           contributionDestination,
-          false,
+          {
+            notify: false,
+          },
         );
         if (Object.keys(rest).length === 0) return updated;
         changes = rest;

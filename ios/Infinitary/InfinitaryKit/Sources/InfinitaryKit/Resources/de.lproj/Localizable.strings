@@ -4434,6 +4434,10 @@
 "projectSummaryRepositories" = "Repositorys";
 "projectsAddressDiffers" = "Die App hat im Ordner dieses Projekts eine andere Adresse gefunden als die gespeicherte.";
 "projectsAddressKept" = "Bis du die Änderung übernimmst, behält das Projekt seine gespeicherte Adresse.";
+"projectsContributionFork" = "Mein Fork";
+"projectsContributionNotSet" = "Nicht festgelegt";
+"projectsContributionTarget" = "Zielprojekt";
+"projectsContributionUpstream" = "Ursprüngliches Projekt";
 "projectsFolderHoldsSignIns" = "%1$@ enthält eigene Anmeldungen oder Schlüssel der App, die nie kopiert werden: Nenne einen Ordner, der sie nicht enthält.";
 "projectsFolderIsFile" = "%1$@ ist eine Datei, kein Ordner: Nenne den Ordner des Projekts.";
 "projectsFolderNotBundled" = "%1$@ konnte nicht gebündelt werden: %2$@.";

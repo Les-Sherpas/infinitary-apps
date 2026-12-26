@@ -22,6 +22,7 @@ import { clearManagedOriginPush, git, preserveWorktreeRemotes, setManagedOriginP
 import type { RepoRegistry } from "./repoRegistry";
 
 type HostCard = Omit<Card, "author" | "priority" | "status" | "createdAt">;
+type TargetChoice = { notify?: boolean; cardAnswer?: true };
 const stamp = (route: ContributionRoute) =>
   createHash("sha256").update(JSON.stringify(route)).digest("hex");
 
@@ -105,7 +106,7 @@ export class ProjectContributions {
       forgeFor: (repo: RepoView) => Pick<Forge, "contributions" | "defaultBranch">;
       raise: (card: HostCard) => void;
       withdraw?: (id: string, reason: string) => void;
-      note: (text: string | Said, outcome: "applied" | "failed") => void;
+      note: (text: string | Said, cardOutcome?: "applied" | "failed") => void;
       /** A later destination change waits for the project's current code tasks. */
       hasWorkingCopy?: (repoId: string) => boolean;
     },
@@ -367,7 +368,7 @@ export class ProjectContributions {
         );
       this.checkHost(repo, repo.contribution);
       if (ask.action === "upstream" || ask.action === "fork") {
-        await this.choose(repo.id, ask.action);
+        await this.choose(repo.id, ask.action, { cardAnswer: true });
         return;
       }
       if (ask.action !== "create") throw new Error("That contribution choice is unavailable.");
@@ -397,7 +398,7 @@ export class ProjectContributions {
       const next = { ...route, fork };
       this.checkHost(repo, next);
       this.saveRoute(repo.id, next);
-      await this.choose(repo.id, "upstream");
+      await this.choose(repo.id, "upstream", { cardAnswer: true });
     } catch (error) {
       this.options.note(
         `Could not set up contributions: ${error instanceof Error ? error.message : String(error)}`,
@@ -582,11 +583,14 @@ export class ProjectContributions {
   }
 
   /** Serialize target writes; a new task waits before reading its branch's route. */
-  choose(repoId: string, destination: "upstream" | "fork", notify = true): Promise<RepoView> {
+  choose(
+    repoId: string,
+    destination: "upstream" | "fork",
+    options: TargetChoice = {},
+  ): Promise<RepoView> {
     const previous = this.choosing.get(repoId);
-    const next = previous
-      ? previous.catch(() => {}).then(() => this.chooseOnce(repoId, destination, notify))
-      : this.chooseOnce(repoId, destination, notify);
+    const apply = () => this.chooseOnce(repoId, destination, options);
+    const next = previous ? previous.catch(() => {}).then(apply) : apply();
     const run = next.finally(() => {
       if (this.choosing.get(repoId) === run) this.choosing.delete(repoId);
     });
@@ -597,7 +601,7 @@ export class ProjectContributions {
   private async chooseOnce(
     repoId: string,
     destination: "upstream" | "fork",
-    notify: boolean,
+    { notify = true, cardAnswer }: TargetChoice,
   ): Promise<RepoView> {
     const repo = this.options.repos.get(repoId);
     const route = repo?.contribution;
@@ -649,7 +653,7 @@ export class ProjectContributions {
     );
     this.options.note(
       `New tasks in ${repo.name} now go to ${destination === "upstream" ? "the original project's maintainers" : "your fork"}.`,
-      "applied",
+      cardAnswer ? "applied" : undefined,
     );
     return updated;
   }

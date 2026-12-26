@@ -49,7 +49,10 @@ export function projectSettingsRead(projects: RepoView[]): Record<string, unknow
             upstream: contribution.upstream.fullName,
             fork: contribution.fork?.fullName ?? null,
             destination: contribution.destination,
-            chosen: contribution.destination !== null && routesWork(contribution),
+            chosen:
+              contribution.fork !== null &&
+              contribution.destination !== null &&
+              routesWork(contribution),
           }
         : null,
     }),

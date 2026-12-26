@@ -4434,6 +4434,10 @@
 "projectSummaryRepositories" = "المستودعات";
 "projectsAddressDiffers" = "وجد التطبيق في مجلد هذا المشروع عنوانًا مختلفًا عن العنوان الذي حفظه.";
 "projectsAddressKept" = "حتى تطبّق التغيير، يحتفظ المشروع بعنوانه المحفوظ.";
+"projectsContributionFork" = "نسختي المتفرعة";
+"projectsContributionNotSet" = "غير محدد";
+"projectsContributionTarget" = "المشروع المستهدف";
+"projectsContributionUpstream" = "المشروع الأصلي";
 "projectsFolderHoldsSignIns" = "يحوي %1$@ عمليات تسجيل الدخول أو المفاتيح الخاصة بالتطبيق، وهي لا تُنسخ أبدًا: سمِّ مجلدًا لا يحويها.";
 "projectsFolderIsFile" = "‏%1$@ ملف وليس مجلدًا: سمِّ مجلد المشروع.";
 "projectsFolderNotBundled" = "تعذّر تجميع %1$@: %2$@.";

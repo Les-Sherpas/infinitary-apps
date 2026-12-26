@@ -4434,6 +4434,10 @@
 "projectSummaryRepositories" = "Kho lưu trữ";
 "projectsAddressDiffers" = "Ứng dụng tìm thấy trong thư mục của dự án này một địa chỉ khác với địa chỉ đã lưu.";
 "projectsAddressKept" = "Cho đến khi bạn áp dụng thay đổi, dự án vẫn giữ địa chỉ đã lưu.";
+"projectsContributionFork" = "Bản fork của tôi";
+"projectsContributionNotSet" = "Chưa đặt";
+"projectsContributionTarget" = "Dự án đích";
+"projectsContributionUpstream" = "Dự án gốc";
 "projectsFolderHoldsSignIns" = "%1$@ chứa thông tin đăng nhập hoặc khóa riêng của ứng dụng, vốn không bao giờ được sao chép: hãy chỉ ra một thư mục không chứa chúng.";
 "projectsFolderIsFile" = "%1$@ là một tệp, không phải thư mục: hãy chỉ ra thư mục của dự án.";
 "projectsFolderNotBundled" = "Không thể đóng gói %1$@: %2$@.";

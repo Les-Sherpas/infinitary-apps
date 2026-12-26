@@ -6,7 +6,11 @@
       "area": "projects",
       "title": "Ask your first mate to change a fork's target project",
       "body": "Tell your first mate to switch a fork's Target project to Original project or My fork. The same rules apply as when you change it in Settings.",
-      "noPicture": "The first mate uses the existing setting; no screen or control changes.",
+      "picture": {
+        "dark": "first-mate-target-project-dark.webp",
+        "light": "first-mate-target-project-light.webp",
+        "alt": "The change card shows My fork under Now and Original project under After your click, above Apply change."
+      },
       "provenance": { "origin": "change" }
     }
   ],

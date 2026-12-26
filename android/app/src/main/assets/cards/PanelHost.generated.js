@@ -129910,6 +129910,146 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${count} tasks in ${project} now build locally, without a pull request.`;
     }
   }
+  function projectsContributionFork() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسختي المتفرعة`;
+      case "cs":
+        return `Můj fork`;
+      case "de":
+        return `Mein Fork`;
+      case "es":
+        return `Mi bifurcación`;
+      case "fr":
+        return `Mon fork`;
+      case "ja":
+        return `自分のフォーク`;
+      case "ko":
+        return `내 포크`;
+      case "pl":
+        return `Mój fork`;
+      case "pt-BR":
+        return `Meu fork`;
+      case "ru":
+        return `Мой форк`;
+      case "vi":
+        return `Bản fork của tôi`;
+      case "zh-Hans":
+        return `我的派生仓库`;
+      case "zh-Hant":
+        return `我的衍生儲存庫`;
+      case "en-XA":
+        return `[Ṁý ƒöŕķ ~~~]`;
+      case "ar-XB":
+        return `‮My fork‬`;
+    }
+    return `My fork`;
+  }
+  function projectsContributionNotSet() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غير محدد`;
+      case "cs":
+        return `Nenastaveno`;
+      case "de":
+        return `Nicht festgelegt`;
+      case "es":
+        return `Sin definir`;
+      case "fr":
+        return `Non défini`;
+      case "ja":
+        return `未設定`;
+      case "ko":
+        return `설정 안 됨`;
+      case "pl":
+        return `Nie ustawiono`;
+      case "pt-BR":
+        return `Não definido`;
+      case "ru":
+        return `Не задано`;
+      case "vi":
+        return `Chưa đặt`;
+      case "zh-Hans":
+        return `未设置`;
+      case "zh-Hant":
+        return `未設定`;
+      case "en-XA":
+        return `[Ñöţ šéţ ~~~]`;
+      case "ar-XB":
+        return `‮Not set‬`;
+    }
+    return `Not set`;
+  }
+  function projectsContributionTarget() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المشروع المستهدف`;
+      case "cs":
+        return `Cílový projekt`;
+      case "de":
+        return `Zielprojekt`;
+      case "es":
+        return `Proyecto de destino`;
+      case "fr":
+        return `Projet cible`;
+      case "ja":
+        return `変更先のプロジェクト`;
+      case "ko":
+        return `대상 프로젝트`;
+      case "pl":
+        return `Projekt docelowy`;
+      case "pt-BR":
+        return `Projeto de destino`;
+      case "ru":
+        return `Целевой проект`;
+      case "vi":
+        return `Dự án đích`;
+      case "zh-Hans":
+        return `目标项目`;
+      case "zh-Hant":
+        return `目標專案`;
+      case "en-XA":
+        return `[Ţáŕĝéţ þŕöĵéçţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Target project‬`;
+    }
+    return `Target project`;
+  }
+  function projectsContributionUpstream() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المشروع الأصلي`;
+      case "cs":
+        return `Původní projekt`;
+      case "de":
+        return `Ursprüngliches Projekt`;
+      case "es":
+        return `Proyecto original`;
+      case "fr":
+        return `Projet d’origine`;
+      case "ja":
+        return `元のプロジェクト`;
+      case "ko":
+        return `원본 프로젝트`;
+      case "pl":
+        return `Projekt oryginalny`;
+      case "pt-BR":
+        return `Projeto original`;
+      case "ru":
+        return `Исходный проект`;
+      case "vi":
+        return `Dự án gốc`;
+      case "zh-Hans":
+        return `原始项目`;
+      case "zh-Hant":
+        return `原始專案`;
+      case "en-XA":
+        return `[Öŕîĝîñáļ þŕöĵéçţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Original project‬`;
+    }
+    return `Original project`;
+  }
   function projectsFolderHoldsSignIns(input2) {
     const path = input2.path;
     switch (currentLanguage()) {
@@ -320072,6 +320212,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     projectsAddressDiffers,
     projectsAddressKept,
     projectsContributionBuildLocally,
+    projectsContributionFork,
+    projectsContributionNotSet,
+    projectsContributionTarget,
+    projectsContributionUpstream,
     projectsFolderHoldsSignIns,
     projectsFolderIsFile,
     projectsFolderNotBundled,
@@ -328130,6 +328274,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "projectsAddressDiffers": [],
     "projectsAddressKept": [],
     "projectsContributionBuildLocally": ["count", "project"],
+    "projectsContributionFork": [],
+    "projectsContributionNotSet": [],
+    "projectsContributionTarget": [],
+    "projectsContributionUpstream": [],
     "projectsFolderHoldsSignIns": ["path"],
     "projectsFolderIsFile": ["path"],
     "projectsFolderNotBundled": ["path", "reason"],

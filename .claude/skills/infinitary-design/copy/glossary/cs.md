@@ -308,6 +308,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | tag (a name a project gives one commit, such as v1.2.0) | tag | Git's own word, masculine ("tag v1.2.0"); "dosažen tagem" for work a tag holds. |
 | tag (a project's name for a kind of task) | štítek | Plural "štítky"; tagging a task is "označit štítkem". |
 | take over | převzít, převzetí | |
+| Target project / Original project / My fork / Not set | Cílový projekt / Původní projekt / Můj fork / Nenastaveno | The contribution target and the three values the change card shows. |
 | task | úkol | Masculine. |
 | task board | nástěnka úkolů | "nástěnka" for the board itself. |
 | task key (a project's task numbering, "INF") | zkratka úkolu, zkratka | Kept apart from "klíč", which is a key that unlocks something. |

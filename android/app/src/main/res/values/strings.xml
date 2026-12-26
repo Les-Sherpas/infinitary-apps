@@ -5117,6 +5117,10 @@
         <item quantity="one">%1$s task in %2$s now builds locally, without a pull request.</item>
         <item quantity="other">%1$s tasks in %2$s now build locally, without a pull request.</item>
     </plurals>
+    <string name="projectsContributionFork">My fork</string>
+    <string name="projectsContributionNotSet">Not set</string>
+    <string name="projectsContributionTarget">Target project</string>
+    <string name="projectsContributionUpstream">Original project</string>
     <string name="projectsFolderHoldsSignIns">%1$s holds the app\'s own sign-ins or keys, which are never copied: name a folder that does not hold them.</string>
     <string name="projectsFolderIsFile">%1$s is a file, not a folder: name the project\'s folder.</string>
     <string name="projectsFolderNotBundled">%1$s could not be bundled: %2$s.</string>
