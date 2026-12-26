@@ -1,5 +1,5 @@
 import { resolvedWorkBranch } from "@shared/workingBranch";
-import { git } from "../../workspace/git";
+import { configValues, effectiveConfigValues, git, usesOnlyGitAddress } from "../../workspace/git";
 import {
   type Forge,
   type ForgeChange,
@@ -130,26 +130,38 @@ export class PlainGitForge implements Forge {
   /** Both Git routes must name the approved destination; pushurl can override an ordinary read URL. */
   private async assertWriteRoute(): Promise<void> {
     if (!this.approvedOrigin) return;
+    const { dir } = this.location;
+    const configRead = { timeoutMs: GIT_TIMEOUT_MS };
     const checked = await Promise.all([
-      this.run(["config", "--get-all", "remote.origin.url"]),
-      this.run(["remote", "get-url", "--all", "origin"]),
-      this.run(["remote", "get-url", "--push", "--all", "origin"]),
+      configValues(dir, [], "remote.origin.url", configRead),
+      configValues(dir, [], "remote.origin.pushurl", configRead),
+      this.run(["remote", "get-url", "origin"], { trim: false }),
+      this.run(["remote", "get-url", "--push", "--all", "origin"], { trim: false }),
     ]).catch(() => undefined);
-    if (
-      !checked ||
-      checked[0] !== this.approvedOrigin ||
-      checked[1].includes("\n") ||
-      checked[1] !== checked[2]
-    )
-      throw new ForgeError(
-        "refused",
-        "The checkout's read and push addresses must match the approved project address.",
-      );
+    if (checked) {
+      const [origins, explicitPush, fetch, pushes] = checked;
+      const pushCount = effectiveConfigValues(explicitPush).length || origins.length;
+      // get-url prints one newline per URL, without escaping newlines inside a URL.
+      // The config count keeps a single multiline destination from passing as duplicates.
+      if (
+        usesOnlyGitAddress(origins, this.approvedOrigin) &&
+        fetch.length > 1 &&
+        fetch.indexOf("\n") === fetch.length - 1 &&
+        pushes.length === fetch.length * pushCount &&
+        pushes === fetch.repeat(pushCount)
+      )
+        return;
+    }
+    throw new ForgeError(
+      "refused",
+      "The checkout's read and push addresses must match the approved project address.",
+    );
   }
 
-  private async run(args: string[]): Promise<string> {
+  private async run(args: string[], options: { trim?: boolean } = {}): Promise<string> {
     try {
       return await git(this.location.dir, args, {
+        ...options,
         env: { GIT_TERMINAL_PROMPT: "0" },
         timeoutMs: GIT_TIMEOUT_MS,
       });

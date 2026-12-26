@@ -47,7 +47,12 @@ function plainHost() {
     origin,
     host: { kind: "git", name: "git.example.com" },
   });
-  return { bare, repo, head, forge };
+  return { bare, repo, head, forge, origin };
+}
+
+function observeScopedOrigin(action: string, result: unknown) {
+  if (process.env.INFINITARY_WORKTREE_ORIGIN_PROOF === "1")
+    console.info(JSON.stringify({ action, result }));
 }
 
 describe("the forge resolver", () => {
@@ -97,6 +102,67 @@ describe("PlainGitForge", () => {
     expect(forge.label(sent)).toBe("fm/task-1");
     expect(forge.url(sent)).toBeNull();
     expect(await forge.defaultBranch()).toBe("main");
+  });
+
+  // Both publication routes honor the same approved-origin rule.
+  it("sends, merges and removes a branch with matching shared and per-worktree origins", async () => {
+    const { bare, repo, head, forge, origin } = plainHost();
+    run(repo, "config", "extensions.worktreeConfig", "true");
+    run(repo, "config", "--worktree", "remote.origin.url", origin);
+
+    const sent = await forge.openChange({ branch: "fm/task-1", title: "Fix", body: "" });
+    const branchHead = run(bare, "rev-parse", "refs/heads/fm/task-1");
+    expect(branchHead).toBe(head);
+    expect(sent.headSha).toBe(head);
+    await forge.putIn(sent, head, undefined);
+    const mainHead = run(bare, "rev-parse", "refs/heads/main");
+    expect(mainHead).toBe(head);
+    await forge.close(sent);
+    const afterClose = await forge.changeFor(sent.branch);
+    expect(afterClose).toBeNull();
+    observeScopedOrigin("matching scoped origin", { branchHead, mainHead, afterClose });
+  });
+
+  it("refuses plain Git publication when either route names an unapproved address", async () => {
+    const { bare, repo, forge, origin } = plainHost();
+    const other = join(scratchDir("plain-alternate-host-"), "host.git");
+    const otherOrigin = "ssh://git@git.example.com/me/meter-alternate.git";
+    run(repo, "clone", "--bare", bare, other);
+    run(repo, "config", `url.${other}.insteadOf`, otherOrigin);
+    run(repo, "config", "extensions.worktreeConfig", "true");
+    run(repo, "config", "--worktree", "remote.origin.url", origin);
+    const checkRefusal = async (action: string) => {
+      const attempt = forge.openChange({ branch: "fm/task-1", title: "Fix", body: "" });
+      await expect(attempt).rejects.toMatchObject({
+        failure: "refused",
+        message: expect.stringContaining("read and push addresses must match"),
+      });
+      const branchAt = (host: string) =>
+        run(host, "for-each-ref", "--format=%(objectname)", "refs/heads/fm/task-1");
+      const refs = { approved: branchAt(bare), alternate: branchAt(other) };
+      expect(refs).toEqual({ approved: "", alternate: "" });
+      const result = await attempt.catch((error: unknown) =>
+        error instanceof Error ? error.message : String(error),
+      );
+      observeScopedOrigin(action, { result, refs });
+    };
+
+    run(repo, "config", "--worktree", "remote.origin.url", otherOrigin);
+    await checkRefusal("conflicting scoped origin");
+
+    run(repo, "config", "--local", "remote.origin.url", otherOrigin);
+    await checkRefusal("matching scoped origins on the unapproved host");
+
+    run(repo, "config", "--local", "remote.origin.url", origin);
+    run(repo, "config", "--worktree", "remote.origin.url", origin);
+
+    run(repo, "config", "--local", "--add", "remote.origin.pushurl", origin);
+    run(repo, "config", "--worktree", "--add", "remote.origin.pushurl", otherOrigin);
+    await checkRefusal("conflicting scoped push address");
+
+    run(repo, "config", "--worktree", "--unset-all", "remote.origin.pushurl");
+    run(repo, "config", "--local", "remote.origin.pushurl", `${bare}\n${bare}`);
+    await checkRefusal("one multiline push address, not two matching addresses");
   });
 
   it("puts a working-branch project in on that branch and leaves the host default where it was", async () => {

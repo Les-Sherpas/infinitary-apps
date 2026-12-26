@@ -23,6 +23,7 @@ import {
   setup,
 } from "../../../tests/helpers/crewHarness";
 import { tmpUserData } from "../../../tests/helpers/migrations";
+import { FakeForge } from "../../../tests/helpers/prCiHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   createForgeResolver,
@@ -371,7 +372,7 @@ describe("approved once-per-project contribution consent", () => {
     expect((await workspace.dispatchBase(world.folder)).sha).toBe(local);
   });
 
-  // Regression: the first choice on an existing project applies only to new work, including with SSH transport.
+  // The first choice applies only to new work; INA-37 also requires opening from matching shared and worktree origins.
   it.each([
     { destination: "upstream" as const, scoped: false, checkout: "task" },
     { destination: "fork" as const, scoped: false, checkout: "task" },
@@ -466,50 +467,66 @@ describe("approved once-per-project contribution consent", () => {
       await expect(
         git(world.upstreamDir, ["show-ref", "--verify", `refs/heads/${old.branch}`]),
       ).rejects.toThrow();
-      const locations: ForgeLocation[] = [];
-      const open = vi.fn(async () => ({
+      type OpenRequest = Parameters<Forge["openChange"]>[0];
+      const open = vi.fn(async (location: ForgeLocation, request: OpenRequest) => ({
         number: 1,
-        url: "https://github.com/contributor/project/pull/1",
-        branch: old.branch,
+        url: `https://${location.host}/${location.owner}/${location.name}/pull/1`,
+        branch: request.branch,
         headSha: oldHead,
       }));
       const forgeFor = createForgeResolver({
-        github: (location) => {
-          locations.push(location);
-          return {
-            kind: "github",
-            host: "github.com",
-            place: "GitHub",
-            changeFor: async () => null,
-            defaultBranch: async () => "main",
-            openChange: open,
-          } as unknown as Forge;
-        },
+        github: (location) =>
+          Object.assign(new FakeForge(), {
+            change: null,
+            openChange: (request: OpenRequest) => open(location, request),
+          }),
       });
-      if (scoped && destination === "fork") {
-        // Publication refuses a folder whose origin is set both shared and per
-        // worktree, even to one address, so this case reads only where it would open.
-        const located = new ChangeContext({ tasks, repos: world.repos, forgeFor }).locate(
-          record.id,
-          "open",
-          "own",
-        );
-        if ("said" in located) throw new Error(located.said);
-      } else {
-        const said = await createChangeDelivery({
-          tasks,
-          repos: world.repos,
-          forgeFor,
-        }).publication.open(record.id, {
+      const { publication } = createChangeDelivery({ tasks, repos: world.repos, forgeFor });
+      const openPrepared = () =>
+        publication.open(record.id, {
           title: "docs: keep prepared work in its original project",
           body: "A prepared task keeps its target.",
         });
-        expect(open, said).toHaveBeenCalledWith(
-          expect.objectContaining({ branch: old.branch, base: "main" }),
+      const scopedFork = scoped && destination === "fork";
+      const observe = async (said: string) => {
+        if (!scopedFork || process.env.INFINITARY_WORKTREE_ORIGIN_PROOF !== "1") return;
+        console.info(
+          JSON.stringify({
+            originConfig: await git(world.folder, [
+              "config",
+              "--show-scope",
+              "--get-all",
+              "remote.origin.url",
+            ]),
+            said,
+            requests: open.mock.calls.map(([{ owner, name }, { branch, base }]) => ({
+              owner,
+              name,
+              branch,
+              base,
+            })),
+          }),
         );
+      };
+      if (scopedFork) {
+        // Either scope can contain the conflicting URL; inspecting only one would miss it.
+        for (const scope of ["--local", "--worktree"]) {
+          await git(world.folder, ["config", scope, "remote.origin.url", sshUpstream]);
+          const said = await openPrepared();
+          await observe(said);
+          expect(said).toContain("The checkout does not use the approved project address.");
+          expect(open).not.toHaveBeenCalled();
+          await git(world.folder, ["config", scope, "remote.origin.url", sshFork]);
+        }
       }
-      expect(locations.at(-1)).toMatchObject({ owner: "contributor", name: "project" });
-      expect(locations.at(-1)?.source).toBeUndefined();
+      const said = await openPrepared();
+      await observe(said);
+      expect(said).toMatch(/^Opened pull request #1 /);
+      expect(open, said).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({ owner: "contributor", name: "project" }),
+        expect.objectContaining({ branch: old.branch, base: "main" }),
+      );
+      expect(open.mock.calls[0]?.[0].source).toBeUndefined();
       const next = seedTask(tasks, {
         id: "after-first-choice",
         title: "New work",

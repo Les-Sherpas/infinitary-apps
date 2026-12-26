@@ -79,7 +79,7 @@ export async function sessionCommitName(
   // A review can detach HEAD. Attribution belongs to the assigned branch,
   // not its checkout or a URL rewritten to a transport mirror.
   const branch = "branch" in task ? task.branch : await branchOfTask(cwd, task.taskId, signal);
-  const values = (key: string) => configValues(cwd, [], key, signal);
+  const values = (key: string) => configValues(cwd, [], key, { signal });
   const remote = branch && (await values(`branch.${branch}.remote`)).at(-1);
   const url = effectiveConfigValues(await values(`remote.${remote || "origin"}.url`))[0];
   if (remote && remote !== "." && !url) throw new Error("The task's saved remote has no address.");

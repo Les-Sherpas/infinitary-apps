@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "matching-worktree-origin",
+      "kind": "fix",
+      "area": "projects",
+      "title": "Pull requests open when a project folder lists its address twice",
+      "body": "Matching addresses in a project folder's Git settings no longer block a pull request or a branch sent to a plain Git host.",
+      "noPicture": "Publication uses the existing controls; no screen changes.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

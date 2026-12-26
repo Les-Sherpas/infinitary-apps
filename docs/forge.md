@@ -84,6 +84,7 @@ The review's changed files, counted lines and change reading, the pre-change eff
 The brief names the task's own pull request only where its delivery opens one where the project lives.
 Every change's commit range runs from its merge base with the branch it goes onto, an explicit or stacked `open_change` base included.
 That base is the tip `ls-remote` reads from the approved address; the tracking ref is fetched only when it differs, and a fetch git refuses because another fetch of the same repository moved that ref meanwhile (a crewmate's own in its linked worktree, which shares `refs/remotes/origin/*`) still counts when the ref now holds that tip (`ChangeContext.defaultRangeBase`).
+When checking the checkout's origin, the app accepts matching entries in the shared and per-worktree config only when every configured fetch URL equals the approved address.
 An `open_change` or `show_merge_card` that names no base, for a branch whose pull request is already open, measures from that pull request's own base, as its merge does (`ChangePublication.openRequestBase`).
 The host is asked for the pull request the task names for the branch (its current change or its published story's), so when it answers another while that one is still open, the call stops and writes nothing.
 A change going into a branch other than the project's working branch opens its own pull request onto it and merges alone at the captain's click, on a batched project too; a batch never carries it.
@@ -1719,7 +1720,8 @@ Preparing, confirming or merging a plain Git story requires the checkout and sto
 For a managed origin, the range check compares the home project folder’s cached default branch to the tip advertised by the approved address, fetching when the cached ref is missing or differs.
 It never follows a different checkout address.
 A task pinned to an unchanged publication address reads that address’s default branch and keeps its fetched ref apart from the moved project’s tracking refs.
-Plain Git writes also refuse a separate push address that differs from the approved read route.
+Plain Git writes also require every push URL, after Git's rewrites, to agree with the effective fetch address.
+Repeated URLs for that same address do not block the write.
 A declared repair is reset with the former batch: its declaration, the versions that held and its verified base are dropped, so its whole branch goes as an ordinary change once approved again at the new address.
 A move noticed after a combine's reads or during its push leaves its result unsaved, and nothing is pushed to the former address once the move is seen.
 An in-project child already approved on another task's exact head can follow a newer head of that same standing approval without rewriting its branch.
