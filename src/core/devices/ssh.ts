@@ -159,6 +159,7 @@ export async function runSsh(options: RunSshOptions): Promise<SshResult> {
   const signal = options.ssh.remoteAccessSignal?.();
   if (signal?.aborted) return { code: SSH_FAILED, stdout: "", stderr: String(signal.reason) };
   const folder = await mkdtemp(join(tmpdir(), "infinitary-ssh-"));
+  let ended: SshResult | undefined;
   try {
     const log = join(folder, "ssh.log");
     const args = sshArguments(options.ssh, options.address, options.command, [
@@ -167,9 +168,20 @@ export async function runSsh(options: RunSshOptions): Promise<SshResult> {
       ...(options.options ?? SSH_OPTIONS),
     ]);
     const ran = await sshProcess(options, args, signal);
-    return await withFailureNotes(log, ran);
+    ended = await withFailureNotes(log, ran);
+    return ended;
   } finally {
+    await removeSshFolder(folder, ended);
+  }
+}
+
+/** A local cleanup error must not undo the result of a command that has already run. */
+async function removeSshFolder(folder: string, ended: SshResult | undefined): Promise<void> {
+  try {
     await rm(folder, { recursive: true, force: true });
+  } catch (error) {
+    if (ended) ended.stderr = cutTextEnd(`${ended.stderr}\n${String(error)}`, KEEP_BYTES);
+    else console.warn("[devices] Could not remove temporary SSH notes.", error);
   }
 }
 
@@ -400,11 +412,7 @@ export class SshMaster {
         settled = true;
         this.gone = true;
         void withFailureNotes(log, { code, stdout, stderr }).then(async (ended) => {
-          try {
-            await rm(this.folder, { recursive: true, force: true });
-          } catch (error) {
-            ended.stderr = cutTextEnd(`${ended.stderr}\n${String(error)}`, KEEP_BYTES);
-          }
+          await removeSshFolder(this.folder, ended);
           resolve(ended);
         });
       };
