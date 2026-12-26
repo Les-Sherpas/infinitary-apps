@@ -384,11 +384,14 @@ export async function configValues(
   repo: string,
   scope: string[],
   key: string,
-  signal?: AbortSignal,
+  {
+    gitArgs = [],
+    ...options
+  }: { gitArgs?: string[]; env?: NodeJS.ProcessEnv; signal?: AbortSignal; timeoutMs?: number } = {},
 ): Promise<string[]> {
-  const data = await git(repo, ["config", ...scope, "--null", "--get-all", key], {
+  const data = await git(repo, [...gitArgs, "config", ...scope, "--null", "--get-all", key], {
+    ...options,
     trim: false,
-    ...(signal ? { signal } : {}),
   }).catch((error: unknown) => {
     if (
       error instanceof Error &&
@@ -403,6 +406,10 @@ export async function configValues(
 
 export function effectiveConfigValues(values: string[]): string[] {
   return values.slice(values.lastIndexOf("") + 1);
+}
+
+export function usesOnlyGitAddress(addresses: readonly string[], approved: string): boolean {
+  return addresses.length > 0 && addresses.every((address) => address === approved);
 }
 
 /** Git's quoted-value grammar; private values never become process arguments. */

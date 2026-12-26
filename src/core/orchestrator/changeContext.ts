@@ -32,7 +32,13 @@ import type { StepRunner } from "../freeze/passSteps";
 import { currentChange, openedByTask, storyNumberOf } from "../storage/changeProjection";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { TaskService } from "../tasks/taskService";
-import { checkoutOf, configValues, git, REMOTE_TIMEOUT_MS } from "../workspace/git";
+import {
+  checkoutOf,
+  configValues,
+  git,
+  REMOTE_TIMEOUT_MS,
+  usesOnlyGitAddress,
+} from "../workspace/git";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import type { WorkspaceService } from "../workspace/workspaceService";
 import type { ChangePresentations } from "./changePresentations";
@@ -670,18 +676,11 @@ export class ChangeContext {
     const config = pin ? [`--config-env=remote.${remote}.url=INFINITARY_RANGE_ORIGIN`] : [];
     const assertOrigin = async () => {
       // A single config lookup returns the last value, but Git fetches from the first URL.
-      // Repeated entries are safe only if they all name the approved address.
-      const configured = await (pin
-        ? git(dir, [...config, "config", "--get-all", `remote.${remote}.url`], {
-            env: { INFINITARY_RANGE_ORIGIN: origin },
-          }).then((address) => [address])
-        : configValues(dir, [], "remote.origin.url")
-      ).catch(() => []);
-      if (
-        configured.length === 0 ||
-        configured.some((address) => address !== origin) ||
-        this.approvedOrigin(task.id) !== origin
-      )
+      const configured = await configValues(dir, [], `remote.${remote}.url`, {
+        gitArgs: config,
+        ...(pin ? { env: { INFINITARY_RANGE_ORIGIN: origin } } : {}),
+      }).catch(() => []);
+      if (!usesOnlyGitAddress(configured, origin) || this.approvedOrigin(task.id) !== origin)
         throw new Error(
           "The checkout does not use the approved project address. Update its origin and try again.",
         );
