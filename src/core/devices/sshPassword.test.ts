@@ -1,6 +1,6 @@
 import { chmodSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   isolatedRoute,
@@ -10,6 +10,22 @@ import {
   systemOwned,
   systemTools,
 } from "./sshPassword";
+
+// Each read of SSH's log waits `slowRead.ms` first, so one read outlasts many timer ticks of the run.
+const slowRead = vi.hoisted(() => ({ ms: 0, opens: 0 }));
+vi.mock("node:fs/promises", async (original) => {
+  const actual = await original<typeof import("node:fs/promises")>();
+  return {
+    ...actual,
+    open: async (...args: Parameters<typeof actual.open>) => {
+      if (slowRead.ms > 0) {
+        slowRead.opens += 1;
+        await new Promise((resolve) => setTimeout(resolve, slowRead.ms));
+      }
+      return actual.open(...args);
+    },
+  };
+});
 
 /**
  * The password, once (docs/devices.md): which way a Mac takes a password,
@@ -423,5 +439,79 @@ describe("the password, once", () => {
     // SSH's own note that it signed in ends the run's input before any request.
     const signedIn = await run("signed", (heard) => [pin, signed, "sleep 0.2", ours(heard)]);
     expect(signedIn.heard).toBe("");
+  });
+
+  // The review of the timer repair: a read of SSH's log that outlasts many 20 ms ticks must not pile reads
+  // up ahead of the password's release or of the run's end.
+  it("releases the password and ends the run while one read of SSH's log outlasts many timer ticks, without queuing a read per tick", async () => {
+    const folder = scratchDir("infinitary-slow-read-");
+    const alias = "fm0123456789abcdef";
+    const invented = "invented-pw-4c1a";
+    const pin = `echo "debug1: Host '${alias}' is known and matches the ED25519 host key." >> "$2"`;
+    const signed = `echo 'Authenticated to mini.local ([192.0.2.7]:22) using "password".' >> "$2"`;
+    const run = async (name: string, body: string[]) => {
+      const path = join(folder, name);
+      const heard = join(folder, `${name}.heard`);
+      writeFileSync(
+        path,
+        [
+          "#!/bin/sh",
+          'case " $* " in *" -G "*) printf \'hostname mini.local\nport 22\nuser sam\n\'; exit 0;; esac',
+          ...body.map((line) => line.replaceAll("HEARD", heard)),
+          "echo 'sam@mini.local: Permission denied (password).' >&2",
+          "exit 255",
+          "",
+        ].join("\n"),
+      );
+      chmodSync(path, 0o755);
+      slowRead.ms = 250;
+      slowRead.opens = 0;
+      const password = Buffer.from(invented);
+      const began = Date.now();
+      try {
+        const outcome = await placeOwnKey({
+          ssh: { program: path, args: [] },
+          address: "sam@mini.local",
+          trusted: ["-o", `HostKeyAlias=${alias}`],
+          methods: ["password"],
+          publicLine: "ssh-ed25519 AAAA infinitary",
+          password,
+          timeoutMs: 8_000,
+        });
+        return {
+          outcome,
+          password,
+          opens: slowRead.opens,
+          took: Date.now() - began,
+          heard: existsSync(heard) ? readFileSync(heard, "utf8") : "",
+        };
+      } finally {
+        slowRead.ms = 0;
+      }
+    };
+    // SSH keeps running 1.5 s after its request: 75 ticks pass, in a run whose read takes 250 ms.
+    const released = await run("released", [
+      pin,
+      "sleep 0.05",
+      `"$SSH_ASKPASS" 'the password: ' > HEARD`,
+      "sleep 1.5",
+    ]);
+    expect(released.heard).toBe(`${invented}\n`);
+    expect(released.outcome).toBe("wrong");
+    // One read per 250 ms, the first of them started by the first tick, and the last one at the end.
+    expect(released.opens).toBeLessThanOrEqual(10);
+    expect(released.took).toBeLessThan(5_000);
+    // The note that SSH signed in, still being read when SSH asks, ends the input before the request is answered.
+    const stopped = await run("stopped", [
+      pin,
+      signed,
+      "sleep 0.05",
+      `"$SSH_ASKPASS" 'the password: ' > HEARD`,
+      "sleep 1.5",
+    ]);
+    expect(stopped.heard).toBe("");
+    expect(stopped.password.every((byte) => byte === 0)).toBe(true);
+    expect(stopped.opens).toBeLessThanOrEqual(10);
+    expect(stopped.took).toBeLessThan(5_000);
   });
 });
