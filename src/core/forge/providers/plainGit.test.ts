@@ -104,7 +104,7 @@ describe("PlainGitForge", () => {
     expect(await forge.defaultBranch()).toBe("main");
   });
 
-  // INA-37 and its review: both publication routes honor the same approved-origin rule.
+  // Both publication routes honor the same approved-origin rule.
   it("sends, merges and removes a branch with matching shared and per-worktree origins", async () => {
     const { bare, repo, head, forge, origin } = plainHost();
     run(repo, "config", "extensions.worktreeConfig", "true");
@@ -123,7 +123,7 @@ describe("PlainGitForge", () => {
     observeScopedOrigin("matching scoped origin", { branchHead, mainHead, afterClose });
   });
 
-  it("refuses a second plain Git destination despite an approved address", async () => {
+  it("refuses plain Git publication when either route names an unapproved address", async () => {
     const { bare, repo, forge, origin } = plainHost();
     const other = join(scratchDir("plain-alternate-host-"), "host.git");
     const otherOrigin = "ssh://git@git.example.com/me/meter-alternate.git";
@@ -149,6 +149,11 @@ describe("PlainGitForge", () => {
 
     run(repo, "config", "--worktree", "remote.origin.url", otherOrigin);
     await checkRefusal("conflicting scoped origin");
+
+    run(repo, "config", "--local", "remote.origin.url", otherOrigin);
+    await checkRefusal("matching scoped origins on the unapproved host");
+
+    run(repo, "config", "--local", "remote.origin.url", origin);
     run(repo, "config", "--worktree", "remote.origin.url", origin);
 
     run(repo, "config", "--local", "--add", "remote.origin.pushurl", origin);
