@@ -165,6 +165,8 @@ A project an earlier build read with no route is read again at its next publicat
 That read records only a team's fork, as above;
 any other answer leaves the project as the earlier build read it, and a host that cannot be read leaves the publication as it was, with the next one reading again.
 Settings → Projects exposes that choice as Target project, with Original project and My fork.
+On the person's words, the first mate changes Target project through the same switch.
+Its project settings read names the original project and fork and distinguishes a picked target from a default or a pending choice.
 The first destination choice works for an imported project with prepared working copies; those tasks keep their previous push and publication targets.
 A later destination change, including a team's fork's first switch to Original project, waits until the project's current code working copies finish.
 Equivalent origins retain their existing Git transport, while Settings address changes and project removal clear only contribution-managed push addresses.

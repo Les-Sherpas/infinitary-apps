@@ -1,6 +1,6 @@
+import { routesWork } from "./contributions";
 import { type RepoView, reviewGateOn } from "./repos";
 
-/** The project list a settings read shows, including the working branch. */
 export function projectSettingsRead(projects: RepoView[]): Record<string, unknown>[] {
   return projects.map(
     ({
@@ -23,6 +23,7 @@ export function projectSettingsRead(projects: RepoView[]): Record<string, unknow
       fileSettings,
       reviewGate,
       workingBranch,
+      contribution,
     }) => ({
       id,
       name,
@@ -43,6 +44,14 @@ export function projectSettingsRead(projects: RepoView[]): Record<string, unknow
       contributorDisclosure: contributorDisclosure ?? null,
       ...(fileSettings ? { fileSettings } : {}),
       workingBranch: workingBranch ?? null,
+      contribution: contribution
+        ? {
+            upstream: contribution.upstream.fullName,
+            fork: contribution.fork?.fullName ?? null,
+            destination: contribution.destination,
+            chosen: contribution.destination !== null && routesWork(contribution),
+          }
+        : null,
     }),
   );
 }

@@ -19,6 +19,7 @@ import { createKeyIdentity } from "./devices/identity";
 import { DevicePairing } from "./devices/pairing";
 import { ForgeSignInStore } from "./forge/signIns";
 import { type Core, startCore } from "./index";
+import { createAppTools } from "./pi/appTools";
 import { catalogRefreshesSettled } from "./pi/modelRuntime";
 import { openDatabase } from "./storage/db";
 import { JobStore } from "./storage/jobStore";
@@ -26,6 +27,7 @@ import { FIRSTMATE_USAGE_TASK_ID, UsageStore } from "./storage/usageStore";
 import { seedTask } from "./tasks/seedTask";
 import { TaskService } from "./tasks/taskService";
 import { PRESENTATION_WAIT_MS } from "./tasks/workPresentation";
+import { git } from "./workspace/git";
 
 // The core boots real git and is not about the utility-QoS clamp, so what
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
@@ -93,6 +95,14 @@ function forgeStandIn(): Promise<{ server: Server; url: string; gitlabFails: { n
           private: true,
         },
       ]);
+      return;
+    }
+    if (
+      request.method === "GET" &&
+      (path === "/github/repos/example-org/handbook" ||
+        path === "/github/repos/example-team/handbook")
+    ) {
+      json(response, 200, { default_branch: "main" });
       return;
     }
     if (gitlabFails.now && path.startsWith("/gitlab/")) {
@@ -277,6 +287,128 @@ describe("the app wiring's own answers, through the booted core", () => {
     await expect(core.dispatch("inf:forges:projects", ["git.example.org"])).rejects.toThrow(
       "This app does not know that project host yet. Ask your first mate to add it.",
     );
+  });
+
+  // INA-43: the first mate can read the target and change it on the captain's words, without a new button.
+  it("reads and switches Target project on the captain's words", async ({ annotate }) => {
+    const upstream = {
+      id: 17,
+      fullName: "example-org/handbook",
+      origin: "https://github.com/example-org/handbook.git",
+    };
+    const fork = {
+      id: 28,
+      fullName: "example-team/handbook",
+      origin: "https://github.com/example-team/handbook.git",
+    };
+    const { repos, projectChanges, supervisor } = core.services;
+    const root = scratchDir("project-target-remotes-");
+    const ids: string[] = [];
+    const init = async (name: string) => {
+      const { repo } = await repos.setup({ kind: "init", name });
+      ids.push(repo.id);
+      return repo;
+    };
+    const signedIn = forgeStore.read("github.com");
+    forgeStore.write("github.com", {
+      token: "disposable-forge-sign-in",
+      scopes: [],
+      login: "fixture",
+      createdAt: 1,
+    });
+    try {
+      const repo = await init("team-handbook");
+      await git(repo.path, ["branch", "-M", "main"]);
+      for (const project of [upstream, fork]) {
+        const remote = join(root, String(project.id));
+        await git(repo.path, ["clone", "--bare", repo.path, remote]);
+        await git(repo.path, ["config", `url.${remote}.insteadOf`, project.origin]);
+      }
+      await git(repo.path, ["remote", "add", "origin", fork.origin]);
+      repos.configure(repo.id, { origin: fork.origin, delivery: "direct-pr" });
+      repos.setContribution(repo.id, { upstream, fork, destination: "fork", chosen: false });
+
+      const pending = await init("personal-handbook");
+      const personal = {
+        id: 39,
+        fullName: "contributor/handbook",
+        origin: "https://github.com/contributor/handbook.git",
+      };
+      repos.configure(pending.id, { origin: personal.origin });
+      repos.setContribution(pending.id, { upstream, fork: personal, destination: null });
+      const plain = await init("workshop-notes");
+      const tools = createAppTools({
+        dispatch: core.dispatch,
+        changeProject: async (action, value, actor) =>
+          (await projectChanges.request(action, value, actor)).text,
+        actor: () => ({ kind: "firstmate", wake: "captain" }),
+      });
+      const state = tools.find((tool) => tool.name === "app_state");
+      const change = tools.find((tool) => tool.name === "app_change");
+      if (!state || !change) throw new Error("Missing app tools");
+      const cards = () => supervisor.cards.snapshot().map(({ id }) => id);
+      const before = cards();
+      const routeOf = (
+        reading: { projects: { id: string; contribution: unknown }[] },
+        id: string,
+      ) => reading.projects.find((project) => project.id === id)?.contribution;
+      const read = JSON.parse((await state.run({ area: "projects" })).text).find(
+        (action: { action: string }) => action.action === "project-settings",
+      );
+      const current = [repo, pending, plain].map(({ id, name }) => ({
+        name,
+        contribution: routeOf(read.current, id),
+      }));
+      await annotate(JSON.stringify({ line: read.line, current }), "app_state projects");
+      expect
+        .soft(read.line)
+        .toMatch(/contributionDestination[^.]*upstream \(Original project\)[^.]*fork \(My fork\)/);
+      expect(current.map(({ contribution }) => contribution)).toEqual([
+        { upstream: upstream.fullName, fork: fork.fullName, destination: "fork", chosen: false },
+        { upstream: upstream.fullName, fork: personal.fullName, destination: null, chosen: false },
+        null,
+      ]);
+      for (const [destination, label, origin] of [
+        ["upstream", "Original project", upstream.origin],
+        ["fork", "My fork", fork.origin],
+      ] as const) {
+        const input = {
+          action: "project-settings",
+          value: { repoId: repo.id, changes: { contributionDestination: destination } },
+          evidence: `Change team-handbook's Target project to ${label}.`,
+          on_words: true,
+        };
+        const reply = JSON.parse((await change.run(input)).text);
+        const savedOrigin = repos.get(repo.id)?.origin;
+        const gitOrigin = await git(repo.path, ["config", "--get", "remote.origin.url"]);
+        const route = routeOf(reply.current, repo.id);
+        await annotate(
+          JSON.stringify({
+            input,
+            route,
+            savedOrigin,
+            gitOrigin,
+            newCards: cards().filter((id) => !before.includes(id)),
+          }),
+          "app_change project-settings",
+        );
+        expect(route).toEqual({
+          upstream: upstream.fullName,
+          fork: fork.fullName,
+          destination,
+          chosen: true,
+        });
+        expect(savedOrigin).toBe(origin);
+        expect(gitOrigin).toBe(origin);
+        expect(routeOf(reply.current, pending.id)).toEqual(current[1]?.contribution);
+        expect(routeOf(reply.current, plain.id)).toBeNull();
+        expect(cards()).toEqual(before);
+      }
+    } finally {
+      for (const id of ids) repos.unregister(id);
+      if (signedIn && signedIn !== "unreadable") forgeStore.write("github.com", signedIn);
+      else forgeStore.remove("github.com");
+    }
   });
 
   it("names each model's provider in Usage as Settings does: a custom API's by its kind, any other by its name", async () => {

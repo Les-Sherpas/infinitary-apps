@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "first-mate-target-project",
+      "kind": "fix",
+      "area": "projects",
+      "title": "Ask your first mate to change a fork's target project",
+      "body": "Tell your first mate to switch a fork's Target project to Original project or My fork. The same rules apply as when you change it in Settings.",
+      "noPicture": "The first mate uses the existing setting; no screen or control changes.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
