@@ -22,7 +22,8 @@ import { clearManagedOriginPush, git, preserveWorktreeRemotes, setManagedOriginP
 import type { RepoRegistry } from "./repoRegistry";
 
 type HostCard = Omit<Card, "author" | "priority" | "status" | "createdAt">;
-type TargetChoice = { notify?: boolean; cardAnswer?: true };
+type TargetChoice = { notify?: boolean; source?: "settings" | "card" };
+type TargetOutcome = { outcome: "applied" | "failed"; source?: "settings" };
 const stamp = (route: ContributionRoute) =>
   createHash("sha256").update(JSON.stringify(route)).digest("hex");
 
@@ -106,7 +107,7 @@ export class ProjectContributions {
       forgeFor: (repo: RepoView) => Pick<Forge, "contributions" | "defaultBranch">;
       raise: (card: HostCard) => void;
       withdraw?: (id: string, reason: string) => void;
-      note: (text: string | Said, cardOutcome?: "applied" | "failed") => void;
+      note: (text: string | Said, outcome?: TargetOutcome) => void;
       /** A later destination change waits for the project's current code tasks. */
       hasWorkingCopy?: (repoId: string) => boolean;
     },
@@ -368,7 +369,7 @@ export class ProjectContributions {
         );
       this.checkHost(repo, repo.contribution);
       if (ask.action === "upstream" || ask.action === "fork") {
-        await this.choose(repo.id, ask.action, { cardAnswer: true });
+        await this.choose(repo.id, ask.action, { source: "card" });
         return;
       }
       if (ask.action !== "create") throw new Error("That contribution choice is unavailable.");
@@ -398,11 +399,11 @@ export class ProjectContributions {
       const next = { ...route, fork };
       this.checkHost(repo, next);
       this.saveRoute(repo.id, next);
-      await this.choose(repo.id, "upstream", { cardAnswer: true });
+      await this.choose(repo.id, "upstream", { source: "card" });
     } catch (error) {
       this.options.note(
         `Could not set up contributions: ${error instanceof Error ? error.message : String(error)}`,
-        "failed",
+        { outcome: "failed" },
       );
     }
   }
@@ -439,7 +440,7 @@ export class ProjectContributions {
     if (held.length > 0)
       this.options.note(
         said("projectsContributionBuildLocally", { count: held.length, project: repo.name }),
-        "applied",
+        { outcome: "applied" },
       );
   }
 
@@ -601,7 +602,7 @@ export class ProjectContributions {
   private async chooseOnce(
     repoId: string,
     destination: "upstream" | "fork",
-    { notify = true, cardAnswer }: TargetChoice,
+    { notify = true, source }: TargetChoice,
   ): Promise<RepoView> {
     const repo = this.options.repos.get(repoId);
     const route = repo?.contribution;
@@ -653,7 +654,7 @@ export class ProjectContributions {
     );
     this.options.note(
       `New tasks in ${repo.name} now go to ${destination === "upstream" ? "the original project's maintainers" : "your fork"}.`,
-      cardAnswer ? "applied" : undefined,
+      source && { outcome: "applied", ...(source === "settings" ? { source } : {}) },
     );
     return updated;
   }

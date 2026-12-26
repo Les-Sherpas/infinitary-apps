@@ -258,6 +258,7 @@ export type CaptainFacts =
     }
   | {
       kind: "project-change";
+      source?: "settings";
       outcome: "applied" | "not-now" | "failed";
       title: string;
       reason?: string;
@@ -1060,7 +1061,9 @@ export const CAPTAIN_WORDS: KindWords<CaptainFacts> = {
         ? `${NOTE_GOT_IT_STEER_PREFIX}"${facts.card.title}" (${facts.card.id}). ${ordinaryNoteReadGuidance()}`
         : `${CARD_CLOSED_STEER_PREFIX}"${facts.card.title}" (${facts.card.id}) without choosing.`,
   "project-change": (facts) =>
-    `The captain answered the app’s project change card “${facts.title}”: ${facts.outcome}.${facts.reason ? ` ${facts.reason}` : ""} Read the current project values before starting work. This is an outcome, not permission for another change.`,
+    facts.source === "settings"
+      ? `The captain changed Target project in Settings. ${facts.title} Read the current project values before starting work. This is an outcome, not permission for another change.`
+      : `The captain answered the app’s project change card “${facts.title}”: ${facts.outcome}.${facts.reason ? ` ${facts.reason}` : ""} Read the current project values before starting work. This is an outcome, not permission for another change.`,
   "project-setup": (facts) => renderProjectSetup(facts),
   "forge-sign-in": (facts) =>
     // i18n-exempt: a wake served to the first mate, never shown to a person

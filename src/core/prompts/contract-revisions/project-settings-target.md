@@ -6,4 +6,5 @@ The current project settings return each repository's contribution route, if it 
 A team's default fork and a route waiting for a fork or a target choice read as unchosen.
 A target the app settles through an existing fork also reads as chosen.
 The write still uses the same switch as Settings, so it has the same guard for active working copies.
+The first mate does not receive a wake for a switch it makes on the person’s words.
 The fixed context does not grow: the new instructions are read from the catalog on demand.

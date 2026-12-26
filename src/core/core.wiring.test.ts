@@ -19,6 +19,7 @@ import { createKeyIdentity } from "./devices/identity";
 import { DevicePairing } from "./devices/pairing";
 import { ForgeSignInStore } from "./forge/signIns";
 import { type Core, startCore } from "./index";
+import { renderWake } from "./orchestrator/wakes";
 import { createAppTools } from "./pi/appTools";
 import { catalogRefreshesSettled } from "./pi/modelRuntime";
 import { openDatabase } from "./storage/db";
@@ -289,8 +290,10 @@ describe("the app wiring's own answers, through the booted core", () => {
     );
   });
 
-  // INA-43: the first mate can read the target and change it on the captain's words, without a new button.
-  it("reads and switches Target project on the captain's words", async ({ annotate }) => {
+  // INA-43: telling the first mate to switch must not change how Settings or Apply change report a target pick.
+  it("reads and switches Target project on the captain's words, retaining both manual outcomes", async ({
+    annotate,
+  }) => {
     const upstream = {
       id: 17,
       fullName: "example-org/handbook",
@@ -302,6 +305,7 @@ describe("the app wiring's own answers, through the booted core", () => {
       origin: "https://github.com/example-team/handbook.git",
     };
     const { repos, projectChanges, supervisor } = core.services;
+    let offeredCard: string | undefined;
     const root = scratchDir("project-target-remotes-");
     const ids: string[] = [];
     const init = async (name: string) => {
@@ -414,21 +418,48 @@ describe("the app wiring's own answers, through the booted core", () => {
         expect(cards()).toEqual(before);
         expect(feedLine).toBe(`New tasks in team-handbook now go to ${note}.`);
       }
-      expect
-        .soft(current.map(({ contribution }) => contribution))
-        .toEqual([
-          { upstream: upstream.fullName, fork: fork.fullName, destination: "fork", chosen: false },
-          {
-            upstream: upstream.fullName,
-            fork: personal.fullName,
-            destination: null,
-            chosen: false,
-          },
-          { upstream: upstream.fullName, fork: null, destination: "upstream", chosen: false },
-          null,
-        ]);
+      expect.soft(current.map(({ contribution }) => contribution)).toEqual([
+        { upstream: upstream.fullName, fork: fork.fullName, destination: "fork", chosen: false },
+        {
+          upstream: upstream.fullName,
+          fork: personal.fullName,
+          destination: null,
+          chosen: false,
+        },
+        { upstream: upstream.fullName, fork: null, destination: "upstream", chosen: false },
+        null,
+      ]);
       expect(projectChangeWakes()).toEqual([]);
+
+      const fromSettings = await core.dispatch("inf:repos:configure", [
+        repo.id,
+        { contributionDestination: "upstream" },
+      ]);
+      expect(fromSettings.contribution?.destination).toBe("upstream");
+      expect(projectChangeWakes().map((facts) => renderWake({ facts }))).toEqual([
+        "The captain changed Target project in Settings. New tasks in team-handbook now go to the original project's maintainers. Read the current project values before starting work. This is an outcome, not permission for another change.",
+      ]);
+      wakes.mockClear();
+
+      await change.run({
+        action: "project-settings",
+        value: { repoId: repo.id, changes: { contributionDestination: "fork" } },
+        evidence: "Change team-handbook's Target project to My fork.",
+      });
+      const card = supervisor.cards.snapshot().find((card) => !before.includes(card.id));
+      const apply = card?.actions?.find((action) => action.label === "Apply change");
+      if (!card || !apply) throw new Error("Missing exact-change card");
+      offeredCard = card.id;
+      expect(repos.get(repo.id)?.contribution?.destination).toBe("upstream");
+      expect(projectChangeWakes()).toEqual([]);
+      await core.dispatch("inf:cards:act", [card.id, apply.id, "chrome"]);
+      await waitFor(() => projectChangeWakes().some(({ title }) => title === card.title), 10_000);
+      expect(repos.get(repo.id)?.contribution?.destination).toBe("fork");
+      expect(projectChangeWakes()).toEqual([
+        { kind: "project-change", outcome: "applied", title: card.title },
+      ]);
     } finally {
+      if (offeredCard) supervisor.cards.hostCards.withdrawHostCard(offeredCard, "test over");
       wakes.mockRestore();
       for (const id of ids) repos.unregister(id);
       if (signedIn && signedIn !== "unreadable") forgeStore.write("github.com", signedIn);

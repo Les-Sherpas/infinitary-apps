@@ -62,11 +62,10 @@ export function startHomeProjects({
         ),
     raise: (card) => supervisor.cards.hostCards.raiseHostCard(card),
     withdraw: (id, reason) => supervisor.cards.hostCards.withdrawHostCard(id, reason),
-    note: (text, cardOutcome) => {
+    note: (text, outcome) => {
       const line = typeof text === "string" ? { text } : saidLine(text);
       broadcastEvent({ type: "firstmate_note", ...line });
-      if (cardOutcome)
-        notify({ facts: { kind: "project-change", outcome: cardOutcome, title: line.text } });
+      if (outcome) notify({ facts: { kind: "project-change", ...outcome, title: line.text } });
     },
   });
   const projectSetups = new ProjectSetups({
