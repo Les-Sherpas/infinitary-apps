@@ -245,12 +245,15 @@ export class AddressSignIn {
       command: COMPUTER_LINK_COMMAND,
       timeoutMs: this.options.lookTimeoutMs ?? LOOK_TIMEOUT_MS,
     });
-    if (ran.code === SSH_FAILED) {
-      const refusal = sshRefusal(ran.stderr);
-      if (refusal === "key-refused") return { refusal, methods: passwordMethods(ran.stderr) };
-      return this.refusedOver(address, refusal);
-    }
+    if (ran.code === SSH_FAILED) return this.signInRefusal(address, ran.notes);
     return readComputerLinkAnswer(ran.stdout);
+  }
+
+  /** A refused key may still let the sign-in use a password the destination offers. */
+  signInRefusal(address: string, notes = "") {
+    const refusal = sshRefusal(notes);
+    if (refusal === "key-refused") return { refusal, methods: passwordMethods(notes) };
+    return this.refusedOver(address, refusal);
   }
 
   /**

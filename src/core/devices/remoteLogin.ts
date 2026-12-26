@@ -64,7 +64,7 @@ import {
 } from "./remoteDownload";
 import { afterLogoutLines, type BeforeUpdateSteps, RemoteLoginUbuntu } from "./remoteLoginUbuntu";
 import { runSsh, SSH_FAILED, SshMaster, type SshProgram, type SshResult } from "./ssh";
-import { type PasswordMethod, passwordMethods } from "./sshPassword";
+import type { PasswordMethod } from "./sshPassword";
 import { sshRefusal } from "./sshRefusal";
 import { PACKAGE_SETUP, type SudoRight, ubuntuPackageRelease } from "./ubuntuPackage";
 
@@ -770,7 +770,7 @@ export class RemoteLogin {
               );
             if (starting) return step.uncertain(name);
             if (ran.code === SSH_FAILED) {
-              const refused = await this.refusedOver(address, sshRefusal(ran.stderr), sending);
+              const refused = await this.refusedOver(address, sshRefusal(ran.notes), sending);
               return step.refuse(refused.refusal, reachOf(refused.reach));
             }
             return step.refuse("failed");
@@ -1021,7 +1021,7 @@ export class RemoteLogin {
           const stage = heard.get("stage") ?? "";
           if (!ready) {
             const ran = await master.exited;
-            return refuse(ran.code === SSH_FAILED ? sshRefusal(ran.stderr) : "failed", {
+            return refuse(ran.code === SSH_FAILED ? sshRefusal(ran.notes) : "failed", {
               step: "sign-in",
             });
           }
@@ -1180,7 +1180,7 @@ export class RemoteLogin {
             );
           }
           if (fuseMountLimit(ran.stderr)) return step.mountLimit(name);
-          if (ran.code === SSH_FAILED) return refuse(sshRefusal(ran.stderr), { step: "send" });
+          if (ran.code === SSH_FAILED) return refuse(sshRefusal(ran.notes), { step: "send" });
           return refuse("failed");
         } finally {
           clearBackstop();
@@ -1299,11 +1299,7 @@ export class RemoteLogin {
       command: ["/bin/sh", "-c", LOOK, "firstmate", ...this.folder(), here],
       timeoutMs: this.options.lookTimeoutMs ?? LOOK_TIMEOUT_MS,
     });
-    if (ran.code === SSH_FAILED) {
-      const refusal = sshRefusal(ran.stderr);
-      if (refusal === "key-refused") return { refusal, methods: passwordMethods(ran.stderr) };
-      return this.refusedOver(address, refusal);
-    }
+    if (ran.code === SSH_FAILED) return this.signIn.signInRefusal(address, ran.notes);
     const said = new Map<string, string>();
     const needs: string[] = [];
     for (const line of ran.stdout.split("\n")) {

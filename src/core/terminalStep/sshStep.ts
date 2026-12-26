@@ -84,8 +84,8 @@ export async function sshStep(
     const ran = await runSsh({
       ssh,
       address,
-      // Verbose SSH repeats the command, including the prompt, on stderr. A
-      // multiplexed socket would skip the host key check on this connection.
+      // Keep the command and its prompt out of SSH's private log. A multiplexed
+      // socket would skip the host key check on this connection.
       options: [
         ...SSH_OPTIONS.filter((option) => option !== "-v"),
         "-o",

@@ -1,5 +1,7 @@
 import { spawn } from "node:child_process";
 import { chmodSync, mkdtempSync, rmSync } from "node:fs";
+import { mkdtemp, open, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join, win32 } from "node:path";
 import type { Writable } from "node:stream";
 import { cutTextEnd } from "@shared/textCut";
@@ -59,7 +61,7 @@ export function systemSsh(): SshProgram {
 
 /**
  * What every ssh the home starts carries before the address. `-v` keeps
- * SSH's own notes on stderr, which are read only to tell a key locked with
+ * SSH's own notes, which are read only to tell a key locked with
  * a passphrase, one its agent did not sign with, or an agent that did not
  * answer, from a key the other Mac refused (`sshRefusal`).
  */
@@ -95,8 +97,10 @@ export type SshResult = {
   /** The remote command's exit code, `SSH_FAILED` when SSH itself failed, null when stopped. */
   code: number | null;
   stdout: string;
-  /** The end of stderr: SSH's own notes and what the remote command said there. */
+  /** The end of stderr from the remote command or processes SSH starts. */
   stderr: string;
+  /** The end of the destination client’s own log when SSH failed. */
+  notes?: string;
   stopped?: "timeout" | "inactive";
 };
 
@@ -151,12 +155,38 @@ export function sshEnv(): NodeJS.ProcessEnv {
 }
 
 /** Runs one remote command over the captain's own SSH; never rejects for what the other Mac answered. */
-export function runSsh(options: RunSshOptions): Promise<SshResult> {
+export async function runSsh(options: RunSshOptions): Promise<SshResult> {
   const signal = options.ssh.remoteAccessSignal?.();
-  if (signal?.aborted)
-    return Promise.resolve({ code: SSH_FAILED, stdout: "", stderr: String(signal.reason) });
-  const args = sshArguments(options.ssh, options.address, options.command, options.options);
-  return new Promise((resolve) => {
+  if (signal?.aborted) return { code: SSH_FAILED, stdout: "", stderr: String(signal.reason) };
+  const folder = await mkdtemp(join(tmpdir(), "infinitary-ssh-"));
+  let ended: SshResult | undefined;
+  try {
+    const log = join(folder, "ssh.log");
+    const args = sshArguments(options.ssh, options.address, options.command, [
+      "-E",
+      log,
+      ...(options.options ?? SSH_OPTIONS),
+    ]);
+    const ran = await sshProcess(options, args, signal);
+    ended = await withFailureNotes(log, ran);
+    return ended;
+  } finally {
+    await removeSshFolder(folder, ended);
+  }
+}
+
+/** A local cleanup error must not undo the result of a command that has already run. */
+async function removeSshFolder(folder: string, ended: SshResult | undefined): Promise<void> {
+  try {
+    await rm(folder, { recursive: true, force: true });
+  } catch (error) {
+    if (ended) ended.stderr = cutTextEnd(`${ended.stderr}\n${String(error)}`, KEEP_BYTES);
+    else console.warn("[devices] Could not remove temporary SSH notes.", error);
+  }
+}
+
+function sshProcess(options: RunSshOptions, args: string[], signal: AbortSignal | undefined) {
+  return new Promise<SshResult>((resolve) => {
     const child = spawn(options.ssh.program, args, {
       env: sshEnv(),
       stdio: [options.stdin ? "pipe" : "ignore", "pipe", "pipe"],
@@ -248,6 +278,25 @@ export function runSsh(options: RunSshOptions): Promise<SshResult> {
   });
 }
 
+/** Only this client writes to its `-E` log; a jump host's SSH writes to shared stderr. */
+async function withFailureNotes(log: string, ran: SshResult): Promise<SshResult> {
+  if (ran.code !== SSH_FAILED) return ran;
+  try {
+    const file = await open(log, "r");
+    try {
+      const start = Math.max(0, (await file.stat()).size - KEEP_BYTES);
+      const data = Buffer.alloc(KEEP_BYTES);
+      const { bytesRead } = await file.read(data, 0, data.length, start);
+      return { ...ran, notes: data.toString("utf8", 0, bytesRead) };
+    } finally {
+      await file.close();
+    }
+  } catch (error) {
+    // SSH may not have started; an unreadable log cannot diagnose a refusal.
+    return { ...ran, stderr: cutTextEnd(`${ran.stderr}\n${String(error)}`, KEEP_BYTES) };
+  }
+}
+
 /**
  * The options of an SSH connection the app keeps for itself (docs/devices.md,
  * "Through the home's SSH"): `SSH_OPTIONS`, with the connection the app's own
@@ -318,8 +367,11 @@ export class SshMaster {
       rmSync(this.folder, { recursive: true, force: true });
       throw new Error("The folder for the app's own SSH connection is too deep for a socket.");
     }
+    const log = join(this.folder, "ssh.log");
     const args = [
       ...options.ssh.args,
+      "-E",
+      log,
       ...SSH_MASTER_OPTIONS,
       ...(options.options ?? []),
       "-S",
@@ -359,8 +411,10 @@ export class SshMaster {
         if (settled) return;
         settled = true;
         this.gone = true;
-        rmSync(this.folder, { recursive: true, force: true });
-        resolve({ code, stdout, stderr });
+        void withFailureNotes(log, { code, stdout, stderr }).then(async (ended) => {
+          await removeSshFolder(this.folder, ended);
+          resolve(ended);
+        });
       };
       this.child.once("error", (error) => {
         stderr += `\n${error.message}`;

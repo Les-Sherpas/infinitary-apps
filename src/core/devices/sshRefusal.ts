@@ -2,7 +2,7 @@ import type { RemoteLoginRefusal } from "@shared/remoteLogin";
 
 /**
  * Why SSH itself could not reach or sign in to the other Mac, read from its
- * own words on stderr after it exited `SSH_FAILED`. These are SSH's fixed
+ * own diagnostic notes after it exited `SSH_FAILED`. These are SSH's fixed
  * messages, not a person's words: a changed or unknown host first, since
  * SSH says it failed to verify both; then, once it could not sign in, the
  * agent the person's settings name not answering at all, as `-v` shows
@@ -13,16 +13,16 @@ import type { RemoteLoginRefusal } from "@shared/remoteLogin";
  * `-v` shows - before a key it refused; then nothing answering Remote
  * Login, and anything else as not reached.
  */
-export function sshRefusal(stderr: string): RemoteLoginRefusal {
-  if (/REMOTE HOST IDENTIFICATION HAS CHANGED|Host key for \S+ has changed/.test(stderr))
+export function sshRefusal(notes = ""): RemoteLoginRefusal {
+  if (/REMOTE HOST IDENTIFICATION HAS CHANGED|Host key for \S+ has changed/.test(notes))
     return "host-changed";
-  if (/Host key verification failed|No \S+ host key is known for/.test(stderr))
+  if (/Host key verification failed|No \S+ host key is known for/.test(notes))
     return "host-unknown";
-  if (/Permission denied|Too many authentication failures/.test(stderr)) {
-    if (/ssh_get_authentication_socket: /.test(stderr)) return "agent-not-running";
-    if (/signing failed for .* from agent:/.test(stderr)) return "agent-declined";
-    return /Server accepts key:/.test(stderr) ? "key-locked" : "key-refused";
+  if (/Permission denied|Too many authentication failures/.test(notes)) {
+    if (/ssh_get_authentication_socket: /.test(notes)) return "agent-not-running";
+    if (/signing failed for .* from agent:/.test(notes)) return "agent-declined";
+    return /Server accepts key:/.test(notes) ? "key-locked" : "key-refused";
   }
-  if (/Connection refused/.test(stderr)) return "remote-login-off";
+  if (/Connection refused/.test(notes)) return "remote-login-off";
   return "unreachable";
 }

@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "ssh-jump-destination-refusal",
+      "kind": "fix",
+      "area": "devices",
+      "title": "SSH sign-in through a jump host no longer mistakes a refused key for a locked one",
+      "body": "When you add or join a computer by its address, Infinitary checks what that computer accepts, not what the jump host accepts. If that computer takes passwords, Infinitary explains why the route cannot be used and does not ask for a password.",
+      "picture": {
+        "dark": "ssh-jump-destination-refusal-dark.webp",
+        "light": "ssh-jump-destination-refusal-light.webp",
+        "alt": "In Devices, the address form explains that the SSH route cannot be used and no password was typed."
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
