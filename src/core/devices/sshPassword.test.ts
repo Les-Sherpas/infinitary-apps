@@ -489,7 +489,7 @@ describe("the password, once", () => {
         slowRead.ms = 0;
       }
     };
-    // SSH keeps running 1.5 s after its request: 75 ticks pass, in a run whose read takes 250 ms.
+    // SSH keeps running 1.5 s after its request, in a run whose read takes 250 ms: a tick comes every 20 ms.
     const released = await run("released", [
       pin,
       "sleep 0.05",
@@ -513,7 +513,7 @@ describe("the password, once", () => {
     expect(stopped.password.every((byte) => byte === 0)).toBe(true);
     expect(stopped.opens).toBeLessThanOrEqual(10);
     expect(stopped.took).toBeLessThan(5_000);
-    // Without the guard 75 reads queue behind each other and the run ends only after all of them: the
+    // Without the guard a read is queued on every tick, so the run ends only after all of them, more than a hundred in this run: the
     // time here lets it end and remove its folder, so a failing check says what broke and leaves nothing behind.
   }, 90_000);
 });
